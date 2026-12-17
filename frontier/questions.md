@@ -1,0 +1,241 @@
+# The research frontier
+
+**Can an agent predict which missing observation will most improve a decision, then prove its value on cases it has never seen?**
+
+The long-term goal is to shorten the road from an early warning to a better outcome in cholangiocarcinoma. Start with decisions that can be scored without treating anyone.
+
+This page shows the public starting questions. [Create a local notebook](README.md) to follow dependencies and keep your own notes.
+
+## Ready to investigate (11)
+
+<a id="links-audit"></a>
+
+### What does a shared DOI mean when two preprints point to one journal paper?
+
+An automated merge may hide a change in design, a correction or two different contributions.
+
+Compare the two preprints and the publication below. Record the stated version relationship, data source and outcome for each one, then define a review sample across both directions of ambiguity.
+
+**Test**  Require a source for each relationship. Separate the questions of publication identity and study independence. Allow unresolved cases.
+
+`links.audit` · collect · about 15 min for the next step · Needs [links.coverage](#links-coverage) · [arxiv:1708.09427](https://arxiv.org/abs/1708.09427) · [arxiv:1711.05775](https://arxiv.org/abs/1711.05775) · [pmid:31467326](https://pubmed.ncbi.nlm.nih.gov/31467326)
+
+<a id="supply-external"></a>
+
+### Does an early observation improve a real delivery decision on a new route?
+
+A test outside medicine can expose leakage, unrealistic timing and bad assumptions about transfer at lower stakes.
+
+Identify an openly reusable shipment or transit log with forecast times, actual events and a route split. Document which information was available at each decision.
+
+**Test**  Freeze an untouched route and later month. Score alerting versus waiting with declared error costs, never credit a hypothetical reroute with an unobserved outcome. Report when causal value cannot be identified.
+
+`supply.external` · collect · about 25 min for the next step · Needs [supply.transfer](#supply-transfer)
+
+<a id="cca-policy"></a>
+
+### What comparison would distinguish extra warning time from longer or better life after resection?
+
+Evidence for a change in surveillance policy needs a comparable starting point and outcomes that matter to patients.
+
+Draft a review rubric covering eligibility, decision point, outcomes, follow-up, false alarms, harms and patients who never test positive. Apply it to the candidate reports.
+
+**Test**  A second reader should identify the same policy comparison and distinguish a prognostic association from a treatment effect. If no study qualifies, specify the missing evidence.
+
+`cca.policy` · reason · about 45 min for the next step · Needs [cca.reports](#cca-reports), [cca.provenance](#cca-provenance), [logic.bounds](#logic-bounds) · [pmid:15774793](https://pubmed.ncbi.nlm.nih.gov/15774793) · [research/early-warning/README.md](../research/early-warning/README.md)
+
+<a id="evidence-context"></a>
+
+### Which missing detail would make a radiologist's next paper more useful?
+
+Relevance to a case and an improvement in the reader's decision are different outcomes.
+
+Start with the judged, non-identifying retrieval tasks. Hide one field, price the clarification and compare retrieving again with following a citation or reading the full report.
+
+**Test**  Freeze the candidate set and cost budget. Report held-out relevance, missing judgments and reader agreement separately. Do not convert relevance scores into clinical benefit.
+
+`evidence.context` · collect · about 25 min for the next step · [research/evidence-frontier/protocol.md](../research/evidence-frontier/protocol.md) · [arxiv:2601.06407](https://arxiv.org/abs/2601.06407)
+
+<a id="agents-language"></a>
+
+### Can an agent check a plain-English assertion about two cohorts before repeating it?
+
+A research language should distinguish a reported fact, an assumption, a feasible relationship and a verified identity.
+
+Extend the citation checker with population, time window and claim type. Try negations, swapped denominators, ambiguous author names and missing premises.
+
+**Test**  Hold out paraphrases and source pairs. Report false acceptances and abstentions. A feasible overlap must never be rewritten as proof of shared participants.
+
+`agents.language` · check · about 30 min for the next step · Needs [links.scope](#links-scope), [cca.reuse](#cca-reuse) · [concepts/research-language.md](../concepts/research-language.md) · [arxiv:2609.25421](https://arxiv.org/abs/2609.25421)
+
+<a id="logic-spillover"></a>
+
+### How much can a shared resource change the limits on the value of an alert?
+
+Responding to one shipment can delay another. A shared queue breaks the assumption that all other outcomes stay fixed.
+
+Allow up to K unflagged deliveries to change. Compare the exact range with the case of rerouting through one shared vehicle.
+
+**Test**  Recover the previous bound at K = 0. Find a concrete counterexample at K > 0 and prove or falsify the replacement bound for every small instance.
+
+`logic.spillover` · reason · about 35 min for the next step · Needs [logic.bounds](#logic-bounds) · [arxiv:2607.21191](https://arxiv.org/abs/2607.21191)
+
+<a id="evidence-transfer"></a>
+
+### Can one disease inform a decision about another without importing misleading certainty?
+
+Similar mechanisms or outcomes may justify learning across conditions. Confounding and repeated cohorts can make that transfer look stronger than it is.
+
+Choose one measurable outcome and a reason to expect exchangeability before seeing the held-out report. Compare independent, partial-pooling and robust mixture predictions.
+
+**Test**  Leave out entire research groups and shared cohorts. Score predictive coverage, calibration and decision loss. Include an unrelated disease as a negative control and report when borrowing hurts.
+
+`evidence.transfer` · reason · about 45 min for the next step · Needs [cca.provenance](#cca-provenance), [supply.transfer](#supply-transfer) · [research/evidence-frontier/methods.md](../research/evidence-frontier/methods.md) · [arxiv:1304.8045](https://arxiv.org/abs/1304.8045)
+
+<a id="systems-origin"></a>
+
+### Could a blood measurement distinguish a distant tissue effect from a local response or a shared cause?
+
+A signal in circulation can have more than one source. Even a good predictor can leave its direction of influence unknown.
+
+Draw three candidate causal graphs with the same observed association. List which aggregate measurements the published studies actually report.
+
+**Test**  For each pair of graphs, state an observable difference or construct two models that agree on the observations. Distinguish a distant tissue hypothesis from evidence for it.
+
+`systems.origin` · collect · about 25 min for the next step · [pmid:42735774](https://pubmed.ncbi.nlm.nih.gov/42735774) · [nct:NCT06653127](https://clinicaltrials.gov/study/NCT06653127)
+
+<a id="systems-delay"></a>
+
+### How can we tell a twenty-year influence from a short-lived warning sign of disease?
+
+Confounding, changes in medical attention and an undetected illness can all alter an association over time.
+
+Extract eligibility, exposure date, comparison group, lag intervals, follow-up and competing events from a long-term observational report. Sketch a stock-and-flow model alongside a causal graph.
+
+**Test**  Show which lags the data support. Compare predictions after excluding early follow-up, and flag any twenty-year extrapolation beyond observed support.
+
+`systems.delay` · check · about 30 min for the next step · [pmid:22240785](https://pubmed.ncbi.nlm.nih.gov/22240785)
+
+<a id="forecasts-horizon"></a>
+
+### What could we forecast about the medical evidence frontier in 5, 10, 15 and 20 years?
+
+A forecast of publication volume can say little about the likelihood that a decision will be resolved.
+
+Define an observable milestone, such as a public comparative report answering a prespecified question. Freeze a historical set of open questions and use only versions available at that date.
+
+**Test**  Compare calibration and Brier score with a constant-rate baseline across historical cutoffs. Report censored cases separately. Keep estimates of publication activity separate from predictions of cures.
+
+`forecasts.horizon` · reason · about 40 min for the next step · Needs [links.scope](#links-scope) · [research/evidence-frontier/README.md](../research/evidence-frontier/README.md) · [data/arxiv/README.md](../data/arxiv/README.md)
+
+<a id="machines-hidden"></a>
+
+### Which properties of a molecular machine could be recovered from a coarse record of motion?
+
+Hidden states complicate the interpretation of systems at every scale. A small stochastic model makes the ambiguity testable.
+
+Use an abstract finite-state example from the literature. Hide one state and compare two models that produce the same visible transitions.
+
+**Test**  Find a statistic that distinguishes the two on held-out simulated traces or prove observational equivalence under the stated measurement rule. Keep physical feasibility separate from model identifiability.
+
+`machines.hidden` · reason · about 35 min for the next step · [arxiv:2511.10337](https://arxiv.org/abs/2511.10337) · [Background](https://www.nobelprize.org/uploads/2018/06/popular-chemistryprize2016-1.pdf)
+
+## Waiting for evidence (2)
+
+<a id="agents-cost"></a>
+
+### When should an inexpensive reader escalate a question to a stronger reviewer?
+
+An extra review is worthwhile only if the expected decision improvement covers the cost and delay.
+
+Reserve a blinded set of sources. Compare a fixed checklist, a single reader, a cheaper first pass with escalation, and a full review. Include search and verification costs.
+
+**Test**  Compare source-backed decisions at equal cost, net value at equal accuracy, and calibration of predicted gains. Have an independent reviewer score unsupported conclusions and unanswered questions.
+
+`agents.cost` · reason · about 35 min for the next step · Needs [agents.language](#agents-language), [links.audit](#links-audit) · [arxiv:2601.06407](https://arxiv.org/abs/2601.06407) · [research/agent-language/allocation.md](../research/agent-language/allocation.md)
+
+<a id="lab-challenge"></a>
+
+### Can an agent predict which missing observation will most improve a decision, then prove its value on cases it has never seen?
+
+The long-term goal is to shorten the road from an early warning to a better outcome in cholangiocarcinoma. Start with decisions that can be scored without treating anyone.
+
+Freeze the choices, costs, deadlines and comparison policies for a literature review and a delivery decision. Commit predictions before opening the withheld evidence.
+
+**Test**  On untouched cases, compare net value against stopping, keyword search and a fixed checklist at equal budgets. Report uncertainty, abstentions and errors separately by domain. Require independent review before claiming success.
+
+`lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
+
+## Checks with results (9)
+
+<a id="cca-provenance"></a>
+
+### Does the full text, supplement or a linked correction identify the source of the reported 53-person overlap unambiguously?
+
+The full text, supplements, PubMed and Crossref records checked on December 17, 2026 left the count unassigned. This is the result of a bounded search. Reopen if a correction supplies more detail. [Read the check](../research/early-warning/cohorts.md)
+
+`cca.provenance` · Needs [cca.reuse](#cca-reuse) · [pmid:42583118](https://pubmed.ncbi.nlm.nih.gov/42583118) · [arxiv:1304.8045](https://arxiv.org/abs/1304.8045)
+
+<a id="cca-population"></a>
+
+### Who contributed to each estimate of how early recurrence was detected?
+
+Yu reports an earlier signal for 11 of 16 before first positive imaging and 15 of 16 before confirmation. Only 36 of 56 participants had cholangiocarcinoma. Guo reports a median 34 days for 16 selected participants. [Read the check](../research/early-warning/cohorts.md)
+
+`cca.population` · [pmid:39772829](https://pubmed.ncbi.nlm.nih.gov/39772829) · [pmid:43053293](https://pubmed.ncbi.nlm.nih.gov/43053293) · [pmid:42583118](https://pubmed.ncbi.nlm.nih.gov/42583118)
+
+<a id="cca-reuse"></a>
+
+### Can one cited cohort account for all 53 previously included patients in a larger report?
+
+At most 35 patients can match reference 16 under the site assumptions. Reference 15 permits 20 allocations of 53 across the four sites. Treat the reports as potentially dependent. [Read the check](../research/early-warning/cohorts.md)
+
+`cca.reuse` · Needs [cca.population](#cca-population) · [pmid:42583118](https://pubmed.ncbi.nlm.nih.gov/42583118) · [pmid:39532185](https://pubmed.ncbi.nlm.nih.gov/39532185) · [pmid:39772829](https://pubmed.ncbi.nlm.nih.gov/39772829)
+
+<a id="logic-bounds"></a>
+
+### Can aggregate outcomes and alert counts alone determine the direction of benefit?
+
+For N units, S usual successes and M alerts the sharp bounds are −min(M,S) through min(M,N−S). The interval always contains zero. Both enumerations agree through ten units. [Read the check](../research/early-warning/Warning.lean)
+
+`logic.bounds` · [research/early-warning/warning.pl](../research/early-warning/warning.pl)
+
+<a id="cca-registry"></a>
+
+### Which randomized records in a postoperative marker search actually compare acting on the signal with usual surveillance?
+
+The December 17, 2026 search returned 50 records. None of the eight randomized records had posted registry results. This screen leaves the action question open. [Read the check](../research/early-warning/contrasts.md)
+
+`cca.registry` · [nct:NCT06690281](https://clinicaltrials.gov/study/NCT06690281) · [nct:NCT06171321](https://clinicaltrials.gov/study/NCT06171321) · [nct:NCT05743959](https://clinicaltrials.gov/study/NCT05743959)
+
+<a id="supply-transfer"></a>
+
+### How sure must we be that a neighboring depot is informative before paying for its evidence?
+
+Seven payoff lines win somewhere. Under a false assumption of shared regimes, the three-check policy earns 0.04952 against 0.07738 for two checks in the invented example. [Read the check](../research/early-warning/README.md)
+
+`supply.transfer` · Needs [logic.bounds](#logic-bounds) · [research/early-warning/routing.py](../research/early-warning/routing.py)
+
+<a id="cca-reports"></a>
+
+### What does an exact PubMed search for the eight randomized registration IDs add?
+
+The December 17, 2026 PubMed search for all eight IDs returned two protocols and one surgical trial report, matching the three non-background registry references. None answers the surveillance policy question. [Read the check](../research/early-warning/contrasts.md)
+
+`cca.reports` · Needs [cca.registry](#cca-registry) · [research/early-warning/registry-results.json](../research/early-warning/registry-results.json) · [research/evidence-frontier/README.md](../research/evidence-frontier/README.md) · [pmid:42386316](https://pubmed.ncbi.nlm.nih.gov/42386316)
+
+<a id="links-coverage"></a>
+
+### How often do PubMed and arXiv point to the same DOI?
+
+184,441 shared DOI strings produced 184,775 candidate pairs. Of the shared strings, 318 had multiple records on at least one side in these snapshots. [Read the check](../data/arxiv/bridge-316.json)
+
+`links.coverage` · [data/arxiv/bridge.sql](../data/arxiv/bridge.sql)
+
+<a id="links-scope"></a>
+
+### How many apparent gaps between papers disappear in a wider search?
+
+A wider search found earlier links for 66 of 352 selected pairs. The other 286 remain unresolved. [Read the check](../research/agent-language/README.md)
+
+`links.scope`

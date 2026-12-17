@@ -1,0 +1,230 @@
+"""Local research questions, dependency edges and an append-only history."""
+
+import hashlib
+import json
+import re
+import sqlite3
+from contextlib import contextmanager
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_DB = HERE.parent / ".local" / "questions.sqlite3"
+FIELDS = ("id", "track", "question", "reason", "next_step", "test", "kind", "priority", "minutes")
+KINDS = ("collect", "check", "reason")
+OBSERVATIONS = ("note", "lead", "supports", "challenges")
+
+
+@contextmanager
+def connect(path, *, create=False):
+    path = Path(path).resolve()
+    if create:
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not path.exists() and not create:
+        raise ValueError("No question notebook here. Run init first.")
+    db = sqlite3.connect(
+        path.as_uri() + ("?mode=rwc" if create else "?mode=rw"),
+        uri=True,
+        isolation_level=None,
+        timeout=10,
+    )
+    try:
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys=ON")
+        app = db.execute("PRAGMA application_id").fetchone()[0]
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if (app, version) != (1381190722, 1):
+            if (
+                not create
+                or app
+                or version
+                or db.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchone()
+            ):
+                raise ValueError("This file is not a supported Research Lab notebook")
+            db.executescript((HERE / "schema.sql").read_text())
+        db.execute("PRAGMA journal_mode=WAL")
+        yield db
+    finally:
+        db.close()
+
+
+@contextmanager
+def writing(db):
+    """Serialize the eligibility check, state transition and history entry."""
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        yield
+        db.commit()
+    except BaseException:
+        db.rollback()
+        raise
+
+
+def item(db, key):
+    row = db.execute("SELECT * FROM frontier WHERE id=?", (key,)).fetchone()
+    if row is None:
+        raise ValueError(f"Unknown question {key!r}")
+    return dict(row)
+
+
+def log(db, key, author, kind, body, ref=None):
+    db.execute(
+        "INSERT INTO notes (question_id,author,kind,body,ref) VALUES (?,?,?,?,?)",
+        (key, author, kind, body, ref),
+    )
+
+
+def add(db, entry, author, fingerprint=None):
+    key = entry["id"]
+    if not re.fullmatch(r"[a-z][a-z0-9.-]*", key):
+        raise ValueError("Use a stable lowercase question ID with digits, dots or hyphens")
+    db.execute(
+        f"INSERT INTO questions ({','.join(FIELDS)},seed_hash) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        (*[entry[k] for k in FIELDS], fingerprint),
+    )
+    log(db, key, author, "created", entry["question"])
+
+
+def link(db, key, other, kind, author):
+    if kind == "needs" and item(db, key)["status"] not in ("ready", "blocked"):
+        raise ValueError("Only an unclaimed open question can gain a new prerequisite")
+    item(db, other)
+    left, right = sorted((key, other)) if kind == "related" else (key, other)
+    db.execute("INSERT INTO edges VALUES (?,?,?)", (left, right, kind))
+    log(db, key, author, kind, other)
+
+
+def seed(db, entries):
+    """Load new catalog entries exactly once. A changed definition requires review."""
+    if not entries or len({e["id"] for e in entries}) != len(entries):
+        raise ValueError("The catalog must contain distinct questions")
+    added = []
+    with writing(db):
+        for entry in entries:
+            key = entry["id"]
+            code = hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest()
+            existing = db.execute("SELECT seed_hash FROM questions WHERE id=?", (key,)).fetchone()
+            if existing:
+                if existing[0] != code:
+                    raise ValueError(f"Different definition of {key}. Preserve the local notes.")
+                continue
+            add(db, entry, "catalog", code)
+            added.append(entry)
+        for entry in added:
+            for kind in ("needs", "related"):
+                for other in entry.get(kind, []):
+                    link(db, entry["id"], other, kind, "catalog")
+            for note in entry.get("sources", []):
+                if note["kind"] not in OBSERVATIONS:
+                    raise ValueError("Invalid evidence role")
+                log(db, entry["id"], "catalog", note["kind"], note["body"], note["ref"])
+        # Settle previously checked questions regardless of file order.
+        for entry in added:
+            if "answer" in entry:
+                answer = entry["answer"]
+                db.execute("UPDATE questions SET state='resolved' WHERE id=?", (entry["id"],))
+                log(db, entry["id"], "catalog", "resolved", answer["body"], answer["ref"])
+        if db.execute("SELECT 1 FROM frontier WHERE state='resolved' AND blocked_by>0").fetchone():
+            raise ValueError("A completed question has an unresolved prerequisite")
+    return len(added)
+
+
+def queue(db, *, ready=True, kind=None, track=None, minutes=None, limit=None):
+    if limit is not None and limit < 1 or minutes is not None and minutes < 1:
+        raise ValueError("Limit and available minutes must be positive")
+    query = """
+        SELECT id, status, kind, priority, minutes, track, question, next_step
+        FROM frontier WHERE (? IS NULL OR status=?)
+        AND (? IS NULL OR kind=?) AND (? IS NULL OR track=?)
+        AND (? IS NULL OR minutes<=?)
+        ORDER BY priority DESC, minutes, id LIMIT ?
+    """
+    state = "ready" if ready else None
+    args = (state, state, kind, kind, track, track, minutes, minutes, limit or -1)
+    return [dict(row) for row in db.execute(query, args)]
+
+
+def brief(db, key):
+    row = item(db, key)
+    row.pop("seed_hash")
+    if row["status"] != "claimed":
+        row["holder"] = row["expires"] = None
+    row["links"] = [
+        dict(r)
+        for r in db.execute(
+            """
+        SELECT CASE WHEN e.kind='related' THEN 'related'
+                    WHEN e.child=? THEN 'needs' ELSE 'unlocks' END AS kind,
+               f.id, f.status, f.question
+        FROM edges e JOIN frontier f ON f.id=CASE WHEN e.child=? THEN e.parent ELSE e.child END
+        WHERE e.child=? OR e.parent=? ORDER BY 1,2""",
+            (key,) * 4,
+        )
+    ]
+    row["history"] = [
+        dict(r)
+        for r in db.execute(
+            "SELECT seq,time_utc,author,kind,body,ref FROM notes WHERE question_id=? ORDER BY seq",
+            (key,),
+        )
+    ]
+    return row
+
+
+def transition(db, key, action, author, text=None, ref=None, lease=60):
+    """A lease coordinates cooperating investigators. It grants no new permissions."""
+    with writing(db):
+        row = item(db, key)
+        busy = row["status"] == "claimed"
+        if busy and row["holder"] != author:
+            raise ValueError(f"Claimed by {row['holder']}")
+        if action == "claim":
+            if row["status"] != "ready":
+                raise ValueError(f"Cannot claim a {row['status']} question")
+            if lease < 1:
+                raise ValueError("A claim needs a positive time limit")
+            db.execute(
+                "UPDATE questions SET holder=?, expires=unixepoch()+? WHERE id=?",
+                (author, lease * 60, key),
+            )
+            log(db, key, author, "claim", f"{lease} minutes")
+            return
+        if action == "release":
+            if not busy:
+                raise ValueError("No active claim to release")
+            db.execute("UPDATE questions SET holder=NULL,expires=NULL WHERE id=?", (key,))
+            log(db, key, author, action, "Released for another investigator")
+            return
+        if action == "reopen":
+            if row["state"] == "open":
+                raise ValueError("Already open")
+            # A changed premise invalidates the completion of dependent checks.
+            dependents = db.execute(
+                """
+                SELECT q.id, q.state FROM questions q JOIN dependencies d ON q.id=d.child
+                WHERE d.parent=? AND (q.state='resolved' OR q.holder IS NOT NULL)
+            """,
+                (key,),
+            ).fetchall()
+            for other, state in dependents:
+                db.execute(
+                    "UPDATE questions SET state='open', holder=NULL, expires=NULL WHERE id=?",
+                    (other,),
+                )
+                log(
+                    db,
+                    other,
+                    author,
+                    "reopened" if state == "resolved" else "release",
+                    f"Recheck after {key} reopened",
+                )
+            state, event = "open", "reopened"
+        elif action == "resolve" and row["status"] in ("ready", "claimed"):
+            state = event = "resolved"
+        elif action == "park" and row["state"] == "open":
+            state = event = "parked"
+        else:
+            raise ValueError(f"Cannot {action} a {row['status']} question")
+        db.execute(
+            "UPDATE questions SET state=?, holder=NULL, expires=NULL WHERE id=?", (state, key)
+        )
+        log(db, key, author, event, text, ref)

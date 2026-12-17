@@ -1,11 +1,15 @@
 # Run the offline checks after installing the locked environment.
 qa:
     uv sync --locked
-    uv run --locked ruff format --check data research
-    uv run --locked ruff check data research
+    uv run --locked ruff format --check data frontier research
+    uv run --locked ruff check data frontier research
     uv run --locked python -m pytest -q
     bash -n data/pubmed/sql
     shellcheck data/pubmed/sql
+
+# Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
+logic:
+    python3 research/early-warning/check.py
 
 # Try each investigation with its complete optimal decision tree.
 decisions:

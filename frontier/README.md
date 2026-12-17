@@ -1,0 +1,89 @@
+# A local research notebook
+
+[Browse the questions and results](questions.md) · [Read the first study](../research/early-warning/) · [See how to evaluate a research decision](../concepts/frontier.md)
+
+The notebook records the next observation worth getting, how to check it and which decisions depend on it. SQLite holds the questions and notes. DuckDB reads the literature only when asked. No model, service or cloud account is required to work on the questions.
+
+## Start a session
+
+Run from the repository root with Python 3.12–3.14 and SQLite 3.38 or newer.
+
+```bash
+python3 frontier init
+python3 frontier next
+python3 frontier next --kind collect --minutes 20
+python3 frontier show cca.reuse
+python3 frontier --json show links.audit
+```
+
+`init` creates `.local/questions.sqlite3` and imports the [public agenda](agenda.json). It preserves local notes and answers on repeat runs. To keep a separate investigation, pass `--db .local/other.sqlite3` **before** the command and repeat it for each invocation. Use `init --empty` to start from scratch in a fresh file.
+
+`next` shows open, unclaimed questions whose prerequisites have been answered. It sorts by editorial priority from 5 down to 1, then estimated time and ID. The minutes cover the next step only. This order is a judgment call. [Estimating the value of a question](../research/value-of-information/) requires a model of actions, evidence and cost.
+
+| Filter | Typical work |
+| --- | --- |
+| `--kind collect` | Find a source, record a denominator, or check a version. |
+| `--kind check` | Verify a claim, try a counterexample, or run an independent calculation. |
+| `--kind reason` | Choose a model or comparison, explain assumptions, or decide what the evidence warrants. |
+| `--track cca` | Limit the result to a topic. Other examples include `systems`, `supply` and `agents`. |
+
+Use `list` for the whole graph, `show ID` for the sources, neighbors and history, or `--json` before a command for a structured result. A program can ask for a short collection task, claim it, attach a source and release it for review. Neither the notebook nor the public agenda starts agents or makes decisions on the reader's behalf.
+
+## Record an investigation
+
+Here is a self-contained example for a fresh scratch file. The question concerns the [invented shipment model](../research/early-warning/).
+
+```bash
+(
+  set -eu
+  mkdir -p .local
+  scratch="$(mktemp -d .local/demo-XXXXXXXX)"
+  notebook() { python3 frontier --db "$scratch/questions.sqlite3" "$@"; }
+  notebook init --empty
+  notebook add shipment.clock "Does one more check change the first move?" \
+    --track supply --kind check --priority 4 --minutes 10 --by reader \
+    --reason "Decide whether to reserve time for a second check." \
+    --next-step "Compare the one- and two-question policies." \
+    --test "Reproduce the optimal action and expected gain for each budget."
+  notebook claim shipment.clock --lease 20 --by reader
+  python3 research/early-warning/routing.py
+  notebook note shipment.clock "The numbers depend on invented shipment costs." \
+    --kind note --by reader
+  notebook resolve shipment.clock "One check gives zero gain. Two start with linkage and gain 0.07738." \
+    --ref repo:research/early-warning/routing.py --by reader
+  notebook show shipment.clock
+)
+```
+
+- Add a prerequisite with `link CHILD needs PARENT --by NAME`. Prerequisites must form an acyclic graph. Use `related` for a connection without a dependency.
+- `claim` reserves an eligible question on this machine. The default lease is 60 minutes. `release` gives it back. Names coordinate cooperating readers and confer no access rights.
+- Notes can be `note`, `lead`, `supports` or `challenges`. All evidence roles and `resolve` require a reference. Prefer `pmid:39772829`, `arxiv:2601.06407`, `nct:NCT06690281`, `repo:path` or a stable source URL.
+- `park ID "reason" --by NAME` sets a question aside. `reopen ID "reason" --by NAME` reopens an answer or a parked question. Reopening a premise also reopens dependent answers and cancels claims downstream. The old answers stay in the history.
+
+## Look up evidence
+
+The optional search uses the locked DuckDB and PyArrow packages. Run `uv sync --locked` and prepare whichever inputs you need.
+
+| Input | Default location | Preparation |
+| --- | --- | --- |
+| arXiv titles and abstracts | `.local/arxiv/catalog-316/` | [Build the Parquet catalog](../data/arxiv/#build-a-local-catalog). |
+| PubMed topic screen | `.local/pubmed-screen.duckdb` | Run `uv run --locked python frontier index-screen "$OUT/cohort.jsonl.gz"` on the [four-topic extract](../research/evidence-frontier/#build-the-full-study). |
+| Full PubMed | Supply `--path "$PUBMED_ROOT/native/full.duckdb"` | Open a [native database](../data/pubmed/) read-only. |
+| Candidate publication pairs | `.local/publication-links.parquet` | [Build the DOI comparison](../data/arxiv/#look-for-related-pubmed-records) from both collections. |
+
+```bash
+uv run --locked python frontier search arxiv "value of information" --titles
+uv run --locked python frontier search pubmed ctDNA resection
+uv run --locked python frontier search pubmed ctDNA resection --unseen --limit 5
+uv run --locked python frontier matches pmid:31467326
+```
+
+Each search requires all literal phrases, ignoring case. More title matches rank first, then newer years and the record ID. The output identifies the snapshot. PubMed queries omit records marked as retractions, retracted publications, expressions of concern or published errata. Check corrections separately when verifying a claim. A topic screen has narrower coverage than the complete database.
+
+DuckDB joins results to the SQLite reference IDs in memory. `--unseen` excludes exact identifiers already cited anywhere in the notebook. A preprint and a journal record have different identifiers even when a DOI links them. `matches` retains all candidates, including ambiguous records and the snapshot versions. A shared DOI alone cannot establish independence.
+
+## Keep personal work separate
+
+The [schema](schema.sql) uses a local write-ahead log. Keep the database and its journal files on the same local filesystem. Use SQLite's backup facility for an active notebook. The files are ignored by Git and contain plain text. Do not enter secrets or identifiable clinical information.
+
+For a new public question, add a fresh ID to `agenda.json`, then run `python3 frontier/render.py > frontier/questions.md` and the tests. The page generator reads the public JSON in a disposable database. It never opens the local notebook. If an existing definition changes, `init` stops before importing anything. Review that difference in a new notebook or give the new question its own ID instead of overwriting an investigation.

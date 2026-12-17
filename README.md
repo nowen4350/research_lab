@@ -1,20 +1,31 @@
 # Research Lab
 
-Which piece of evidence would change a decision enough to justify the cost of getting it?
+**Can an agent predict which missing piece of evidence will most improve a decision, then show that it helped on cases it has never seen?**
 
-Start with a late shipment. If you have time for one check, call the supplier. With time for two, look at tracking first. In the [synthetic example](data/supply-chain/), a current scan rules out the need for a call in 60% of cases. More time for questions actually **lowers** expected spending.
+[Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
 
-This repository brings together experiments like that one, the data needed to run them, and a PubMed warehouse for finding questions worth investigating.
+The first [early warning study](research/early-warning/) asks what evidence would show that detecting a recurrence sooner helps someone with cholangiocarcinoma. Even deciding which papers to combine is difficult. A report mentions 53 participants from a smaller cohort. The study it cites is restricted to a cancer site with just 35 participants in the larger report. [Check the counts](research/early-warning/cohorts.md) and see what remains unresolved.
 
 | Area | What you can do |
 | --- | --- |
-| [Data](data/) | Build a [PubMed](data/pubmed/) warehouse with DuckDB and Parquet, or inspect a [shipment model](data/supply-chain/) small enough to check by hand. |
+| [Questions](frontier/) | Keep a graph of questions, sources and answers in SQLite. Search the literature with DuckDB and see which papers have already been checked. |
+| [Data](data/) | Build a [PubMed](data/pubmed/) warehouse, [search arXiv and link publications](data/arxiv/), or inspect a [shipment model](data/supply-chain/) small enough to check by hand. |
 | [Research](research/) | [Check a claim about two papers](research/agent-language/), explore [which paper to read next](research/evidence-frontier/), compare [decision policies](research/value-of-information/), [screen reported statistics](research/statistical-checks/), or [trace changes in reported methods](research/cholangiocarcinoma/). |
 | [Concepts](concepts/) | Work through the value of a second question, how to model uncertainty and cost, and [what a research language could verify](concepts/research-language.md). |
 
+## Choose a question
+
+From the repository root with Python 3.12–3.14, create a private notebook. These commands use the standard library.
+
+```bash
+python3 frontier init
+python3 frontier next --minutes 30
+python3 frontier show cca.reuse
+```
+
 ## Try a decision
 
-Run from the repository root with Python 3.12–3.14. The planner uses only the standard library.
+Start with a late shipment. If you have time for one check, call the supplier. With time for two, look at tracking first. In the [synthetic example](data/supply-chain/), a current scan rules out the need for a call in 60% of cases. More time for questions actually **lowers** expected spending.
 
 ```bash
 python3 research/value-of-information supply --trace
@@ -57,4 +68,4 @@ The repository includes code, documentation, synthetic examples, published aggre
 uv run --locked python -m pytest -q
 ```
 
-With `just` and ShellCheck installed, `just qa` also checks formatting, lint, and the SQL launcher. The tests use temporary databases and simulated cloud storage. They require no R2 account or PubMed download.
+With `just` and ShellCheck installed, `just qa` also checks formatting, lint, and the SQL launcher. The tests use temporary databases and simulated cloud storage. They require no R2 account or PubMed download. With [Lean and SWI-Prolog](research/early-warning/#reproduce-the-checks), `just logic` proves the count bounds and compares two independent enumerations.

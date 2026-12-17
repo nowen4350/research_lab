@@ -1,0 +1,597 @@
+[
+  {
+    "id": "lab.challenge",
+    "track": "lab",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Can an agent predict which missing observation will most improve a decision, then prove its value on cases it has never seen?",
+    "reason": "The long-term goal is to shorten the road from an early warning to a better outcome in cholangiocarcinoma. Start with decisions that can be scored without treating anyone.",
+    "next_step": "Freeze the choices, costs, deadlines and comparison policies for a literature review and a delivery decision. Commit predictions before opening the withheld evidence.",
+    "test": "On untouched cases, compare net value against stopping, keyword search and a fixed checklist at equal budgets. Report uncertainty, abstentions and errors separately by domain. Require independent review before claiming success.",
+    "needs": [
+      "cca.policy",
+      "supply.external",
+      "agents.cost"
+    ],
+    "related": [
+      "systems.origin",
+      "systems.delay",
+      "machines.hidden",
+      "forecasts.horizon"
+    ]
+  },
+  {
+    "id": "cca.population",
+    "track": "cca",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 20,
+    "question": "Who contributed to each estimate of how early recurrence was detected?",
+    "reason": "Starting the clock sooner can increase time measured since detection even when the outcome date stays the same.",
+    "next_step": "Read the Results and Table 1 of each report. Separate the overall cohort, the disease subtype, the people with recurrence and those contributing to each time estimate.",
+    "test": "Reconcile site counts with totals and label the endpoint, selection rule, time units and summary statistic. Leave missing denominators unknown.",
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "pmid:39772829",
+        "body": "Compare first positive imaging with confirmed recurrence in the Results."
+      },
+      {
+        "kind": "supports",
+        "ref": "pmid:43053293",
+        "body": "Distinguish the 48 enrolled, 26 relapses and 16 contributing to the lead time."
+      },
+      {
+        "kind": "supports",
+        "ref": "pmid:42583118",
+        "body": "Check the larger cohort and the timing subset separately."
+      }
+    ],
+    "answer": {
+      "body": "Yu reports an earlier signal for 11 of 16 before first positive imaging and 15 of 16 before confirmation. Only 36 of 56 participants had cholangiocarcinoma. Guo reports a median 34 days for 16 selected participants.",
+      "ref": "repo:research/early-warning/cohorts.md"
+    }
+  },
+  {
+    "id": "cca.reuse",
+    "track": "cca",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 20,
+    "question": "Can one cited cohort account for all 53 previously included patients in a larger report?",
+    "reason": "Counting the same people twice can make two studies seem more informative than they are.",
+    "next_step": "Compute the maximum possible overlap by tumor site for references 15 and 16, then enumerate assignments for 53 people.",
+    "test": "Verify that site classes are comparable and show which assignments are arithmetically possible under stable site labels. Leave identity unresolved.",
+    "needs": [
+      "cca.population"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "pmid:42583118",
+        "body": "The Results refer to 53 shared patients and cite reference 16. The Discussion mentions a subset in reference 15."
+      },
+      {
+        "kind": "challenges",
+        "ref": "pmid:39532185",
+        "body": "Reference 16 concerns extrahepatic disease, a category with only 35 members in the larger report."
+      },
+      {
+        "kind": "lead",
+        "ref": "pmid:39772829",
+        "body": "Reference 15 includes multiple sites. Its counts alone cannot prove how many people are shared."
+      }
+    ],
+    "answer": {
+      "body": "At most 35 patients can match reference 16 under the site assumptions. Reference 15 permits 20 allocations of 53 across the four sites. Treat the reports as potentially dependent.",
+      "ref": "repo:research/early-warning/cohorts.md"
+    }
+  },
+  {
+    "id": "cca.provenance",
+    "track": "cca",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 15,
+    "question": "Does the full text, supplement or a linked correction identify the source of the reported 53-person overlap unambiguously?",
+    "reason": "The first decision is whether two estimates may enter a review together. Checking one citation could be worth more than reading another abstract.",
+    "next_step": "Check the journal version, supplements and linked corrections for an explicit cohort cross-reference. Record the version, location and search date even if the search fails.",
+    "test": "Require a direct statement linking the count to a particular cohort and testing window before assigning that overlap. If unavailable, keep the count unassigned and model a range.",
+    "needs": [
+      "cca.reuse"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "pmid:42583118",
+        "body": "Start with the Results, Discussion and references 15 and 16."
+      },
+      {
+        "kind": "lead",
+        "ref": "arxiv:1304.8045",
+        "body": "A methodological lead on overlapping subjects. Check which assumptions survive in a different setting."
+      }
+    ],
+    "answer": {
+      "body": "The full text, supplements, PubMed and Crossref records checked on December 17, 2026 left the count unassigned. This is the result of a bounded search. Reopen if a correction supplies more detail.",
+      "ref": "repo:research/early-warning/cohorts.md"
+    }
+  },
+  {
+    "id": "cca.registry",
+    "track": "cca",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 25,
+    "question": "Which randomized records in a postoperative marker search actually compare acting on the signal with usual surveillance?",
+    "reason": "A trial can mention the test while randomizing a different decision.",
+    "next_step": "Freeze the registry query, inspect every randomized comparison and record the status and availability of posted results.",
+    "test": "Reconcile every randomized ID to a human-readable comparison. Separate a registry search from a journal search.",
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "nct:NCT06690281",
+        "body": "Relevant design, withdrawn with zero enrolled in this snapshot."
+      },
+      {
+        "kind": "challenges",
+        "ref": "nct:NCT06171321",
+        "body": "Marker groups differ in allocation and baseline risk."
+      },
+      {
+        "kind": "lead",
+        "ref": "nct:NCT05743959",
+        "body": "A prediction study can inform prognosis while leaving intervention benefit unanswered."
+      }
+    ],
+    "answer": {
+      "body": "The December 17, 2026 search returned 50 records. None of the eight randomized records had posted registry results. This screen leaves the action question open.",
+      "ref": "repo:research/early-warning/contrasts.md"
+    }
+  },
+  {
+    "id": "cca.reports",
+    "track": "cca",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 30,
+    "question": "What does an exact PubMed search for the eight randomized registration IDs add?",
+    "reason": "No posted results in one registry does not rule out a published report.",
+    "next_step": "Search the eight exact registration IDs in PubMed and the registry references. Record the query cutoff and examine whether each hit reports results, a protocol or a secondary analysis.",
+    "test": "Account for all eight IDs including zero-hit searches. Confirm each candidate's population, intervention, comparison, time origin and patient outcomes against the report.",
+    "needs": [
+      "cca.registry"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/early-warning/registry-results.json",
+        "body": "Frozen list of registration IDs and their metadata."
+      },
+      {
+        "kind": "lead",
+        "ref": "repo:research/evidence-frontier/README.md",
+        "body": "The registration retrieval experiment gives a baseline for missing reports."
+      },
+      {
+        "ref": "pmid:42386316",
+        "kind": "supports",
+        "body": "Published surgical trial results despite an empty registry results field."
+      }
+    ],
+    "answer": {
+      "body": "The December 17, 2026 PubMed search for all eight IDs returned two protocols and one surgical trial report, matching the three non-background registry references. None answers the surveillance policy question.",
+      "ref": "repo:research/early-warning/contrasts.md"
+    }
+  },
+  {
+    "id": "cca.policy",
+    "track": "cca",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 45,
+    "question": "What comparison would distinguish extra warning time from longer or better life after resection?",
+    "reason": "Evidence for a change in surveillance policy needs a comparable starting point and outcomes that matter to patients.",
+    "next_step": "Draft a review rubric covering eligibility, decision point, outcomes, follow-up, false alarms, harms and patients who never test positive. Apply it to the candidate reports.",
+    "test": "A second reader should identify the same policy comparison and distinguish a prognostic association from a treatment effect. If no study qualifies, specify the missing evidence.",
+    "needs": [
+      "cca.reports",
+      "cca.provenance",
+      "logic.bounds"
+    ],
+    "related": [
+      "systems.delay"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "pmid:15774793",
+        "body": "Use the trial design distinctions to test the comparison."
+      },
+      {
+        "kind": "lead",
+        "ref": "repo:research/early-warning/README.md",
+        "body": "Start with the common-clock example."
+      }
+    ]
+  },
+  {
+    "id": "logic.bounds",
+    "track": "logic",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 20,
+    "question": "Can aggregate outcomes and alert counts alone determine the direction of benefit?",
+    "reason": "Logical bounds expose assumptions before a prior distribution turns them into a confident prediction.",
+    "next_step": "Model the unobserved overlap in Prolog, derive sharp bounds and prove both directions in Lean.",
+    "test": "Compare every feasible integer with independent population enumeration. State which assumptions keep unalerted outcomes fixed.",
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/early-warning/warning.pl",
+        "body": "Constraint model of alternative outcomes and cohort overlap."
+      }
+    ],
+    "answer": {
+      "body": "For N units, S usual successes and M alerts the sharp bounds are −min(M,S) through min(M,N−S). The interval always contains zero. Both enumerations agree through ten units.",
+      "ref": "repo:research/early-warning/Warning.lean"
+    }
+  },
+  {
+    "id": "logic.spillover",
+    "track": "logic",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 35,
+    "question": "How much can a shared resource change the limits on the value of an alert?",
+    "reason": "Responding to one shipment can delay another. A shared queue breaks the assumption that all other outcomes stay fixed.",
+    "next_step": "Allow up to K unflagged deliveries to change. Compare the exact range with the case of rerouting through one shared vehicle.",
+    "test": "Recover the previous bound at K = 0. Find a concrete counterexample at K > 0 and prove or falsify the replacement bound for every small instance.",
+    "needs": [
+      "logic.bounds"
+    ],
+    "related": [
+      "supply.external"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "arxiv:2607.21191",
+        "body": "Compare a proof-rule representation in Prolog with separate search and verification."
+      }
+    ]
+  },
+  {
+    "id": "supply.transfer",
+    "track": "supply",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 25,
+    "question": "How sure must we be that a neighboring depot is informative before paying for its evidence?",
+    "reason": "Cheap observations can displace a more useful check when the model overstates transfer.",
+    "next_step": "Hold a decision policy fixed, change the relationship between depots and calculate the exact points where the optimal policy changes.",
+    "test": "Use integer weights for both environments and check the optimum inside every interval. Compare against stopping and the two-question policy.",
+    "needs": [
+      "logic.bounds"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/early-warning/routing.py",
+        "body": "Synthetic shipments with a shared or independent hidden regime."
+      }
+    ],
+    "answer": {
+      "body": "Seven payoff lines win somewhere. Under a false assumption of shared regimes, the three-check policy earns 0.04952 against 0.07738 for two checks in the invented example.",
+      "ref": "repo:research/early-warning/README.md"
+    }
+  },
+  {
+    "id": "supply.external",
+    "track": "supply",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 25,
+    "question": "Does an early observation improve a real delivery decision on a new route?",
+    "reason": "A test outside medicine can expose leakage, unrealistic timing and bad assumptions about transfer at lower stakes.",
+    "next_step": "Identify an openly reusable shipment or transit log with forecast times, actual events and a route split. Document which information was available at each decision.",
+    "test": "Freeze an untouched route and later month. Score alerting versus waiting with declared error costs, never credit a hypothetical reroute with an unobserved outcome. Report when causal value cannot be identified.",
+    "needs": [
+      "supply.transfer"
+    ]
+  },
+  {
+    "id": "links.coverage",
+    "track": "links",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 10,
+    "question": "How often do PubMed and arXiv point to the same DOI?",
+    "reason": "Reading both records as independent experiments could create spurious replication.",
+    "next_step": "Pin both versions. Normalize single DOI fields and keep every candidate pairing.",
+    "test": "Reconcile paper counts, unique shared keys, fan-out on both sides and total pairs. Verify an ambiguous example.",
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:data/arxiv/bridge.sql",
+        "body": "Exact comparison, no guessed title links."
+      }
+    ],
+    "answer": {
+      "body": "184,441 shared DOI strings produced 184,775 candidate pairs. Of the shared strings, 318 had multiple records on at least one side in these snapshots.",
+      "ref": "repo:data/arxiv/bridge-316.json"
+    }
+  },
+  {
+    "id": "links.audit",
+    "track": "links",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 15,
+    "question": "What does a shared DOI mean when two preprints point to one journal paper?",
+    "reason": "An automated merge may hide a change in design, a correction or two different contributions.",
+    "next_step": "Compare the two preprints and the publication below. Record the stated version relationship, data source and outcome for each one, then define a review sample across both directions of ambiguity.",
+    "test": "Require a source for each relationship. Separate the questions of publication identity and study independence. Allow unresolved cases.",
+    "needs": [
+      "links.coverage"
+    ],
+    "related": [
+      "cca.reuse"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "arxiv:1708.09427",
+        "body": "One candidate preprint."
+      },
+      {
+        "kind": "lead",
+        "ref": "arxiv:1711.05775",
+        "body": "Another candidate with the same DOI."
+      },
+      {
+        "kind": "lead",
+        "ref": "pmid:31467326",
+        "body": "Check the journal record and the study population."
+      }
+    ]
+  },
+  {
+    "id": "links.scope",
+    "track": "links",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 15,
+    "question": "How many apparent gaps between papers disappear in a wider search?",
+    "reason": "An empty result is a statement about the index and the query.",
+    "next_step": "Replay the selected pairs against the broader citation index and validate direct references separately.",
+    "test": "Deduplicate pairs across the two checks and preserve the unanswered cases.",
+    "answer": {
+      "body": "A wider search found earlier links for 66 of 352 selected pairs. The other 286 remain unresolved.",
+      "ref": "repo:research/agent-language/README.md"
+    }
+  },
+  {
+    "id": "agents.language",
+    "track": "agents",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 30,
+    "question": "Can an agent check a plain-English assertion about two cohorts before repeating it?",
+    "reason": "A research language should distinguish a reported fact, an assumption, a feasible relationship and a verified identity.",
+    "next_step": "Extend the citation checker with population, time window and claim type. Try negations, swapped denominators, ambiguous author names and missing premises.",
+    "test": "Hold out paraphrases and source pairs. Report false acceptances and abstentions. A feasible overlap must never be rewritten as proof of shared participants.",
+    "needs": [
+      "links.scope",
+      "cca.reuse"
+    ],
+    "related": [
+      "links.audit"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:concepts/research-language.md",
+        "body": "Start from the existing controlled English examples."
+      },
+      {
+        "kind": "lead",
+        "ref": "arxiv:2609.25421",
+        "body": "Compare how an agent-oriented scientific language expresses a check."
+      }
+    ]
+  },
+  {
+    "id": "agents.cost",
+    "track": "agents",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 35,
+    "question": "When should an inexpensive reader escalate a question to a stronger reviewer?",
+    "reason": "An extra review is worthwhile only if the expected decision improvement covers the cost and delay.",
+    "next_step": "Reserve a blinded set of sources. Compare a fixed checklist, a single reader, a cheaper first pass with escalation, and a full review. Include search and verification costs.",
+    "test": "Compare source-backed decisions at equal cost, net value at equal accuracy, and calibration of predicted gains. Have an independent reviewer score unsupported conclusions and unanswered questions.",
+    "needs": [
+      "agents.language",
+      "links.audit"
+    ],
+    "related": [
+      "supply.transfer",
+      "evidence.transfer"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "arxiv:2601.06407",
+        "body": "A framework for pricing questions between a person and an agent."
+      },
+      {
+        "kind": "lead",
+        "ref": "repo:research/agent-language/allocation.md",
+        "body": "A fixed verification budget with a held-out source selection."
+      }
+    ]
+  },
+  {
+    "id": "evidence.transfer",
+    "track": "evidence",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 45,
+    "question": "Can one disease inform a decision about another without importing misleading certainty?",
+    "reason": "Similar mechanisms or outcomes may justify learning across conditions. Confounding and repeated cohorts can make that transfer look stronger than it is.",
+    "next_step": "Choose one measurable outcome and a reason to expect exchangeability before seeing the held-out report. Compare independent, partial-pooling and robust mixture predictions.",
+    "test": "Leave out entire research groups and shared cohorts. Score predictive coverage, calibration and decision loss. Include an unrelated disease as a negative control and report when borrowing hurts.",
+    "needs": [
+      "cca.provenance",
+      "supply.transfer"
+    ],
+    "related": [
+      "systems.origin",
+      "cca.policy"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/evidence-frontier/methods.md",
+        "body": "Revisit the held-out study and its uncertainty."
+      },
+      {
+        "kind": "lead",
+        "ref": "arxiv:1304.8045",
+        "body": "Check the assumptions needed to model correlated reports."
+      }
+    ]
+  },
+  {
+    "id": "evidence.context",
+    "track": "evidence",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 25,
+    "question": "Which missing detail would make a radiologist's next paper more useful?",
+    "reason": "Relevance to a case and an improvement in the reader's decision are different outcomes.",
+    "next_step": "Start with the judged, non-identifying retrieval tasks. Hide one field, price the clarification and compare retrieving again with following a citation or reading the full report.",
+    "test": "Freeze the candidate set and cost budget. Report held-out relevance, missing judgments and reader agreement separately. Do not convert relevance scores into clinical benefit.",
+    "related": [
+      "agents.cost",
+      "evidence.transfer"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/evidence-frontier/protocol.md",
+        "body": "Use the published retrieval protocol as a baseline."
+      },
+      {
+        "kind": "lead",
+        "ref": "arxiv:2601.06407",
+        "body": "Compare asking for context with reading another source."
+      }
+    ]
+  },
+  {
+    "id": "systems.origin",
+    "track": "systems",
+    "kind": "collect",
+    "priority": 3,
+    "minutes": 25,
+    "question": "Could a blood measurement distinguish a distant tissue effect from a local response or a shared cause?",
+    "reason": "A signal in circulation can have more than one source. Even a good predictor can leave its direction of influence unknown.",
+    "next_step": "Draw three candidate causal graphs with the same observed association. List which aggregate measurements the published studies actually report.",
+    "test": "For each pair of graphs, state an observable difference or construct two models that agree on the observations. Distinguish a distant tissue hypothesis from evidence for it.",
+    "related": [
+      "cca.registry",
+      "machines.hidden"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "pmid:42735774",
+        "body": "Measurement and interpretation of circulating mitochondrial DNA."
+      },
+      {
+        "kind": "lead",
+        "ref": "nct:NCT06653127",
+        "body": "An observational registration about a circulating marker. Check what it can say about origin."
+      }
+    ]
+  },
+  {
+    "id": "systems.delay",
+    "track": "systems",
+    "kind": "check",
+    "priority": 3,
+    "minutes": 30,
+    "question": "How can we tell a twenty-year influence from a short-lived warning sign of disease?",
+    "reason": "Confounding, changes in medical attention and an undetected illness can all alter an association over time.",
+    "next_step": "Extract eligibility, exposure date, comparison group, lag intervals, follow-up and competing events from a long-term observational report. Sketch a stock-and-flow model alongside a causal graph.",
+    "test": "Show which lags the data support. Compare predictions after excluding early follow-up, and flag any twenty-year extrapolation beyond observed support.",
+    "related": [
+      "systems.origin"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "pmid:22240785",
+        "body": "Check how the analysis separates gallstone history, surgery and time since exposure."
+      }
+    ]
+  },
+  {
+    "id": "machines.hidden",
+    "track": "machines",
+    "kind": "reason",
+    "priority": 2,
+    "minutes": 35,
+    "question": "Which properties of a molecular machine could be recovered from a coarse record of motion?",
+    "reason": "Hidden states complicate the interpretation of systems at every scale. A small stochastic model makes the ambiguity testable.",
+    "next_step": "Use an abstract finite-state example from the literature. Hide one state and compare two models that produce the same visible transitions.",
+    "test": "Find a statistic that distinguishes the two on held-out simulated traces or prove observational equivalence under the stated measurement rule. Keep physical feasibility separate from model identifiability.",
+    "related": [
+      "logic.bounds"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "arxiv:2511.10337",
+        "body": "A theoretical starting point for hidden dynamics and coarse observations."
+      },
+      {
+        "kind": "lead",
+        "ref": "https://www.nobelprize.org/uploads/2018/06/popular-chemistryprize2016-1.pdf",
+        "body": "Background on what molecular machines have demonstrated."
+      }
+    ]
+  },
+  {
+    "id": "forecasts.horizon",
+    "track": "forecasts",
+    "kind": "reason",
+    "priority": 3,
+    "minutes": 40,
+    "question": "What could we forecast about the medical evidence frontier in 5, 10, 15 and 20 years?",
+    "reason": "A forecast of publication volume can say little about the likelihood that a decision will be resolved.",
+    "next_step": "Define an observable milestone, such as a public comparative report answering a prespecified question. Freeze a historical set of open questions and use only versions available at that date.",
+    "test": "Compare calibration and Brier score with a constant-rate baseline across historical cutoffs. Report censored cases separately. Keep estimates of publication activity separate from predictions of cures.",
+    "needs": [
+      "links.scope"
+    ],
+    "related": [
+      "cca.reports"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/evidence-frontier/README.md",
+        "body": "The earlier constant-rate forecast beat linear extrapolation at all four horizons."
+      },
+      {
+        "kind": "lead",
+        "ref": "repo:data/arxiv/README.md",
+        "body": "Current metadata can contain later revisions. Do not use it as a frozen past corpus."
+      }
+    ]
+  }
+]

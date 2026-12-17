@@ -1,7 +1,10 @@
 # Research
 
+[Open questions and results](../frontier/questions.md) · [How we would evaluate an investigation](../concepts/frontier.md)
+
 | Question | Experiment | Inputs |
 | --- | --- | --- |
+| When does an earlier warning help? | [Early warning](early-warning/) compares clinical endpoints, checks cohort overlap in Lean and Prolog, and prices a second observation in an invented logistics example. | Published aggregate counts, ClinicalTrials.gov, PubMed, simulated shipments |
 | Can an agent check a claim that two papers are connected? | [A language for research agents](agent-language/) replays searches from two dates and tests which claims survive a wider search. | PubMed, Crossref, synthetic examples |
 | Which paper, case detail or full-text passage is worth reading next? | [Evidence frontier](evidence-frontier/) compares search strategies, trial relationships, Bayesian borrowing and forecasts. | PubMed, ClinicalTrials.gov, NIST Precision Medicine, Evidence Inference 2.0 |
 | When should an investigator pay to learn more? | [Value of information](value-of-information/) compares exact, greedy, and learned policies. | Three synthetic investigations, including [supply chain](../data/supply-chain/) |
