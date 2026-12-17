@@ -168,3 +168,21 @@ def test_custom_case_can_use_fractional_payoffs_and_stop_at_a_tie(tmp_path):
     p = Problem.load(case_path)
     assert action_values(p)(State(1)) == dict.fromkeys(["a", "b", "q"], F(1, 5))
     assert evaluate(p, 1, planner(p)).questions == 0
+
+
+def test_record_availability_changes_the_optimal_lookup():
+    from missing import example
+
+    reversals = []
+    for percent in range(101):
+        c = F(percent, 100)
+        kept = action_values(example(percent, collapse=False))(State(1))
+        folded = action_values(example(percent, collapse=True))(State(1))
+        assert kept["review"] == folded["review"] == 67
+        assert kept["record"] == 60 + 30 * c - 2
+        assert folded["record"] == max(60, 40 + 50 * c) - 2
+        if kept["record"] > 67 > folded["record"]:
+            reversals.append(percent)
+    assert reversals == list(range(31, 58))
+    assert planner(example(50, collapse=False))(State(1)) == "record"
+    assert planner(example(50, collapse=True))(State(1)) == "review"

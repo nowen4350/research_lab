@@ -1,8 +1,8 @@
 # Run the offline checks after installing the locked environment.
 qa:
     uv sync --locked
-    uv run --locked ruff format --check data frontier research
-    uv run --locked ruff check --no-cache data frontier research
+    uv run --locked ruff format --check data frontier papers research
+    uv run --locked ruff check --no-cache data frontier papers research
     uv run --locked python -m pytest -q
     bash -n data/pubmed/sql
     shellcheck data/pubmed/sql

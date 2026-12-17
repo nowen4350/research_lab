@@ -62,7 +62,9 @@ Here is a self-contained example for a fresh scratch file. The question concerns
 
 ## Look up evidence
 
-The optional search uses the locked DuckDB and PyArrow packages. Run `uv sync --locked` and prepare whichever inputs you need.
+For discovery across the installed collections, start with [paper search](../papers/). The notebook command below adds local question history and supports `--unseen`. Its default PubMed input is a four-topic screen. Pass a full native file explicitly when using that command to check coverage.
+
+Run `uv sync --locked` and prepare whichever inputs you need.
 
 | Input | Default location | Preparation |
 | --- | --- | --- |

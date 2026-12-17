@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paper search · Research Lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./papers.css" />
+    <script defer src="./papers.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.9" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></symbol>
+        <symbol id="i-return" viewBox="0 0 24 24"><path d="M19 5v10H4m5-5-5 5 5 5" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="13" rx="2" />
+          <path d="M15 5V3H3v13h2" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" /></symbol>
+        <symbol id="i-compare" viewBox="0 0 24 24">
+          <circle cx="6" cy="6" r="3" />
+          <circle cx="18" cy="6" r="3" />
+          <circle cx="12" cy="18" r="3" />
+          <path d="m8 9 3 6m5-6-3 6" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6m0-10v.8" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M12 20c-3-2-6-3-10-3V4c4 0 7 1 10 3 3-2 6-3 10-3v13c-4 0-7 1-10 3V7" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <path fill="#11675d" d="M3 7 19 3v33L3 40zm20-4 16 4v33l-16-4z" />
+          <path d="m8 27 6-9 13 5 7-11" stroke="#f8f8f2" stroke-width="1.9" fill="none" />
+          <g fill="#fff">
+            <circle cx="8" cy="27" r="2.6" />
+            <circle cx="14" cy="18" r="2.6" />
+            <circle cx="27" cy="23" r="2.6" />
+            <circle cx="34" cy="12" r="2.6" />
+          </g>
+        </svg>
+        <div>Research Lab<span>Paper search</span></div>
+      </div>
+      <form id="search" role="search">
+        <div class="field">
+          <svg class="icon"><use href="#i-search" /></svg>
+          <input
+            id="q"
+            type="search"
+            aria-label="Search local papers"
+            placeholder="Words, quoted phrases, PMID or arXiv ID"
+            maxlength="300"
+            autocomplete="off"
+            required
+          />
+          <label class="select"
+            ><select id="scope" aria-label="Fields to search">
+              <option value="title">Titles</option>
+              <option value="abstract">Titles + abstracts</option>
+              <option value="body">arXiv full text</option></select
+            ><svg class="icon"><use href="#i-chevron" /></svg
+          ></label>
+        </div>
+        <button class="solid" type="submit">
+          Search<svg class="icon"><use href="#i-return" /></svg>
+        </button>
+      </form>
+      <button id="library" title="Local coverage and search help">
+        <span class="dot"></span> <span id="library-label">Local library</span
+        ><svg class="icon"><use href="#i-info" /></svg>
+      </button>
+    </header>
+    <main>
+      <aside>
+        <div class="section-head">
+          <h2>Filters</h2>
+          <button id="reset" class="text-link">Reset</button>
+        </div>
+        <section>
+          <h3>Collection</h3>
+          <div id="collections">
+            <label
+              ><input type="radio" value="both" name="source" checked />All records<small
+                id="all-count"
+              ></small
+            ></label>
+            <label
+              ><input type="radio" value="pubmed" name="source" />PubMed<small id="pub-count"></small
+            ></label>
+            <label
+              ><input type="radio" value="arxiv" name="source" />arXiv<small id="arc-count"></small
+            ></label>
+          </div>
+          <label id="available-line"
+            ><input type="checkbox" id="available" />Local arXiv text only</label
+          >
+        </section>
+        <section>
+          <h3>Year</h3>
+          <div id="chart"></div>
+          <div id="chart-caption" class="small"></div>
+          <form id="years">
+            <label
+              ><span>From</span
+              ><input
+                id="after"
+                type="number"
+                min="1000"
+                max="9999"
+                placeholder="Any"
+                aria-label="From year"
+            /></label>
+            <label
+              ><span>Through</span
+              ><input
+                id="before"
+                type="number"
+                min="1000"
+                max="9999"
+                placeholder="Any"
+                aria-label="Through year"
+            /></label>
+            <button class="border square" aria-label="Apply years" title="Apply year range">
+              <svg class="icon"><use href="#i-arrow" /></svg>
+            </button>
+          </form>
+        </section>
+        <section id="examples"><h3>Try a search</h3></section>
+        <div id="sidebar-end">
+          <button id="tips">
+            <svg class="icon"><use href="#i-info" /></svg>Search tips &amp; coverage
+          </button>
+        </div>
+      </aside>
+      <section id="results" aria-label="Search results">
+        <div class="results-head">
+          <div class="section-head">
+            <h2 id="total" aria-live="polite">Searching…</h2>
+            <label class="select sort"
+              ><select id="order" aria-label="Sort records">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="cited">Most cited</option></select
+              ><svg class="icon"><use href="#i-chevron" /></svg
+            ></label>
+          </div>
+          <div id="summary"></div>
+        </div>
+        <div id="records" tabindex="0"></div>
+        <div id="pages">
+          <button id="compare" class="border">
+            <svg class="icon"><use href="#i-compare" /></svg>Compare<span id="n-compare">0</span>
+          </button>
+          <span id="range"></span>
+          <button id="prev" class="square border" aria-label="Previous page">
+            <svg class="icon"><use href="#i-back" /></svg>
+          </button>
+          <button id="next" class="square border" aria-label="Next page">
+            <svg class="icon"><use href="#i-arrow" /></svg>
+          </button>
+        </div>
+      </section>
+      <article id="reader" tabindex="0" aria-label="Paper reader"></article>
+    </main>
+    <dialog id="modal">
+      <div class="section-head">
+        <h2 id="modal-title"></h2>
+        <button id="close" class="square border" aria-label="Close">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

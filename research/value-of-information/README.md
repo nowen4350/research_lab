@@ -94,6 +94,23 @@ The report costs 0.20 after a positive note, which occurs 10% of the time. The e
 
 For literature retrieval the analogous question is whether a second paper adds independent evidence or reuses the same cohort. The one-source scores cannot answer that.
 
+## Experiment 3 · Can missing data change the next question?
+
+Our [paper search](../../papers/) turned up [HPOQuest](https://arxiv.org/abs/2609.18431), a preprint on sequential questions for rare disease diagnosis. Its benchmark simulator answers negatively when neither a finding nor a more specific descendant appears in the recorded positive findings. This suggested a separate question about the value of retaining an explicit unknown answer. The example below uses invented numbers and makes no estimate of that system's performance.
+
+Suppose a reviewer must decide whether a report supports a claim. The prior probability is 60%. A correct call earns 100 points. A record lookup costs 2 points and is 90% accurate when recorded. A second, independent review always gives an answer, is 70% accurate and costs 3. With one lookup available, which one should we buy?
+
+Run `python3 missing.py` here. At 50% coverage the record is missing independently of the truth half the time. Out of 100 weighted cases, 27 real positives and 18 real negatives are correctly labeled. Among the 50 unknowns, following the prior gets another 30 right.
+
+| Treatment of missing entries | Record, net | Review, net | Best first lookup |
+| --- | ---: | ---: | --- |
+| Preserve unknown | 27 + 18 + 30 − 2 = 73 | 67 | Record |
+| Encode as a negative | 27 + 18 + 20 − 2 = 63 | 67 | Review |
+
+For recorded fraction $c$, preserving unknown gives $60 + 30c - 2$. Folding blanks into negatives gives $\max(60, 40 + 50c) - 2$ since the reviewer can still ignore an unhelpful lookup. The two representations strictly prefer different questions for $0.30 < c < 0.58$. The [test](test_voi.py) checks both expressions against exact enumeration at all 101 integer percentages.
+
+The next test on real retrieval tasks should distinguish a documented negative from a field that was never collected. Recording itself can depend on the condition. Hold out entire studies, vary the missingness process and compare decision value at an equal review budget.
+
 ## Extend the topic
 
 Copy a case JSON file and pass its path instead of a built-in name. `costs` gives each question a nonnegative price. Each row in `worlds` needs a positive integer `weight`, a string answer to every question, and numeric `utility` for every terminal decision. Weights normalize automatically. Repeated sources, conflicting evidence and missing answers can share a row. Give unavailable evidence its own answer such as `unavailable`. Every question is single-use. A policy can see only observed answers and the remaining budget.

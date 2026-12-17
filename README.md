@@ -2,12 +2,15 @@
 
 **Can an agent predict which missing piece of evidence will most improve a decision, then show that it helped on cases it has never seen?**
 
-[Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
+[Search local papers](papers/) · [Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
+
+Start literature discovery in the [local paper browser and command line](papers/). Check the snapshot and open the source record before relying on a hit. Use live sources to fill a coverage gap, verify current or consequential claims, or follow an explicit request for web research.
 
 The first [early warning study](research/early-warning/) asks what evidence would show that detecting a recurrence sooner helps someone with cholangiocarcinoma. Even deciding which papers to combine is difficult. A report mentions 53 participants from a smaller cohort. The study it cites is restricted to a cancer site with just 35 participants in the larger report. [Check the counts](research/early-warning/cohorts.md) and see what remains unresolved.
 
 | Area | What you can do |
 | --- | --- |
+| [Papers](papers/) | Search PubMed and arXiv together. Read an abstract, find a passage in local Markdown or compare recorded references. |
 | [Questions](frontier/) | Keep a graph of questions, sources and answers in SQLite. Search the literature with DuckDB and see which papers have already been checked. |
 | [Data](data/) | Build a [PubMed](data/pubmed/) warehouse, [link arXiv and journal records](data/arxiv/), [rank preprints and read selected papers](data/arxiv/markdown.md), or inspect a [shipment model](data/supply-chain/) small enough to check by hand. |
 | [Research](research/) | [Check a claim about two papers](research/agent-language/), explore [which paper to read next](research/evidence-frontier/), compare [decision policies](research/value-of-information/), [screen reported statistics](research/statistical-checks/), or [trace changes in reported methods](research/cholangiocarcinoma/). |
