@@ -158,3 +158,31 @@ def test_no_expiration_no_overwrite_manifest_last(catalog):
     bucket.data[next(iter(bucket.data))] = b"different", {}
     with pytest.raises(ValueError, match="differs"):
         publish(store, files, 1)
+
+
+def test_ambiguous_publication_links_remain_distinct(tmp_path):
+    import duckdb
+    from bridge import pairs, summarize
+
+    with duckdb.connect() as db:
+        db.execute("""
+            CREATE TABLE snapshot AS SELECT 'demo' AS id;
+            CREATE TABLE articles(pmid BIGINT, doi VARCHAR);
+            INSERT INTO articles VALUES (1,' 10.1234/foo '), (2,'10.1234/bar'),
+                (3,'10.1234/bar'), (4,NULL), (5,'10.1234/x 10.1234/y');
+            CREATE TABLE preprints(arxiv_id VARCHAR, doi VARCHAR);
+            INSERT INTO preprints VALUES ('a','10.1234/FOO'), ('b','10.1234/foo'),
+                ('c','10.1234/bar'),('d','10.1234/x 10.1234/y'), ('e','10.1234/extra')
+        """)
+        result = summarize(db)
+        assert result["shared_dois"] == 2
+        assert result["one_to_one"] == 0
+        assert result["multiple_preprints"] == result["multiple_pubmed"] == 1
+        assert result["candidate_pairs"] == 4
+        assert result["usable_arxiv_rows"] == 4
+        result["arxiv_version"] = 1
+        file = tmp_path / "links.parquet"
+        with file.open("xb") as out:
+            pairs(db, result, out)
+        data = db.read_parquet(str(file))
+        assert data.filter("article='pmid:1'").count("*").fetchall() == [(2,)]

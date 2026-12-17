@@ -56,3 +56,18 @@ uv run --locked python data/arxiv/arxiv_r2.py .local/arxiv --verify
 ```
 
 The remote prefix is `arxiv/v1/kaggle-316/`. Publication checks expiry rules, creates missing objects conditionally and verifies length, single-part ETag and SHA-256 metadata. It writes `manifest.json` last and reads it back. A reader should only open files named by that manifest. Verification never uploads. Keep credentials out of notebooks, command arguments and Git.
+
+## Look for related PubMed records
+
+A preprint can point to a journal publication also indexed in PubMed. The [join](bridge.sql) lowercases and trims the DOI fields, keeps single DOI-shaped values and matches them exactly. It does no title matching. The output is a list of candidates for review.
+
+The [full comparison](bridge-316.json) used 41,559,710 PubMed records and release 316 of the arXiv metadata. It found 184,441 shared DOI strings. Of those, 184,123 linked one record on each side, 302 linked multiple preprints and 16 linked multiple PubMed records. This gives 184,775 possible record pairs. A one-to-one match does not establish that the papers use independent data. Two preprints, [1708.09427](https://arxiv.org/abs/1708.09427) and [1711.05775](https://arxiv.org/abs/1711.05775), both point to [one journal article](https://pubmed.ncbi.nlm.nih.gov/31467326/).
+
+With a [full PubMed file](../pubmed/) and the catalog available on the same machine, run from the repository root. The query uses a read-only connection and temporary tables, with disk spill disabled. Omit `--check` on other snapshots. The optional `--pairs` creates a new private file containing identifiers and source versions.
+
+```bash
+uv run --locked python data/arxiv/bridge.py "$PUBMED_ROOT/native/full.duckdb" \
+  .local/arxiv/catalog-316 --check --pairs .local/publication-links.parquet
+python3 frontier init
+uv run --locked python frontier matches pmid:31467326
+```
