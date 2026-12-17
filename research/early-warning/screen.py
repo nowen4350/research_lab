@@ -50,10 +50,15 @@ def screen(data):
         allocation = design.get("designInfo", {}).get("allocation", "UNSPECIFIED")
         counts[design["studyType"] + "_" + allocation] += 1
         if allocation == "RANDOMIZED":
+            citations = p.get("referencesModule", {}).get("references", [])
             randomized[key] = {
                 "status": p["statusModule"]["overallStatus"],
                 "registry_results": s["hasResults"],
                 "arms": len(p.get("armsInterventionsModule", {}).get("armGroups", [])),
+                "background_references": sum(r["type"] == "BACKGROUND" for r in citations),
+                "other_references": sorted(
+                    [r["type"], r.get("pmid", "")] for r in citations if r["type"] != "BACKGROUND"
+                ),
             }
     if not randomized:
         raise ValueError("No randomized study designs to examine")

@@ -40,3 +40,7 @@ The same number can measure different things. In these postoperative circulating
 Yu and Malla include several cancer types. Only 36 of 56 and 109 of 167, respectively, had CCA. Guo includes only CCA, with 26 relapses in total. The median for 16 does not describe all 26. A later paper's discussion calls Yu's 3.7 months a median. We keep the original report's label, average.
 
 The studies differ in population, sampling and imaging schedules, inclusion in the calculation, time endpoint and summary statistic. These numbers cannot tell us how many months someone gained by acting sooner. The [registry comparison](contrasts.md) looks for evidence on that separate decision.
+
+## Source check
+
+On December 17, 2026, we compared the [full article, supplement and bibliography](https://pmc.ncbi.nlm.nih.gov/articles/PMC13459594/#appsec1), [PubMed record](https://pubmed.ncbi.nlm.nih.gov/42583118/) and [Crossref entry](https://api.crossref.org/works/10.1016/j.esmogo.2026.100344). Crossref's bibliography also places Yu at 15 and Yoo at 16. The supplementary figures give clinical timelines and sites of recurrence. We found no explicit assignment resolving the discrepancy there, no linked correction in the PubMed record and no update link in the Crossref record. A correction might exist elsewhere. Keep the overlap unassigned.

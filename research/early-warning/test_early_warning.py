@@ -85,6 +85,11 @@ def test_registry_screen_counts_and_review_coverage():
     assert len(reference["randomized"]) == 8
     assert all(f"[{i}]" in reviewed for i in reference["randomized"])
     assert not any(r["registry_results"] for r in reference["randomized"].values())
+    records = reference["randomized"].values()
+    assert sum(r["background_references"] for r in records) == 9
+    linked = [pair for r in records for pair in r["other_references"]]
+    assert len(linked) == 3
+    assert all(kind == "DERIVED" and f"/{pmid}/" in reviewed for kind, pmid in linked)
     fixture = {
         "query": screen.QUERY,
         "fields": screen.DETAIL,
@@ -104,6 +109,12 @@ def test_registry_screen_counts_and_review_coverage():
         },
     }
     assert screen.screen(fixture)["records"] == 1
+    fixture["studies"]["abc"]["protocolSection"]["referencesModule"] = {
+        "references": [{"type": "BACKGROUND"}, {"type": "DERIVED", "pmid": "456"}]
+    }
+    rec = screen.screen(fixture)["randomized"]["abc"]
+    assert rec["background_references"] == 1
+    assert rec["other_references"] == [["DERIVED", "456"]]
     with pytest.raises(ValueError, match="empty"):
         screen.screen({**fixture, "studies": {}})
     with pytest.raises(ValueError, match="Mismatched"):

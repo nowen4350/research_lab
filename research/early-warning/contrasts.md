@@ -24,3 +24,15 @@ Out of 50 records, 22 were observational and 28 interventional. Eight listed ran
 - [NCT06653127](https://clinicaltrials.gov/study/NCT06653127) is observational and examines circulating tumor mitochondrial DNA as a marker. An association with recurrence would leave tissue of origin and cause unresolved.
 
 The trial screen is a way to find protocols for review. It does not cover every registry, every language, unpublished data or all journal reports. It does not establish the absence of a useful intervention. The key missing comparison in this screen is a result for **acting on the new warning**, measured against a comparable policy from a common time origin.
+
+## What a separate PubMed search found
+
+On December 17, 2026, an [exact search for the eight identifiers in all fields](https://pubmed.ncbi.nlm.nih.gov/?term=%22NCT04400357%22%5BAll%20Fields%5D%20OR%20%22NCT05564403%22%5BAll%20Fields%5D%20OR%20%22NCT06058663%22%5BAll%20Fields%5D%20OR%20%22NCT06607276%22%5BAll%20Fields%5D%20OR%20%22NCT06690281%22%5BAll%20Fields%5D%20OR%20%22NCT06730009%22%5BAll%20Fields%5D%20OR%20%22NCT07282912%22%5BAll%20Fields%5D%20OR%20%22NCT07745296%22%5BAll%20Fields%5D) returned **three papers across two trials**. For each hit we checked the registration ID and the comparison in the abstract. The registry independently listed these same three PMIDs as derived references, plus nine references labeled background for NCT04400357. The two indexes can use information from one another.
+
+| Trial | PubMed evidence | Does it answer the policy question? |
+| --- | --- | --- |
+| NCT04400357 | PORTAL [protocol](https://pubmed.ncbi.nlm.nih.gov/34961558/) and [randomized trial report](https://pubmed.ncbi.nlm.nih.gov/42386316/) | The report measured recovery after robotic versus open surgery for pancreatic and periampullary tumors. A different decision. |
+| NCT06607276 | ACHIEVE [protocol](https://pubmed.ncbi.nlm.nih.gov/40738506/) | The proposed comparison concerns adjuvant treatment after resection. The marker is exploratory. |
+| Other six IDs in the table above | No exact PubMed match in this query | Papers omitting the registration ID or outside the index can be missed. |
+
+The PORTAL result illustrates why we keep “posted on the registry” and “published in a journal” separate. This check covered indexed records and their abstracts. A broader search could use trial names, investigators and intervention terms.
