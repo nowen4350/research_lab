@@ -13,13 +13,14 @@ import context_value
 import corpus
 import duckdb
 import extract
-import frontier
 import link_check
 import pytest
 import registry
 import replay
 import retrieval
 from recovery import cues
+
+import frontier
 
 HERE = Path(__file__).parent
 

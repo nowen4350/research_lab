@@ -6,10 +6,11 @@ from math import exp, log, sqrt
 from statistics import NormalDist, mean
 
 import borrowing
-import frontier
 import full_text
 import pytest
 from decision import study_value
+
+import frontier
 
 
 def test_sample_value_matches_quantile_integration():
