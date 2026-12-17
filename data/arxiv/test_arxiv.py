@@ -231,3 +231,33 @@ def test_ambiguous_publication_links_remain_distinct(tmp_path):
             pairs(db, result, out)
         data = db.read_parquet(str(file))
         assert data.filter("article='pmid:1'").count("*").fetchall() == [(2,)]
+
+
+def test_title_signals_and_full_pair_coverage():
+    import duckdb
+    from bridge import summarize, title_counts, title_signal
+
+    assert title_signal("Ａ weighted study.", "a WEIGHTED study") == "same_tokens"
+    assert title_signal("café economics", "Cafe\u0301 health") == "some_shared"
+    assert title_signal("A B", "C D") == "too_few_tokens"
+    assert title_signal(None, "Long missing title") == "too_few_tokens"
+    assert title_signal("Graph methods", "Animal locomotion") == "disjoint"
+    with duckdb.connect() as db:
+        db.execute("""
+            CREATE TABLE snapshot AS SELECT 'demo' AS id;
+            CREATE TABLE articles(pmid BIGINT, doi VARCHAR, title VARCHAR);
+            INSERT INTO articles VALUES (1,'10.1010/a','ALPHA bravo'),
+                (2,'10.1010/b','Long title'), (3,'10.1010/b','Unrelated notice');
+            CREATE TABLE preprints(arxiv_id VARCHAR, doi VARCHAR, title VARCHAR);
+            INSERT INTO preprints VALUES ('p','10.1010/a','Alpha, bravo.'),
+                ('q','10.1010/b','Longer title');
+        """)
+        totals = summarize(db)
+        assert title_counts(db, totals["candidate_pairs"]) == {
+            "one_to_one": {"same_tokens": 1},
+            "ambiguous": {"some_shared": 1, "disjoint": 1},
+        }
+        with pytest.raises(ValueError, match="coverage"):
+            title_counts(db, 4)
+        with pytest.raises(ValueError, match="No pairs"):
+            title_counts(db, 0)

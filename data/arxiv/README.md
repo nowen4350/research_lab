@@ -76,11 +76,13 @@ A preprint can point to a journal publication also indexed in PubMed. The [join]
 
 The [full comparison](bridge-316.json) used 41,559,710 PubMed records and release 316 of the arXiv metadata. It found 184,441 shared DOI strings. Of those, 184,123 linked one record on each side, 302 linked multiple preprints and 16 linked multiple PubMed records. This gives 184,775 possible record pairs. A one-to-one match does not establish that the papers use independent data. Two preprints, [1708.09427](https://arxiv.org/abs/1708.09427) and [1711.05775](https://arxiv.org/abs/1711.05775), both point to [one journal article](https://pubmed.ncbi.nlm.nih.gov/31467326/).
 
-With a [full PubMed file](../pubmed/) and the catalog available on the same machine, run from the repository root. The query uses a read-only connection and temporary tables, with disk spill disabled. Omit `--check` on other snapshots. The optional `--pairs` creates a new private file containing identifiers and source versions.
+The [title comparison](review.md) found 385 pairs with enough words to compare but no longer word in common. Even the one-to-one matches include unrelated titles. Keep links, versions and publication status available for review.
+
+With a [full PubMed file](../pubmed/) and the catalog available on the same machine, run from the repository root. The query uses a read-only connection and temporary tables, with disk spill disabled. Omit `--check` on other snapshots. The optional `--pairs` creates a new private file containing identifiers and source versions. Omit `--titles` to skip reading article titles.
 
 ```bash
 uv run --locked python data/arxiv/bridge.py "$PUBMED_ROOT/native/full.duckdb" \
-  .local/arxiv/catalog-316 --check --pairs .local/publication-links.parquet
+  .local/arxiv/catalog-316 --check --titles --pairs .local/publication-links.parquet
 python3 frontier init
 uv run --locked python frontier matches pmid:31467326
 ```

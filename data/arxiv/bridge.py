@@ -2,6 +2,9 @@
 
 import argparse
 import json
+import re
+import unicodedata
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import duckdb
@@ -9,6 +12,7 @@ import pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
 SQL = (HERE / "bridge.sql").read_text()
+WORD = re.compile(r"[^\W_]+")
 
 
 def summarize(db):
@@ -47,11 +51,43 @@ def pairs(db, result, out):
     pq.write_table(table, out, compression="zstd")
 
 
+def title_signal(a, b):
+    """Screen for records worth reading. No signal authorizes a merge."""
+    left, right = (WORD.findall(unicodedata.normalize("NFKC", t or "").casefold()) for t in (a, b))
+    if left and left == right:
+        return "same_tokens"
+    x, y = ({w for w in terms if len(w) >= 4} for terms in (left, right))
+    if min(len(x), len(y)) < 2:
+        return "too_few_tokens"
+    return "some_shared" if x & y else "disjoint"
+
+
+def title_counts(db, expected):
+    """Check titles on the same records and reconcile every candidate pair."""
+    if expected < 1:
+        raise ValueError("No pairs to review")
+    counts = defaultdict(Counter)
+    rows = db.execute("""
+        SELECT c.arxiv_n = 1 AND c.pubmed_n = 1, p.title, a.title
+        FROM candidates c
+        JOIN preprints p USING (arxiv_id)
+        JOIN articles a USING (pmid)
+    """)
+    while batch := rows.fetchmany(4096):
+        for single, preprint, article in batch:
+            group = "one_to_one" if single else "ambiguous"
+            counts[group][title_signal(preprint, article)] += 1
+    if sum(g.total() for g in counts.values()) != expected:
+        raise ValueError("Title coverage differs from the pair count")
+    return {group: dict(c) for group, c in counts.items()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path)
     parser.add_argument("catalog", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--titles", action="store_true", help="also compare paired titles")
     parser.add_argument("--pairs", type=Path, help="save candidate links privately as Parquet")
     args = parser.parse_args()
     config = {"threads": 2, "temp_directory": "", "memory_limit": "4GiB"}
@@ -71,6 +107,11 @@ def main():
             raise ValueError("Paper count differs from manifest")
         if args.check and result != json.loads((HERE / "bridge-316.json").read_bytes()):
             raise ValueError("Counts differ from reference")
+        if args.titles:
+            titles = title_counts(db, result["candidate_pairs"])
+            if args.check and titles != json.loads((HERE / "titles-316.json").read_bytes()):
+                raise ValueError("Title signals differ from reference")
+            result["title_signals"] = titles
         if args.pairs:
             with args.pairs.open("xb") as out:
                 pairs(db, result, out)
