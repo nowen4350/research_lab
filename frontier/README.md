@@ -16,7 +16,7 @@ python3 frontier show cca.reuse
 python3 frontier --json show links.audit
 ```
 
-`init` creates `.local/questions.sqlite3` and imports the [public agenda](agenda.json). It preserves local notes and answers on repeat runs. To keep a separate investigation, pass `--db .local/other.sqlite3` **before** the command and repeat it for each invocation. Use `init --empty` to start from scratch in a fresh file.
+`init` creates `.local/questions.sqlite3` and imports the [public agenda](agenda.json) and [reviewed paper graphs](graphs/). It preserves local notes and answers on repeat runs. To keep a separate investigation, pass `--db .local/other.sqlite3` **before** the command and repeat it for each invocation. Use `init --empty` to create or upgrade the tables without importing public records.
 
 `next` shows open, unclaimed questions whose prerequisites have been answered. It sorts by editorial priority from 5 down to 1, then estimated time and ID. The minutes cover the next step only. This order is a judgment call. [Estimating the value of a question](../research/value-of-information/) requires a model of actions, evidence and cost.
 
@@ -60,6 +60,44 @@ Here is a self-contained example for a fresh scratch file. The question concerns
 - Notes can be `note`, `lead`, `supports` or `challenges`. All evidence roles and `resolve` require a reference. Prefer `pmid:39772829`, `arxiv:2601.06407`, `nct:NCT06690281`, `repo:path` or a stable source URL.
 - `park ID "reason" --by NAME` sets a question aside. `reopen ID "reason" --by NAME` reopens an answer or a parked question. Reopening a premise also reopens dependent answers and cancels claims downstream. The old answers stay in the history.
 
+## Connect papers
+
+The [example graph](graphs/evidence.context.json) connects seven papers with ten links. Ask which papers point to [Raphael et al.](https://pubmed.ncbi.nlm.nih.gov/24261372/) and why.
+
+```bash
+python3 frontier init
+python3 frontier graph evidence.context --target pmid:24261372
+```
+
+Two papers cite it. A third link records our choice of a first read for a [published case](https://pubmed.ncbi.nlm.nih.gov/39330010/). We chose it retrospectively because the study distinguishes spread from a second cancer, benign disease and unresolved results. We knew the case outcome. This is a reading judgment. The study cannot tell us whether reading it would have changed care.
+
+With the [local library](../papers/) installed, save only the direct citations among the selected papers. Use `--json show pmid:…` in place of `--json overlap …` for all recorded outgoing citations of one paper. Missing references are inconclusive.
+
+```bash
+python -m papers --json overlap pmid:39330010 pmid:24261372 pmid:19843719 \
+  pmid:33097964 pmid:21257895 pmid:30666287 pmid:33883210 |
+  python3 frontier cite evidence.context
+```
+
+Add your own observation and export a review copy. The link goes from the paper under review to the one you would open next.
+
+```bash
+python3 frontier relate evidence.context pmid:24261372 lead pmid:19843719 \
+  "Compare how the two studies count inconclusive results." --at "Abstract, Results" --by reader
+python3 frontier --json graph evidence.context --source pmid:24261372 > .local/review.json
+python3 frontier import-graph .local/review.json
+```
+
+| Relation | Meaning of the target | Provenance |
+| --- | --- | --- |
+| `cites` | A reference listed by the source paper | PubMed snapshot, from `references` or `cites_selected` |
+| `first_read`, `lead` | The first paper to read, or another candidate | Author, location in the target and reason |
+| `supported_by`, `challenged_by` | Evidence for or against a claim in the source | Author, location and the specific claim being assessed |
+
+The [SQLite table](paper-links.sql) keys each link by question, source, relation and target. Each source can have one first read per question. The [JSON Schema](paper-links.schema.json) defines the portable fields. Import also checks IDs, duplicates and self-links. Repeating the same graph adds nothing. A conflict rolls back that file. Import checks structure, so verify citation provenance against the named snapshot before relying on an unfamiliar file.
+
+Filter with `--source`, `--target` or `--relation`. Export includes only the selected links, without notebook history. Review the free text before copying a file to `frontier/graphs/`. Use a public question ID from `agenda.json` there. Keep private investigations under `.local/`.
+
 ## Look up evidence
 
 For discovery across the installed collections, start with [paper search](../papers/). The notebook command below adds local question history and supports `--unseen`. Its default PubMed input is a four-topic screen. Pass a full native file explicitly when using that command to check coverage.
@@ -86,7 +124,7 @@ Search requires all supplied phrases, ignoring case. More title matches rank fir
 
 For arXiv, `--available` requires a nonempty Markdown extraction. `--cited` requires a citation match and orders results by the number of works citing the preprint in the July 2026 Crossref data. You can omit the phrases with `--cited`. Global ranks stay fixed when filtering. Records missing citation counts remain discoverable without that flag. Both filters work locally. Use [the reader](../data/arxiv/markdown.md#read-one-paper) to fetch a paper.
 
-DuckDB joins results to the SQLite reference IDs in memory. `--unseen` excludes exact identifiers already cited anywhere in the notebook. A preprint and a journal record have different identifiers even when a DOI links them. `matches` retains all candidates, including ambiguous records and the snapshot versions. A shared DOI alone cannot establish independence.
+DuckDB joins results to the SQLite reference IDs in memory. `--unseen` excludes exact identifiers mentioned in notes or at either end of a paper link. A preprint and a journal record have different identifiers even when a DOI links them. `matches` retains all candidates, including ambiguous records and the snapshot versions. A shared DOI alone cannot establish independence.
 
 To search inside the papers themselves, use the [offline Markdown search](../data/arxiv/markdown.md#search-the-markdown-offline). It can search one division or year and reuse the matching IDs for later queries.
 

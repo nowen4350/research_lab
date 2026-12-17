@@ -41,6 +41,7 @@ Run `python -m papers --json search …` for the normalized query, terms, snapsh
 - A hit identifies a record. Check the claim against its source. Follow the [research notebook](../frontier/#look-up-evidence) to record the specific claim, its population and the observation that would change your mind.
 - PubMed discovery suppresses records tagged as a retracted publication, retraction notice, expression of concern or published erratum. Direct lookups include warnings. The local snapshot may lag a new correction.
 - Only recorded outgoing PubMed identifiers are available. `overlap` compares 2–20 PMIDs, removes repeated IDs within each list and reports the number shared by at least two papers. It shows up to 100 shared sources with the citing IDs. An empty list is inconclusive. Shared references alone cannot tell you whether two reports used the same participants.
+- To [save a directed citation graph](../frontier/#connect-papers), pipe `--json overlap` or `--json show` into `python3 frontier cite QUESTION`. Record your own interpretation with `frontier relate`.
 - Supplied DOI links suggest related preprint and journal records. Keep them separate until verified. Preprints, reports and independent studies are different counting units.
 - PubMed here holds records and abstracts. The [arXiv body collection](../data/arxiv/markdown.md) is a subject subset. Extraction can lose text or mathematical formatting. The first body query scans compressed data and may take minutes. The mirror caches matching IDs for reuse across pages, date filters and sort orders.
 

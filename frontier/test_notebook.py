@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 import duckdb
+import graph
 import ledger as book
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -146,6 +147,15 @@ def test_duckdb_join_keeps_scope_and_drops_withdrawals(tmp_path):
         unseen = search(db, "pubmed", ["paper"], path=dbfile, unseen=True)
         assert [r["ref"] for r in unseen["hits"]] == ["pmid:12"]
         assert not search(db, "pubmed", ["paper' or true --"], path=dbfile)["hits"]
+        graph.load(
+            db,
+            graph.citations(
+                "demo", {"ref": "pmid:11", "references": ["pmid:12"], "snapshot": "fixture"}
+            ),
+        )
+        hits = search(db, "pubmed", ["paper"], path=dbfile)["hits"]
+        assert [r["mentioned_in"] for r in hits] == [["demo"], ["demo"]]
+        assert search(db, "pubmed", ["paper"], path=dbfile, unseen=True)["hits"] == []
 
 
 def test_arxiv_query(tmp_path):

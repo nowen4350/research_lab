@@ -13,4 +13,6 @@
 
 The literature searches produce candidates. The planner needs an explicit model of the possible answers, their costs, and what a decision is worth. [Connecting those steps](../concepts/evidence-selection.md) is an open research question.
 
+Default to a compact research record. Start with the [local paper search](../papers/), record [directed paper links](../frontier/#connect-papers) in SQLite and export reviewed JSON for Git. Build a screen only when requested. Keep patient details and raw text private.
+
 For a new study, record the question, the data version or synthetic assumptions, a command that reproduces the analysis, and how you would check the result. Put shared inputs under [data](../data/) and reusable reasoning under [concepts](../concepts/).

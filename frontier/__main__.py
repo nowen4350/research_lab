@@ -4,8 +4,10 @@ import argparse
 import json
 import os
 import sqlite3
+import sys
 from pathlib import Path
 
+import graph
 import ledger as book
 
 
@@ -26,6 +28,24 @@ def arguments():
         p.add_argument("--limit", type=int, default=5 if name == "next" else None)
     commands.add_parser("show", help="include prerequisites, links and full history").add_argument(
         "id"
+    )
+    view = commands.add_parser("graph", help="list directed paper links or export with --json")
+    view.add_argument("id", help="question ID")
+    view.add_argument("--source", help="outgoing links from this paper")
+    view.add_argument("--target", help="incoming links to this paper")
+    view.add_argument("--relation", choices=["cites", *graph.READINGS])
+    cite = commands.add_parser("cite", help="read papers --json show or overlap on stdin")
+    cite.add_argument("id", help="question ID")
+    relate = commands.add_parser("relate", help="record a researcher's interpretation")
+    relate.add_argument("id", help="question ID")
+    relate.add_argument("source")
+    relate.add_argument("relation", choices=graph.READINGS)
+    relate.add_argument("target")
+    relate.add_argument("reason")
+    relate.add_argument("--at", required=True, help="supporting location in the target")
+    relate.add_argument("--by", required=True)
+    commands.add_parser("import-graph", help="load a reviewed paper graph").add_argument(
+        "file", type=Path
     )
     match = commands.add_parser("matches", help="inspect candidate preprint and journal links")
     match.add_argument("ref", help="arxiv:ID, pmid:ID or a DOI")
@@ -86,15 +106,37 @@ def run(args):
     with book.connect(args.db, create=name == "init") as db:
         if name == "init":
             added = 0
+            links = 0
             if not args.empty:
                 entries = json.loads((book.HERE / "agenda.json").read_text())
                 added = book.seed(db, entries)
+                for path in sorted((book.HERE / "graphs").glob("*.json")):
+                    links += graph.load(db, graph.parse(path.read_bytes()))["added"]
             return {
                 "database": str(args.db),
                 "added": added,
+                "links_added": links,
                 "ready": len(book.queue(db)),
                 "total": len(book.queue(db, ready=False)),
             }
+        if name in ("graph", "cite", "relate", "import-graph"):
+            if not db.execute("PRAGMA table_info(paper_links)").fetchone():
+                raise ValueError("Run init --empty to add paper links to this notebook")
+            if name == "graph":
+                return graph.select(db, args.id, args.source, args.target, args.relation)
+            if name == "import-graph":
+                return graph.load(db, graph.parse(args.file.read_bytes()))
+            if name == "cite":
+                return graph.load(db, graph.citations(args.id, graph.parse(sys.stdin.read())))
+            edge = dict(
+                source=args.source,
+                relation=args.relation,
+                target=args.target,
+                reason=args.reason,
+                locator=args.at,
+                author=args.by,
+            )
+            return graph.load(db, dict(version=1, question=args.id, links=[edge]))
         if name in ("next", "list"):
             return book.queue(
                 db,
@@ -155,6 +197,15 @@ def print_result(data):
             print(f"  {row['next_step']}\n")
         if not data:
             print("No questions match these filters.")
+    elif "version" in data and "links" in data:
+        for edge in data["links"]:
+            print(edge["source"], edge["relation"], edge["target"])
+            if "reason" in edge:
+                print(f"  {edge['reason']} ({edge['locator']}, {edge['author']})")
+            else:
+                print(" ", edge["snapshot"])
+        if not data["links"]:
+            print("No matching paper links.")
     elif "hits" in data:
         scope = "titles" if data["titles_only"] else "titles and abstracts"
         print(data["snapshot"], "·", scope, "·", len(data["hits"]), "shown")
@@ -196,7 +247,9 @@ def main():
     except (OSError, ValueError, sqlite3.Error) as exc:
         parser.error(str(exc))
     if args.json:
-        print(json.dumps(result, ensure_ascii=False))
+        if args.command == "graph" and not result["links"]:
+            parser.error("No matching paper links to export")
+        print(json.dumps(result, ensure_ascii=False, indent=2 if args.command == "graph" else None))
     else:
         print_result(result)
 

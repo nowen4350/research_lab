@@ -42,6 +42,8 @@ def connect(path, *, create=False):
                 raise ValueError("This file is not a supported Research Lab notebook")
             db.executescript((HERE / "schema.sql").read_text())
         db.execute("PRAGMA journal_mode=WAL")
+        if create:
+            db.executescript((HERE / "paper-links.sql").read_text())
         yield db
     finally:
         db.close()

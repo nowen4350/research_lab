@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research Lab paper links",
+  "description": "A directed graph for one notebook question. A source, relation and target identify a link. A source has at most one first read in this question.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "question", "links"],
+  "properties": {
+    "version": {"const": 1},
+    "question": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+    "links": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"oneOf": [{"$ref": "#/$defs/citation"}, {"$ref": "#/$defs/reading"}]}
+    }
+  },
+  "$defs": {
+    "pmid": {"type": "string", "pattern": "^pmid:[1-9][0-9]{0,12}$"},
+    "paper": {
+      "anyOf": [
+        {"$ref": "#/$defs/pmid"},
+        {"type": "string", "pattern": "^arxiv:([0-9]{4}[.][0-9]{4,5}|[A-Za-z][A-Za-z0-9.-]*/[0-9]{7})$"}
+      ]
+    },
+    "line": {"type": "string", "pattern": "^[^\\s](?:[^\\r\\n]*[^\\s])?$"},
+    "citation": {
+      "description": "The local PubMed snapshot lists target in the references of source.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "relation", "target", "snapshot"],
+      "properties": {
+        "source": {"$ref": "#/$defs/pmid"},
+        "relation": {"const": "cites"},
+        "target": {"$ref": "#/$defs/pmid"},
+        "snapshot": {"$ref": "#/$defs/line"}
+      }
+    },
+    "reading": {
+      "description": "A researcher's interpretation, with a location in the target and a reason for following the link.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "relation", "target", "author", "locator", "reason"],
+      "properties": {
+        "source": {"$ref": "#/$defs/paper"},
+        "relation": {"enum": ["first_read", "lead", "supported_by", "challenged_by"]},
+        "target": {"$ref": "#/$defs/paper"},
+        "author": {"$ref": "#/$defs/line"},
+        "locator": {"$ref": "#/$defs/line"},
+        "reason": {"$ref": "#/$defs/line"}
+      }
+    }
+  }
+}

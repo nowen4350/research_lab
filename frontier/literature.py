@@ -148,9 +148,12 @@ def search(
     if (not terms and not cited) or any(not t.strip() for t in terms) or limit < 1:
         raise ValueError("Use nonempty phrases or --cited and a positive result limit")
     terms = list(dict.fromkeys(t.strip().lower() for t in terms))
-    refs = notebook.execute(
-        "SELECT DISTINCT ref,question_id FROM notes WHERE ref IS NOT NULL"
-    ).fetchall()
+    sql = "SELECT DISTINCT ref,question_id FROM notes WHERE ref IS NOT NULL"
+    if notebook.execute("PRAGMA table_info(paper_links)").fetchone():
+        sql += """
+            UNION SELECT source,question_id FROM paper_links
+            UNION SELECT target,question_id FROM paper_links"""
+    refs = notebook.execute(sql).fetchall()
     mentions = pa.table(
         {
             "ref": pa.array([r[0] for r in refs], type=pa.string()),
