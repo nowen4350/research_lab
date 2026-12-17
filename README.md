@@ -9,8 +9,8 @@ This repository brings together experiments like that one, the data needed to ru
 | Area | What you can do |
 | --- | --- |
 | [Data](data/) | Build a [PubMed](data/pubmed/) warehouse with DuckDB and Parquet, or inspect a [shipment model](data/supply-chain/) small enough to check by hand. |
-| [Research](research/) | Explore [which paper to read next](research/evidence-frontier/), compare [decision policies](research/value-of-information/), [screen reported statistics](research/statistical-checks/), or [trace how statistical methods are reported in a literature sample](research/cholangiocarcinoma/). |
-| [Concepts](concepts/) | Work through the value of a second question and how to model uncertainty, cost, and limits on what can be done next. |
+| [Research](research/) | [Check a claim about two papers](research/agent-language/), explore [which paper to read next](research/evidence-frontier/), compare [decision policies](research/value-of-information/), [screen reported statistics](research/statistical-checks/), or [trace changes in reported methods](research/cholangiocarcinoma/). |
+| [Concepts](concepts/) | Work through the value of a second question, how to model uncertainty and cost, and [what a research language could verify](concepts/research-language.md). |
 
 ## Try a decision
 
@@ -27,6 +27,16 @@ python3 research/value-of-information supply --trace
 | 2 | Check tracking | 0.90 | 3.10 |
 
 Try `python3 research/value-of-information rounding --trace` for a case where either observation alone is worthless. The [experiment](research/value-of-information/) compares exact planning with one-step lookahead and tabular Q-learning.
+
+## Try a research program
+
+Run a [seven-sentence search](research/agent-language/biliary.plan) on invented records and check a citation against the source. Changing 2022 to 2023 makes the check fail.
+
+```bash
+python3 research/agent-language demo --claim 'In biliary, paper 201 cited both 11 and 12 in 2022.'
+```
+
+The [PubMed experiment](research/agent-language/) asks how often two papers that seem unconnected in a narrow search already have a link in a wider one.
 
 ## Try the PubMed pipeline
 

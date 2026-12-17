@@ -2,6 +2,7 @@
 
 | Question | Experiment | Inputs |
 | --- | --- | --- |
+| Can an agent check a claim that two papers are connected? | [A language for research agents](agent-language/) replays searches from two dates and tests which claims survive a wider search. | PubMed, Crossref, synthetic examples |
 | Which paper, case detail or full-text passage is worth reading next? | [Evidence frontier](evidence-frontier/) compares search strategies, trial relationships, Bayesian borrowing and forecasts. | PubMed, ClinicalTrials.gov, NIST Precision Medicine, Evidence Inference 2.0 |
 | When should an investigator pay to learn more? | [Value of information](value-of-information/) compares exact, greedy, and learned policies. | Three synthetic investigations, including [supply chain](../data/supply-chain/) |
 | Which results deserve a closer read? | [Statistical checks](statistical-checks/) looks for adjacent estimates, intervals, and p-values to verify. | Local [PubMed](../data/pubmed/) database |
