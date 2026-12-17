@@ -86,6 +86,8 @@ For arXiv, `--available` requires a nonempty Markdown extraction. `--cited` requ
 
 DuckDB joins results to the SQLite reference IDs in memory. `--unseen` excludes exact identifiers already cited anywhere in the notebook. A preprint and a journal record have different identifiers even when a DOI links them. `matches` retains all candidates, including ambiguous records and the snapshot versions. A shared DOI alone cannot establish independence.
 
+To search inside the papers themselves, use the [offline Markdown search](../data/arxiv/markdown.md#search-the-markdown-offline). It can search one division or year and reuse the matching IDs for later queries.
+
 ## Keep personal work separate
 
 The [schema](schema.sql) uses a local write-ahead log. Keep the database and its journal files on the same local filesystem. Use SQLite's backup facility for an active notebook. The files are ignored by Git and contain plain text. Do not enter secrets or identifiable clinical information.

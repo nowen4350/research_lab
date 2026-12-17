@@ -12,6 +12,7 @@ from urllib.parse import quote
 import pyarrow.parquet as pq
 from botocore.exceptions import BotoCoreError, ClientError
 from text_archive import DEFAULT, HERE, INDEX, PREFIX, checked_locator, hashes
+from text_mirror import plan
 
 
 class ObjectReader(io.RawIOBase):
@@ -72,6 +73,27 @@ def locate(folder, paper_id):
     return row, manifest["parts"][row["part"]]
 
 
+def extract(source, row):
+    with pq.ParquetFile(source, pre_buffer=False, page_checksum_verification=True) as f:
+        group = f.read_row_group(row["row_group"], columns=["arxiv_id", "text"], use_threads=False)
+        i = row["row_index"]
+        if group["arxiv_id"][i].as_py() != row["arxiv_id"]:
+            raise ValueError("ID does not match the requested paper")
+        text = group["text"][i].as_py()
+        if not text or len(text.encode()) != row["text_bytes"]:
+            raise ValueError("Missing or incomplete Markdown")
+        return text
+
+
+def read_local(folder, row, info):
+    """Use only an already downloaded file, with no implicit cloud fallback."""
+    part = row["part"]
+    path = plan(folder, {part: info})[part]
+    if not path.is_file():
+        raise ValueError(f"Missing compressed file {part}")
+    return extract(path, row), {"requests": 0, "bytes_fetched": 0}
+
+
 def read_text(store, row, info):
     with ObjectReader(store, row["part"], info["bytes"], info["md5"]) as source:
         # For tiny parts the footer request would overlap much of the data.
@@ -81,14 +103,7 @@ def read_text(store, row, info):
             if hashes(data)["sha256"] != info["sha256"]:
                 raise ValueError("Checksum mismatch for the Markdown part")
             stream = io.BytesIO(data)
-        f = pq.ParquetFile(stream, pre_buffer=False, page_checksum_verification=True)
-        group = f.read_row_group(row["row_group"], columns=["arxiv_id", "text"], use_threads=False)
-        i = row["row_index"]
-        if group["arxiv_id"][i].as_py() != row["arxiv_id"]:
-            raise ValueError("ID does not match the requested paper")
-        text = group["text"][i].as_py()
-        if not text or len(text.encode()) != row["text_bytes"]:
-            raise ValueError("Missing or incomplete Markdown")
+        text = extract(stream, row)
         return text, {"requests": source.requests, "bytes_fetched": source.bytes_read}
 
 
@@ -121,6 +136,7 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--folder", type=Path, default=DEFAULT)
+    parser.add_argument("--offline", action="store_true", help="never fetch a missing part from R2")
     parser.add_argument("id", help="arXiv identifier without version suffix")
     output = parser.add_mutually_exclusive_group()
     output.add_argument(
@@ -136,6 +152,8 @@ def main():
         parser.error(str(exc))
 
     def fetch():
+        if args.offline or (args.folder / "papers" / row["part"]).exists():
+            return read_local(args.folder, row, info)
         sys.path.insert(0, str(HERE.parent / "pubmed"))
         from warehouse.storage import R2, safe_error
 

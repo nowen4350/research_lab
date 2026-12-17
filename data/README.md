@@ -3,7 +3,7 @@
 | Source | Included here | How to use it |
 | --- | --- | --- |
 | [PubMed](pubmed/) | A Python importer, DuckDB views, local materializations, optional R2 support, and a synthetic XML example | Run the offline demo or fetch a sample directly from NLM. |
-| [arXiv](arxiv/) | Metadata conversion, citation counts, manifests and tools for a private Markdown archive | Search titles and abstracts locally with DuckDB. [Read a selected paper](arxiv/markdown.md) from R2. |
+| [arXiv](arxiv/) | Metadata conversion, citation counts, manifests and tools for a private Markdown archive | Search titles and abstracts, [read one paper](arxiv/markdown.md#read-one-paper) or [search the compressed collection offline](arxiv/markdown.md#search-the-markdown-offline). |
 | [Supply chain](supply-chain/) | Three weighted shipment scenarios and the costs of two checks | Replay the scenarios with the [decision planner](../research/value-of-information/). |
 
 Keep downloaded records and generated databases under `.local/` at the repository root or on a separate volume. Track the source, schema, recipe, and a small reproducible example here. Link each analysis that uses the data from [research](../research/).

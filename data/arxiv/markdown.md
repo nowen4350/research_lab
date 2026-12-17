@@ -1,6 +1,6 @@
 # Find and read arXiv papers
 
-Search titles and abstracts on a local machine. DuckDB can show which matches have a Markdown copy in private object storage. Opening one paper retrieves its row group, and an optional cache keeps just the papers you read.
+Search titles and abstracts on a local machine. For occasional reads, fetch one paper's row group from private object storage. For repeated [full-text searches](#search-the-markdown-offline), download the compressed Parquet files once and let DuckDB decompress batches in memory.
 
 ## What the collection covers
 
@@ -42,7 +42,8 @@ python frontier init
 
 Keep the catalog, the locator and the citation file alongside `.local/arxiv/reading.duckdb`. The database stores the ranked counts and refers to the local Parquet files by absolute path. Build once per location. Run `--check` on an existing file. The [aggregate reference](ranking-316.json) records the three snapshots' overlap.
 
-## Search offline
+<a id="search-offline"></a>
+## Search titles and abstracts
 
 ```bash
 uv run --locked python frontier search arxiv --cited --limit 5
@@ -84,16 +85,72 @@ FROM '.local/publication-links.parquet'
 JOIN readable ON preprint = 'arxiv:' || arxiv_id;
 ```
 
+## Search the Markdown offline
+
+The optional [local mirror](text_mirror.py) adds 29.73 GB (27.69 GiB) for all 869 compressed files. The DuckDB views refer to those exact files. Searching never writes out the 108.78 GB of expanded text. A new phrase across the entire collection can still read nearly 30 GB from disk.
+
+Use a private local directory. Run `text_archive.py --verify` once to get the locator and manifest from the R2 copy. Skip that step if you already [prepared a reader](#prepare-a-reader). Run the following from the repository root.
+
+```bash
+umask 077
+uv run --locked python data/arxiv/text_mirror.py
+uv run --locked python data/arxiv/text_mirror.py --download --mib-per-second 12
+uv run --locked python data/arxiv/text_search.py --build
+```
+
+The first command reports missing files and bytes without contacting R2. The second reads R2 at a configurable target rate, verifies each compressed file against the pinned SHA-256 and makes it visible only on success. Repeat it after an interruption to reuse verified files. A conflicting file stops the transfer. For a full checksum audit without network access, run `text_mirror.py --check`. That reads every compressed file locally.
+
+The optional `--build` step creates `.local/arxiv/markdown-64afbfa92b18/fulltext.duckdb` once. It checks IDs and word counts against the locator. The `papers` and `locations` views refer to absolute paths. Open the database read-only for ad hoc SQL. Moving the mirror requires building the views again at the new location.
+
+Use [the search command](text_search.py) for repeatable literal searches. It runs offline and can work before the entire download finishes if every file in the requested selection is present.
+
+```bash
+uv run --locked python data/arxiv/text_search.py "value of information" --division q-bio --year 2005
+uv run --locked python data/arxiv/text_search.py "value of information" --limit 5
+uv run --locked python data/arxiv/text_search.py "value of information" --cited --limit 5
+```
+
+Search requires every supplied phrase in the same paper's Markdown and ignores case. It treats punctuation literally. `--division` selects the primary archive and `--year` the first submission year. A phrase can appear in references, and differences in OCR or line breaks can hide a match.
+
+The result includes the selection size, total matches, example papers and a path to a small Parquet file of matching identifiers. `--limit 0` returns only the summary and path. Repeat searches reuse the IDs even if the example limit or ordering changes. `--no-cache` disables reading and saving these results. The cache key includes the release, engine version, phrases, division and year.
+
+By default the newest examples come first. `--cited` uses [the local citation file](#prepare-a-reader) and shows only examples with a recorded count. The overall count and ID file still cover every match. For example, the following query joins an ID file to the local `reading.duckdb` catalog. Supply the path printed as `ids`.
+
+```sql
+SELECT arxiv_id, title, citation_count
+FROM papers SEMI JOIN read_parquet('path-to-matching-ids.parquet') USING (arxiv_id)
+ORDER BY citation_count DESC NULLS LAST, arxiv_id LIMIT 10;
+```
+
+### Compare the two searches
+
+On the 1,730,536 papers with text, the literal phrase “value of information” matched 254 catalog records by title or abstract and 2,863 Markdown documents. The overlap was 248. Searching both sources found 2,869 distinct IDs. These are candidate mentions. A reference list alone can trigger a match.
+
+To reproduce the comparison in `reading.duckdb`, use the ID file from the whole-collection query above. `readable` restricts the metadata side to the same papers.
+
+```sql
+WITH checked AS (
+    SELECT regexp_matches(r.title, 'value of information', 'il')
+             OR regexp_matches(r.abstract, 'value of information', 'il') AS metadata_match,
+           m.arxiv_id IS NOT NULL AS text_match
+    FROM readable r LEFT JOIN read_parquet('path-to-matching-ids.parquet') m USING (arxiv_id)
+)
+SELECT countif(metadata_match AND text_match) AS both,
+       countif(metadata_match AND NOT text_match) AS metadata_only,
+       countif(text_match AND NOT metadata_match) AS text_only
+FROM checked;
+```
+
 ## Read one paper
 
-The first command checks the local locator and prints the row's position and length. The second uses R2 on the first read. The script prints the absolute file path, request count and bytes transferred. Repeating the second command verifies the local file's identity, size and hash without network access.
+The first command checks the local locator and prints the row's position and length. The second checks the individual cache, then the local compressed file, then R2 if needed. Add `--offline` to forbid a cloud fetch. The script prints the absolute file path, request count and bytes transferred. Repeating the second command verifies the local paper's identity, size and hash without network access.
 
 ```bash
 uv run --locked python data/arxiv/text_reader.py arxiv:1207.1394
 uv run --locked python data/arxiv/text_reader.py arxiv:1207.1394 --cache
 ```
 
-For an explicit new file, use `--out .local/example.md` in place of `--cache`. Old identifiers such as `math/0312511` work too. Omit the version suffix. The reader asks for the footer and the ID and text columns of a single row group. For parts up to 1 MiB it reads and hashes the whole object in one request. A row group can contain hundreds of papers. The transfer can be much larger than the paper.
+For an explicit new file, use `--out .local/example.md` in place of `--cache`. Old identifiers such as `math/0312511` work too. Omit the version suffix. The reader asks for the footer and the ID and text columns of a single row group. For remote parts up to 1 MiB it reads and hashes the whole object in one request. A row group can contain hundreds of papers. The transfer can be much larger than the paper.
 
 ## Create a private copy
 

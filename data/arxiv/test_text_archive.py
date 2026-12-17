@@ -3,7 +3,9 @@
 import hashlib
 import io
 import json
+import sys
 from dataclasses import replace
+from types import SimpleNamespace
 
 import duckdb
 import pyarrow as pa
@@ -11,10 +13,13 @@ import pyarrow.parquet as pq
 import pytest
 import ranking
 import text_archive as archive
+import text_mirror as mirror
+import text_reader as reader
+import text_search as search
 import text_source as source
 import text_store as storage
 from botocore.exceptions import ClientError
-from text_reader import ObjectReader, cached_text, locate, read_text
+from text_reader import ObjectReader, cached_text, locate, read_local, read_text
 from warehouse.storage import R2
 
 
@@ -24,6 +29,7 @@ class Bucket:
         self.rules = [{"Status": "Enabled", "Filter": {"Prefix": "1d/"}, "Expiration": {"Days": 1}}]
         self.fail = None
         self.ranges = []
+        self.downloads = []
 
     def get_bucket_lifecycle_configuration(self, **kwargs):
         return {"Rules": self.rules}
@@ -69,12 +75,24 @@ class Bucket:
             body = body[lo : hi + 1]
         return {**info, "Body": io.BytesIO(body)}
 
+    def download_fileobj(self, bucket, key, out, *, Config):
+        assert bucket == "test" and not Config.use_threads
+        assert Config.max_bandwidth == 12 * 1024**2
+        assert key.startswith("keep/")
+        self.downloads.append(key)
+        data = self.data[key][0]
+        if self.fail and key.endswith(self.fail):
+            out.write(data[:4])
+            raise OSError("connection lost")
+        out.write(data)
+
 
 def paper_file(name, ids, *, texts=None):
     texts = texts or ["Some invented words for " + i for i in ids]
     t = pa.table(
         {
             "arxiv_id": ids,
+            "title": [f"An invented title for {i}" for i in ids],
             "text": texts,
             "division": [name.split("/")[0]] * len(ids),
             "year": [2020] * len(ids),
@@ -391,3 +409,180 @@ def test_cutoff_ties_distinguish_position_from_coverage():
     assert counts["tied_at_cutoff"] == 4
     assert counts["selected_readable"] == counts["min_selected_readable"] == 2
     assert counts["max_selected_readable"] == 3
+
+
+@pytest.fixture
+def published(local, tmp_path):
+    store, parts, download = local
+    storage.transfer_parts(store, tmp_path, parts, download=download)
+    archive.commit(store, tmp_path, parts, expected=4)
+    mirror_dir = tmp_path / "offline"
+    archive.verify(store, mirror_dir)
+    return store, mirror_dir, archive.checked_locator(mirror_dir)["parts"]
+
+
+def test_resumable_compressed_download_and_local_row_group(published):
+    store, folder, parts = published
+    one, two = sorted(parts)
+    assert mirror.mirror(folder, parts)["missing_files"] == 2
+    with pytest.raises(ValueError, match="Missing"):
+        mirror.mirror(folder, parts, verify=True)
+    with pytest.raises(ValueError, match="Missing compressed"):
+        read_local(folder, *locate(folder, "second"))
+    store.client.fail = two
+    with pytest.raises(OSError, match="connection lost"):
+        mirror.mirror(folder, parts, store=store)
+    assert not (folder / "papers" / two).exists()
+    assert mirror.mirror(folder, parts)["missing_files"] == 1
+    with pytest.raises(ValueError, match="Incomplete"):
+        search.search(folder, ["words"])
+    assert search.search(folder, ["words"], division="cs")["count"] == 2
+    store.client.fail = None
+    status = mirror.mirror(folder, parts, store=store)
+    assert status["downloaded"] == 1 and status["verified"] == 2
+    assert status["downloaded_bytes"] == parts[two]["bytes"]
+    assert mirror.mirror(folder, parts, store=store)["downloaded_bytes"] == 0
+    assert mirror.mirror(folder, parts, verify=True)["verified"] == 2
+    assert store.client.downloads.count(storage.PREFIX + "papers/" + one) == 1
+    assert len(store.client.downloads) == 3
+    text, details = read_local(folder, *locate(folder, "second"))
+    assert text == "Some invented words for second" and details == {
+        "bytes_fetched": 0,
+        "requests": 0,
+    }
+    assert not (folder / "cache").exists()
+
+
+def test_changed_copy_and_low_space_fail_before_new_downloads(published, monkeypatch):
+    store, folder, parts = published
+    with monkeypatch.context() as m:
+        m.setattr(mirror.shutil, "disk_usage", lambda _: SimpleNamespace(free=0))
+        with pytest.raises(OSError, match="space"):
+            mirror.mirror(folder, parts, store=store)
+    with pytest.raises(ValueError, match="rate"):
+        mirror.mirror(folder, parts, store=store, rate=0)
+    assert not store.client.downloads
+    one, two = sorted(parts)
+    paths = mirror.plan(folder, parts)
+    first = paths[one]
+    first.parent.mkdir(parents=True, exist_ok=True)
+    first.write_bytes(b"wrong")
+    with pytest.raises(ValueError, match="Conflicting"):
+        mirror.mirror(folder, parts, store=store)
+    first.write_bytes(b"x" * parts[one]["bytes"])
+    with pytest.raises(ValueError, match="Checksum"):
+        mirror.mirror(folder, parts, store=store)
+    assert not store.client.downloads and not paths[two].exists()
+    first.unlink()
+    first.symlink_to(folder / "locator.parquet")
+    with pytest.raises(ValueError, match="link"):
+        mirror.mirror(folder, parts, store=store)
+
+
+def test_cannot_install_damaged_download(published):
+    store, folder, parts = published
+    key = storage.PREFIX + "papers/" + sorted(parts)[0]
+    data, meta = store.client.data[key]
+    store.client.data[key] = (data[::-1], meta)
+    with pytest.raises(ValueError, match="Checksum"):
+        mirror.mirror(folder, parts, store=store)
+    assert mirror.mirror(folder, parts)["missing_files"] == 2
+    assert not list((folder / "papers").rglob("*.parquet"))
+
+
+def test_offline_views_search_and_reuse(published, monkeypatch):
+    store, folder, parts = published
+    mirror.mirror(folder, parts, store=store)
+    report = search.build(folder)
+    assert report["papers"] == 4 and report["files"] == 2
+    with duckdb.connect(report["database"], read_only=True) as db:
+        assert db.sql("select count(*) from papers").fetchall() == [(4,)]
+        assert db.sql("select count(*) from locations").fetchall() == [(4,)]
+        assert db.sql("select papers from snapshot").fetchall() == [(4,)]
+        assert db.sql("""
+            SELECT table_name FROM information_schema.tables
+            WHERE table_type='BASE TABLE' AND table_schema='main'
+        """).fetchall() == [("snapshot",)]
+    with pytest.raises(FileExistsError):
+        search.build(folder)
+    result = search.search(folder, ["sEcond", "wordS"], year=2020)
+    assert not result["cache_hit"] and result["count"] == 1
+    assert result["hits"] == [
+        {"arxiv_id": "second", "year": 2020, "title": "An invented title for second"}
+    ]
+    assert pq.read_schema(result["ids"]).names == ["arxiv_id"]
+    with monkeypatch.context() as m:
+
+        def no_scan(*args, **kwargs):
+            pytest.fail("a cache hit should bypass the full text scan")
+
+        m.setattr(search.duckdb.DuckDBPyConnection, "sql", no_scan)
+        hit = search.search(folder, ["WORDS", "second", "wordS"], year=2020, limit=0)
+    assert hit["cache_hit"] and hit["ids"] == result["ids"] and not hit["hits"]
+    uncached = search.search(folder, ["sEcond", "wordS"], year=2020, cache=False)
+    assert uncached["hits"] == result["hits"] and uncached["ids"] is None
+    assert search.search(folder, ["sEcond"], division="math")["count"] == 1
+    assert search.search(folder, ["sEcond"])["count"] == 2
+    assert search.search(folder, ["An invented title"])["count"] == 0
+    for phrase in ["%", "_", ".*", "' or 1=1 --"]:
+        assert search.search(folder, [phrase], cache=False)["count"] == 0
+    for q in ([], ["  "]):
+        with pytest.raises(ValueError, match="nonempty"):
+            search.search(folder, q)
+    with pytest.raises(ValueError, match="No papers"):
+        search.search(folder, ["words"], division="unknown")
+    with pytest.raises(ValueError, match="selection"):
+        search.load_hits(result["ids"], "wrong")
+
+
+def test_cache_cannot_hide_missing_local_file(published):
+    store, folder, parts = published
+    mirror.mirror(folder, parts, store=store)
+    terms = ["nonexistent"]
+    assert search.search(folder, terms)["count"] == 0
+    assert search.search(folder, terms)["cache_hit"]
+    (folder / "papers" / sorted(parts)[0]).unlink()
+    with pytest.raises(ValueError, match="Incomplete"):
+        search.search(folder, terms)
+
+
+def test_citation_sort_uses_the_same_ids(published, monkeypatch):
+    store, folder, parts = published
+    mirror.mirror(folder, parts, store=store)
+    unranked = search.search(folder, ["sEcOnD"])
+    assert unranked["count"] == 2
+    file = folder.parent / ranking.COUNTS
+    pq.write_table(
+        pa.table({"arxiv_id": ["first", "last", "second"], "citation_count": [300, 2, 9]}), file
+    )
+
+    def check(path):
+        assert path == file
+
+    monkeypatch.setattr(ranking, "check_counts", check)
+    ranked = search.search(folder, ["second"], cited=True)
+    assert ranked["cache_hit"] and unranked["ids"] == ranked["ids"]
+    assert [p["citation_count"] for p in ranked["hits"]] == [9, 2]
+    assert ranked["hits"][0]["arxiv_id"] == "second"
+    assert search.search(folder, ["Second heading"], cited=True)["hits"][0]["arxiv_id"] == "last"
+
+
+def test_reader_uses_local_disk_before_connecting(published, monkeypatch, capsys):
+    store, folder, parts = published
+
+    def unexpected(_self):
+        pytest.fail("the reader must not open a cloud connection")
+
+    monkeypatch.setattr(R2, "__init__", unexpected)
+    args = ["text_reader.py", "second", "--folder", str(folder), "--cache"]
+    monkeypatch.setattr(sys, "argv", args + ["--offline"])
+    with pytest.raises(SystemExit) as err:
+        reader.main()
+    assert err.value.code == 2 and "Missing compressed file" in capsys.readouterr().err
+    mirror.mirror(folder, parts, store=store)
+    capsys.readouterr()
+    monkeypatch.setattr(sys, "argv", args)
+    reader.main()
+    record = json.loads(capsys.readouterr().out)
+    assert record["arxiv_id"] == "second" and record["requests"] == record["bytes_fetched"] == 0
+    assert (folder / "cache/arxiv-second/paper.md").read_text() == "Some invented words for second"
