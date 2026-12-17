@@ -1,0 +1,8 @@
+{
+  "costs": {"tracking": 0.5, "call": 1},
+  "worlds": [
+    {"weight": 6, "answers": {"tracking": "current", "call": "shipped"}, "utility": {"wait": 0, "replace": -6, "expedite": -6}},
+    {"weight": 2, "answers": {"tracking": "stale", "call": "pending"}, "utility": {"wait": 0, "replace": 10, "expedite": -4}},
+    {"weight": 2, "answers": {"tracking": "stale", "call": "shipped"}, "utility": {"wait": 0, "replace": -4, "expedite": 10}}
+  ]
+}

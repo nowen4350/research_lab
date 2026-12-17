@@ -1,0 +1,10 @@
+{
+  "costs": {"report": 0.2, "note": 0.2},
+  "worlds": [
+    {"weight": 3,  "answers": {"report": "uncertain", "note": "positive"}, "utility": {"continue": 0, "change": 10}},
+    {"weight": 9,  "answers": {"report": "uncertain", "note": "negative"}, "utility": {"continue": 0, "change": 10}},
+    {"weight": 1,  "answers": {"report": "excluded",  "note": "positive"}, "utility": {"continue": 0, "change": -10}},
+    {"weight": 9,  "answers": {"report": "excluded",  "note": "negative"}, "utility": {"continue": 0, "change": -10}},
+    {"weight": 18, "answers": {"report": "uncertain", "note": "negative"}, "utility": {"continue": 0, "change": -10}}
+  ]
+}
