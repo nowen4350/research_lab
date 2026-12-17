@@ -152,7 +152,7 @@ class R2:
         obj = Object(path, size, hash_file(file, "md5"))
         if required([obj], self.inventory(), LIMIT):
             with file.open("rb") as stream:
-                self._put_verified(
+                self.put_verified(
                     obj.key,
                     stream,
                     size,
@@ -165,9 +165,9 @@ class R2:
         if path.stat().st_size != obj.size or hash_file(path, "md5") != obj.md5:
             raise ValueError(f"Local content changed: {obj.path}")
         with path.open("rb") as stream:
-            self._put_verified(obj.key, stream, obj.size, obj.md5)
+            self.put_verified(obj.key, stream, obj.size, obj.md5)
 
-    def _put_verified(self, key, stream, size, md5, **options):
+    def put_verified(self, key, stream, size, md5, **options):
         try:
             self.client.put_object(
                 Bucket=self.bucket,
@@ -194,7 +194,7 @@ class R2:
         key = SCRATCH[days] + folder + uuid4().hex + ".parquet"
         md5 = hashlib.md5(buffer.getbuffer()).hexdigest()
         buffer.seek(0)
-        head = self._put_verified(
+        head = self.put_verified(
             key,
             buffer,
             size,

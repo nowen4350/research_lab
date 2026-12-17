@@ -1,0 +1,160 @@
+"""Synthetic Cornell records and a memory-only R2 client. No accounts or network."""
+
+import base64
+import hashlib
+import io
+import json
+from dataclasses import replace
+from zipfile import ZIP_DEFLATED, ZipFile
+
+import pytest
+from arxiv_catalog import build, check
+from arxiv_r2 import inventory, publish
+from arxiv_source import MEMBER, Release, digest, fetch, verify
+from botocore.exceptions import ClientError
+from warehouse.storage import R2
+
+
+def paper(i, categories):
+    return {
+        "id": i,
+        "authors": "Editor, A",
+        "title": "An invented\n example",
+        "categories": categories,
+        "abstract": "A demonstration.",
+        "versions": [
+            {"version": "v1", "created": "Sun, 9 Jun 2019 13:21:02 GMT"},
+            {"version": "v2", "created": "Fri, 28 Feb 2020 09:30:24 GMT"},
+        ],
+        "update_date": "2020-03-01",
+        "doi": None,
+        "journal-ref": None,
+        "license": None,
+    }
+
+
+def source(folder, rows):
+    path = folder / "arxiv-1.zip"
+    data = b"".join((json.dumps(r) + "\n").encode() for r in rows)
+    with ZipFile(path, "w", compression=ZIP_DEFLATED) as f:
+        f.writestr(MEMBER, data)
+    return path, Release(1, path.stat().st_size, digest(path, "md5"), len(data))
+
+
+def test_release_identity_and_resume(tmp_path):
+    path, release = source(tmp_path, [paper("1", "math.LO cs.AI")])
+    destination = tmp_path / "download"
+    destination.mkdir()
+    data = path.read_bytes()
+    (destination / "arxiv-1.zip.part").write_bytes(data[:20])
+
+    class Response(io.BytesIO):
+        status = 206
+
+        def getheader(self, name):
+            return {
+                "Content-Length": str(len(data) - 20),
+                "Content-Range": f"bytes 20-{len(data) - 1}/{len(data)}",
+            }[name]
+
+    def download(request, timeout):
+        assert request.headers["Range"] == "bytes=20-"
+        return Response(data[20:])
+
+    target = fetch(destination, release, download)
+    assert target.read_bytes() == data
+    assert fetch(destination, release, None) == target
+    with pytest.raises(ValueError, match="digest"):
+        verify(path, replace(release, md5="0" * 32))
+    with pytest.raises(ValueError, match="exactly"):
+        verify(path, replace(release, expanded=0))
+
+
+def test_invalid_or_repeated_records_never_publish(tmp_path):
+    original = paper("abc", "cs.AI")
+    dest = tmp_path / "catalog-1"
+    for bad in ([], [original, original], [{**original, "versions": []}]):
+        path, release = source(tmp_path, bad)
+        with pytest.raises(ValueError):
+            build(path, dest, release)
+        assert not dest.exists()
+
+
+@pytest.fixture
+def catalog(tmp_path):
+    papers = [paper("id1", "math.LO cs.LO"), paper("id2", "cs.AI"), paper("old/99", "hep-ph")]
+    src, release = source(tmp_path, papers)
+    folder = tmp_path / "catalog-1"
+    result = build(src, folder, release)
+    assert result["summary"]["papers"] == 3
+    assert result["rows"] == {"cs": 1, "math": 1, "other": 1}
+    assert result["summary"]["first_submission"] == "2019-06-09"
+    assert check(folder, release) == result
+    return folder, release
+
+
+def test_tamper_fails(catalog):
+    folder, release = catalog
+    with pytest.raises(FileExistsError):
+        build(folder.parent / "arxiv-1.zip", folder, release)
+    (folder / "cs.parquet").write_bytes(b"truncated")
+    with pytest.raises(ValueError, match="differs"):
+        inventory(folder.parent, release)
+
+
+class Bucket:
+    def __init__(self):
+        self.data = {}
+        self.rules = []
+        self.fail = None
+
+    def get_bucket_lifecycle_configuration(self, **_kwargs):
+        return {"Rules": self.rules}
+
+    def head_object(self, *, Key, **_kwargs):
+        if Key not in self.data:
+            raise ClientError({"ResponseMetadata": {"HTTPStatusCode": 404}}, "HeadObject")
+        data, metadata = self.data[Key]
+        return {
+            "ETag": hashlib.md5(data).hexdigest(),
+            "Metadata": metadata,
+            "ContentLength": len(data),
+        }
+
+    def put_object(self, *, Key, Body, ContentMD5, IfNoneMatch, Metadata, **_kwargs):
+        assert IfNoneMatch == "*" and Key not in self.data
+        if self.fail and Key.endswith(self.fail):
+            raise OSError("Simulated interruption")
+        raw = Body.read()
+        assert base64.b64decode(ContentMD5) == hashlib.md5(raw).digest()
+        self.data[Key] = (raw, Metadata)
+
+    def get_object(self, *, Key, **_kwargs):
+        return {"Body": io.BytesIO(self.data[Key][0])}
+
+
+def test_no_expiration_no_overwrite_manifest_last(catalog):
+    folder, release = catalog
+    files = inventory(folder.parent, release)
+    store = object.__new__(R2)
+    store.bucket = "fixture"
+    bucket = store.client = Bucket()
+    bucket.rules = [
+        {"Status": "Enabled", "Filter": {"Prefix": "arxiv/"}, "Expiration": {"Days": 1}}
+    ]
+    with pytest.raises(ValueError, match="expiration"):
+        publish(store, files, 1)
+    assert not bucket.data
+    bucket.rules = []
+    bucket.fail = "cs.parquet"
+    with pytest.raises(OSError, match="interruption"):
+        publish(store, files, 1)
+    assert len(bucket.data) == 1 and not any("manifest" in k for k in bucket.data)
+    bucket.fail = None
+    assert publish(store, files, 1)["created"] == 4
+    assert list(bucket.data)[-1] == "arxiv/v1/kaggle-1/manifest.json"
+    assert publish(store, files, 1, check_only=True)["created"] == 0
+    assert publish(store, files, 1)["created"] == 0
+    bucket.data[next(iter(bucket.data))] = b"different", {}
+    with pytest.raises(ValueError, match="differs"):
+        publish(store, files, 1)

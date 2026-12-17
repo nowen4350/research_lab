@@ -1,0 +1,58 @@
+# arXiv metadata
+
+The [reference catalog](release-316.json) has **3,294,281 distinct papers**, with abstracts for all and a DOI field on 1,352,416. It uses [Cornell's Kaggle release 316](https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/316), dated December 12, 2026. The latest first submission in it is December 10. See [arXiv's bulk access options](https://info.arxiv.org/help/bulk_data/index.html).
+
+| Item | Bytes |
+| --- | ---: |
+| Original metadata ZIP | 1,921,797,527 |
+| JSON inside the ZIP, read as a stream | 5,799,438,572 |
+| Nine Parquet files | 1,308,672,528 |
+| ZIP, Parquet and manifest retained together | 3,230,471,945 |
+
+Only the code, reference manifest and invented tests belong in Git. There are no PDFs or paper source bundles here. Read the publisher record and check the specific version and its license when using an article. A preprint and its journal publication may describe the same work.
+
+## Build a local catalog
+
+On Linux from the repository root, use a private directory. The first script downloads the whole pinned archive. It resumes a partial transfer and checks the provider's expected length, MD5 and ZIP directory. The conversion reads every record once. It never writes the full JSON to disk.
+
+```bash
+set -eu
+umask 077
+uv sync --locked
+export PATH="$PWD/.venv/bin:$PATH"
+A=.local/arxiv
+python data/arxiv/arxiv_source.py "$A"
+python data/arxiv/arxiv_catalog.py "$A"
+python data/arxiv/arxiv_catalog.py "$A" --check
+```
+
+The converter writes to a new directory and checks the row count, IDs and titles with DuckDB before making the directory visible. `--check` compares stored file digests and recounts the local catalog. To compare the output byte for byte with this run use `cmp data/arxiv/release-316.json "$A/catalog-316/manifest.json"`. Compression library versions can change file digests. Keep old releases separate from new ones.
+
+## Query
+
+```bash
+uv run --locked python - <<'PY'
+import duckdb
+db = duckdb.connect(config={"threads": 2, "memory_limit": "2GiB", "temp_directory": ""})
+db.read_parquet(".local/arxiv/catalog-316/*.parquet").create_view("papers")
+print(db.sql("""
+    SELECT arxiv_id, submitted, title FROM papers
+    WHERE list_contains(categories, 'cs.LO')
+      AND contains(lower(title), 'prolog')
+    ORDER BY submitted DESC, arxiv_id LIMIT 5
+""").fetchall())
+PY
+```
+
+Each paper appears once, in a file chosen by the broad prefix of its first category. The `other` file includes many specialized physics categories. Search the complete `categories` list across files to include cross-listings. `submitted` is the first version's date, `updated` is the metadata update date and `version` is the last version in the snapshot. The text is the snapshot's current text with whitespace normalized. Filtering by `submitted` alone can leak later revisions into a historical evaluation.
+
+## Optional private storage
+
+`python data/arxiv/arxiv_r2.py .local/arxiv` validates local files and reports size without any cloud request. To keep the ZIP and Parquet privately, configure the [same four R2 environment variables as PubMed](../pubmed/#optional-r2-storage). Storage and requests can incur charges.
+
+```bash
+uv run --locked python data/arxiv/arxiv_r2.py .local/arxiv --publish
+uv run --locked python data/arxiv/arxiv_r2.py .local/arxiv --verify
+```
+
+The remote prefix is `arxiv/v1/kaggle-316/`. Publication checks expiry rules, creates missing objects conditionally and verifies length, single-part ETag and SHA-256 metadata. It writes `manifest.json` last and reads it back. A reader should only open files named by that manifest. Verification never uploads. Keep credentials out of notebooks, command arguments and Git.
