@@ -57,6 +57,19 @@ uv run --locked python data/arxiv/arxiv_r2.py .local/arxiv --verify
 
 The remote prefix is `arxiv/v1/kaggle-316/`. Publication checks expiry rules, creates missing objects conditionally and verifies length, single-part ETag and SHA-256 metadata. It writes `manifest.json` last and reads it back. A reader should only open files named by that manifest. Verification never uploads. Keep credentials out of notebooks, command arguments and Git.
 
+### Restore the catalog on another machine
+
+With R2 access and the pinned release already published, skip the ZIP and conversion. From the repository root, fetch the nine searchable files once (1.31 GB), then run queries locally.
+
+```bash
+umask 077
+uv run --locked python data/arxiv/arxiv_r2.py .local/arxiv --restore-catalog
+python3 frontier init
+uv run --locked python frontier search arxiv "value of information" --titles
+```
+
+The remote manifest must match [the pinned copy](release-316.json) byte for byte. Completed files survive an interrupted transfer under `.catalog-316.incomplete/`. Repeat the command to reuse files that pass their size and SHA-256 checks. A conflicting file stops the restore. The final catalog appears after DuckDB verifies counts and unique IDs. An existing complete catalog is verified locally without downloading it again.
+
 ## Look for related PubMed records
 
 A preprint can point to a journal publication also indexed in PubMed. The [join](bridge.sql) lowercases and trims the DOI fields, keeps single DOI-shaped values and matches them exactly. It does no title matching. The output is a list of candidates for review.

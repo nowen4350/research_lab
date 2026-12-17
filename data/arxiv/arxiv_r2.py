@@ -1,4 +1,4 @@
-"""Publish a complete, versioned metadata release in a private bucket. Dry run by default."""
+"""Publish, verify or restore arXiv metadata in a private bucket. Dry run by default."""
 
 import argparse
 import json
@@ -7,7 +7,9 @@ from pathlib import Path
 
 from arxiv_catalog import GROUPS, LAYOUT, check, fingerprint
 from arxiv_source import PIN, digest, verify
-from botocore.exceptions import ClientError
+from botocore.exceptions import BotoCoreError, ClientError
+
+ALLOWED = {f"{group}.parquet" for group in GROUPS | {"other"}}
 
 
 def inventory(folder, release=PIN):
@@ -17,8 +19,7 @@ def inventory(folder, release=PIN):
     manifest = check(catalog, release)
     if manifest["source"] != release.url or fingerprint(archive) != manifest["archive"]:
         raise ValueError("The catalog was built from a different archive")
-    allowed = {f"{group}.parquet" for group in GROUPS | {"other"}}
-    if not manifest["parts"].keys() <= allowed:
+    if not manifest["parts"].keys() <= ALLOWED:
         raise ValueError("Unexpected catalog artifact")
     paths = [archive, *(catalog / key for key in sorted(manifest["parts"]))]
     # Readers only recognize a release once its manifest exists.
@@ -78,20 +79,76 @@ def publish(store, paths, version, *, check_only=False):
     return {"prefix": prefix, "objects": len(paths), "created": len(pending)}
 
 
+def restore_catalog(store, folder, reference, release=PIN):
+    """Restore only pinned Parquet. Retain verified parts across interruptions."""
+    manifest = json.loads(reference)
+    parts = manifest["parts"]
+    if (
+        not parts
+        or not parts.keys() <= ALLOWED
+        or manifest["layout"] != LAYOUT
+        or manifest["version"] != release.version
+        or manifest["source"] != release.url
+    ):
+        raise ValueError("Unexpected catalog reference")
+    dest = folder / f"catalog-{release.version}"
+    if dest.exists():
+        if check(dest, release) != manifest:
+            raise ValueError("Existing catalog differs from the pinned release")
+        return {"downloaded": 0, "bytes": 0, "papers": manifest["summary"]["papers"]}
+
+    prefix = f"arxiv/v{LAYOUT}/kaggle-{release.version}/"
+    response = store.client.get_object(Bucket=store.bucket, Key=prefix + "manifest.json")
+    with response["Body"] as stream:
+        if stream.read(len(reference) + 1) != reference:
+            raise ValueError("Remote manifest differs from the pinned release")
+
+    stage = folder / f".{dest.name}.incomplete"
+    stage.mkdir(mode=0o700, parents=True, exist_ok=True)
+    expected = set(parts) | {"manifest.json"}
+    if stage.is_symlink() or any(p.is_symlink() or p.name not in expected for p in stage.iterdir()):
+        raise ValueError("Unexpected staging files")
+    count = size = 0
+    for name, part in parts.items():
+        if store.get_verified(prefix + name, stage / name, part["bytes"], part["sha256"]):
+            count += 1
+            size += part["bytes"]
+    index = stage / "manifest.json"
+    if not index.exists():
+        with index.open("xb") as out:
+            out.write(reference)
+    if check(stage, release) != manifest:
+        raise ValueError("Restored catalog differs from the pinned release")
+    stage.rename(dest)
+    return {"downloaded": count, "bytes": size, "papers": manifest["summary"]["papers"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--publish", action="store_true")
     action.add_argument("--verify", action="store_true")
+    action.add_argument("--restore-catalog", action="store_true")
     args = parser.parse_args()
-    paths = inventory(args.folder)
-    print(len(paths), "files,", sum(path.stat().st_size for path in paths), "bytes", flush=True)
-    if args.publish or args.verify:
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pubmed"))
-        from warehouse.storage import R2
+    if not args.restore_catalog:
+        paths = inventory(args.folder)
+        print(len(paths), "files,", sum(path.stat().st_size for path in paths), "bytes", flush=True)
+        if not (args.publish or args.verify):
+            return
 
-        print(json.dumps(publish(R2(), paths, PIN.version, check_only=args.verify)))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pubmed"))
+    from warehouse.storage import R2, safe_error
+
+    try:
+        if args.restore_catalog:
+            reference = Path(__file__).with_name(f"release-{PIN.version}.json").read_bytes()
+            result = restore_catalog(R2(), args.folder, reference)
+        else:
+            result = publish(R2(), paths, PIN.version, check_only=args.verify)
+    except (BotoCoreError, ClientError) as exc:
+        parser.error(safe_error(exc))
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":

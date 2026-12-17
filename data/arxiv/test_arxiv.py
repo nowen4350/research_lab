@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import pytest
 from arxiv_catalog import build, check
-from arxiv_r2 import inventory, publish
+from arxiv_r2 import inventory, publish, restore_catalog
 from arxiv_source import MEMBER, Release, digest, fetch, verify
 from botocore.exceptions import ClientError
 from warehouse.storage import R2
@@ -130,6 +130,8 @@ class Bucket:
         self.data[Key] = (raw, Metadata)
 
     def get_object(self, *, Key, **_kwargs):
+        if self.fail and Key.endswith(self.fail):
+            raise OSError("Simulated read interruption")
         return {"Body": io.BytesIO(self.data[Key][0])}
 
 
@@ -158,6 +160,49 @@ def test_no_expiration_no_overwrite_manifest_last(catalog):
     bucket.data[next(iter(bucket.data))] = b"different", {}
     with pytest.raises(ValueError, match="differs"):
         publish(store, files, 1)
+
+
+def test_restore_only_parquet_and_resume(catalog):
+    folder, release = catalog
+    store = object.__new__(R2)
+    store.bucket = "fixture"
+    bucket = store.client = Bucket()
+    publish(store, inventory(folder.parent, release), 1)
+    reference = (folder / "manifest.json").read_bytes()
+    root = folder.parent / "restore"
+    bucket.fail = "math.parquet"
+    with pytest.raises(OSError, match="interruption"):
+        restore_catalog(store, root, reference, release)
+    assert not (root / "catalog-1").exists()
+    assert (root / ".catalog-1.incomplete/cs.parquet").is_file()
+    bucket.fail = "cs.parquet"  # Must reuse it, without another request.
+    result = restore_catalog(store, root, reference, release)
+    assert result["downloaded"] == 2 and result["papers"] == 3
+    assert check(root / "catalog-1", release) == json.loads(reference)
+    assert not list(root.rglob("*.zip"))
+    assert restore_catalog(store, root, reference, release)["downloaded"] == 0
+
+
+def test_restore_rejects_wrong_release_and_corrupted_response(catalog):
+    folder, release = catalog
+    store = object.__new__(R2)
+    store.bucket = "fixture"
+    bucket = store.client = Bucket()
+    publish(store, inventory(folder.parent, release), 1)
+    reference = (folder / "manifest.json").read_bytes()
+    root = folder.parent / "restore"
+    with pytest.raises(ValueError, match="Remote manifest"):
+        restore_catalog(store, root, reference + b" ", release)
+    assert not root.exists()
+    bucket.data["arxiv/v1/kaggle-1/cs.parquet"] = b"truncated", {}
+    with pytest.raises(ValueError, match="checksum"):
+        restore_catalog(store, root, reference, release)
+    assert not list(root.rglob("*.parquet"))
+    f = root / ".catalog-1.incomplete/cs.parquet"
+    f.write_bytes(b"local copy")
+    with pytest.raises(ValueError, match="Local part conflict"):
+        restore_catalog(store, root, reference, release)
+    assert f.read_bytes() == b"local copy"
 
 
 def test_ambiguous_publication_links_remain_distinct(tmp_path):

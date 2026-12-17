@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -205,21 +206,32 @@ class R2:
         return f"r2://{self.bucket}/{key}", head.get("Expiration")
 
     def download(self, root, part):
-        path = root / part["path"]
+        self.get_verified(
+            PREFIX + part["path"],
+            root / part["path"],
+            part["size"],
+            part["sha256"],
+            reserve=5 * 1024**3,
+        )
+
+    def get_verified(self, key, path, size, sha256, *, reserve=0):
+        """Reuse matching files. Expose a new file only after checking all bytes."""
         path.parent.mkdir(parents=True, exist_ok=True)
         if path.exists():
-            if hash_file(path) != part["sha256"]:
+            if path.stat().st_size != size or hash_file(path) != sha256:
                 raise ValueError(f"Local part conflict at {path}")
-            return
-        if shutil.disk_usage(root).free < part["size"] + 5 * 1024**3:
+            return False
+        if shutil.disk_usage(path.parent).free < size + reserve:
             raise OSError("Insufficient space to cache the next part")
-        tmp = path.with_suffix(".download")
-        obj = self.client.get_object(Bucket=self.bucket, Key=PREFIX + part["path"])
-        with obj["Body"] as stream, tmp.open("wb") as out:
-            shutil.copyfileobj(stream, out, 1024 * 1024)
-        if tmp.stat().st_size != part["size"] or hash_file(tmp) != part["sha256"]:
-            raise ValueError(f"R2 download checksum failed for {path.name}")
-        tmp.replace(path)
+        with tempfile.TemporaryDirectory(dir=path.parent) as scratch:
+            tmp = Path(scratch) / "part"
+            obj = self.client.get_object(Bucket=self.bucket, Key=key)
+            with obj["Body"] as stream, tmp.open("xb") as out:
+                shutil.copyfileobj(stream, out, 1024 * 1024)
+            if tmp.stat().st_size != size or hash_file(tmp) != sha256:
+                raise ValueError(f"R2 download checksum failed for {path.name}")
+            path.hardlink_to(tmp)
+        return True
 
     def latest(self, scope, *, allow_empty=False):
         """Select by NLM file sequence, independent of listing order or upload time."""
