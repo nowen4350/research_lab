@@ -1,11 +1,15 @@
 # Run the offline checks after installing the locked environment.
-qa:
+qa: audit
     uv sync --locked
     uv run --locked ruff format --check data frontier papers research
     uv run --locked ruff check --no-cache data frontier papers research
     uv run --locked python -m pytest -q
     bash -n data/pubmed/sql
     shellcheck data/pubmed/sql
+
+# Detect ignored files in the Git index, including files staged with force.
+audit:
+    @python3 frontier/check_tree.py
 
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:

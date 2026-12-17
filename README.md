@@ -4,6 +4,8 @@
 
 [Search local papers](papers/) · [Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
 
+For new investigations, follow the [working guide](AGENTS.md). Git holds protocols, tools and reviewed findings. Large collections and private research inputs stay in local storage.
+
 Start literature discovery in the [local paper browser and command line](papers/). Check the snapshot and open the source record before relying on a hit. Use live sources to fill a coverage gap, verify current or consequential claims, or follow an explicit request for web research.
 
 The first [early warning study](research/early-warning/) asks what evidence would show that detecting a recurrence sooner helps someone with cholangiocarcinoma. Even deciding which papers to combine is difficult. A report mentions 53 participants from a smaller cohort. The study it cites is restricted to a cancer site with just 35 participants in the larger report. [Check the counts](research/early-warning/cohorts.md) and see what remains unresolved.

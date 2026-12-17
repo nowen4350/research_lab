@@ -27,7 +27,7 @@ native/
 tmp/
 *.duckdb*
 *.parquet
-arxiv-*.zip*
+*.zip.*
 *.xml.gz*
 *.part
 *.download
@@ -39,3 +39,25 @@ arxiv-*.zip*
 *.pem
 *.key
 *.egg-info/
+
+# Private literature, benchmark inputs, predictions and run logs
+*.jsonl
+*.jsonl.gz
+*.ndjson
+*.arrow
+*.feather
+*.nxml
+*.pdf
+*.zip
+*.tar
+*.tar.gz
+*.tar.zst
+*.log
+qrels-*.txt
+docnos-*.txt
+topics*.xml
+predictions.json
+rankings.json
+*case-file.json
+case-*.json
+*qrels*.tsv
