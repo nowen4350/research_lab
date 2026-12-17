@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    echo 'Usage: ./sql [--sample] [--local | --cca | --parquet | --remote | --snapshot ID] [--catalog] [--memory-gib N] [--scratch [--days 1|7|30]] [SQL]'
+    echo 'Default and --local read native DuckDB under PUBMED_ROOT (default .local/pubmed at the repository root), with no R2 access or spill.'
+    echo '--cca reads the standalone cholangiocarcinoma database and method counts.'
+    echo '--parquet selects the original retained files. --remote reads R2.'
+    echo '--catalog requires the matching read-only R2 DuckDB file.'
+    echo '--memory-gib sets the DuckDB memory limit for this query (default 12 GiB).'
+    echo '--scratch saves an R2 query as expiring Parquet and prints its URI (default 1 day).'
+    echo 'Omit SQL to read a query from standard input.'
+}
+
+invalid() {
+    usage >&2
+    exit 2
+}
+
+scope=''
+mode=''
+root=()
+project=$(cd -- "$(dirname -- "$0")" && pwd)
+folder=${PUBMED_ROOT:-"$project/../../.local/pubmed"}
+cloud=''
+options=()
+while (( $# )); do
+    case "$1" in
+        --sample) scope=--sample ;;
+        --local|--cca|--parquet|--remote|--snapshot)
+            [[ -z $mode ]] || invalid
+            mode=$1
+            if [[ $mode == --snapshot ]]; then
+                [[ ${2:-} =~ ^(full|sample)-pubmed[0-9]{2}n[0-9]{4,}-[a-f0-9]{16}$ ]] || invalid
+                options+=(--snapshot "$2")
+                shift
+            fi
+            ;;
+        --scratch|--catalog) cloud=1; options+=("$1") ;;
+        --memory-gib)
+            [[ ${2:-} =~ ^[1-9][0-9]*$ ]] || invalid
+            export PUBMED_MEMORY_GIB="$2"
+            shift
+            ;;
+        --days)
+            [[ ${2:-} =~ ^(1|7|30)$ ]] || invalid
+            options+=(--days "$2")
+            shift
+            ;;
+        --help|-h) usage; exit 0 ;;
+        --*) invalid ;;
+        *) break ;;
+    esac
+    shift
+done
+if [[ -n $cloud ]]; then
+    [[ $mode != --local && $mode != --parquet && $mode != --cca ]] || invalid
+    mode=${mode:---remote}
+fi
+case "$mode" in
+    ''|--local) root=(--root "$folder"); options+=(--native) ;;
+    --cca) [[ -z $scope ]] || invalid; root=(--root "$folder"); options+=(--cca) ;;
+    --parquet) root=(--root "$folder") ;;
+esac
+if (( $# > 1 )) || { (( $# == 0 )) && [[ -t 0 ]]; }; then
+    invalid
+fi
+
+# SQL goes through stdin so quoting and line breaks survive unchanged.
+if (( $# == 1 )); then
+    exec <<<"$1"
+fi
+export PYTHONPATH="$project"
+exec "${PYTHON:-$project/../../.venv/bin/python}" -B -m warehouse "${root[@]}" $scope query "${options[@]}"

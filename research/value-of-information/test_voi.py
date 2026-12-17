@@ -9,13 +9,13 @@ from random import Random
 
 import pytest
 from overlap import patient
-from voi import Problem, State, World, action_values, evaluate, learn, planner
+from voi import CASES, Problem, State, World, action_values, evaluate, learn, planner
 
 HERE = Path(__file__).parent
 
 
 def case(name):
-    return Problem.load(HERE / "cases" / f"{name}.json")
+    return Problem.load(CASES[name])
 
 
 def test_patient_example_and_adaptive_followup():

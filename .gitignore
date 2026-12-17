@@ -7,3 +7,26 @@ __pycache__/
 .env
 .env.*
 .DS_Store
+
+# Local inputs, warehouse state and generated outputs
+.local/
+work/
+raw/
+cache/
+parts/
+snapshots/
+native/
+tmp/
+*.duckdb*
+*.parquet
+*.xml.gz*
+*.part
+*.download
+*.current
+*.published
+*-sources.json
+.writer.lock
+*.env
+*.pem
+*.key
+*.egg-info/

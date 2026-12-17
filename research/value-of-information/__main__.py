@@ -3,9 +3,7 @@
 import argparse
 from pathlib import Path
 
-from voi import Problem, State, action_values, evaluate, learn, planner
-
-CASES = Path(__file__).with_name("cases")
+from voi import CASES, Problem, State, action_values, evaluate, learn, planner
 
 
 def main():
@@ -43,11 +41,7 @@ def main():
         if not sep or not question or question in evidence:
             parser.error("supply each observation once as --given QUESTION=ANSWER")
         evidence[question] = answer
-    paths = sorted(CASES.glob("*.json"))
-    if args.case:
-        paths = [next((p for p in paths if p.stem == args.case), Path(args.case))]
-    if not paths:
-        parser.error("no cases found")
+    paths = [CASES.get(args.case, Path(args.case))] if args.case else CASES.values()
     for path in paths:
         try:
             problem = Problem.load(path)

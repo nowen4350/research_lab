@@ -9,6 +9,14 @@ from functools import cache
 from pathlib import Path
 from random import Random
 
+# Small case files stay with the experiment. The shipment model is shared data.
+HERE = Path(__file__).resolve().parent
+CASES = {
+    "patient": HERE / "cases/patient.json",
+    "rounding": HERE / "cases/rounding.json",
+    "supply": HERE.parents[1] / "data/supply-chain/supply.json",
+}
+
 type Amount = int | Fraction
 
 
