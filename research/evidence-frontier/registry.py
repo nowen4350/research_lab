@@ -46,14 +46,15 @@ def request(path, params=None):
     raise AssertionError("unreachable")
 
 
-def retrieve(query, fetch=request):
+def retrieve(query, fetch=request, *, randomized=True, fields=FIELDS):
     params = {
         **query,
-        "filter.advanced": FILTER,
-        "fields": FIELDS,
+        "fields": fields,
         "countTotal": "true",
         "pageSize": 250,
     }
+    if randomized:
+        params["filter.advanced"] = FILTER
     unique = {}
     total = None
     while True:
@@ -65,7 +66,8 @@ def retrieve(query, fetch=request):
         for study in page["studies"]:
             p = study["protocolSection"]
             trial_id = p["identificationModule"]["nctId"]
-            if trial_id in unique or p["designModule"]["designInfo"]["allocation"] != "RANDOMIZED":
+            design = p["designModule"].get("designInfo", {})
+            if trial_id in unique or (randomized and design.get("allocation") != "RANDOMIZED"):
                 raise ValueError(f"Unexpected study {trial_id}")
             unique[trial_id] = study
         if not page.get("nextPageToken"):
