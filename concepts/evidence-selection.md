@@ -4,6 +4,8 @@ Suppose an abstract gives a ratio, a 95% interval and a p-value that seem incons
 
 The [PubMed screen](../research/statistical-checks/) can find a passage. Choosing what to read next requires a different input. We need to know how various answers would affect the review decision.
 
+The [evidence frontier study](../research/evidence-frontier/) now tests two smaller decisions with real literature judgments. It prices the lookup of an existing field in a case description and prioritizes which trial questions deserve a full-text check. These outcomes describe retrieval and reading behavior. A test of whether a reviewer reaches a better decision still needs independent adjudication.
+
 ## A proposed experiment
 
 The following is a research design. The current planner accepts specified probabilities and utilities. It has no fitted model of reviewer behavior.

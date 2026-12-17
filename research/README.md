@@ -2,6 +2,7 @@
 
 | Question | Experiment | Inputs |
 | --- | --- | --- |
+| Which paper, case detail or full-text passage is worth reading next? | [Evidence frontier](evidence-frontier/) compares search strategies, trial relationships, Bayesian borrowing and forecasts. | PubMed, ClinicalTrials.gov, NIST Precision Medicine, Evidence Inference 2.0 |
 | When should an investigator pay to learn more? | [Value of information](value-of-information/) compares exact, greedy, and learned policies. | Three synthetic investigations, including [supply chain](../data/supply-chain/) |
 | Which results deserve a closer read? | [Statistical checks](statistical-checks/) looks for adjacent estimates, intervals, and p-values to verify. | Local [PubMed](../data/pubmed/) database |
 | How does the choice of search terms change a literature sample? | [Cholangiocarcinoma](cholangiocarcinoma/) separates direct terms from broader biliary terms and counts method mentions over time. | A topic database built from the same PubMed snapshot |

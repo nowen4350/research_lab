@@ -9,7 +9,7 @@ This repository brings together experiments like that one, the data needed to ru
 | Area | What you can do |
 | --- | --- |
 | [Data](data/) | Build a [PubMed](data/pubmed/) warehouse with DuckDB and Parquet, or inspect a [shipment model](data/supply-chain/) small enough to check by hand. |
-| [Research](research/) | Compare [decision policies](research/value-of-information/), [screen reported statistics](research/statistical-checks/), or [trace how statistical methods are reported in a literature sample](research/cholangiocarcinoma/). |
+| [Research](research/) | Explore [which paper to read next](research/evidence-frontier/), compare [decision policies](research/value-of-information/), [screen reported statistics](research/statistical-checks/), or [trace how statistical methods are reported in a literature sample](research/cholangiocarcinoma/). |
 | [Concepts](concepts/) | Work through the value of a second question and how to model uncertainty, cost, and limits on what can be done next. |
 
 ## Try a decision
@@ -39,7 +39,7 @@ uv sync --locked
 
 The example applies a revision and a deletion, builds a DuckDB database, counts citations, and flags one deliberately mismatched p-value for review. The [PubMed guide](data/pubmed/) shows how to keep this database for SQL queries or fetch a sample from the National Library of Medicine.
 
-Only code, documentation, and synthetic examples are included. Supply-chain weights and payoffs are illustrative. Clinical examples contain no patient records. The literature tools produce leads for manual review.
+The repository includes code, documentation, synthetic examples, published aggregate estimates and derived research summaries. Supply-chain weights and payoffs are illustrative. Clinical examples contain no patient records. The literature tools produce leads for manual review.
 
 ## Check the lab
 
