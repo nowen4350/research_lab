@@ -32,7 +32,11 @@ def arguments():
     match.add_argument("--path", type=Path, help="local publication-links.parquet")
     lookup = commands.add_parser("search", help="search DuckDB and show related notebook questions")
     lookup.add_argument("source", choices=["arxiv", "pubmed"])
-    lookup.add_argument("terms", nargs="+", help="one or more required literal phrases")
+    lookup.add_argument("terms", nargs="*", help="required literal phrases")
+    lookup.add_argument(
+        "--cited", action="store_true", help="rank arXiv hits by recorded preprint citations"
+    )
+    lookup.add_argument("--available", action="store_true", help="require nonempty arXiv Markdown")
     lookup.add_argument("--titles", action="store_true")
     lookup.add_argument(
         "--unseen", action="store_true", help="exclude IDs referenced in this notebook"
@@ -115,6 +119,8 @@ def run(args):
                 titles=args.titles,
                 unseen=args.unseen,
                 limit=args.limit,
+                cited=args.cited,
+                available=args.available,
             )
         if name in ("add", "link", "note"):
             with book.writing(db):
@@ -154,6 +160,14 @@ def print_result(data):
         print(data["snapshot"], "·", scope, "·", len(data["hits"]), "shown")
         for r in data["hits"]:
             print(f"{r['ref']}  {r['year']}  {r['title']}")
+            if "citation_count" in r:
+                count = r["citation_count"]
+                cites = (
+                    f"{count:,} citing works, rank {r['citation_rank']:,}"
+                    if count is not None
+                    else "No citation match"
+                )
+                print(" ", cites, "·", "Markdown" if r["has_text"] else "No Markdown")
             if r["mentioned_in"]:
                 print("  Mentioned in", ", ".join(r["mentioned_in"]))
     elif "history" in data:

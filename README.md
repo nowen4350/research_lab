@@ -9,7 +9,7 @@ The first [early warning study](research/early-warning/) asks what evidence woul
 | Area | What you can do |
 | --- | --- |
 | [Questions](frontier/) | Keep a graph of questions, sources and answers in SQLite. Search the literature with DuckDB and see which papers have already been checked. |
-| [Data](data/) | Build a [PubMed](data/pubmed/) warehouse, [search arXiv and link publications](data/arxiv/), or inspect a [shipment model](data/supply-chain/) small enough to check by hand. |
+| [Data](data/) | Build a [PubMed](data/pubmed/) warehouse, [link arXiv and journal records](data/arxiv/), [rank preprints and read selected papers](data/arxiv/markdown.md), or inspect a [shipment model](data/supply-chain/) small enough to check by hand. |
 | [Research](research/) | [Check a claim about two papers](research/agent-language/), explore [which paper to read next](research/evidence-frontier/), compare [decision policies](research/value-of-information/), [screen reported statistics](research/statistical-checks/), or [trace changes in reported methods](research/cholangiocarcinoma/). |
 | [Concepts](concepts/) | Work through the value of a second question, how to model uncertainty and cost, and [what a research language could verify](concepts/research-language.md). |
 

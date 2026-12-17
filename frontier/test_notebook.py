@@ -8,6 +8,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
+import duckdb
 import ledger as book
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -168,6 +169,62 @@ def test_arxiv_query(tmp_path):
         assert found["hits"][0]["ref"] == "arxiv:1234.1"
         assert found["hits"][0]["year"] == 2010
         assert found["hits"][0]["mentioned_in"] == []
+
+
+def test_local_reading_search(tmp_path):
+    catalog = tmp_path / "catalog-316"
+    catalog.mkdir()
+    papers = catalog / "cs.parquet"
+    pq.write_table(
+        pa.table(
+            {
+                "arxiv_id": ["a", "b", "c"],
+                "submitted": [date(year, 1, 1) for year in (2007, 2020, 2024)],
+                "title": ["Decisions", "Evidence", "Evidence"],
+                "abstract": ["Evidence", "Decisions", "Plans"],
+                "doi": ["x", "y", "z"],
+            }
+        ),
+        papers,
+    )
+    manifest = {
+        "version": 316,
+        "layout": 1,
+        "parts": {papers.name: {"bytes": papers.stat().st_size}},
+    }
+    (catalog / "manifest.json").write_text(json.dumps(manifest))
+    with book.connect(tmp_path / "notes.db", create=True) as db:
+        with pytest.raises(ValueError, match="reading index"):
+            search(db, "arxiv", [], path=catalog, cited=True)
+        with pytest.raises(ValueError, match="arXiv"):
+            search(db, "pubmed", [], cited=True)
+        with pytest.raises(ValueError, match="phrases"):
+            search(db, "arxiv", [], path=catalog)
+        locator = tmp_path / "markdown-64afbfa92b18/locator.parquet"
+        locator.parent.mkdir()
+        pq.write_table(pa.table({"arxiv_id": ["b", "c"]}), locator)
+        with duckdb.connect(str(tmp_path / "reading.duckdb")) as index:
+            index.read_parquet(str(papers)).create_view("catalog")
+            index.read_parquet(str(locator)).create_view("locations")
+            index.execute("""
+                CREATE VIEW papers AS
+                SELECT c.*, x.*, l.arxiv_id IS NOT NULL AS has_text FROM catalog c
+                LEFT JOIN locations l USING (arxiv_id)
+                LEFT JOIN (VALUES ('a', 42, 1, 1, 1), ('b', 1, 2, 1, 2))
+                    x(id, citation_count, citation_rank, tied, list_position) ON c.arxiv_id=x.id
+            """)
+        book.seed(db, [question("demo")])
+        book.log(db, "demo", "worker", "lead", "Check", "arxiv:a")
+        top = search(db, "arxiv", [], path=catalog, cited=True)
+        assert [r["ref"] for r in top["hits"]] == ["arxiv:a", "arxiv:b"]
+        assert top["hits"][0]["mentioned_in"] == ["demo"]
+        assert not top["hits"][0]["has_text"]
+        ready = search(db, "arxiv", ["Evidence"], path=catalog, cited=True, available=True)
+        assert [r["citation_rank"] for r in ready["hits"]] == [2]
+        available = search(db, "arxiv", ["evidence"], path=catalog, available=True)
+        assert [r["citation_count"] for r in available["hits"]] == [None, 1]
+        unseen = search(db, "arxiv", ["decisions"], path=catalog, unseen=True, cited=True)
+        assert [r["ref"] for r in unseen["hits"]] == ["arxiv:b"]
 
 
 def test_cli_local_question(tmp_path):

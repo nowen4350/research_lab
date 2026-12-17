@@ -13,6 +13,7 @@ import pyarrow as pa
 LOCAL = Path(__file__).resolve().parents[1] / ".local"
 ARXIV = LOCAL / "arxiv/catalog-316"
 PUBMED = LOCAL / "pubmed-screen.duckdb"
+RANK_FIELDS = ", citation_count, citation_rank, tied, list_position, has_text"
 CONFIG = {
     "enable_external_access": False,
     "threads": 2,
@@ -64,7 +65,7 @@ def index_screen(cache, path):
 
 
 @contextmanager
-def corpus(source, location):
+def corpus(source, location, *, reading=False):
     if source == "pubmed":
         path = location or PUBMED
         if not path.is_file():
@@ -99,23 +100,53 @@ def corpus(source, location):
             files.append(str(path))
         if not files or manifest["layout"] != 1:
             raise ValueError("Unsupported or empty arXiv catalog")
-        with duckdb.connect(config={**CONFIG, "enable_external_access": True}) as db:
-            db.execute("SET allowed_paths=?", [files])
+        allowed = files.copy()
+        database = ":memory:"
+        table, extra = "catalog", ""
+        snapshot = f"arXiv / Cornell {manifest['version']}"
+        if reading:
+            root = folder.parent
+            database = str(root / "reading.duckdb")
+            locator = root / "markdown-64afbfa92b18/locator.parquet"
+            if not Path(database).is_file() or not locator.is_file():
+                raise ValueError("Build the reading index with data/arxiv/ranking.py first")
+            allowed.append(str(locator))
+            table, extra = "papers", RANK_FIELDS
+            snapshot += " / Crossref 2026-07 / Markdown 64afbfa92b18"
+        with duckdb.connect(
+            database, read_only=reading, config={**CONFIG, "enable_external_access": True}
+        ) as db:
+            db.execute("SET allowed_paths=?", [allowed])
             db.execute("SET enable_external_access=false")
-            db.read_parquet(files).create_view("catalog")
-            db.execute("""
-                CREATE VIEW library AS SELECT 'arxiv:' || arxiv_id AS ref,
-                year(submitted) AS year, title, abstract, doi FROM catalog
+            if not reading:
+                db.read_parquet(files).create_view("catalog")
+            db.execute(f"""
+                CREATE TEMP VIEW library AS SELECT 'arxiv:' || arxiv_id AS ref,
+                year(submitted) AS year, title, abstract, doi {extra} FROM {table}
             """)
-            yield db, f"arXiv / Cornell {manifest['version']}"
+            yield db, snapshot
     else:
         raise ValueError(f"Unknown catalog {source}")
 
 
-def search(notebook, source, terms, *, path=None, titles=False, unseen=False, limit=10):
+def search(
+    notebook,
+    source,
+    terms,
+    *,
+    path=None,
+    titles=False,
+    unseen=False,
+    limit=10,
+    cited=False,
+    available=False,
+):
     """Match literal phrases. Notes annotate hits and never change the text score."""
-    if not terms or any(not t.strip() for t in terms) or limit < 1:
-        raise ValueError("Use one or more nonempty phrases and a positive result limit")
+    reading = cited or available
+    if reading and source != "arxiv":
+        raise ValueError("--cited and --available require the arXiv reading index")
+    if (not terms and not cited) or any(not t.strip() for t in terms) or limit < 1:
+        raise ValueError("Use nonempty phrases or --cited and a positive result limit")
     terms = list(dict.fromkeys(t.strip().lower() for t in terms))
     refs = notebook.execute(
         "SELECT DISTINCT ref,question_id FROM notes WHERE ref IS NOT NULL"
@@ -128,25 +159,33 @@ def search(notebook, source, terms, *, path=None, titles=False, unseen=False, li
     )
     title = "contains(lower(title), ?)"
     term = title if titles else f"({title} OR contains(lower(abstract), ?))"
-    condition = " AND ".join(term for _ in terms)
-    score = " + ".join(f"CAST({title} AS INT)" for _ in terms)
+    filters = [term for _ in terms]
+    if cited:
+        filters.append("citation_count IS NOT NULL")
+    if available:
+        filters.append("has_text")
+    if unseen:
+        filters.append("ref NOT IN (SELECT ref FROM mentions)")
+    condition = " AND ".join(filters)
+    score = " + ".join(f"CAST({title} AS INT)" for _ in terms) or "0"
     parameters = terms + [t for t in terms for _ in range(1 if titles else 2)] + [limit]
-    exclude = "AND ref NOT IN (SELECT ref FROM mentions)" if unseen else ""
-    with corpus(source, path) as (db, snapshot):
+    extra = RANK_FIELDS if reading else ""
+    order = "list_position" if cited else "title_hits DESC, year DESC, ref"
+    with corpus(source, path, reading=reading) as (db, snapshot):
         db.register("mentions", mentions)
         result = db.execute(
             f"""
             WITH hits AS (
-                SELECT ref, year, title, doi, {score} AS title_hits FROM library
-                WHERE {condition} {exclude}
-                ORDER BY title_hits DESC, year DESC, ref LIMIT ?
+                SELECT ref, year, title, doi, {score} AS title_hits {extra} FROM library
+                WHERE {condition}
+                ORDER BY {order} LIMIT ?
             ), known AS (
                 SELECT ref, list(question_id ORDER BY question_id) AS questions
                 FROM mentions GROUP BY ref
             )
             SELECT hits.*, coalesce(known.questions, []) AS mentioned_in
             FROM hits LEFT JOIN known USING(ref)
-            ORDER BY title_hits DESC, year DESC, ref
+            ORDER BY {order}
         """,
             parameters,
         )
@@ -157,6 +196,8 @@ def search(notebook, source, terms, *, path=None, titles=False, unseen=False, li
         "terms": terms,
         "titles_only": titles,
         "unseen_only": unseen,
+        "rank_by_citations": cited,
+        "available_only": available,
         "limit": limit,
         "hits": hits,
     }

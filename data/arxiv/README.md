@@ -1,5 +1,7 @@
 # arXiv metadata
 
+For paper bodies, see [Find and read arXiv papers](markdown.md). That optional collection has 1,730,536 extractions. A separate citation index ranks the papers with recorded references to their arXiv versions.
+
 The [reference catalog](release-316.json) has **3,294,281 distinct papers**, with abstracts for all and a DOI field on 1,352,416. It uses [Cornell's Kaggle release 316](https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/316), dated December 12, 2026. The latest first submission in it is December 10. See [arXiv's bulk access options](https://info.arxiv.org/help/bulk_data/index.html).
 
 | Item | Bytes |

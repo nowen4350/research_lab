@@ -67,18 +67,22 @@ The optional search uses the locked DuckDB and PyArrow packages. Run `uv sync --
 | Input | Default location | Preparation |
 | --- | --- | --- |
 | arXiv titles and abstracts | `.local/arxiv/catalog-316/` | [Build the Parquet catalog](../data/arxiv/#build-a-local-catalog). |
+| arXiv citation counts and text availability | `.local/arxiv/reading.duckdb` | [Prepare the reading index](../data/arxiv/markdown.md). |
 | PubMed topic screen | `.local/pubmed-screen.duckdb` | Run `uv run --locked python frontier index-screen "$OUT/cohort.jsonl.gz"` on the [four-topic extract](../research/evidence-frontier/#build-the-full-study). |
 | Full PubMed | Supply `--path "$PUBMED_ROOT/native/full.duckdb"` | Open a [native database](../data/pubmed/) read-only. |
 | Candidate publication pairs | `.local/publication-links.parquet` | [Build the DOI comparison](../data/arxiv/#look-for-related-pubmed-records) from both collections. |
 
 ```bash
 uv run --locked python frontier search arxiv "value of information" --titles
+uv run --locked python frontier search arxiv "value of information" --titles --cited --available
 uv run --locked python frontier search pubmed ctDNA resection
 uv run --locked python frontier search pubmed ctDNA resection --unseen --limit 5
 uv run --locked python frontier matches pmid:31467326
 ```
 
-Each search requires all literal phrases, ignoring case. More title matches rank first, then newer years and the record ID. The output identifies the snapshot. PubMed queries omit records marked as retractions, retracted publications, expressions of concern or published errata. Check corrections separately when verifying a claim. A topic screen has narrower coverage than the complete database.
+Search requires all supplied phrases, ignoring case. More title matches rank first, then newer years and the record ID. The output identifies the snapshot. PubMed queries omit records marked as retractions, retracted publications, expressions of concern or published errata. Check corrections separately when verifying a claim. A topic screen has narrower coverage than the complete database.
+
+For arXiv, `--available` requires a nonempty Markdown extraction. `--cited` requires a citation match and orders results by the number of works citing the preprint in the July 2026 Crossref data. You can omit the phrases with `--cited`. Global ranks stay fixed when filtering. Records missing citation counts remain discoverable without that flag. Both filters work locally. Use [the reader](../data/arxiv/markdown.md#read-one-paper) to fetch a paper.
 
 DuckDB joins results to the SQLite reference IDs in memory. `--unseen` excludes exact identifiers already cited anywhere in the notebook. A preprint and a journal record have different identifiers even when a DOI links them. `matches` retains all candidates, including ambiguous records and the snapshot versions. A shared DOI alone cannot establish independence.
 
