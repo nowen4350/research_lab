@@ -190,7 +190,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (13)
+## Checks with results (14)
 
 <a id="search-stopping"></a>
 
@@ -279,6 +279,14 @@ The December 17, 2026 PubMed search for all eight IDs returned two protocols and
 184,441 shared DOI strings produced 184,775 candidate pairs. Of the shared strings, 318 had multiple records on at least one side in these snapshots. [Read the check](../data/arxiv/bridge-316.json)
 
 `links.coverage` · [data/arxiv/bridge.sql](../data/arxiv/bridge.sql)
+
+<a id="replication-value"></a>
+
+### When seven results can be checked again, should we buy the ones most likely to change a decision?
+
+On 28 comparisons the rule predicted a saving of 0.480 points but lost 0.150 against stopping and 0.023 against random checks. Its main decision switches needed a crossing rate above 66.7%. The held-out rate for those switches was 66.1%. [Read the check](../research/replication/README.md)
+
+`replication.value` · [Background](https://doi.org/10.1177/2515245918810225) · [arxiv:2604.26268](https://arxiv.org/abs/2604.26268)
 
 <a id="links-scope"></a>
 

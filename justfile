@@ -17,6 +17,11 @@ verify-search run=".local/question-search":
     python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/transfer/predictions.json {{quote(run)}}/grades --transfer --check --budget
     python3 research/question-search/review.py --verify {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades
 
+# Check the frozen replication forecasts, held-out scores and all seven-item lists.
+verify-replication run=".local/replication":
+    python3 research/replication/grade.py {{quote(run)}} --check
+    python3 research/replication/diagnose.py {{quote(run)}} --check
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

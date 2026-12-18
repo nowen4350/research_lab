@@ -8,6 +8,7 @@ from math import comb
 
 import forecast
 import pytest
+from diagnose import changes, fixed_lists
 from grade import summary
 from packets import (
     COUNTS,
@@ -140,10 +141,26 @@ def test_forecast_error_costs_and_slate_guard():
     assert output["by_slate"]["1"]["margin"] == -F(1, 150)
     assert sum(s["margin"] for s in output["by_slate"].values()) == F(2, 3)
     assert not output["advance"]
+    switched = changes(pilot, packet, {"a": F(1), "b": F(0), "c": F(0)}, slots=1)
+    assert list(switched) == ["3"]
+    assert switched["3"]["realized_gain"] == switched["3"]["rate_when_changed"] == 1
+    assert switched["3"]["predicted_rate_when_changed"] == F(56, 75)
     with pytest.raises(ValueError, match="differ"):
         summary(totals, slates, rows[:-2])
     with pytest.raises(ValueError, match="Insufficient"):
         summary(totals, slates, rows[:-1])
+
+
+def test_count_all_fixed_lists_preserving_ties():
+    # Possible net returns for two purchases are 1/2, 0 and -1/2.
+    assert fixed_lists([F(-1, 2), F(0), F(1, 2)], 2, F(-1, 2), F(0)) == {
+        "lists": 3,
+        "match_or_beat_fixed": 2,
+        "beat_value": 2,
+        "beat_stop": 1,
+    }
+    with pytest.raises(ValueError, match="Insufficient"):
+        fixed_lists([], 1, F(0), F(0))
 
 
 def test_first_sample_trimmed_by_family_not_outcome():

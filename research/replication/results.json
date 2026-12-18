@@ -1,0 +1,109 @@
+{
+  "evaluation_sha256": "e69e417c9137db3238ec669da62a1037503f4f03662b820fc6d2e7360c6af3eb",
+  "tasks": 28,
+  "evaluation_estimates": 722,
+  "evaluation_families": 48,
+  "mean_crossing_probability": 0.60525074,
+  "uniform_minus_value_loss": -0.02285509,
+  "by_slate": {
+    "1": {
+      "tasks": 13,
+      "margin": 0.01786709
+    },
+    "2": {
+      "tasks": 15,
+      "margin": -0.04072218
+    }
+  },
+  "omit_one_family_range": [
+    -0.06772121,
+    0.02176657
+  ],
+  "advance": false,
+  "policies": {
+    "stop": {
+      "packets": 0.0,
+      "forecast_high": 9.5037629,
+      "up": 0.0,
+      "down": 0.0,
+      "predicted_gross_gain": 0.0,
+      "false_high": 0.69281231,
+      "miss": 8.1360702,
+      "error_loss": 9.52169483,
+      "total_loss": 9.52169483,
+      "net_gain": 0.0,
+      "predicted_net_gain": 0.0,
+      "break_even_cost": null
+    },
+    "uniform": {
+      "packets": 7.0,
+      "forecast_high": 9.97686016,
+      "up": 0.55401989,
+      "down": 0.08092264,
+      "predicted_gross_gain": 0.19210482,
+      "false_high": 0.84639244,
+      "miss": 7.81655308,
+      "error_loss": 9.50933796,
+      "total_loss": 9.64933796,
+      "net_gain": -0.12764313,
+      "predicted_net_gain": 0.05210482,
+      "break_even_cost": 0.00176527
+    },
+    "fixed": {
+      "packets": 7.0,
+      "forecast_high": 10.22860496,
+      "up": 0.76127,
+      "down": 0.03642794,
+      "predicted_gross_gain": 0.21398377,
+      "false_high": 0.86448806,
+      "miss": 7.58290389,
+      "error_loss": 9.31188002,
+      "total_loss": 9.45188002,
+      "net_gain": 0.06981481,
+      "predicted_net_gain": 0.07398377,
+      "break_even_cost": 0.02997354
+    },
+    "uncertainty": {
+      "packets": 7.0,
+      "forecast_high": 10.23154113,
+      "up": 0.72777835,
+      "down": 1.2e-07,
+      "predicted_gross_gain": 0.16678861,
+      "false_high": 0.96317834,
+      "miss": 7.678658,
+      "error_loss": 9.60501469,
+      "total_loss": 9.74501469,
+      "net_gain": -0.22331986,
+      "predicted_net_gain": 0.02678861,
+      "break_even_cost": -0.01190284
+    },
+    "value": {
+      "packets": 7.0,
+      "forecast_high": 11.28968737,
+      "up": 1.85335266,
+      "down": 0.0674282,
+      "predicted_gross_gain": 0.61966678,
+      "false_high": 1.29161988,
+      "miss": 6.9489533,
+      "error_loss": 9.53219305,
+      "total_loss": 9.67219305,
+      "net_gain": -0.15049822,
+      "predicted_net_gain": 0.47966678,
+      "break_even_cost": -0.00149975
+    },
+    "optional": {
+      "packets": 4.09563719,
+      "forecast_high": 11.26740521,
+      "up": 1.76364231,
+      "down": 0.0,
+      "predicted_gross_gain": 0.58509103,
+      "false_high": 1.29013124,
+      "miss": 6.96974682,
+      "error_loss": 9.55000931,
+      "total_loss": 9.63192205,
+      "net_gain": -0.11022722,
+      "predicted_net_gain": 0.50317828,
+      "break_even_cost": -0.00691333
+    }
+  }
+}
