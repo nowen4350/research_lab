@@ -10,6 +10,11 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 | `just replay lab-v1 warehouse "$PUBMED_ROOT"` | The existing read-only native databases. The [checker](../data/pubmed/summary_tables.py) compares the snapshots, screen, interval parser and eight SQL tables. |
 | `just replay grants-v1 grants "$FUNDING"` | The [FY2016 grant study](../research/grant-traces/) and its [three source releases](../data/funding/). The original query also checks the hash of a private 976 KB file of publication years. |
 | `just replay grants-v2 grant-review "$FUNDING"` | The [two-cohort review test](../research/grant-traces/transfer.md), five manifests and both year extracts. Use `grant-plan` for the selections alone. The 2016 check remains available under both versions. |
+| `just replay grants-v3 funding "$FUNDING"` | The [expanded reader](../data/funding/#how-to-check-a-change-to-the-reader), 45 current Parquet files, receipts and both year extracts. Use `grant-refresh` for study compatibility or `grant-amounts` for the [ledger comparison](../research/grant-traces/differences.md). |
+
+### A change that needed a new version
+
+USAspending introduced two codes that also occur in older extracts. The original reader missed 248,564 actions. [The newer version](grants-v3.json) adds those codes and checks the raw distribution. It keeps the original review choices fixed. [The previous release](grants-v2.json) still reproduces the study under the old definition. To check a future loader, compare both the rows that should change and a study that should stay fixed. An unchanged headline alone would have missed this error.
 
 ## What is fixed
 
