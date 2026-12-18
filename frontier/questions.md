@@ -92,6 +92,18 @@ Allow up to K unflagged deliveries to change. Compare the exact range with the c
 
 `logic.spillover` · reason · about 35 min for the next step · Needs [logic.bounds](#logic-bounds) · [arxiv:2607.21191](https://arxiv.org/abs/2607.21191)
 
+<a id="machines-fork"></a>
+
+### When should a tracker buy a second view of a fork or leave the branch unresolved?
+
+An extra position reading may repeat the same ambiguity. A second angle could help if its failures differ from those of the first.
+
+Draw a synthetic fork and specify the projection, error and missingness assumptions. Hold out layouts before selecting a policy.
+
+**Test**  Give each policy the same time and measurement budget. Compare another frame, a second angle, an adaptive choice and abstention. Count wrong branches, unresolved cases and delays separately. Check sensitivity to correlated errors.
+
+`machines.fork` · reason · about 35 min for the next step · Needs [machines.hidden](#machines-hidden) · [research/micromachines/measurement.md](../research/micromachines/measurement.md)
+
 <a id="evidence-transfer"></a>
 
 ### Can one disease inform a decision about another without importing misleading certainty?
@@ -140,18 +152,6 @@ Define an observable milestone, such as a public comparative report answering a 
 
 `forecasts.horizon` · reason · about 40 min for the next step · Needs [links.scope](#links-scope) · [research/evidence-frontier/README.md](../research/evidence-frontier/README.md) · [data/arxiv/README.md](../data/arxiv/README.md)
 
-<a id="machines-hidden"></a>
-
-### Which properties of a molecular machine could be recovered from a coarse record of motion?
-
-Hidden states complicate the interpretation of systems at every scale. A small stochastic model makes the ambiguity testable.
-
-Use an abstract finite-state example from the literature. Hide one state and compare two models that produce the same visible transitions.
-
-**Test**  Find a statistic that distinguishes the two on held-out simulated traces or prove observational equivalence under the stated measurement rule. Keep physical feasibility separate from model identifiability.
-
-`machines.hidden` · reason · about 35 min for the next step · [arxiv:2511.10337](https://arxiv.org/abs/2511.10337) · [Background](https://www.nobelprize.org/uploads/2018/06/popular-chemistryprize2016-1.pdf)
-
 ## Waiting for evidence (2)
 
 <a id="agents-cost"></a>
@@ -178,7 +178,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (19)
+## Checks with results (20)
 
 <a id="search-stopping"></a>
 
@@ -331,3 +331,11 @@ A three-paper citation chain connects navigation, detachable delivery and stenti
 The parser flagged 1,492 of 115,547 checkable papers. Requiring 100 citing PMIDs retained only 25 flags at the paper level. The two groups also differed in how often the parser found a pair. These are review candidates, with no adjudicated error rate. [Read the check](../research/statistical-checks/README.md)
 
 `stats.citations` · [research/statistical-checks/results.json](../research/statistical-checks/results.json)
+
+<a id="machines-hidden"></a>
+
+### Which properties of a molecular machine could be recovered from a coarse record of motion?
+
+All coarse records in our three-state family have the same law at every length. With the finer instrument, exact label proportions at two timings determine the sign of stationary circulation and three determine its magnitude. Finite samples and selective recording change what can be inferred. This is a mathematical example. [Read the check](../research/micromachines/measurement.md)
+
+`machines.hidden` · [arxiv:2511.10337](https://arxiv.org/abs/2511.10337) · [Background](https://www.nobelprize.org/uploads/2018/06/popular-chemistryprize2016-1.pdf)

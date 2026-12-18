@@ -907,5 +907,30 @@
         "ref": "repo:research/transit/README.md"
       }
     ]
+  },
+  {
+    "id": "machines.fork",
+    "track": "machines",
+    "question": "When should a tracker buy a second view of a fork or leave the branch unresolved?",
+    "reason": "An extra position reading may repeat the same ambiguity. A second angle could help if its failures differ from those of the first.",
+    "next_step": "Draw a synthetic fork and specify the projection, error and missingness assumptions. Hold out layouts before selecting a policy.",
+    "test": "Give each policy the same time and measurement budget. Compare another frame, a second angle, an adaptive choice and abstention. Count wrong branches, unresolved cases and delays separately. Check sensitivity to correlated errors.",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 35,
+    "needs": [
+      "machines.hidden"
+    ],
+    "related": [
+      "machines.navigation",
+      "supply.switches"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "body": "A deliberately simple example where recording policy changes the inferred direction.",
+        "ref": "repo:research/micromachines/measurement.md"
+      }
+    ]
   }
 ]

@@ -53,6 +53,8 @@ Yet the internal motion differs. Both tables have column sums of eight, so a uni
 
 **One different measurement has value.** At the first observed departure from A, briefly distinguish B from C. Given departure, the chance of B is 1/2 versus 3/4. With equal prior odds and one point for identifying the machine, guess machine 2 on B and machine 1 on C. Expected accuracy rises from 50% to (3/4 + 1/2)/2 = 62.5%. That check is worth at most 0.125 points before costs. More A/X observations alone are worth zero for this choice. Other models can reveal hidden processes through timing, as studied by [Piephoff and Cao](https://arxiv.org/abs/2511.10337).
 
+**Timing reverses the interpretation.** If the machine is still at X one frame later, the probability of B is now 1/2 versus 3/8. The original rule would be right only 7/16 of the time. Reversing the guesses raises this to 9/16. A different comparison in [the exact experiment](measurement.md) finds two observations that are worth zero individually but profitable together. Run `just verify-motion` to check the results.
+
 **Next experiment.** Use a simulated fork with two branches that can produce similar position signals. Compare one extra measurement, continued observation and abstention at equal budgets on unseen layouts. Track wrong-branch decisions, abstentions, time and measurement cost. Whether an extra angle helps is a hypothesis to test.
 
 ## Check the paper trail
@@ -60,9 +62,10 @@ Yet the internal motion differs. Both tables have column sums of eight, so a uni
 ```bash
 python3 frontier init
 python3 frontier graph machines.navigation
+python3 frontier graph machines.hidden
 ```
 
-The graph contains three directed PubMed citations and two suggested readings. The 2025 stent article cites the 2023 delivery article (reference 36), which cites the 2021 navigation paper (reference 30). TrainBot also cites the 2021 paper (reference 27). We verified those edges in the full articles. Three of the six records lacked outgoing references in our snapshot. The suggested readings bridge gaps without asserting citations.
+The navigation graph contains three directed PubMed citations and two suggested readings. The 2025 stent article cites the 2023 delivery article (reference 36), which cites the 2021 navigation paper (reference 30). TrainBot also cites the 2021 paper (reference 27). We verified those edges in the full articles. Three of the six records lacked outgoing references in our snapshot. The [measurement graph](../../frontier/graphs/machines.hidden.json) links the theory and the statistical comparison. Suggested readings record our choices without asserting citations.
 
 Local search used PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69`. A search for `microrobot* "bile duct*"` returned three records, missing the 2026 goat study. Its abstract describes miniature robots and omits the organ. We found the organ in the authors' report and verified the article by PMID. This illustrates why a keyword result count alone is a poor measure of the frontier.
 

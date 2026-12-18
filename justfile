@@ -30,6 +30,10 @@ verify-evidence run=".local/evidence-frontier":
 verify-transit run=".local/transit":
     python3 research/transit/alert_scores.py {{quote(run)}} --check
 
+# Recompute the three hidden-state examples, decisions and finite observation probabilities.
+verify-motion:
+    python3 research/micromachines/motion.py --check
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

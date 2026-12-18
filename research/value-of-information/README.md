@@ -8,6 +8,8 @@ Compare exact planning, one-step lookahead and tabular Q-learning in three small
 
 For a decision based on the missing judgments from a real search, try [which paper to review next](../question-search/review.md). The comparison counts come from the search. The probability models are illustrative.
 
+For a decision where an opportunity expires, [two timed measurements](../micromachines/measurement.md#when-the-first-purchase-is-worth-zero-alone) use this solver. Waiting for the next frame closes the first window. Each reading alone is worthless for identifying the machine, but an adaptive pair can pay.
+
 ## Try an investigation
 
 From this directory (`cd research/value-of-information` at the repository root), start with the rounding example. The trace shows why either question alone is a losing proposition and asking both can pay off.

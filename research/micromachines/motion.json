@@ -1,0 +1,155 @@
+{
+  "weather": [
+    [
+      "0",
+      "1"
+    ],
+    [
+      "1/4",
+      "3/4"
+    ]
+  ],
+  "instrument": [
+    [
+      "1/2",
+      "1/2"
+    ],
+    [
+      "1/4",
+      "3/4"
+    ]
+  ],
+  "stationary_current": [
+    "0",
+    "1/24",
+    "1/24"
+  ],
+  "unrestricted_current_bounds": [
+    "-1/8",
+    "1/8"
+  ],
+  "given_entry_3_of_4": [
+    "-1/32",
+    "3/32"
+  ],
+  "from_three_proportions": [
+    "0",
+    "1/24",
+    "1/24"
+  ],
+  "same_two_proportions": [
+    {
+      "second": "3/8",
+      "third": "7/16",
+      "current": "1/24"
+    },
+    {
+      "second": "3/8",
+      "third": "3/8",
+      "current": "3/64"
+    }
+  ],
+  "given_k_visible_X": [
+    {
+      "k": 1,
+      "b_given_one": "1/2",
+      "b_given_two": "3/4",
+      "accuracy": "5/8",
+      "gain_before_waiting": "1/8"
+    },
+    {
+      "k": 2,
+      "b_given_one": "1/2",
+      "b_given_two": "3/8",
+      "accuracy": "9/16",
+      "gain_before_waiting": "3/64"
+    },
+    {
+      "k": 3,
+      "b_given_one": "1/2",
+      "b_given_two": "7/16",
+      "accuracy": "17/32",
+      "gain_before_waiting": "9/512"
+    },
+    {
+      "k": 4,
+      "b_given_one": "1/2",
+      "b_given_two": "41/96",
+      "accuracy": "103/192",
+      "gain_before_waiting": "63/4096"
+    }
+  ],
+  "noisy_first": "29/50",
+  "timed_pair": {
+    "price": "1/100",
+    "stop": "2/3",
+    "one_paid_read": "2/3",
+    "greedy": "2/3",
+    "first_move": "first",
+    "adaptive_accuracy": "67/96",
+    "expected_cost": "1/64",
+    "net_gain": "1/64",
+    "paths": {
+      "first=B advance=A two": "3/16",
+      "first=B advance=X second=B three": "9/32",
+      "first=B advance=X second=C two": "9/32",
+      "first=C two": "1/4"
+    }
+  },
+  "finite_budget": {
+    "32": {
+      "one": {
+        "positive": 0.00942207,
+        "negative": 0.00942207,
+        "open": 0.98115586
+      },
+      "two": {
+        "positive": 0.58525035,
+        "negative": 1.36e-06,
+        "open": 0.41474829
+      },
+      "three": {
+        "positive": 0.0739001,
+        "negative": 0.0,
+        "open": 0.9260999
+      },
+      "one_selective": {
+        "positive": 0.09671821,
+        "negative": 1.241e-05,
+        "open": 0.90326939
+      },
+      "one_corrected": {
+        "positive": 2e-08,
+        "negative": 0.00733444,
+        "open": 0.99266553
+      }
+    },
+    "128": {
+      "one": {
+        "positive": 0.01572806,
+        "negative": 0.01572806,
+        "open": 0.96854389
+      },
+      "two": {
+        "positive": 0.99808169,
+        "negative": 0.0,
+        "open": 0.00191831
+      },
+      "three": {
+        "positive": 0.98370082,
+        "negative": 0.0,
+        "open": 0.01629918
+      },
+      "one_selective": {
+        "positive": 0.73471799,
+        "negative": 3.5e-07,
+        "open": 0.26528166
+      },
+      "one_corrected": {
+        "positive": 0.00983539,
+        "negative": 0.01454092,
+        "open": 0.97562369
+      }
+    }
+  }
+}
