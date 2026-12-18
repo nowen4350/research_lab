@@ -1,0 +1,238 @@
+{
+  "settings": 32,
+  "scenarios": 9,
+  "fixed": {
+    "loss": 5.09044,
+    "correct": 0.920323,
+    "wrong": 0.011314,
+    "unresolved": 0.068363,
+    "frame": 0.875,
+    "side": 0.125,
+    "blank": 0.125,
+    "ticks": 1.125
+  },
+  "adaptive": {
+    "reference": {
+      "wrong": 0.012919,
+      "unresolved": 0.064909,
+      "ticks": 0.330058
+    },
+    "rates_exceeding_either_limit": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.5,
+        0.0
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.5
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "setting_scenario_violations": 72,
+    "setting_scenarios_changed": 87,
+    "largest_setting_increase": {
+      "wrong": 0.022306,
+      "unresolved": 0.024033
+    }
+  },
+  "skip_unchanged": {
+    "reference": {
+      "wrong": 0.011314,
+      "unresolved": 0.068363,
+      "ticks": 0.423462
+    },
+    "rates_exceeding_either_limit": [],
+    "setting_scenario_violations": 0,
+    "setting_scenarios_changed": 0,
+    "largest_setting_increase": {
+      "wrong": 0.0,
+      "unresolved": 0.0
+    },
+    "first_decisions": 412,
+    "skipped": 312,
+    "share_of_loss_saving": 0.925693
+  },
+  "per_setting_all_rates": {
+    "reference": {
+      "wrong": 0.011314,
+      "unresolved": 0.068363,
+      "ticks": 0.415649
+    },
+    "rates_exceeding_either_limit": [],
+    "setting_scenario_violations": 0,
+    "setting_scenarios_changed": 0,
+    "largest_setting_increase": {
+      "wrong": 0.0,
+      "unresolved": 0.0
+    },
+    "minimum_ticks": "3405/8192",
+    "settings_switching_after_blank": 2
+  },
+  "outside_grid": {
+    "layout": "1/3/1/5",
+    "shortcut": {
+      "loss": 10.786611,
+      "correct": 0.80718,
+      "wrong": 0.055434,
+      "unresolved": 0.137386,
+      "frame": 0.904297,
+      "side": 0.0,
+      "blank": 0.113037,
+      "ticks": 0.904297
+    },
+    "minimum_ticks": "48719/64896",
+    "plans_in_mixture": 3,
+    "reference": {
+      "wrong": 0.055434,
+      "unresolved": 0.116358,
+      "ticks": 0.750724
+    },
+    "rates_exceeding_either_limit": [],
+    "setting_scenario_violations": 0,
+    "setting_scenarios_changed": 8,
+    "largest_setting_increase": {
+      "wrong": 0.0,
+      "unresolved": 0.0
+    }
+  },
+  "reference_only": {
+    "reference": {
+      "wrong": 0.011314,
+      "unresolved": 0.068363,
+      "ticks": 0.377194
+    },
+    "rates_exceeding_either_limit": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        1.0,
+        0.5
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "setting_scenario_violations": 79,
+    "setting_scenarios_changed": 103,
+    "largest_setting_increase": {
+      "wrong": 0.027344,
+      "unresolved": 0.036078
+    },
+    "weights": [
+      "1709/10605",
+      "94853/115342",
+      "199667/12110910"
+    ],
+    "prices": [
+      {
+        "reuse": [
+          0.5,
+          0.0
+        ],
+        "wrong": "206336/2121",
+        "unresolved": "15872/707"
+      }
+    ],
+    "minimum_ticks": "2808787/7446528"
+  },
+  "all_rates": {
+    "reference": {
+      "wrong": 0.011314,
+      "unresolved": 0.068363,
+      "ticks": 0.405727
+    },
+    "rates_exceeding_either_limit": [],
+    "setting_scenario_violations": 18,
+    "setting_scenarios_changed": 24,
+    "largest_setting_increase": {
+      "wrong": 0.001371,
+      "unresolved": 0.026356
+    },
+    "weights": [
+      "241/4340",
+      "1441/6510",
+      "269/372"
+    ],
+    "prices": [
+      {
+        "reuse": [
+          0.0,
+          0.0
+        ],
+        "wrong": "40947160/229369",
+        "unresolved": "28741576/688107"
+      },
+      {
+        "reuse": [
+          0.0,
+          1.0
+        ],
+        "wrong": "7859752/229369",
+        "unresolved": "8170040/688107"
+      },
+      {
+        "reuse": [
+          1.0,
+          0.0
+        ],
+        "wrong": "3370392/32767",
+        "unresolved": "325304/14043"
+      },
+      {
+        "reuse": [
+          1.0,
+          1.0
+        ],
+        "wrong": "0",
+        "unresolved": "0"
+      }
+    ],
+    "minimum_ticks": "412141/1015808"
+  }
+}

@@ -99,18 +99,6 @@ Collect independently authored statements and intended meanings from new report 
 
 `agents.intent` · check · about 30 min for the next step · Needs [agents.language](#agents-language) · [research/agent-language/cohort-results.md](../research/agent-language/cohort-results.md)
 
-<a id="machines-fork"></a>
-
-### When should a tracker buy a second view of a fork or leave the branch unresolved?
-
-An extra position reading may repeat the same ambiguity. A second angle could help if its failures differ from those of the first.
-
-Draw a synthetic fork and specify the projection, error and missingness assumptions. Hold out layouts before selecting a policy.
-
-**Test**  Give each policy the same time and measurement budget. Compare another frame, a second angle, an adaptive choice and abstention. Count wrong branches, unresolved cases and delays separately. Check sensitivity to correlated errors.
-
-`machines.fork` · reason · about 35 min for the next step · Needs [machines.hidden](#machines-hidden) · [research/micromachines/measurement.md](../research/micromachines/measurement.md)
-
 <a id="evidence-transfer"></a>
 
 ### Can one disease inform a decision about another without importing misleading certainty?
@@ -134,6 +122,18 @@ Draw three candidate causal graphs with the same observed association. List whic
 **Test**  For each pair of graphs, state an observable difference or construct two models that agree on the observations. Distinguish a distant tissue hypothesis from evidence for it.
 
 `systems.origin` · collect · about 25 min for the next step · [pmid:42735774](https://pubmed.ncbi.nlm.nih.gov/42735774) · [nct:NCT06653127](https://clinicaltrials.gov/study/NCT06653127)
+
+<a id="machines-rare"></a>
+
+### When can a tracker safely ignore a reply it has never seen?
+
+We skipped a purchase when every possible reply led to the same action. A short recording can make a rare reply look impossible.
+
+Fix a budget for a finite calibration record. Compare treating missing replies as impossible, keeping the full list, and using simultaneous upper confidence bounds on the missed probability.
+
+**Test**  On a new synthetic error family, freeze choices before opening rare outcomes. Report time saved, changes to wrong and unresolved rates, and the frequency of failed guarantees by setting. Include a shift in the error law.
+
+`machines.rare` · reason · about 30 min for the next step · Needs [machines.fork](#machines-fork) · [research/micromachines/fork.md](../research/micromachines/fork.md)
 
 <a id="systems-delay"></a>
 
@@ -173,7 +173,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (24)
+## Checks with results (25)
 
 <a id="search-stopping"></a>
 
@@ -342,6 +342,14 @@ The frozen checker made no false acceptances or contradictions on 480 generated 
 With M flagged and at most K other outcomes changing, the sharp count range runs from −min(M+K,S) to min(M+K,N−S). A shared vehicle can leave gaps. In a four-job queue, moving only to save the long job allows changes of zero or −2. Lean proves the bounds. Python and Prolog check 440 queues. [Read the check](../research/early-warning/spillover.md)
 
 `logic.spillover` · Needs [logic.bounds](#logic-bounds) · [arxiv:2607.21191](https://arxiv.org/abs/2607.21191)
+
+<a id="machines-fork"></a>
+
+### When should a tracker buy a second view of a fork or leave the branch unresolved?
+
+The simulated tracker lowered loss from 5.090 to 3.575 across 32 reserved settings but raised the wrong-branch rate from 1.131% to 1.292%. A follow-up saved 63.1% of waiting time while preserving both error and unresolved rates in each setting. The shortcut missed the minimum in an example outside the grid. [Read the check](../research/micromachines/fork.md)
+
+`machines.fork` · Needs [machines.hidden](#machines-hidden) · [research/micromachines/measurement.md](../research/micromachines/measurement.md)
 
 <a id="stats-citations"></a>
 

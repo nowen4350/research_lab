@@ -1024,5 +1024,30 @@
         "ref": "repo:research/agent-language/cohort-results.md"
       }
     ]
+  },
+  {
+    "id": "machines.rare",
+    "track": "machines",
+    "kind": "reason",
+    "priority": 3,
+    "minutes": 30,
+    "question": "When can a tracker safely ignore a reply it has never seen?",
+    "reason": "We skipped a purchase when every possible reply led to the same action. A short recording can make a rare reply look impossible.",
+    "next_step": "Fix a budget for a finite calibration record. Compare treating missing replies as impossible, keeping the full list, and using simultaneous upper confidence bounds on the missed probability.",
+    "test": "On a new synthetic error family, freeze choices before opening rare outcomes. Report time saved, changes to wrong and unresolved rates, and the frequency of failed guarantees by setting. Include a shift in the error law.",
+    "needs": [
+      "machines.fork"
+    ],
+    "related": [
+      "search.review",
+      "agents.cost"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "body": "The exact calculation can inspect every possible response, including a blank.",
+        "ref": "repo:research/micromachines/fork.md"
+      }
+    ]
   }
 ]

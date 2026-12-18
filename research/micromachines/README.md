@@ -55,7 +55,7 @@ Yet the internal motion differs. Both tables have column sums of eight, so a uni
 
 **Timing reverses the interpretation.** If the machine is still at X one frame later, the probability of B is now 1/2 versus 3/8. The original rule would be right only 7/16 of the time. Reversing the guesses raises this to 9/16. A different comparison in [the exact experiment](measurement.md) finds two observations that are worth zero individually but profitable together. Run `just verify-motion` to check the results.
 
-**Next experiment.** Use a simulated fork with two branches that can produce similar position signals. Compare one extra measurement, continued observation and abstention at equal budgets on unseen layouts. Track wrong-branch decisions, abstentions, time and measurement cost. Whether an extra angle helps is a hypothesis to test.
+**Which view is worth buying?** In a [simulated fork](fork.md), waiting for the side view can help even when the branches have exactly the same height. Across 32 reserved settings the lowest-loss tracker was faster but chose the wrong branch more often. Two simple shortcuts saved 63.1% of the wait while preserving each setting's rates of wrong and unresolved decisions. A counterexample shows when the shortcuts fall short.
 
 ## Check the paper trail
 

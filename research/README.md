@@ -28,7 +28,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 | Study | What to try | Run from the root |
 | --- | --- | --- |
-| [Micromachines](micromachines/) | Separate tracking from delivery in six linked reports. [Recover hidden motion](micromachines/measurement.md) in a three-state example and try selective recording. | `just verify-motion` |
+| [Micromachines](micromachines/) | Trace six linked reports, [recover hidden motion](micromachines/measurement.md) and [test which reading to skip](micromachines/fork.md) in a fork with two cameras. | `just verify-motion` |
 | [Value of information](value-of-information/) | Compare exact, greedy and learned decisions on synthetic problems, including a [late shipment](../data/supply-chain/). | `just decisions` |
 | [Shared vehicle](early-warning/spillover.md) in Early warning | Check when saving one long delivery can delay three others. | `python3 research/early-warning/spillover.py` |
 

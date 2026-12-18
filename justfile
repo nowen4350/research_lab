@@ -35,9 +35,11 @@ verify-evidence run=".local/evidence-frontier":
 verify-transit run=".local/transit":
     python3 research/transit/alert_scores.py {{quote(run)}} --check
 
-# Recompute the three hidden-state examples, decisions and finite observation probabilities.
+# Recompute hidden motion, fork decisions and minimum waiting times under error limits.
 verify-motion:
     python3 research/micromachines/motion.py --check
+    python3 research/micromachines/fork_scores.py --check
+    python3 research/micromachines/limits.py --check
 
 # Check the printed counts and compatible rounding ranges without a warehouse.
 verify-numbers:
