@@ -190,7 +190,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (12)
+## Checks with results (13)
 
 <a id="search-stopping"></a>
 
@@ -287,3 +287,11 @@ The December 17, 2026 PubMed search for all eight IDs returned two protocols and
 A wider search found earlier links for 66 of 352 selected pairs. The other 286 remain unresolved. [Read the check](../research/agent-language/README.md)
 
 `links.scope`
+
+<a id="machines-navigation"></a>
+
+### What has a magnetic robot actually done in a bile duct, and how was its position checked?
+
+A three-paper citation chain connects navigation, detachable delivery and stenting. A separate 2026 study tracked robots in a goat's bile duct and compared the path with X-rays. The selected studies do not establish a patient benefit. [Read the check](../research/micromachines/README.md)
+
+`machines.navigation` · [pmid:42777073](https://pubmed.ncbi.nlm.nih.gov/42777073) · [pmid:41124263](https://pubmed.ncbi.nlm.nih.gov/41124263)

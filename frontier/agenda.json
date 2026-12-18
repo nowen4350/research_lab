@@ -726,5 +726,37 @@
         "body": "Distinguish a miss in candidate generation from a miss in the final order."
       }
     ]
+  },
+  {
+    "id": "machines.navigation",
+    "track": "machines",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 15,
+    "question": "What has a magnetic robot actually done in a bile duct, and how was its position checked?",
+    "reason": "A device can be visible to a tracking system while the success of its intended task remains unknown.",
+    "next_step": "Separate steering, tracking, deployment and clinical outcomes. Verify the experimental setting for each paper and compare recorded references with the full text.",
+    "test": "Require a source for the measurement and setting, and check whether navigation in live anatomy and a therapeutic outcome were demonstrated together.",
+    "related": [
+      "machines.hidden",
+      "cca.policy",
+      "search.expand"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "pmid:42777073",
+        "body": "Real-time tracking during magnetic actuation. The accompanying university report identifies a goat model."
+      },
+      {
+        "kind": "supports",
+        "ref": "pmid:41124263",
+        "body": "Compare the demonstrations in artificial ducts and excised tissue with the live-animal tracking study."
+      }
+    ],
+    "answer": {
+      "body": "A three-paper citation chain connects navigation, detachable delivery and stenting. A separate 2026 study tracked robots in a goat's bile duct and compared the path with X-rays. The selected studies do not establish a patient benefit.",
+      "ref": "repo:research/micromachines/README.md"
+    }
   }
 ]
