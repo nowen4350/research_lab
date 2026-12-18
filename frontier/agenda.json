@@ -593,5 +593,138 @@
         "body": "Current metadata can contain later revisions. Do not use it as a frozen past corpus."
       }
     ]
+  },
+  {
+    "id": "search.question",
+    "track": "evidence",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 10,
+    "question": "Does knowing the kind of question help a reader with time for five papers?",
+    "reason": "Choosing an article for diagnosis, testing or treatment might improve a search even with the same case summary and reading budget.",
+    "next_step": "Replay the frozen predictions on the 60 NIST cases. Include the wrong question type and a citation boost as controls.",
+    "test": "Beat summary and the wrong type on known definite matches without losing ground to summary in either year. Bound the effect of missing judgments.",
+    "related": [
+      "evidence.context",
+      "agents.cost"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/question-search/results.json",
+        "body": "The two years use the same article collection. Lookup costs apply only to 20 questions with an additional field."
+      }
+    ],
+    "answer": {
+      "ref": "repo:research/question-search/README.md",
+      "body": "The question rule found a definite match in five reads for 32 of 60 cases, versus 29 for summary and 28 for the wrong question. The difference from summary could range from three behind to four ahead. Article relevance leaves clinical benefit unknown."
+    }
+  },
+  {
+    "id": "search.stopping",
+    "track": "evidence",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 5,
+    "question": "How few extra reviews could settle which search method finished ahead?",
+    "reason": "A shared paper can make two rankings succeed together. Some missing grades cancel from the decision entirely.",
+    "next_step": "Run the public review planner and replay all possible answers with the stopping rule.",
+    "test": "Confirm that every early stop agrees with completing all the judgments. Compare adaptive and random orders at equal review cost.",
+    "needs": [
+      "search.question"
+    ],
+    "related": [
+      "logic.bounds",
+      "agents.cost"
+    ],
+    "answer": {
+      "ref": "repo:research/question-search/review.md",
+      "body": "Only nine of 24 missing judgments can change the difference. Four agreeing answers from the five most direct checks can settle whether the question rule wins. The hardest path requires nine reviews. These bounds hold across all 512 possible assignments."
+    }
+  },
+  {
+    "id": "search.transfer",
+    "track": "evidence",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 10,
+    "question": "Does the question rule still help when the summaries come from ICU records?",
+    "reason": "A gain on constructed cases could disappear when the source, collection or assessment coverage changes.",
+    "next_step": "Verify the common index, the new ranking digest and the separate comparison for 2016.",
+    "test": "Beat summary alone and the rotated question type on known definite matches in five reads. Keep the 30 new cases separate and count what the old article list misses.",
+    "needs": [
+      "search.question"
+    ],
+    "related": [
+      "search.stopping",
+      "evidence.transfer"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/question-search/transfer-results.json",
+        "body": "Every case had a known match in the index. Only 22 had one in the first 100 results."
+      }
+    ],
+    "answer": {
+      "ref": "repo:research/question-search/transfer.md",
+      "body": "The direction repeated with 11 of 30 successes versus nine for summary and seven for the wrong question. The lead could range from six behind to nine ahead because of missing grades. The older index covered 1,284 of 2,050 definite pairs."
+    }
+  },
+  {
+    "id": "search.review",
+    "track": "evidence",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 10,
+    "question": "Do independent readers agree on the few papers that could change the result?",
+    "reason": "The review planner assumes a reliable yes or no at a fixed cost. An inaccessible paper or a disagreement can invalidate both assumptions.",
+    "next_step": "Arrange independent reading of all nine items with the reader guide. The private packets use different orders. Leave unavailable papers and disagreements across the definite threshold unresolved.",
+    "test": "Keep reviewers unaware of ranks and methods. Record two judgments, elapsed time and unresolved pairs. Replay the adaptive and random policies on the same resolved answers and bound the rest. Preserve the original benchmark.",
+    "needs": [
+      "search.stopping"
+    ],
+    "related": [
+      "evidence.context",
+      "cca.policy"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/question-search/review.md",
+        "body": "All nine papers returned body text in NLM's archive. Keep the review queue, individual grades and clinical summaries private."
+      },
+      {
+        "kind": "lead",
+        "ref": "repo:research/question-search/reader-guide.md",
+        "body": "The reader instructions separate source access, relevance, elapsed time and uncertainty."
+      }
+    ]
+  },
+  {
+    "id": "search.expand",
+    "track": "evidence",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 15,
+    "question": "Can a citation or a subject heading recover a paper that keyword search never offers?",
+    "reason": "Reranking the same 100 papers cannot recover a known hit in 13 of the first 60 cases or eight of the next 30. More candidates also cost time and may repeat the same evidence.",
+    "next_step": "Specify a fresh test split by study and time. Compare 100 summary matches with a fixed mixture of 80 summary matches and 20 from references or shared subject headings. Decide how to handle duplicates and empty slots.",
+    "test": "Freeze a five-read budget, candidate rules and a common final ordering. Report known matches in 100 and five, judgments missing, cohort reuse and elapsed time. Compare with 100 summary matches at equal cost.",
+    "needs": [
+      "search.transfer"
+    ],
+    "related": [
+      "links.audit",
+      "cca.reuse",
+      "agents.cost"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/question-search/transfer.md",
+        "body": "Distinguish a miss in candidate generation from a miss in the final order."
+      }
+    ]
   }
 ]

@@ -8,7 +8,7 @@ For new investigations, follow the [working guide](AGENTS.md). Git holds protoco
 
 Start literature discovery in the [local paper browser and command line](papers/). Check the snapshot and open the source record before relying on a hit. Use live sources to fill a coverage gap, verify current or consequential claims, or follow an explicit request for web research.
 
-**Which detail is worth a reading slot?** In [60 case searches](research/question-search/), using the type of question helped find a definitely relevant paper in the first five for 32 cases, up from 29 using the summary alone. Nine missing judgments could change the conclusion.
+**Which detail is worth a reading slot?** In [60 case searches](research/question-search/), using the type of question found a definitely relevant paper in the first five for 32 cases, up from 29 using the summary alone. A [second test on 30 new summaries](research/question-search/transfer.md) found 11 vs 9. Missing judgments could reverse both results. Try the [review planner](research/question-search/review.md) with `python3 research/question-search/review.py`.
 
 The [early warning study](research/early-warning/) asks what evidence would show that detecting a recurrence sooner helps someone with cholangiocarcinoma. Even deciding which papers to combine is difficult. A report mentions 53 participants from a smaller cohort. The study it cites is restricted to a cancer site with just 35 participants in the larger report. [Check the counts](research/early-warning/cohorts.md) and see what remains unresolved.
 

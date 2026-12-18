@@ -1,7 +1,7 @@
 from itertools import product
 
 import pytest
-from comparison import compare, influential, summarize
+from comparison import compare, influential, minimum_reviews, summarize
 
 
 def test_exact_extremes_with_shared_unknowns():
@@ -44,3 +44,39 @@ def test_report_judged_slots_and_missing_outcomes():
         compare([])
     with pytest.raises(ValueError, match="at least"):
         summarize([([], {})])
+
+
+def test_cheapest_conclusive_reviews_against_all_partial_answers():
+    # Use the same IDs across two cases. Assessments remain specific to a case.
+    cases = [([1, 2], [2, 3], {}), ([1, 3], [3], {3: 0})]
+    keys = [(j, p) for j, (a, b, g) in enumerate(cases) for p in sorted(set(a + b) - g.keys())]
+    for known in product((-1, 0, 2), repeat=len(keys)):
+        possible = []
+        for state in product((-1, 0, 2), repeat=len(keys)):
+            if any(k != -1 and k != s for k, s in zip(known, state, strict=True)):
+                continue
+            cost = known.count(-1) - state.count(-1)
+            outcomes = set()
+            for actual in product((0, 2), repeat=len(keys)):
+                if any(s != -1 and a != s for a, s in zip(actual, state, strict=True)):
+                    continue
+                lookup = dict(zip(keys, actual, strict=True))
+                net = 0
+                for j, (old, new, g) in enumerate(cases):
+                    net += any(lookup.get((j, p), g.get(p)) == 2 for p in new)
+                    net -= any(lookup.get((j, p), g.get(p)) == 2 for p in old)
+                outcomes.add(net > 0)
+            if len(outcomes) == 1:
+                possible.append((outcomes.pop(), cost))
+        pairs = [
+            (a, b, g | {p: v for (k, p), v in zip(keys, known, strict=True) if k == j})
+            for j, (a, b, g) in enumerate(cases)
+        ]
+        assert minimum_reviews(pairs) == {
+            "strict_lead": min((c for d, c in possible if d), default=None),
+            "tie_or_behind": min((c for d, c in possible if not d), default=None),
+        }
+    with pytest.raises(ValueError, match="No cases"):
+        minimum_reviews([])
+    with pytest.raises(ValueError, match="first five"):
+        minimum_reviews([(list(range(6)), [1], {})])

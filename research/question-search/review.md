@@ -32,9 +32,39 @@ For the expected effort, charge one review per answer. The adaptive policy minim
 
 These are illustrative assumptions. The benchmark's missing judgments may be systematically different from the observed ones. In the last row, conditional on a common rate $p$, answers are independent. Integrating over $p$ gives each particular assignment with $k$ positives weight proportional to $k!(9-k)!$. An observed answer updates expectations about the others. All three models start with the same group of five. A wrong probability model can cost extra reads, but it cannot make this stopping rule accept an unresolved result. That guarantee assumes accurate answers.
 
+## How many reviews could be enough?
+
+The [ICU transfer test](transfer.md) has 27 potentially decisive pairs. We can still compute the shortest possible path to **each** conclusion without listing all $2^{27}$ complete assignments. For each case, leave a judgment open, mark a hit or mark a miss. Keep the cheapest way to reach each lower and upper bound. Combine results across cases by adding costs and bounds. The [implementation](comparison.py) enumerates partial answers only within one pair of five-paper lists.
+
+| Comparison | Reviews that could prove a lead | Reviews that could rule out a lead |
+| --- | ---: | ---: |
+| First 60 cases | 4 | 4 |
+| New 30 cases | 7 | 9 |
+
+These are best-case lower bounds for particular answers. They do not guarantee a decision at that budget. The nine-question adaptive policy above applies only to the first comparison. `just verify-search` repeats both calculations from local inputs.
+
+## Can reviewers get to the papers?
+
+On 2026-12-18 UTC, the [NLM archive](https://pmc.ncbi.nlm.nih.gov/tools/cloud/) returned XML with matching identifiers and body paragraphs for all nine papers in the first queue. For the second queue it supplied 24 bodies and two PDF files. [BioC](https://www.ncbi.nlm.nih.gov/research/bionlp/APIs/BioC-PMC/) returned a matching document with a body passage for the remaining paper. We checked the PDF header and end marker only. A reader still needs to verify the article version, completeness and relevance.
+
+The optional live check sends public article IDs only. It keeps files in memory and reports aggregate counts. An unresolved lookup exits with an error and leaves the grading unchanged.
+
+```bash
+python "$STUDY/access.py" "$RUN/review.json"
+python "$STUDY/access.py" "$RUN/transfer/review.json"
+```
+
 ## Run without the warehouse
 
 From the repository root, `python3 research/question-search/review.py` prints the bounds and expected counts as exact fractions. [Tests](test_review.py) replay every assignment under all three models. The [general decision planner](../value-of-information/) gives the same expected costs when any mistaken decision costs more than reviewing every pair in every weighted world.
+
+## Independent review protocol
+
+This is a follow-up to the published search, with no reader ratings so far. Give two independent readers the [reader guide](reader-guide.md) and all nine items in shuffled order, with no methods, ranks or interim results. Check the full set before replaying a policy. Collecting only the adaptive sequence would hide the answers needed to evaluate other orders.
+
+Keep both original grades and times. For the primary binary comparison, use a definite match only if both readers give a 2. If both give either 0 or 1, use a miss. A missing answer or a disagreement across the threshold stays unknown. Report raw three-grade agreement, binary agreement and unresolved counts with their denominators. Never impute an answer from the planner's prior.
+
+Replay the independent-half policy and a uniformly shuffled order with the same early stopping rule. Report reviews and total seconds across both readers separately. If a policy reaches an unresolved pair, bound the review count over both possibilities and preserve the unresolved outcome. Do not estimate missing times. Review costs may differ across papers. The model above optimizes count only.
 
 ## Prepare a private review
 
@@ -48,4 +78,4 @@ python "$STUDY/review.py" --verify "$RUN/inputs" "$RUN/predictions.json" "$RUN/g
 
 The output file contains one item with `year`, `topic` and `pmc`. Keep a separate `review-answers.json` array with those integer fields and a boolean `definite` for each resolved pair. Re-run with `--answers "$RUN/review-answers.json"` for updated bounds. If `done` is false, add `--next` with a fresh path. The default order assumes a 50% rate. The other `--model` choices change only which review comes next. No command modifies the original judgments or the frozen result.
 
-Before involving readers, freeze how to handle ties, unavailable sources and disputes. Measure actual reading time and agreement separately from the modeled number of reviews.
+Record the version of this protocol used before collecting grades. Keep new observations separate from the original NIST grades.

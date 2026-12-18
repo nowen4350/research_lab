@@ -6,7 +6,19 @@ The long-term goal is to shorten the road from an early warning to a better outc
 
 This page shows the public starting questions. [Create a local notebook](README.md) to follow dependencies and keep your own notes.
 
-## Ready to investigate (11)
+## Ready to investigate (13)
+
+<a id="search-review"></a>
+
+### Do independent readers agree on the few papers that could change the result?
+
+The review planner assumes a reliable yes or no at a fixed cost. An inaccessible paper or a disagreement can invalidate both assumptions.
+
+Arrange independent reading of all nine items with the reader guide. The private packets use different orders. Leave unavailable papers and disagreements across the definite threshold unresolved.
+
+**Test**  Keep reviewers unaware of ranks and methods. Record two judgments, elapsed time and unresolved pairs. Replay the adaptive and random policies on the same resolved answers and bound the rest. Preserve the original benchmark.
+
+`search.review` · collect · about 10 min for the next step · Needs [search.stopping](#search-stopping) · [research/question-search/review.md](../research/question-search/review.md) · [research/question-search/reader-guide.md](../research/question-search/reader-guide.md)
 
 <a id="links-audit"></a>
 
@@ -19,6 +31,18 @@ Compare the two preprints and the publication below. Record the stated version r
 **Test**  Require a source for each relationship. Separate the questions of publication identity and study independence. Allow unresolved cases.
 
 `links.audit` · collect · about 15 min for the next step · Needs [links.coverage](#links-coverage) · [arxiv:1708.09427](https://arxiv.org/abs/1708.09427) · [arxiv:1711.05775](https://arxiv.org/abs/1711.05775) · [pmid:31467326](https://pubmed.ncbi.nlm.nih.gov/31467326)
+
+<a id="search-expand"></a>
+
+### Can a citation or a subject heading recover a paper that keyword search never offers?
+
+Reranking the same 100 papers cannot recover a known hit in 13 of the first 60 cases or eight of the next 30. More candidates also cost time and may repeat the same evidence.
+
+Specify a fresh test split by study and time. Compare 100 summary matches with a fixed mixture of 80 summary matches and 20 from references or shared subject headings. Decide how to handle duplicates and empty slots.
+
+**Test**  Freeze a five-read budget, candidate rules and a common final ordering. Report known matches in 100 and five, judgments missing, cohort reuse and elapsed time. Compare with 100 summary matches at equal cost.
+
+`search.expand` · reason · about 15 min for the next step · Needs [search.transfer](#search-transfer) · [research/question-search/transfer.md](../research/question-search/transfer.md)
 
 <a id="supply-external"></a>
 
@@ -166,7 +190,31 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (9)
+## Checks with results (12)
+
+<a id="search-stopping"></a>
+
+### How few extra reviews could settle which search method finished ahead?
+
+Only nine of 24 missing judgments can change the difference. Four agreeing answers from the five most direct checks can settle whether the question rule wins. The hardest path requires nine reviews. These bounds hold across all 512 possible assignments. [Read the check](../research/question-search/review.md)
+
+`search.stopping` · Needs [search.question](#search-question)
+
+<a id="search-question"></a>
+
+### Does knowing the kind of question help a reader with time for five papers?
+
+The question rule found a definite match in five reads for 32 of 60 cases, versus 29 for summary and 28 for the wrong question. The difference from summary could range from three behind to four ahead. Article relevance leaves clinical benefit unknown. [Read the check](../research/question-search/README.md)
+
+`search.question` · [research/question-search/results.json](../research/question-search/results.json)
+
+<a id="search-transfer"></a>
+
+### Does the question rule still help when the summaries come from ICU records?
+
+The direction repeated with 11 of 30 successes versus nine for summary and seven for the wrong question. The lead could range from six behind to nine ahead because of missing grades. The older index covered 1,284 of 2,050 definite pairs. [Read the check](../research/question-search/transfer.md)
+
+`search.transfer` · Needs [search.question](#search-question) · [research/question-search/transfer-results.json](../research/question-search/transfer-results.json)
 
 <a id="cca-provenance"></a>
 

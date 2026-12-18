@@ -1,6 +1,7 @@
 """Paired comparisons of ranked lists, allowing arbitrary missing relevance labels."""
 
 from dataclasses import dataclass
+from itertools import product
 
 
 @dataclass(frozen=True)
@@ -74,4 +75,43 @@ def summarize(rows, threshold=2):
         possible_hits=sum(o.possible for o in outcomes),
         slots=total,
         judged_slots=total - sum(len(o.unknown) for o in outcomes),
+    )
+
+
+def minimum_reviews(pairs):
+    """Fewest answers that *could* establish a strict lead or exclude it.
+
+    Enumerate partial answers within each case. Keep the cheapest way to
+    attain each bound between -1 and 1, then combine cases by adding costs.
+    """
+    if not pairs:
+        raise ValueError("No cases to compare")
+
+    def keep(table, value, cost):
+        table[value] = min(table.get(value, cost), cost)
+
+    def combine(before, extra):
+        result = {}
+        for a, x in before.items():
+            for b, y in extra.items():
+                keep(result, a + b, x + y)
+        return result
+
+    lower, upper_bound = {0: 0}, {0: 0}
+    for old, new, grades in pairs:
+        if len(old) > 5 or len(new) > 5:
+            raise ValueError("Use only the first five readings")
+        ids = sorted(influential(old, new, grades))
+        lows, highs = {}, {}
+        # -1 keeps the grade hidden. 0 and 2 specify possible reviewer answers.
+        for answers in product((-1, 0, 2), repeat=len(ids)):
+            given = grades | dict(zip(ids, answers, strict=True))
+            cost = len(ids) - answers.count(-1)
+            a, b = outcome(old, given), outcome(new, given)
+            keep(lows, -upper(a, b), cost)
+            keep(highs, upper(b, a), cost)
+        lower, upper_bound = combine(lower, lows), combine(upper_bound, highs)
+    return dict(
+        strict_lead=min((c for d, c in lower.items() if d > 0), default=None),
+        tie_or_behind=min((c for d, c in upper_bound.items() if d <= 0), default=None),
     )

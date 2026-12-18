@@ -5,7 +5,7 @@
 | [PubMed](pubmed/) | A Python importer, DuckDB views, local materializations, optional R2 support, and a synthetic XML example | Run the offline demo or fetch a sample directly from NLM. |
 | [arXiv](arxiv/) | Metadata conversion, citation counts, manifests and tools for a private Markdown archive | Search titles and abstracts, [read one paper](arxiv/markdown.md#read-one-paper) or [search the compressed collection offline](arxiv/markdown.md#search-the-markdown-offline). |
 | [Supply chain](supply-chain/) | Three weighted shipment scenarios and the costs of two checks | Replay the scenarios with the [decision planner](../research/value-of-information/). |
-| [NIST Clinical Decision Support](../research/question-search/) | Input hashes and a small loader alongside the comparison | Use the study instructions to keep summaries, eligibility IDs, judgments and predictions in a private run directory. |
+| [NIST Clinical Decision Support](../research/question-search/) | Input hashes and a small loader for 2014–15 and the [2016 test](../research/question-search/transfer.md) | Keep summaries, eligibility IDs, judgments and predictions in a private run directory. Run `just verify-search` to check both comparisons offline. |
 
 Keep downloaded records and generated databases under `.local/` at the repository root or on a separate volume. Track the source, schema, recipe, and a small reproducible example here. Link each analysis that uses the data from [research](../research/).
 

@@ -8,6 +8,7 @@ Keep the research reproducible from Git. Keep the underlying collections private
 - Search the [local paper library](papers/) first. Record the snapshot, identifiers, query, filters and missing coverage. Verify important claims against sources. Use live searches for verification, gaps and explicit requests.
 - Put each investigation in `research/<topic>/`. Link it from [research](research/README.md). Reuse a nearby script or add a small command with a test. Keep shared ingestion recipes in [data](data/README.md), reusable reasoning in [concepts](concepts/README.md), and notebook operations in [frontier](frontier/README.md).
 - Prefer compact Markdown and JSON. Build screens only on request.
+- Give each study one entry point in its README. Document the fastest check that uses existing files before the commands for a full rebuild. Keep live downloads opt-in for replay. Promote a tool to a shared directory when another study needs it.
 
 ## Record what changed
 
@@ -19,4 +20,5 @@ Keep the research reproducible from Git. Keep the underlying collections private
 
 - Commit research code, protocols, tests, source links, schemas, small synthetic fixtures, reviewed paper graphs and aggregate findings. Include negative results.
 - Put inputs and intermediates under `.local/<topic>/` or an existing private warehouse. Reuse existing caches. Open source databases read-only. Keep case text, medical details, full papers, downloaded datasets, labels, individual rankings, notebooks, logs and credentials out of Git.
+- Keep a short private run index beside the files when several runs share inputs. Name the reference run, the comparison runs and their checks. Include the input version and state what is safe to regenerate. Add ignore rules and a test for new private output names.
 - Run `just qa` and the study's reproduction check. Check that real cases ran. Review `git diff --cached` and run `just audit` before pushing. The audit catches paths and common formats. Review text and JSON for private material yourself.

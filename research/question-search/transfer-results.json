@@ -1,0 +1,200 @@
+{
+  "cases": 30,
+  "coverage": {
+    "judged_pairs": 37707,
+    "definite_pairs": 2050,
+    "definite_pairs_available": 1284,
+    "definite_pairs_in_pool": 129,
+    "cases_with_definite": 30,
+    "cases_with_available_definite": 30,
+    "cases_with_definite_in_pool": 22,
+    "pool_slots": 3000,
+    "judged_pool_slots": 1129,
+    "cases_with_eligible_definite": 30,
+    "definite_pairs_eligible": 1303,
+    "definite_pairs_in_five": {
+      "summary": 12,
+      "question": 14,
+      "wrong": 12,
+      "citations": 12
+    }
+  },
+  "policies": {
+    "summary": {
+      "first_read": 5,
+      "five_reads": {
+        "hits": 9,
+        "possible_hits": 25,
+        "slots": 150,
+        "judged_slots": 111
+      },
+      "either_positive_grade": 14
+    },
+    "question": {
+      "first_read": 5,
+      "five_reads": {
+        "hits": 11,
+        "possible_hits": 25,
+        "slots": 150,
+        "judged_slots": 112
+      },
+      "either_positive_grade": 17,
+      "vs_summary": {
+        "wins": 2,
+        "losses": 0,
+        "ties": 28,
+        "net": 2,
+        "possible_net": [
+          -6,
+          9
+        ],
+        "same_set": 8
+      }
+    },
+    "wrong": {
+      "first_read": 2,
+      "five_reads": {
+        "hits": 7,
+        "possible_hits": 22,
+        "slots": 150,
+        "judged_slots": 116
+      },
+      "either_positive_grade": 16,
+      "vs_summary": {
+        "wins": 0,
+        "losses": 2,
+        "ties": 28,
+        "net": -2,
+        "possible_net": [
+          -10,
+          4
+        ],
+        "same_set": 8
+      }
+    },
+    "citations": {
+      "first_read": 5,
+      "five_reads": {
+        "hits": 10,
+        "possible_hits": 25,
+        "slots": 150,
+        "judged_slots": 111
+      },
+      "either_positive_grade": 15,
+      "vs_summary": {
+        "wins": 2,
+        "losses": 1,
+        "ties": 27,
+        "net": 1,
+        "possible_net": [
+          -2,
+          2
+        ],
+        "same_set": 21
+      }
+    }
+  },
+  "without_known_index_match": {
+    "cases": 0
+  },
+  "by_question": {
+    "diagnosis": {
+      "cases": 10,
+      "hits": {
+        "summary": 4,
+        "question": 4,
+        "wrong": 3,
+        "citations": 3
+      },
+      "question_vs_summary": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 10,
+        "net": 0,
+        "possible_net": [
+          -2,
+          2
+        ],
+        "same_set": 3
+      }
+    },
+    "test": {
+      "cases": 10,
+      "hits": {
+        "summary": 4,
+        "question": 5,
+        "wrong": 3,
+        "citations": 5
+      },
+      "question_vs_summary": {
+        "wins": 1,
+        "losses": 0,
+        "ties": 9,
+        "net": 1,
+        "possible_net": [
+          -2,
+          3
+        ],
+        "same_set": 3
+      }
+    },
+    "treatment": {
+      "cases": 10,
+      "hits": {
+        "summary": 1,
+        "question": 2,
+        "wrong": 1,
+        "citations": 2
+      },
+      "question_vs_summary": {
+        "wins": 1,
+        "losses": 0,
+        "ties": 9,
+        "net": 1,
+        "possible_net": [
+          -2,
+          4
+        ],
+        "same_set": 2
+      }
+    }
+  },
+  "either_grade_question_vs_summary": {
+    "wins": 4,
+    "losses": 1,
+    "ties": 25,
+    "net": 3,
+    "possible_net": [
+      -3,
+      9
+    ],
+    "same_set": 8
+  },
+  "judged_only": {
+    "cases": 30,
+    "hits": {
+      "summary": 11,
+      "question": 12,
+      "wrong": 8,
+      "citations": 11
+    },
+    "question_vs_summary": {
+      "wins": 2,
+      "losses": 1,
+      "ties": 27,
+      "net": 1,
+      "possible_net": [
+        1,
+        1
+      ],
+      "same_set": 10
+    }
+  },
+  "follow_up": {
+    "unjudged_pairs": 50,
+    "potentially_decisive": 27,
+    "cases": 10
+  },
+  "repeated_advantage": true,
+  "robust_to_missing": false
+}

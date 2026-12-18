@@ -11,6 +11,12 @@ qa: audit
 audit:
     @python3 frontier/check_tree.py
 
+# Replay both clinical search comparisons and check the 512 possible review outcomes offline.
+verify-search run=".local/question-search":
+    python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades --check --budget
+    python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/transfer/predictions.json {{quote(run)}}/grades --transfer --check --budget
+    python3 research/question-search/review.py --verify {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

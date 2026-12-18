@@ -1,8 +1,10 @@
 # Which detail is worth a reading slot?
 
-**Does knowing the question help?** On 60 case summaries, giving a small boost to terms about diagnosis, testing or treatment found a definitely relevant paper in the first five for **32 cases**. The summary alone found one for **29**. Just three cases made the difference. That earns the rule another test, with considerable uncertainty.
+**Does knowing the question help?** On 60 case summaries, giving a small boost to terms about diagnosis, testing or treatment found a definitely relevant paper in the first five for **32 cases**. The summary alone found one for **29**. On [30 new ICU summaries](transfer.md), the same rule found a match for **11 vs 9**. Missing judgments could reverse both leads.
 
 [Protocol](protocol.md) · [Frozen rankings digest](commitment.json) · [Aggregate results](results.json) · [Plan a review](review.md) · [Reproduce](#reproduce)
+
+Run `python3 research/question-search/review.py` to explore the nine unknowns without any data files. With the private inputs and rankings already installed, `just verify-search` verifies both studies and the review model offline. It does not open the warehouse.
 
 ## What worked
 
@@ -19,7 +21,7 @@ The question rule changed the set of five in 38 cases. It gained three known suc
 
 **Missing judgments can reverse the result.** Of 24 unjudged case and paper pairs across the two sets of five, only nine across seven cases can change the difference. Counting shared papers consistently, the question rule could finish anywhere from **three cases behind to four ahead**. This range describes uncertainty about missing grades. Even a completed set of grades would leave uncertainty about new cases.
 
-An [exploratory calculation](review.md) finds that four reviews can settle whether the question rule finishes ahead. The hardest case needs all nine. Run `python3 research/question-search/review.py` without any private data.
+An [exploratory calculation](review.md) finds that four reviews can settle whether the question rule finishes ahead. The hardest case needs all nine.
 
 When we skip unjudged papers and take the first five judged results from each list of 100, all 60 cases qualify and the counts stay at 32 and 29. A real search cannot know in advance which papers to skip. Accepting either positive grade at the original budget yields 39 vs 35.
 
@@ -81,5 +83,7 @@ python "$STUDY/score.py" "$RUN/inputs" "$RUN/predictions.json" "$RUN/grades" \
 ```
 
 The [commitment](commitment.json) contains input hashes, software versions, counts and the SHA-256 of the private file. Inspect differences as a separate run if a source or environment changes. Keep individual predictions, exclusions and labels private. For a new study, commit the protocol and ranking digest before scoring.
+
+Continue to the [30-case test](transfer.md#reproduce). Once both runs are present, `just verify-search "$RUN"` checks both sets of scores and the review model offline.
 
 Omit `--fetch` to run from the cached files. Omit `--check` to print aggregates. The optional `--queue` writes the nine pairs to a new private file. It omits methods, ranks, grades and narrative text. Omit that flag when repeating a check. The reference search took about 4½ minutes and peaked at 6.2 GiB resident memory, including the in-memory index.
