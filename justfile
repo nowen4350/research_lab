@@ -50,6 +50,10 @@ verify-agents run=".local/agent-language/study" cohort=".local/evidence-frontier
     python3 research/agent-language/direct.py {{quote(run)}} {{quote(cohort)}} --check --brief
     python3 research/agent-language/allocation.py {{quote(run)}} {{quote(cohort)}} --check --brief
 
+# Verify the original controlled sentences and report the later wording change separately.
+verify-cohorts run=".local/agent-language/cohorts":
+    python3 research/agent-language/cohort_scores.py {{quote(run)}} --check
+
 # Confirm the saved trial population and arm screen without requesting registry data.
 verify-trials cache=".local/early-warning/registry.json":
     python3 research/early-warning/screen.py {{quote(cache)}} --check --brief
@@ -60,7 +64,7 @@ verify-policy run=".local/early-warning" evidence=".local/evidence-frontier":
     python3 research/early-warning/policy_links.py {{quote(run)}} {{quote(evidence)}} --check
 
 # Replay the studies that use small private extracts in their default locations.
-verify-saved: verify-search verify-replication verify-transit verify-trials verify-policy verify-agents verify-evidence
+verify-saved: verify-search verify-replication verify-transit verify-trials verify-policy verify-agents verify-cohorts verify-evidence
 
 # Use an installed warehouse to compare eight tables and the parser against saved intervals.
 verify-warehouse root:

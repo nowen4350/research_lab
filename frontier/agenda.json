@@ -999,5 +999,30 @@
       "body": "The search of 51 papers and the wider route through 355 randomized trials both found the same three reports linked in both directions. They compare treatments independently of a new marker signal. The narrower marker registry search found only one of the three registrations. An independent reading of the policy evidence remains open.",
       "ref": "repo:research/early-warning/policy.md"
     }
+  },
+  {
+    "id": "agents.intent",
+    "track": "agents",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 30,
+    "question": "Do independent readers mean the same thing when they negate an overlap claim?",
+    "reason": "A small grammar change fixed every missed noun phrase on a generated test. Reusing those examples cannot show whether the checker preserves a reader’s intent.",
+    "next_step": "Collect independently authored statements and intended meanings from new report families. Include negation, necessary versus possible overlap, ambiguous names and uncertain scope. Keep annotations private.",
+    "test": "Freeze the grammar and predictions before opening the labels. Count false endorsements, false contradictions, abstentions and disagreements by reader and report family. Never infer identities from compatible counts.",
+    "needs": [
+      "agents.language"
+    ],
+    "related": [
+      "agents.cost",
+      "cca.policy"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "body": "Changing two sentence forms per pair accounted for all 40 unnecessary abstentions.",
+        "ref": "repo:research/agent-language/cohort-results.md"
+      }
+    ]
   }
 ]

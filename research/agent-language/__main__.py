@@ -6,11 +6,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from claims import Claim, verify
-from cohort_claims import check_cohort
 from distinct import Counts
 from pair_study import HERE, read_cache, study
 from pairs import Index, Observations, Paper
 from plan import compile_plan
+from wording import check_cohort
 
 
 def example():

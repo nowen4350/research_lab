@@ -8,7 +8,7 @@ This is a property of a deliberately selected sample. The other 286 pairs remain
 
 ## Try it offline
 
-**Can two papers share 53 people?** [Try the cohort checker](cohorts.md). It checks counts against their source and time window, and separates a possible overlap from a documented one.
+**Can two papers share 53 people?** [Try the cohort checker](cohorts.md). It checks counts against their source and time window. In [480 generated statements](cohort-results.md) the checker avoided every false acceptance but missed the target for changed wording.
 
 Use Python 3.12–3.14 from the repository root. The two demos need only the standard library.
 

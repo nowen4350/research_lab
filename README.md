@@ -82,4 +82,4 @@ With `just` and ShellCheck installed, `just qa` also checks formatting, lint, an
 
 The warehouse checks for 5 GiB of free space even on tiny fixtures. `just qa` and `just pubmed` use the ignored `.local/tmp` directory by default. Set `TMPDIR` to another volume to override it. The production checks stay in force.
 
-`just docs` checks local documentation links and the [study index](research/). `just verify-saved` runs seven checks with the required private inputs installed. Run `just --list` for individual checks.
+`just docs` checks local documentation links and the [study index](research/). `just verify-saved` runs eight checks with the required private inputs installed. Run `just --list` for individual checks.

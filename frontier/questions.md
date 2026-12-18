@@ -8,12 +8,12 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 ## What can advance the main question now?
 
+- [agents.cost](#agents-cost) · When should an inexpensive reader escalate a question to a stronger reviewer?
 - [cca.policy](#cca-policy) · What comparison would distinguish extra warning time from longer or better life after resection?
-- [agents.language](#agents-language) · Can an agent check a plain-English assertion about two cohorts before repeating it?
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (11)
+## Ready to investigate (12)
 
 <a id="search-review"></a>
 
@@ -38,6 +38,18 @@ Specify a fresh test split by study and time. Compare 100 summary matches with a
 **Test**  Freeze a five-read budget, candidate rules and a common final ordering. Report known matches in 100 and five, judgments missing, cohort reuse and elapsed time. Compare with 100 summary matches at equal cost.
 
 `search.expand` · reason · about 15 min for the next step · Needs [search.transfer](#search-transfer) · [research/question-search/transfer.md](../research/question-search/transfer.md)
+
+<a id="agents-cost"></a>
+
+### When should an inexpensive reader escalate a question to a stronger reviewer?
+
+An extra review is worthwhile only if the expected decision improvement covers the cost and delay.
+
+Reserve a blinded set of sources. Compare a fixed checklist, a single reader, a cheaper first pass with escalation, and a full review. Include search and verification costs.
+
+**Test**  Compare source-backed decisions at equal cost, net value at equal accuracy, and calibration of predicted gains. Have an independent reviewer score unsupported conclusions and unanswered questions.
+
+`agents.cost` · reason · about 35 min for the next step · Needs [agents.language](#agents-language), [links.audit](#links-audit) · [arxiv:2601.06407](https://arxiv.org/abs/2601.06407) · [research/agent-language/allocation.md](../research/agent-language/allocation.md)
 
 <a id="cca-policy"></a>
 
@@ -75,17 +87,17 @@ Identify a new year with the same fields. Freeze separate forecasts of avoided a
 
 `supply.switches` · collect · about 25 min for the next step · Needs [supply.external](#supply-external) · [research/transit/README.md](../research/transit/README.md)
 
-<a id="agents-language"></a>
+<a id="agents-intent"></a>
 
-### Can an agent check a plain-English assertion about two cohorts before repeating it?
+### Do independent readers mean the same thing when they negate an overlap claim?
 
-A research language should distinguish a reported fact, an assumption, a feasible relationship and a verified identity.
+A small grammar change fixed every missed noun phrase on a generated test. Reusing those examples cannot show whether the checker preserves a reader’s intent.
 
-Extend the citation checker with population, time window and claim type. Try negations, swapped denominators, ambiguous author names and missing premises.
+Collect independently authored statements and intended meanings from new report families. Include negation, necessary versus possible overlap, ambiguous names and uncertain scope. Keep annotations private.
 
-**Test**  Hold out paraphrases and source pairs. Report false acceptances and abstentions. A feasible overlap must never be rewritten as proof of shared participants.
+**Test**  Freeze the grammar and predictions before opening the labels. Count false endorsements, false contradictions, abstentions and disagreements by reader and report family. Never infer identities from compatible counts.
 
-`agents.language` · check · about 30 min for the next step · Needs [links.scope](#links-scope), [cca.reuse](#cca-reuse) · [concepts/research-language.md](../concepts/research-language.md) · [arxiv:2609.25421](https://arxiv.org/abs/2609.25421)
+`agents.intent` · check · about 30 min for the next step · Needs [agents.language](#agents-language) · [research/agent-language/cohort-results.md](../research/agent-language/cohort-results.md)
 
 <a id="machines-fork"></a>
 
@@ -147,19 +159,7 @@ Define an observable milestone, such as a public comparative report answering a 
 
 `forecasts.horizon` · reason · about 40 min for the next step · Needs [links.scope](#links-scope) · [research/evidence-frontier/README.md](../research/evidence-frontier/README.md) · [data/arxiv/README.md](../data/arxiv/README.md)
 
-## Waiting for evidence (2)
-
-<a id="agents-cost"></a>
-
-### When should an inexpensive reader escalate a question to a stronger reviewer?
-
-An extra review is worthwhile only if the expected decision improvement covers the cost and delay.
-
-Reserve a blinded set of sources. Compare a fixed checklist, a single reader, a cheaper first pass with escalation, and a full review. Include search and verification costs.
-
-**Test**  Compare source-backed decisions at equal cost, net value at equal accuracy, and calibration of predicted gains. Have an independent reviewer score unsupported conclusions and unanswered questions.
-
-`agents.cost` · reason · about 35 min for the next step · Needs [agents.language](#agents-language), [links.audit](#links-audit) · [arxiv:2601.06407](https://arxiv.org/abs/2601.06407) · [research/agent-language/allocation.md](../research/agent-language/allocation.md)
+## Waiting for evidence (1)
 
 <a id="lab-challenge"></a>
 
@@ -173,7 +173,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (23)
+## Checks with results (24)
 
 <a id="search-stopping"></a>
 
@@ -326,6 +326,14 @@ A wider search found earlier links for 66 of 352 selected pairs. The other 286 r
 A three-paper citation chain connects navigation, detachable delivery and stenting. A separate 2026 study tracked robots in a goat's bile duct and compared the path with X-rays. The selected studies do not establish a patient benefit. [Read the check](../research/micromachines/README.md)
 
 `machines.navigation` · [pmid:42777073](https://pubmed.ncbi.nlm.nih.gov/42777073) · [pmid:41124263](https://pubmed.ncbi.nlm.nih.gov/41124263)
+
+<a id="agents-language"></a>
+
+### Can an agent check a plain-English assertion about two cohorts before repeating it?
+
+The frozen checker made no false acceptances or contradictions on 480 generated statements over 20 unused registry pairs. It declined all factual overlap claims without linkage evidence. It answered 140 of 140 decidable direct claims and 100 of 140 rephrased claims, missing the 80% target for rephrasings. The later repair used the same items. [Read the check](../research/agent-language/cohort-results.md)
+
+`agents.language` · Needs [links.scope](#links-scope), [cca.reuse](#cca-reuse) · [concepts/research-language.md](../concepts/research-language.md) · [arxiv:2609.25421](https://arxiv.org/abs/2609.25421)
 
 <a id="logic-spillover"></a>
 

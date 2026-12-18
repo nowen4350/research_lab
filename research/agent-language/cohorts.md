@@ -45,4 +45,4 @@ Try changing *postoperative* to *surveillance* in the third sentence. A count th
 - A claim with *could* asks whether at least one count in the interval fits. *Must* asks whether every count fits. *Could not* asks whether none fit. *Exactly*, *at least* and *at most* refer to integer counts. A bare assertion or denial of actual sharing lacks a witness. An explicit assumption remains an assumption.
 - [The parser](cohort_claims.py) accepts a small set of complete sentences with numeric IDs. An unsupported sentence, ambiguous author or missing comparison premise leads to abstention. It checks the transcribed tables. It cannot certify a transcription, identify participants or establish whether papers are independent.
 
-[The test plan](cohort-protocol.md) describes how to evaluate the rules on different pairs of records. The examples above were used during development.
+[The test plan](cohort-protocol.md) sets the target. [The results](cohort-results.md) show how changing the wording affected 20 new pairs. The examples above were used during development.

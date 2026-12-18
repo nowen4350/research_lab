@@ -19,7 +19,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
 | [Early warning](early-warning/) | [Compare the paper and registry searches](early-warning/policy.md) and inspect the [cohort counts](early-warning/cohorts.md). | `just verify-trials` for the registry. `just verify-policy` uses both registry snapshots and private paper extracts. `just logic` for proofs. |
-| [A language for research agents](agent-language/) | Verify a small English claim, then check how often a wider search recovers a link between two apparently unconnected papers. | `just verify-agents` with the recorded searches and two Crossref snapshots. |
+| [A language for research agents](agent-language/) | Test [480 controlled statements](agent-language/cohort-results.md) and audit links between papers. | `just verify-cohorts` for saved baseline tables and decisions. `just verify-agents` with the recorded searches and two Crossref snapshots. |
 | [Evidence frontier](evidence-frontier/) | Compare search policies, trial relationships, Bayesian borrowing and forecasts using four sources. | `just verify-evidence` with the [saved extracts](evidence-frontier/#build-the-full-study). |
 | [Statistical checks](statistical-checks/) | Inspect estimates, intervals and p-values. [Trace nine large percentage gaps](statistical-checks/percentages.md) back to the articles. | `just verify-numbers` with Git alone. `just verify-warehouse "$PUBMED_ROOT"` with the native databases. |
 | [Cholangiocarcinoma](cholangiocarcinoma/) | Compare search definitions and [trace one shared estimate](cholangiocarcinoma/shared-data.md) through five reports. | `python3 research/cholangiocarcinoma/cell_check.py` with Git alone. The warehouse command above also checks this study's SQL. |
@@ -35,6 +35,6 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 ## Reuse and extend
 
 - `just qa` checks the public code and small examples without research data. `just docs` checks local links and the study index. `just --list` gives the available commands.
-- `just verify-saved` runs seven checks for clinical search, replication, transit, trials, surveillance papers, agent searches and evidence at their default private paths. Each study's guide explains its inputs. These replays issue no provider requests. The larger [warehouse](../data/pubmed/) and [proof tools](early-warning/#reproduce-the-checks) have their own commands.
+- `just verify-saved` runs eight checks for clinical search, replication, transit, trials, surveillance papers, agent searches, cohort claims and evidence at their default private paths. Each study's guide explains its inputs. These replays issue no provider requests. The larger [warehouse](../data/pubmed/) and [proof tools](early-warning/#reproduce-the-checks) have their own commands.
 - [Connect papers and data releases](../frontier/#connect-papers) in SQLite. Export only reviewed links and aggregate checks. [Independent review](question-search/review.md) needs two readers. Leave unavailable judgments open.
 - Put each new study in one folder here, private inputs in `.local/`, shared input recipes under [data](../data/) and general reasoning under [concepts](../concepts/).
