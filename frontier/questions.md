@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (12)
+## Ready to investigate (13)
 
 <a id="search-review"></a>
 
@@ -99,6 +99,18 @@ Collect independently authored statements and intended meanings from new report 
 
 `agents.intent` · check · about 30 min for the next step · Needs [agents.language](#agents-language) · [research/agent-language/cohort-results.md](../research/agent-language/cohort-results.md)
 
+<a id="reads-timing"></a>
+
+### Does a delayed suggestion add anything over an unaided second look?
+
+The paired film study always gave AI access on the second pass. Recall, practice and fatigue can also change a judgment.
+
+NCT07675694 compares the order of the film and AI output. Both arms see the output. Look for a repeat-read arm that never receives it and check the reference, time budget and decision endpoint. [Continue here](../research/second-read/sources.md)
+
+**Test**  For one finding and a fixed time budget, separate corrections, reversals, shared errors, delays and changes in action. Require a separate group with no suggestion on either pass before attributing an effect to AI.
+
+`reads.timing` · collect · about 30 min for the next step · Needs [reads.routing](#reads-routing) · [pmid:34117912](https://pubmed.ncbi.nlm.nih.gov/34117912) · [research/second-read/decisions.md](../research/second-read/decisions.md)
+
 <a id="evidence-transfer"></a>
 
 ### Can one disease inform a decision about another without importing misleading certainty?
@@ -173,7 +185,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (26)
+## Checks with results (27)
 
 <a id="search-stopping"></a>
 
@@ -326,6 +338,14 @@ A wider search found earlier links for 66 of 352 selected pairs. The other 286 r
 A three-paper citation chain connects navigation, detachable delivery and stenting. A separate 2026 study tracked robots in a goat's bile duct and compared the path with X-rays. The selected studies do not establish a patient benefit. [Read the check](../research/micromachines/README.md)
 
 `machines.navigation` · [pmid:42777073](https://pubmed.ncbi.nlm.nih.gov/42777073) · [pmid:41124263](https://pubmed.ncbi.nlm.nih.gov/41124263)
+
+<a id="reads-routing"></a>
+
+### Which ten of fifty chest films should get another look?
+
+On 1,750 paired reads of one finding, selecting the largest disagreements lowered squared error by 10.76 per 1,000 versus uniform review. The resampling range was 2.62 to 19.97. Uncertainty gave fewer binary errors at a 0.5 cutoff. This is an offline replay. [Read the check](../research/second-read/README.md)
+
+`reads.routing` · [pmid:40319039](https://pubmed.ncbi.nlm.nih.gov/40319039) · [research/second-read/units.md](../research/second-read/units.md)
 
 <a id="search-adapt"></a>
 

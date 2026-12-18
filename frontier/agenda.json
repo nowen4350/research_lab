@@ -1080,5 +1080,67 @@
       "body": "For 27 missing judgments, updating the order reduced the worst excess effort across two assumed rates to 0.56 reviews. Choosing randomly between those two orders at the outset could achieve 0.79 at best. Checking every completion confirmed that some answers still need all 27 grades. No new reader judgments have been collected.",
       "ref": "repo:research/question-search/transfer-review.md"
     }
+  },
+  {
+    "id": "reads.routing",
+    "track": "evidence",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 20,
+    "question": "Which ten of fifty chest films should get another look?",
+    "reason": "Independent first reads reveal both reversals and corrections when a second pass has AI available.",
+    "next_step": "Freeze disagreement and uncertainty lists per reader. Compare panel probability loss with uniformly allocating ten slots.",
+    "test": "Require a positive gain for disagreement over uniform and a positive lower endpoint after resampling both readers and films. Count binary changes and time separately.",
+    "related": [
+      "agents.cost",
+      "evidence.context",
+      "search.adapt"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "body": "Design 3 repeated the same fifty films with history availability fixed.",
+        "ref": "pmid:40319039"
+      },
+      {
+        "kind": "supports",
+        "body": "Reconcile reader and session counts across the three designs before pooling.",
+        "ref": "repo:research/second-read/units.md"
+      }
+    ],
+    "answer": {
+      "body": "On 1,750 paired reads of one finding, selecting the largest disagreements lowered squared error by 10.76 per 1,000 versus uniform review. The resampling range was 2.62 to 19.97. Uncertainty gave fewer binary errors at a 0.5 cutoff. This is an offline replay.",
+      "ref": "repo:research/second-read/README.md"
+    }
+  },
+  {
+    "id": "reads.timing",
+    "track": "evidence",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 30,
+    "question": "Does a delayed suggestion add anything over an unaided second look?",
+    "reason": "The paired film study always gave AI access on the second pass. Recall, practice and fatigue can also change a judgment.",
+    "next_step": "Find a comparison that randomizes reveal order and includes a second unaided pass. Record whether opinions were independent, who adjudicated and which information was visible at the first decision.",
+    "test": "For one finding and a fixed time budget, separate corrections, reversals, shared errors, delays and changes in action. Require a separate group with no suggestion on either pass before attributing an effect to AI.",
+    "needs": [
+      "reads.routing"
+    ],
+    "related": [
+      "evidence.context",
+      "agents.cost"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "body": "An observational breast screening study examined the effect of seeing another reader’s decision.",
+        "ref": "pmid:34117912"
+      },
+      {
+        "kind": "supports",
+        "body": "Separate what one can replay from an intervention that would require new evidence.",
+        "ref": "repo:research/second-read/decisions.md"
+      }
+    ]
   }
 ]

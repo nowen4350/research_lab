@@ -8,6 +8,8 @@ Compare exact planning, one-step lookahead and tabular Q-learning in three small
 
 For a decision based on the missing judgments from a real search, try [which paper to review next](../question-search/review.md). The comparison counts come from the search. The probability models are illustrative.
 
+For a shared resource, [who gets a second opinion?](../second-read/decisions.md) compares planning with known rates to a hindsight bound on real rereads. The cost of a review includes the opportunity another case loses.
+
 For a decision where an opportunity expires, [two timed measurements](../micromachines/measurement.md#when-the-first-purchase-is-worth-zero-alone) use this solver. Waiting for the next frame closes the first window. Each reading alone is worthless for identifying the machine, but an adaptive pair can pay.
 
 ## Try an investigation

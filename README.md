@@ -24,6 +24,8 @@ The [early warning study](research/early-warning/) asks what evidence would show
 | [Research](research/) | [Check a claim about two papers](research/agent-language/), explore [which paper to read next](research/evidence-frontier/), compare [decision policies](research/value-of-information/), [screen reported statistics](research/statistical-checks/), or [trace changes in reported methods](research/cholangiocarcinoma/). |
 | [Concepts](concepts/) | Work through the value of a second question, how to model uncertainty and cost, and [what a research language could verify](concepts/research-language.md). |
 
+**Which films deserve a second look?** In a [chest X-ray replay](research/second-read/), revisiting the largest disagreements between AI and a reader missed 22 fewer panel positives but made 53 more extra positive calls than revisiting the least certain readings. A [reader count audit](research/second-read/units.md) explains why 227 people generated 326 session identifiers.
+
 ## Choose a question
 
 From the repository root with Python 3.12–3.14, create a private notebook. These commands use the standard library.
@@ -88,4 +90,4 @@ With `just` and ShellCheck installed, `just qa` also checks formatting, lint, an
 
 The warehouse checks for 5 GiB of free space even on tiny fixtures. `just qa` and `just pubmed` use the ignored `.local/tmp` directory by default. Set `TMPDIR` to another volume to override it. The production checks stay in force.
 
-`just docs` checks local documentation links and the [study index](research/). `just verify-saved` runs eight checks with the required private inputs installed. Run `just --list` for individual checks.
+`just docs` checks local documentation links and the [study index](research/). `just verify-saved` runs nine checks with the required private inputs installed. Run `just --list` for individual checks.

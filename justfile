@@ -20,6 +20,13 @@ docs:
 verify-citations:
     uv run --locked python frontier/check_papers.py
 
+# Reproduce the second-read comparison with a pinned local copy of Collab-CXR.
+verify-reads run=".local/second-read":
+    uv run --locked python research/second-read/cxr_replay.py {{quote(run)}} --check
+    uv run --locked python research/second-read/workload.py {{quote(run)}} --check
+    uv run --locked python research/second-read/reader_units.py {{quote(run)}} --check
+    python3 research/second-read/capacity.py
+
 # Replay both clinical searches and verify their nine- and 27-pair review plans offline.
 verify-search run=".local/question-search":
     python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades --check --budget
@@ -72,11 +79,12 @@ verify-policy run=".local/early-warning" evidence=".local/evidence-frontier":
     python3 research/early-warning/policy_links.py {{quote(run)}} {{quote(evidence)}} --check
 
 # Replay the studies that use small private extracts in their default locations.
-verify-saved: verify-search verify-replication verify-transit verify-trials verify-policy verify-agents verify-cohorts verify-evidence
+verify-saved: verify-search verify-replication verify-transit verify-trials verify-policy verify-agents verify-cohorts verify-evidence verify-reads
 
 # Rebuild the public notebook and examples with Python alone, without any private data.
 verify-public: verify-motion verify-numbers
     python3 frontier/render.py --check
+    python3 research/second-read/capacity.py
     python3 research/early-warning/spillover.py
     python3 research/question-search/transfer_review.py --check
 

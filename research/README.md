@@ -24,7 +24,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
-| [Second reads](second-read/) | Which ten of fifty chest films should get another look? | `uv run --locked python research/second-read/selection.py --check` with the [Collab-CXR table](second-read/). |
+| [Second reads](second-read/) | Compare ten rereads per radiologist, a [two-stage queue](second-read/decisions.md) and the [count of readers vs sessions](second-read/units.md). | `just verify-reads` with [Collab-CXR](second-read/#replay). `python3 research/second-read/capacity.py` with Git alone. |
 | [Early warning](early-warning/) | [Compare the paper and registry searches](early-warning/policy.md) and inspect the [cohort counts](early-warning/cohorts.md). | `just verify-trials` for the registry. `just verify-policy` uses both registry snapshots and private paper extracts. `just logic` for proofs. |
 | [A language for research agents](agent-language/) | Test [480 controlled statements](agent-language/cohort-results.md) and audit links between papers. | `just verify-cohorts` for saved baseline tables and decisions. `just verify-agents` with the recorded searches and two Crossref snapshots. |
 | [Evidence frontier](evidence-frontier/) | Compare search policies, trial relationships, Bayesian borrowing and forecasts using four sources. | `just verify-evidence` with the [saved extracts](evidence-frontier/#build-the-full-study). |
@@ -43,6 +43,6 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 - `just verify-public` checks the public notebook, coverage of the graphs, tracker decisions, count arithmetic, schedules and review planning with only Python's standard library.
 - `just qa` checks the public code and small examples without research data. `just docs` checks local links and the study index. `just --list` gives the available commands.
-- `just verify-saved` runs eight checks for clinical search, replication, transit, trials, surveillance papers, agent searches, cohort claims and evidence at their default private paths. Each study's guide explains its inputs. These replays issue no provider requests. The larger [warehouse](../data/pubmed/) and [proof tools](early-warning/#reproduce-the-checks) have their own commands.
+- `just verify-saved` runs nine checks for clinical search, replication, transit, trials, surveillance papers, agent searches, cohort claims, evidence and second reads at their default private paths. Each study's guide explains its inputs. These replays issue no provider requests. The larger [warehouse](../data/pubmed/) and [proof tools](early-warning/#reproduce-the-checks) have their own commands.
 - [Connect papers and data releases](../frontier/#connect-papers) in SQLite. With the local library installed, `just verify-citations` checks the published IDs and citation directions. Export only reviewed links and aggregate checks. [Independent review](question-search/review.md) needs two readers. Leave unavailable judgments open.
 - Put each new study in one folder here, private inputs in `.local/`, shared input recipes under [data](../data/) and general reasoning under [concepts](../concepts/).

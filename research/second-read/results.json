@@ -1,0 +1,109 @@
+{
+  "readers": 35,
+  "pairs": 1750,
+  "films": 322,
+  "panel_positive_pairs": 277,
+  "overlap": 72,
+  "policies": {
+    "first": {
+      "second_reads": 0.0,
+      "seconds": 0.0,
+      "loss_per_1000": 81.047369,
+      "corrections": 0.0,
+      "reversals": 0.0,
+      "false_negative": 90.0,
+      "false_positive": 224.0,
+      "gain_per_1000": 0.0
+    },
+    "ai": {
+      "second_reads": 0.0,
+      "seconds": 0.0,
+      "loss_per_1000": 61.083192,
+      "corrections": 207.0,
+      "reversals": 159.0,
+      "false_negative": 113.0,
+      "false_positive": 153.0,
+      "gain_per_1000": 19.964178
+    },
+    "all": {
+      "second_reads": 1750.0,
+      "seconds": 213890.0,
+      "loss_per_1000": 70.001965,
+      "corrections": 132.0,
+      "reversals": 124.0,
+      "false_negative": 74.0,
+      "false_positive": 232.0,
+      "gain_per_1000": 11.045404
+    },
+    "uniform": {
+      "second_reads": 350.0,
+      "seconds": 42778.0,
+      "loss_per_1000": 78.838288,
+      "corrections": 26.4,
+      "reversals": 24.8,
+      "false_negative": 86.8,
+      "false_positive": 225.6,
+      "gain_per_1000": 2.209081
+    },
+    "gap": {
+      "second_reads": 350.0,
+      "seconds": 53770.0,
+      "loss_per_1000": 68.075255,
+      "corrections": 61.0,
+      "reversals": 53.0,
+      "false_negative": 74.0,
+      "false_positive": 232.0,
+      "gain_per_1000": 12.972114
+    },
+    "uncertainty": {
+      "second_reads": 350.0,
+      "seconds": 51766.0,
+      "loss_per_1000": 74.392201,
+      "corrections": 75.0,
+      "reversals": 36.0,
+      "false_negative": 96.0,
+      "false_positive": 179.0,
+      "gain_per_1000": 6.655168
+    },
+    "hindsight": {
+      "second_reads": 326.0,
+      "seconds": 48400.0,
+      "loss_per_1000": 45.712139,
+      "corrections": 114.0,
+      "reversals": 9.0,
+      "false_negative": 60.0,
+      "false_positive": 149.0,
+      "gain_per_1000": 35.33523
+    }
+  },
+  "gap_minus_uniform_gain": {
+    "gain_per_1000": 10.763033,
+    "stability_95": [
+      2.622693,
+      19.97147
+    ],
+    "passed": true,
+    "readers_improved": 27,
+    "readers_tied": 0,
+    "by_history": {
+      "no_history": 8.575833,
+      "history": 12.950234
+    }
+  },
+  "first_and_ai": {
+    "agree": 1384,
+    "false_negative": 54,
+    "false_positive": 53
+  },
+  "two_plus_tiebreak": {
+    "eligible": 1738,
+    "excluded": 12,
+    "initial_errors": 313,
+    "third_reads": 411.689061,
+    "corrections": 162.959907,
+    "reversals": 71.459022,
+    "shared_errors": 106.706416,
+    "false_negative": 128.476213,
+    "false_positive": 93.022902
+  }
+}
