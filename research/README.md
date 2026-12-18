@@ -24,6 +24,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
+| [Second reads](second-read/) | Which ten of fifty chest films should get another look? | `uv run --locked python research/second-read/selection.py --check` with the [Collab-CXR table](second-read/). |
 | [Early warning](early-warning/) | [Compare the paper and registry searches](early-warning/policy.md) and inspect the [cohort counts](early-warning/cohorts.md). | `just verify-trials` for the registry. `just verify-policy` uses both registry snapshots and private paper extracts. `just logic` for proofs. |
 | [A language for research agents](agent-language/) | Test [480 controlled statements](agent-language/cohort-results.md) and audit links between papers. | `just verify-cohorts` for saved baseline tables and decisions. `just verify-agents` with the recorded searches and two Crossref snapshots. |
 | [Evidence frontier](evidence-frontier/) | Compare search policies, trial relationships, Bayesian borrowing and forecasts using four sources. | `just verify-evidence` with the [saved extracts](evidence-frontier/#build-the-full-study). |
