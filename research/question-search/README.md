@@ -2,7 +2,7 @@
 
 **Does knowing the question help?** On 60 case summaries, giving a small boost to terms about diagnosis, testing or treatment found a definitely relevant paper in the first five for **32 cases**. The summary alone found one for **29**. Just three cases made the difference. That earns the rule another test, with considerable uncertainty.
 
-[Protocol](protocol.md) · [Frozen rankings digest](commitment.json) · [Aggregate results](results.json) · [Reproduce](#reproduce)
+[Protocol](protocol.md) · [Frozen rankings digest](commitment.json) · [Aggregate results](results.json) · [Plan a review](review.md) · [Reproduce](#reproduce)
 
 ## What worked
 
@@ -18,6 +18,8 @@ Each number in the middle columns counts cases with at least one paper that NIST
 The question rule changed the set of five in 38 cases. It gained three known successes and lost none. Both methods succeeded in 29 and neither had a known success in 28. The rule met the [criterion for another test](protocol.md#outcomes-and-decision-rule). It gained one case in 2014 (17 vs 16) and two in 2015 (15 vs 13). Gains came from diagnosis (12 vs 10) and treatment (11 vs 10). Testing tied at nine. Each question category had 20 cases.
 
 **Missing judgments can reverse the result.** Of 24 unjudged case and paper pairs across the two sets of five, only nine across seven cases can change the difference. Counting shared papers consistently, the question rule could finish anywhere from **three cases behind to four ahead**. This range describes uncertainty about missing grades. Even a completed set of grades would leave uncertainty about new cases.
+
+An [exploratory calculation](review.md) finds that four reviews can settle whether the question rule finishes ahead. The hardest case needs all nine. Run `python3 research/question-search/review.py` without any private data.
 
 When we skip unjudged papers and take the first five judged results from each list of 100, all 60 cases qualify and the counts stay at 32 and 29. A real search cannot know in advance which papers to skip. Accepting either positive grade at the original budget yields 39 vs 35.
 

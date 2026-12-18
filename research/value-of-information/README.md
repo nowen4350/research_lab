@@ -6,6 +6,8 @@ A patient record is incomplete. A shipment may be late. An invoice and its expor
 
 Compare exact planning, one-step lookahead and tabular Q-learning in three small, synthetic investigations. The examples run offline using only the Python 3.12–3.14 standard library. They contain no patient records. The utilities are invented for the exercise and have no clinical interpretation.
 
+For a decision based on the missing judgments from a real search, try [which paper to review next](../question-search/review.md). The comparison counts come from the search. The probability models are illustrative.
+
 ## Try an investigation
 
 From this directory (`cd research/value-of-information` at the repository root), start with the rounding example. The trace shows why either question alone is a losing proposition and asking both can pay off.

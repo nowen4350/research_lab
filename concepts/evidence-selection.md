@@ -6,6 +6,8 @@ The [PubMed screen](../research/statistical-checks/) can find a passage. Choosin
 
 The [evidence frontier study](../research/evidence-frontier/) now tests two smaller decisions with real literature judgments. It prices the lookup of an existing field in a case description and prioritizes which trial questions deserve a full-text check. These outcomes describe retrieval and reading behavior. A test of whether a reviewer reaches a better decision still needs independent adjudication.
 
+In the [60-case search](../research/question-search/), nine missing relevance judgments could change which method wins. The [review calculation](../research/question-search/review.md) shows which one to buy first, how to update a shared probability of relevance and when enough answers have arrived. Run `python3 research/question-search/review.py` to try it without the literature database.
+
 ## A proposed experiment
 
 The following is a research design. The current planner accepts specified probabilities and utilities. It has no fitted model of reviewer behavior.
