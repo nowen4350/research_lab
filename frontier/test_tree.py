@@ -68,10 +68,17 @@ def test_release_files_are_append_only(tmp_path, scope):
     git("add", ".")
     assert audit(tmp_path) == 2
     old.write_text("changed")
+    with pytest.raises(ValueError, match="new version"):
+        audit(tmp_path)
     git("add", ".")
     with pytest.raises(ValueError, match="new version"):
         audit(tmp_path)
     old.unlink()
     git("add", "-u")
     with pytest.raises(ValueError, match="new version"):
+        audit(tmp_path)
+    git("branch", "published", "HEAD")
+    git("branch", "--set-upstream-to=published")
+    git("-c", "user.name=Lab", "-c", "user.email=test@example.org", "commit", "-qm", "oops")
+    with pytest.raises(ValueError, match="lab-v1.json"):
         audit(tmp_path)

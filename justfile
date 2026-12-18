@@ -20,6 +20,10 @@ docs:
 replay version check="public" external="":
     @python3 research/release.py replay {{quote(version)}} {{quote(check)}} {{quote(external)}}
 
+# Check every pinned recipe and show which inputs its replay needs.
+releases:
+    @python3 research/release.py list
+
 # With the local paper library installed, verify graph IDs and recorded citation directions.
 verify-citations:
     uv run --locked python frontier/check_papers.py

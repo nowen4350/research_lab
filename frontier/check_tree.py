@@ -18,23 +18,36 @@ def audit(root):
     if ignored:
         names = "\n".join(f"  {path.decode(errors='replace')!r}" for path in ignored)
         raise ValueError(f"Review {len(ignored)} ignored paths in the Git index\n{names}")
-    removed_or_changed = subprocess.check_output(
-        [
-            "git",
-            "diff",
-            "--cached",
-            "--no-renames",
-            "--name-only",
-            "--diff-filter=MDT",
-            "--",
-            "releases/*.json",
-            "data/*-v[0-9]*.json",
-            "research/*-v[0-9]*.json",
-        ],
+    # Check edits before staging and after local commits as well as the index.
+    comparisons = [[], ["--cached"]]
+    base = subprocess.run(
+        ["git", "merge-base", "HEAD", "@{upstream}"],
         cwd=root,
+        capture_output=True,
+        text=True,
     )
-    if removed_or_changed:
-        raise ValueError("Keep published releases intact. Add a new version instead.")
+    if base.returncode == 0:
+        comparisons.append(["--cached", base.stdout.strip()])
+    protected = ["releases/*.json", "data/*-v[0-9]*.json", "research/*-v[0-9]*.json"]
+    for compare in comparisons:
+        changes = subprocess.check_output(
+            [
+                "git",
+                "diff",
+                *compare,
+                "--no-renames",
+                "--name-only",
+                "--diff-filter=MDT",
+                "--",
+                *protected,
+            ],
+            cwd=root,
+            text=True,
+        )
+        if changes:
+            raise ValueError(
+                f"Keep published releases intact. Add a new version instead.\n{changes}"
+            )
     return len(indexed)
 
 

@@ -40,6 +40,7 @@ def test_sql_helper_and_data_change_together(tmp_path):
         lock = release.pin(tmp_path, version, spec)
     (tmp_path / "helper.py").write_text("raise RuntimeError('unreleased helper')")
     (tmp_path / "justfile").write_text("verify-example:\n    false\n")
+    release.inventory(tmp_path)
     for version in ("demo-v1", "demo-v2"):
         release.replay(tmp_path, version, "example")
     assert source.read_text() == "demo-v2"
@@ -51,6 +52,31 @@ def test_sql_helper_and_data_change_together(tmp_path):
     source.write_text("changed")
     with pytest.raises(ValueError, match="Changed saved input"):
         release.replay(tmp_path, "demo-v2", "example")
+
+
+def test_preflight_uses_the_pinned_commands_and_rejects_wrong_input_shape(tmp_path, capsys):
+    git(tmp_path, "init", "-q")
+    with pytest.raises(ValueError, match="No named releases"):
+        release.inventory(tmp_path)
+    for item in ("study.sql", "helper.py", "uv.lock", "pyproject.toml"):
+        (tmp_path / item).touch()
+    (tmp_path / "justfile").write_text(
+        "verify-one:\n    touch should-not-execute\n"
+        "verify-two root:\n    echo {{root}}\n"
+        "verify-empty:\n"
+    )
+    commit(tmp_path)
+    for name, inputs in (("missing", []), ("empty", []), ("one", "external"), ("two", [])):
+        spec = {"checks": {name: inputs}, "files": []}
+        with pytest.raises(ValueError, match=f"verify-{name}"):
+            release.pin(tmp_path, "sample-v1", spec)
+        assert not release.path_for(tmp_path, "sample-v1").exists()
+    spec = {"checks": {"one": [], "two": "external"}, "files": []}
+    release.pin(tmp_path, "sample-v1", spec)
+    (tmp_path / "justfile").unlink()
+    release.inventory(tmp_path)
+    out = capsys.readouterr().out
+    assert "just replay sample-v1 two INPUT_DIR" in out and "just replay sample-v1 one" in out
 
 
 @pytest.mark.parametrize("name", ["old", "../study-v1", "v-0", "study-v0"])

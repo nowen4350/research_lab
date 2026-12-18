@@ -1,6 +1,6 @@
 # Replay a published result
 
-Run `just replay lab-v1` from a full, trusted clone. This runs the original public checks with Python and `just`. The [first release](lab-v1.json) points to [the code before the funding study](https://github.com/nowen4350/research_lab/tree/36897e6fce73793ec3ad878ba46cf1b5f8f0b726).
+Run `just releases` in a full, trusted clone to list the commands and their input requirements. This checks each archived recipe with `just --dry-run`. It does not open private files or check study results. To run a check, start with `just replay lab-v1`. The [first release](lab-v1.json) points to [the code before the funding study](https://github.com/nowen4350/research_lab/tree/36897e6fce73793ec3ad878ba46cf1b5f8f0b726).
 
 | Check | Inputs |
 | --- | --- |
@@ -9,6 +9,7 @@ Run `just replay lab-v1` from a full, trusted clone. This runs the original publ
 | `just replay lab-v1 saved` | All nine saved checks. The 47 files total 198,521,727 bytes. |
 | `just replay lab-v1 warehouse "$PUBMED_ROOT"` | The existing read-only native databases. The [checker](../data/pubmed/summary_tables.py) compares the snapshots, screen, interval parser and eight SQL tables. |
 | `just replay grants-v1 grants "$FUNDING"` | The [FY2016 grant study](../research/grant-traces/) and its [three source releases](../data/funding/). The original query also checks the hash of a private 976 KB file of publication years. |
+| `just replay grants-v2 grant-review "$FUNDING"` | The [two-cohort review test](../research/grant-traces/transfer.md), five manifests and both year extracts. Use `grant-plan` for the selections alone. The 2016 check remains available under both versions. |
 
 ## What is fixed
 
@@ -40,4 +41,4 @@ For a new study, a small input specification can live in `.local/`. Each check s
 }
 ```
 
-3. Inspect the new manifest and the check results. Commit the new file under `releases/`. `just audit` rejects staged changes to or removal of an existing release. It also protects versioned input and result files named `*-v1.json`, `*-v2.json` and so on under `data/` and `research/`. A correction gets a new version with a note explaining what changed.
+3. Inspect the new manifest and the check results. Commit the new file under `releases/`. `just audit` rejects edits and removals in the working tree, the index and local commits since the common ancestor with the tracked branch when available. It also protects versioned input and result files named `*-v1.json`, `*-v2.json` and so on under `data/` and `research/`. A correction gets a new version with a note explaining what changed. This is a local guard. Always run it before pushing.

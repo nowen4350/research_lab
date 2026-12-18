@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -71,6 +72,52 @@ def object_path(root, digest):
     return root / ".local/releases/sha256" / digest
 
 
+@contextmanager
+def snapshot(root, commit):
+    """Use the same trusted Git tree for preflight and replay."""
+    if subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=root).returncode:
+        raise ValueError(f"Missing history for {commit}. Fetch the full trusted branch.")
+    tree = subprocess.check_output(["git", "archive", "--format=tar", commit], cwd=root)
+    scratch = root / ".local/tmp"
+    scratch.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="replay-", dir=scratch) as directory:
+        work = Path(directory)
+        with tarfile.open(fileobj=io.BytesIO(tree)) as archive:
+            archive.extractall(work, filter="data")
+        if not (work / "justfile").is_file():
+            raise ValueError("Release tree lacks a justfile")
+        yield work
+
+
+def preflight(root, lock):
+    """Ask just to validate names, arguments and dependencies without running a recipe."""
+    with snapshot(root, lock["commit"]) as work:
+        for check, sources in lock["checks"].items():
+            command = ["just", "--justfile", str(work / "justfile"), "--dry-run", f"verify-{check}"]
+            if sources == "external":
+                command.append(str(work / "input"))
+            result = subprocess.run(command, capture_output=True, cwd=work)
+            if result.returncode or not (result.stdout + result.stderr).strip():
+                raise ValueError(f"Missing, invalid or empty verify-{check} at {lock['commit']}")
+            if sources and not (work / "uv.lock").is_file():
+                raise ValueError("Replay with private inputs needs a uv.lock")
+
+
+def inventory(root):
+    paths = sorted((root / "releases").glob("*.json"))
+    if not paths:
+        raise ValueError("No named releases found")
+    for path in paths:
+        lock = validate(json.loads(path_for(root, path.stem).read_bytes()))
+        preflight(root, lock)
+        print(f"{path.stem} · {lock['commit'][:12]} · {len(lock['files'])} pinned files")
+        for name, inputs in lock["checks"].items():
+            needed = " INPUT_DIR" if inputs == "external" else ""
+            if inputs and not needed:
+                needed = f"  # {len(selected(lock['files'], inputs))} saved files"
+            print(f"  just replay {path.stem} {name}{needed}")
+
+
 def pin(root, name, spec, commit="HEAD"):
     """Freeze small extracts once, even when several checks or releases share them."""
     path = path_for(root, name)
@@ -91,6 +138,7 @@ def pin(root, name, spec, commit="HEAD"):
             "files": dict.fromkeys(spec["files"], "0" * 64),
         }
     )
+    preflight(root, lock)
     for item in sorted(lock["files"]):
         source = root / ".local" / item
         digest = sha256(source)
@@ -121,16 +169,8 @@ def replay(root, name, check, external=None):
         raise ValueError("Supply a data directory only for an external check")
     inputs = [] if external else selected(lock["files"], prefixes)
     commit = lock["commit"]
-    if subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=root).returncode:
-        raise ValueError(f"Missing history for {commit}. Fetch the full trusted branch.")
-    tree = subprocess.check_output(["git", "archive", "--format=tar", commit], cwd=root)
     print(f"{name} · {commit} · verify-{check} · {len(inputs)} saved inputs", flush=True)
-    scratch = root / ".local/tmp"
-    scratch.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=f"{name}-", dir=scratch) as directory:
-        work = Path(directory)
-        with tarfile.open(fileobj=io.BytesIO(tree)) as archive:
-            archive.extractall(work, filter="data")
+    with snapshot(root, commit) as work:
         for item in inputs:
             digest = lock["files"][item]
             source = object_path(root, digest)
@@ -159,6 +199,7 @@ def replay(root, name, check, external=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    actions.add_parser("list", help="Check release commands without opening any private data")
     record = actions.add_parser("pin")
     record.add_argument("name")
     record.add_argument("spec", type=Path)
@@ -168,7 +209,9 @@ def main():
     run.add_argument("check", nargs="?", default="public")
     run.add_argument("external", nargs="?")
     args = parser.parse_args()
-    if args.action == "pin":
+    if args.action == "list":
+        inventory(ROOT)
+    elif args.action == "pin":
         lock = pin(ROOT, args.name, json.loads(args.spec.read_bytes()), args.commit)
         print(f"Pinned {len(lock['checks'])} checks and {len(lock['files'])} saved files.")
     else:
