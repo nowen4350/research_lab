@@ -67,10 +67,12 @@ python3 research/early-warning/check.py
 
 The last command checks the proofs, compares [Prolog](warning.pl) and [Python](check.py) against the count formula for all 506 population summaries through ten units, and compares both enumerations of the possible overlaps. `just logic` runs this command. The offline Python tests also check small category counts and exact policy switches.
 
-For a new [ClinicalTrials.gov](https://clinicaltrials.gov/data-api/api) snapshot, choose a fresh file. The fetch makes live requests. The second command checks against the saved [query, digest and counts](registry-results.json) and will fail if the registry has changed. Revisit the arm descriptions before updating the manual review.
+For the saved [ClinicalTrials.gov](https://clinicaltrials.gov/data-api/api) input, run `python3 research/early-warning/screen.py .local/early-warning/registry.json --check`. This verifies the [query, digest and counts](registry-results.json) offline. Substitute the path to your original file.
+
+For a new snapshot, choose a fresh file. The fetch makes live requests. A changed registry will fail the original check. Revisit the arm descriptions before updating the manual review.
 
 ```bash
 mkdir -p .local
 python3 research/early-warning/screen.py .local/registry.json --fetch
-python3 research/early-warning/screen.py .local/registry.json --check
+python3 research/early-warning/screen.py .local/registry.json
 ```

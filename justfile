@@ -22,6 +22,10 @@ verify-replication run=".local/replication":
     python3 research/replication/grade.py {{quote(run)}} --check
     python3 research/replication/diagnose.py {{quote(run)}} --check
 
+# Replay the saved literature and trial analysis without touching prior outputs.
+verify-evidence run=".local/evidence-frontier":
+    python3 research/evidence-frontier/analyze.py {{quote(run)}} --check
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

@@ -23,6 +23,8 @@ For a separate comparison that searches beyond the judged pool, see [which detai
 
 ## Quick start
 
+**With existing inputs**, run `just verify-evidence .local/evidence-frontier` from the repository root, substituting your study folder. This checks all 23 sections offline. Verification links the 13 inputs into a temporary directory and leaves existing reports and rankings intact. It fails if an input is missing.
+
 From this directory the following commands require only Python 3.12–3.14 and the six printed estimates in [effects.csv](effects.csv). The second command writes prediction results into a new temporary directory.
 
 ```bash

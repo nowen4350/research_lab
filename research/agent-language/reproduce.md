@@ -12,6 +12,19 @@ python3 research/agent-language count research/agent-language/overlap.plan
 
 After installing the locked environment with `uv sync --locked`, run `uv run --locked python -m pytest -q research/agent-language`. Tests exercise synthetic records, a temporary DuckDB warehouse and simulated provider responses. They compare the fast ranker with a full sort on 30 generated graphs and check the population bounds against exhaustive enumeration.
 
+## Check existing inputs
+
+From the repository root, use the saved cohort and the folder containing `forecasts.json`, `scope.json`, `scope-pairs.json`, `questions-2015.json` and both Crossref snapshots. Adjust the paths for your run. Neither command sends requests or replaces inputs.
+
+```bash
+CACHE=".local/evidence-frontier/cohort.jsonl.gz"
+RUN=".local/agent-language/study"
+python3 research/agent-language/direct.py "$RUN" "$CACHE" --check
+python3 research/agent-language/allocation.py "$RUN" "$CACHE" --check
+```
+
+To recalculate the six original searches from the same cohort, use `python3 research/agent-language study "$CACHE" "$(mktemp -d .local/replay-XXXXXXXX)/study" --check`. It leaves the new rankings in a private folder. The wider search needs the full native database.
+
 ## PubMed replay
 
 Use a full [native warehouse](../../data/pubmed/). The script reads an existing database in place, with external access and temporary spill disabled. It uses the same [extract](../evidence-frontier/extract.py) as the evidence frontier study. If you already have that study's `cohort.jsonl.gz`, set `CACHE` to that file and skip the extraction command. You do not need its trial, neighbor or full-text downloads.
