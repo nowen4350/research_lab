@@ -16,11 +16,12 @@ audit:
 docs:
     @uv run --locked python frontier/check_docs.py
 
-# Replay both clinical search comparisons and check the 512 possible review outcomes offline.
+# Replay both clinical searches and verify their nine- and 27-pair review plans offline.
 verify-search run=".local/question-search":
     python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades --check --budget
     python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/transfer/predictions.json {{quote(run)}}/grades --transfer --check --budget
     python3 research/question-search/review.py --verify {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades
+    python3 research/question-search/transfer_review.py --verify {{quote(run)}} --check
 
 # Check the frozen replication forecasts, held-out scores and all seven-item lists.
 verify-replication run=".local/replication":

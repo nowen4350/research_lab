@@ -1049,5 +1049,36 @@
         "ref": "repo:research/micromachines/fork.md"
       }
     ]
+  },
+  {
+    "id": "search.adapt",
+    "track": "evidence",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 20,
+    "question": "Can early grades tell us which papers to check next in the second comparison?",
+    "reason": "On 30 new cases a missing grade can help either list. Choosing which to check first depends on how common definite matches are.",
+    "next_step": "Group the unresolved pairs by how both lists use them. Evaluate fixed assumptions about the match rate and an order that updates after every answer.",
+    "test": "Compare expected reviews and worst-case effort. Check stopping against both full lists over all possible grades. Keep observed judgments separate from modeled answers.",
+    "needs": [
+      "search.stopping",
+      "search.transfer"
+    ],
+    "related": [
+      "search.review",
+      "agents.cost",
+      "machines.fork"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "body": "Exact expected costs for the two fixed assumptions and the updating rule, including the worst penalty relative to knowing the rate.",
+        "ref": "repo:research/question-search/review-costs.json"
+      }
+    ],
+    "answer": {
+      "body": "For 27 missing judgments, updating the order reduced the worst excess effort across two assumed rates to 0.56 reviews. Choosing randomly between those two orders at the outset could achieve 0.79 at best. Checking every completion confirmed that some answers still need all 27 grades. No new reader judgments have been collected.",
+      "ref": "repo:research/question-search/transfer-review.md"
+    }
   }
 ]

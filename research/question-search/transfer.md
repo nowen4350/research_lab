@@ -37,7 +37,7 @@ Every case had a known match somewhere in the index. **Eight** lost every known 
 
 Across both sets of five, 50 case and article pairs had no grade. Of these, 27 across ten cases can change the difference. If we fill in missing judgments consistently for papers in both lists, the question rule could finish **six behind to nine ahead**. This is sensitivity to missing data. It says nothing about patient outcomes or the size of any advantage on other cases.
 
-After scoring we asked how quickly independent reviewers might resolve the comparison. [The most favorable answers](review.md#how-many-reviews-could-be-enough) require at least seven reviews to establish a strict lead or nine to rule it out. These are lower bounds. No independent ratings have been added.
+After scoring we asked how quickly independent reviewers might resolve the comparison. [The most favorable answers](review.md#how-many-reviews-could-be-enough) require at least seven reviews to establish a strict lead or nine to rule it out. A [planner that updates its assumptions](transfer-review.md) needs 12.97 reviews on average under one hypothetical model. Some answers require all 27. No independent ratings have been added.
 
 ## Reproduce
 

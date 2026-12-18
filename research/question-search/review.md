@@ -41,7 +41,7 @@ The [ICU transfer test](transfer.md) has 27 potentially decisive pairs. We can s
 | First 60 cases | 4 | 4 |
 | New 30 cases | 7 | 9 |
 
-These are best-case lower bounds for particular answers. They do not guarantee a decision at that budget. The nine-question adaptive policy above applies only to the first comparison. `just verify-search` repeats both calculations from local inputs.
+These are best-case lower bounds for particular answers. They do not guarantee a decision at that budget. A [second planner](transfer-review.md) handles all 27 pairs in the ICU comparison. Changing its assumptions after each answer reduced the largest cost of choosing the wrong order across two hypothetical rates. `just verify-search` repeats both calculations from local inputs.
 
 ## Can reviewers get to the papers?
 

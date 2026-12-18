@@ -138,7 +138,7 @@ def reduction(rows, grades):
 
 
 def answers(keys, records):
-    state = list(EMPTY)
+    state = [None] * len(keys)
     if not isinstance(records, list):
         raise ValueError("Review answers must be a list")
     for rec in records:

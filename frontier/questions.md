@@ -173,7 +173,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (25)
+## Checks with results (26)
 
 <a id="search-stopping"></a>
 
@@ -326,6 +326,14 @@ A wider search found earlier links for 66 of 352 selected pairs. The other 286 r
 A three-paper citation chain connects navigation, detachable delivery and stenting. A separate 2026 study tracked robots in a goat's bile duct and compared the path with X-rays. The selected studies do not establish a patient benefit. [Read the check](../research/micromachines/README.md)
 
 `machines.navigation` · [pmid:42777073](https://pubmed.ncbi.nlm.nih.gov/42777073) · [pmid:41124263](https://pubmed.ncbi.nlm.nih.gov/41124263)
+
+<a id="search-adapt"></a>
+
+### Can early grades tell us which papers to check next in the second comparison?
+
+For 27 missing judgments, updating the order reduced the worst excess effort across two assumed rates to 0.56 reviews. Choosing randomly between those two orders at the outset could achieve 0.79 at best. Checking every completion confirmed that some answers still need all 27 grades. No new reader judgments have been collected. [Read the check](../research/question-search/transfer-review.md)
+
+`search.adapt` · Needs [search.stopping](#search-stopping), [search.transfer](#search-transfer) · [research/question-search/review-costs.json](../research/question-search/review-costs.json)
 
 <a id="agents-language"></a>
 

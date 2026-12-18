@@ -4,7 +4,7 @@
 
 [Protocol](protocol.md) · [Frozen rankings digest](commitment.json) · [Aggregate results](results.json) · [Plan a review](review.md) · [Reproduce](#reproduce)
 
-Run `python3 research/question-search/review.py` to explore the nine unknowns without any data files. With the private inputs and rankings already installed, `just verify-search` verifies both studies and the review model offline. It does not open the warehouse.
+Run `python3 research/question-search/review.py` to explore the nine unknowns without any data files. A [second planner](transfer-review.md) uses the first grades to update the order of 27 reviews. With the private inputs and rankings already installed, `just verify-search` verifies both studies and review models offline. It does not open the warehouse.
 
 ## What worked
 
