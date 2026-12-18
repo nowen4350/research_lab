@@ -4,9 +4,9 @@
 
 The long-term goal is to shorten the road from an early warning to a better outcome in cholangiocarcinoma. Start with decisions that can be scored without treating anyone.
 
-This page shows the public starting questions. [Create a local notebook](README.md) to follow dependencies and keep your own notes.
+This page shows the public questions and checks. [Create a local notebook](README.md) to follow dependencies and keep your own notes.
 
-## Ready to investigate (13)
+## Ready to investigate (12)
 
 <a id="search-review"></a>
 
@@ -19,18 +19,6 @@ Arrange independent reading of all nine items with the reader guide. The private
 **Test**  Keep reviewers unaware of ranks and methods. Record two judgments, elapsed time and unresolved pairs. Replay the adaptive and random policies on the same resolved answers and bound the rest. Preserve the original benchmark.
 
 `search.review` · collect · about 10 min for the next step · Needs [search.stopping](#search-stopping) · [research/question-search/review.md](../research/question-search/review.md) · [research/question-search/reader-guide.md](../research/question-search/reader-guide.md)
-
-<a id="links-audit"></a>
-
-### What does a shared DOI mean when two preprints point to one journal paper?
-
-An automated merge may hide a change in design, a correction or two different contributions.
-
-Compare the two preprints and the publication below. Record the stated version relationship, data source and outcome for each one, then define a review sample across both directions of ambiguity.
-
-**Test**  Require a source for each relationship. Separate the questions of publication identity and study independence. Allow unresolved cases.
-
-`links.audit` · collect · about 15 min for the next step · Needs [links.coverage](#links-coverage) · [arxiv:1708.09427](https://arxiv.org/abs/1708.09427) · [arxiv:1711.05775](https://arxiv.org/abs/1711.05775) · [pmid:31467326](https://pubmed.ncbi.nlm.nih.gov/31467326)
 
 <a id="search-expand"></a>
 
@@ -190,7 +178,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (17)
+## Checks with results (18)
 
 <a id="search-stopping"></a>
 
@@ -223,6 +211,14 @@ The direction repeated with 11 of 30 successes versus nine for summary and seven
 The full text, supplements, PubMed and Crossref records checked on December 17, 2026 left the count unassigned. This is the result of a bounded search. Reopen if a correction supplies more detail. [Read the check](../research/early-warning/cohorts.md)
 
 `cca.provenance` · Needs [cca.reuse](#cca-reuse) · [pmid:42583118](https://pubmed.ncbi.nlm.nih.gov/42583118) · [arxiv:1304.8045](https://arxiv.org/abs/1304.8045)
+
+<a id="links-audit"></a>
+
+### What does a shared DOI mean when two preprints point to one journal paper?
+
+The two mammography preprints point to the same journal DOI but describe different ensembles. Keep version-specific results separate and check image overlap before counting independent evidence. The follow-up sample covers 71 pairs across 32 other DOIs. [Read the check](../data/arxiv/review.md)
+
+`links.audit` · Needs [links.coverage](#links-coverage) · [arxiv:1708.09427](https://arxiv.org/abs/1708.09427) · [arxiv:1711.05775](https://arxiv.org/abs/1711.05775) · [pmid:31467326](https://pubmed.ncbi.nlm.nih.gov/31467326)
 
 <a id="cca-population"></a>
 

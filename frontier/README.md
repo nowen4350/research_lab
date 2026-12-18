@@ -16,7 +16,9 @@ python3 frontier show cca.reuse
 python3 frontier --json show links.audit
 ```
 
-`init` creates `.local/questions.sqlite3` and imports the [public agenda](agenda.json) and [reviewed paper graphs](graphs/). It preserves local notes and answers on repeat runs. To keep a separate investigation, pass `--db .local/other.sqlite3` **before** the command and repeat it for each invocation. Use `init --empty` to create or upgrade the tables without importing public records.
+`init` creates `.local/questions.sqlite3` and imports the [public agenda](agenda.json), [later findings](findings.json) and [reviewed paper graphs](graphs/) together. Any conflict rolls back the entire batch. To keep a separate investigation, pass `--db .local/other.sqlite3` **before** the command and repeat it for each invocation. Use `init --empty` to create or upgrade the tables without importing public records.
+
+A new finding closes an untouched, ready question. If you have already worked on it or a prerequisite is still open, the finding appears as a supporting note. Local answers, claims and decisions to reopen stay in force. Repeating the same import leaves history alone. A resolution citing the same reference already counts as recorded.
 
 `next` shows open, unclaimed questions whose prerequisites have been answered. It sorts by editorial priority from 5 down to 1, then estimated time and ID. The minutes cover the next step only. This order is a judgment call. [Estimating the value of a question](../research/value-of-information/) requires a model of actions, evidence and cost.
 
@@ -150,3 +152,5 @@ To search inside the papers themselves, use the [offline Markdown search](../dat
 The [schema](schema.sql) uses a local write-ahead log. Keep the database and its journal files on the same local filesystem. Use SQLite's backup facility for an active notebook. The files are ignored by Git and contain plain text. Do not enter secrets or identifiable clinical information.
 
 For a new public question, add a fresh ID to `agenda.json`, then run `python3 frontier/render.py > frontier/questions.md` and the tests. The page generator reads the public JSON in a disposable database. It never opens the local notebook. If an existing definition changes, `init` stops before importing anything. Review that difference in a new notebook or give the new question its own ID instead of overwriting an investigation.
+
+For a result on an existing open question, append its `id`, short `body` and source `ref` to `findings.json` and regenerate the page. Each question can receive one such answer. Use a new linked question to test a revision or extension. The generated page requires every published answer's prerequisites to be resolved in the public records alone.

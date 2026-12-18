@@ -1,6 +1,5 @@
-"""Render only agenda.json. There is no path from the private notebook to this page."""
+"""Render public questions and findings without opening any private notebook."""
 
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -33,11 +32,13 @@ def link(key):
 
 
 def render():
-    agenda = json.loads((book.HERE / "agenda.json").read_bytes())
+    agenda, results = book.catalog()
     entries = {e["id"]: e for e in agenda}
     with TemporaryDirectory() as tmp, book.connect(Path(tmp) / "index", create=True) as db:
-        book.seed(db, agenda)
+        book.seed(db, agenda, results)
         rows = book.queue(db, ready=False)
+        if any(r["status"] != "resolved" and r["id"] in results for r in rows):
+            raise ValueError("Published finding still has an unresolved prerequisite")
 
     if len({anchor(k) for k in entries}) != len(entries):
         raise ValueError("Question anchors must be unique")
@@ -49,7 +50,7 @@ def render():
         "",
         goal["reason"],
         "",
-        "This page shows the public starting questions. "
+        "This page shows the public questions and checks. "
         "[Create a local notebook](README.md) to follow dependencies and keep your own notes.",
         "",
     ]
@@ -64,8 +65,7 @@ def render():
             key = row["id"]
             e = entries[key]
             lines.extend([f'<a id="{anchor(key)}"></a>', "", f"### {e['question']}", ""])
-            if "answer" in e:
-                result = e["answer"]
+            if result := e.get("answer") or results.get(key):
                 lines.append(result["body"] + " " + citation(result["ref"], "Read the check"))
             else:
                 lines.extend([e["reason"], "", e["next_step"], "", "**Test**  " + e["test"]])

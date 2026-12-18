@@ -297,14 +297,80 @@ def test_candidate_links_keep_versions_and_distinct_records(tmp_path):
     assert matches("arxiv:4", f)["candidate_links"] == [links[1]]
 
 
+def finding(key):
+    return {"id": key, "body": f"Checked {key}", "ref": "repo:research/README.md"}
+
+
+def test_later_answers_follow_dependencies_and_preserve_reopened_work(tmp_path):
+    entries = [question("child", ["parent"]), question("parent")]
+    results = {e["id"]: finding(e["id"]) for e in entries}
+    with book.connect(tmp_path / "test.db", create=True) as db:
+        assert book.seed(db, entries) == 2
+        assert book.seed(db, entries, results) == 0
+        assert book.queue(db) == []
+        assert all(book.item(db, k)["status"] == "resolved" for k in results)
+        book.transition(db, "parent", "reopen", "reader", "New source")
+        before = [book.brief(db, k) for k in results]
+        assert book.seed(db, entries, results) == 0
+        assert before == [book.brief(db, k) for k in results]
+        assert [r["status"] for r in before] == ["blocked", "ready"]
+
+
+def test_new_finding_is_only_a_note_on_an_active_investigation(tmp_path):
+    keys = ["claimed", "changed", "local", "parked", "pending"]
+    entries = [question(k) for k in keys[:-1]] + [question("pending", ["parked"])]
+    with book.connect(tmp_path / "test.db", create=True) as db:
+        book.seed(db, entries)
+        book.transition(db, "claimed", "claim", "reader")
+        book.log(db, "changed", "reader", "challenges", "Check dates", "pmid:42")
+        book.transition(db, "local", "resolve", "reader", "Local answer", "pmid:1")
+        book.transition(db, "parked", "park", "reader", "Waiting")
+        before = [book.item(db, k) for k in keys]
+        history = [book.brief(db, k)["history"] for k in keys]
+        for _ in range(2):
+            book.seed(db, entries, {k: finding(k) for k in keys})
+        assert before == [book.item(db, k) for k in keys]
+        for key, old in zip(keys, history, strict=True):
+            notes = book.brief(db, key)["history"]
+            assert notes[:-1] == old
+            assert (notes[-1]["kind"], notes[-1]["body"]) == ("supports", finding(key)["body"])
+
+
+def test_bad_finding_and_late_graph_conflict_rollback_every_record(tmp_path):
+    root = tmp_path / "published"
+    graphs = root / "graphs"
+    graphs.mkdir(parents=True)
+    entries = [question("old"), question("new")]
+    (root / "agenda.json").write_text(json.dumps(entries))
+    answers = root / "findings.json"
+    with book.connect(tmp_path / "test.db", create=True) as db:
+        book.seed(db, entries[:1])
+        baseline = book.brief(db, "old")
+        for batch in [[finding("old")] * 2, [finding("unknown")], [{"id": "old"}]]:
+            answers.write_text(json.dumps(batch))
+            with pytest.raises(ValueError):
+                graph.load_catalog(db, root)
+            assert book.brief(db, "old") == baseline
+            assert len(book.queue(db)) == 1
+        answers.write_text(json.dumps([finding("old")]))
+        for suffix in ["a", "b"]:
+            edge = dict(source="pmid:1", target="pmid:2", relation="cites", snapshot=suffix)
+            (graphs / f"{suffix}.json").write_text(json.dumps(graph.document("new", [edge])))
+        with pytest.raises(ValueError, match="Conflicting paper link"):
+            graph.load_catalog(db, root)
+        assert book.brief(db, "old") == baseline
+        assert len(book.queue(db)) == 1
+        assert db.execute("SELECT count(*) FROM paper_links").fetchone()[0] == 0
+
+
 def test_public_agenda_and_reading_copy(tmp_path):
     from render import render
 
-    entries = json.loads((book.HERE / "agenda.json").read_bytes())
+    entries, results = book.catalog()
     with book.connect(tmp_path / "lab.sqlite3", create=True) as db:
-        assert book.seed(db, entries) == len(entries) > 0
+        assert book.seed(db, entries, results) == len(entries) > 0
         book.log(db, "cca.policy", "local-reviewer", "note", "private working note")
-        assert book.seed(db, entries) == 0
+        assert book.seed(db, entries, results) == 0
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
         assert book.item(db, "lab.challenge")["status"] == "blocked"
         assert book.item(db, "cca.policy")["status"] == "ready"
@@ -313,7 +379,8 @@ def test_public_agenda_and_reading_copy(tmp_path):
         for entry in entries:
             full = book.brief(db, entry["id"])
             assert full["links"]
-            assert (full["status"] == "resolved") == ("answer" in entry)
+            expected = "answer" in entry or entry["id"] in results
+            assert (full["status"] == "resolved") == expected
         # Every question is connected to the common research goal.
         connected = db.execute("""
             WITH RECURSIVE neighbors(a, b) AS (

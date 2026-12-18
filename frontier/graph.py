@@ -129,6 +129,18 @@ def link_view(db):
     return "paper_links"
 
 
+def load_catalog(db, root=book.HERE):
+    """A conflicting graph must leave the prior questions, answers and paper links together."""
+    entries, results = book.catalog(root)
+    with book.writing(db):
+        added = book.seed(db, entries, results)
+        links = sum(
+            load(db, parse(path.read_bytes()))["added"]
+            for path in sorted((root / "graphs").glob("*.json"))
+        )
+    return added, links
+
+
 def load(db, doc):
     """Add one complete document atomically. A retry never changes existing evidence."""
     validate(doc)

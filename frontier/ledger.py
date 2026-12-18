@@ -52,12 +52,17 @@ def connect(path, *, create=False):
 @contextmanager
 def writing(db):
     """Serialize the eligibility check, state transition and history entry."""
-    db.execute("BEGIN IMMEDIATE")
+    nested = db.in_transaction
+    db.execute("SAVEPOINT batch" if nested else "BEGIN IMMEDIATE")
     try:
         yield
-        db.commit()
+        db.execute("RELEASE batch" if nested else "COMMIT")
     except BaseException:
-        db.rollback()
+        if nested:
+            db.execute("ROLLBACK TO batch")
+            db.execute("RELEASE batch")
+        else:
+            db.rollback()
         raise
 
 
@@ -95,7 +100,57 @@ def link(db, key, other, kind, author):
     log(db, key, author, kind, other)
 
 
-def seed(db, entries):
+def catalog(root=HERE):
+    """Keep later results separate from the immutable definitions used by old notebooks."""
+    entries = json.loads((root / "agenda.json").read_bytes())
+    findings = json.loads((root / "findings.json").read_bytes())
+    if not isinstance(findings, list):
+        raise ValueError("Expected a list of findings")
+    results = {}
+    for row in findings:
+        if (
+            not isinstance(row, dict)
+            or row.keys() != {"id", "body", "ref"}
+            or not all(isinstance(v, str) and v.strip() for v in row.values())
+            or row["id"] in results
+        ):
+            raise ValueError("Expected a distinct question, answer and source per finding")
+        results[row["id"]] = row
+    return entries, results
+
+
+def apply_findings(db, entries, results):
+    questions = {e["id"]: e for e in entries if "answer" not in e}
+    if not results.keys() <= questions.keys():
+        raise ValueError("A finding must refer to a published question without an initial answer")
+    # Transitive ancestor count gives an order with every prerequisite before its child.
+    order = db.execute("""
+        SELECT q.id FROM questions q LEFT JOIN dependencies d ON q.id=d.child
+        GROUP BY q.id ORDER BY count(d.parent), q.id
+    """).fetchall()
+    for (key,) in order:
+        if key not in results:
+            continue
+        entry = questions[key]
+        result = results[key]
+        body, ref = result["body"], result["ref"]
+        if db.execute(
+            """SELECT 1 FROM notes WHERE question_id=? AND ref=? AND
+               (kind='resolved' OR (kind='supports' AND author='catalog' AND body=?))""",
+            (key, ref, body),
+        ).fetchone():
+            continue
+        # Every private edit appends history, including claims, reopening and new prerequisites.
+        initial = 1 + sum(len(entry.get(k, [])) for k in ("sources", "needs", "related"))
+        count = db.execute("SELECT count(*) FROM notes WHERE question_id=?", (key,)).fetchone()[0]
+        if count == initial and item(db, key)["status"] == "ready":
+            db.execute("UPDATE questions SET state='resolved' WHERE id=?", (key,))
+            log(db, key, "catalog", "resolved", body, ref)
+        else:
+            log(db, key, "catalog", "supports", body, ref)
+
+
+def seed(db, entries, results=None):
     """Load new catalog entries exactly once. A changed definition requires review."""
     if not entries or len({e["id"] for e in entries}) != len(entries):
         raise ValueError("The catalog must contain distinct questions")
@@ -125,6 +180,8 @@ def seed(db, entries):
                 answer = entry["answer"]
                 db.execute("UPDATE questions SET state='resolved' WHERE id=?", (entry["id"],))
                 log(db, entry["id"], "catalog", "resolved", answer["body"], answer["ref"])
+        if results:
+            apply_findings(db, entries, results)
         if db.execute("SELECT 1 FROM frontier WHERE state='resolved' AND blocked_by>0").fetchone():
             raise ValueError("A completed question has an unresolved prerequisite")
     return len(added)

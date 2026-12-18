@@ -112,10 +112,7 @@ def run(args):
             added = 0
             links = 0
             if not args.empty:
-                entries = json.loads((book.HERE / "agenda.json").read_text())
-                added = book.seed(db, entries)
-                for path in sorted((book.HERE / "graphs").glob("*.json")):
-                    links += graph.load(db, graph.parse(path.read_bytes()))["added"]
+                added, links = graph.load_catalog(db)
             return {
                 "database": str(args.db),
                 "added": added,
