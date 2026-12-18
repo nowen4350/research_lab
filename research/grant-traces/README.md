@@ -4,7 +4,18 @@
 
 In a [second cohort](transfer.md), 630 of 827 early gaps also closed. A rule using award size and institute missed its target for choosing 100 records to inspect.
 
-Run `just verify-grant-review "$FUNDING"` for both years with [the local files](#replay). [2016 aggregates](fy2016-v1.json) · [Selection SQL](cohort.sql) · [Follow-up SQL](outcomes.sql) · [2019 test protocol](protocol.md).
+Run `just verify-grant-refresh "$FUNDING"` for both years with [the current local files](#replay). [2016 aggregates](fy2016-v1.json) · [Selection SQL](cohort.sql) · [Follow-up SQL](outcomes.sql) · [2019 test protocol](protocol.md).
+
+## Follow one paper
+
+```bash
+just grant-trail "$FUNDING" 37122368
+just grant-trail "$FUNDING" 37122368 research/micromachines/awards.json
+```
+
+The first command looks up a PMID in 19 NIH link files and searches NIH actions by exact project number. It found only `R35GM147451`. The [reviewed example](../micromachines/bench.md#follow-the-funding) adds the publication acknowledgments and PubMed grant records. The second command found all three reviewed IDs, including an NSF award. Two other identifiers would be missed by using the annual links alone.
+
+The [query](trail.sql) deduplicates links before summing signed actions. An unmatched project stays visible. Multiple possible awards get separate rows. Treat unreviewed matches as candidates. A reviewed record must match its exact Treasury award ID, including agency. `net` covers the award's represented fiscal years in [this snapshot](../../data/funding/#what-the-snapshot-covers). Some actions can post after publication. No dollar amount can be attributed to an individual paper from this join. Keep the detailed output private.
 
 ## How long should a reviewer wait?
 
@@ -33,15 +44,23 @@ The 4,369 projects linked within five years carry $2,114,071,537 of those obliga
 
 There are 48,627 pairs within five years. Of 44,657 distinct papers, 36,374 also have a link to another project in the 19 files. Dividing each paper equally among all observed supporting projects gives the cohort 19,383.33 paper equivalents. This illustrates how a counting convention changes the answer. Actual contributions are unobserved.
 
+The [ledger comparison](differences.md) accounts for all 55 nonzero FY2016 differences and checks a second year. Nineteen of the 41 projects with a change of institution differed, against 36 of 4,483 others. The next fiscal year contains an exactly offsetting action for 31 of 55 gaps. None has been reclassified.
+
 ## Can this tell us where to invest?
 
 The next dollar requires a comparison with what would have happened without funding. Neither source supplies declined applications and review scores. [Jacob and Lefgren](https://pmc.ncbi.nlm.nih.gov/articles/PMC3156466/) used both successful and unsuccessful applicants. [Wang, Jones and Wang](https://www.nature.com/articles/s41467-019-12189-3) compared narrow wins and near misses and examined who remained in the system. A study of later results among survivors alone would miss attrition.
 
 Our [transfer test](transfer.md) measures coverage of records selected for inspection. The value of making a correction would require actual reviews.
 
+A [grant lottery in New Zealand](margin.md) gets closer to the investment question. The authors followed unsuccessful applicants as well. Their data-sharing restrictions leave us unable to reproduce the comparison or estimate the effect of an extra US grant.
+
 ## Replay
 
-The [funding loader](../../data/funding/) pins three source releases. The study also uses a private 975,954-byte PMID and year lookup from `full-pubmed26n1767-e21942ab6af869c6`. Only its SHA-256 is published. The analysis reads local files and checks the input versions and every aggregate. An empty or ambiguous match fails.
+The [funding loader](../../data/funding/) pins source releases. The study uses private PMID-year files of 975,954 and 791,168 bytes from `full-pubmed26n1767-e21942ab6af869c6`. Only their hashes are published. Run `just verify-funding "$FUNDING"` for the whole snapshot, the revised reader, both ledgers and the example. The [compatibility check](compare_readers.py) keeps the study population, forecasts and scoring fixed while the shared reader changes.
+
+### Original reader
+
+For the original results use the [earlier cache](../../data/funding/#how-to-check-a-change-to-the-reader). A missing version stops the check. No other version is substituted.
 
 ```bash
 just verify-grants "$FUNDING"
@@ -57,7 +76,7 @@ For a new analysis use separate manifests and `--record "$FUNDING/new-result.jso
 
 Run `just verify-grant-plan "$FUNDING"` for the 2016 check and the [frozen selections](commitment-v1.json). The [selection script](funding_review.py) checks the training file, [protocol](protocol.md), both releases and the two private publication-year lookups. It reconstructs each forecast as an exact fraction, ranks the projects and compares a single SHA-256 digest over all candidates, amounts, predictions and both lists. It never prints their identities. The digest commits us to the entire decision before we measure performance.
 
-On a new machine build the [five input manifests](../../data/funding/#build-the-local-tables) and run the 2016 lookup above first. Then regenerate the other lookup on the same snapshot.
+To rebuild an original lookup on a new machine, prepare the [five historical inputs](../../data/funding/#how-to-check-a-change-to-the-reader) and run the 2016 lookup above first. Then regenerate the other lookup on the same snapshot.
 
 ```bash
 uv run --locked python research/grant-traces/funding_review.py "$FUNDING" \

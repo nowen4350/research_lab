@@ -114,6 +114,23 @@ verify-grant-review root: (verify-grant-plan root)
     uv run --locked python research/grant-traces/grant_study.py {{quote(root)}} --year 2019 --check
     uv run --locked python research/grant-traces/grade_review.py {{quote(root)}} --check
 
+# Compare the expanded Treasury codes with every original grant result.
+verify-grant-refresh root:
+    uv run --locked python research/grant-traces/compare_readers.py {{quote(root)}}
+
+# Check both annual ledgers, signed differences and adjacent fiscal years.
+verify-grant-amounts root:
+    uv run --locked python research/grant-traces/funding_amounts.py {{quote(root)}} --check
+
+# Trace one paper locally. Supply a reviewed evidence file to include other sources.
+grant-trail root pmid reviewed="":
+    uv run --locked python research/grant-traces/grant_trail.py {{quote(root)}} {{quote(pmid)}} {{if reviewed == "" { "" } else { "--reviewed " + quote(reviewed) } }}
+
+# Verify all corrected partitions, the two study years and a cross-agency paper.
+verify-funding root: (verify-grant-refresh root) (verify-grant-amounts root)
+    uv run --locked python -m data.funding.inventory {{quote(root)}} --check
+    uv run --locked python research/grant-traces/grant_trail.py {{quote(root)}} 37122368 --check
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

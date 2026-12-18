@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (15)
+## Ready to investigate (14)
 
 <a id="search-review"></a>
 
@@ -129,7 +129,7 @@ Choose one measurable outcome and a reason to expect exchangeability before seei
 
 Reports that cite an award can also depend on other awards. The observed portfolio lacks a comparison group of applicants who just missed funding.
 
-Find a documented funding threshold or lottery with eligible unsuccessful applications, an independent outcome measure, follow-up on exits and reusable data.
+A New Zealand lottery followed 88 researchers but consent bars sharing applicant data. The Swiss record is a protocol. Look for released counts within each draw, including all eligible applicants, other funding, exits and unresolved links. Bound the effect of missing outcomes. [Continue here](../research/grant-traces/margin.md)
 
 **Test**  Specify the assignment mechanism and estimand. Check comparable groups, other funding and missing outcomes before identifying any marginal return. Report why the effect remains unidentified if the required observations are unavailable.
 
@@ -146,18 +146,6 @@ Draw three candidate causal graphs with the same observed association. List whic
 **Test**  For each pair of graphs, state an observable difference or construct two models that agree on the observations. Distinguish a distant tissue hypothesis from evidence for it.
 
 `systems.origin` · collect · about 25 min for the next step · [pmid:42735774](https://pubmed.ncbi.nlm.nih.gov/42735774) · [nct:NCT06653127](https://clinicaltrials.gov/study/NCT06653127)
-
-<a id="funding-amounts"></a>
-
-### Why do yearly obligations and reported project costs still disagree for 55 projects?
-
-Summing the parent applications for the same fiscal year resolves many differences. Signed transactions and reported costs have different units of observation.
-
-Group discrepancies by action type, direction, extra applications, award changes and reporting year. Keep the full cohort visible.
-
-**Test**  Account for every discrepancy in a disjoint table. Require direct source evidence for an explanation. Keep plausible timing effects separate from identified corrections and never force totals to agree.
-
-`funding.amounts` · check · about 30 min for the next step · [research/grant-traces/fy2016-v1.json](../research/grant-traces/fy2016-v1.json)
 
 <a id="machines-rare"></a>
 
@@ -209,7 +197,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (28)
+## Checks with results (29)
 
 <a id="search-stopping"></a>
 
@@ -426,6 +414,14 @@ The parser flagged 1,492 of 115,547 checkable papers. Requiring 100 citing PMIDs
 Among 628 expressions there were nine large gaps in seven abstracts. One was a category label. Two tables in one article yield 50 missing reports out of 146, consistent with 34%. Its abstract prints 30/146. The screen alone cannot establish the intended values. [Read the check](../research/statistical-checks/percentages.md)
 
 `stats.percent` · [pmid:31446465](https://pubmed.ncbi.nlm.nih.gov/31446465) · [pmid:41955548](https://pubmed.ncbi.nlm.nih.gov/41955548)
+
+<a id="funding-amounts"></a>
+
+### Why do yearly obligations and reported project costs still disagree for 55 projects?
+
+The disjoint tables account for all 55 differences among 4,524 projects in FY2016 and 60 of 4,902 in FY2019. A change of institution was recorded for 19 of 55 and 16 of 60. The next year contained a single exactly offsetting action in 31 and 26 cases. The numbers alone do not show which payments correct prior periods. No amounts were reassigned. [Read the check](../research/grant-traces/differences.md)
+
+`funding.amounts` · [research/grant-traces/fy2016-v1.json](../research/grant-traces/fy2016-v1.json)
 
 <a id="machines-hidden"></a>
 

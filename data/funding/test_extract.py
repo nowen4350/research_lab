@@ -8,13 +8,15 @@ from zipfile import ZipFile
 import pyarrow.parquet as pq
 import pytest
 
-from data.funding import catalog, extract, sources
+from data.funding import catalog, extract, inventory, sources
 from data.funding.test_sources import AGENCY, FULL, NIH, example
 
 
 def assistance(path, rows):
     text = io.StringIO()
-    writer = csv.DictWriter(text, fieldnames=[*extract.ACTIONS, "total_obligated_amount"])
+    writer = csv.DictWriter(
+        text, fieldnames=[*extract.ACTIONS, "total_obligated_amount", "assistance_type_description"]
+    )
     writer.writeheader()
     for i, updates in enumerate(rows):
         writer.writerow(
@@ -97,6 +99,74 @@ def test_members_and_cache_versions_are_independent(tmp_path, monkeypatch):
     (prior / "receipt.json").write_text(json.dumps(stale))
     with pytest.raises(ValueError, match="Inconsistent"):
         extract.build(tmp_path, cache, name, old)
+
+
+def test_new_codes_can_occur_in_old_years_and_do_not_replace_a_named_projection(
+    tmp_path, monkeypatch
+):
+    import pyarrow as pa
+
+    values = ["02", "03", "04", "05", "06", *(f"F{i:03}" for i in range(1, 11))]
+    assistance(tmp_path / FULL, [{"assistance_type_code": v} for v in values])
+    manifest = tmp_path / "scope.json"
+    lock = sources.pin(tmp_path)
+    manifest.write_bytes(sources.encode(lock))
+    ref = lock["sources"][FULL]
+    cache = tmp_path / "cache"
+    old = "b" * 64
+    with monkeypatch.context() as patch:
+        patch.setattr(extract, "recipe", lambda: old)
+        patch.setattr(extract, "GRANTS", pa.array(values[:4]))
+        assert extract.build(tmp_path, cache, FULL, ref)["rows"] == 4
+    with pytest.raises(FileNotFoundError):
+        extract.paths(lock, cache)
+    assert extract.build(tmp_path, cache, FULL, ref)["rows"] == 6
+    for profile, expected in [(old, values[:4]), (None, [*values[:4], "F001", "F002"])]:
+        with catalog.connect() as db:
+            catalog.register(db, cache, [manifest], projection=profile)
+            codes = db.execute("SELECT assistance_type FROM actions ORDER BY 1").fetchall()
+            assert [x[0] for x in codes] == expected
+    with pytest.raises(ValueError, match="SHA-256"):
+        extract.paths(lock, cache, projection="../other")
+    old_folder = extract.part(cache, FULL, ref, projection=old)
+    receipt = old_folder / "receipt.json"
+    receipt.write_text(receipt.read_text().replace(old, extract.recipe()))
+    with pytest.raises(ValueError, match="Inconsistent"):
+        extract.paths(lock, cache, projection=old)
+
+
+def test_census_checks_each_code_and_rejects_new_grant_labels(tmp_path, monkeypatch):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    source = raw / FULL
+    assistance(
+        source,
+        [
+            {"assistance_type_description": "project grant"},
+            {"assistance_type_description": "project grant"},
+            {
+                "assistance_type_code": "F002",
+                "assistance_type_description": "COOPERATIVE AGREEMENT",
+            },
+            {"assistance_type_code": "06", "assistance_type_description": "Direct payment"},
+        ],
+    )
+    lock = sources.pin(raw)
+    monkeypatch.setattr(inventory, "HERE", tmp_path)
+    monkeypatch.setattr(inventory, "INPUTS", ("example",))
+    (tmp_path / "example-v1.json").write_bytes(sources.encode(lock))
+    extract.build(raw, tmp_path / "cache", FULL, lock["sources"][FULL])
+    result = inventory.inventory(tmp_path, raw=raw)
+    assert result["counts"]["grant_actions"] == 3
+    assert result["counts"]["f001_f002"] == 1
+    assert result["codes"][FULL] == {"04": 2, "06": 1, "F002": 1}
+    assert inventory.inventory(tmp_path, recorded=result) == result
+    result["codes"][FULL].update({"04": 1, "F002": 2})
+    with pytest.raises(ValueError, match="Scope differs"):
+        inventory.inventory(tmp_path, recorded=result)
+    assistance(source, [{"assistance_type_code": "F099", "assistance_type_description": "Grant"}])
+    with pytest.raises(ValueError, match="Unrecognized grant"):
+        inventory.census(source, sources.checked(source))
 
 
 def test_description_round_trip_including_nulls(tmp_path):

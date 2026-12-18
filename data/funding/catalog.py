@@ -9,7 +9,7 @@ import duckdb
 from data.funding import extract, sources
 
 
-def register(db, cache, manifests, *, deep=True):
+def register(db, cache, manifests, *, deep=True, projection=None):
     parts = {}
     identities = {}
     for path in manifests:
@@ -18,7 +18,7 @@ def register(db, cache, manifests, *, deep=True):
             raise ValueError("Repeated funding source or manifest")
         parts.update(lock["sources"])
         identities[path.name] = sources.identity(lock)
-    tables = extract.paths({"format": 1, "sources": parts}, cache, deep=deep)
+    tables = extract.paths({"format": 1, "sources": parts}, cache, deep=deep, projection=projection)
     for name, files in tables.items():
         table = db.read_parquet(files, hive_partitioning=False)
         if name == "actions":

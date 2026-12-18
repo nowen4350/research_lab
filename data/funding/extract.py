@@ -50,7 +50,9 @@ TYPES = {
     "total_cost": pa.decimal128(20, 2),
     "action_date": pa.date32(),
 }
-GRANTS = pa.array(["02", "03", "04", "05"])
+# Historical derivatives can be read only by explicit digest. Builds always use
+# this checkout's code. Provider revisions also affect earlier fiscal years.
+GRANTS = pa.array(["02", "03", "04", "05", "F001", "F002"])
 ACTION_VIEW = """
     * EXCLUDE (other_base, same_as_action),
     CASE WHEN same_as_action THEN description ELSE other_base END AS base_description
@@ -148,18 +150,21 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def part(cache, name, ref):
+def part(cache, name, ref, *, projection=None):
     """The filename matters too. The link-file year is derived from it."""
-    return cache / recipe() / ref["sha256"] / name.removesuffix(".zip")
+    key = recipe() if projection is None else projection
+    if projection is not None and (len(key) != 64 or any(c not in "0123456789abcdef" for c in key)):
+        raise ValueError("Expected an explicit projection SHA-256")
+    return cache / key / ref["sha256"] / name.removesuffix(".zip")
 
 
-def inspect(folder, name, ref, *, deep=False):
+def inspect(folder, name, ref, *, deep=False, projection=None):
     path = folder / "data.parquet"
     record = json.loads((folder / "receipt.json").read_bytes())
     if (
         record["source"] != name
         or record["input"] != ref
-        or record["recipe"] != recipe()
+        or record["recipe"] != (recipe() if projection is None else projection)
         or record["bytes"] != path.stat().st_size
         or record["rows"] != pq.read_metadata(path).num_rows
         or not 0 <= record["rows"] <= record["source_rows"]
@@ -194,11 +199,11 @@ def build(raw, cache, name, ref):
     return inspect(folder, name, ref, deep=True)
 
 
-def paths(lock, cache, *, deep=False):
+def paths(lock, cache, *, deep=False, projection=None):
     result = {}
     for name, ref in sources.validate(lock)["sources"].items():
-        folder = part(cache, name, ref)
-        inspect(folder, name, ref, deep=deep)
+        folder = part(cache, name, ref, projection=projection)
+        inspect(folder, name, ref, deep=deep, projection=projection)
         table = sources.relation(sources.identify(name)[1])
         result.setdefault(table, []).append(str(folder / "data.parquet"))
     return result

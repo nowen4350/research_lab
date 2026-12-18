@@ -28,7 +28,7 @@ The [early warning study](research/early-warning/) asks what evidence would show
 
 ## Choose a question
 
-**When should an agency check a missing publication?** In the [funding study](research/grant-traces/), 556 of 711 early gaps had a paper by year five. The [source guide](data/funding/) shows how to trace an award through USAspending, NIH and PubMed.
+**When should an agency check a missing publication?** In the [funding study](research/grant-traces/), 556 of 711 early gaps had a paper by year five. A [second cohort](research/grant-traces/transfer.md) showed why the first attempt at prioritizing checks fell short. [Trace a paper](research/grant-traces/#follow-one-paper) through USAspending, NIH and PubMed.
 
 From the repository root with Python 3.12–3.14, create a private notebook. These commands use the standard library.
 

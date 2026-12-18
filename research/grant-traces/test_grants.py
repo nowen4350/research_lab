@@ -3,7 +3,9 @@
 from decimal import Decimal
 
 import duckdb
+import funding_amounts
 import grant_study
+import grant_trail
 import pytest
 
 from data.funding import catalog
@@ -105,3 +107,79 @@ def test_exact_lookup_only_keeps_linked_pmids_in_sorted_order(db, tmp_path):
     assert result["papers"]["undated"] == 6
     assert result["papers"]["missing_pmid"] == 5
     assert result["windows"][0]["linked"] == 2
+
+
+@pytest.mark.parametrize("adjacent", ["one", "same_sum", "other_id", "other_agency", "outside"])
+def test_amount_comparison_uses_the_same_award_and_retains_the_original_gap(db, adjacent):
+    db.execute("""
+        ALTER TABLE actions ADD COLUMN recipient_uei VARCHAR DEFAULT 'org';
+        ALTER TABLE actions ADD COLUMN action_type VARCHAR DEFAULT 'A';
+        INSERT INTO projects VALUES ('B',10,'7',30,'R01',2016,NULL);
+        CREATE TABLE adjacent AS SELECT 'A' AS fain, '075' AS agency, '7529' AS subagency,
+                   2017 AS fy, 'A_075' AS award_id, 15 AS obligation, 'org' AS recipient_uei
+    """)
+    if adjacent == "same_sum":
+        db.execute("UPDATE adjacent SET obligation = 11")
+        db.execute("INSERT INTO adjacent SELECT * REPLACE (4 AS obligation) FROM adjacent")
+    elif adjacent == "other_id":
+        db.execute("UPDATE adjacent SET award_id='other'")
+    elif adjacent == "other_agency":
+        db.execute("UPDATE adjacent SET subagency='7528'")
+    elif adjacent == "outside":
+        db.execute("UPDATE adjacent SET fy=2018")
+    grant_study.cohort(db, 2016)
+    ref = grant_study.measure(db, YEARS)
+    result = funding_amounts.summarize(db, ref)
+    totals, flags = result["totals"], result["flags_among_gaps"]
+    assert totals["gaps"] == 2 and totals["signed"] == -45 and totals["lower"] == 2
+    assert flags["new_transfer_absolute"] == 30 and flags["previous_year"] == 0
+    assert flags["following_year"] == int(adjacent not in {"outside", "other_agency"})
+    assert flags["other_award_id"] == int(adjacent == "other_id")
+    assert flags["single_action_offset"] == int(adjacent == "one")
+    assert flags["same_recipient_offset"] == int(adjacent == "one")
+    assert flags["adjacent_total_offset"] == int(adjacent in {"one", "same_sum"})
+
+
+def test_need_both_complete_neighboring_years():
+    item = {"bytes": 1, "md5": "a" * 32, "sha256": "0" * 64}
+    files = {"FY2015_All_Assistance_Full_20261201.zip": item}
+    lock = {"format": 1, "sources": files}
+    with pytest.raises(ValueError, match="both sides"):
+        funding_amounts.nearby(lock, 2016)
+    files["FY2017_075_Assistance_Full_20261201.zip"] = item
+    with pytest.raises(ValueError, match="both sides"):
+        funding_amounts.nearby(lock, 2016)
+
+
+def test_trail_keeps_unmatched_projects_and_counts_each_action_once(db):
+    indexed = grant_trail.trace(db, 1)
+    assert [(r["fain"], r["net"], r["matches"]) for r in indexed] == [
+        ("A", 95, 1),
+        ("Absent", None, 0),
+        ("B", 200, 1),
+        ("Outside", None, 0),
+    ]
+    assert indexed[0]["decreases"] == 1 and indexed[0]["actions"] == 2
+
+
+def test_trail_uses_the_reviewed_award_id_for_other_agencies(db):
+    db.execute("UPDATE actions SET award_id = 'ASST_NON_B_049' WHERE agency = '049'")
+    reviewed = {
+        "pmid": "77",
+        "links": [{"award": "ASST_NON_B_049", "fain": "B", "evidence": ["A", "B", "B"]}],
+    }
+    [result] = grant_trail.trace(db, 77, reviewed)
+    assert result["evidence"] == "A, B" and result["net"] == 9999
+    assert not result["in_link_files"]
+
+
+def test_ambiguous_trail_displays_candidates_separately(db):
+    db.execute("UPDATE actions SET award_id='other' WHERE transaction_id=11")
+    result = grant_trail.trace(db, 1)
+    assert [r["matches"] for r in result if r["fain"] == "A"] == [2, 2]
+
+
+def test_duplicate_movements_block_trail(db):
+    db.execute("INSERT INTO actions SELECT * FROM actions WHERE transaction_id=10")
+    with pytest.raises(ValueError, match="Repeated"):
+        grant_trail.trace(db, 1)

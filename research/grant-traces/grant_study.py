@@ -182,7 +182,8 @@ def bind(db, root, year, *, pubmed=None, reference=None):
         LAB / "data/funding" / f"{part}-v1.json"
         for part in (f"assistance-fy{year}", f"nih-projects-fy{year}", "nih-links")
     ]
-    identities = catalog.register(db, root / "cache", manifests)
+    projection = reference["projection"] if reference is not None else extract.recipe()
+    identities = catalog.register(db, root / "cache", manifests, projection=projection)
     cohort(db, year)
     if pubmed:
         snapshot, data = lookup(db, pubmed)
@@ -194,7 +195,7 @@ def bind(db, root, year, *, pubmed=None, reference=None):
     inputs = {
         "fy": year,
         "releases": identities,
-        "projection": extract.recipe(),
+        "projection": projection,
         "pubmed": snapshot,
         "years_sha256": digest(data),
     }
