@@ -28,6 +28,8 @@ For each site, the number of shared people cannot exceed the smaller of the two 
 
 ## What does an earlier warning mean?
 
+**Try the [cohort checker](../agent-language/cohorts.md)** with the two candidate references above. The same tool shows why at least 25 people must appear in both testing windows in Guo's study and what would make the number exact.
+
 The same number can measure different things. In these postoperative circulating tumor DNA (ctDNA) studies, the time when a scan first looked concerning can differ from the time when a recurrence was confirmed.
 
 | Source | Who contributed to the time estimate? | Endpoint | Reported lead |

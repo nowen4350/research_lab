@@ -66,11 +66,12 @@ def retrieve(query, fetch=request, *, randomized=True, fields=FIELDS):
         for study in page["studies"]:
             p = study["protocolSection"]
             trial_id = p["identificationModule"]["nctId"]
-            design = p["designModule"].get("designInfo", {})
+            design = p.get("designModule", {}).get("designInfo", {})
             if trial_id in unique or (randomized and design.get("allocation") != "RANDOMIZED"):
                 raise ValueError(f"Unexpected study {trial_id}")
             unique[trial_id] = study
-        if not page.get("nextPageToken"):
+        # A full last page can include a token even after every ID was returned.
+        if len(unique) == total or not page.get("nextPageToken"):
             break
         params["pageToken"] = page["nextPageToken"]
     if len(unique) != total:

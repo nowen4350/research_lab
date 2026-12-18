@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from claims import Claim, verify
+from cohort_claims import check_cohort
 from distinct import Counts
 from pair_study import HERE, read_cache, study
 from pairs import Index, Observations, Paper
@@ -75,6 +76,8 @@ def main():
     count = commands.add_parser("count", help="bound distinct people in three aggregate reports")
     count.add_argument("program", type=Path)
     count.add_argument("--claim")
+    cohort = commands.add_parser("cohort", help="check one claim against reviewed aggregate counts")
+    cohort.add_argument("claim")
     compile_cmd = commands.add_parser("compile", help="parse and print the checked program")
     compile_cmd.add_argument("program", type=Path)
     execute = commands.add_parser("run", help="run one program against a local title screen")
@@ -99,6 +102,8 @@ def main():
                 parser.error("Provide a destination or use --check to verify in temporary storage")
         elif args.command == "count":
             print(json.dumps(Counts.parse(args.program.read_text()).solve(args.claim), indent=2))
+        elif args.command == "cohort":
+            print(json.dumps(check_cohort(args.claim), indent=2))
         elif args.command == "compile":
             print(compile_plan(args.program.read_text()).english(), end="")
         elif args.command == "run":

@@ -8,6 +8,8 @@ A useful language would expose that ambiguity **before** spending time on the se
 
 ## What comes after ownership checking?
 
+Try [the same claim with and without the word “could”](../research/agent-language/cohorts.md). The treatment of a missing premise changes whether the checker can endorse the sentence.
+
 A programmer can ask whether a reference still points to live storage. A researcher can ask whether a statement still has the evidence it needs after a program transforms, combines or drops records. The common idea is to make an important relationship explicit and let a checker follow it through the computation.
 
 For example, **may I count this evidence twice?** A [2022 systematic review](https://www.frontiersin.org/journals/transplantation/articles/10.3389/frtra.2022.879056/full) excluded four cases because the authors could not rule out overlap with an earlier report. Different publications can describe some of the same people.

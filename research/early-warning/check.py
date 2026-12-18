@@ -68,8 +68,14 @@ def allocations(a, b, target):
 
 
 def cohorts():
-    later = [74, 35, 30, 28]
-    candidates = {15: [24, 12, 12, 8], 16: [0, 89, 0, 0]}
+    sites = ("intrahepatic", "extrahepatic", "gallbladder", "ampullary")
+    rows = {
+        row["source"]: [row["groups"][s] for s in sites]
+        for row in json.loads((HERE / "cohorts.json").read_bytes())
+        if row["scope"] == "analysis" and row["axis"] == "primary site"
+    }
+    later = rows["PMID 42583118"]
+    candidates = {15: rows["PMID 39772829"], 16: rows["PMID 39532185"]}
     return [[i, allocations(later, earlier, 53)] for i, earlier in candidates.items()]
 
 

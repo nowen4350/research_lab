@@ -133,6 +133,8 @@ def test_registry_pages_and_counts():
 
     group = registry.retrieve({}, fake)
     assert len(group) == 2
+    last = {"totalCount": 1, "studies": [trial()], "nextPageToken": "end-of-results"}
+    assert len(registry.retrieve({}, lambda *args: last)) == 1
     with pytest.raises(ValueError, match="Unexpected study"):
         registry.retrieve({}, lambda *args: {"totalCount": 2, "studies": [trial(), trial()]})
     with pytest.raises(ValueError, match="paging"):
