@@ -173,7 +173,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (22)
+## Checks with results (23)
 
 <a id="search-stopping"></a>
 
@@ -294,6 +294,14 @@ The five 2021 counts are compatible with 216,768.3 new cases for the combined ga
 On 28 comparisons the rule predicted a saving of 0.480 points but lost 0.150 against stopping and 0.023 against random checks. Its main decision switches needed a crossing rate above 66.7%. The held-out rate for those switches was 66.1%. [Read the check](../research/replication/README.md)
 
 `replication.value` · [Background](https://doi.org/10.1177/2515245918810225) · [arxiv:2604.26268](https://arxiv.org/abs/2604.26268)
+
+<a id="cca-paths"></a>
+
+### Does following registrations lead to the same marker studies as searching the papers?
+
+The search of 51 papers and the wider route through 355 randomized trials both found the same three reports linked in both directions. They compare treatments independently of a new marker signal. The narrower marker registry search found only one of the three registrations. An independent reading of the policy evidence remains open. [Read the check](../research/early-warning/policy.md)
+
+`cca.paths` · Needs [cca.reports](#cca-reports) · [research/early-warning/policy-links.json](../research/early-warning/policy-links.json) · [frontier/graphs/cca.paths.json](../frontier/graphs/cca.paths.json)
 
 <a id="cca-source"></a>
 

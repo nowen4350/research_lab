@@ -8,7 +8,7 @@
 | [NIST Clinical Decision Support](../research/question-search/) | Input hashes and a small loader for 2014–15 and the [2016 test](../research/question-search/transfer.md) | Keep summaries, eligibility IDs, judgments and predictions in a private run directory. Run `just verify-search` to check both comparisons offline. |
 | [Many Labs 2](../research/replication/) | A pinned source, partition rules and aggregate scores for replication estimates | `just verify-replication` replays the frozen choices across 28 comparisons. |
 | [NYC flights](../research/transit/) | A pinned source table reference, schedule split and decision rules for 2013 | `just verify-transit` scores 23 routes after checking the prediction digest. |
-| [Trial registry](../research/early-warning/) | Search definition, snapshot digest and randomized arm counts | `just verify-trials` replays the saved 50-record screen. The [evidence study](../research/evidence-frontier/) uses a separate extract. |
+| [Trial registry](../research/early-warning/) | Search definition, snapshot digest and randomized arm counts | `just verify-trials` replays the saved 50-record screen. `just verify-policy` connects this to the 355 randomized biliary registrations in the [evidence study](../research/evidence-frontier/). |
 
 Keep downloaded records and generated databases under `.local/` at the repository root or on a separate volume. Track the source, schema, recipe, and a small reproducible example here. Link each analysis that uses the data from [research](../research/).
 

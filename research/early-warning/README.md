@@ -4,6 +4,8 @@ Suppose a blood test detects a recurrence before a scan. The extra time might al
 
 We start with a literature review about cholangiocarcinoma, use logic to test what the reported numbers permit, then use an invented shipment problem to put a price on the next observation. The two domains share a question about acting on alerts. No medical payoffs or treatment recommendations are inferred from the shipment model.
 
+**Start with [what was randomized](policy.md).** The local search found 51 records. Following 355 trial registrations found three reports mentioning the marker, and all three were in the paper search. Read the comparisons, or use the [blank guide](policy-form.md) for an independent review.
+
 ## What the papers can establish
 
 In [one postoperative study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11723488/#sec16), a blood signal preceded **confirmed recurrence** in 15 of 16 cases. It preceded **the first positive scan** in 11 of those 16. The study included 56 people with several types of biliary tract cancer. A [later study restricted to cholangiocarcinoma](https://pmc.ncbi.nlm.nih.gov/articles/PMC13795885/) reported a median 34 days from a positive signal to radiographic relapse in a selected group of 16. The [comparison of four cohorts](cohorts.md) shows why the endpoint, denominator and possibility of counting the same patients twice matter.

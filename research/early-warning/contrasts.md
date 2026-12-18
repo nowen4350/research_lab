@@ -25,6 +25,8 @@ Out of 50 records, 22 were observational and 28 interventional. Eight listed ran
 
 The trial screen is a way to find protocols for review. It does not cover every registry, every language, unpublished data or all journal reports. It does not establish the absence of a useful intervention. The key missing comparison in this screen is a result for **acting on the new warning**, measured against a comparable policy from a common time origin.
 
+A [follow-up starting with 355 registrations](policy.md) recovered two more randomized trials with marker analyses or plans in the papers. Both were outside this narrower registry search.
+
 ## What a separate PubMed search found
 
 On December 17, 2026, an [exact search for the eight identifiers in all fields](https://pubmed.ncbi.nlm.nih.gov/?term=%22NCT04400357%22%5BAll%20Fields%5D%20OR%20%22NCT05564403%22%5BAll%20Fields%5D%20OR%20%22NCT06058663%22%5BAll%20Fields%5D%20OR%20%22NCT06607276%22%5BAll%20Fields%5D%20OR%20%22NCT06690281%22%5BAll%20Fields%5D%20OR%20%22NCT06730009%22%5BAll%20Fields%5D%20OR%20%22NCT07282912%22%5BAll%20Fields%5D%20OR%20%22NCT07745296%22%5BAll%20Fields%5D) returned **three papers across two trials**. For each hit we checked the registration ID and the comparison in the abstract. The registry independently listed these same three PMIDs as derived references, plus nine references labeled background for NCT04400357. The two indexes can use information from one another.

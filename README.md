@@ -80,4 +80,4 @@ uv run --locked python -m pytest -q
 
 With `just` and ShellCheck installed, `just qa` also checks formatting, lint, and the SQL launcher. The tests use temporary databases and simulated cloud storage. They require no R2 account or PubMed download. With [Lean and SWI-Prolog](research/early-warning/#reproduce-the-checks), `just logic` proves the count bounds and compares two independent enumerations.
 
-`just docs` checks local documentation links and the [study index](research/). `just verify-saved` replays the six studies with the required private inputs installed. Run `just --list` for individual checks.
+`just docs` checks local documentation links and the [study index](research/). `just verify-saved` runs seven checks with the required private inputs installed. Run `just --list` for individual checks.

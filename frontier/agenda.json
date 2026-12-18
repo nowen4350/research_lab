@@ -964,5 +964,40 @@
       "body": "Among 628 expressions there were nine large gaps in seven abstracts. One was a category label. Two tables in one article yield 50 missing reports out of 146, consistent with 34%. Its abstract prints 30/146. The screen alone cannot establish the intended values.",
       "ref": "repo:research/statistical-checks/percentages.md"
     }
+  },
+  {
+    "id": "cca.paths",
+    "track": "cca",
+    "question": "Does following registrations lead to the same marker studies as searching the papers?",
+    "reason": "A trial can measure a marker without naming it in searchable registry fields. The condition-only registry search can find a paper that a smaller registry search misses.",
+    "next_step": "Compare local paper searches with trial IDs printed in PubMed and registry references. Read the arms and separate selected participants from the people originally enrolled.",
+    "test": "Check every linked abstract against the same PubMed snapshot. Count links separately from distinct papers. Report which of the randomized marker studies the narrow registry search reaches.",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 15,
+    "needs": [
+      "cca.reports"
+    ],
+    "related": [
+      "cca.policy",
+      "agents.language",
+      "links.audit"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "body": "Three marker reports have a registry link in both directions. One trial is present in the narrower registry search.",
+        "ref": "repo:research/early-warning/policy-links.json"
+      },
+      {
+        "kind": "supports",
+        "body": "Citation and reading links distinguish marker associations from trials of management strategies in other cancers.",
+        "ref": "repo:frontier/graphs/cca.paths.json"
+      }
+    ],
+    "answer": {
+      "body": "The search of 51 papers and the wider route through 355 randomized trials both found the same three reports linked in both directions. They compare treatments independently of a new marker signal. The narrower marker registry search found only one of the three registrations. An independent reading of the policy evidence remains open.",
+      "ref": "repo:research/early-warning/policy.md"
+    }
   }
 ]

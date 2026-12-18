@@ -1,0 +1,180 @@
+{
+  "snapshot": "full-pubmed26n1767-e21942ab6af869c6",
+  "queries": {
+    "cca": {
+      "query": "ctDNA cholangiocarcinoma recurrence",
+      "hits": 22
+    },
+    "biliary": {
+      "query": "ctDNA \"biliary tract\" recurrence",
+      "hits": 13
+    },
+    "ct-cca-recur": {
+      "query": "ctDNA cholangiocarcinoma* recurr*",
+      "hits": 27
+    },
+    "ct-cca-relapse": {
+      "query": "ctDNA cholangiocarcinoma* relaps*",
+      "hits": 9
+    },
+    "ct-cca-post": {
+      "query": "ctDNA cholangiocarcinoma* postoperativ*",
+      "hits": 7
+    },
+    "ct-bt-recur": {
+      "query": "ctDNA \"biliary tract\" recurr*",
+      "hits": 15
+    },
+    "ct-bt-relapse": {
+      "query": "ctDNA \"biliary tract\" relaps*",
+      "hits": 7
+    },
+    "ct-bt-post": {
+      "query": "ctDNA \"biliary tract\" postoperativ*",
+      "hits": 8
+    },
+    "long-cca-recur": {
+      "query": "\"circulating tumor DNA\" cholangiocarcinoma* recurr*",
+      "hits": 23
+    },
+    "long-cca-relapse": {
+      "query": "\"circulating tumor DNA\" cholangiocarcinoma* relaps*",
+      "hits": 7
+    },
+    "long-cca-post": {
+      "query": "\"circulating tumor DNA\" cholangiocarcinoma* postoperativ*",
+      "hits": 7
+    },
+    "long-bt-recur": {
+      "query": "\"circulating tumor DNA\" \"biliary tract\" recurr*",
+      "hits": 14
+    },
+    "long-bt-relapse": {
+      "query": "\"circulating tumor DNA\" \"biliary tract\" relaps*",
+      "hits": 6
+    },
+    "long-bt-post": {
+      "query": "\"circulating tumor DNA\" \"biliary tract\" postoperativ*",
+      "hits": 8
+    },
+    "uk-cca-recur": {
+      "query": "\"circulating tumour DNA\" cholangiocarcinoma* recurr*",
+      "hits": 4
+    },
+    "uk-cca-relapse": {
+      "query": "\"circulating tumour DNA\" cholangiocarcinoma* relaps*",
+      "hits": 0
+    },
+    "uk-cca-post": {
+      "query": "\"circulating tumour DNA\" cholangiocarcinoma* postoperativ*",
+      "hits": 0
+    },
+    "uk-bt-recur": {
+      "query": "\"circulating tumour DNA\" \"biliary tract\" recurr*",
+      "hits": 1
+    },
+    "uk-bt-relapse": {
+      "query": "\"circulating tumour DNA\" \"biliary tract\" relaps*",
+      "hits": 0
+    },
+    "uk-bt-post": {
+      "query": "\"circulating tumour DNA\" \"biliary tract\" postoperativ*",
+      "hits": 0
+    }
+  },
+  "input_sha256": "ad4a5cb278dab0ea45045c0cc808825cf6e6224a9b712a5a9aa3b475af9d5ce9",
+  "examples_outside_search": [
+    "pmid:40055522",
+    "pmid:41124204",
+    "pmid:42260101"
+  ],
+  "base_unique": 32,
+  "expanded_unique": 51,
+  "expanded_rows": 143,
+  "new": 19,
+  "lost": 0,
+  "unique": 51,
+  "with_abstract": 48,
+  "randomization_word": 5,
+  "trial_tag": 2,
+  "review_tag": 19,
+  "coverage": [
+    {
+      "queries": 1,
+      "unique": 27,
+      "rows": 27,
+      "keys": [
+        "ct-cca-recur"
+      ]
+    },
+    {
+      "queries": 2,
+      "unique": 39,
+      "rows": 42,
+      "keys": [
+        "ct-bt-recur",
+        "ct-cca-recur"
+      ]
+    },
+    {
+      "queries": 3,
+      "unique": 43,
+      "rows": 51,
+      "keys": [
+        "ct-bt-recur",
+        "ct-cca-recur",
+        "ct-cca-relapse"
+      ]
+    },
+    {
+      "queries": 4,
+      "unique": 46,
+      "rows": 59,
+      "keys": [
+        "ct-bt-recur",
+        "ct-cca-recur",
+        "ct-cca-relapse",
+        "long-bt-post"
+      ]
+    },
+    {
+      "queries": 5,
+      "unique": 49,
+      "rows": 82,
+      "keys": [
+        "ct-bt-recur",
+        "ct-cca-recur",
+        "ct-cca-relapse",
+        "long-bt-post",
+        "long-cca-recur"
+      ]
+    },
+    {
+      "queries": 6,
+      "unique": 50,
+      "rows": 89,
+      "keys": [
+        "ct-bt-recur",
+        "ct-cca-recur",
+        "ct-cca-relapse",
+        "long-bt-post",
+        "long-cca-post",
+        "long-cca-recur"
+      ]
+    },
+    {
+      "queries": 7,
+      "unique": 51,
+      "rows": 103,
+      "keys": [
+        "ct-bt-recur",
+        "ct-cca-recur",
+        "ct-cca-relapse",
+        "long-bt-post",
+        "long-bt-recur",
+        "long-cca-post",
+        "long-cca-recur"
+      ]
+    }
+  ]
+}

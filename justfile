@@ -54,8 +54,13 @@ verify-agents run=".local/agent-language/study" cohort=".local/evidence-frontier
 verify-trials cache=".local/early-warning/registry.json":
     python3 research/early-warning/screen.py {{quote(cache)}} --check --brief
 
+# Check local surveillance searches and compare registration links from two registry extracts.
+verify-policy run=".local/early-warning" evidence=".local/evidence-frontier":
+    python3 research/early-warning/policy_search.py {{quote(run)}}/policy/policy-input.json --check
+    python3 research/early-warning/policy_links.py {{quote(run)}} {{quote(evidence)}} --check
+
 # Replay the studies that use small private extracts in their default locations.
-verify-saved: verify-search verify-replication verify-transit verify-trials verify-agents verify-evidence
+verify-saved: verify-search verify-replication verify-transit verify-trials verify-policy verify-agents verify-evidence
 
 # Use an installed warehouse to compare eight tables and the parser against saved intervals.
 verify-warehouse root:
