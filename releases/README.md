@@ -8,6 +8,7 @@ Run `just replay lab-v1` from a full, trusted clone. This runs the original publ
 | `just replay lab-v1 reads` | One private Collab-CXR extract. Use `search`, `replication`, `transit`, `trials`, `policy`, `agents`, `cohorts` or `evidence` to replay another [study](../research/). |
 | `just replay lab-v1 saved` | All nine saved checks. The 47 files total 198,521,727 bytes. |
 | `just replay lab-v1 warehouse "$PUBMED_ROOT"` | The existing read-only native databases. The [checker](../data/pubmed/summary_tables.py) compares the snapshots, screen, interval parser and eight SQL tables. |
+| `just replay grants-v1 grants "$FUNDING"` | The [FY2016 grant study](../research/grant-traces/) and its [three source releases](../data/funding/). The original query also checks the hash of a private 976 KB file of publication years. |
 
 ## What is fixed
 
