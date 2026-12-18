@@ -35,6 +35,7 @@ def test_index_gate(tmp_path):
         "other/corpus.parquet",
         "data/funding/receipt.json",
         "research/grant-traces/funding-years-0123.tsv",
+        "research/grant-traces/review-choices-abcd.json",
         "data/funding/NIH-links-2024.zip.partial",
         "private notes.sqlite3-shm",
     ]

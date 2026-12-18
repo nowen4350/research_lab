@@ -51,4 +51,15 @@ uv run --locked python research/grant-traces/grant_study.py "$FUNDING" \
 
 For a new analysis use separate manifests and `--record "$FUNDING/new-result.json"` with `--pubmed`. Inspect the difference and publish a [fresh release](../../releases/). Never change the old inputs to fit a revised answer.
 
+### Recreate the FY2019 review lists
+
+Run `just verify-grant-plan "$FUNDING"` for the 2016 check and the [frozen selections](commitment-v1.json). The [selection script](funding_review.py) checks the training file, [protocol](protocol.md), both releases and the two private publication-year lookups. It reconstructs each forecast as an exact fraction, ranks the projects and compares a single SHA-256 digest over all candidates, amounts, predictions and both lists. It never prints their identities. The digest commits us to the entire decision before we measure performance.
+
+On a new machine build the [five input manifests](../../data/funding/#build-the-local-tables) and run the 2016 lookup above first. Then regenerate the other lookup on the same snapshot.
+
+```bash
+uv run --locked python research/grant-traces/funding_review.py "$FUNDING" \
+  --pubmed "$PUBMED_ROOT/native/full.duckdb" --check
+```
+
 The methods reading started in the same PubMed snapshot and arXiv `reading-04566c8439fd6f69`. Local title searches for `"impact of research grant funding"` and `"early-career setback"` across both collections returned two and three records, respectively. The selected reports were [PMID 21857758](https://pubmed.ncbi.nlm.nih.gov/21857758/) and [PMID 31575871](https://pubmed.ncbi.nlm.nih.gov/31575871/). The latter also appeared as [a preprint](https://arxiv.org/abs/1903.06958). These searches give design examples, with no claim of exhaustive coverage.

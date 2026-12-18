@@ -18,8 +18,8 @@ Omit `--sql` to see the row counts. Add `--deep` to verify the Parquet digests f
 
 | View | Unit | Versioned inputs |
 | --- | --- | --- |
-| `actions` | One prime award action, including amendments and decreases | [All agencies, FY2016](assistance-fy2016-v1.json) |
-| `projects` | One ExPORTER application record, including continuations and supplements | [FY2016](nih-projects-fy2016-v1.json) |
+| `actions` | One prime award action, including amendments and decreases | [All agencies, FY2016](assistance-fy2016-v1.json) and [FY2019](assistance-fy2019-v1.json) |
+| `projects` | One ExPORTER application record, including continuations and supplements | [FY2016](nih-projects-fy2016-v1.json) and [FY2019](nih-projects-fy2019-v1.json) |
 | `links` | A project number and PMID as delivered in an annual link file | [2007–2025](nih-links-v1.json) |
 
 **Which dollars?** The [Treasury source](https://www.usaspending.gov/download_center/award_data_archive) includes all financial assistance. The local view keeps block, formula and project grants and cooperative agreements, codes `02` through `05`. Contracts and subawards have separate sources. Sum signed `federal_action_obligation` once per transaction in the specified window. Award totals can repeat on every action. An obligation is a commitment. Cash disbursements and research results require separate measures. See [Treasury's guide](https://www.usaspending.gov/federal-spending-guide) and [field definitions](https://www.usaspending.gov/data-dictionary).
@@ -33,7 +33,7 @@ Obtain the raw ZIPs from an existing private copy, an authorized R2 backup or th
 ```bash
 uv sync --locked
 mkdir -p "$FUNDING"
-for lock in data/funding/{assistance-fy2016,nih-projects-fy2016,nih-links}-v1.json; do
+for lock in data/funding/{assistance-fy2016,nih-projects-fy2016,assistance-fy2019,nih-projects-fy2019,nih-links}-v1.json; do
     # Optional on a new machine. Use one of these if the files are missing.
     # uv run --locked python -m data.funding.store "$lock" --restore "$FUNDING/raw"
     # uv run --locked python -m data.funding.sources "$FUNDING/raw" "$lock" --download

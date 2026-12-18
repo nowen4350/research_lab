@@ -101,6 +101,10 @@ verify-warehouse root:
 verify-grants root:
     uv run --locked python research/grant-traces/grant_study.py {{quote(root)}} --check
 
+# Recreate both 100-project lists and compare the digest before examining later links.
+verify-grant-plan root: (verify-grants root)
+    uv run --locked python research/grant-traces/funding_review.py {{quote(root)}} --check
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

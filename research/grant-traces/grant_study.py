@@ -67,7 +67,7 @@ def lookup(db, pubmed):
         db.execute("DETACH pubmed")
 
 
-def measure(db, data):
+def attach_years(db, data):
     if not data:
         raise ValueError("No PubMed records found")
     table = csv.read_csv(
@@ -86,6 +86,10 @@ def measure(db, data):
         raise ValueError("Missing years or duplicate PubMed identifiers")
     if db.execute("SELECT count(*) FROM paper_years ANTI JOIN pairs USING (pmid)").fetchall()[0][0]:
         raise ValueError("Unrelated papers in the year lookup")
+
+
+def measure(db, data):
+    attach_years(db, data)
     db.execute((HERE / "outcomes.sql").read_text())
     coverage = row(
         db,
@@ -168,37 +172,47 @@ def measure(db, data):
     return dict(coverage=coverage, money=money, papers=papers, timing=timing, windows=windows)
 
 
-def analyze(root, year, *, pubmed=None, reference=None):
+def year_path(root, inputs):
+    return root / "years" / f"funding-years-{inputs['years_sha256']}.tsv"
+
+
+def bind(db, root, year, *, pubmed=None, reference=None):
+    """Verify the files and cohort before any outcome measurement."""
     manifests = [
         LAB / "data/funding" / f"{part}-v1.json"
         for part in (f"assistance-fy{year}", f"nih-projects-fy{year}", "nih-links")
     ]
+    identities = catalog.register(db, root / "cache", manifests)
+    cohort(db, year)
+    if pubmed:
+        snapshot, data = lookup(db, pubmed)
+    elif reference:
+        snapshot = reference["pubmed"]
+        data = year_path(root, reference).read_bytes()
+    else:
+        raise ValueError("Supply a year lookup reference or the original PubMed file")
+    inputs = {
+        "fy": year,
+        "releases": identities,
+        "projection": extract.recipe(),
+        "pubmed": snapshot,
+        "years_sha256": digest(data),
+    }
+    if reference is not None and any(reference.get(k) != v for k, v in inputs.items()):
+        raise ValueError("Changed funding release, reader or year lookup")
+    return inputs, data
+
+
+def analyze(root, year, *, pubmed=None, reference=None):
     with catalog.connect() as db:
-        identities = catalog.register(db, root / "cache", manifests)
-        cohort(db, year)
-        if pubmed:
-            snapshot, data = lookup(db, pubmed)
-            key = digest(data)
-        else:
-            snapshot, key = reference["pubmed"], reference["years_sha256"]
-        target = root / "years" / f"funding-years-{key}.tsv"
-        if not pubmed:
-            data = target.read_bytes()
-        if digest(data) != key:
-            raise ValueError("Changed year lookup")
-        result = {
-            "fy": year,
-            "releases": identities,
-            "projection": extract.recipe(),
-            "pubmed": snapshot,
-            "years_sha256": key,
-            **measure(db, data),
-        }
+        inputs, data = bind(db, root, year, pubmed=pubmed, reference=reference)
+        result = {**inputs, **measure(db, data)}
     result = json.loads(json.dumps(result, default=money_string))
     if reference is not None and result != reference:
         changed = sorted(k for k in result.keys() | reference if result.get(k) != reference.get(k))
         raise ValueError(f"Changed funding inputs or results {changed}")
     if pubmed:
+        target = year_path(root, inputs)
         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         save(target, data)
     return result
