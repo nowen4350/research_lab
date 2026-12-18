@@ -17,6 +17,8 @@ def test_index_gate(tmp_path):
         ".local/notes.json",
         "research/study/inputs.duckdb.wal",
         "research/study/predictions.json",
+        "research/study/review.json",
+        "research/study/review-answers.json",
         "data/topics-2015-B.xml",
         "data/qrels-treceval-2014.txt",
         "other/corpus.parquet",
