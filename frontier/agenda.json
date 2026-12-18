@@ -848,5 +848,39 @@
       "body": "The parser flagged 1,492 of 115,547 checkable papers. Requiring 100 citing PMIDs retained only 25 flags at the paper level. The two groups also differed in how often the parser found a pair. These are review candidates, with no adjudicated error rate.",
       "ref": "repo:research/statistical-checks/README.md"
     }
+  },
+  {
+    "id": "cca.estimate",
+    "track": "cca",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 10,
+    "question": "Could five papers be displaying the same historical cancer count at different precision?",
+    "reason": "A new projection can repeat a familiar starting value. Pooling the historical values as fresh measurements could make an estimate look too precise.",
+    "next_step": "Align global incidence counts by year and disease category, compare rounding ranges and consult a table with an extra decimal.",
+    "test": "Find a value compatible with all printed counts under nearest rounding, or show why none exists. Separate printing precision from epidemiological uncertainty.",
+    "needs": [
+      "cca.source"
+    ],
+    "related": [
+      "cca.provenance",
+      "logic.bounds"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "pmid:39742398",
+        "body": "Table 1 gives global incidence counts to one decimal place for 1990 and 2021."
+      },
+      {
+        "kind": "supports",
+        "ref": "pmid:39848314",
+        "body": "The uncertainty interval belongs to the estimated count, independent of how many digits the abstract shows."
+      }
+    ],
+    "answer": {
+      "body": "The five 2021 counts are compatible with 216,768.3 new cases for the combined gallbladder and biliary category. The two 1990 integers and the table cannot all be nearest roundings of the same value. Rounding versus truncation could explain the difference.",
+      "ref": "repo:research/cholangiocarcinoma/shared-data.md"
+    }
   }
 ]

@@ -10,6 +10,7 @@ A reviewer looking for independent evidence can miss a shared source by followin
 python3 frontier init
 python3 frontier reuse cca.source data:gbd:2021 pmid:38642570
 python3 frontier graph cca.source --target data:gbd:2021
+python3 research/cholangiocarcinoma/cell_check.py
 ```
 
 The first comparison uses the 55 unordered pairs of papers with the same reviewed dataset link. Five pairs had a recorded direct citation between them. Seven papers cited the reference report, giving 21 pairs. Three of the five direct pairs also shared the reference. That leaves **5 + 21 − 3 = 23** pairs discoverable by at least one of these two clues and **32 without either**. Three reports lacked outgoing references in this PubMed snapshot. An absent edge is inconclusive.
@@ -28,7 +29,28 @@ The query found papers with Bayesian terminology in the abstract and age–perio
 
 The shared source tells us **where to look for dependence**. The authors can select different causes, ages, countries, measures and years, or use different forecasting models. For example, a projection covering several cancers among younger adults in China answers a different question from a worldwide all-age estimate for gallbladder and biliary cancers. Counting reports as independent confirmations would require a further check. Collapsing them to one estimate would discard real distinctions.
 
-**Next check.** For each estimate under comparison, record the cause definition, location, sex, age, year, measure, unit and whether the number is a historical estimate or a projection. Compare two reports on a matched cell first. Keep a dimension unresolved when the publication omits it. This graph alone cannot identify shared people or quantify covariance.
+## What happens when we compare one number?
+
+We followed the common source to five global reports in the set. We selected the worldwide number of **new gallbladder and biliary tract cancer cases** estimated for 2021. This is a historical, modelled count for the combined category. A rate per 100,000, a projection, a national subgroup or a count of cholangiocarcinoma alone would answer a different question.
+
+| Where the count appears | 1990 | 2021 |
+| --- | ---: | ---: |
+| [39742398, abstract](https://onlinelibrary.wiley.com/doi/full/10.1111/liv.16199) | — | 216,768 |
+| [39848314, abstract](https://pubmed.ncbi.nlm.nih.gov/39848314/) | — | 216,768.3 |
+| [40139093, abstract](https://pubmed.ncbi.nlm.nih.gov/40139093/) | — | 216,768 |
+| [40421298, abstract](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1520714/full) | 107,797 | 216,768 |
+| [40826385, abstract](https://link.springer.com/article/10.1186/s12876-025-04121-5) | 107,798 | 216,768 |
+| [39742398, Table 1, global row](https://onlinelibrary.wiley.com/doi/full/10.1111/liv.16199) | 107,797.8 | 216,768.3 |
+
+The table row adds precision from an existing report. Dashes mean no count transcribed from that abstract. We found all seven abstract values in the local records. We checked their meaning against the sources. Exact cause codes, download dates and age and sex filters have not been independently reconstructed for each paper.
+
+**2021.** If each abstract rounds to its printed precision and ties may go either way, any value from 216,768.25 through 216,768.35 can explain all five displays. This narrow range describes **printing precision**. The [published 95% uncertainty interval](https://pubmed.ncbi.nlm.nih.gov/39848314/) is much wider, from 181,888.0 to 245,237.6. We would treat these as one possible lineage when pooling the historical estimate. The analyses and projections can still differ.
+
+**1990.** The two integer displays touch at 107,797.5 if opposite tie conventions are allowed. The table value rules out that explanation for all three. A value of 107,797.8 gives 107,798 under nearest-integer rounding and 107,797 under truncation. That is one possible explanation. The authors' actual formatting conventions remain unknown. The one-case difference does not establish a statistical mistake.
+
+[Printed values](incidence.json) · [Decimal calculation](cell_check.py). To check the seven literal values again, save `lab-papers --json show pmid:ID` in a private folder under `pmid:ID.json` for each of the five PMIDs. Pass that folder to `cell_check.py --records`. This checks the digits and precision, leaving interpretation to the reader.
+
+**Next check.** Record the exact cause definition, location, sex, age, year, measure, unit and data revision for each estimate before combining them. Keep a dimension unresolved when the publication omits it. This graph alone cannot identify shared people or quantify covariance.
 
 ## Recreate the paper selection
 

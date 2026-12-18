@@ -190,7 +190,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (16)
+## Checks with results (17)
 
 <a id="search-stopping"></a>
 
@@ -271,6 +271,14 @@ Seven payoff lines win somewhere. Under a false assumption of shared regimes, th
 The December 17, 2026 PubMed search for all eight IDs returned two protocols and one surgical trial report, matching the three non-background registry references. None answers the surveillance policy question. [Read the check](../research/early-warning/contrasts.md)
 
 `cca.reports` · Needs [cca.registry](#cca-registry) · [research/early-warning/registry-results.json](../research/early-warning/registry-results.json) · [research/evidence-frontier/README.md](../research/evidence-frontier/README.md) · [pmid:42386316](https://pubmed.ncbi.nlm.nih.gov/42386316)
+
+<a id="cca-estimate"></a>
+
+### Could five papers be displaying the same historical cancer count at different precision?
+
+The five 2021 counts are compatible with 216,768.3 new cases for the combined gallbladder and biliary category. The two 1990 integers and the table cannot all be nearest roundings of the same value. Rounding versus truncation could explain the difference. [Read the check](../research/cholangiocarcinoma/shared-data.md)
+
+`cca.estimate` · Needs [cca.source](#cca-source) · [pmid:39742398](https://pubmed.ncbi.nlm.nih.gov/39742398) · [pmid:39848314](https://pubmed.ncbi.nlm.nih.gov/39848314)
 
 <a id="links-coverage"></a>
 
