@@ -24,3 +24,5 @@ After a stale scan the final two rows are equally likely. Replacing and expediti
 See the [worked decision tree](../../concepts/when-to-ask.md) and the [policy comparison](../../research/value-of-information/).
 
 For a test using observed timestamps, see [which departures deserve an update](../../research/transit/). That study scores an alert against the recorded arrival delay. The shipment example above supplies the separate assumptions needed to value actions that change an outcome.
+
+The [shared vehicle example](../../research/early-warning/spillover.md) checks how changing the order of one delivery affects the other jobs. With a common deadline and one vehicle, moving the flagged job to the front can lower the total number of on-time deliveries.

@@ -6,6 +6,7 @@ from itertools import pairwise, product
 
 import pytest
 import screen
+import spillover
 from check import allocations, bounds, check, cohorts, possible
 from routing import State, evaluate, model, planner, predictive
 from transfer import envelope, mixture, optimize
@@ -18,6 +19,27 @@ def test_every_population_through_ten():
         bounds(10, 11, 4)
     with pytest.raises(ValueError, match="disagree"):
         check(1, {})
+
+
+def test_spillover_counts_and_vehicle_schedules():
+    assert spillover.verify(10) == (2431, 5005, 440)
+    for n in range(11):
+        for s, m in product(range(n + 1), repeat=2):
+            assert spillover.interval(n, s, m, 0) == bounds(n, s, m)
+            assert spillover.interval(n, s, m, n) == (-s, n - s)
+    assert spillover.interval(4, 3, 1, 0, 0) == (0, 1)
+    assert spillover.interval(4, 3, 1, 3, 0) == (-3, 1)
+    assert spillover.schedules(3, 3, 3) == ([-2, -1, 0], [-2, 0])
+    assert spillover.schedules(3, 3, 2) == ([-2, -1, 0], [0])
+    assert spillover.schedules(3, 1, 3) == ([0], [0])
+    with pytest.raises(ValueError, match="overlap"):
+        spillover.interval(4, 3, 2, 1, 0)
+    with pytest.raises(ValueError, match="spillover enumeration"):
+        spillover.verify(2, spill=[])
+    with pytest.raises(ValueError, match="vehicle enumeration"):
+        spillover.verify(2, vehicle=[])
+    with pytest.raises(ValueError, match="vehicle enumeration"):
+        spillover.verify(0)
 
 
 def test_site_limits_and_overlap():

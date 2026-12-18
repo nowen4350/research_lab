@@ -6,7 +6,7 @@ The long-term goal is to shorten the road from an early warning to a better outc
 
 This page shows the public questions and checks. [Create a local notebook](README.md) to follow dependencies and keep your own notes.
 
-## Ready to investigate (12)
+## Ready to investigate (11)
 
 <a id="search-review"></a>
 
@@ -79,18 +79,6 @@ Extend the citation checker with population, time window and claim type. Try neg
 **Test**  Hold out paraphrases and source pairs. Report false acceptances and abstentions. A feasible overlap must never be rewritten as proof of shared participants.
 
 `agents.language` · check · about 30 min for the next step · Needs [links.scope](#links-scope), [cca.reuse](#cca-reuse) · [concepts/research-language.md](../concepts/research-language.md) · [arxiv:2609.25421](https://arxiv.org/abs/2609.25421)
-
-<a id="logic-spillover"></a>
-
-### How much can a shared resource change the limits on the value of an alert?
-
-Responding to one shipment can delay another. A shared queue breaks the assumption that all other outcomes stay fixed.
-
-Allow up to K unflagged deliveries to change. Compare the exact range with the case of rerouting through one shared vehicle.
-
-**Test**  Recover the previous bound at K = 0. Find a concrete counterexample at K > 0 and prove or falsify the replacement bound for every small instance.
-
-`logic.spillover` · reason · about 35 min for the next step · Needs [logic.bounds](#logic-bounds) · [arxiv:2607.21191](https://arxiv.org/abs/2607.21191)
 
 <a id="machines-fork"></a>
 
@@ -178,7 +166,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (20)
+## Checks with results (21)
 
 <a id="search-stopping"></a>
 
@@ -323,6 +311,14 @@ A wider search found earlier links for 66 of 352 selected pairs. The other 286 r
 A three-paper citation chain connects navigation, detachable delivery and stenting. A separate 2026 study tracked robots in a goat's bile duct and compared the path with X-rays. The selected studies do not establish a patient benefit. [Read the check](../research/micromachines/README.md)
 
 `machines.navigation` · [pmid:42777073](https://pubmed.ncbi.nlm.nih.gov/42777073) · [pmid:41124263](https://pubmed.ncbi.nlm.nih.gov/41124263)
+
+<a id="logic-spillover"></a>
+
+### How much can a shared resource change the limits on the value of an alert?
+
+With M flagged and at most K other outcomes changing, the sharp count range runs from −min(M+K,S) to min(M+K,N−S). A shared vehicle can leave gaps. In a four-job queue, moving only to save the long job allows changes of zero or −2. Lean proves the bounds. Python and Prolog check 440 queues. [Read the check](../research/early-warning/spillover.md)
+
+`logic.spillover` · Needs [logic.bounds](#logic-bounds) · [arxiv:2607.21191](https://arxiv.org/abs/2607.21191)
 
 <a id="stats-citations"></a>
 

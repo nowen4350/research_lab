@@ -6,6 +6,8 @@ from collections import defaultdict
 from itertools import product
 from pathlib import Path
 
+import spillover
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -79,6 +81,10 @@ def main():
             raise ValueError("Repeated counts")
         rows[n, s, m] = effects
     print(check(10, rows), "population summaries agree across both enumerations and the formula")
+    counts, linked, queues = spillover.verify(
+        10, spill=prolog("spill_emit"), vehicle=prolog("vehicle_emit")
+    )
+    print(f"Verified {counts} spillover summaries, {linked} linked summaries and {queues} queues.")
     possible_reuse = cohorts()
     if possible_reuse != prolog("cohorts"):
         raise ValueError("Different feasible overlaps between cohorts")

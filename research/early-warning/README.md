@@ -24,6 +24,8 @@ Now count favorable outcomes by a fixed horizon. There are `N` units, `S` succes
 
 Every integer inside the bounds has a feasible assignment. These are logical possibilities. A probability model would add assumptions about how likely each one is. For `N = 10, S = 7, M = 4`, the range is **−4 to +3**. Learning that `X = 2` reduces it to **−2 to +2**, which still spans harm and benefit.
 
+**When other units can change**, [the shared vehicle example](spillover.md) shows why an alert can save one shipment and delay three others. Allowing up to `K` unflagged outcomes to change expands the bound. A specific scheduling rule can narrow it again and even leave gaps.
+
 A second [proof using the actual studies](cohorts.md) puts a limit on how many people could appear in two cohorts. The published subtype counts rule out one reading of a reference to 53 shared patients.
 
 ## What would we pay to learn next?
@@ -65,7 +67,7 @@ python3 research/early-warning/transfer.py
 python3 research/early-warning/check.py
 ```
 
-The last command checks the proofs, compares [Prolog](warning.pl) and [Python](check.py) against the count formula for all 506 population summaries through ten units, and compares both enumerations of the possible overlaps. `just logic` runs this command. The offline Python tests also check small category counts and exact policy switches.
+The last command checks the proofs, compares [Prolog](warning.pl) and [Python](check.py) on all 506 original summaries through ten units, and compares both enumerations of the possible overlaps. It also checks the [spillover bounds](spillover.md) on 2,431 summaries, 5,005 linked summaries and 440 queues. `just logic` runs the whole comparison. The offline Python tests also check small category counts and exact policy switches.
 
 For the saved [ClinicalTrials.gov](https://clinicaltrials.gov/data-api/api) input, run `python3 research/early-warning/screen.py .local/early-warning/registry.json --check`. This verifies the [query, digest and counts](registry-results.json) offline. Substitute the path to your original file.
 
