@@ -16,6 +16,10 @@ audit:
 docs:
     @uv run --locked python frontier/check_docs.py
 
+# With the local paper library installed, verify graph IDs and recorded citation directions.
+verify-citations:
+    uv run --locked python frontier/check_papers.py
+
 # Replay both clinical searches and verify their nine- and 27-pair review plans offline.
 verify-search run=".local/question-search":
     python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades --check --budget

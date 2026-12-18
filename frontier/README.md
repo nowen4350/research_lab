@@ -37,6 +37,8 @@ Use `list` for the whole graph, `show ID` for the sources, neighbors and history
 
 Use `python3 frontier/render.py --check` to rebuild the public reading copy and import all reviewed graphs twice in a temporary database. It verifies that the exported links match the originals. This leaves the local notebook alone.
 
+With the [local paper library](../papers/) installed, run `just verify-citations` to check all published paper IDs and each recorded citation direction against the named PubMed snapshot. It reports publication flags. A citation says that one paper references another. A reader must separately check support for a claim, shared data and the reasons for reading suggestions. Additional references in the library are allowed because the reviewed graphs can be selective.
+
 With `list --goal ID` you can see the full dependency chain, including completed checks and any claims or pauses. `next --goal ID` shows only the work that is available now. An empty result can mean that someone else holds the remaining steps. Inspect the full chain before treating the goal as complete.
 
 ## Record an investigation
