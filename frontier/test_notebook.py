@@ -466,4 +466,34 @@ def test_public_progress_rejects_duplicates_and_completed_questions(tmp_path):
     for updates in [[finding("work")], [finding("other")], [finding("work")] * 2]:
         (tmp_path / "progress.json").write_text(json.dumps(updates))
         with pytest.raises(ValueError):
-            book.present([], tmp_path)
+            book.current_steps(tmp_path)
+    # Bad display guidance cannot turn a completed local write into an apparent failure.
+    row = dict(id="work", seed_hash="a", status="ready", next_step="Check the original")
+    with pytest.warns(UserWarning, match="original steps"):
+        assert book.present([row], tmp_path)[0]["next_step"] == "Check the original"
+    assert book.present([], tmp_path) == []
+
+
+def test_public_check_requires_fresh_copy_and_graphs(tmp_path):
+    from render import check, render
+
+    page = render()
+    questions, graphs, links = check(page)
+    assert questions == page.count('<a id="') and graphs > 0 and links > 0
+    (tmp_path / "questions.md").write_text(page)
+    with pytest.raises(ValueError, match="Regenerate"):
+        check("previous", tmp_path)
+    with pytest.raises(ValueError, match="No public graphs"):
+        check(page, tmp_path)
+    (tmp_path / "graphs").mkdir()
+    (tmp_path / "agenda.json").write_text(json.dumps([question("split")]))
+    (tmp_path / "findings.json").write_text("[]")
+    for index, targets in enumerate([(2, 3), (3, 4)]):
+        edges = [
+            dict(source="pmid:1", target=f"pmid:{t}", relation="cites", snapshot="example")
+            for t in targets
+        ]
+        (tmp_path / "graphs" / f"part-{index}.json").write_text(
+            json.dumps(graph.document("split", edges))
+        )
+    assert check(page, tmp_path) == (1, 2, 3)

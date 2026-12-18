@@ -35,6 +35,8 @@ A new finding closes an untouched, ready question. If you have already worked on
 
 Use `list` for the whole graph, `show ID` for the sources, neighbors and history, or `--json` before a command for a structured result. A program can ask for a short collection task, claim it, attach a source and release it for review. Neither the notebook nor the public agenda starts agents or makes decisions on the reader's behalf.
 
+Use `python3 frontier/render.py --check` to rebuild the public reading copy and import all reviewed graphs twice in a temporary database. It verifies that the exported links match the originals. This leaves the local notebook alone.
+
 With `list --goal ID` you can see the full dependency chain, including completed checks and any claims or pauses. `next --goal ID` shows only the work that is available now. An empty result can mean that someone else holds the remaining steps. Inspect the full chain before treating the goal as complete.
 
 ## Record an investigation

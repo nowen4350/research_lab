@@ -70,6 +70,12 @@ verify-policy run=".local/early-warning" evidence=".local/evidence-frontier":
 # Replay the studies that use small private extracts in their default locations.
 verify-saved: verify-search verify-replication verify-transit verify-trials verify-policy verify-agents verify-cohorts verify-evidence
 
+# Rebuild the public notebook and examples with Python alone, without any private data.
+verify-public: verify-motion verify-numbers
+    python3 frontier/render.py --check
+    python3 research/early-warning/spillover.py
+    python3 research/question-search/transfer_review.py --check
+
 # Use an installed warehouse to compare eight tables and the parser against saved intervals.
 verify-warehouse root:
     uv run --locked python data/pubmed/summary_tables.py {{quote(root)}} --check --reparse

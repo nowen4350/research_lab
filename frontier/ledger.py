@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import warnings
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -127,20 +128,37 @@ def fingerprint(entry):
     return hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest()
 
 
-def present(rows, root=HERE):
-    """Display current steps only for matching, ready questions. Never change a notebook."""
+def current_steps(root=HERE):
     progress = read_updates(root / "progress.json")
     entries, results = catalog(root)
     open_entries = {e["id"]: e for e in entries if "answer" not in e and e["id"] not in results}
     if not progress.keys() <= open_entries.keys():
         raise ValueError("Progress needs an open published question")
+    return {fingerprint(open_entries[key]): update for key, update in progress.items()}
+
+
+def present(rows, root=HERE):
+    """Display current steps only for matching, ready questions. Never change a notebook."""
+    ready = []
     for row in rows:
         code = row.pop("seed_hash")
-        key = row["id"]
-        if row["status"] == "ready" and key in progress and code == fingerprint(open_entries[key]):
+        if code and row["status"] == "ready":
+            ready.append((row, code))
+    if not ready:
+        return rows
+    try:
+        steps = current_steps(root)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        # Local writes may have committed before the CLI formats its reply.
+        warnings.warn(
+            f"Showing original steps because public progress is unavailable ({error})", stacklevel=2
+        )
+        return rows
+    for row, code in ready:
+        if (step := steps.get(code)) and row["id"] == step["id"]:
             row["original_step"] = row["next_step"]
-            row["next_step"] = progress[key]["body"]
-            row["progress_ref"] = progress[key]["ref"]
+            row["next_step"] = step["body"]
+            row["progress_ref"] = step["ref"]
     return rows
 
 

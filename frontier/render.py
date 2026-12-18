@@ -1,8 +1,10 @@
-"""Render public questions and findings without opening any private notebook."""
+"""Render or check the public research questions without opening any private notebook."""
 
+import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import graph
 import ledger as book
 
 
@@ -32,6 +34,7 @@ def link(key):
 
 
 def render():
+    book.current_steps()  # A public build must fail on stale progress, even with no ready work.
     agenda, results = book.catalog()
     entries = {e["id"]: e for e in agenda}
     with TemporaryDirectory() as tmp, book.connect(Path(tmp) / "index", create=True) as db:
@@ -89,5 +92,36 @@ def render():
     return "\n".join(lines)
 
 
+def check(page, root=book.HERE):
+    """Test the reading copy and the JSON → SQLite → JSON round trip in isolation."""
+    if page != (root / "questions.md").read_text():
+        raise ValueError("Regenerate frontier/questions.md with frontier/render.py")
+    paths = sorted((root / "graphs").glob("*.json"))
+    if not paths:
+        raise ValueError("No public graphs to verify")
+    with TemporaryDirectory() as tmp, book.connect(Path(tmp) / "proof", create=True) as db:
+        questions, links = graph.load_catalog(db, root)
+        if graph.load_catalog(db, root) != (0, 0):
+            raise ValueError("A repeated import added records")
+        # A question may draw on several reviewed files with some links in common.
+        expected = {}
+        for path in paths:
+            original = graph.parse(path.read_bytes())
+            edges = expected.setdefault(original["question"], {})
+            for edge in original["links"]:
+                edges[edge["source"], edge["relation"], edge["target"]] = edge
+        for key, edges in expected.items():
+            combined = graph.document(key, [edges[k] for k in sorted(edges)])
+            if graph.select(db, key) != combined:
+                raise ValueError(f"Graph differs after import and export for {key}")
+        return questions, len(paths), links
+
+
 if __name__ == "__main__":
-    print(render(), end="")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    if parser.parse_args().check:
+        questions, graphs, edges = check(render())
+        print(f"Verified {questions} public questions and {edges} links in {graphs} graph files.")
+    else:
+        print(render(), end="")

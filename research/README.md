@@ -40,6 +40,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 ## Reuse and extend
 
+- `just verify-public` checks the public notebook, coverage of the graphs, tracker decisions, count arithmetic, schedules and review planning with only Python's standard library.
 - `just qa` checks the public code and small examples without research data. `just docs` checks local links and the study index. `just --list` gives the available commands.
 - `just verify-saved` runs eight checks for clinical search, replication, transit, trials, surveillance papers, agent searches, cohort claims and evidence at their default private paths. Each study's guide explains its inputs. These replays issue no provider requests. The larger [warehouse](../data/pubmed/) and [proof tools](early-warning/#reproduce-the-checks) have their own commands.
 - [Connect papers and data releases](../frontier/#connect-papers) in SQLite. Export only reviewed links and aggregate checks. [Independent review](question-search/review.md) needs two readers. Leave unavailable judgments open.

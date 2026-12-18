@@ -76,6 +76,10 @@ The repository includes code, documentation, synthetic examples, published aggre
 
 ## Check the lab
 
+With Python 3.12–3.14 and `just`, run `just verify-public` from a fresh checkout. It checks the public questions and graph round trip in a temporary database, the [two cameras](research/micromachines/fork.md), [printed counts](research/statistical-checks/percentages.md), [vehicle schedules](research/early-warning/spillover.md) and [27-review policy](research/question-search/transfer-review.md). It needs no third-party Python packages, private data or network access.
+
+The full unit tests use the locked environment.
+
 ```bash
 uv run --locked python -m pytest -q
 ```
