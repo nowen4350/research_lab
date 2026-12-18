@@ -104,6 +104,10 @@ def test_custom_cache_and_coverage(tiny, tmp_path):
 def test_study_and_wider_scan(tiny, tmp_path):
     cache, database = tiny
     folder = tmp_path / "experiment"
+    before = set(tmp_path.iterdir())
+    assert "Provide a destination" in cli("study", cache, ok=False)
+    assert "differs from reference" in cli("study", cache, "--check", ok=False)
+    assert set(tmp_path.iterdir()) == before
     study(cache, folder, check=False)
     with pytest.raises(FileExistsError):
         study(cache, folder, check=False)
@@ -162,6 +166,11 @@ def test_direct_citations_are_distinct_from_joint_citations(tiny, tmp_path):
     command = [sys.executable, HERE / "direct.py", folder, cache]
     proc = subprocess.run(command, capture_output=True, text=True, check=True)
     assert json.loads(proc.stdout)["summary"] == result
+    brief = subprocess.check_output([*command, "--brief"], text=True)
+    assert (
+        brief.strip()
+        == f"Found {result['direct']} direct links across {result['distinct_pairs']} pairs."
+    )
     with pytest.raises(ValueError, match="different endpoints"):
         compare(key, rows, papers, dois, {**crossref, "requested": []}, details)
     with pytest.raises(ValueError, match="unexpected"):

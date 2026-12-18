@@ -37,6 +37,7 @@ def render():
     with TemporaryDirectory() as tmp, book.connect(Path(tmp) / "index", create=True) as db:
         book.seed(db, agenda, results)
         rows = book.queue(db, ready=False)
+        goal_steps = book.queue(db, goal="lab.challenge")
         if any(r["status"] != "resolved" and r["id"] in results for r in rows):
             raise ValueError("Published finding still has an unresolved prerequisite")
 
@@ -54,6 +55,11 @@ def render():
         "[Create a local notebook](README.md) to follow dependencies and keep your own notes.",
         "",
     ]
+    if goal_steps:
+        lines.extend(["## What can advance the main question now?", ""])
+        for row in goal_steps:
+            lines.append(f"- {link(row['id'])} · {row['question']}")
+        lines.extend(["", "Run `python3 frontier next --goal lab.challenge` after `init`.", ""])
     for state, title in (
         ("ready", "Ready to investigate"),
         ("blocked", "Waiting for evidence"),

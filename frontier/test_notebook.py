@@ -91,6 +91,41 @@ def test_question_dependencies_and_reopened_evidence(tmp_path):
         assert book.item(db, "a")["status"] == "parked"
 
 
+def test_goal_filter_walks_prerequisites_once_and_reacts_to_state(tmp_path):
+    with book.connect(tmp_path / "goals.db", create=True) as db:
+        book.seed(
+            db,
+            [
+                question("a"),
+                question("b", ["a"]),
+                question("c", ["a"], minutes=15),
+                question("finish", ["b", "c"]),
+                question("related", related=["finish"]),
+            ],
+        )
+
+        def ready(**opts):
+            return [r["id"] for r in book.queue(db, goal="finish", **opts)]
+
+        assert ready() == ["a"]
+        assert set(ready(ready=False)) == {"a", "b", "c", "finish"}
+        book.transition(db, "a", "claim", "tester")
+        assert ready() == []
+        book.transition(db, "a", "resolve", "tester", "Found", "pmid:1")
+        assert ready(minutes=10) == ["b"]
+        assert ready(limit=1) == ["b"]
+        assert ready() == ["b", "c"]
+        for key in ("b", "c"):
+            book.transition(db, key, "resolve", "tester", "Checked", "pmid:2")
+        assert ready() == ["finish"]
+        book.transition(db, "finish", "resolve", "tester", "Done", "pmid:3")
+        assert ready() == []
+        book.transition(db, "a", "reopen", "tester", "Correction")
+        assert ready() == ["a"]
+        with pytest.raises(ValueError, match="Unknown question"):
+            book.queue(db, goal="absent")
+
+
 def test_claim_race_and_expiry(tmp_path):
     path = tmp_path / "claims.sqlite3"
     with book.connect(path, create=True) as db:
@@ -269,6 +304,7 @@ def test_cli_local_question(tmp_path):
     )
     assert row["id"] == "topic"
     assert invoke("next", "--minutes", "20")[0]["id"] == "topic"
+    assert invoke("next", "--goal", "topic")[0]["id"] == "topic"
     invoke("claim", "topic", "--by", "worker")
     invoke("note", "topic", "Evidence missing", "--by", "worker")
     invoke("release", "topic", "--by", "worker")

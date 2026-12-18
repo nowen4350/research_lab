@@ -11,6 +11,7 @@ Run from the repository root with Python 3.12–3.14 and SQLite 3.38 or newer.
 ```bash
 python3 frontier init
 python3 frontier next
+python3 frontier next --goal lab.challenge
 python3 frontier next --kind collect --minutes 20
 python3 frontier show cca.reuse
 python3 frontier --json show links.audit
@@ -28,8 +29,11 @@ A new finding closes an untouched, ready question. If you have already worked on
 | `--kind check` | Verify a claim, try a counterexample, or run an independent calculation. |
 | `--kind reason` | Choose a model or comparison, explain assumptions, or decide what the evidence warrants. |
 | `--track cca` | Limit the result to a topic. Other examples include `systems`, `supply` and `agents`. |
+| `--goal lab.challenge` | Follow only prerequisites of that question, including shared and indirect ones. The question itself appears once ready. Related links alone never make something a prerequisite. |
 
 Use `list` for the whole graph, `show ID` for the sources, neighbors and history, or `--json` before a command for a structured result. A program can ask for a short collection task, claim it, attach a source and release it for review. Neither the notebook nor the public agenda starts agents or makes decisions on the reader's behalf.
+
+With `list --goal ID` you can see the full dependency chain, including completed checks and any claims or pauses. `next --goal ID` shows only the work that is available now. An empty result can mean that someone else holds the remaining steps. Inspect the full chain before treating the goal as complete.
 
 ## Record an investigation
 

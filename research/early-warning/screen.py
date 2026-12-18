@@ -77,13 +77,17 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--brief", action="store_true", help="show design counts only")
     args = parser.parse_args()
     if args.fetch:
         fetch(args.cache)
     result = screen(json.loads(args.cache.read_bytes()))
     if args.check and result != json.loads((HERE / "registry-results.json").read_bytes()):
         raise ValueError("Registry or query changed. Revisit the arm comparisons.")
-    print(json.dumps(result, indent=2))
+    if args.brief:
+        print(f"Screened {result['records']} records, {len(result['randomized'])} randomized.")
+    else:
+        print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

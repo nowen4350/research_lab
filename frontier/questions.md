@@ -6,6 +6,13 @@ The long-term goal is to shorten the road from an early warning to a better outc
 
 This page shows the public questions and checks. [Create a local notebook](README.md) to follow dependencies and keep your own notes.
 
+## What can advance the main question now?
+
+- [cca.policy](#cca-policy) · What comparison would distinguish extra warning time from longer or better life after resection?
+- [agents.language](#agents-language) · Can an agent check a plain-English assertion about two cohorts before repeating it?
+
+Run `python3 frontier next --goal lab.challenge` after `init`.
+
 ## Ready to investigate (11)
 
 <a id="search-review"></a>

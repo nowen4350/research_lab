@@ -172,6 +172,7 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("--fetch", action="store_true", help="query Crossref for public DOIs")
     parser.add_argument("--check", action="store_true", help="compare with the saved run")
+    parser.add_argument("--brief", action="store_true", help="omit individual matches")
     args = parser.parse_args()
     source = inputs(args.folder, args.cache)
     scope = json.loads((args.folder / "scope.json").read_bytes())
@@ -189,7 +190,10 @@ def main():
     result, details = compare(*source, data, broader)
     if args.check and result != json.loads((HERE / "direct.json").read_bytes()):
         raise ValueError("The direct citation audit differs from the saved run")
-    print(json.dumps({"summary": result, "matches": details}, indent=2))
+    if args.brief:
+        print(f"Found {result['direct']} direct links across {result['distinct_pairs']} pairs.")
+    else:
+        print(json.dumps({"summary": result, "matches": details}, indent=2))
 
 
 if __name__ == "__main__":

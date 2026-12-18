@@ -1,22 +1,40 @@
 # Research
 
-[Open questions and results](../frontier/questions.md) · [How we would evaluate an investigation](../concepts/frontier.md)
+**What should we measure next, and would the answer change a decision?** [Open questions and results](../frontier/questions.md) · [Decision model](../concepts/frontier.md) · [Search local papers](../papers/)
 
-| Question | Experiment | Inputs |
+To see the work blocking the main question, run `python3 frontier init` followed by `python3 frontier next --goal lab.challenge`. Read the [working guide](../AGENTS.md) before starting a new test.
+
+## Evidence from held-out comparisons
+
+| Decision | What happened | Replay with saved inputs |
 | --- | --- | --- |
-| Which departures deserve a live update? | In [transit](transit/), checking the closest calls beat choosing by predicted savings. The latter beat random overall but won in only two destinations. | Eight unseen destinations, 6,856 scheduled flights in a later month |
-| With seven checks, which results deserve another look? | In [replication forecasts](replication/), a rule based on predicted value beat choosing the most uncertain questions but trailed random selection and stopping. | 28 comparisons from Many Labs 2, hypothetical reading costs |
-| How much can a tiny machine tell us? | [Micromachines](micromachines/) separates tracking from delivery in the bile duct. A [timing example](micromachines/measurement.md) shows how selective recording creates apparent motion. | Six linked studies and an exact three-state model |
-| Which detail is worth a reading slot? | [Clinical search](question-search/) compares a summary, the question being asked, citations and a working diagnosis. [Try the same search on new cases](question-search/transfer.md) or [plan the review](question-search/review.md). | Local PubMed, 60 NIST topics and a separate 30-case test |
-| When does an earlier warning help? | [Early warning](early-warning/) compares clinical endpoints, checks cohort overlap in Lean and Prolog, and prices a second observation in an invented logistics example. | Published aggregate counts, ClinicalTrials.gov, PubMed, simulated shipments |
-| Can an agent check a claim that two papers are connected? | [A language for research agents](agent-language/) replays searches from two dates and tests which claims survive a wider search. | PubMed, Crossref, synthetic examples |
-| Which paper, case detail or full-text passage is worth reading next? | [Evidence frontier](evidence-frontier/) compares search strategies, trial relationships, Bayesian borrowing and forecasts. | PubMed, ClinicalTrials.gov, NIST Precision Medicine, Evidence Inference 2.0 |
-| When should an investigator pay to learn more? | [Value of information](value-of-information/) compares exact, greedy, and learned policies. | Three synthetic investigations, including [supply chain](../data/supply-chain/) |
-| Which results deserve a closer read? | [Statistical checks](statistical-checks/) looks for adjacent estimates, intervals, and p-values to verify. | Local [PubMed](../data/pubmed/) database |
-| How does the choice of search terms change a literature sample? | [Cholangiocarcinoma](cholangiocarcinoma/) separates direct terms from broader biliary terms. [Trace a shared estimate](cholangiocarcinoma/shared-data.md) through five papers. | Topic database, 11 reviewed reports and a published table |
+| [Clinical search](question-search/) · Which detail helps find a paper? | Asking the question type found a known match in the first five for 32 vs 29 of 60 cases, then [11 vs 9 of 30](question-search/transfer.md). Missing judgments could reverse both comparisons. | `just verify-search` |
+| [Replication](replication/) · Which seven sets of estimates should we buy? | The model predicted a saving of 0.48 points per 28 decisions and lost 0.15 against stopping. The test used 722 observations from 48 other source groups. | `just verify-replication` |
+| [Transit](transit/) · Which flights deserve a departure update? | Checking the closest calls beat choosing by predicted savings. The latter beat random overall but won in only two of eight destinations. | `just verify-transit` |
 
-The literature searches produce candidates. The planner needs an explicit model of the possible answers, their costs, and what a decision is worth. [Connecting those steps](../concepts/evidence-selection.md) is an open research question.
+The costs in these studies are illustrative. A search hit measures retrieval. A forecast score measures accuracy at stated costs. Neither establishes a benefit to a patient.
 
-Default to a compact research record. Start with the [local paper search](../papers/), record [directed paper links](../frontier/#connect-papers) in SQLite and export reviewed JSON for Git. Build a screen only when requested. Keep patient details and raw text private.
+## Reading and checking evidence
 
-For a new study, record the question, the data version or synthetic assumptions, a command that reproduces the analysis, and how you would check the result. Put shared inputs under [data](../data/) and reusable reasoning under [concepts](../concepts/).
+| Study | What to inspect | Replay |
+| --- | --- | --- |
+| [Early warning](early-warning/) | Compare the [trial arms](early-warning/contrasts.md) and [cohort counts](early-warning/cohorts.md). Earlier detection and longer life need different comparisons. | `just verify-trials` for the saved registry. `just logic` for proofs. |
+| [A language for research agents](agent-language/) | Verify a small English claim, then check how often a wider search recovers a link between two apparently unconnected papers. | `just verify-agents` with the recorded searches and two Crossref snapshots. |
+| [Evidence frontier](evidence-frontier/) | Compare search policies, trial relationships, Bayesian borrowing and forecasts using four sources. | `just verify-evidence` with the [saved extracts](evidence-frontier/#build-the-full-study). |
+| [Statistical checks](statistical-checks/) | Inspect estimates, intervals and p-values flagged by a parser. A flag requires a human check against the paper. | `just verify-warehouse "$PUBMED_ROOT"` with the native databases. |
+| [Cholangiocarcinoma](cholangiocarcinoma/) | Compare search definitions and [trace one shared estimate](cholangiocarcinoma/shared-data.md) through five reports. | `python3 research/cholangiocarcinoma/cell_check.py` with Git alone. The warehouse command above also checks this study's SQL. |
+
+## Experiments that need no downloads
+
+| Study | What to try | Run from the root |
+| --- | --- | --- |
+| [Micromachines](micromachines/) | Separate tracking from delivery in six linked reports. [Recover hidden motion](micromachines/measurement.md) in a three-state example and try selective recording. | `just verify-motion` |
+| [Value of information](value-of-information/) | Compare exact, greedy and learned decisions on synthetic problems, including a [late shipment](../data/supply-chain/). | `just decisions` |
+| [Shared vehicle](early-warning/spillover.md) in Early warning | Check when saving one long delivery can delay three others. | `python3 research/early-warning/spillover.py` |
+
+## Reuse and extend
+
+- `just qa` checks the public code and small examples without research data. `just docs` checks local links and the study index. `just --list` gives the available commands.
+- `just verify-saved` runs the six checks for clinical search, replication, transit, trials, agent searches and evidence at their default private paths. Each study's guide explains its inputs. These replays issue no provider requests. The larger [warehouse](../data/pubmed/) and [proof tools](early-warning/#reproduce-the-checks) have their own commands.
+- [Connect papers and data releases](../frontier/#connect-papers) in SQLite. Export only reviewed links and aggregate checks. [Independent review](question-search/review.md) needs two readers. Leave unavailable judgments open.
+- Put each new study in one folder here, private inputs in `.local/`, shared input recipes under [data](../data/) and general reasoning under [concepts](../concepts/).

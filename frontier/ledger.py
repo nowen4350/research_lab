@@ -187,18 +187,21 @@ def seed(db, entries, results=None):
     return len(added)
 
 
-def queue(db, *, ready=True, kind=None, track=None, minutes=None, limit=None):
+def queue(db, *, ready=True, kind=None, track=None, minutes=None, limit=None, goal=None):
     if limit is not None and limit < 1 or minutes is not None and minutes < 1:
         raise ValueError("Limit and available minutes must be positive")
+    if goal is not None:
+        item(db, goal)
     query = """
         SELECT id, status, kind, priority, minutes, track, question, next_step
         FROM frontier WHERE (? IS NULL OR status=?)
         AND (? IS NULL OR kind=?) AND (? IS NULL OR track=?)
         AND (? IS NULL OR minutes<=?)
+        AND (? IS NULL OR id=? OR id IN (SELECT parent FROM dependencies WHERE child=?))
         ORDER BY priority DESC, minutes, id LIMIT ?
     """
     state = "ready" if ready else None
-    args = (state, state, kind, kind, track, track, minutes, minutes, limit or -1)
+    args = (state, state, kind, kind, track, track, minutes, minutes, goal, goal, goal, limit or -1)
     return [dict(row) for row in db.execute(query, args)]
 
 

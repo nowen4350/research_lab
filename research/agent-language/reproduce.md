@@ -14,6 +14,8 @@ After installing the locked environment with `uv sync --locked`, run `uv run --l
 
 ## Check existing inputs
 
+Run `just verify-agents` for the six study searches and both recorded Crossref checks at the paths below. It compares the original forecasts and observations in temporary storage and leaves the run directories alone. Use `just verify-agents "$RUN" "$CACHE"` with different paths.
+
 From the repository root, use the saved cohort and the folder containing `forecasts.json`, `scope.json`, `scope-pairs.json`, `questions-2015.json` and both Crossref snapshots. Adjust the paths for your run. Neither command sends requests or replaces inputs.
 
 ```bash
@@ -23,7 +25,7 @@ python3 research/agent-language/direct.py "$RUN" "$CACHE" --check
 python3 research/agent-language/allocation.py "$RUN" "$CACHE" --check
 ```
 
-To recalculate the six original searches from the same cohort, use `python3 research/agent-language study "$CACHE" "$(mktemp -d .local/replay-XXXXXXXX)/study" --check`. It leaves the new rankings in a private folder. The wider search needs the full native database.
+For only the six original searches, use `python3 research/agent-language study "$CACHE" --check`. To retain the new rankings, supply a fresh private output directory after `"$CACHE"`. The wider search needs the full native database.
 
 ## PubMed replay
 

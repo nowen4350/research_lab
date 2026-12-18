@@ -2,7 +2,7 @@
 
 **Can an agent predict which missing piece of evidence will most improve a decision, then show that it helped on cases it has never seen?**
 
-[Search local papers](papers/) · [Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
+[Study results and replay commands](research/) · [Search local papers](papers/) · [Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
 
 For new investigations, follow the [working guide](AGENTS.md). Git holds protocols, tools and reviewed findings. Large collections and private research inputs stay in local storage.
 
@@ -11,6 +11,8 @@ Start literature discovery in the [local paper browser and command line](papers/
 **Which detail is worth a reading slot?** In [60 case searches](research/question-search/), using the type of question found a definitely relevant paper in the first five for 32 cases, up from 29 using the summary alone. A [second test on 30 new summaries](research/question-search/transfer.md) found 11 vs 9. Missing judgments could reverse both results. Try the [review planner](research/question-search/review.md) with `python3 research/question-search/review.py`.
 
 The [early warning study](research/early-warning/) asks what evidence would show that detecting a recurrence sooner helps someone with cholangiocarcinoma. Even deciding which papers to combine is difficult. A report mentions 53 participants from a smaller cohort. The study it cites is restricted to a cancer site with just 35 participants in the larger report. [Check the counts](research/early-warning/cohorts.md) and see what remains unresolved.
+
+**Can we predict which measurements are worth buying?** In [6,856 flight forecasts](research/transit/), paying for updates helped. Checking the closest calls saved more than the model's preferred choices. In [28 replication forecasts](research/replication/), even stopping did better than the model. An [exact example of hidden motion](research/micromachines/measurement.md) shows why the timing of the next measurement can matter more than the number of measurements.
 
 | Area | What you can do |
 | --- | --- |
@@ -26,6 +28,7 @@ From the repository root with Python 3.12–3.14, create a private notebook. The
 
 ```bash
 python3 frontier init
+python3 frontier next --goal lab.challenge
 python3 frontier next --minutes 30
 python3 frontier show cca.reuse
 ```
@@ -76,3 +79,5 @@ uv run --locked python -m pytest -q
 ```
 
 With `just` and ShellCheck installed, `just qa` also checks formatting, lint, and the SQL launcher. The tests use temporary databases and simulated cloud storage. They require no R2 account or PubMed download. With [Lean and SWI-Prolog](research/early-warning/#reproduce-the-checks), `just logic` proves the count bounds and compares two independent enumerations.
+
+`just docs` checks local documentation links and the [study index](research/). `just verify-saved` replays the six studies with the required private inputs installed. Run `just --list` for individual checks.

@@ -102,6 +102,7 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("--fetch", action="store_true", help="query the remaining public DOIs")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--brief", action="store_true", help="show source counts only")
     args = parser.parse_args()
     plan = prepare(args.folder, args.cache)
     target = args.folder / "crossref-2015.json"
@@ -117,7 +118,10 @@ def main():
     result = score(plan, json.loads(target.read_bytes()))
     if args.check and result != json.loads((HERE / "allocation.json").read_bytes()):
         raise ValueError("The allocation result differs from the saved run")
-    print(json.dumps(result, indent=2))
+    if args.brief:
+        print(f"Received {result['returned']} of {result['possible_sources']} source records.")
+    else:
+        print(json.dumps(result, indent=2))
 
 
 def fetch_into(folder, plan, target):

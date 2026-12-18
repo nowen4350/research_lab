@@ -24,6 +24,7 @@ def arguments():
         )
         p.add_argument("--kind", choices=book.KINDS)
         p.add_argument("--track")
+        p.add_argument("--goal", help="restrict to this question and its transitive prerequisites")
         p.add_argument("--minutes", type=int)
         p.add_argument("--limit", type=int, default=5 if name == "next" else None)
     commands.add_parser("show", help="include prerequisites, links and full history").add_argument(
@@ -146,6 +147,7 @@ def run(args):
                 ready=name == "next",
                 kind=args.kind,
                 track=args.track,
+                goal=args.goal,
                 minutes=args.minutes,
                 limit=args.limit,
             )
@@ -195,9 +197,12 @@ def run(args):
 def print_result(data):
     if isinstance(data, list):
         for row in data:
-            print(f"{row['id']}  {row['status']}  {row['kind']}  ~{row['minutes']} min")
+            time = f"  ~{row['minutes']} min" if row["status"] == "ready" else ""
+            print(f"{row['id']}  {row['status']}  {row['kind']}{time}")
             print(row["question"])
-            print(f"  {row['next_step']}\n")
+            if row["status"] == "ready":
+                print(f"  {row['next_step']}")
+            print()
         if not data:
             print("No questions match these filters.")
     elif "version" in data and "links" in data:
@@ -229,7 +234,8 @@ def print_result(data):
         if data["holder"]:
             print("Claimed by", data["holder"])
         print(data["question"], "\n" + data["reason"])
-        print("\nNext step\n" + data["next_step"] + "\n\nCheck\n" + data["test"])
+        heading = "Original step" if data["status"] == "resolved" else "Next step"
+        print(f"\n{heading}\n" + data["next_step"] + "\n\nCheck\n" + data["test"])
         for link in data["links"]:
             print(f"  {link['kind']}  {link['id']} ({link['status']})")
         for note in data["history"]:

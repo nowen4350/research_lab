@@ -10,7 +10,11 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+dev = [
+    "markdown-it-py>=4,<5",
+    "pytest>=8",
+    "ruff>=0.8",
+]
 
 [tool.ruff]
 line-length = 100

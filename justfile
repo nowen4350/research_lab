@@ -1,6 +1,7 @@
 # Run the offline checks after installing the locked environment.
 qa: audit
     uv sync --locked
+    uv run --locked python frontier/check_docs.py
     uv run --locked ruff format --check data frontier papers research
     uv run --locked ruff check --no-cache data frontier papers research
     uv run --locked python -m pytest -q
@@ -10,6 +11,10 @@ qa: audit
 # Detect ignored files in the Git index, including files staged with force.
 audit:
     @python3 frontier/check_tree.py
+
+# Check the study index and local Markdown files, section links and cross-references.
+docs:
+    @uv run --locked python frontier/check_docs.py
 
 # Replay both clinical search comparisons and check the 512 possible review outcomes offline.
 verify-search run=".local/question-search":
@@ -33,6 +38,23 @@ verify-transit run=".local/transit":
 # Recompute the three hidden-state examples, decisions and finite observation probabilities.
 verify-motion:
     python3 research/micromachines/motion.py --check
+
+# Recheck the original PubMed searches and two recorded Crossref comparisons offline.
+verify-agents run=".local/agent-language/study" cohort=".local/evidence-frontier/cohort.jsonl.gz":
+    python3 research/agent-language study {{quote(cohort)}} --check
+    python3 research/agent-language/direct.py {{quote(run)}} {{quote(cohort)}} --check --brief
+    python3 research/agent-language/allocation.py {{quote(run)}} {{quote(cohort)}} --check --brief
+
+# Confirm the saved trial population and arm screen without requesting registry data.
+verify-trials cache=".local/early-warning/registry.json":
+    python3 research/early-warning/screen.py {{quote(cache)}} --check --brief
+
+# Replay the studies that use small private extracts in their default locations.
+verify-saved: verify-search verify-replication verify-transit verify-trials verify-agents verify-evidence
+
+# Use an installed warehouse to compare seven tables and the parser against saved intervals.
+verify-warehouse root:
+    uv run --locked python data/pubmed/summary_tables.py {{quote(root)}} --check --reparse
 
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:

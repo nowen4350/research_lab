@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from claims import Claim, verify
 from distinct import Counts
@@ -82,12 +83,20 @@ def main():
     execute.add_argument("--claim")
     replay = commands.add_parser("study", help="run the fixed benchmark on a local title screen")
     replay.add_argument("cache", type=Path)
-    replay.add_argument("destination", type=Path)
+    replay.add_argument(
+        "destination", type=Path, nargs="?", help="omit with --check for a temporary replay"
+    )
     replay.add_argument("--check", action="store_true")
     args = parser.parse_args()
     try:
         if args.command == "study":
-            study(args.cache, args.destination, args.check)
+            if args.destination is not None:
+                study(args.cache, args.destination, args.check)
+            elif args.check:
+                with TemporaryDirectory() as folder:
+                    study(args.cache, Path(folder) / "study", True)
+            else:
+                parser.error("Provide a destination or use --check to verify in temporary storage")
         elif args.command == "count":
             print(json.dumps(Counts.parse(args.program.read_text()).solve(args.claim), indent=2))
         elif args.command == "compile":
