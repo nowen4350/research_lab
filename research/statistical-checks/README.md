@@ -2,6 +2,8 @@
 
 An estimate outside its printed confidence interval is a useful place to start reading. A different comparison, transcription error, rounding convention, or correction can change how to interpret the passage. The screen makes a review queue. A match alone cannot establish an error.
 
+**Check a fraction first.** [Nine large gaps in seven abstracts](percentages.md) include a category label, changes of denominator and a count we can cross-check in two tables. Run `just verify-numbers` to check the arithmetic with Git alone.
+
 ## Does a citation cutoff change the queue?
 
 Yes. On [the reference run](results.json) **25 of 1,492** papers with a signal had 100 or more distinct citing PMIDs. Restricting review to those 25 would set aside the other 1,467. The label is automatic. We have no independent verdicts on error rates.

@@ -173,7 +173,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (21)
+## Checks with results (22)
 
 <a id="search-stopping"></a>
 
@@ -334,6 +334,14 @@ With M flagged and at most K other outcomes changing, the sharp count range runs
 The parser flagged 1,492 of 115,547 checkable papers. Requiring 100 citing PMIDs retained only 25 flags at the paper level. The two groups also differed in how often the parser found a pair. These are review candidates, with no adjudicated error rate. [Read the check](../research/statistical-checks/README.md)
 
 `stats.citations` · [research/statistical-checks/results.json](../research/statistical-checks/results.json)
+
+<a id="stats-percent"></a>
+
+### Can a table resolve a disagreement between an abstract's fraction and its percentage?
+
+Among 628 expressions there were nine large gaps in seven abstracts. One was a category label. Two tables in one article yield 50 missing reports out of 146, consistent with 34%. Its abstract prints 30/146. The screen alone cannot establish the intended values. [Read the check](../research/statistical-checks/percentages.md)
+
+`stats.percent` · [pmid:31446465](https://pubmed.ncbi.nlm.nih.gov/31446465) · [pmid:41955548](https://pubmed.ncbi.nlm.nih.gov/41955548)
 
 <a id="machines-hidden"></a>
 

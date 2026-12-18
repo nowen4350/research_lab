@@ -39,6 +39,11 @@ verify-transit run=".local/transit":
 verify-motion:
     python3 research/micromachines/motion.py --check
 
+# Check the printed counts and compatible rounding ranges without a warehouse.
+verify-numbers:
+    python3 research/cholangiocarcinoma/cell_check.py
+    python3 research/statistical-checks/ratios.py
+
 # Recheck the original PubMed searches and two recorded Crossref comparisons offline.
 verify-agents run=".local/agent-language/study" cohort=".local/evidence-frontier/cohort.jsonl.gz":
     python3 research/agent-language study {{quote(cohort)}} --check
@@ -52,7 +57,7 @@ verify-trials cache=".local/early-warning/registry.json":
 # Replay the studies that use small private extracts in their default locations.
 verify-saved: verify-search verify-replication verify-transit verify-trials verify-agents verify-evidence
 
-# Use an installed warehouse to compare seven tables and the parser against saved intervals.
+# Use an installed warehouse to compare eight tables and the parser against saved intervals.
 verify-warehouse root:
     uv run --locked python data/pubmed/summary_tables.py {{quote(root)}} --check --reparse
 

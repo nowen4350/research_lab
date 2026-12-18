@@ -15,7 +15,7 @@ RESEARCH = Path(__file__).resolve().parents[3] / "research"
 
 def test_published_counts_reconcile_across_studies():
     data = tables.reference()
-    assert "7 tables and 37 rows" in tables.verify(data)
+    assert "8 tables and 41 rows" in tables.verify(data)
     cca, checks = data[tables.CCA], data[tables.CHECKS]
     assert cca["snapshot"] == checks["snapshot"]
     assert cca["topic_recipe_sha256"] == hashlib.sha256(literature.RECIPE.read_bytes()).hexdigest()
@@ -24,6 +24,15 @@ def test_published_counts_reconcile_across_studies():
     for name in ("abstracts", "ci_or_p", "bayesian_terms", "both"):
         assert direct[name] == sum(row[name] for row in timeline if row["scope"] == "direct")
     assert direct["abstracts"] == cca["method_counts"][3]["abstracts"]
+    reports = cca["reported_percentages"]
+    assert sum(r["abstracts"] for r in reports if r["period"] == "1990-2025") == sum(
+        r["abstracts"] for r in timeline
+    )
+    assert all(
+        r["abstracts"] >= r["with_ratio"] >= r["papers_to_check"]
+        and r["ratios"] >= r["outside_rounding"] >= r["at_least_five_points"]
+        for r in reports
+    )
     for row in cca["method_counts"]:
         assert (
             row["abstracts"]
@@ -46,6 +55,26 @@ def test_published_counts_reconcile_across_studies():
     assert shared["high_papers"] + shared["lower_papers"] == total["with_pair"]
     for row in (total, high):
         assert row["flags"] == row["outside_ci"] + row["reversed_ci"] + row["check_p"]
+
+
+def test_printed_fractions_preserve_precision_and_require_a_denominator():
+    with connect(None) as db:
+        db.execute("""
+            CREATE TABLE articles AS SELECT * FROM (VALUES
+                (1, 2019, 'direct', 'Ratios 1/8 (12%), 1/8 (13%), 1/8 (12.0%) and 2/3 (66.7%).'),
+                (2, 2020, 'direct', 'Unrelated 1,000/1001 (5%), 1/0 (1%), 3/2 (20%), 0.3/5 (5%).'),
+                (3, 2026, 'broader', '3/4 patients (50%), 5 / 10 assessments (30.0 %)'),
+                (4, 2026, 'broader', 'Risk group 0/1 (63.4%)'),
+                (5, 2026, 'broader', 'Five of nine (55%)'),
+                (6, 1985, 'direct', '1/2 (100%)'),
+                (7, 2023, 'direct', NULL)
+            ) AS t(pmid, year, scope, abstract)
+        """)
+        query = tables.queries()[tables.CCA]["reported_percentages"]
+        assert db.sql(query).fetchall() == [
+            ("1990-2025", "direct", 2, 1, 4, 1, 1, 0),
+            ("2026", "broader", 3, 2, 3, 3, 2, 3),
+        ]
 
 
 def test_age_period_cohort_language_is_a_filter_not_a_data_link():

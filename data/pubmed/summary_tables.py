@@ -10,7 +10,7 @@ LAB = Path(__file__).resolve().parents[2]
 CCA = "cholangiocarcinoma"
 CHECKS = "statistical-checks"
 QUERIES = {
-    CCA: ("timeline", "cca_methods", "method_counts", "scope_sensitivity"),
+    CCA: ("timeline", "cca_methods", "method_counts", "scope_sensitivity", "reported_percentages"),
     CHECKS: ("interval_counts", "flags_by_citations", "flags_standardized"),
 }
 

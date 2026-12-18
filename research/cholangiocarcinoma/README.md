@@ -32,6 +32,7 @@ data/pubmed/sql --cca < research/cholangiocarcinoma/timeline.sql
 data/pubmed/sql --cca < research/cholangiocarcinoma/cca_methods.sql
 data/pubmed/sql --cca < research/cholangiocarcinoma/method_counts.sql
 data/pubmed/sql --cca < research/cholangiocarcinoma/cca_fractions.sql
+data/pubmed/sql --cca < research/cholangiocarcinoma/reported_percentages.sql
 data/pubmed/sql --cca < research/cholangiocarcinoma/scope_sensitivity.sql
 data/pubmed/sql --cca < research/cholangiocarcinoma/source_reports.sql
 ```
@@ -42,6 +43,7 @@ data/pubmed/sql --cca < research/cholangiocarcinoma/source_reports.sql
 | [Topic methods](cca_methods.sql) | Compare direct title matches with direct mentions anywhere in the title or abstract. |
 | [Method counts](method_counts.sql) | Compare confidence interval and p-value mentions with Bayesian terminology. Both can occur in the same abstract. |
 | [Printed fractions](cca_fractions.sql) | Check adjacent fractions and percentages against their printed precision. The synthetic example deliberately prints 5/20 as 20%. |
+| [Broader fraction screen](reported_percentages.sql) | Include intervening nouns and denominators of one. [Read all nine large gaps](../statistical-checks/percentages.md) through 2026. |
 | [Model language](scope_sensitivity.sql) and [paper selection](source_reports.sql) | Describe the 2025 age–period–cohort cluster and find the reports to check for shared data. |
 
 A mention of a method does not establish how the analysis was carried out. These counts describe reporting and retrieval. They cannot measure treatment effectiveness or prognosis. Changes in indexing, terminology, and abstract availability also affect the results.

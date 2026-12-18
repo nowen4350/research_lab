@@ -21,7 +21,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 | [Early warning](early-warning/) | Compare the [trial arms](early-warning/contrasts.md) and [cohort counts](early-warning/cohorts.md). Earlier detection and longer life need different comparisons. | `just verify-trials` for the saved registry. `just logic` for proofs. |
 | [A language for research agents](agent-language/) | Verify a small English claim, then check how often a wider search recovers a link between two apparently unconnected papers. | `just verify-agents` with the recorded searches and two Crossref snapshots. |
 | [Evidence frontier](evidence-frontier/) | Compare search policies, trial relationships, Bayesian borrowing and forecasts using four sources. | `just verify-evidence` with the [saved extracts](evidence-frontier/#build-the-full-study). |
-| [Statistical checks](statistical-checks/) | Inspect estimates, intervals and p-values flagged by a parser. A flag requires a human check against the paper. | `just verify-warehouse "$PUBMED_ROOT"` with the native databases. |
+| [Statistical checks](statistical-checks/) | Inspect estimates, intervals and p-values. [Trace nine large percentage gaps](statistical-checks/percentages.md) back to the articles. | `just verify-numbers` with Git alone. `just verify-warehouse "$PUBMED_ROOT"` with the native databases. |
 | [Cholangiocarcinoma](cholangiocarcinoma/) | Compare search definitions and [trace one shared estimate](cholangiocarcinoma/shared-data.md) through five reports. | `python3 research/cholangiocarcinoma/cell_check.py` with Git alone. The warehouse command above also checks this study's SQL. |
 
 ## Experiments that need no downloads
