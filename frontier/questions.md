@@ -21,7 +21,7 @@ Run `python3 frontier next --goal lab.challenge` after `init`.
 
 The review planner assumes a reliable yes or no at a fixed cost. An inaccessible paper or a disagreement can invalidate both assumptions.
 
-Arrange independent reading of all nine items with the reader guide. The private packets use different orders. Leave unavailable papers and disagreements across the definite threshold unresolved.
+Two blank reader packets are ready for the first nine judgments. Collect both sets independently before replaying any order. Keep disagreements across the definite threshold unresolved. [Continue here](../research/question-search/review.md)
 
 **Test**  Keep reviewers unaware of ranks and methods. Record two judgments, elapsed time and unresolved pairs. Replay the adaptive and random policies on the same resolved answers and bound the rest. Preserve the original benchmark.
 
@@ -45,7 +45,7 @@ Specify a fresh test split by study and time. Compare 100 summary matches with a
 
 An extra review is worthwhile only if the expected decision improvement covers the cost and delay.
 
-Reserve a blinded set of sources. Compare a fixed checklist, a single reader, a cheaper first pass with escalation, and a full review. Include search and verification costs.
+The retrospective replay missed nine confident errors when it escalated only abstentions. Reserve new source families and independent wording. Include a blinded audit of answered claims and measure lookup and verification time. [Continue here](../research/agent-language/escalation.md)
 
 **Test**  Compare source-backed decisions at equal cost, net value at equal accuracy, and calibration of predicted gains. Have an independent reviewer score unsupported conclusions and unanswered questions.
 
@@ -57,7 +57,7 @@ Reserve a blinded set of sources. Compare a fixed checklist, a single reader, a 
 
 Evidence for a change in surveillance policy needs a comparable starting point and outcomes that matter to patients.
 
-Draft a review rubric covering eligibility, decision point, outcomes, follow-up, false alarms, harms and patients who never test positive. Apply it to the candidate reports.
+The rubric, first screen and two blank forms are ready. Have two independent readers classify the 51 reports and three design examples. Reconcile any candidate for a direct comparison against the source. [Continue here](../research/early-warning/policy.md)
 
 **Test**  A second reader should identify the same policy comparison and distinguish a prognostic association from a treatment effect. If no study qualifies, specify the missing evidence.
 

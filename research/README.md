@@ -4,6 +4,12 @@
 
 To see the work blocking the main question, run `python3 frontier init` followed by `python3 frontier next --goal lab.challenge`. Read the [working guide](../AGENTS.md) before starting a new test.
 
+## What needs an independent check?
+
+- **Does acting on an earlier warning help?** The [first review](early-warning/policy.md) classified 51 papers. Two independent readers can now use the [same rubric](early-warning/policy-form.md) to look for a direct comparison. Keep earlier detection and better outcomes separate.
+- **Which answers need a second reader?** In a [replay of 480 generated statements](agent-language/escalation.md), a simpler first reader made nine errors that survived a review of every abstention. Test a sample of confident decisions on fresh, independently worded statements.
+- **Which paper should be read next?** [Two review models](question-search/review.md) show how missing grades could change the search comparison. The [reader guide](question-search/reader-guide.md) covers the nine items needed for the first independent test.
+
 ## Evidence from held-out comparisons
 
 | Decision | What happened | Replay with saved inputs |

@@ -21,6 +21,8 @@ python3 frontier --json show links.audit
 
 A new finding closes an untouched, ready question. If you have already worked on it or a prerequisite is still open, the finding appears as a supporting note. Local answers, claims and decisions to reopen stay in force. Repeating the same import leaves history alone. A resolution citing the same reference already counts as recorded.
 
+[Work in progress](progress.json) gives updated instructions for questions that still need evidence. `next` and `show` display the new step and source for a ready question only when its original public definition matches. `show` keeps the original step visible. The JSON fields `original_step` and `progress_ref` identify these updates. Displaying them changes no rows. A private question with the same ID keeps its own instructions.
+
 `next` shows open, unclaimed questions whose prerequisites have been answered. It sorts by editorial priority from 5 down to 1, then estimated time and ID. The minutes cover the next step only. This order is a judgment call. [Estimating the value of a question](../research/value-of-information/) requires a model of actions, evidence and cost.
 
 | Filter | Typical work |

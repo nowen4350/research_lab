@@ -100,12 +100,10 @@ def link(db, key, other, kind, author):
     log(db, key, author, kind, other)
 
 
-def catalog(root=HERE):
-    """Keep later results separate from the immutable definitions used by old notebooks."""
-    entries = json.loads((root / "agenda.json").read_bytes())
-    findings = json.loads((root / "findings.json").read_bytes())
+def read_updates(path):
+    findings = json.loads(path.read_bytes())
     if not isinstance(findings, list):
-        raise ValueError("Expected a list of findings")
+        raise ValueError(f"Expected a list in {path.name}")
     results = {}
     for row in findings:
         if (
@@ -114,9 +112,36 @@ def catalog(root=HERE):
             or not all(isinstance(v, str) and v.strip() for v in row.values())
             or row["id"] in results
         ):
-            raise ValueError("Expected a distinct question, answer and source per finding")
+            raise ValueError(f"Expected a distinct question, text and source in {path.name}")
         results[row["id"]] = row
-    return entries, results
+    return results
+
+
+def catalog(root=HERE):
+    """Keep later results separate from the immutable definitions used by old notebooks."""
+    entries = json.loads((root / "agenda.json").read_bytes())
+    return entries, read_updates(root / "findings.json")
+
+
+def fingerprint(entry):
+    return hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest()
+
+
+def present(rows, root=HERE):
+    """Display current steps only for matching, ready questions. Never change a notebook."""
+    progress = read_updates(root / "progress.json")
+    entries, results = catalog(root)
+    open_entries = {e["id"]: e for e in entries if "answer" not in e and e["id"] not in results}
+    if not progress.keys() <= open_entries.keys():
+        raise ValueError("Progress needs an open published question")
+    for row in rows:
+        code = row.pop("seed_hash")
+        key = row["id"]
+        if row["status"] == "ready" and key in progress and code == fingerprint(open_entries[key]):
+            row["original_step"] = row["next_step"]
+            row["next_step"] = progress[key]["body"]
+            row["progress_ref"] = progress[key]["ref"]
+    return rows
 
 
 def apply_findings(db, entries, results):
@@ -158,7 +183,7 @@ def seed(db, entries, results=None):
     with writing(db):
         for entry in entries:
             key = entry["id"]
-            code = hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest()
+            code = fingerprint(entry)
             existing = db.execute("SELECT seed_hash FROM questions WHERE id=?", (key,)).fetchone()
             if existing:
                 if existing[0] != code:
@@ -193,7 +218,7 @@ def queue(db, *, ready=True, kind=None, track=None, minutes=None, limit=None, go
     if goal is not None:
         item(db, goal)
     query = """
-        SELECT id, status, kind, priority, minutes, track, question, next_step
+        SELECT id, status, kind, priority, minutes, track, question, next_step, seed_hash
         FROM frontier WHERE (? IS NULL OR status=?)
         AND (? IS NULL OR kind=?) AND (? IS NULL OR track=?)
         AND (? IS NULL OR minutes<=?)
@@ -202,12 +227,11 @@ def queue(db, *, ready=True, kind=None, track=None, minutes=None, limit=None, go
     """
     state = "ready" if ready else None
     args = (state, state, kind, kind, track, track, minutes, minutes, goal, goal, goal, limit or -1)
-    return [dict(row) for row in db.execute(query, args)]
+    return present([dict(row) for row in db.execute(query, args)])
 
 
 def brief(db, key):
-    row = item(db, key)
-    row.pop("seed_hash")
+    (row,) = present([item(db, key)])
     if row["status"] != "claimed":
         row["holder"] = row["expires"] = None
     row["links"] = [

@@ -432,3 +432,38 @@ def test_public_agenda_and_reading_copy(tmp_path):
         assert text == (book.HERE / "questions.md").read_text()
         assert text.count('<a id="') == len(entries)
         assert book.brief(db, "cca.policy")["history"][-1]["body"] == "private working note"
+
+
+def test_current_step_keeps_definitions_and_private_questions_separate(tmp_path):
+    entries, results = book.catalog()
+    key = "cca.policy"
+    with book.connect(tmp_path / "public.sqlite3", create=True) as db:
+        book.seed(db, entries, results)
+        original = book.item(db, key)
+        brief = book.brief(db, key)
+        next_steps = {row["id"]: row for row in book.queue(db, goal="lab.challenge")}
+        assert {"agents.cost", key} <= next_steps.keys()
+        assert next_steps[key]["next_step"] == brief["next_step"] != original["next_step"]
+        assert next_steps[key]["original_step"] == original["next_step"]
+        assert brief["progress_ref"] == "repo:research/early-warning/policy.md"
+        assert all("seed_hash" not in row for row in [brief, *next_steps.values()])
+        assert book.item(db, key) == original
+        book.transition(db, key, "claim", "reviewer")
+        assert "progress_ref" not in book.brief(db, key)
+        book.transition(db, key, "resolve", "reviewer", "Private result", "pmid:1")
+        assert book.brief(db, key)["next_step"] == original["next_step"]
+    with book.connect(tmp_path / "private.sqlite3", create=True) as db:
+        book.add(db, question(key), "private")
+        book.seed(db, [question("agents.cost")])
+        for row in book.queue(db):
+            assert row["next_step"] == "Count the examples."
+            assert "progress_ref" not in row
+
+
+def test_public_progress_rejects_duplicates_and_completed_questions(tmp_path):
+    (tmp_path / "agenda.json").write_text(json.dumps([question("work")]))
+    (tmp_path / "findings.json").write_text(json.dumps([finding("work")]))
+    for updates in [[finding("work")], [finding("other")], [finding("work")] * 2]:
+        (tmp_path / "progress.json").write_text(json.dumps(updates))
+        with pytest.raises(ValueError):
+            book.present([], tmp_path)

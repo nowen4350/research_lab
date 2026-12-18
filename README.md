@@ -4,6 +4,8 @@
 
 [Study results and replay commands](research/) · [Search local papers](papers/) · [Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
 
+**Where to start.** [Which review could change a conclusion?](research/question-search/transfer-review.md) uses the overlap between two reading lists to plan 27 missing judgments. [Which measurement could change a decision?](research/micromachines/fork.md) tries the same idea with two simulated cameras. Both studies can be checked from Git alone. [Independent checks still needed](research/#what-needs-an-independent-check) include a comparison of surveillance policies and an audit of confident errors.
+
 For new investigations, follow the [working guide](AGENTS.md). Git holds protocols, tools and reviewed findings. Large collections and private research inputs stay in local storage.
 
 Start literature discovery in the [local paper browser and command line](papers/). Check the snapshot and open the source record before relying on a hit. Use live sources to fill a coverage gap, verify current or consequential claims, or follow an explicit request for web research.

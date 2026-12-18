@@ -56,6 +56,7 @@ verify-agents run=".local/agent-language/study" cohort=".local/evidence-frontier
 # Verify the original controlled sentences and report the later wording change separately.
 verify-cohorts run=".local/agent-language/cohorts":
     python3 research/agent-language/cohort_scores.py {{quote(run)}} --check
+    python3 research/agent-language/escalation.py {{quote(run)}} --check
 
 # Confirm the saved trial population and arm screen without requesting registry data.
 verify-trials cache=".local/early-warning/registry.json":

@@ -41,6 +41,8 @@ python3 research/agent-language cohort \
 
 Rechecking **the same items** changed 40 decisions and recovered all 40. The original score remains in the results. This is a repair check. To measure generalization, ask independent readers for new phrasings on other sources, hold out related reports together and freeze the checker again. In particular, test whether the intended meaning of a negation survives the conversion.
 
+**Which decisions deserve a second look?** The [routing replay](escalation.md) separates a wording failure from a confident error in the arithmetic. Reviewing every abstention leaves all nine errors made by the totals rule in place.
+
 ## Replay
 
 Run `just verify-cohorts` with the private `baseline.json.gz` and `predictions.json` installed. It checks the original source, parser, reader, generator and decisions against the committed hashes before computing either score. The [small synthetic tests](test_cohort_scores.py) need no private files.

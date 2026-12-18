@@ -74,7 +74,10 @@ def render():
             if result := e.get("answer") or results.get(key):
                 lines.append(result["body"] + " " + citation(result["ref"], "Read the check"))
             else:
-                lines.extend([e["reason"], "", e["next_step"], "", "**Test**  " + e["test"]])
+                step = row["next_step"]
+                if "progress_ref" in row:
+                    step += " " + citation(row["progress_ref"], "Continue here")
+                lines.extend([e["reason"], "", step, "", "**Test**  " + e["test"]])
             lines.append("")
             info = [f"`{key}`"]
             if state != "resolved":

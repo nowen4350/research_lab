@@ -202,6 +202,8 @@ def print_result(data):
             print(row["question"])
             if row["status"] == "ready":
                 print(f"  {row['next_step']}")
+                if "progress_ref" in row:
+                    print(" ", row["progress_ref"])
             print()
         if not data:
             print("No questions match these filters.")
@@ -235,7 +237,11 @@ def print_result(data):
             print("Claimed by", data["holder"])
         print(data["question"], "\n" + data["reason"])
         heading = "Original step" if data["status"] == "resolved" else "Next step"
-        print(f"\n{heading}\n" + data["next_step"] + "\n\nCheck\n" + data["test"])
+        print(f"\n{heading}\n" + data["next_step"])
+        if "progress_ref" in data:
+            print(" ", data["progress_ref"])
+            print("\nOriginal step\n" + data["original_step"])
+        print("\nCheck\n" + data["test"])
         for link in data["links"]:
             print(f"  {link['kind']}  {link['id']} ({link['status']})")
         for note in data["history"]:
