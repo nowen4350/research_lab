@@ -190,7 +190,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (15)
+## Checks with results (16)
 
 <a id="search-stopping"></a>
 
@@ -311,3 +311,11 @@ A wider search found earlier links for 66 of 352 selected pairs. The other 286 r
 A three-paper citation chain connects navigation, detachable delivery and stenting. A separate 2026 study tracked robots in a goat's bile duct and compared the path with X-rays. The selected studies do not establish a patient benefit. [Read the check](../research/micromachines/README.md)
 
 `machines.navigation` · [pmid:42777073](https://pubmed.ncbi.nlm.nih.gov/42777073) · [pmid:41124263](https://pubmed.ncbi.nlm.nih.gov/41124263)
+
+<a id="stats-citations"></a>
+
+### How much does a 100-citation cutoff remove from an abstract review queue?
+
+The parser flagged 1,492 of 115,547 checkable papers. Requiring 100 citing PMIDs retained only 25 flags at the paper level. The two groups also differed in how often the parser found a pair. These are review candidates, with no adjudicated error rate. [Read the check](../research/statistical-checks/README.md)
+
+`stats.citations` · [research/statistical-checks/results.json](../research/statistical-checks/results.json)

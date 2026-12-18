@@ -1,0 +1,92 @@
+{
+  "snapshot": "full-pubmed26n1767-e21942ab6af869c6",
+  "screen_input_sha256": "1e6a12efe52f272eba43a6b6e17e28e1b8e89f6c342f87f91c855be29c4e9443",
+  "interval_counts": [
+    {
+      "cohort": "all screened",
+      "screened": 160136,
+      "with_pair": 115547,
+      "pairs": 278022,
+      "paired_p": 88236,
+      "flags": 1674,
+      "flagged_papers": 1492,
+      "outside_ci": 979,
+      "reversed_ci": 268,
+      "check_p": 427
+    },
+    {
+      "cohort": "100+ citing PMIDs",
+      "screened": 6132,
+      "with_pair": 3954,
+      "pairs": 10071,
+      "paired_p": 2500,
+      "flags": 28,
+      "flagged_papers": 25,
+      "outside_ci": 17,
+      "reversed_ci": 2,
+      "check_p": 9
+    }
+  ],
+  "flags_by_citations": [
+    {
+      "citations": "0",
+      "screened": 3564,
+      "checkable": 2542,
+      "testable_p": 1099,
+      "flagged": 61,
+      "pct": 2.4,
+      "interval_flags": 45,
+      "p_flags": 16
+    },
+    {
+      "citations": "1-9",
+      "screened": 56212,
+      "checkable": 41324,
+      "testable_p": 16764,
+      "flagged": 642,
+      "pct": 1.55,
+      "interval_flags": 498,
+      "p_flags": 149
+    },
+    {
+      "citations": "10-49",
+      "screened": 81380,
+      "checkable": 58702,
+      "testable_p": 20190,
+      "flagged": 691,
+      "pct": 1.18,
+      "interval_flags": 515,
+      "p_flags": 186
+    },
+    {
+      "citations": "50-99",
+      "screened": 12848,
+      "checkable": 9025,
+      "testable_p": 2591,
+      "flagged": 73,
+      "pct": 0.81,
+      "interval_flags": 61,
+      "p_flags": 12
+    },
+    {
+      "citations": "100+",
+      "screened": 6132,
+      "checkable": 3954,
+      "testable_p": 1151,
+      "flagged": 25,
+      "pct": 0.63,
+      "interval_flags": 18,
+      "p_flags": 7
+    }
+  ],
+  "flags_standardized": [
+    {
+      "shared_strata": 42,
+      "high_papers": 3954,
+      "lower_papers": 111593,
+      "high_pct": 0.632,
+      "lower_reweighted_pct": 1.179,
+      "lower_observed_pct": 1.315
+    }
+  ]
+}

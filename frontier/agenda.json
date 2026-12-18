@@ -822,5 +822,31 @@
       "body": "All 11 selected papers name GBD 2021. Of their 55 pairs, 23 had a direct citation or both cited the specified reference. The other 32 had neither clue recorded. Shared data can inform distinct analyses.",
       "ref": "repo:research/cholangiocarcinoma/shared-data.md"
     }
+  },
+  {
+    "id": "stats.citations",
+    "track": "evidence",
+    "kind": "check",
+    "priority": 3,
+    "minutes": 10,
+    "question": "How much does a 100-citation cutoff remove from an abstract review queue?",
+    "reason": "A citation limit can hide changes in both the opportunity to spot a pattern and the number of reports carrying it.",
+    "next_step": "Count publications, parsed estimate and interval pairs, adjacent p-values and flags separately. Reweight the comparison using strata that both citation groups share.",
+    "test": "Tie each denominator to the same snapshot and check every cached extraction against a fresh calculation. Leave claims about actual errors to a separate audit.",
+    "related": [
+      "search.question",
+      "replication.value"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/statistical-checks/results.json",
+        "body": "Seven aggregate tables across the two PubMed studies reconcile on the same input snapshot."
+      }
+    ],
+    "answer": {
+      "body": "The parser flagged 1,492 of 115,547 checkable papers. Requiring 100 citing PMIDs retained only 25 flags at the paper level. The two groups also differed in how often the parser found a pair. These are review candidates, with no adjudicated error rate.",
+      "ref": "repo:research/statistical-checks/README.md"
+    }
   }
 ]

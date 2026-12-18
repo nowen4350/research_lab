@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
+import summary_tables as tables
 from warehouse import demo, literature, native, snapshot, storage
 
 LAB = Path(__file__).resolve().parents[3]
@@ -59,6 +60,38 @@ def test_research_sql(root, folder, scope):
             (2015, 2019, "broader", 1, 1, 1, 0, 0),
             (2015, 2019, "direct", 1, 1, 1, 0, 0),
         ]
+
+
+def test_summary_tables_check_both_read_only_databases(root):
+    files = [native.path(root, scope) for scope in ("full", literature.TOPIC)]
+    before = [(f.stat().st_size, f.stat().st_mtime_ns) for f in files]
+    scripts = tables.queries()
+    # The demo's last abstract is from 2018. It cannot replay a 2025 analysis.
+    with pytest.raises(ValueError, match="scope_sensitivity"):
+        tables.collect(root, scripts)
+    scripts[tables.CCA]["scope_sensitivity"] = "SELECT count(*) AS n FROM articles WHERE year=2025"
+    data = tables.collect(root, scripts, reparse=True)
+    assert data[tables.CCA]["scope_sensitivity"] == [{"n": 0}]
+    assert data[tables.CHECKS]["interval_counts"][0]["pairs"] == 2
+    assert data[tables.CCA]["cca_methods"][0]["abstracts"] == 1
+    with pytest.raises(ValueError, match="Snapshot"):
+        tables.verify(data)
+    scripts[tables.CCA]["timeline"] = "SELECT 1 WHERE FALSE"
+    with pytest.raises(ValueError, match="row count"):
+        tables.collect(root, scripts)
+    assert before == [(f.stat().st_size, f.stat().st_mtime_ns) for f in files]
+
+
+def test_reparse_checks_duplicates_and_digest_checks_denominators(root):
+    with native.open_local(root, "full") as db:
+        assert tables.check_parser(db) == 2
+        digest = tables.screen_digest(db)
+        db.execute("CREATE TEMP TABLE reported_intervals AS SELECT * FROM main.reported_intervals")
+        db.execute("DELETE FROM reported_intervals WHERE pmid=1")
+        db.execute("INSERT INTO reported_intervals SELECT * FROM reported_intervals")
+        assert tables.screen_digest(db) != digest
+        with pytest.raises(ValueError, match="1 missing and 1 extra"):
+            tables.check_parser(db)
 
 
 def test_query_wrapper_runs_from_a_different_directory(root):

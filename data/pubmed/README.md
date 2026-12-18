@@ -46,6 +46,8 @@ For a full import, choose a fresh root on a volume with enough space and omit `-
 (cd data/pubmed && uv run --locked python -m warehouse.literature "$PUBMED_ROOT")
 ```
 
+**Check the published counts.** With both full native databases installed, run `uv run --locked python data/pubmed/summary_tables.py "$PUBMED_ROOT" --check`. The [seven tables](summary_tables.py) cover the [topic study](../../research/cholangiocarcinoma/) and [statistical screen](../../research/statistical-checks/). The check opens the two files read-only, requires the same snapshot, then compares 37 aggregate rows with the reference. It includes a digest of the paper-level inputs to the screen counts so two different cohorts cannot pass merely by having the same totals. Add `--reparse` to extract the intervals again and compare every pair, including duplicates. Omit `--check` to inspect aggregate JSON for another complete snapshot. The small demo and five-file sample cannot reproduce these populations.
+
 The launcher reads the native file by default, without external access or disk spill. Use `--parquet` to query the retained files through the manifest, `--cca` for the topic database, and `--memory-gib N` to set a query's DuckDB memory limit. The default is 12 GiB per connection. Arrow and Python need additional memory. The launcher accepts SQL as one argument or on standard input. Use only trusted SQL and trusted local files.
 
 ## Data flow

@@ -2,9 +2,25 @@
 
 An estimate outside its printed confidence interval is a useful place to start reading. A different comparison, transcription error, rounding convention, or correction can change how to interpret the passage. The screen makes a review queue. A match alone cannot establish an error.
 
+## Does a citation cutoff change the queue?
+
+Yes. On [the reference run](results.json) **25 of 1,492** papers with a signal had 100 or more distinct citing PMIDs. Restricting review to those 25 would set aside the other 1,467. The label is automatic. We have no independent verdicts on error rates.
+
+| Citing records | Screened papers | With a parseable pair | With a signal | Papers flagged per 100 checkable¹ |
+| --- | ---: | ---: | ---: | ---: |
+| Below 100 | 154,004 | 111,593 | 1,467 | 1.315 |
+| At least 100 | 6,132 | 3,954 | 25 | 0.632 |
+| All | 160,136 | 115,547 | 1,492 | 1.291 |
+
+¹ Each paper counts once, even if several pairs trigger checks. The parser found 278,022 estimate–interval pairs. Of these, 88,236 had an adjacent p-value. The 1,674 pair-level flags comprise 979 outside the interval, 268 with reversed limits and 427 p-value checks.
+
+**Different coverage matters.** The parser found a pair in 64.5% of the more cited papers versus 72.5% of the others. Among papers with a pair, [reweighting](flags_standardized.sql) the less cited group to match the 42 shared strata of the more cited group lowered its rate from 1.315% to 1.179%. Strata combine five-year publication periods, one, two or at least three extracted pairs, and presence of an adjacent p-value.
+
+This describes retrieval on PubMed `full-pubmed26n1767-e21942ab6af869c6`. It cannot tell us whether more cited papers have fewer statistical errors. A follow-up audit should sample papers both with and without signals, including those without a parseable pair. Reviewers would need the full contrast, interval definition, test and any correction. Keep unresolved cases separate.
+
 ## Run the queries
 
-Follow the [PubMed guide](../../data/pubmed/) to prepare a native database and set `PUBMED_ROOT`. From the repository root, use the demo or a full snapshot.
+With the reference databases installed, run `uv run --locked python data/pubmed/summary_tables.py "$PUBMED_ROOT" --check`. Add `--reparse` to compare every saved pair with a fresh extraction. For other inputs, follow the [PubMed guide](../../data/pubmed/) to prepare a native database and set `PUBMED_ROOT`. From the repository root, use the demo or a full snapshot.
 
 ```bash
 data/pubmed/sql < research/statistical-checks/interval_counts.sql

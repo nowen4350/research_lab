@@ -1,14 +1,75 @@
 import hashlib
+import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+import summary_tables as tables
 from warehouse import literature, native
 from warehouse.snapshot import connect
 
 RESEARCH = Path(__file__).resolve().parents[3] / "research"
+
+
+def test_published_counts_reconcile_across_studies():
+    data = tables.reference()
+    assert "7 tables and 37 rows" in tables.verify(data)
+    cca, checks = data[tables.CCA], data[tables.CHECKS]
+    assert cca["snapshot"] == checks["snapshot"]
+    assert cca["topic_recipe_sha256"] == hashlib.sha256(literature.RECIPE.read_bytes()).hexdigest()
+    timeline = cca["timeline"]
+    direct = cca["cca_methods"][0]
+    for name in ("abstracts", "ci_or_p", "bayesian_terms", "both"):
+        assert direct[name] == sum(row[name] for row in timeline if row["scope"] == "direct")
+    assert direct["abstracts"] == cca["method_counts"][3]["abstracts"]
+    for row in cca["method_counts"]:
+        assert (
+            row["abstracts"]
+            == row["ci_or_p"] + row["bayesian_terms"] - row["both"] + row["neither"]
+        )
+    for row in cca["scope_sensitivity"]:
+        assert row["apc_terms"] + row["other_abstracts"] == row["abstracts"]
+        assert row["both"] + row["other_bayesian_terms"] == row["bayesian_terms"]
+    selected = sum(r["both"] for r in cca["scope_sensitivity"] if r["period"] == "2025")
+    graph = json.loads((RESEARCH.parent / "frontier/graphs/cca.source.json").read_bytes())
+    assert selected == sum(e["relation"] == "uses_data" for e in graph["links"]) == 11
+    total, high = checks["interval_counts"]
+    assert total["screened"] == cca["method_counts"][2]["abstracts"]
+    bins = checks["flags_by_citations"]
+    assert sum(row["checkable"] for row in bins) == total["with_pair"]
+    assert sum(row["flagged"] for row in bins) == total["flagged_papers"]
+    assert high["flagged_papers"] == bins[-1]["flagged"]
+    (shared,) = checks["flags_standardized"]
+    assert shared["high_papers"] == high["with_pair"]
+    assert shared["high_papers"] + shared["lower_papers"] == total["with_pair"]
+    for row in (total, high):
+        assert row["flags"] == row["outside_ci"] + row["reversed_ci"] + row["check_p"]
+
+
+def test_age_period_cohort_language_is_a_filter_not_a_data_link():
+    with connect(None) as db:
+        db.execute("""
+            CREATE TABLE articles AS SELECT * FROM (VALUES
+                (1, 2025, 'direct', 'Age–period–cohort', 'Bayesian model', true, false),
+                (2, 2025, 'broader', 'A study', 'BAPC, credible interval', false, true),
+                (3, 2025, 'direct', 'A study', 'Cohort', true, false),
+                (4, 2026, 'direct', 'BAPC', 'Bayesian model', true, false),
+                (5, 2025, 'direct', 'BAPC', NULL, true, false),
+                (6, 2025, 'direct', 'BAPC', 'A study', false, false),
+                (7, 2025, 'direct', 'Other', 'noBAPC', true, false)
+            ) AS t(pmid,year,scope,title,abstract,bayes,posterior_term)
+        """)
+        folder = RESEARCH / "cholangiocarcinoma"
+        assert db.sql((folder / "source_reports.sql").read_text()).fetchall() == [
+            (1, "direct"),
+            (2, "broader"),
+        ]
+        assert db.sql((folder / "scope_sensitivity.sql").read_text()).fetchall() == [
+            ("2025", "broader", 1, 1, 1, 1, 0, 0),
+            ("2025", "direct", 4, 3, 2, 1, 2, 2),
+        ]
 
 
 @pytest.fixture
