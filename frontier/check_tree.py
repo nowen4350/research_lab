@@ -18,6 +18,21 @@ def audit(root):
     if ignored:
         names = "\n".join(f"  {path.decode(errors='replace')!r}" for path in ignored)
         raise ValueError(f"Review {len(ignored)} ignored paths in the Git index\n{names}")
+    removed_or_changed = subprocess.check_output(
+        [
+            "git",
+            "diff",
+            "--cached",
+            "--no-renames",
+            "--name-only",
+            "--diff-filter=MDT",
+            "--",
+            "releases/*.json",
+        ],
+        cwd=root,
+    )
+    if removed_or_changed:
+        raise ValueError("Keep published releases intact. Add a new version instead.")
     return len(indexed)
 
 

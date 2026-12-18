@@ -46,3 +46,27 @@ def test_index_gate(tmp_path):
         audit(tmp_path)
     for path in private:
         assert path in str(result.value)
+
+
+def test_release_files_are_append_only(tmp_path):
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True)
+
+    git("init", "-q")
+    folder = tmp_path / "releases"
+    folder.mkdir()
+    old = folder / "lab-v1.json"
+    old.write_text("pin")
+    git("add", ".")
+    git("-c", "user.name=Lab", "-c", "user.email=test@example.org", "commit", "-qm", "first")
+    (folder / "lab-v2.json").write_text("new")
+    git("add", ".")
+    assert audit(tmp_path) == 2
+    old.write_text("changed")
+    git("add", ".")
+    with pytest.raises(ValueError, match="new version"):
+        audit(tmp_path)
+    old.unlink()
+    git("add", "-u")
+    with pytest.raises(ValueError, match="new version"):
+        audit(tmp_path)

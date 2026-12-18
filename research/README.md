@@ -41,6 +41,8 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 ## Reuse and extend
 
+Run `just replay lab-v1` for the first [frozen release](../releases/). Use `just replay lab-v1 reads` to check a single saved study or `just replay lab-v1 saved` for all nine. The commands below use the current checkout.
+
 - `just verify-public` checks the public notebook, coverage of the graphs, tracker decisions, count arithmetic, schedules and review planning with only Python's standard library.
 - `just qa` checks the public code and small examples without research data. `just docs` checks local links and the study index. `just --list` gives the available commands.
 - `just verify-saved` runs nine checks for clinical search, replication, transit, trials, surveillance papers, agent searches, cohort claims, evidence and second reads at their default private paths. Each study's guide explains its inputs. These replays issue no provider requests. The larger [warehouse](../data/pubmed/) and [proof tools](early-warning/#reproduce-the-checks) have their own commands.

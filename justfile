@@ -16,6 +16,10 @@ audit:
 docs:
     @uv run --locked python frontier/check_docs.py
 
+# Replay a published Git tree with its original SQL, helpers and pinned inputs.
+replay version check="public" external="":
+    @python3 research/release.py replay {{quote(version)}} {{quote(check)}} {{quote(external)}}
+
 # With the local paper library installed, verify graph IDs and recorded citation directions.
 verify-citations:
     uv run --locked python frontier/check_papers.py

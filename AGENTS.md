@@ -9,6 +9,8 @@ Keep the research reproducible from Git. Keep the underlying collections private
 - Put each investigation in `research/<topic>/`. Link it from [research](research/README.md). Reuse a nearby script or add a small command with a test. Keep shared ingestion recipes in [data](data/README.md), reusable reasoning in [concepts](concepts/README.md), and notebook operations in [frontier](frontier/README.md).
 - Prefer compact Markdown and JSON. Build screens only on request.
 - Give each study one entry point in its README. Document the fastest check that uses existing files before the commands for a full rebuild. Keep live downloads opt-in for replay. Promote a tool to a shared directory when another study needs it.
+- Keep study definitions, SQL and scoring with the study. Share loaders and stable data contracts. Version changed inputs and recipes side by side. Key caches by source and recipe, never by a mutable “latest” path alone.
+- Preserve [named releases](releases/). For a changed shared dependency or published result, replay the affected prior check from its pinned tree and test the current one. Pin new results to a tested commit and input digests. Add a release for a correction and explain the change. Never rewrite an old release or replace the inputs it needs.
 - Put the replay command and input requirement in the [study index](research/README.md). Run `just docs` after moving pages. It checks local links, headings and the index against published paths. Use `python3 frontier next --goal ID` for work that advances a particular dependency chain.
 
 ## Record what changed

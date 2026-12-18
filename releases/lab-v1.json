@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "agents": [
+      "agent-language/study",
+      "evidence-frontier/cohort.jsonl.gz"
+    ],
+    "cohorts": [
+      "agent-language/cohorts"
+    ],
+    "evidence": [
+      "evidence-frontier"
+    ],
+    "motion": [],
+    "numbers": [],
+    "policy": [
+      "early-warning",
+      "evidence-frontier/registry"
+    ],
+    "public": [],
+    "reads": [
+      "second-read"
+    ],
+    "replication": [
+      "replication"
+    ],
+    "saved": [
+      "agent-language",
+      "early-warning",
+      "evidence-frontier",
+      "question-search",
+      "replication",
+      "second-read",
+      "transit"
+    ],
+    "search": [
+      "question-search"
+    ],
+    "transit": [
+      "transit"
+    ],
+    "trials": [
+      "early-warning/registry.json"
+    ],
+    "warehouse": "external"
+  },
+  "commit": "36897e6fce73793ec3ad878ba46cf1b5f8f0b726",
+  "files": {
+    "agent-language/cohorts/baseline.json.gz": "6b8c4c54a12ccfa238a219867077cf39319f9259b618fbbeabf68a149d560ee8",
+    "agent-language/cohorts/predictions.json": "6692d2ec0a81ebc7e866ca56882c2fb151af15e831dc0450133b5593bbded5a1",
+    "agent-language/study/crossref-2015.json": "5c8991143943eb1aaacf2c363e863433f678c3aeced8e7b534a226b12a1d4600",
+    "agent-language/study/crossref.json": "35506ab505093cfec965c933394317e9c904375f2679bde49550e4bf9ae6f241",
+    "agent-language/study/forecasts.json": "2babdce9623b1883ee11949e4c5b20abd1b81ac69564f8d4f25975a776497aa1",
+    "agent-language/study/questions-2015.json": "94233991b1ab766f698d1c320ad92e05209c8d43710be2063cf0e4c2f4b4bef1",
+    "agent-language/study/results.json": "858b3f8f49bd5a1c90880f681a3ea33aac18148dec9a41839a30432d1cf7f860",
+    "agent-language/study/scope-pairs.json": "f3d38dabeec7bab539a25f46bce1f72fb32babf1dc9b7b28017be1bcb0fc9697",
+    "agent-language/study/scope.json": "4d1a5edf0da7ad507a4fcd91da29802ebff97357ea1bcbc951c34762471779c4",
+    "agent-language/study/witnesses.json": "da4fb43c47ec9d2d2617c571d172c3ea2483c4ae204d08e78e2f673867143dca",
+    "early-warning/policy/policy-input.json": "2ad7f1792f7a5055311e9e1afd39532ebc491cc20f5d989888fa3e884303e1f1",
+    "early-warning/policy/registry.jsonl.gz": "2155f3fae6a81170e7000b2527e195418f6541580909b333574e03ff8efa3a5f",
+    "early-warning/registry.json": "26c22e2dce950e42751952911ea74ae710f0aa807891f9da39b41fa9bc5842b8",
+    "evidence-frontier/cohort.jsonl.gz": "8d245db1d0f02a713e1dae73173bae091e34d160d6e1570e54f80e72d3bac508",
+    "evidence-frontier/ei/sources.jsonl.gz": "f08db234f49df822c5d1a4232b07f2e5951b00e447c42966ae9eac5364fc548a",
+    "evidence-frontier/ei/v2.0.tar.gz": "6abe0d4ec0d331834981c0171c3c79d47515761867f82f1dc6066e43863a1586",
+    "evidence-frontier/neighbors.jsonl.gz": "d7a132bbefc2f07195e385d9cc6c132a5471bba6818a2ec489db9c05e2b7d2de",
+    "evidence-frontier/registry/mentions.json": "3deb362fe27b1fc775e51e2d8f3f76b94020824b7f73a245ed16b7fd44a7242f",
+    "evidence-frontier/registry/snapshot.json": "2fb4ae7603e17b2448894d4c19967900d9bca0ccc7b0960212488aab02fd651e",
+    "evidence-frontier/trec/judged.jsonl.gz": "c67347cc8024f7abf8475c9b8ded0b61f6b5bd8aed67315a43f4cd24b9f2657f",
+    "evidence-frontier/trec/qrels-final-abstracts.txt": "113ff0a2a17c69b11cc4f1abb4b50354f9e9f4cc978523018e1912adb3ff850b",
+    "evidence-frontier/trec/qrels-treceval-abstracts-2018-v2.txt": "e5db00c0f1d9f973a8933b2c841ee740dd437d66e38592631e00931ec8da8a8e",
+    "evidence-frontier/trec/qrels-treceval-abstracts.2019.txt": "5c563bc20eb6e7e3941a799fd2a8a47e9058ae8bb7acbe510609ede4e8331412",
+    "evidence-frontier/trec/topics2017.xml": "a232b78b297525609b60436ff6453c517baf4d50f1a45099aeb66d1e17d1d109",
+    "evidence-frontier/trec/topics2018.xml": "0990b834f25d9667570c3d622bebd70b82f71f5928065aa13f9535e0cf5fe51c",
+    "evidence-frontier/trec/topics2019.xml": "6478a0e1798f944997df36e62e57ea4e98fc2a0e018e9892bfeaa98f4d4280b9",
+    "question-search/grades/qrels-treceval-2014.txt": "db0c9919b33d4dc28dc03a3735b4b1960773617efdb64d33359a2a6347a232ce",
+    "question-search/grades/qrels-treceval-2015.txt": "e632fd009deb30a67f34a7bab86fcee7e5911fe29058c8ff80dc3bfc98f26a27",
+    "question-search/grades/qrels-treceval-2016.txt": "285fcf088b81ea3ad926b054d92aaddf24b148287f9f574c8edccbf21b5ed3ac",
+    "question-search/inputs/docnos-2014.txt": "e0856c403fcf1e222aa61a08700552d22eca3a3efacc27ddd4cf03ebc6a60970",
+    "question-search/inputs/topics-2014.xml": "8fa33d3a258da436c05d6009fc5713cc56038cc488535e52eccd6c19a11fc9e9",
+    "question-search/inputs/topics-2015-A.xml": "511f8992b7b2676a14a14cf556b2995a1084004691f2e7c031151d3eeac4e59c",
+    "question-search/inputs/topics-2015-B.xml": "7bc4bbe801f9d1ada3574aa7be5a8b0ccd20594a957f6feda38f378e93ff67ee",
+    "question-search/inputs/topics-2016-summaries.xml": "c097f5710a9a2d4d2d91b6ddf99144610d774757df9bfe51ebb42c10a12033dc",
+    "question-search/predictions.json": "f1f02459b2a27ee22e65e1901ad6fcf2809b777ac77eb033972c12ee405b8ef1",
+    "question-search/transfer/predictions.json": "372d770e81c740f9f843d96a528aee6c52ec4dd9b299415fd31fba501880859b",
+    "replication/packet.jsonl": "6a4e1f5a4f6b5f0adcb302ecd5b603ea5f8cfee4006b2cfe1fece5825dd73e0b",
+    "replication/pilot.jsonl": "a69d559b1737e41a4c07f701d5f8526bf9c4568a2ec2cbe87ac454752af23660",
+    "replication/predictions.json": "f5612fd61f3a85f8f04c88111ccbf135f30e932e99f83a7afb94c863b9ee4392",
+    "replication/test.jsonl": "e69e417c9137db3238ec669da62a1037503f4f03662b820fc6d2e7360c6af3eb",
+    "second-read/data_public.txt.gz": "dc510cb01da6d1eaf00f12d73d987867a6985381b5abe0446eeda4ed3e52f0a9",
+    "transit/arrivals.jsonl": "fe54efab66975ad479532f59659dd1fb35082ffadb7129427151553d398bf8a9",
+    "transit/counts.jsonl": "3e4eda0161784a32ad2d77ef0e8bda5394f7f3ee95dc6e0b1fd420f511f2a3c1",
+    "transit/departures.jsonl": "15b90b52da3c1b129a636b3f98d8a601efd49846aa01b64785fd33052f33ba83",
+    "transit/predictions.json": "4a3242417e9df23c458347c833a4a9be9db615f00fed2d7f45fb677a5280c801",
+    "transit/schedule.jsonl": "35f80810ff7ab5811e6e244d9d0558df40c994cb80ba87a999dcc33f7b6701d9",
+    "transit/seals.jsonl": "33ecfd25b5b7a8771ad50963f13fe09d964af9d060d967d446c79771129b77fb"
+  },
+  "format": 1
+}
