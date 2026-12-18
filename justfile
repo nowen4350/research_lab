@@ -1,10 +1,10 @@
 # Run the offline checks after installing the locked environment.
-qa: audit
+qa: audit _scratch
     uv sync --locked
     uv run --locked python frontier/check_docs.py
     uv run --locked ruff format --check data frontier papers research
     uv run --locked ruff check --no-cache data frontier papers research
-    uv run --locked python -m pytest -q
+    TMPDIR="${TMPDIR:-$PWD/.local/tmp}" uv run --locked python -m pytest -q -o tmp_path_retention_policy=failed
     bash -n data/pubmed/sql
     shellcheck data/pubmed/sql
 
@@ -74,6 +74,10 @@ logic:
 decisions:
     python3 research/value-of-information --trace
 
+# The warehouse checks available space even when the input is a tiny fixture.
+_scratch:
+    @mkdir -p .local/tmp
+
 # Exercise the PubMed pipeline with invented records in a temporary directory.
-pubmed:
-    cd data/pubmed && uv run --locked python -m warehouse.demo
+pubmed: _scratch
+    export TMPDIR="${TMPDIR:-$PWD/.local/tmp}" && cd data/pubmed && uv run --locked python -m warehouse.demo
