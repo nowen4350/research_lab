@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,23 +12,16 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from text_source import REVISION, fetch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import durable
+
 PREFIX = f"keep/arxiv/markdown/v1/{REVISION[:12]}/"
 INDEX = "locator.parquet"
 MANIFEST = "manifest.json"
 
 
 def preflight(store, prefix=PREFIX):
-    """Require the retention namespace and reject overlapping expiration rules."""
-    if not prefix.startswith("keep/") or not prefix.endswith("/"):
-        raise ValueError("Expected a folder under keep/")
-    config = store.client.get_bucket_lifecycle_configuration(Bucket=store.bucket)
-    for rule in config["Rules"]:
-        if rule.get("Status") != "Enabled" or "Expiration" not in rule:
-            continue
-        f = rule.get("Filter", {"Prefix": rule.get("Prefix", "")})
-        match = f.get("Prefix", f.get("And", {}).get("Prefix", ""))
-        if prefix.startswith(match) or match.startswith(prefix):
-            raise ValueError("An expiration rule overlaps the Markdown release")
+    durable.preflight(store, prefix)
 
 
 def inventory(store, parts):
@@ -51,15 +45,7 @@ def inventory(store, parts):
 
 
 def verify_head(h, size, sha, md5, *, revision=REVISION):
-    if (
-        h["ContentLength"] != size
-        or h["ETag"].strip('"') != md5
-        or h["Metadata"].get("sha256") != sha
-        or h["Metadata"].get("source-revision") != revision
-        or h.get("Expiration")
-        or h.get("ResponseMetadata", {}).get("HTTPHeaders", {}).get("x-amz-expiration")
-    ):
-        raise ValueError("Unexpected object content, source or expiration")
+    durable.verify_head(h, size, sha, md5, revision=revision)
 
 
 def put(store, name, buf, sha, md5, *, prefix=PREFIX, revision=REVISION):

@@ -97,6 +97,10 @@ verify-public: verify-motion verify-numbers
 verify-warehouse root:
     uv run --locked python data/pubmed/summary_tables.py {{quote(root)}} --check --reparse
 
+# Verify the 2016 grant cohort with the private funding cache and saved publication years.
+verify-grants root:
+    uv run --locked python research/grant-traces/grant_study.py {{quote(root)}} --check
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

@@ -39,4 +39,4 @@ For a new study, a small input specification can live in `.local/`. Each check s
 }
 ```
 
-3. Inspect the new manifest and the check results. Commit the new file under `releases/`. `just audit` rejects staged changes to or removal of an existing release. A correction gets a new version with a note explaining what changed.
+3. Inspect the new manifest and the check results. Commit the new file under `releases/`. `just audit` rejects staged changes to or removal of an existing release. It also protects versioned input and result files named `*-v1.json`, `*-v2.json` and so on under `data/` and `research/`. A correction gets a new version with a note explaining what changed.

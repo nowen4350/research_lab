@@ -33,6 +33,9 @@ def test_index_gate(tmp_path):
         "data/topics-2015-B.xml",
         "data/qrels-treceval-2014.txt",
         "other/corpus.parquet",
+        "data/funding/receipt.json",
+        "research/grant-traces/funding-years-0123.tsv",
+        "data/funding/NIH-links-2024.zip.partial",
         "private notes.sqlite3-shm",
     ]
     for path in public + private:
@@ -48,13 +51,14 @@ def test_index_gate(tmp_path):
         assert path in str(result.value)
 
 
-def test_release_files_are_append_only(tmp_path):
+@pytest.mark.parametrize("scope", ["releases", "data/provider", "research/study"])
+def test_release_files_are_append_only(tmp_path, scope):
     def git(*args):
         subprocess.run(["git", *args], cwd=tmp_path, check=True)
 
     git("init", "-q")
-    folder = tmp_path / "releases"
-    folder.mkdir()
+    folder = tmp_path / scope
+    folder.mkdir(parents=True)
     old = folder / "lab-v1.json"
     old.write_text("pin")
     git("add", ".")

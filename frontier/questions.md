@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (13)
+## Ready to investigate (16)
 
 <a id="search-review"></a>
 
@@ -123,6 +123,30 @@ Choose one measurable outcome and a reason to expect exchangeability before seei
 
 `evidence.transfer` · reason · about 45 min for the next step · Needs [cca.provenance](#cca-provenance), [supply.transfer](#supply-transfer) · [research/evidence-frontier/methods.md](../research/evidence-frontier/methods.md) · [arxiv:1304.8045](https://arxiv.org/abs/1304.8045)
 
+<a id="funding-margin"></a>
+
+### What extra outcome would the next marginal grant buy?
+
+Reports that cite an award can also depend on other awards. The observed portfolio lacks a comparison group of applicants who just missed funding.
+
+Find a documented funding threshold or lottery with eligible unsuccessful applications, an independent outcome measure, follow-up on exits and reusable data.
+
+**Test**  Specify the assignment mechanism and estimand. Check comparable groups, other funding and missing outcomes before identifying any marginal return. Report why the effect remains unidentified if the required observations are unavailable.
+
+`funding.margin` · collect · about 45 min for the next step · [pmid:21857758](https://pubmed.ncbi.nlm.nih.gov/21857758) · [pmid:31575871](https://pubmed.ncbi.nlm.nih.gov/31575871)
+
+<a id="funding-review"></a>
+
+### Which 100 missing project–paper links should a grants office inspect first?
+
+Among 711 new NIH projects with no paper in the first two calendar years after FY2016, 556 had one by year five. An early gap can close without an intervention.
+
+Use FY2016 to predict persistent gaps. Commit the FY2019 forecast and selection digest before scoring 2022–24.
+
+**Test**  Use the fixed 100-record budget. Require five more persistent gaps than expected from uniform review and at least as many as the largest obligations. Report probability errors, missing dates and the exact random-selection range even on failure.
+
+`funding.review` · check · about 45 min for the next step · [research/grant-traces/README.md](../research/grant-traces/README.md) · [research/grant-traces/protocol.md](../research/grant-traces/protocol.md)
+
 <a id="systems-origin"></a>
 
 ### Could a blood measurement distinguish a distant tissue effect from a local response or a shared cause?
@@ -134,6 +158,18 @@ Draw three candidate causal graphs with the same observed association. List whic
 **Test**  For each pair of graphs, state an observable difference or construct two models that agree on the observations. Distinguish a distant tissue hypothesis from evidence for it.
 
 `systems.origin` · collect · about 25 min for the next step · [pmid:42735774](https://pubmed.ncbi.nlm.nih.gov/42735774) · [nct:NCT06653127](https://clinicaltrials.gov/study/NCT06653127)
+
+<a id="funding-amounts"></a>
+
+### Why do yearly obligations and reported project costs still disagree for 55 projects?
+
+Summing the parent applications for the same fiscal year resolves many differences. Signed transactions and reported costs have different units of observation.
+
+Group discrepancies by action type, direction, extra applications, award changes and reporting year. Keep the full cohort visible.
+
+**Test**  Account for every discrepancy in a disjoint table. Require direct source evidence for an explanation. Keep plausible timing effects separate from identified corrections and never force totals to agree.
+
+`funding.amounts` · check · about 30 min for the next step · [research/grant-traces/fy2016-v1.json](../research/grant-traces/fy2016-v1.json)
 
 <a id="machines-rare"></a>
 

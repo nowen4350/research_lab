@@ -28,6 +28,8 @@ def audit(root):
             "--diff-filter=MDT",
             "--",
             "releases/*.json",
+            "data/*-v[0-9]*.json",
+            "research/*-v[0-9]*.json",
         ],
         cwd=root,
     )

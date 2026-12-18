@@ -1142,5 +1142,82 @@
         "ref": "repo:research/second-read/decisions.md"
       }
     ]
+  },
+  {
+    "id": "funding.review",
+    "track": "funding",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 45,
+    "question": "Which 100 missing project–paper links should a grants office inspect first?",
+    "reason": "Among 711 new NIH projects with no paper in the first two calendar years after FY2016, 556 had one by year five. An early gap can close without an intervention.",
+    "next_step": "Use FY2016 to predict persistent gaps. Commit the FY2019 forecast and selection digest before scoring 2022–24.",
+    "test": "Use the fixed 100-record budget. Require five more persistent gaps than expected from uniform review and at least as many as the largest obligations. Report probability errors, missing dates and the exact random-selection range even on failure.",
+    "related": [
+      "replication.value",
+      "reads.routing",
+      "supply.external"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/grant-traces/README.md",
+        "body": "The exploratory comparison follows a fixed group of 4,524 new R01 projects."
+      },
+      {
+        "kind": "supports",
+        "ref": "repo:research/grant-traces/protocol.md",
+        "body": "The review test measures record coverage. It cannot estimate the impact of grants."
+      }
+    ]
+  },
+  {
+    "id": "funding.amounts",
+    "track": "funding",
+    "kind": "check",
+    "priority": 3,
+    "minutes": 30,
+    "question": "Why do yearly obligations and reported project costs still disagree for 55 projects?",
+    "reason": "Summing the parent applications for the same fiscal year resolves many differences. Signed transactions and reported costs have different units of observation.",
+    "next_step": "Group discrepancies by action type, direction, extra applications, award changes and reporting year. Keep the full cohort visible.",
+    "test": "Account for every discrepancy in a disjoint table. Require direct source evidence for an explanation. Keep plausible timing effects separate from identified corrections and never force totals to agree.",
+    "related": [
+      "funding.review",
+      "links.coverage"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/grant-traces/fy2016-v1.json",
+        "body": "The two amounts differ for 154 new applications and for 55 annual parent totals."
+      }
+    ]
+  },
+  {
+    "id": "funding.margin",
+    "track": "funding",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 45,
+    "question": "What extra outcome would the next marginal grant buy?",
+    "reason": "Reports that cite an award can also depend on other awards. The observed portfolio lacks a comparison group of applicants who just missed funding.",
+    "next_step": "Find a documented funding threshold or lottery with eligible unsuccessful applications, an independent outcome measure, follow-up on exits and reusable data.",
+    "test": "Specify the assignment mechanism and estimand. Check comparable groups, other funding and missing outcomes before identifying any marginal return. Report why the effect remains unidentified if the required observations are unavailable.",
+    "related": [
+      "funding.amounts",
+      "lab.challenge"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "pmid:21857758",
+        "body": "An earlier study linked funded and unfunded NIH applications to subsequent outputs."
+      },
+      {
+        "kind": "lead",
+        "ref": "pmid:31575871",
+        "body": "Near misses and narrow wins illustrate why attrition deserves its own outcome."
+      }
+    ]
   }
 ]
