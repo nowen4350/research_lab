@@ -2,6 +2,7 @@ import json
 
 import commitment
 import pytest
+from materials import INPUTS
 from score import labels
 
 
@@ -47,7 +48,9 @@ def test_reject_bad_judgments(tmp_path, line, error):
 def test_verify_even_a_valid_reranking_must_match_commitment(tmp_path, monkeypatch):
     monkeypatch.setattr(commitment, "HERE", tmp_path)
     ids = list(map(str, range(1, 7)))
-    monkeypatch.setattr(commitment, "load", lambda _: (ids, {(2014, 1): ("test", "orbit", "")}))
+    monkeypatch.setattr(
+        commitment, "load", lambda _, **kw: (ids, {(2014, 1): ("test", "orbit", "")})
+    )
     coverage = dict(
         eligible=6,
         indexed=6,
@@ -61,7 +64,7 @@ def test_verify_even_a_valid_reranking_must_match_commitment(tmp_path, monkeypat
     orders = {k: [1, 2, 3, 4, 5] for k in commitment.POLICIES}
     row = dict(year=2014, topic=1, kind="test", orders=orders)
     data = dict(
-        inputs=commitment.INPUTS,
+        inputs=INPUTS,
         results=[row],
         unavailable=[],
         coverage=coverage,

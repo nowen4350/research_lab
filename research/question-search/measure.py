@@ -139,3 +139,43 @@ def evaluate(rows, judgments, available):
         promote_question=promote,
         robust_to_missing=q["vs_summary"]["possible_net"][0] > 0,
     )
+
+
+def transfer(rows, judgments, available, eligible):
+    """Evaluate only the new cohort. Separate collection losses from ranking losses."""
+    if (
+        not rows
+        or {r["year"] for r in rows} != {2016}
+        or {(2016, r["topic"]) for r in rows} != judgments.keys()
+        or not available <= eligible
+    ):
+        raise ValueError("Unexpected transfer cohort or index")
+    cases = [(r["orders"], judgments[2016, r["topic"]]) for r in rows]
+    positive = [{p for p, g in grades.items() if g == 2} for _, grades in cases]
+    not_reachable = [c for c, d in zip(cases, positive, strict=True) if not d & available]
+    counts = coverage(cases, available)
+    counts.update(
+        cases_with_eligible_definite=sum(bool(d & eligible) for d in positive),
+        definite_pairs_eligible=sum(len(d & eligible) for d in positive),
+        definite_pairs_in_five={
+            name: sum(len(set(o[name][:5]) & d) for (o, _), d in zip(cases, positive, strict=True))
+            for name in POLICIES
+        },
+    )
+    results = main_results(cases)
+    q = results["question"]
+    return dict(
+        cases=len(cases),
+        coverage=counts,
+        policies=results,
+        without_known_index_match=block(not_reachable) if not_reachable else {"cases": 0},
+        by_question={
+            k: block([c for c, r in zip(cases, rows, strict=True) if r["kind"] == k]) for k in NEEDS
+        },
+        either_grade_question_vs_summary=paired(cases, threshold=1),
+        judged_only=conditioned(cases),
+        follow_up=pending(rows, judgments)[0],
+        repeated_advantage=q["vs_summary"]["net"] > 0
+        and q["five_reads"]["hits"] > results["wrong"]["five_reads"]["hits"],
+        robust_to_missing=q["vs_summary"]["possible_net"][0] > 0,
+    )

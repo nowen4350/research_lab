@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from materials import INPUTS, load
+from materials import load, pins
 
 HERE = Path(__file__).resolve().parent
 POLICIES = ("summary", "question", "wrong", "citations")
@@ -40,11 +40,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def inspect(inputs, predictions):
-    ids, cases = load(inputs)
+def inspect(inputs, predictions, *, transfer=False):
+    ids, cases = load(inputs, transfer=transfer)
     raw = predictions.read_bytes()
     data = json.loads(raw)
-    if data["inputs"] != INPUTS:
+    if data["inputs"] != pins(transfer):
         raise ValueError("Input release changed")
     rows = data["results"]
     eligible = set(map(int, ids))
@@ -67,19 +67,31 @@ def inspect(inputs, predictions):
         "snapshot": data["snapshot"],
         "coverage": counts,
         "software": {k: data[k] for k in ("duckdb", "sqlite")},
-        "input_sha256": INPUTS,
+        "input_sha256": pins(transfer),
         "predictions_sha256": digest(raw),
         "cases": len(rows),
         "ranked_lists": sum(len(r["orders"]) for r in rows),
         "lookup_cases": sum("context" in r["orders"] for r in rows),
         "distinct_candidates": len({p for r in rows for ids in r["orders"].values() for p in ids}),
     }
+    if transfer:
+        require_same_index(receipt)
     return rows, receipt, available
 
 
-def frozen(inputs, predictions):
-    rows, receipt, available = inspect(inputs, predictions)
-    expected = json.loads((HERE / "commitment.json").read_text())
+def require_same_index(receipt):
+    base = json.loads((HERE / "commitment.json").read_text())
+    if (
+        any(receipt[k] != base[k] for k in ("coverage", "snapshot", "software"))
+        or not base["input_sha256"].items() <= receipt["input_sha256"].items()
+    ):
+        raise ValueError("Transfer test requires the original index and software")
+
+
+def frozen(inputs, predictions, *, transfer=False):
+    rows, receipt, available = inspect(inputs, predictions, transfer=transfer)
+    filename = "transfer-commitment.json" if transfer else "commitment.json"
+    expected = json.loads((HERE / filename).read_text())
     if receipt != expected:
         raise ValueError("Rankings or provenance differ from the committed run")
     return rows, available
@@ -89,6 +101,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("predictions", type=Path)
+    parser.add_argument(
+        "--transfer", action="store_true", help="verify the new run against the original index"
+    )
     args = parser.parse_args()
-    _, receipt, _ = inspect(args.inputs, args.predictions)
+    _, receipt, _ = inspect(args.inputs, args.predictions, transfer=args.transfer)
     print(json.dumps(receipt, indent=2))

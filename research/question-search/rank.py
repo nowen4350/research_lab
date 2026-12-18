@@ -11,7 +11,7 @@ from contextlib import closing
 from pathlib import Path
 
 import duckdb
-from materials import INPUTS, NEEDS, load
+from materials import NEEDS, load, pins
 
 FAMILIES = {
     "diagnosis": [
@@ -217,7 +217,7 @@ def rankings(hits, kind, refs):
     }
 
 
-def predict(db, ids, cases):
+def predict(db, ids, cases, *, transfer=False):
     snapshot = db.execute("SELECT id FROM snapshot").fetchone()[0]
     db.execute("SET enable_progress_bar=false")
     pools = {}
@@ -249,7 +249,7 @@ def predict(db, ids, cases):
         unavailable=sorted(absent),
         sqlite=sqlite3.sqlite_version,
         duckdb=duckdb.__version__,
-        inputs=INPUTS,
+        inputs=pins(transfer),
         results=results,
     )
 
@@ -259,8 +259,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path, help="native PubMed DuckDB file")
     parser.add_argument("inputs", type=Path, help="pinned eligibility and topic files")
+    parser.add_argument("--transfer", action="store_true", help="rank the 30 new summaries")
     args = parser.parse_args()
-    ids, cases = load(args.inputs)
+    ids, cases = load(args.inputs, transfer=args.transfer)
     config = {
         "threads": 2,
         "memory_limit": "4GiB",
@@ -268,6 +269,6 @@ if __name__ == "__main__":
     }
     with duckdb.connect(str(args.database), read_only=True, config=config) as db:
         db.execute("SET enable_external_access=false")
-        result = predict(db, ids, cases)
+        result = predict(db, ids, cases, transfer=args.transfer)
     message("Coverage", result["coverage"])
     print(json.dumps(result, sort_keys=True, separators=(",", ":")))
