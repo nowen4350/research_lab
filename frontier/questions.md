@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (16)
+## Ready to investigate (15)
 
 <a id="search-review"></a>
 
@@ -135,18 +135,6 @@ Find a documented funding threshold or lottery with eligible unsuccessful applic
 
 `funding.margin` · collect · about 45 min for the next step · [pmid:21857758](https://pubmed.ncbi.nlm.nih.gov/21857758) · [pmid:31575871](https://pubmed.ncbi.nlm.nih.gov/31575871)
 
-<a id="funding-review"></a>
-
-### Which 100 missing project–paper links should a grants office inspect first?
-
-Among 711 new NIH projects with no paper in the first two calendar years after FY2016, 556 had one by year five. An early gap can close without an intervention.
-
-Use FY2016 to predict persistent gaps. Commit the FY2019 forecast and selection digest before scoring 2022–24.
-
-**Test**  Use the fixed 100-record budget. Require five more persistent gaps than expected from uniform review and at least as many as the largest obligations. Report probability errors, missing dates and the exact random-selection range even on failure.
-
-`funding.review` · check · about 45 min for the next step · [research/grant-traces/README.md](../research/grant-traces/README.md) · [research/grant-traces/protocol.md](../research/grant-traces/protocol.md)
-
 <a id="systems-origin"></a>
 
 ### Could a blood measurement distinguish a distant tissue effect from a local response or a shared cause?
@@ -221,7 +209,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (27)
+## Checks with results (28)
 
 <a id="search-stopping"></a>
 
@@ -414,6 +402,14 @@ With M flagged and at most K other outcomes changing, the sharp count range runs
 The simulated tracker lowered loss from 5.090 to 3.575 across 32 reserved settings but raised the wrong-branch rate from 1.131% to 1.292%. A follow-up saved 63.1% of waiting time while preserving both error and unresolved rates in each setting. The shortcut missed the minimum in an example outside the grid. [Read the check](../research/micromachines/fork.md)
 
 `machines.fork` · Needs [machines.hidden](#machines-hidden) · [research/micromachines/measurement.md](../research/micromachines/measurement.md)
+
+<a id="funding-review"></a>
+
+### Which 100 missing project–paper links should a grants office inspect first?
+
+In FY2019, 197 of 827 early gaps persisted through five years. The frozen rule found 19 per 100 reviews against 23.82 expected under random selection and 29 for the largest obligations. It missed both goals and had higher mean squared probability error than pooling. Both counts fell within the random range of 16 to 32. [Read the check](../research/grant-traces/transfer.md)
+
+`funding.review` · [research/grant-traces/README.md](../research/grant-traces/README.md) · [research/grant-traces/protocol.md](../research/grant-traces/protocol.md)
 
 <a id="stats-citations"></a>
 

@@ -2,7 +2,9 @@
 
 **Of 711 NIH projects with no linked publication in the first two calendar years after FY2016, 556 had one by year five (78.2%).** A two-year check would have flagged many projects whose records later showed papers. The data cannot tell us when those links first appeared in a database.
 
-Run `just verify-grants "$FUNDING"` with [the local files](#replay). [Aggregate results](fy2016-v1.json) · [Selection SQL](cohort.sql) · [Follow-up SQL](outcomes.sql) · [Next test with 100 reviews](protocol.md).
+In a [second cohort](transfer.md), 630 of 827 early gaps also closed. A rule using award size and institute missed its target for choosing 100 records to inspect.
+
+Run `just verify-grant-review "$FUNDING"` for both years with [the local files](#replay). [2016 aggregates](fy2016-v1.json) · [Selection SQL](cohort.sql) · [Follow-up SQL](outcomes.sql) · [2019 test protocol](protocol.md).
 
 ## How long should a reviewer wait?
 
@@ -35,7 +37,7 @@ There are 48,627 pairs within five years. Of 44,657 distinct papers, 36,374 also
 
 The next dollar requires a comparison with what would have happened without funding. Neither source supplies declined applications and review scores. [Jacob and Lefgren](https://pmc.ncbi.nlm.nih.gov/articles/PMC3156466/) used both successful and unsuccessful applicants. [Wang, Jones and Wang](https://www.nature.com/articles/s41467-019-12189-3) compared narrow wins and near misses and examined who remained in the system. A study of later results among survivors alone would miss attrition.
 
-A smaller decision is testable now. With 100 slots, can we prioritize records that will still have a publication gap after five years? The [transfer protocol](protocol.md) fixes the comparison for FY2019. It measures which records to inspect. The value of making a correction would require actual reviews.
+Our [transfer test](transfer.md) measures coverage of records selected for inspection. The value of making a correction would require actual reviews.
 
 ## Replay
 

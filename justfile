@@ -105,6 +105,11 @@ verify-grants root:
 verify-grant-plan root: (verify-grants root)
     uv run --locked python research/grant-traces/funding_review.py {{quote(root)}} --check
 
+# Verify the frozen choices first, then grade and cross-check both outcomes.
+verify-grant-review root: (verify-grant-plan root)
+    uv run --locked python research/grant-traces/grant_study.py {{quote(root)}} --year 2019 --check
+    uv run --locked python research/grant-traces/grade_review.py {{quote(root)}} --check
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py
