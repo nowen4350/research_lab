@@ -91,3 +91,46 @@ def test_capture_rejects_mixed_versions_and_truncation():
         tt.capture({"NCT00000001": DATE}, lambda *args: responses.pop(0))
     with pytest.raises(ValueError, match="No studies"):
         tt.capture({"NCT00000001": DATE}, lambda *args: {"totalCount": 0, "studies": []})
+
+
+def test_decisions_require_identical_claims_code_counts_and_sources(tmp_path, monkeypatch):
+    import gzip
+    import json
+
+    import cohort_challenge as ch
+
+    rows = [fixture(i) for i in range(1, 11)]
+    batch = dict(
+        dates={tt.identity(s): DATE for s in rows},
+        fields=tt.FIELDS,
+        studies=rows,
+        version={"dataTimestamp": DATE},
+    )
+    src = tmp_path / "baseline.json.gz"
+    with gzip.open(src, "xt") as f:
+        json.dump(batch, f)
+    lock = ch.save(tmp_path)
+    monkeypatch.setattr(ch, "LOCK", tmp_path / "commit.json")
+    ch.LOCK.write_text(json.dumps(lock))
+    pairs, items = ch.frozen(tmp_path)
+    assert len(pairs) == 5 and len(items) == 120
+    assert len({item["text"] for item in items}) == 120
+    assert all(set(item["decisions"]) == set(ch.POLICIES) for item in items)
+    with pytest.raises(FileExistsError):
+        ch.save(tmp_path)
+    path = tmp_path / "predictions.json"
+    original = path.read_bytes()
+    items[0]["text"] += " Changed."
+    path.write_text(json.dumps(items))
+    with pytest.raises(ValueError, match="decisions"):
+        ch.frozen(tmp_path)
+    path.write_bytes(original)
+    ch.LOCK.write_text(json.dumps(lock | {"parser_sha256": "other"}))
+    with pytest.raises(ValueError, match="digest"):
+        ch.frozen(tmp_path)
+    ch.LOCK.write_text(json.dumps(lock))
+    batch["version"]["dataTimestamp"] = "changed"
+    with gzip.open(src, "wt") as f:
+        json.dump(batch, f)
+    with pytest.raises(ValueError, match="digest"):
+        ch.frozen(tmp_path)
