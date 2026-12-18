@@ -4,6 +4,7 @@
 
 | Question | Experiment | Inputs |
 | --- | --- | --- |
+| Which departures deserve a live update? | [Transit](transit/) compares predicted savings, uncertain decisions and random checks under a daily budget. | Eight unseen destinations, 6,856 scheduled flights in a later month |
 | With seven checks, which results deserve another look? | In [replication forecasts](replication/), a rule based on predicted value beat choosing the most uncertain questions but trailed random selection and stopping. | 28 comparisons from Many Labs 2, hypothetical reading costs |
 | How much can a tiny machine tell us? | [Micromachines](micromachines/) separates tracking from delivery in the bile duct and shows when a new measurement can reveal hidden motion. | Six linked studies, a three-state example |
 | Which detail is worth a reading slot? | [Clinical search](question-search/) compares a summary, the question being asked, citations and a working diagnosis. [Try the same search on new cases](question-search/transfer.md) or [plan the review](question-search/review.md). | Local PubMed, 60 NIST topics and a separate 30-case test |

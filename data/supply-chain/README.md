@@ -22,3 +22,5 @@ python3 research/value-of-information supply --given tracking=stale --trace
 After a stale scan the final two rows are equally likely. Replacing and expediting are each worth 3 in expectation. Calling distinguishes the two rows and is worth 10 minus 1. The net gain from the call is **6**. The tracking fee has already been paid.
 
 See the [worked decision tree](../../concepts/when-to-ask.md) and the [policy comparison](../../research/value-of-information/).
+
+For a test using observed timestamps, see [which departures deserve an update](../../research/transit/). That study scores an alert against the recorded arrival delay. The shipment example above supplies the separate assumptions needed to value actions that change an outcome.
