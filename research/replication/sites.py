@@ -8,9 +8,16 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
-from urllib.request import urlopen
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+try:
+    from archive_pin import digest as digest
+    from archive_pin import pinned, save
+finally:
+    sys.path.pop(0)
 
 SOURCE = (
     "https://raw.githubusercontent.com/wwiecek/BEAR/"
@@ -36,10 +43,6 @@ FAMILIES = [
 # Estimates, families, minimum and maximum number of observations per analysis.
 COVERAGE = {"pilot": (378, 25, 11, 16), "packet": (355, 25, 10, 14), "test": (722, 48, 17, 31)}
 ROOT = Path(".local/replication")
-
-
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def role(family):
@@ -91,31 +94,10 @@ def check(rows, name):
         raise ValueError(f"Unexpected {name} counts {coverage}")
 
 
-def save(path, data):
-    """Keep existing private files intact when the input changes."""
-    if path.exists():
-        if path.read_bytes() != data:
-            raise ValueError(f"{path.name} differs. Choose a fresh directory.")
-    else:
-        with path.open("xb") as stream:
-            stream.write(data)
-
-
 def prepare(root, download):
     import pyreadr
 
-    root.mkdir(mode=0o700, parents=True, exist_ok=True)
-    path = root / "ManyLabs2.rds"
-    if download and not path.exists():
-        with urlopen(SOURCE, timeout=30) as response:
-            data = response.read(1_000_000)
-        if digest(data) != DIGEST:
-            raise ValueError("Unexpected source download")
-        save(path, data)
-    if not path.exists():
-        raise ValueError("Missing ManyLabs2.rds. Supply the pinned file or pass --download.")
-    if digest(path.read_bytes()) != DIGEST:
-        raise ValueError("Unexpected source digest")
+    path = pinned(root / "ManyLabs2.rds", SOURCE, DIGEST, download=download)
     frame = pyreadr.read_r(str(path))[None][["metaid", "studyid", "measure", "b"]]
     if len(frame) != 1592 or frame["studyid"].nunique() != 128:
         raise ValueError("Unexpected number of site results or samples")

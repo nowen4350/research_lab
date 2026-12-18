@@ -14,9 +14,11 @@ Use the [CC0 release of nycflights13](https://cran.r-project.org/web/packages/ny
 Before choosing the split, we inspected field types, row counts, schedule uniqueness, destination volumes and departure data availability. No arrival outcomes were tabulated or used to choose policies. This is a retrospective test on public historical data.
 
 - Identify a scheduled service by `MMDD/origin/destination/carrier/flight/HHMM` using the scheduled local departure, zero-padding month, day, hour and minute. Flight number is a decimal integer. Reject duplicate IDs. Always sort by this key before writing partitions. Source row order depends on actual departure and may leak information.
-- In December 2013, order destinations by decreasing number of scheduled rows, then airport code. Take ranks 1, 4, 7, 10, 13, 16, 19 and 22. These are ATL, ORD, BOS, PBI, DFW, DEN, BNA and PHX. The test covers **6,856 scheduled flights, 23 origin–destination routes and 31 days**. Reserve 1,703 updates overall.
+- In December 2013, order destinations by decreasing number of scheduled rows, then decreasing airport code. Take ranks 1, 4, 7, 10, 13, 16, 19 and 22. These are ATL, ORD, BOS, PBI, DFW, DEN, BNA and PHX. The test covers **6,856 scheduled flights, 23 origin–destination routes and 31 days**. Reserve 1,703 updates overall.
 - Fit once on January through October, excluding **every flight** to those eight destinations. This leaves 211,430 rows, 198 routes and 96 destinations. November gives a buffer between the periods. Exclude all other rows of the 336,776. Do not use evaluation outcomes, earlier flights to these destinations or December flights to other destinations for training.
 - The converter writes training counts, the test schedule, the test departure bins and the test arrival indicators separately. Forecasting reads only the counts and the schedule. Commit this protocol, then commit code and a digest of every choice and possible response **before** scoring. Require exact regeneration and a digest match before opening either test observation file. Keep downloads, row-level partitions, forecasts, decisions and labels private.
+
+**Clarification before forecasting.** The [original plan](https://github.com/nowen4350/research_lab/blob/b88705e6781583ada1a64a312de04183257127c8/research/transit/protocol.md) named the destinations but left the direction of the airport code tie unspecified. RDU and DEN both have 633 scheduled rows. Decreasing code puts RDU at 15 and DEN at 16, preserving the original list and all counts.
 
 ## Model and selection
 
