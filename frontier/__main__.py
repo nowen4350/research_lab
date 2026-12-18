@@ -32,17 +32,21 @@ def arguments():
     view = commands.add_parser("graph", help="list directed paper links or export with --json")
     view.add_argument("id", help="question ID")
     view.add_argument("--source", help="outgoing links from this paper")
-    view.add_argument("--target", help="incoming links to this paper")
-    view.add_argument("--relation", choices=["cites", *graph.READINGS])
+    view.add_argument("--target", help="incoming links to this paper or dataset release")
+    view.add_argument("--relation", choices=["cites", graph.USE, *graph.READINGS])
+    reuse = commands.add_parser("reuse", help="compare shared inputs with recorded citations")
+    reuse.add_argument("id", help="question ID")
+    reuse.add_argument("dataset", help="versioned identifier such as data:gbd:2021")
+    reuse.add_argument("reference", help="PMID of a separate reference report")
     cite = commands.add_parser("cite", help="read papers --json show or overlap on stdin")
     cite.add_argument("id", help="question ID")
     relate = commands.add_parser("relate", help="record a researcher's interpretation")
     relate.add_argument("id", help="question ID")
     relate.add_argument("source")
-    relate.add_argument("relation", choices=graph.READINGS)
+    relate.add_argument("relation", choices=[graph.USE, *graph.READINGS])
     relate.add_argument("target")
     relate.add_argument("reason")
-    relate.add_argument("--at", required=True, help="supporting location in the target")
+    relate.add_argument("--at", required=True, help="location in target, or source for uses_data")
     relate.add_argument("--by", required=True)
     commands.add_parser("import-graph", help="load a reviewed paper graph").add_argument(
         "file", type=Path
@@ -119,11 +123,13 @@ def run(args):
                 "ready": len(book.queue(db)),
                 "total": len(book.queue(db, ready=False)),
             }
-        if name in ("graph", "cite", "relate", "import-graph"):
+        if name in ("graph", "cite", "relate", "import-graph", "reuse"):
             if not db.execute("PRAGMA table_info(paper_links)").fetchone():
                 raise ValueError("Run init --empty to add paper links to this notebook")
             if name == "graph":
                 return graph.select(db, args.id, args.source, args.target, args.relation)
+            if name == "reuse":
+                return graph.reuse(db, args.id, args.dataset, args.reference)
             if name == "import-graph":
                 return graph.load(db, graph.parse(args.file.read_bytes()))
             if name == "cite":
@@ -136,7 +142,7 @@ def run(args):
                 locator=args.at,
                 author=args.by,
             )
-            return graph.load(db, dict(version=1, question=args.id, links=[edge]))
+            return graph.load(db, graph.document(args.id, [edge]))
         if name in ("next", "list"):
             return book.queue(
                 db,

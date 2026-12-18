@@ -153,6 +153,8 @@ def search(
         sql += """
             UNION SELECT source,question_id FROM paper_links
             UNION SELECT target,question_id FROM paper_links"""
+    if notebook.execute("PRAGMA table_info(dataset_links)").fetchone():
+        sql += " UNION SELECT source,question_id FROM dataset_links"
     refs = notebook.execute(sql).fetchall()
     mentions = pa.table(
         {

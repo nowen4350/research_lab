@@ -217,3 +217,137 @@ def test_no_inferred_citations():
     ]:
         with pytest.raises(ValueError):
             graph.validate(graph.citations(KEY, payload))
+
+
+def test_paper_and_dataset_edges_stay_separate(tmp_path):
+    db = tmp_path / "questions.db"
+    cli(db, "init")
+    label = "data:survey:2012"
+    source = "pmid:4"
+    assert (
+        cli(
+            db,
+            "relate",
+            KEY,
+            source,
+            "uses_data",
+            label,
+            "National survey",
+            "--by",
+            "reader",
+            "--at",
+            "Methods, data sources",
+        )["added"]
+        == 1
+    )
+    exported = cli(db, "graph", KEY, "--target", label)
+    assert exported["version"] == 2
+    assert exported["links"] == [
+        link(
+            source,
+            label,
+            "uses_data",
+            reason="National survey",
+            author="reader",
+            locator="Methods, data sources",
+        )
+    ]
+    assert cli(db, "graph", KEY, "--relation", "cites")["version"] == 1
+    assert "at least two" in cli(db, "reuse", KEY, label, "pmid:5", ok=False)
+    with book.connect(db) as connection:
+        assert graph.load(connection, exported)["unchanged"] == 1
+        more = [link("pmid:" + str(i), label, "uses_data") for i in (1, 2, 3)]
+        # Reciprocal citations count as a single pair. An extra source and a
+        # different release do not belong in either denominator.
+        edges = [
+            link(f"pmid:{s}", f"pmid:{t}", "cites")
+            for s, t in ((1, 2), (2, 1), (4, 3), (1, 5), (2, 5), (3, 5), (7, 5))
+        ]
+        edges.append(link("pmid:7", "data:survey:2013", "uses_data"))
+        graph.load(connection, graph.document(KEY, more + edges))
+        before = graph.select(connection, KEY)
+        with pytest.raises(ValueError, match="Conflicting"):
+            graph.load(
+                connection, graph.document(KEY, [link("pmid:77"), link(source, label, "uses_data")])
+            )
+        assert graph.select(connection, KEY) == before
+        with pytest.raises(ValueError, match="outside"):
+            graph.reuse(connection, KEY, label, "pmid:3")
+    counts = cli(db, "reuse", KEY, label, "pmid:5")
+    assert counts == {
+        "question": KEY,
+        "reference": "pmid:5",
+        "dataset": label,
+        "citation_snapshots": ["fixture"],
+        "reports": 4,
+        "cite_reference": 3,
+        "pairs": 6,
+        "direct_pairs": 2,
+        "pairs_citing_reference": 3,
+        "both": 1,
+        "either": 4,
+        "neither": 2,
+    }
+
+
+def test_upgrade_with_existing_citations(tmp_path):
+    path = tmp_path / "v1.sqlite3"
+    # Build exactly the older table layout in a temporary notebook.
+    with sqlite3.connect(path) as db:
+        db.row_factory = sqlite3.Row
+        db.executescript((book.HERE / "schema.sql").read_text())
+        book.seed(db, json.loads((book.HERE / "agenda.json").read_bytes()))
+        old_sql = (
+            (book.HERE / "paper-links.sql")
+            .read_text()
+            .split("CREATE TABLE IF NOT EXISTS dataset_links")[0]
+        )
+        db.executescript(old_sql + "\nCOMMIT;")
+        original = document(link())
+        graph.load(db, original)
+        assert graph.select(db, KEY) == original
+        use = graph.document(KEY, [link(SOURCE, "data:study:v2", "uses_data")])
+        with pytest.raises(ValueError, match="init --empty"):
+            graph.load(db, use)
+    db.close()
+    cli(path, "init", "--empty")
+    with book.connect(path) as db:
+        assert graph.select(db, KEY) == original
+        assert graph.load(db, use)["added"] == 1
+        assert graph.select(db, KEY, relation="lead") == original
+        assert graph.select(db, KEY, relation="uses_data") == use
+        assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        document(link(SOURCE, "data:project:v1", "uses_data")),
+        {**document(link()), "version": 2},
+        graph.document(KEY, [link(SOURCE, "pmid:12", "uses_data")]),
+        graph.document(KEY, [link(SOURCE, "data:project", "uses_data")]),
+        graph.document(KEY, [link(SOURCE, "data:study:", "uses_data")]),
+        graph.document(KEY, [link("data:study:1", TARGET, "uses_data")]),
+        graph.document(KEY, [link(SOURCE, "data:study:1", "uses_data", snapshot="pretend")]),
+        document(link(SOURCE, "data:study:1", "cites")),
+        document(link(SOURCE, "data:study:1", "lead")),
+    ],
+)
+def test_dataset_versions_and_targets(bad):
+    with pytest.raises(ValueError):
+        graph.validate(bad)
+
+
+def test_reviewed_dataset_example(tmp_path):
+    path = tmp_path / "book.db"
+    cli(path, "init")
+    reviewed = json.loads((book.HERE / "graphs/cca.source.json").read_bytes())
+    assert cli(path, "graph", "cca.source") == reviewed
+    result = cli(path, "reuse", "cca.source", "data:gbd:2021", "pmid:38642570")
+    assert result["reports"] == 11 and result["cite_reference"] == 7
+    assert result["pairs"] == 55 and result["neither"] == 32
+    assert (
+        result["either"]
+        == result["direct_pairs"] + result["pairs_citing_reference"] - result["both"]
+    )
+    assert result["citation_snapshots"] == ["full-pubmed26n1767-e21942ab6af869c6"]

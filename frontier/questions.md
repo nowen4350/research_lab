@@ -190,7 +190,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (14)
+## Checks with results (15)
 
 <a id="search-stopping"></a>
 
@@ -287,6 +287,14 @@ The December 17, 2026 PubMed search for all eight IDs returned two protocols and
 On 28 comparisons the rule predicted a saving of 0.480 points but lost 0.150 against stopping and 0.023 against random checks. Its main decision switches needed a crossing rate above 66.7%. The held-out rate for those switches was 66.1%. [Read the check](../research/replication/README.md)
 
 `replication.value` · [Background](https://doi.org/10.1177/2515245918810225) · [arxiv:2604.26268](https://arxiv.org/abs/2604.26268)
+
+<a id="cca-source"></a>
+
+### How often would two citation clues miss a shared data release in biliary research?
+
+All 11 selected papers name GBD 2021. Of their 55 pairs, 23 had a direct citation or both cited the specified reference. The other 32 had neither clue recorded. Shared data can inform distinct analyses. [Read the check](../research/cholangiocarcinoma/shared-data.md)
+
+`cca.source` · [pmid:38642570](https://pubmed.ncbi.nlm.nih.gov/38642570) · [frontier/graphs/cca.source.json](../frontier/graphs/cca.source.json)
 
 <a id="links-scope"></a>
 

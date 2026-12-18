@@ -790,5 +790,37 @@
       "body": "On 28 comparisons the rule predicted a saving of 0.480 points but lost 0.150 against stopping and 0.023 against random checks. Its main decision switches needed a crossing rate above 66.7%. The held-out rate for those switches was 66.1%.",
       "ref": "repo:research/replication/README.md"
     }
+  },
+  {
+    "id": "cca.source",
+    "track": "cca",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 15,
+    "question": "How often would two citation clues miss a shared data release in biliary research?",
+    "reason": "Several reports may draw on one set of modelled population estimates. A paper count can overstate how much independent information is available.",
+    "next_step": "Inspect the methods of the 2025 age–period–cohort papers and compare their data releases with the recorded citations.",
+    "test": "For pairs naming the same release, count direct citations and shared citations to a specified reference report. Keep population overlap unresolved.",
+    "related": [
+      "cca.reuse",
+      "links.scope",
+      "replication.value"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "pmid:38642570",
+        "body": "A reference publication for the Global Burden of Disease Study 2021."
+      },
+      {
+        "kind": "supports",
+        "ref": "repo:frontier/graphs/cca.source.json",
+        "body": "The reviewed release links carry a source locator distinct from the citation records."
+      }
+    ],
+    "answer": {
+      "body": "All 11 selected papers name GBD 2021. Of their 55 pairs, 23 had a direct citation or both cited the specified reference. The other 32 had neither clue recorded. Shared data can inform distinct analyses.",
+      "ref": "repo:research/cholangiocarcinoma/shared-data.md"
+    }
   }
 ]

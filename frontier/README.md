@@ -93,10 +93,27 @@ python3 frontier import-graph .local/review.json
 | `cites` | A reference listed by the source paper | PubMed snapshot, from `references` or `cites_selected` |
 | `first_read`, `lead` | The first paper to read, or another candidate | Author, location in the target and reason |
 | `supported_by`, `challenged_by` | Evidence for or against a claim in the source | Author, location and the specific claim being assessed |
+| `uses_data` | A dataset release used by the paper | Reviewer, location **in the source paper** and scope of use |
 
 The [SQLite table](paper-links.sql) keys each link by question, source, relation and target. Each source can have one first read per question. The [JSON Schema](paper-links.schema.json) defines the portable fields. Import also checks IDs, duplicates and self-links. Repeating the same graph adds nothing. A conflict rolls back that file. Import checks structure, so verify citation provenance against the named snapshot before relying on an unfamiliar file.
 
 Filter with `--source`, `--target` or `--relation`. Export includes only the selected links, without notebook history. Review the free text before copying a file to `frontier/graphs/`. Use a public question ID from `agenda.json` there. Keep private investigations under `.local/`.
+
+## Find reports using the same data
+
+Start with [the biliary example](../research/cholangiocarcinoma/shared-data.md). Eleven reports use the same named release. The graph keeps each paper's **methods** separate from the citations recorded in PubMed.
+
+```bash
+python3 frontier init
+python3 frontier graph cca.source --target data:gbd:2021
+python3 frontier --json reuse cca.source data:gbd:2021 pmid:38642570
+```
+
+`reuse` compares the set of PubMed reports using a release with two clues in **this question's graph**. It counts unordered pairs linked by a direct citation in either direction, pairs that cite the supplied reference and their overlap. Check `citation_snapshots` before interpreting this comparison. Only recorded edges count. A sparse graph can miss many real links.
+
+To record evidence, use `relate QUESTION PAPER uses_data data:NAME:RELEASE "Scope" --at "Methods, data source" --by READER`. Choose a stable lowercase name and release identifier and document what they mean in the study. A method citation alone cannot establish use. A shared dataset alone cannot establish identical estimates.
+
+`init` adds `dataset_links` and a combined `research_links` view alongside existing `paper_links`, leaving prior entries intact. Exports containing dataset links use version 2. Paper-only exports remain version 1. Both are checked against the same [schema](paper-links.schema.json) and key rules.
 
 ## Look up evidence
 
