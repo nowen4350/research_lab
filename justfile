@@ -49,6 +49,7 @@ verify-transit run=".local/transit":
 
 # Recompute hidden motion, fork decisions and minimum waiting times under error limits.
 verify-motion:
+    python3 research/micromachines/awards.py
     python3 research/micromachines/motion.py --check
     python3 research/micromachines/fork_scores.py --check
     python3 research/micromachines/limits.py --check

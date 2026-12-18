@@ -4,6 +4,8 @@
 
 This is a selective reading list as of 18 December 2026. The studies use different scales, controls and endpoints. The [paper graph](../../frontier/graphs/machines.navigation.json) covers six reports on bile ducts. [Read the graph offline](#check-the-paper-trail) or [try the measurement example](#when-more-frames-cannot-help) without a warehouse.
 
+**What can one person do at home?** [Try a positioning experiment](bench.md) with a printed stage and an inert target. The same note [connects one paper to three federal awards](bench.md#follow-the-funding) without assigning a grant total to the paper.
+
 ## Three scales, three different capabilities
 
 | Machine | Demonstrated | What remains outside the machine |
