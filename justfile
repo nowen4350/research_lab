@@ -26,6 +26,10 @@ verify-replication run=".local/replication":
 verify-evidence run=".local/evidence-frontier":
     python3 research/evidence-frontier/analyze.py {{quote(run)}} --check
 
+# Verify the response to every possible departure signal before scoring the fixed schedule.
+verify-transit run=".local/transit":
+    python3 research/transit/alert_scores.py {{quote(run)}} --check
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

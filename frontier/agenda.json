@@ -882,5 +882,30 @@
       "body": "The five 2021 counts are compatible with 216,768.3 new cases for the combined gallbladder and biliary category. The two 1990 integers and the table cannot all be nearest roundings of the same value. Rounding versus truncation could explain the difference.",
       "ref": "repo:research/cholangiocarcinoma/shared-data.md"
     }
+  },
+  {
+    "id": "supply.switches",
+    "track": "supply",
+    "question": "Can we forecast the value of raising and withdrawing alerts separately in another year?",
+    "reason": "Two policies spent the same amount. The one that changed fewer decisions saved more, and two destinations drove the average advantage over random.",
+    "next_step": "Identify a new year with the same fields. Freeze separate forecasts of avoided and introduced errors for both directions, including unavailable updates.",
+    "test": "Keep the original prices and reserve updates for a quarter of each day’s flights. Compare against the old rule, close calls and random checks before and after omitting each destination. State what observation would rule out using the policy.",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 25,
+    "needs": [
+      "supply.external"
+    ],
+    "related": [
+      "replication.value",
+      "logic.spillover"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "body": "The two sets of 583 exclusive checks had different effects on misses and false alarms.",
+        "ref": "repo:research/transit/README.md"
+      }
+    ]
   }
 ]

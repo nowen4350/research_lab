@@ -32,18 +32,6 @@ Specify a fresh test split by study and time. Compare 100 summary matches with a
 
 `search.expand` · reason · about 15 min for the next step · Needs [search.transfer](#search-transfer) · [research/question-search/transfer.md](../research/question-search/transfer.md)
 
-<a id="supply-external"></a>
-
-### Does an early observation improve a real delivery decision on a new route?
-
-A test outside medicine can expose leakage, unrealistic timing and bad assumptions about transfer at lower stakes.
-
-Identify an openly reusable shipment or transit log with forecast times, actual events and a route split. Document which information was available at each decision.
-
-**Test**  Freeze an untouched route and later month. Score alerting versus waiting with declared error costs, never credit a hypothetical reroute with an unobserved outcome. Report when causal value cannot be identified.
-
-`supply.external` · collect · about 25 min for the next step · Needs [supply.transfer](#supply-transfer)
-
 <a id="cca-policy"></a>
 
 ### What comparison would distinguish extra warning time from longer or better life after resection?
@@ -67,6 +55,18 @@ Start with the judged, non-identifying retrieval tasks. Hide one field, price th
 **Test**  Freeze the candidate set and cost budget. Report held-out relevance, missing judgments and reader agreement separately. Do not convert relevance scores into clinical benefit.
 
 `evidence.context` · collect · about 25 min for the next step · [research/evidence-frontier/protocol.md](../research/evidence-frontier/protocol.md) · [arxiv:2601.06407](https://arxiv.org/abs/2601.06407)
+
+<a id="supply-switches"></a>
+
+### Can we forecast the value of raising and withdrawing alerts separately in another year?
+
+Two policies spent the same amount. The one that changed fewer decisions saved more, and two destinations drove the average advantage over random.
+
+Identify a new year with the same fields. Freeze separate forecasts of avoided and introduced errors for both directions, including unavailable updates.
+
+**Test**  Keep the original prices and reserve updates for a quarter of each day’s flights. Compare against the old rule, close calls and random checks before and after omitting each destination. State what observation would rule out using the policy.
+
+`supply.switches` · collect · about 25 min for the next step · Needs [supply.external](#supply-external) · [research/transit/README.md](../research/transit/README.md)
 
 <a id="agents-language"></a>
 
@@ -178,7 +178,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (18)
+## Checks with results (19)
 
 <a id="search-stopping"></a>
 
@@ -251,6 +251,14 @@ For N units, S usual successes and M alerts the sharp bounds are −min(M,S) thr
 The December 17, 2026 search returned 50 records. None of the eight randomized records had posted registry results. This screen leaves the action question open. [Read the check](../research/early-warning/contrasts.md)
 
 `cca.registry` · [nct:NCT06690281](https://clinicaltrials.gov/study/NCT06690281) · [nct:NCT06171321](https://clinicaltrials.gov/study/NCT06171321) · [nct:NCT05743959](https://clinicaltrials.gov/study/NCT05743959)
+
+<a id="supply-external"></a>
+
+### Does an early observation improve a real delivery decision on a new route?
+
+On 6,856 scheduled flights to eight unseen destinations, buying 1,703 updates by predicted value saved 8.92 points per 100 versus the schedule. Checking the closest decisions saved 10.03. The first rule beat random in only two destinations. The score measures alert quality at invented costs. We cannot identify a rerouting benefit. [Read the check](../research/transit/README.md)
+
+`supply.external` · Needs [supply.transfer](#supply-transfer)
 
 <a id="supply-transfer"></a>
 

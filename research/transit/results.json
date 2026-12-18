@@ -1,0 +1,343 @@
+{
+  "scheduled": 6856,
+  "no_departure": 254,
+  "no_arrival_after_departure": 20,
+  "graded": 6582,
+  "late": 2250,
+  "days": 31,
+  "policies": {
+    "value": {
+      "slots": 1703,
+      "false_alarms": 1268,
+      "misses": 902,
+      "alerts": 2616,
+      "changes": 761,
+      "loss": 4059.15,
+      "loss_per_100": 59.205805,
+      "net_saved_per_100": 8.9243,
+      "predicted_net_per_100": 9.690037,
+      "break_even_fee": 0.409278
+    },
+    "random": {
+      "slots": 1703,
+      "false_alarms": 1391.515623,
+      "misses": 904.771814,
+      "alerts": 2736.743809,
+      "changes": 606.041296,
+      "loss": 4190.981064,
+      "loss_per_100": 61.128662,
+      "net_saved_per_100": 7.001443,
+      "predicted_net_per_100": 7.063858,
+      "break_even_fee": 0.331867
+    },
+    "near": {
+      "slots": 1703,
+      "false_alarms": 1477,
+      "misses": 807,
+      "alerts": 2920,
+      "changes": 603,
+      "loss": 3983.15,
+      "loss_per_100": 58.097287,
+      "net_saved_per_100": 10.032818,
+      "predicted_net_per_100": 9.459411,
+      "break_even_fee": 0.453905
+    },
+    "schedule": {
+      "slots": 0,
+      "false_alarms": 1722,
+      "misses": 983,
+      "alerts": 2989,
+      "changes": 0,
+      "loss": 4671,
+      "loss_per_100": 68.130105,
+      "net_saved_per_100": 0
+    },
+    "wait": {
+      "slots": 0,
+      "false_alarms": 0,
+      "misses": 2250,
+      "alerts": 0,
+      "changes": 2989,
+      "loss": 6750,
+      "loss_per_100": 98.453909,
+      "net_saved_per_100": -30.323804
+    },
+    "alert": {
+      "slots": 0,
+      "false_alarms": 4332,
+      "misses": 0,
+      "alerts": 6582,
+      "changes": 3593,
+      "loss": 4332,
+      "loss_per_100": 63.185531,
+      "net_saved_per_100": 4.944574
+    },
+    "all": {
+      "slots": 6856,
+      "false_alarms": 391,
+      "misses": 668,
+      "alerts": 1973,
+      "changes": 2440,
+      "loss": 2737.8,
+      "loss_per_100": 39.932905,
+      "net_saved_per_100": 28.1972
+    },
+    "simple": {
+      "slots": 6856,
+      "false_alarms": 300,
+      "misses": 706,
+      "alerts": 1844,
+      "changes": 2563,
+      "loss": 2760.8,
+      "loss_per_100": 40.268378,
+      "net_saved_per_100": 27.861727
+    }
+  },
+  "value_gain_per_100": {
+    "random": 1.922857,
+    "near": -1.108518,
+    "schedule": 8.9243
+  },
+  "wins_vs_random_by_destination": 2,
+  "beats_schedule": true,
+  "advance": false,
+  "primary_omit_day": [
+    1.692646,
+    2.134461
+  ],
+  "primary_omit_destination": [
+    -0.603109,
+    3.580694
+  ],
+  "value_gain_per_100_including_missing_arrivals": {
+    "random": [
+      1.882939,
+      2.013853
+    ],
+    "near": [
+      -1.108518,
+      -1.108518
+    ],
+    "schedule": [
+      8.895128,
+      9.011814
+    ],
+    "wait": [
+      39.058489,
+      39.816949
+    ],
+    "alert": [
+      3.673425,
+      4.081826
+    ],
+    "all": [
+      -19.345828,
+      -19.170799
+    ],
+    "simple": [
+      -19.010356,
+      -18.835327
+    ]
+  },
+  "destinations": {
+    "ATL": {
+      "scheduled": 1463,
+      "graded": 1429,
+      "gain_per_100_vs_random": -4.188363
+    },
+    "BNA": {
+      "scheduled": 572,
+      "graded": 537,
+      "gain_per_100_vs_random": -6.660247
+    },
+    "BOS": {
+      "scheduled": 1159,
+      "graded": 1096,
+      "gain_per_100_vs_random": 14.339104
+    },
+    "DEN": {
+      "scheduled": 633,
+      "graded": 624,
+      "gain_per_100_vs_random": 19.293074
+    },
+    "DFW": {
+      "scheduled": 683,
+      "graded": 618,
+      "gain_per_100_vs_random": -1.310055
+    },
+    "ORD": {
+      "scheduled": 1196,
+      "graded": 1143,
+      "gain_per_100_vs_random": -2.447085
+    },
+    "PBI": {
+      "scheduled": 752,
+      "graded": 741,
+      "gain_per_100_vs_random": -0.726676
+    },
+    "PHX": {
+      "scheduled": 398,
+      "graded": 394,
+      "gain_per_100_vs_random": -3.375008
+    }
+  },
+  "routes": {
+    "EWR-ATL": {
+      "scheduled": 445,
+      "graded": 431,
+      "gain_per_100_vs_random": -2.183767
+    },
+    "EWR-BNA": {
+      "scheduled": 201,
+      "graded": 185,
+      "gain_per_100_vs_random": -2.201453
+    },
+    "EWR-BOS": {
+      "scheduled": 395,
+      "graded": 378,
+      "gain_per_100_vs_random": 6.248367
+    },
+    "EWR-DEN": {
+      "scheduled": 247,
+      "graded": 244,
+      "gain_per_100_vs_random": -11.439532
+    },
+    "EWR-DFW": {
+      "scheduled": 232,
+      "graded": 209,
+      "gain_per_100_vs_random": -1.274933
+    },
+    "EWR-ORD": {
+      "scheduled": 378,
+      "graded": 358,
+      "gain_per_100_vs_random": -4.639333
+    },
+    "EWR-PBI": {
+      "scheduled": 269,
+      "graded": 265,
+      "gain_per_100_vs_random": 0.778629
+    },
+    "EWR-PHX": {
+      "scheduled": 223,
+      "graded": 219,
+      "gain_per_100_vs_random": -3.67186
+    },
+    "JFK-ATL": {
+      "scheduled": 156,
+      "graded": 156,
+      "gain_per_100_vs_random": -2.477506
+    },
+    "JFK-BNA": {
+      "scheduled": 62,
+      "graded": 60,
+      "gain_per_100_vs_random": -9.71
+    },
+    "JFK-BOS": {
+      "scheduled": 495,
+      "graded": 475,
+      "gain_per_100_vs_random": 23.783299
+    },
+    "JFK-DEN": {
+      "scheduled": 58,
+      "graded": 57,
+      "gain_per_100_vs_random": 7.232854
+    },
+    "JFK-DFW": {
+      "scheduled": 62,
+      "graded": 51,
+      "gain_per_100_vs_random": -5.151692
+    },
+    "JFK-ORD": {
+      "scheduled": 181,
+      "graded": 172,
+      "gain_per_100_vs_random": -8.614339
+    },
+    "JFK-PBI": {
+      "scheduled": 171,
+      "graded": 169,
+      "gain_per_100_vs_random": 7.37894
+    },
+    "JFK-PHX": {
+      "scheduled": 175,
+      "graded": 175,
+      "gain_per_100_vs_random": -2.996735
+    },
+    "LGA-ATL": {
+      "scheduled": 862,
+      "graded": 842,
+      "gain_per_100_vs_random": -5.532839
+    },
+    "LGA-BNA": {
+      "scheduled": 309,
+      "graded": 292,
+      "gain_per_100_vs_random": -8.948703
+    },
+    "LGA-BOS": {
+      "scheduled": 269,
+      "graded": 243,
+      "gain_per_100_vs_random": 8.840828
+    },
+    "LGA-DEN": {
+      "scheduled": 328,
+      "graded": 323,
+      "gain_per_100_vs_random": 44.568826
+    },
+    "LGA-DFW": {
+      "scheduled": 389,
+      "graded": 358,
+      "gain_per_100_vs_random": -0.718711
+    },
+    "LGA-ORD": {
+      "scheduled": 637,
+      "graded": 613,
+      "gain_per_100_vs_random": 0.6062
+    },
+    "LGA-PBI": {
+      "scheduled": 312,
+      "graded": 307,
+      "gain_per_100_vs_random": -6.467019
+    }
+  },
+  "exploratory_switches_if_checked": {
+    "both": {
+      "flights": 1120,
+      "predicted_gross": 506.340446,
+      "graded": 1081,
+      "gross": 527,
+      "added": 194,
+      "added_late": 160,
+      "removed": 189,
+      "removed_late": 27
+    },
+    "neither": {
+      "flights": 4570,
+      "predicted_gross": 1315.689025,
+      "graded": 4394,
+      "gross": 1333,
+      "added": 445,
+      "added_late": 350,
+      "removed": 1014,
+      "removed_late": 159
+    },
+    "near_only": {
+      "flights": 583,
+      "predicted_gross": 227.346806,
+      "graded": 549,
+      "gross": 246,
+      "added": 73,
+      "added_late": 59,
+      "removed": 147,
+      "removed_late": 16
+    },
+    "value_only": {
+      "flights": 583,
+      "predicted_gross": 243.158481,
+      "graded": 558,
+      "gross": 170,
+      "added": 0,
+      "added_late": 0,
+      "removed": 378,
+      "removed_late": 52
+    }
+  }
+}

@@ -41,6 +41,8 @@ This is sequential decision making under partial information. The [small experim
 
 The [clinical search](../research/question-search/) found more known matches when the question type was available. Missing judgments could reverse the lead. In the [replication forecast](../research/replication/), all target measurements were available for scoring. A rule that predicted a saving of 0.48 instead lost 0.15 against stopping. Forecasting **where a decision will change** and forecasting **whether changing it will help** require separate checks.
 
+In [the flight test](../research/transit/), the model chose updates that changed 761 alert decisions. Checking the closest calls changed only 603 decisions but saved 76 more points at the same price. Compare **which errors a change prevents** and **which errors it introduces**. Repeat the comparison by site or destination before relying on the average.
+
 ## A proposed test
 
 1. **Freeze tasks before scoring.** Separate reports from the same trial or cohort, then split by source group and time. Keep related versions on the same side of the split. Use dated text that was actually available at the cutoff.
