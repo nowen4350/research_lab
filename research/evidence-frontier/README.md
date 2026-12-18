@@ -8,6 +8,8 @@ The studies here measure search relevance, reported outcomes, evidence location 
 
 ## Findings from the reference run
 
+For a separate comparison that searches beyond the judged pool, see [which detail is worth a reading slot](../question-search/). The two studies use different tasks and denominators.
+
 | Task | Finding | What the score means |
 | --- | --- | --- |
 | Mask a field in 40 molecular case descriptions | With five units of time, buying the missing field for one unit then reading found 28 matches. Spending all five on disease-only search found 11. | Top-grade NIST match, assuming a complete field was available. |
