@@ -11,6 +11,23 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 | `just replay grants-v1 grants "$FUNDING"` | The [FY2016 grant study](../research/grant-traces/) and its [three source releases](../data/funding/). The original query also checks the hash of a private 976 KB file of publication years. |
 | `just replay grants-v2 grant-review "$FUNDING"` | The [two-cohort review test](../research/grant-traces/transfer.md), five manifests and both year extracts. Use `grant-plan` for the selections alone. The 2016 check remains available under both versions. |
 | `just replay grants-v3 funding "$FUNDING"` | The [expanded reader](../data/funding/#how-to-check-a-change-to-the-reader), 45 current Parquet files, receipts and both year extracts. Use `grant-refresh` for study compatibility or `grant-amounts` for the [ledger comparison](../research/grant-traces/differences.md). |
+| `just replay marts-v1 marts "$MARTS"` | [Four reduced inputs](../data/marts/#choose-the-population) for the PubMed summaries and both grant years. Use `.local/marts` for the default local directory. |
+| `just replay marts-v1 queries "$MARTS"` | Five PubMed versions with interval details, cited text and notice records. Runs all 17 registered SQL queries and checks the complete results. |
+
+### Rebuild an old warehouse version
+
+The [marts-v1 release](marts-v1.json) pins the build recipes and the public locks together. The native source checks are `just replay marts-v1 warehouse "$PUBMED_ROOT"` and `just replay marts-v1 funding "$FUNDING"`. A working private copy needs only its DuckDB files and receipts for the two reduced checks above.
+
+If a file is missing and the current reader has changed, run the [build commands](../data/marts/#build-or-move-a-version) in the pinned tree. This example rebuilds the statistics input in an empty directory. Set `PUBMED_ROOT` to the absolute path of the original warehouse first.
+
+```bash
+commit=$(python3 -c "import json; print(json.load(open('releases/marts-v1.json'))['commit'])")
+mkdir -p .local/tmp
+work=$(mktemp -d "$PWD/.local/tmp/marts.XXXXXXXX")
+git archive "$commit" | tar -xf - -C "$work"
+just --justfile "$work/justfile" build-mart stats-v1 "$work/.local/marts" "$PUBMED_ROOT"
+just --justfile "$work/justfile" study-sql research/statistical-checks/interval_counts.sql
+```
 
 ### A change that needed a new version
 

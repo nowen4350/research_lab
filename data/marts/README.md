@@ -89,6 +89,6 @@ uv run --locked python -m data.marts draft r01-2016-v2 "$MARTS" "$FUNDING" \
 ```
 
 3. For a changed query, review its population and compare against the native input. For example, `uv run --locked python -m research.queries "$PUBMED_ROOT" --reference statistical-checks` prints the full-input checksums for the registered searches. Keep the old mapping. For a new `queries-v2.json`, use `--version v2` with the reference command, then `just verify-queries "$MARTS" v2`. Use `just study-sql PATH_TO_SQL "$MARTS" v2` to select that list. The default remains `v1`.
-4. Check the prior [Git release](../../releases/) and the new tables. A changed reader cannot rebuild an old name under a new recipe. Use the pinned Git tree for a historical rebuild. Existing files remain queryable from the matching lock independently of the current builder.
+4. Check the prior [Git release](../../releases/) and the new tables. A changed reader cannot rebuild an old name under a new recipe. Use the [pinned Git tree for a historical rebuild](../../releases/#rebuild-an-old-warehouse-version). Existing files remain queryable from the matching lock independently of the current builder.
 
 For an offline test without private collections, run `uv run --locked python -m pytest -q data/marts data/funding/test_marts.py data/pubmed/tests/test_demo.py research/test_queries.py`. The tests include invented XML and funding ZIPs, cached and cold builds, partial files, changed dependencies and an edited population filter.

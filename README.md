@@ -84,6 +84,8 @@ Run `just releases` to find a study version and its required files. Try `just re
 
 Use `just marts` to see [versioned DuckDB inputs](data/marts/) for specific questions. With the private files installed, `just study-sql research/statistical-checks/interval_counts.sql` opens the saved query's exact population. The seven versions share 11 files totaling 56.4 MiB in the reference build.
 
+To check the original study inputs and code together, run `just replay marts-v1 marts .local/marts` for the published summaries and `just replay marts-v1 queries .local/marts` for the complete set of PubMed queries. [Rebuild a missing version](releases/#rebuild-an-old-warehouse-version) from the original sources.
+
 With Python 3.12–3.14 and `just`, run `just verify-public` from a fresh checkout. It checks the public questions and graph round trip in a temporary database, the [two cameras](research/micromachines/fork.md), [printed counts](research/statistical-checks/percentages.md), [vehicle schedules](research/early-warning/spillover.md) and [27-review policy](research/question-search/transfer-review.md). It needs no third-party Python packages, private data or network access.
 
 The full unit tests use the locked environment.
