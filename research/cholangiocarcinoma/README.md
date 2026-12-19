@@ -25,6 +25,8 @@ An abstract qualifies for the Bayesian marker if it uses selected Bayesian terms
 
 ## Run
 
+With [small local databases](../../data/marts/), use `just study-sql research/cholangiocarcinoma/timeline.sql`. The [seven saved queries](queries-v1.json) use `biliary-v1` and preserve both direct and broader mentions.
+
 With the reference databases installed, run `uv run --locked python data/pubmed/summary_tables.py "$PUBMED_ROOT" --check` from the repository root. To use other inputs, prepare the [PubMed demo or a full topic database](../../data/pubmed/) and set `PUBMED_ROOT`. The demo has no 2025 results. Run individual queries as follows.
 
 ```bash

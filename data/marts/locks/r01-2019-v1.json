@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "name": "r01-2019-v1",
+  "nodes": {
+    "awards": {
+      "engine": "2.0.1",
+      "inputs": {
+        "fy": 2019,
+        "loader_sha256": "ddeb0927ea677b736abda05f5edc51cb4fc46bd1e5b506d8c99ba643528d6e94",
+        "projection": "ae9648af3f1a8607e90be26f75a134e93830e722e71336b170490d5f2704e008",
+        "releases": {
+          "assistance-fy2019-v1.json": "4697ad3f416d4104cf9a8398634d6ddddd2029175e9a3d96351fcf4a94adba35",
+          "nih-projects-fy2019-v1.json": "816657c1c63fab9106d918c3c8fa6feed364c5a98e76753803e9fd3284c43735"
+        }
+      },
+      "key": "8a6e64153b83c985bc7629c85f76f4aa41ab3ba6a1eeca47c15516e51d5aac36",
+      "name": "awards",
+      "parents": {},
+      "sql_sha256": "14afffe6e2b73e5b79c91582550c3b8f1eb77794c99dfb0d80fec3d400f4679f",
+      "tables": {
+        "actions": {
+          "columns": [
+            [
+              "transaction_id",
+              "VARCHAR"
+            ],
+            [
+              "award_id",
+              "VARCHAR"
+            ],
+            [
+              "fain",
+              "VARCHAR"
+            ],
+            [
+              "agency",
+              "VARCHAR"
+            ],
+            [
+              "subagency",
+              "VARCHAR"
+            ],
+            [
+              "fy",
+              "SMALLINT"
+            ],
+            [
+              "obligation",
+              "DECIMAL(20,2)"
+            ],
+            [
+              "action_type",
+              "VARCHAR"
+            ],
+            [
+              "recipient_uei",
+              "VARCHAR"
+            ],
+            [
+              "assistance_type",
+              "VARCHAR"
+            ]
+          ],
+          "rows": 5945,
+          "sha256": "0890d441b573cc6772f7366ea278d1a4fdd78b932b25afdef641a395b1de3190"
+        },
+        "projects": {
+          "columns": [
+            [
+              "project",
+              "VARCHAR"
+            ],
+            [
+              "fy",
+              "SMALLINT"
+            ],
+            [
+              "application_id",
+              "VARCHAR"
+            ],
+            [
+              "activity",
+              "VARCHAR"
+            ],
+            [
+              "application_type",
+              "VARCHAR"
+            ],
+            [
+              "subproject",
+              "VARCHAR"
+            ],
+            [
+              "total_cost",
+              "DECIMAL(20,2)"
+            ]
+          ],
+          "rows": 5094,
+          "sha256": "0a2afd7110b949058fe386beaa8c3c596335d3c9994765a1c82a99102933c2a1"
+        }
+      }
+    },
+    "neighbors": {
+      "engine": "2.0.1",
+      "inputs": {
+        "adjacent_sha256": "483537d2fb265517ce0b9fc307ec384a5a17065964efd341b1ee7795ae520152",
+        "fy": 2019,
+        "loader_sha256": "ddeb0927ea677b736abda05f5edc51cb4fc46bd1e5b506d8c99ba643528d6e94",
+        "projection": "ae9648af3f1a8607e90be26f75a134e93830e722e71336b170490d5f2704e008"
+      },
+      "key": "cddbdf372d4b9fdad7392b3617eb406e8a8609f33bbc6b8a5a78b0634c01c7e6",
+      "name": "neighbors",
+      "parents": {
+        "awards": "8a6e64153b83c985bc7629c85f76f4aa41ab3ba6a1eeca47c15516e51d5aac36"
+      },
+      "sql_sha256": "c649999f3052d7d8c7e9022775bd5e1e098798ae3b1416ee18490add91400d4f",
+      "tables": {
+        "adjacent": {
+          "columns": [
+            [
+              "fy",
+              "SMALLINT"
+            ],
+            [
+              "fain",
+              "VARCHAR"
+            ],
+            [
+              "agency",
+              "VARCHAR"
+            ],
+            [
+              "subagency",
+              "VARCHAR"
+            ],
+            [
+              "award_id",
+              "VARCHAR"
+            ],
+            [
+              "obligation",
+              "DECIMAL(20,2)"
+            ],
+            [
+              "recipient_uei",
+              "VARCHAR"
+            ]
+          ],
+          "rows": 7272,
+          "sha256": "5607f11b35f32c84a72fe94c7946afae66b5f106dd92976ed845cae285f01e09"
+        }
+      }
+    },
+    "papers": {
+      "engine": "2.0.1",
+      "inputs": {
+        "fy": 2019,
+        "loader_sha256": "ddeb0927ea677b736abda05f5edc51cb4fc46bd1e5b506d8c99ba643528d6e94",
+        "projection": "ae9648af3f1a8607e90be26f75a134e93830e722e71336b170490d5f2704e008",
+        "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+        "releases": {
+          "nih-links-v1.json": "206ee907025e000394d490a9cb43f19fcbf1763e232868122a5db2b6d0905c08"
+        },
+        "years_sha256": "f98cf2635fda1aa241749fefbca2c51cf2dd1fe944f8ddc0670b9980ecc4407e"
+      },
+      "key": "1cccae7ebd543d00da3ee0f10dcaa3196d30d499ede10b61682d31e87717cf1b",
+      "name": "papers",
+      "parents": {
+        "awards": "8a6e64153b83c985bc7629c85f76f4aa41ab3ba6a1eeca47c15516e51d5aac36"
+      },
+      "sql_sha256": "67a31f55bbb0cf7ee99b44057c31136cad55d7d7cbf97dfd07a452200a0d759f",
+      "tables": {
+        "links": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "project",
+              "VARCHAR"
+            ]
+          ],
+          "rows": 267707,
+          "sha256": "ed7fdb07834602b278fb6df4ecbe5adbb822058057ddd820a7ab2f216dc0fe1d"
+        },
+        "paper_years": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "pub_year",
+              "SMALLINT"
+            ]
+          ],
+          "rows": 56512,
+          "sha256": "34b9984736d478c1c2bacf77185ec61571b72dc259a6618167fbd9a959de6ac1"
+        }
+      }
+    }
+  },
+  "variables": {
+    "fy": 2019,
+    "through_year": 2025
+  }
+}

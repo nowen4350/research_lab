@@ -82,6 +82,8 @@ The repository includes code, documentation, synthetic examples, published aggre
 
 Run `just releases` to find a study version and its required files. Try `just replay lab-v1` with Git alone. [Named releases](releases/) keep the original SQL, shared code, dependency lock and input hashes together.
 
+Use `just marts` to see [versioned DuckDB inputs](data/marts/) for specific questions. With the private files installed, `just study-sql research/statistical-checks/interval_counts.sql` opens the saved query's exact population. The seven versions share 11 files totaling 56.4 MiB in the reference build.
+
 With Python 3.12–3.14 and `just`, run `just verify-public` from a fresh checkout. It checks the public questions and graph round trip in a temporary database, the [two cameras](research/micromachines/fork.md), [printed counts](research/statistical-checks/percentages.md), [vehicle schedules](research/early-warning/spillover.md) and [27-review policy](research/question-search/transfer-review.md). It needs no third-party Python packages, private data or network access.
 
 The full unit tests use the locked environment.

@@ -2,6 +2,8 @@
 
 Use the same SQL against local Parquet files or a native DuckDB copy. Optional Cloudflare R2 storage lets you keep versioned inputs and snapshots outside the machine doing the analysis.
 
+To rerun the saved studies, start with [small versioned DuckDB inputs](../marts/). `just verify-queries` checks all 17 PubMed queries using five private versions from a single snapshot. Use the full native files below to rebuild them or change the population.
+
 The source for real imports is the U.S. National Library of Medicine (NLM). See the [PubMed download page](https://pubmed.ncbi.nlm.nih.gov/download/) and [baseline README](https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/README.txt). A local snapshot can lag the live index. No NLM data or credentials are distributed here.
 
 ## Run a complete example offline

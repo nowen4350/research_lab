@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from warehouse import intervals, literature, native
@@ -58,12 +59,21 @@ def screen_digest(db):
     return digest
 
 
-def collect(root, scripts, *, reparse=False):
+def open_input(root, name, marts):
+    if marts:
+        from data.marts import open_mart
+
+        return open_mart("biliary-v1" if name == CCA else "stats-v1", root, deep=True)
+    return native.open_local(root, literature.TOPIC if name == CCA else "full")
+
+
+def collect(root, scripts, *, reparse=False, marts=False):
     """Run only the named aggregate queries. Never read a collection from the network."""
+    if marts and reparse:
+        raise ValueError("Reparsing intervals requires the full study texts")
     results = {}
     for name, tables in QUERIES.items():
-        scope = literature.TOPIC if name == CCA else "full"
-        with native.open_local(root, scope) as db:
+        with open_input(root, name, marts) as db:
             metadata = (
                 "SELECT id, recipe_sha256 FROM snapshot"
                 if name == CCA
@@ -118,10 +128,14 @@ def verify(actual):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(LAB))
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path, help="Warehouse root containing native/")
+    parser.add_argument(
+        "root", type=Path, help="Warehouse root containing native/ or mart objects/"
+    )
+    parser.add_argument("--marts", action="store_true", help="Use stats-v1 and biliary-v1")
     parser.add_argument("--check", action="store_true", help="Compare with the two reference runs")
     parser.add_argument("--reparse", action="store_true", help="Also re-extract every interval")
     options = parser.parse_args()
-    data = collect(options.root, queries(), reparse=options.reparse)
+    data = collect(options.root, queries(), reparse=options.reparse, marts=options.marts)
     print(verify(data) if options.check else json.dumps(data, indent=2, allow_nan=False))

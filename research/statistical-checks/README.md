@@ -22,6 +22,8 @@ This describes retrieval on PubMed `full-pubmed26n1767-e21942ab6af869c6`. It can
 
 ## Run the queries
 
+With [small local databases](../../data/marts/), use `just study-sql research/statistical-checks/interval_counts.sql`. The [query list](queries-v1.json) selects the full screen for population estimates, detailed intervals for the scale check, and text for the 100+ citation searches. The correction search also opens the notice records.
+
 With the reference databases installed, run `uv run --locked python data/pubmed/summary_tables.py "$PUBMED_ROOT" --check`. Add `--reparse` to compare every saved pair with a fresh extraction. For other inputs, follow the [PubMed guide](../../data/pubmed/) to prepare a native database and set `PUBMED_ROOT`. From the repository root, use the demo or a full snapshot.
 
 ```bash

@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "name": "biliary-v1",
+  "nodes": {
+    "biliary": {
+      "engine": "2.0.1",
+      "inputs": {
+        "loader_sha256": "42cab250958355ae3a47b667de80e45c6e297d655e34f0cc1ea7ce966bcca96b",
+        "snapshot": {
+          "snapshot": "full-pubmed26n1767-e21942ab6af869c6",
+          "topic_sha256": "d2e8cb124616e0bf8bb0f1000b2f6c795c67ff0e64a84b3f3d1560322f8b0018"
+        },
+        "topic": "biliary"
+      },
+      "key": "186d15daf1b924452cbea6d80fca00fb6c379856927b59540727790c1a30e7a6",
+      "name": "biliary",
+      "parents": {},
+      "sql_sha256": "20d5217d30586e92397e3ba417238d63e284fe9780b59e654cc8f6cbf1fd41d9",
+      "tables": {
+        "articles": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "year",
+              "SMALLINT"
+            ],
+            [
+              "scope",
+              "VARCHAR"
+            ],
+            [
+              "in_title",
+              "VARCHAR"
+            ],
+            [
+              "title",
+              "VARCHAR"
+            ],
+            [
+              "abstract",
+              "VARCHAR"
+            ],
+            [
+              "confidence",
+              "BOOLEAN"
+            ],
+            [
+              "p_value",
+              "BOOLEAN"
+            ],
+            [
+              "bayes",
+              "BOOLEAN"
+            ],
+            [
+              "posterior_term",
+              "BOOLEAN"
+            ],
+            [
+              "frequentist",
+              "BOOLEAN"
+            ]
+          ],
+          "rows": 32084,
+          "sha256": "50e56cceea737cc3c169aded6878126c21f12ef641afdf616ee9c99508313cf7"
+        },
+        "methods": {
+          "columns": [
+            [
+              "year",
+              "SMALLINT"
+            ],
+            [
+              "scope",
+              "VARCHAR"
+            ],
+            [
+              "confidence",
+              "BOOLEAN"
+            ],
+            [
+              "p_value",
+              "BOOLEAN"
+            ],
+            [
+              "bayes",
+              "BOOLEAN"
+            ],
+            [
+              "posterior_term",
+              "BOOLEAN"
+            ],
+            [
+              "frequentist",
+              "BOOLEAN"
+            ],
+            [
+              "screened",
+              "BOOLEAN"
+            ],
+            [
+              "papers",
+              "BIGINT"
+            ]
+          ],
+          "rows": 1336,
+          "sha256": "adeac5fb4a706ed1f05ab7bd91256c6f64acdfc1cc40de080e21abac9f90f3a6"
+        },
+        "snapshot": {
+          "columns": [
+            [
+              "id",
+              "VARCHAR"
+            ],
+            [
+              "credit",
+              "VARCHAR"
+            ],
+            [
+              "recipe_sha256",
+              "VARCHAR"
+            ]
+          ],
+          "rows": 1,
+          "sha256": "d6255297a84475e08e218d9e1c9e1e20232400aec223bf444469d33146c230e3"
+        }
+      }
+    }
+  },
+  "variables": {}
+}

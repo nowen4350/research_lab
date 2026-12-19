@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "name": "intervals-v1",
+  "nodes": {
+    "intervals": {
+      "engine": "2.0.1",
+      "inputs": {
+        "loader_sha256": "42cab250958355ae3a47b667de80e45c6e297d655e34f0cc1ea7ce966bcca96b",
+        "snapshot": {
+          "intervals_sha256": "812635d4b61530c483ed17fd3de15111d8eb5dca2072f5879aacbb8db3df55ab",
+          "pairs": 278022,
+          "snapshot": "full-pubmed26n1767-e21942ab6af869c6",
+          "study_path_sha256": "1502ce781440e4d5c8dbe91cddcb4deb7bf57da5d8b50d8b6e5ba2536be1a48a"
+        },
+        "topic": "stats"
+      },
+      "key": "cfb275908d50efd6cdf5712259fac65b22a366e4db0a9a80e11b91aa0d1f1d9e",
+      "name": "intervals",
+      "parents": {},
+      "sql_sha256": "0ba92ff367e24a5eb9206d68b96d0d67e2c4a2c19626d555933cdab94c0d532d",
+      "tables": {
+        "reported_intervals": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "fragment",
+              "VARCHAR"
+            ],
+            [
+              "estimate",
+              "DOUBLE"
+            ],
+            [
+              "ci_low",
+              "DOUBLE"
+            ],
+            [
+              "ci_high",
+              "DOUBLE"
+            ],
+            [
+              "p_value",
+              "DOUBLE"
+            ],
+            [
+              "signal",
+              "VARCHAR"
+            ],
+            [
+              "approx_wald_p",
+              "DOUBLE"
+            ]
+          ],
+          "rows": 278022,
+          "sha256": "93c9d455dd27fdf6e15af2640f0e41d9ecd0de1bdee5e2d9f95c38aa33d7807a"
+        },
+        "studies": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "year",
+              "SMALLINT"
+            ],
+            [
+              "citing_pmids",
+              "UINTEGER"
+            ]
+          ],
+          "rows": 160136,
+          "sha256": "a4f6c370a9c464f23f4f12d9f118d2259df3f0d141a1bd7bf5f0126f01571af8"
+        }
+      }
+    }
+  },
+  "variables": {}
+}

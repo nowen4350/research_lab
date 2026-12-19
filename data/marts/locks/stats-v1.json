@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "name": "stats-v1",
+  "nodes": {
+    "stats": {
+      "engine": "2.0.1",
+      "inputs": {
+        "loader_sha256": "42cab250958355ae3a47b667de80e45c6e297d655e34f0cc1ea7ce966bcca96b",
+        "snapshot": {
+          "intervals_sha256": "812635d4b61530c483ed17fd3de15111d8eb5dca2072f5879aacbb8db3df55ab",
+          "pairs": 278022,
+          "snapshot": "full-pubmed26n1767-e21942ab6af869c6",
+          "study_path_sha256": "1502ce781440e4d5c8dbe91cddcb4deb7bf57da5d8b50d8b6e5ba2536be1a48a"
+        },
+        "topic": "stats"
+      },
+      "key": "a9427dca41da6f9d0468ff3c44a26b917b7314adda6372f11d3dfafa910c28a1",
+      "name": "stats",
+      "parents": {},
+      "sql_sha256": "d3de75d0db9d598930a1b5cac0eb12cda340a96984c98926b563aae12217edc9",
+      "tables": {
+        "interval_cache": {
+          "columns": [
+            [
+              "snapshot_id",
+              "VARCHAR"
+            ],
+            [
+              "recipe",
+              "VARCHAR"
+            ],
+            [
+              "pairs",
+              "BIGINT"
+            ]
+          ],
+          "rows": 1,
+          "sha256": "48ac42c12fc50de8ffdf83be98321b070ee98b313b89643343973f6721844fa3"
+        },
+        "reported_intervals": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "p_value",
+              "DOUBLE"
+            ],
+            [
+              "signal",
+              "VARCHAR"
+            ]
+          ],
+          "rows": 278022,
+          "sha256": "7c06e5fcb7b21c6d0973dad84458dff3f68365a52615b73fb71c4e32b3d6bf82"
+        },
+        "snapshot": {
+          "columns": [
+            [
+              "id",
+              "VARCHAR"
+            ],
+            [
+              "credit",
+              "VARCHAR"
+            ]
+          ],
+          "rows": 1,
+          "sha256": "a541c0de83d8d956c868a6ef07e96be27c792017918330e0026f522ddacbada6"
+        },
+        "studies": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "year",
+              "SMALLINT"
+            ],
+            [
+              "citing_pmids",
+              "UINTEGER"
+            ]
+          ],
+          "rows": 160136,
+          "sha256": "a4f6c370a9c464f23f4f12d9f118d2259df3f0d141a1bd7bf5f0126f01571af8"
+        }
+      }
+    }
+  },
+  "variables": {}
+}

@@ -16,6 +16,9 @@ def test_index_gate(tmp_path):
     private = [
         ".local/notes.json",
         "research/study/inputs.duckdb.wal",
+        "warehouse/objects/key/data.duckdb",
+        "warehouse/objects/key/receipt.json",
+        "warehouse/mart-drafts/stats-v2.json",
         "research/study/predictions.json",
         "research/study/review.json",
         "research/study/review-answers.json",
@@ -52,7 +55,9 @@ def test_index_gate(tmp_path):
         assert path in str(result.value)
 
 
-@pytest.mark.parametrize("scope", ["releases", "data/provider", "research/study"])
+@pytest.mark.parametrize(
+    "scope", ["releases", "data/provider", "data/marts/locks", "research/study"]
+)
 def test_release_files_are_append_only(tmp_path, scope):
     def git(*args):
         subprocess.run(["git", *args], cwd=tmp_path, check=True)

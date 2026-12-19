@@ -28,14 +28,16 @@ def compare(db, root, reference, *, pubmed=None):
         target = year_path(root, inputs)
         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         save(target, data)
-    unknown = db.execute("SELECT project FROM first_seen WHERE undated>0").fetchall()
     print(year, added, "additional actions,", matched, "in the matched projects")
+    return review_sets(db, year)
+
+
+def review_sets(db, year):
+    unknown = db.execute("SELECT project FROM first_seen WHERE undated>0").fetchall()
     return missing(db, year, 2), set(missing(db, year, 5)), {r[0] for r in unknown}
 
 
 def check(root, *, pubmed=None):
-    seal = json.loads(SEAL.read_bytes())
-    result = json.loads((HERE / "transfer-v1.json").read_bytes())
     original = json.loads((HERE / "fy2016-v1.json").read_bytes())
     test = json.loads((HERE / "fy2019-v1.json").read_bytes())
     if original["projection"] != test["projection"] or test["projection"] == extract.recipe():
@@ -44,6 +46,12 @@ def check(root, *, pubmed=None):
         training, labels, _ = compare(db, root, original, pubmed=pubmed)
     with catalog.connect() as db:
         eligible, gaps, unknown = compare(db, root, test, pubmed=pubmed)
+    check_review(training, labels, eligible, gaps, unknown)
+
+
+def check_review(training, labels, eligible, gaps, unknown):
+    seal = json.loads(SEAL.read_bytes())
+    result = json.loads((HERE / "transfer-v1.json").read_bytes())
     choices = forecast(training, labels, eligible)
     if digest(canonical(choices)) != seal["choices_sha256"]:
         raise ValueError("New reader changed the frozen choices")

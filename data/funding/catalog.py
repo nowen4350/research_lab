@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 
 import duckdb
+import pyarrow as pa
+import pyarrow.csv as csv
 
 from data.funding import extract, sources
 
@@ -25,6 +27,30 @@ def register(db, cache, manifests, *, deep=True, projection=None):
             table = table.project(extract.ACTION_VIEW)
         table.create_view(name)
     return identities
+
+
+def nearby(lock, year):
+    """Only use complete, non-overlapping Treasury years on either side."""
+    sources.validate(lock)
+    required = {(year - 1, "All"), (year + 1, "All")}
+    selected = {k: v for k, v in lock["sources"].items() if sources.identify(k) in required}
+    if len(selected) != 2:
+        raise ValueError("Need complete Treasury files on both sides")
+    return {"format": 1, "sources": selected}
+
+
+def register_years(db, data):
+    if not data:
+        raise ValueError("No PubMed records found")
+    table = csv.read_csv(
+        pa.BufferReader(data),
+        read_options=csv.ReadOptions(column_names=["pmid", "pub_year"]),
+        parse_options=csv.ParseOptions(delimiter="\t"),
+        convert_options=csv.ConvertOptions(
+            column_types={"pmid": pa.int64(), "pub_year": pa.int16()}
+        ),
+    )
+    db.register("paper_years", table)
 
 
 def connect():

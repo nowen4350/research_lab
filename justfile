@@ -16,6 +16,35 @@ audit:
 docs:
     @uv run --locked python frontier/check_docs.py
 
+# List private DuckDB inputs and row counts from their public locks.
+marts:
+    @uv run --locked python -m data.marts list
+
+# Print the relative files to copy for just one version.
+mart-files name:
+    @uv run --locked python -m data.marts files {{quote(name)}}
+
+# Build a locked version locally. Warm builds need no source directory.
+build-mart name root source="":
+    @uv run --locked python -m data.marts build {{quote(name)}} {{quote(root)}} {{if source == "" { "" } else { quote(source) } }}
+
+# Query one version with a SELECT or WITH statement from a file, stdin or a string.
+sql name root=".local/marts" query="":
+    @uv run --locked python -m data.marts sql {{quote(name)}} {{quote(root)}} {{if query == "" { "" } else { "-c " + quote(query) } }}
+
+# Use the database version registered by this study for this query.
+study-sql file root=".local/marts" version="v1":
+    @uv run --locked python -m research.queries {{quote(root)}} --run {{quote(file)}} --version {{quote(version)}}
+
+# Compare every registered PubMed query with the corresponding native warehouse result.
+verify-queries root=".local/marts" version="v1":
+    @uv run --locked python -m research.queries {{quote(root)}} --check --version {{quote(version)}}
+
+# Check eight PubMed summaries, two grant cohorts, differences and frozen decisions.
+verify-marts root=".local/marts":
+    uv run --locked python data/pubmed/summary_tables.py {{quote(root)}} --marts --check
+    uv run --locked python research/grant-traces/verify_marts.py {{quote(root)}}
+
 # Replay a published Git tree with its original SQL, helpers and pinned inputs.
 replay version check="public" external="":
     @python3 research/release.py replay {{quote(version)}} {{quote(check)}} {{quote(external)}}

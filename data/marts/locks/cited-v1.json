@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "name": "cited-v1",
+  "nodes": {
+    "cited": {
+      "engine": "2.0.1",
+      "inputs": {
+        "loader_sha256": "42cab250958355ae3a47b667de80e45c6e297d655e34f0cc1ea7ce966bcca96b",
+        "snapshot": {
+          "intervals_sha256": "812635d4b61530c483ed17fd3de15111d8eb5dca2072f5879aacbb8db3df55ab",
+          "pairs": 278022,
+          "snapshot": "full-pubmed26n1767-e21942ab6af869c6",
+          "study_path_sha256": "1502ce781440e4d5c8dbe91cddcb4deb7bf57da5d8b50d8b6e5ba2536be1a48a"
+        },
+        "topic": "stats"
+      },
+      "key": "74e02564e6cf29beed2f107b7daf5000ad3a394c521ea4b4adcbbc7f2f47005d",
+      "name": "cited",
+      "parents": {},
+      "sql_sha256": "ec914d9f06c64fd65c950ef23554caeb16e73bac19762095ebd0a76ae3e67249",
+      "tables": {
+        "reported_intervals": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "fragment",
+              "VARCHAR"
+            ],
+            [
+              "signal",
+              "VARCHAR"
+            ],
+            [
+              "approx_wald_p",
+              "DOUBLE"
+            ]
+          ],
+          "rows": 10071,
+          "sha256": "8e2e744f37d406ec3c743360ed4c131983a8762f22450849a58c33cdd125ebe7"
+        },
+        "studies": {
+          "columns": [
+            [
+              "pmid",
+              "BIGINT"
+            ],
+            [
+              "year",
+              "SMALLINT"
+            ],
+            [
+              "citing_pmids",
+              "UINTEGER"
+            ],
+            [
+              "title",
+              "VARCHAR"
+            ],
+            [
+              "abstract",
+              "VARCHAR"
+            ]
+          ],
+          "rows": 6132,
+          "sha256": "3de7e945bfd3649579a99c1330fa54ddd5d98698c40c8d60f3e6b86dc425b9bb"
+        }
+      }
+    }
+  },
+  "variables": {}
+}

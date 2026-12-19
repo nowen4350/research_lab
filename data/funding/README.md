@@ -1,5 +1,7 @@
 # Federal assistance and research publications
 
+For the two R01 cohorts alone, [the reduced ledgers](../marts/#choose-the-population) retain the relevant actions, publication links, year lookups and adjacent fiscal years in about 8.3 MiB. Run `uv run --locked python research/grant-traces/verify_marts.py .local/marts` with just those two versions.
+
 Start with [the grant study](../../research/grant-traces/). Run `just verify-funding "$FUNDING"` to check the current files, both study years, a ledger comparison and a reviewed paper offline. Here `FUNDING` names a private directory with `cache/` and `years/`. For a new installation, use `export FUNDING="$PWD/.local/funding"` from the repository root.
 
 ## What the snapshot covers

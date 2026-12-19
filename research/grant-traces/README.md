@@ -4,7 +4,7 @@
 
 In a [second cohort](transfer.md), 630 of 827 early gaps also closed. A rule using award size and institute missed its target for choosing 100 records to inspect.
 
-Run `just verify-grant-refresh "$FUNDING"` for both years with [the current local files](#replay). [2016 aggregates](fy2016-v1.json) · [Selection SQL](cohort.sql) · [Follow-up SQL](outcomes.sql) · [2019 test protocol](protocol.md).
+Run `uv run --locked python research/grant-traces/verify_marts.py .local/marts` with the [small FY2016 and FY2019 inputs](../../data/marts/#choose-the-population). It checks both cohorts, ledger differences, predictions and scores using the original SQL. For [the complete source files](#replay) run `just verify-grant-refresh "$FUNDING"`. [2016 aggregates](fy2016-v1.json) · [Selection SQL](cohort.sql) · [Follow-up SQL](outcomes.sql) · [2019 test protocol](protocol.md).
 
 ## Follow one paper
 

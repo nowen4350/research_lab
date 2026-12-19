@@ -1,5 +1,6 @@
 """Run the published research SQL against the same XML demo as the quick start."""
 
+import json
 import os
 import subprocess
 import sys
@@ -9,6 +10,10 @@ from unittest.mock import Mock
 import pytest
 import summary_tables as tables
 from warehouse import demo, literature, native, snapshot, storage
+
+from data import marts
+from data.marts.build import build
+from data.pubmed import marts as pubmed
 
 LAB = Path(__file__).resolve().parents[3]
 
@@ -80,6 +85,25 @@ def test_summary_tables_check_both_read_only_databases(root):
     with pytest.raises(ValueError, match="row count"):
         tables.collect(root, scripts)
     assert before == [(f.stat().st_size, f.stat().st_mtime_ns) for f in files]
+
+
+def test_marts_reproduce_the_same_sql_on_the_xml_fixture(root, tmp_path, monkeypatch):
+    monkeypatch.setattr(marts, "LOCKS", tmp_path)
+    for topic in ("stats", "biliary"):
+        name = f"{topic}-v1"
+        nodes, variables = pubmed.recipes(topic, root, None)
+        spec = build(name, tmp_path, root, nodes, variables)
+        marts.lock_path(name).write_text(json.dumps(spec))
+    scripts = tables.queries()
+    scripts[tables.CCA]["scope_sensitivity"] = "SELECT count(*) AS n FROM articles WHERE year=2025"
+    local = tables.collect(tmp_path, scripts, marts=True)
+    original = tables.collect(root, scripts)
+    # Both synthetic cohorts contain one abstract. The SQL orders only by count.
+    for result in (local, original):
+        result[tables.CCA]["cca_methods"].sort(key=lambda r: (-r["abstracts"], r["matching"]))
+    assert local == original
+    with pytest.raises(ValueError, match="full study texts"):
+        tables.collect(tmp_path, scripts, marts=True, reparse=True)
 
 
 def test_reparse_checks_duplicates_and_digest_checks_denominators(root):

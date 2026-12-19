@@ -7,9 +7,6 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-import pyarrow as pa
-import pyarrow.csv as csv
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from data.funding import catalog, extract
 from research.archive_pin import digest, save
@@ -68,17 +65,11 @@ def lookup(db, pubmed):
 
 
 def attach_years(db, data):
-    if not data:
-        raise ValueError("No PubMed records found")
-    table = csv.read_csv(
-        pa.BufferReader(data),
-        read_options=csv.ReadOptions(column_names=["pmid", "pub_year"]),
-        parse_options=csv.ParseOptions(delimiter="\t"),
-        convert_options=csv.ConvertOptions(
-            column_types={"pmid": pa.int64(), "pub_year": pa.int16()}
-        ),
-    )
-    db.register("paper_years", table)
+    catalog.register_years(db, data)
+    check_years(db)
+
+
+def check_years(db):
     present, known, unique = db.execute("""
         SELECT count(*), count(pub_year), count(DISTINCT pmid) FROM paper_years
     """).fetchall()[0]
@@ -88,8 +79,11 @@ def attach_years(db, data):
         raise ValueError("Unrelated papers in the year lookup")
 
 
-def measure(db, data):
-    attach_years(db, data)
+def measure(db, data=None):
+    if data is None:
+        check_years(db)
+    else:
+        attach_years(db, data)
     db.execute((HERE / "outcomes.sql").read_text())
     coverage = row(
         db,

@@ -7,16 +7,7 @@ from pathlib import Path
 from grant_study import HERE, LAB, attach_years, bind, catalog, extract, money_string, row, save
 
 from data.funding import sources
-
-
-def nearby(lock, year):
-    """Only use complete, non-overlapping Treasury years on either side."""
-    sources.validate(lock)
-    required = {(year - 1, "All"), (year + 1, "All")}
-    selected = {k: v for k, v in lock["sources"].items() if sources.identify(k) in required}
-    if len(selected) != 2:
-        raise ValueError("Need complete Treasury files on both sides")
-    return {"format": 1, "sources": selected}
+from data.funding.catalog import nearby
 
 
 def summarize(db, reference):
