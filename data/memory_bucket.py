@@ -21,7 +21,7 @@ class Bucket:
         assert operation == "list_objects_v2"
         return self
 
-    def paginate(self, Prefix, **kwargs):
+    def paginate(self, Prefix="", **kwargs):
         for key, (data, _) in self.data.items():
             if key.startswith(Prefix):
                 yield {

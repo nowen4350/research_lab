@@ -66,3 +66,38 @@ def test_selective_ranges(monkeypatch):
     assert fetch.partial("https://example.org/file.zip", len(data), "v1") == data
     with pytest.raises(ValueError, match="range"):
         fetch.partial("https://example.org/file.zip", len(data) + 1, "v1")
+
+
+def test_interrupted_publication_and_cache_repair(tmp_path):
+    from warehouse.storage import R2
+
+    from data.memory_bucket import Bucket
+
+    cloud = object.__new__(R2)
+    cloud.bucket = "research"
+    cloud.client = Bucket()
+    original = json.loads(cli.DEFAULT.read_bytes())
+    for name, row in original["sources"].items():
+        data = fetch.packed({name: name.encode()})
+        row.update(hashes(io.BytesIO(data)))
+        (tmp_path / (row["sha256"] + ".zip")).write_bytes(data)
+    cloud.client.fail = ".json.gz"
+    with pytest.raises(OSError):
+        cli.remote(cloud, original, tmp_path, "publish")
+    assert len(cloud.client.data) == 6
+    cloud.client.fail = None
+    cli.remote(cloud, original, tmp_path, "publish")
+    saved = list(cloud.client.data)
+    assert len(saved) == 7 and saved[-1].endswith(".json.gz")
+    cli.remote(cloud, original, tmp_path, "publish")
+    assert list(cloud.client.data) == saved
+    restore = tmp_path / "restored"
+    restore.mkdir()
+    cache = next(tmp_path.glob("*.zip"))
+    (restore / cache.name).write_bytes(b"damaged")
+    cli.remote(cloud, original, restore, "restore")
+    for archive in tmp_path.glob("*.zip"):
+        assert (restore / archive.name).read_bytes() == archive.read_bytes()
+    cloud.client.data[saved[-1]] = b"broken", {}
+    with pytest.raises(OSError):
+        cli.remote(cloud, original, restore, "verify")
