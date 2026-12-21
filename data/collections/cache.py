@@ -13,7 +13,18 @@ from data.durable import hashes
 from .build import build, check
 from .catalog import DEFAULT_GROUP, GROUPS, RECIPE
 from .fetch import download
-from .release import encode, group_name, identity, install, matches, paths, validate
+from .release import (
+    check_file,
+    copy_stream,
+    encode,
+    file_hashes,
+    group_name,
+    identity,
+    install,
+    matches,
+    paths,
+    validate,
+)
 
 
 def reusable(path, source, prior, row, data):
@@ -32,7 +43,41 @@ def reusable(path, source, prior, row, data):
         )
 
 
+def pin_file(root, source, path):
+    if not 0 < path.stat().st_size <= source.max_bytes:
+        raise ValueError("Source exceeds limit")
+    with ZipFile(path) as archive:
+        if not archive.namelist() or archive.testzip():
+            raise ValueError("Invalid archive")
+    row = {"url": source.url, **file_hashes(path)}
+    destination = root / (row["sha256"] + ".zip")
+    if destination.exists():
+        check_file(destination, row)
+    else:
+        path.rename(destination)
+    return row
+
+
 def acquire(root, source, prior):
+    if source.transport in {"bundle", "stream", "treasury"}:
+        from .expansion import bundle, request
+
+        with tempfile.TemporaryDirectory(dir=root) as scratch:
+            path = Path(scratch) / "download.zip"
+            if source.transport != "bundle":
+                from .procurement import export_url
+
+                url, expected = (
+                    export_url() if source.transport == "treasury" else (source.url, None)
+                )
+                with request(url) as response:
+                    copy_stream(response, path, source.max_bytes)
+            else:
+                bundle(path)
+            row = pin_file(root, source, path)
+            if source.transport == "treasury":
+                row["reported_rows"] = expected
+            return row
     data, meta = download(source)
     row = {"url": source.url, **meta, **hashes(data)}
     if prior:
@@ -70,7 +115,7 @@ def subset(root, previous, group):
 def verified_files(root, lock):
     files = paths(root, lock)
     for name, path in files.items():
-        matches(path.read_bytes(), lock["sources"][name])
+        check_file(path, lock["sources"][name])
     return files
 
 
@@ -78,15 +123,18 @@ def pin(root, group, sources):
     lock = {"format": 1} if group == DEFAULT_GROUP else {"format": 2, "collection": group}
     lock["sources"] = sources
     lock["counts"] = build(verified_files(root, lock), ":memory:", "candidate", GROUPS[group])
+    for key, row in sources.items():
+        if "reported_rows" in row and lock["counts"][key] != row["reported_rows"]:
+            raise ValueError(f"Row count differs from provider for {key}")
     return lock
 
 
-def database(root, lock, files):
+def database(root, lock, files=None):
     catalog = GROUPS[group_name(lock)]
     release = identity(lock)
     node = {"release": release, "recipe": RECIPE, "counts": lock["counts"]}
     folder = root / f"{release}-v{RECIPE}"
-    if not folder.exists():
+    if files is not None and not folder.exists():
         with tempfile.TemporaryDirectory(dir=root) as tmp:
             stage = Path(tmp) / "build"
             stage.mkdir()

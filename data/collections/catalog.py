@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from . import expansion, health, procurement
+
 CENSUS = "https://www2.census.gov/"
 DEFAULT_GROUP = "us-v1"
 RECIPE = 2
@@ -17,13 +19,32 @@ class Source:
     projection: str = "*"
     transport: str = "zip"
     reader: str = "csv"
+    max_bytes: int = 125_000_000
     allow_partial: tuple[str, ...] = ()
 
     def __post_init__(self):
-        if self.transport not in {"plain", "zip", "ranges"} or self.reader not in {
+        if self.transport not in {
+            "plain",
+            "zip",
+            "ranges",
+            "openalex",
+            "bundle",
+            "stream",
+            "treasury",
+            "sample",
+            "pmc",
+        } or self.reader not in {
             "csv",
             "matrix",
             "logistics",
+            "trade",
+            "patents",
+            "works",
+            "inventory",
+            *health.READERS,
+            "contracts",
+            "sample",
+            "subawards",
         }:
             raise ValueError("Unsupported transport or reader")
         if not self.checks or not set(self.allow_partial) <= self.checks.keys():
@@ -82,4 +103,8 @@ US = {
     ),
 }
 
-GROUPS = {DEFAULT_GROUP: US, "geography-v1": GEOGRAPHY}
+GROUPS = {DEFAULT_GROUP: US, "geography-v1": GEOGRAPHY, **expansion.groups(Source)}
+
+GROUPS.update(procurement.groups(Source))
+
+GROUPS.update(health.groups())

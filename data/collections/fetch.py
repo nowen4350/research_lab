@@ -45,6 +45,18 @@ def partial(url, size, etag):
 
 
 def download(source):
+    if source.transport == "sample":
+        from .procurement import sample
+
+        return sample()
+    if source.transport == "pmc":
+        from . import health
+
+        return health.download(source)
+    if source.transport == "openalex":
+        from .expansion import papers
+
+        return papers(source)
     url = source.url
     if source.transport == "ranges":
         with urlopen(Request(url, method="HEAD"), timeout=30) as head:
@@ -54,7 +66,9 @@ def download(source):
         if not tag or not date:
             raise ValueError("Missing DLA version")
         return partial(url, size, tag), {"etag": tag, "modified": date}
-    with urlopen(url, timeout=120) as response:
+    with urlopen(
+        Request(url, headers={"User-Agent": "ResearchLab/1.0 (public data archiver)"}), timeout=120
+    ) as response:
         data = response.read(LIMIT + 1)
         if not 0 < len(data) <= LIMIT:
             raise ValueError(f"Unexpected transfer size for {url}")

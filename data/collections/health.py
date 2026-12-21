@@ -5,7 +5,6 @@
 """
 
 import json
-from dataclasses import dataclass
 
 import pyarrow as pa
 
@@ -173,21 +172,11 @@ def download(source):
 def groups():
     from .catalog import Source
 
-    @dataclass(frozen=True)
-    class HealthSource(Source):
-        """A source whose layout is handled by this module instead of the shared readers."""
-
-        def __post_init__(self):
-            if self.reader not in READERS or self.transport not in {"zip", "pmc"}:
-                raise ValueError("Unsupported transport or reader")
-            if not self.checks or not set(self.allow_partial) <= self.checks.keys():
-                raise ValueError("Missing or invalid table checks")
-
     def cms(name, path, check):
         return Source(CMS + path, {name: check}, name + ".csv", transport="plain")
 
     def fda(path, **checks):
-        return HealthSource(FDA + path, checks, reader="openfda")
+        return Source(FDA + path, checks, reader="openfda")
 
     medicare = {
         name: cms(name, path, check)
@@ -261,7 +250,7 @@ def groups():
         ),
     }
     pmc = {
-        "pmc": HealthSource(
+        "pmc": Source(
             health_pmc.URL,
             {
                 "articles": "regexp_full_match(pmcid, 'PMC[0-9]+') AND title IS NOT NULL "

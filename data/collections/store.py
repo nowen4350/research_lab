@@ -2,13 +2,15 @@
 
 import gzip
 import io
+import tempfile
+from pathlib import Path
 
 from botocore.exceptions import ClientError
 
 from data import durable
 from data.durable import hashes
 
-from .release import encode, identity, install, matches, paths
+from .release import check_file, copy_stream, encode, identity, paths
 
 PREFIX = "keep/collections/v1/"
 REVISION = "collections-v1"
@@ -27,16 +29,17 @@ def ensure(store, key, row, path, receipt):
     except ClientError as exc:
         if receipt is None or exc.response["ResponseMetadata"]["HTTPStatusCode"] != 404:
             raise
-    data = path.read_bytes() if path else receipt
-    matches(data, row)
-    return store.put_verified(
-        key,
-        io.BytesIO(data),
-        row["bytes"],
-        row["md5"],
-        ContentType="application/zip" if path else "application/gzip",
-        Metadata={"sha256": row["sha256"], "source-revision": REVISION},
-    )
+    if path:
+        check_file(path, row)
+    with path.open("rb") if path else io.BytesIO(receipt) as stream:
+        return store.put_verified(
+            key,
+            stream,
+            row["bytes"],
+            row["md5"],
+            ContentType="application/zip" if path else "application/gzip",
+            Metadata={"sha256": row["sha256"], "source-revision": REVISION},
+        )
 
 
 def read(store, key, limit):
@@ -58,11 +61,16 @@ def verify_receipt(store, key, expected):
 def restore(store, key, row, path):
     if path.exists():
         try:
-            matches(path.read_bytes(), row)
+            check_file(path, row)
             return
         except ValueError:
             pass  # Replace damaged private cache entries only after validation.
-    install(path, read(store, key, row["bytes"]), row)
+    with tempfile.TemporaryDirectory(dir=path.parent) as temp:
+        candidate = Path(temp) / path.name
+        with store.client.get_object(Bucket=store.bucket, Key=key)["Body"] as stream:
+            copy_stream(stream, candidate, row["bytes"])
+        check_file(candidate, row)
+        candidate.replace(path)
 
 
 def remote(store, lock, root, action):

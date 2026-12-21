@@ -1,10 +1,25 @@
-# US industry, places and health
+# Research collections
 
 The [first release](us-v1.json) connects national industry flows with county data and adds a separate monthly logistics sample. Each of the six archives has a source URL, byte count and digests. The release contains 54,741,419 compressed bytes. The ZIP files, R2 receipt and database stay private.
 
 ## Choose a collection
 
 `just collections list` shows the collection name, input, transfer method, reader, output tables and upstream URL. The default `us-v1` uses all six sources. `geography-v1` uses just the Census points and county overlaps.
+
+Each named snapshot builds a separate DuckDB file. Pick the smallest set needed for a question. The [health guide](health.md) describes all 12 Medicare, FDA and PMC inputs and their refresh procedures.
+
+| Collection | What the pinned data supports |
+| --- | --- |
+| [contracts-v1](contracts-v1.json) | [USAspending](https://www.usaspending.gov/download_center/award_data_archive) 4,490,292 FY2025 Defense contract actions. The archive keeps all 297 columns. The local table projects 20, including signed obligations and award keys. There are 4,104,152 distinct award keys. |
+| [subawards-v1](subawards-v1.json) | FY2025 Defense procurement subawards from the [USAspending bulk export](https://www.usaspending.gov/download_center/custom_award_data). All 146,094 rows reported by the export are present. The ZIP keeps 118 columns. Refresh asks Treasury to prepare a new export and can take several minutes. |
+| [subaward-sample-v1](subaward-sample-v1.json) | Ten pages of 100 FY2025 Defense procurement subawards sorted by descending reported amount. Pages overlap. Retain page and position for audit. Never use this search sample for totals. |
+| [publog-v1](publog-v1.json) | Complete December 2026 [DLA PUB LOG](https://www.dla.mil/Information-Operations/Services/Applications/PUB-LOG/ProceduresManuals/) DVD ZIP. The database indexes 475 files by path, size and CRC. The proprietary tables remain archived. Use `us-v1` for item changes. Neither table establishes supplier relationships. |
+| [trade-v1](trade-v1.json) | [Census goods trade](https://www.census.gov/foreign-trade/balance/) in millions of dollars, 9,217 partner-year rows across 263 codes from 1985 through partial 2026. IYR and EYR are imports and exports. Regions overlap countries. Unreleased months can appear as zeros. |
+| [patents-v1](patents-v1.json) | 280,574 distinct applications from the 2025 filing partition of a [third-party USPTO mirror](https://huggingface.co/datasets/trentmkelly/uspto-patent-data). The [29 shard checksums](patent-parts.json) pin the compressed Parquet. This is unsuitable for estimating final grant rates. |
+| [openalex-v1](openalex-v1.json) | [OpenAlex](https://openalex.org/) title search for cholangiocarcinoma, ordered by citations, first 2,000 works. Of 88,514 reference edges, 29,191 link two selected works. Retain external targets. Citation rank biases the selection toward older work. |
+| [medicare-v1](health-medicare-v1.json) | CMS geography for 2014–2024, drug spending, hospitals and services. Reviewed name mapping is needed to link drug names to FDA products. |
+| [openfda-drug-v1](health-openfda-drug-v1.json) | Products, submissions, recalls and shortages. The 12,000 adverse event reports cover one nonrandom file of 36 in 2026 Q3. Avoid rate or signal estimates. |
+| [pmc-drug-safety-v1](health-pmc-drug-safety-v1.json) | 1,293 CC BY or CC0 articles selected by title from 2023–2025. Only 1,101 include body text. |
 
 With the first release cached, these commands make a smaller database offline. The subset references the same two compressed archives by SHA-256. No new input copies or R2 writes are needed. Keep the output lock with the study. Use a fresh path for a new lock.
 
@@ -23,6 +38,27 @@ Run from the repository root. `just collections` verifies the local archives off
 just collections verify
 just collections restore
 just collections build
+```
+
+For example, with the default database built, attach it to Medicare. Restore reads the pinned compressed archives from R2. Skip that step if they are cached. SQL uses verified local files, accepts a single read-only query and disables external access. The base alias is always `base`. Repeat `--attach` for additional databases.
+
+```sh
+just collections restore --collection medicare-v1
+just collections build --collection medicare-v1
+just collections sql --collection medicare-v1 --attach us=us-v1 -c "
+  SELECT count(DISTINCT bene_geo_cd) AS matched
+  FROM base.medicare_geography SEMI JOIN us.health ON bene_geo_cd=county_fips
+  WHERE year='2024' AND bene_geo_lvl='County'"
+```
+
+The snapshots share 3,143 county codes. This checks identifier coverage only. The reporting periods and populations differ.
+
+For Defense, check whether a prime award has any recorded action in the same fiscal year. Use a semi join because one award can have many actions. The annual export matches 135,347 of 146,094 rows. The search sample separately matches 966 of 1,000 rows. A subcontract can reference an award with no action in the selected year.
+
+```sh
+just collections sql --collection subawards-v1 --attach prime=contracts-v1 -c "
+  SELECT count(*) FROM base.subawards
+  SEMI JOIN prime.contracts ON prime_key=contract_award_unique_key"
 ```
 
 Recipe 2 writes `<release>-v2/data.duckdb` and a private checksum receipt beside any earlier local build. A warm build checks the file digest before opening it. If the check fails, rebuild with a fresh cache directory. It removes an internal DLA view whose temporary input had expired. The seven study tables, input hashes and published receipt are unchanged. Compare `just verify-collections .local/collections` with `just replay collections-v1 collections .local/collections` to run both the current and original readers from the same six compressed files.
@@ -76,7 +112,7 @@ Objects use `keep/collections/v1/sha256/`. The compressed receipt under `release
 
 ## Add an input
 
-1. Define a `Source` in [catalog.py](catalog.py). Supply the public URL, exact archive member, delimiter, projection and a validation predicate for each output table. Use `plain` for text that needs compressing and `zip` for an upstream archive. For CSV inputs the table name is the group key. The reader preserves codes as strings unless the projection explicitly casts them. Per-source transfers are bounded at 125 MB for this small-file pipeline.
+1. Define a `Source` in [catalog.py](catalog.py). Supply the public URL, exact archive member, delimiter, projection and a validation predicate for each output table. Use `plain` for text that needs compressing and `zip` for an upstream archive. For CSV inputs the table name is the group key. The reader preserves codes as strings unless the projection explicitly casts them. The default cap is 125 MB. For larger archives set an explicit byte ceiling and use a streaming transfer. Keep temporary space for the largest expanded member on disk, using `TMPDIR` if necessary.
 2. Give the group a new versioned name in `GROUPS`. Reuse earlier definitions by value and preserve existing groups and URLs. A group can contain a single table. A new source edition gets a fresh definition. When a transform changes, bump the recipe and keep the recorded reader revision for prior studies. The [release code](release.py) binds the original format to `us-v1` and stores the group name on newer formats.
 3. For a new file layout, add a reader in [build.py](build.py). Keep transfer details in [fetch.py](fetch.py), archive validation in [release.py](release.py), and publication in [store.py](store.py). Keep all required tables nonempty. Document partial validation when some rows legitimately lack values.
 4. Test with invented records first. [The tests](test_collections.py) show a new one-table group, an offline subset, a selective update and a restore after interrupted publication. Run `just qa`, then check a real candidate with an empty and a warm cache before adding a reviewed lock. Keep private ZIPs and DuckDB files outside Git.

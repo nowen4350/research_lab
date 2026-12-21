@@ -2,11 +2,11 @@
 
 ## Warehouse layout
 
-Start with the smallest input that answers the question. Run `just collections list` for the [small public data catalog](collections/) or `just marts` for [published study tables](marts/).
+Start with the smallest input that answers the question. Run `just collections list` for the [versioned source catalog](collections/) or `just marts` for [published study tables](marts/).
 
 | Layer | What belongs there |
 | --- | --- |
-| Source | A versioned group of upstream files, URLs and a reader. Use [collections](collections/#add-an-input) for small CSV and ZIP sources. The large literature and funding loaders below manage their own partitions and restart points. |
+| Source | A versioned group of upstream files, URLs and a reader. Use [collections](collections/#add-an-input) for bounded file downloads. The large literature and funding loaders below manage their own partitions and restart points. |
 | Retained inputs | Compressed private objects, content hashes and a receipt written after verification. The Git lock identifies the exact release. A refresh produces a candidate that needs review. |
 | Local build | Rebuildable DuckDB files and caches. A study can attach several read-only databases or materialize a smaller table when a scan becomes expensive. |
 | Study | The question, version selection, SQL, tests and reviewed findings live with [the study](../research/). Promote reused transformations to a named mart. |
@@ -18,7 +18,7 @@ Start with the smallest input that answers the question. Run `just collections l
 | [Versioned DuckDB inputs](marts/) | Small data marts for PubMed and grants, their dependencies and table checksums | `just marts` lists the available versions. `just study-sql research/statistical-checks/interval_counts.sql` uses the saved input for that query. |
 | [PubMed](pubmed/) | A Python importer, DuckDB views, local materializations, optional R2 support, and a synthetic XML example | Run the offline demo or fetch a sample directly from NLM. |
 | [arXiv](arxiv/) | Metadata conversion, citation counts, manifests and tools for a private Markdown archive | Search titles and abstracts, [read one paper](arxiv/markdown.md#read-one-paper) or [search the compressed collection offline](arxiv/markdown.md#search-the-markdown-offline). |
-| [US industry, places and health](collections/) | BEA matrices, Census geography and establishments, CDC county estimates and DLA catalog changes | Use `just collections build` to rebuild a private DuckDB database or refresh a single source. |
+| [Research collections](collections/) | BEA, Census geography, business and trade, CDC, Medicare, FDA, PMC, OpenAlex, patent applications, Defense contracts, subawards and DLA PUB LOG | Use `just collections build` to rebuild a private DuckDB database or refresh a single source. |
 | [Supply chain](supply-chain/) | Three weighted shipment scenarios and the costs of two checks | Replay the scenarios with the [decision planner](../research/value-of-information/). |
 | [Federal funding](funding/) | USAspending assistance archives, NIH projects and publication link tables | [Trace grants to papers](../research/grant-traces/) using exact project identifiers and year-specific signed obligations. |
 | [NIST Clinical Decision Support](../research/question-search/) | Input hashes and a small loader for 2014–15 and the [2016 test](../research/question-search/transfer.md) | Keep summaries, eligibility IDs, judgments and predictions in a private run directory. Run `just verify-search` to check both comparisons offline. |

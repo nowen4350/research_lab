@@ -1,5 +1,6 @@
 """Immutable input identities, validation and the local ZIP cache."""
 
+import hashlib
 import io
 import json
 import os
@@ -11,7 +12,6 @@ from zipfile import ZipFile
 from data.durable import hashes
 
 from .catalog import DEFAULT_GROUP, GROUPS
-from .fetch import LIMIT
 
 
 def identity(lock):
@@ -38,7 +38,7 @@ def validate(lock):
         if (
             row["url"] != catalog[name].url
             or type(row["bytes"]) is not int
-            or not 0 < row["bytes"] <= LIMIT
+            or not 0 < row["bytes"] <= catalog[name].max_bytes
             or not re.fullmatch("[a-f0-9]{64}", row["sha256"])
             or not re.fullmatch("[a-f0-9]{32}", row["md5"])
         ):
@@ -48,6 +48,28 @@ def validate(lock):
 def matches(data, row):
     if hashes(data) != {k: row[k] for k in ("sha256", "md5", "bytes")}:
         raise ValueError("Unexpected archive content")
+
+
+def file_hashes(path):
+    sha, md5 = hashlib.sha256(), hashlib.md5()
+    with path.open("rb") as stream:
+        while chunk := stream.read(4 * 1024**2):
+            sha.update(chunk)
+            md5.update(chunk)
+    return {"bytes": path.stat().st_size, "sha256": sha.hexdigest(), "md5": md5.hexdigest()}
+
+
+def check_file(path, row):
+    if file_hashes(path) != {k: row[k] for k in ("bytes", "sha256", "md5")}:
+        raise ValueError("Unexpected archive content")
+
+
+def copy_stream(stream, path, limit):
+    with path.open("xb") as output:
+        while chunk := stream.read(4 * 1024**2):
+            if output.tell() + len(chunk) > limit:
+                raise ValueError("Transfer exceeds source limit")
+            output.write(chunk)
 
 
 def install(path, data, row):

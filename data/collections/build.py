@@ -9,6 +9,7 @@ import duckdb
 import openpyxl
 import pyarrow as pa
 
+from . import expansion, health
 from .catalog import RECIPE, US
 from .fetch import DELTAS
 
@@ -64,7 +65,25 @@ def logistics(db, archive, scratch):
 
 
 def materialize(db, key, archive, source, scratch):
-    if source.reader == "matrix":
+    if source.reader == "sample":
+        from .procurement import load_sample
+
+        load_sample(db, archive)
+    elif source.reader in health.READERS:
+        health.materialize(db, key, archive, source)
+    elif source.reader in {"contracts", "subawards"}:
+        from .procurement import read_files
+
+        read_files(db, key, archive, scratch)
+    elif source.reader == "trade":
+        expansion.trade(db, archive)
+    elif source.reader == "works":
+        expansion.works(db, archive)
+    elif source.reader == "inventory":
+        expansion.inventory(db, archive)
+    elif source.reader == "patents":
+        expansion.patents(db, archive, scratch)
+    elif source.reader == "matrix":
         db.from_arrow(pa.Table.from_pylist(list(matrix(archive)))).create(key)
     elif source.reader == "logistics":
         logistics(db, archive, scratch)
