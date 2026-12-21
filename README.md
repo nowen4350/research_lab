@@ -1,8 +1,14 @@
 # Research Lab
 
+Research Lab is a shared home for studies in medicine, supply chains, public investment and decision making. We use one question to connect them.
+
 **Can an agent predict which missing piece of evidence will most improve a decision, then show that it helped on cases it has never seen?**
 
 [Study results and replay commands](research/) · [Search local papers](papers/) · [Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
+
+A paper can describe an intervention. A grant can show who funded the work. Industry tables can suggest which inputs a hospital depends on. County data can show where to look next. Each source answers a different question, so we keep the links and their limits explicit.
+
+**How the lab works.** Git holds questions, methods, source versions and reviewed findings. Private object storage keeps compressed inputs for replay. Local DuckDB files turn a chosen set of inputs into tables for a study. Start with [the data catalog](data/), [the US collections CLI](data/collections/) or [the study index](research/).
 
 **Where to start.** [Which review could change a conclusion?](research/question-search/transfer-review.md) uses the overlap between two reading lists to plan 27 missing judgments. [Which measurement could change a decision?](research/micromachines/fork.md) tries the same idea with two simulated cameras. Both studies can be checked from Git alone. [Independent checks still needed](research/#what-needs-an-independent-check) include a comparison of surveillance policies and an audit of confident errors.
 

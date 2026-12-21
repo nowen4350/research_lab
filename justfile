@@ -175,3 +175,8 @@ _scratch:
 # Exercise the PubMed pipeline with invented records in a temporary directory.
 pubmed: _scratch
     export TMPDIR="${TMPDIR:-$PWD/.local/tmp}" && cd data/pubmed && uv run --locked python -m warehouse.demo
+
+# Manage compressed, versioned US economic, logistics and health data.
+[positional-arguments]
+collections *args="check":
+    @uv run --locked python -m data.collections "$@"
