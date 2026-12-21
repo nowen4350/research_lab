@@ -9,7 +9,7 @@ import pytest
 from data.collections import __main__ as cli
 from data.collections import fetch, release
 from data.collections import store as storage
-from data.funding.sources import hashes
+from data.durable import hashes
 
 
 def test_public_lock_and_private_files():

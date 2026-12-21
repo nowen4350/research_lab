@@ -7,7 +7,7 @@ from pathlib import Path
 
 import duckdb
 
-from data.funding.sources import hashes
+from data.durable import hashes
 
 from .build import build, check
 from .fetch import URLS, download
