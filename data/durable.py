@@ -1,18 +1,5 @@
 """Checks shared by retained, single-part R2 objects."""
 
-import hashlib
-
-
-def hashes(stream):
-    sha = hashlib.sha256()
-    md5 = hashlib.md5()
-    size = 0
-    while chunk := stream.read(4 * 1024**2):
-        size += len(chunk)
-        sha.update(chunk)
-        md5.update(chunk)
-    return {"bytes": size, "sha256": sha.hexdigest(), "md5": md5.hexdigest()}
-
 
 def preflight(store, prefix):
     """Require the retention namespace and reject overlapping expiration rules."""

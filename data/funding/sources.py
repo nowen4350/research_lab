@@ -13,8 +13,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from data.durable import hashes as hashes
-
 TREASURY = "https://files.usaspending.gov/award_data_archive/"
 EXPORTER = "https://reporter.nih.gov/exporter/"
 TABLES = {"links": ("linktables", "PUBLNK"), "projects": ("projects", "PRJ")}
@@ -66,6 +64,17 @@ def members(path):
             ):
                 raise ValueError(f"Unexpected assistance members in {path.name}")
         yield archive
+
+
+def hashes(stream):
+    sha = hashlib.sha256()
+    md5 = hashlib.md5()
+    size = 0
+    while chunk := stream.read(4 * 1024**2):
+        size += len(chunk)
+        sha.update(chunk)
+        md5.update(chunk)
+    return {"bytes": size, "sha256": sha.hexdigest(), "md5": md5.hexdigest()}
 
 
 def checked(path, expected=None):

@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-from data.durable import hashes
+from data.funding.sources import hashes
 
 from .fetch import LIMIT, URLS
 

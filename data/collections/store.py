@@ -6,7 +6,7 @@ import io
 from botocore.exceptions import ClientError
 
 from data import durable
-from data.durable import hashes
+from data.funding.sources import hashes
 
 from .release import encode, identity, install, matches, paths
 
