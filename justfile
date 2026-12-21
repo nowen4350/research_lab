@@ -180,3 +180,7 @@ pubmed: _scratch
 [positional-arguments]
 collections *args="check":
     @uv run --locked python -m data.collections "$@"
+
+# Rebuild all six original US inputs in memory without contacting providers.
+verify-collections root:
+    @uv run --locked python -m data.collections.replay {{quote(root)}}
