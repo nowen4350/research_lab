@@ -7,13 +7,14 @@ from unittest.mock import Mock
 import pytest
 
 from data.collections import __main__ as cli
-from data.collections import fetch
+from data.collections import fetch, release
+from data.collections import store as storage
 from data.funding.sources import hashes
 
 
 def test_public_lock_and_private_files():
     lock = json.loads(cli.DEFAULT.read_bytes())
-    cli.validate(lock)
+    release.validate(lock)
     assert len(lock["sources"]) == 6
     assert lock["counts"]["matched_counties"] == 3142
     names = [".local/collections/cache.zip", "cache/" + "f" * 64 + ".zip", "sample-v1.duckdb"]
@@ -22,7 +23,7 @@ def test_public_lock_and_private_files():
         subprocess.run(["git", "check-ignore", "-q", name], check=True)
     lock["sources"]["bea"]["sha256"] = "../outside"
     with pytest.raises(ValueError, match="Invalid source"):
-        cli.validate(lock)
+        release.validate(lock)
 
 
 def test_zip_install(tmp_path):
@@ -30,9 +31,9 @@ def test_zip_install(tmp_path):
     assert data == fetch.packed({"health.csv": b"abc"})
     row = hashes(io.BytesIO(data))
     path = tmp_path / "health.zip"
-    cli.install(path, data, row)
+    release.install(path, data, row)
     with pytest.raises(ValueError, match="Unexpected archive"):
-        cli.install(path, data[:-1], row)
+        release.install(path, data[:-1], row)
     assert path.read_bytes() == data
 
 
@@ -41,11 +42,11 @@ def test_whole_bucket_limit(tmp_path):
     client = Mock()
     client.get_bucket_lifecycle_configuration.return_value = {"Rules": []}
     client.get_paginator.return_value.paginate.return_value = [
-        {"Contents": [{"Size": cli.CAP - 100}]},
+        {"Contents": [{"Size": storage.CAP - 100}]},
         {"Contents": [{"Size": 2}]},
     ]
     store = SimpleNamespace(client=client, bucket="research")
-    assert cli.inventory(store) == cli.CAP - 98
+    assert storage.inventory(store) == storage.CAP - 98
     with pytest.raises(ValueError, match="1 TB"):
         cli.remote(store, lock, tmp_path, "publish")
     client.put_object.assert_not_called()
