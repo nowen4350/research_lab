@@ -65,7 +65,15 @@ def logistics(db, archive, scratch):
 
 
 def materialize(db, key, archive, source, scratch):
-    if source.reader == "sample":
+    if source.reader == "gleif":
+        from . import gleif
+
+        gleif.materialize(db, key, archive, scratch)
+    elif source.reader == "trademark":
+        from . import trademarks
+
+        trademarks.materialize(db, key, archive, scratch)
+    elif source.reader == "sample":
         from .procurement import load_sample
 
         load_sample(db, archive)

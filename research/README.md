@@ -24,6 +24,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
+| [Company evidence](company-evidence/) | Compare trademark applicants, legal entities and reported Defense country fields. | Follow the [offline checks](company-evidence/#replay) with four collections. |
 | [Grant follow-up](grant-traces/) | [Trace one paper](grant-traces/#follow-one-paper), [test 100 reviews](grant-traces/transfer.md) and [compare ledgers](grant-traces/differences.md). | `just verify-funding "$FUNDING"` with [local funding tables](../data/funding/) and two PMID-year extracts. |
 | [Second reads](second-read/) | Compare ten rereads per radiologist, a [two-stage queue](second-read/decisions.md) and the [count of readers vs sessions](second-read/units.md). | `just verify-reads` with [Collab-CXR](second-read/#replay). `python3 research/second-read/capacity.py` with Git alone. |
 | [Early warning](early-warning/) | [Compare the paper and registry searches](early-warning/policy.md) and inspect the [cohort counts](early-warning/cohorts.md). | `just verify-trials` for the registry. `just verify-policy` uses both registry snapshots and private paper extracts. `just logic` for proofs. |

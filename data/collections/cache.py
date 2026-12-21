@@ -59,12 +59,16 @@ def pin_file(root, source, path):
 
 
 def acquire(root, source, prior):
-    if source.transport in {"bundle", "stream", "treasury"}:
+    if source.transport in {"bundle", "stream", "treasury", "trademark"}:
         from .expansion import bundle, request
 
         with tempfile.TemporaryDirectory(dir=root) as scratch:
             path = Path(scratch) / "download.zip"
-            if source.transport != "bundle":
+            if source.transport == "trademark":
+                from . import trademarks
+
+                trademarks.bundle(path, source)
+            elif source.transport != "bundle":
                 from .procurement import export_url
 
                 url, expected = (
