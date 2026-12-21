@@ -226,7 +226,17 @@ def test_all_locks_self_consistent_and_only_public_metadata():
                 assert set(table) == {"rows", "columns", "sha256"}
 
 
-@pytest.mark.parametrize("path", sorted(marts.LOCKS.glob("*.json")), ids=lambda p: p.stem)
+def current_locks():
+    # Historical recipes run from their pinned Git trees.
+    latest = {}
+    for path in sorted(marts.LOCKS.glob("*.json")):
+        family, version = path.stem.rsplit("-v", 1)
+        if family not in latest or int(version) > latest[family][0]:
+            latest[family] = (int(version), path)
+    return [p for _, p in latest.values()]
+
+
+@pytest.mark.parametrize("path", current_locks(), ids=lambda p: p.stem)
 def test_current_recipes_can_rebuild_pinned_marts(path):
     """Recompute loader, SQL and upstream keys before a full private rebuild."""
     from data.marts.__main__ import recipes

@@ -8,25 +8,36 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-from data.funding.sources import hashes
+from data.durable import hashes
 
-from .fetch import LIMIT, URLS
+from .catalog import DEFAULT_GROUP, GROUPS
+from .fetch import LIMIT
 
 
 def identity(lock):
-    return hashes(io.BytesIO(encode(lock)))["sha256"]
+    return hashes(encode(lock))["sha256"]
 
 
 def encode(lock):
     return (json.dumps(lock, sort_keys=True, indent=2) + "\n").encode()
 
 
+def group_name(lock):
+    if lock["format"] == 1 and "collection" not in lock:
+        return DEFAULT_GROUP
+    if lock["format"] == 2 and lock.get("collection") in GROUPS:
+        return lock["collection"]
+    raise ValueError("Unknown collection or release format")
+
+
 def validate(lock):
-    if lock["format"] != 1 or lock["sources"].keys() != URLS.keys():
+    catalog = GROUPS[group_name(lock)]
+    if not catalog or lock["sources"].keys() != catalog.keys():
         raise ValueError("Wrong release format or source set")
     for name, row in lock["sources"].items():
         if (
-            row["url"] != URLS[name]
+            row["url"] != catalog[name].url
+            or type(row["bytes"]) is not int
             or not 0 < row["bytes"] <= LIMIT
             or not re.fullmatch("[a-f0-9]{64}", row["sha256"])
             or not re.fullmatch("[a-f0-9]{32}", row["md5"])
@@ -35,7 +46,7 @@ def validate(lock):
 
 
 def matches(data, row):
-    if hashes(io.BytesIO(data)) != {k: row[k] for k in ("sha256", "md5", "bytes")}:
+    if hashes(data) != {k: row[k] for k in ("sha256", "md5", "bytes")}:
         raise ValueError("Unexpected archive content")
 
 

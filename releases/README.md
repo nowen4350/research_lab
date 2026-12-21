@@ -13,6 +13,7 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 | `just replay grants-v3 funding "$FUNDING"` | The [expanded reader](../data/funding/#how-to-check-a-change-to-the-reader), 45 current Parquet files, receipts and both year extracts. Use `grant-refresh` for study compatibility or `grant-amounts` for the [ledger comparison](../research/grant-traces/differences.md). |
 | `just replay marts-v1 marts "$MARTS"` | [Four reduced inputs](../data/marts/#choose-the-population) for the PubMed summaries and both grant years. Use `.local/marts` for the default local directory. |
 | `just replay marts-v1 queries "$MARTS"` | Five PubMed versions with interval details, cited text and notice records. Runs all 17 registered SQL queries and checks the complete results. |
+| `just replay collections-v1 collections .local/collections` | Rebuild the [original US collection](../data/collections/) in memory from six verified archives, including the initial Census and health join. |
 
 ### Rebuild an old warehouse version
 

@@ -1,5 +1,18 @@
 # Data
 
+## Warehouse layout
+
+Start with the smallest input that answers the question. Run `just collections list` for the [small public data catalog](collections/) or `just marts` for [published study tables](marts/).
+
+| Layer | What belongs there |
+| --- | --- |
+| Source | A versioned group of upstream files, URLs and a reader. Use [collections](collections/#add-an-input) for small CSV and ZIP sources. The large literature and funding loaders below manage their own partitions and restart points. |
+| Retained inputs | Compressed private objects, content hashes and a receipt written after verification. The Git lock identifies the exact release. A refresh produces a candidate that needs review. |
+| Local build | Rebuildable DuckDB files and caches. A study can attach several read-only databases or materialize a smaller table when a scan becomes expensive. |
+| Study | The question, version selection, SQL, tests and reviewed findings live with [the study](../research/). Promote reused transformations to a named mart. |
+
+## Sources and studies
+
 | Source | Included here | How to use it |
 | --- | --- | --- |
 | [Versioned DuckDB inputs](marts/) | Small data marts for PubMed and grants, their dependencies and table checksums | `just marts` lists the available versions. `just study-sql research/statistical-checks/interval_counts.sql` uses the saved input for that query. |

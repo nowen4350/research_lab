@@ -6,7 +6,7 @@ import io
 from botocore.exceptions import ClientError
 
 from data import durable
-from data.funding.sources import hashes
+from data.durable import hashes
 
 from .release import encode, identity, install, matches, paths
 
@@ -52,7 +52,7 @@ def verify_receipt(store, key, expected):
     with gzip.GzipFile(fileobj=io.BytesIO(data)) as gz:
         if gz.read(len(expected) + 1) != expected:
             raise ValueError("Unexpected release receipt")
-    return hashes(io.BytesIO(data))
+    return hashes(data)
 
 
 def restore(store, key, row, path):
@@ -75,9 +75,7 @@ def remote(store, lock, root, action):
         (PREFIX + "sha256/" + path.name, lock["sources"][name], path)
         for name, path in files.items()
     ]
-    objects.append(
-        (PREFIX + "releases/" + identity(lock) + ".json.gz", hashes(io.BytesIO(receipt)), None)
-    )
+    objects.append((PREFIX + "releases/" + identity(lock) + ".json.gz", hashes(receipt), None))
     if action == "publish":
         projected = inventory(store) + sum(row["bytes"] for _, row, _ in objects)
         if projected >= CAP:

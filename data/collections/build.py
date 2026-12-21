@@ -9,22 +9,8 @@ import duckdb
 import openpyxl
 import pyarrow as pa
 
+from .catalog import RECIPE, US
 from .fetch import DELTAS
-
-TABLES = {
-    "business": ("cbp23co.txt", ",", "fipstate || fipscty AS county_fips, *"),
-    "points": (
-        "2023_Gaz_zcta_national.txt",
-        "\t",
-        "GEOID AS zcta, INTPTLAT::DOUBLE AS latitude, INTPTLONG::DOUBLE AS longitude",
-    ),
-    "areas": (
-        "areas.csv",
-        "|",
-        "GEOID_ZCTA5_20 AS zcta, GEOID_COUNTY_20 AS county_fips, AREALAND_PART::BIGINT AS land_m2",
-    ),
-    "health": ("health.csv", ",", "NULLIF(LocationID, '59') AS county_fips, *"),
-}
 
 
 def matrix(archive):
@@ -57,6 +43,8 @@ def matrix(archive):
 
 
 def logistics(db, archive, scratch):
+    db.execute("CREATE TABLE items (operation VARCHAR, niin VARCHAR)")
+    db.execute("CREATE TABLE changes (series VARCHAR, operation VARCHAR, lines BIGINT)")
     records = []
     for name in DELTAS:
         with ZipFile(io.BytesIO(archive.read(name))) as changes:
@@ -67,56 +55,55 @@ def logistics(db, archive, scratch):
                 if base == "niin" and data:
                     source = Path(scratch) / suffix
                     source.write_bytes(data)
-                    db.read_csv(str(source), header=False, columns={"niin": "VARCHAR"}).create_view(
-                        "ids", replace=True
+                    db.execute(
+                        """INSERT INTO items SELECT ?, niin FROM
+                        read_csv(?, header=false, columns={'niin':'VARCHAR'})""",
+                        [suffix, str(source)],
                     )
-                    db.execute("INSERT INTO items SELECT ?, niin FROM ids", [suffix])
     db.executemany("INSERT INTO changes VALUES (?, ?, ?)", records)
 
 
-def build(files, target, release):
+def materialize(db, key, archive, source, scratch):
+    if source.reader == "matrix":
+        db.from_arrow(pa.Table.from_pylist(list(matrix(archive)))).create(key)
+    elif source.reader == "logistics":
+        logistics(db, archive, scratch)
+    elif source.reader == "csv":
+        path = Path(scratch) / "source.csv"
+        path.write_bytes(archive.read(source.member))
+        db.read_csv(str(path), delimiter=source.delimiter, header=True, all_varchar=True).project(
+            source.projection
+        ).create(key)
+    else:
+        raise ValueError(f"Unknown reader for {key}")
+
+
+def build(files, target, release, catalog=US):
     with TemporaryDirectory() as scratch, duckdb.connect(str(target), config={"threads": 2}) as db:
-        db.execute("CREATE TABLE provenance AS SELECT ? AS release_id, 1 AS recipe", [release])
-        db.execute("CREATE TABLE items (operation VARCHAR, niin VARCHAR)")
-        db.execute("CREATE TABLE changes (series VARCHAR, operation VARCHAR, lines BIGINT)")
+        db.execute(
+            "CREATE TABLE provenance AS SELECT ? AS release_id, ? AS recipe", [release, RECIPE]
+        )
         for key, path in files.items():
             with ZipFile(path) as archive:
-                if key == "bea":
-                    db.from_arrow(pa.Table.from_pylist(list(matrix(archive)))).create("bea")
-                elif key == "logistics":
-                    logistics(db, archive, scratch)
-                else:
-                    member, sep, select = TABLES[key]
-                    source = Path(scratch) / member
-                    source.write_bytes(archive.read(member))
-                    db.read_csv(str(source), delimiter=sep, header=True, all_varchar=True).project(
-                        select
-                    ).create(key)
-        return check(db)
+                materialize(db, key, archive, catalog[key], scratch)
+        return check(db, catalog)
 
 
-def check(db):
-    checks = {
-        "business": "length(county_fips)=5 AND naics IS NOT NULL AND est::INTEGER >= 0",
-        "points": "length(zcta)=5 AND abs(latitude)<=90 AND abs(longitude)<=180",
-        "health": "(length(county_fips)=5 OR LocationID='59') AND MeasureId IS NOT NULL",
-        "areas": "length(zcta)=5 AND length(county_fips)=5",
-        "bea": "amount IS NOT NULL",
-        "items": "regexp_full_match(niin, '[0-9]{9}')",
-        "changes": "lines>0",
-    }
+def check(db, catalog=US):
     counts = {}
-    for table, predicate in checks.items():
-        total, valid = db.execute(
-            f"SELECT count(*), count(*) FILTER (WHERE {predicate}) FROM {table}"
-        ).fetchone()
-        if not valid or (table not in {"areas", "bea", "changes"} and total != valid):
-            raise ValueError(f"{table} has {valid} valid rows of {total}")
-        counts[table] = total
-    counts["matched_counties"] = db.execute("""
-        SELECT count(DISTINCT county_fips) FROM business JOIN health USING (county_fips)
-        WHERE naics='------'
-    """).fetchone()[0]
-    if not counts["matched_counties"]:
-        raise ValueError("No matching counties")
+    for source in catalog.values():
+        for table, predicate in source.checks.items():
+            total, valid = db.execute(
+                f"SELECT count(*), count(*) FILTER (WHERE {predicate}) FROM {table}"
+            ).fetchone()
+            if not valid or (table not in source.allow_partial and total != valid):
+                raise ValueError(f"{table} has {valid} valid rows of {total}")
+            counts[table] = total
+    if {"business", "health"} <= catalog.keys():
+        counts["matched_counties"] = db.execute("""
+            SELECT count(DISTINCT county_fips) FROM business SEMI JOIN health USING (county_fips)
+            WHERE naics='------'
+        """).fetchone()[0]
+        if not counts["matched_counties"]:
+            raise ValueError("No matching counties")
     return counts

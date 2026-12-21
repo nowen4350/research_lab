@@ -1,7 +1,6 @@
 """Publish the private Markdown archive with a small, independently restorable locator."""
 
 import argparse
-import hashlib
 import io
 import json
 import os
@@ -18,6 +17,7 @@ from text_store import (
     INDEX,
     MANIFEST,
     PREFIX,
+    hashes,
     inventory,
     preflight,
     put,
@@ -29,14 +29,6 @@ from text_store import (
 HERE = Path(__file__).resolve().parent
 DEFAULT = HERE.parents[1] / ".local/arxiv" / f"markdown-{REVISION[:12]}"
 LIMIT = 30_000_000_000
-
-
-def hashes(data):
-    return {
-        "bytes": len(data),
-        "sha256": hashlib.sha256(data).hexdigest(),
-        "md5": hashlib.md5(data).hexdigest(),
-    }
 
 
 def inspect(index, parts):

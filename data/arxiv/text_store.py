@@ -15,6 +15,8 @@ from text_source import REVISION, fetch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import durable
 
+hashes = durable.hashes
+
 PREFIX = f"keep/arxiv/markdown/v1/{REVISION[:12]}/"
 INDEX = "locator.parquet"
 MANIFEST = "manifest.json"

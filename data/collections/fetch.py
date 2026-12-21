@@ -5,16 +5,6 @@ import tempfile
 from urllib.request import Request, urlopen
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-CENSUS = "https://www2.census.gov/"
-URLS = {
-    "bea": "https://apps.bea.gov/industry/iTables%20Static%20Files/AllTablesSUP.zip",
-    "business": CENSUS + "programs-surveys/cbp/datasets/2023/cbp23co.zip",
-    "points": CENSUS
-    + "geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_zcta_national.zip",
-    "areas": CENSUS + "geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
-    "health": "https://data.cdc.gov/api/v3/views/swc5-untb/export.csv",
-    "logistics": "https://publogstorage.blob.core.windows.net/publog/PublogDVD.zip",
-}
 DELTAS = ("CHANGES/CAGE.zip", "CHANGES/NIIN.zip")
 LIMIT = 125_000_000
 
@@ -54,9 +44,9 @@ def partial(url, size, etag):
             return packed({name: archive.read(name) for name in DELTAS})
 
 
-def download(name):
-    url = URLS[name]
-    if name == "logistics":
+def download(source):
+    url = source.url
+    if source.transport == "ranges":
         with urlopen(Request(url, method="HEAD"), timeout=30) as head:
             tag = head.headers["ETag"]
             size = int(head.headers["Content-Length"])
@@ -67,7 +57,7 @@ def download(name):
     with urlopen(url, timeout=120) as response:
         data = response.read(LIMIT + 1)
         if not 0 < len(data) <= LIMIT:
-            raise ValueError(f"Unexpected transfer size for {name}")
-        if name in ("areas", "health"):
-            data = packed({name + ".csv": data})
+            raise ValueError(f"Unexpected transfer size for {url}")
+        if source.transport == "plain":
+            data = packed({source.member: data})
         return data, {}
