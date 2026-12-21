@@ -12,6 +12,28 @@ import duckdb
 from data.marts import LOCKS, files, lock_path, open_mart, query, read_lock
 
 
+def recipes(name, expected, source=None, lookup_file=None):
+    family = name.rsplit("-v", 1)[0]
+    if match := re.fullmatch("r01-([0-9]{4})", family):
+        from data.funding import marts
+
+        if expected is None and not lookup_file:
+            raise ValueError("Supply --lookup with the year lookup reference")
+        lookup = (
+            json.loads(lookup_file.read_bytes())
+            if expected is None
+            else expected["nodes"]["papers"]["inputs"]
+        )
+        nodes, variables = marts.recipes(int(match[1]), lookup)
+    else:
+        from data.pubmed import marts
+
+        if family not in marts.PRODUCTS:
+            raise ValueError(f"Unknown mart family {family}")
+        nodes, variables = marts.recipes(family, source, expected)
+    return nodes, variables
+
+
 def build_version(args):
     from data.marts.build import build
 
@@ -20,22 +42,7 @@ def build_version(args):
     if draft and lock_path(name).exists():
         raise ValueError("Version already published. Choose a fresh name.")
     expected = None if draft else read_lock(name)
-    family = name.rsplit("-v", 1)[0]
-    if match := re.fullmatch("r01-([0-9]{4})", family):
-        from data.funding import marts
-
-        if draft and not args.lookup:
-            raise ValueError("Supply --lookup with the year lookup reference")
-        lookup = (
-            json.loads(args.lookup.read_bytes()) if draft else expected["nodes"]["papers"]["inputs"]
-        )
-        nodes, variables = marts.recipes(int(match[1]), lookup)
-    else:
-        from data.pubmed import marts
-
-        if family not in marts.PRODUCTS:
-            raise ValueError(f"Unknown mart family {family}")
-        nodes, variables = marts.recipes(family, args.source, expected)
+    nodes, variables = recipes(name, expected, args.source, getattr(args, "lookup", None))
     spec = build(name, args.root, args.source, nodes, variables, expected=expected)
     if draft:
         from research.archive_pin import save

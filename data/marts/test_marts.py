@@ -224,3 +224,17 @@ def test_all_locks_self_consistent_and_only_public_metadata():
             for table in item["tables"].values():
                 assert table["rows"] > 0
                 assert set(table) == {"rows", "columns", "sha256"}
+
+
+@pytest.mark.parametrize("path", sorted(marts.LOCKS.glob("*.json")), ids=lambda p: p.stem)
+def test_current_recipes_can_rebuild_pinned_marts(path):
+    """Recompute loader, SQL and upstream keys before a full private rebuild."""
+    from data.marts.__main__ import recipes
+
+    spec = marts.read_lock(path.stem)
+    nodes, variables = recipes(path.stem, spec)
+    assert variables == spec["variables"]
+    assert plan(nodes) == {
+        name: {key: value for key, value in node.items() if key != "tables"}
+        for name, node in spec["nodes"].items()
+    }
