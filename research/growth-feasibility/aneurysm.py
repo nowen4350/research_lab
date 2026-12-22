@@ -263,6 +263,9 @@ def score(people, rows, test=True):
             if both
         },
         "all_targets": cell(rows, ("latest", *MODELS)),
+        "varied rate over error only (added after scoring)": gain(
+            rows, "varied rate", "error only"
+        ),
         "shift_to_large": cell(large, ("varied rate", "small only")),
         "scans_without_target": missing,
     }

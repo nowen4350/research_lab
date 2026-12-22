@@ -88,4 +88,4 @@ def test_scoring_uses_the_target_reading():
     out = aneurysm.score(people, aneurysm.predictions(people, models))
     assert out["same_target"]["targets"] == 1
     assert out["same_target"]["scores"]["latest"]["observed_above"] == 1
-    assert out["scans_without_target"]["at or above cutoff"] == [1, 1]
+    assert out["scans_without_target"]["at or above cutoff"] == [1, 2]

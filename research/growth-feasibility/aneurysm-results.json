@@ -1,0 +1,373 @@
+{
+  "same_target": {
+    "participants": 22,
+    "targets": 91,
+    "scores": {
+      "latest": {
+        "log_score": -3.528,
+        "absolute_error": 4.508,
+        "coverage_90": [
+          0.853,
+          0.709,
+          0.975
+        ],
+        "predicted_above": 0.488,
+        "observed_above": 0.525,
+        "brier": 0.096,
+        "loss_1": {
+          "model": 0.089,
+          "flag all": 0.475,
+          "flag none": 0.525
+        },
+        "loss_4": {
+          "model": 0.283,
+          "flag all": 0.475,
+          "flag none": 2.099
+        },
+        "loss_9": {
+          "model": 0.345,
+          "flag all": 0.475,
+          "flag none": 4.723
+        }
+      },
+      "add near": {
+        "log_score": -3.389,
+        "absolute_error": 4.167,
+        "coverage_90": [
+          0.88,
+          0.755,
+          0.977
+        ],
+        "predicted_above": 0.489,
+        "observed_above": 0.525,
+        "brier": 0.077,
+        "loss_1": {
+          "model": 0.08,
+          "flag all": 0.475,
+          "flag none": 0.525
+        },
+        "loss_4": {
+          "model": 0.241,
+          "flag all": 0.475,
+          "flag none": 2.099
+        },
+        "loss_9": {
+          "model": 0.383,
+          "flag all": 0.475,
+          "flag none": 4.723
+        }
+      },
+      "add far": {
+        "log_score": -3.414,
+        "absolute_error": 4.343,
+        "coverage_90": [
+          0.822,
+          0.679,
+          0.942
+        ],
+        "predicted_above": 0.461,
+        "observed_above": 0.525,
+        "brier": 0.079,
+        "loss_1": {
+          "model": 0.084,
+          "flag all": 0.475,
+          "flag none": 0.525
+        },
+        "loss_4": {
+          "model": 0.142,
+          "flag all": 0.475,
+          "flag none": 2.099
+        },
+        "loss_9": {
+          "model": 0.345,
+          "flag all": 0.475,
+          "flag none": 4.723
+        }
+      },
+      "add both": {
+        "log_score": -3.362,
+        "absolute_error": 4.077,
+        "coverage_90": [
+          0.863,
+          0.741,
+          0.962
+        ],
+        "predicted_above": 0.479,
+        "observed_above": 0.525,
+        "brier": 0.071,
+        "loss_1": {
+          "model": 0.075,
+          "flag all": 0.475,
+          "flag none": 0.525
+        },
+        "loss_4": {
+          "model": 0.185,
+          "flag all": 0.475,
+          "flag none": 2.099
+        },
+        "loss_9": {
+          "model": 0.383,
+          "flag all": 0.475,
+          "flag none": 4.723
+        }
+      }
+    }
+  },
+  "gain": {
+    "add far over add near": [
+      -0.025,
+      -0.107,
+      0.063
+    ],
+    "add near over latest": [
+      0.139,
+      -0.021,
+      0.323
+    ],
+    "add far over latest": [
+      0.114,
+      -0.044,
+      0.319
+    ]
+  },
+  "all_targets": {
+    "participants": 64,
+    "targets": 357,
+    "scores": {
+      "latest": {
+        "log_score": -3.267,
+        "absolute_error": 4.242,
+        "coverage_90": [
+          0.893,
+          0.84,
+          0.939
+        ],
+        "predicted_above": 0.237,
+        "observed_above": 0.238,
+        "brier": 0.051,
+        "loss_1": {
+          "model": 0.06,
+          "flag all": 0.762,
+          "flag none": 0.238
+        },
+        "loss_4": {
+          "model": 0.171,
+          "flag all": 0.762,
+          "flag none": 0.953
+        },
+        "loss_9": {
+          "model": 0.249,
+          "flag all": 0.762,
+          "flag none": 2.144
+        }
+      },
+      "error only": {
+        "log_score": -3.425,
+        "absolute_error": 4.89,
+        "coverage_90": [
+          0.897,
+          0.841,
+          0.945
+        ],
+        "predicted_above": 0.169,
+        "observed_above": 0.238,
+        "brier": 0.085,
+        "loss_1": {
+          "model": 0.128,
+          "flag all": 0.762,
+          "flag none": 0.238
+        },
+        "loss_4": {
+          "model": 0.245,
+          "flag all": 0.762,
+          "flag none": 0.953
+        },
+        "loss_9": {
+          "model": 0.271,
+          "flag all": 0.762,
+          "flag none": 2.144
+        }
+      },
+      "common rate": {
+        "log_score": -3.314,
+        "absolute_error": 4.416,
+        "coverage_90": [
+          0.896,
+          0.838,
+          0.949
+        ],
+        "predicted_above": 0.227,
+        "observed_above": 0.238,
+        "brier": 0.057,
+        "loss_1": {
+          "model": 0.069,
+          "flag all": 0.762,
+          "flag none": 0.238
+        },
+        "loss_4": {
+          "model": 0.169,
+          "flag all": 0.762,
+          "flag none": 0.953
+        },
+        "loss_9": {
+          "model": 0.304,
+          "flag all": 0.762,
+          "flag none": 2.144
+        }
+      },
+      "varied rate": {
+        "log_score": -3.182,
+        "absolute_error": 3.956,
+        "coverage_90": [
+          0.894,
+          0.846,
+          0.939
+        ],
+        "predicted_above": 0.234,
+        "observed_above": 0.238,
+        "brier": 0.044,
+        "loss_1": {
+          "model": 0.053,
+          "flag all": 0.762,
+          "flag none": 0.238
+        },
+        "loss_4": {
+          "model": 0.157,
+          "flag all": 0.762,
+          "flag none": 0.953
+        },
+        "loss_9": {
+          "model": 0.241,
+          "flag all": 0.762,
+          "flag none": 2.144
+        }
+      },
+      "varied rate and wander": {
+        "log_score": -3.186,
+        "absolute_error": 3.959,
+        "coverage_90": [
+          0.894,
+          0.846,
+          0.939
+        ],
+        "predicted_above": 0.231,
+        "observed_above": 0.238,
+        "brier": 0.045,
+        "loss_1": {
+          "model": 0.051,
+          "flag all": 0.762,
+          "flag none": 0.238
+        },
+        "loss_4": {
+          "model": 0.149,
+          "flag all": 0.762,
+          "flag none": 0.953
+        },
+        "loss_9": {
+          "model": 0.242,
+          "flag all": 0.762,
+          "flag none": 2.144
+        }
+      }
+    }
+  },
+  "varied rate over error only (added after scoring)": [
+    0.243,
+    0.088,
+    0.415
+  ],
+  "shift_to_large": {
+    "participants": 14,
+    "targets": 93,
+    "scores": {
+      "varied rate": {
+        "log_score": -3.288,
+        "absolute_error": 4.501,
+        "coverage_90": [
+          0.839,
+          0.702,
+          0.957
+        ],
+        "predicted_above": 0.565,
+        "observed_above": 0.533,
+        "brier": 0.04,
+        "loss_1": {
+          "model": 0.022,
+          "flag all": 0.467,
+          "flag none": 0.533
+        },
+        "loss_4": {
+          "model": 0.227,
+          "flag all": 0.467,
+          "flag none": 2.132
+        },
+        "loss_9": {
+          "model": 0.345,
+          "flag all": 0.467,
+          "flag none": 4.797
+        }
+      },
+      "small only": {
+        "log_score": -3.279,
+        "absolute_error": 4.507,
+        "coverage_90": [
+          0.867,
+          0.748,
+          0.965
+        ],
+        "predicted_above": 0.56,
+        "observed_above": 0.533,
+        "brier": 0.042,
+        "loss_1": {
+          "model": 0.022,
+          "flag all": 0.467,
+          "flag none": 0.533
+        },
+        "loss_4": {
+          "model": 0.227,
+          "flag all": 0.467,
+          "flag none": 2.132
+        },
+        "loss_9": {
+          "model": 0.345,
+          "flag all": 0.467,
+          "flag none": 4.797
+        }
+      }
+    }
+  },
+  "scans_without_target": {
+    "below cutoff": [
+      87,
+      328
+    ],
+    "at or above cutoff": [
+      107,
+      223
+    ]
+  },
+  "held_out_near_repeat": {
+    "pairs": 198,
+    "error_sd": 4.004,
+    "robust_sd": 2.097,
+    "changes_of_10_or_more": 16
+  },
+  "planned": {
+    "latest": {
+      "rate_sd": 1.764,
+      "reading_sd": 5.482
+    },
+    "same-day repeat": {
+      "rate_sd": 1.764,
+      "reading_sd": 4.839
+    },
+    "near": {
+      "rate_sd": 1.757,
+      "reading_sd": 4.921
+    },
+    "far": {
+      "rate_sd": 1.67,
+      "reading_sd": 5.158
+    }
+  }
+}
