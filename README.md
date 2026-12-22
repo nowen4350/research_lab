@@ -4,7 +4,7 @@ Research Lab is a shared home for studies in medicine, supply chains, public inv
 
 **Can an agent predict which missing piece of evidence will most improve a decision, then show that it helped on cases it has never seen?**
 
-[Study results and replay commands](research/) · [Search local papers](papers/) · [Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
+[Study results and replay commands](research/) · [Shared Lean proofs](proofs/) · [Search local papers](papers/) · [Explore the questions](frontier/questions.md) · [Start a local notebook](frontier/) · [How to test the idea](concepts/frontier.md)
 
 A paper can describe an intervention. A grant can show who funded the work. Industry tables can suggest which inputs a hospital depends on. County data can show where to look next. Each source answers a different question, so we keep the links and their limits explicit.
 

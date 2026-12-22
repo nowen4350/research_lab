@@ -164,6 +164,10 @@ verify-funding root: (verify-grant-refresh root) (verify-grant-amounts root)
 worlds:
     cd research/productive-capacity && python3 worlds.py && python3 leadtime.py && lean Worlds.lean
 
+# Check the shared Mathlib library and its declared axiom dependencies.
+verify-proofs:
+    cd proofs && lake build && lake env lean Audit.lean
+
 verify-transfer:
     cd research/procurement-locality && lean Pooling.lean
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/procurement-locality/test_procurement_transfer.py
