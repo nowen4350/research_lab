@@ -4,6 +4,8 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay robot-parts-v1 component-model` | [Parts, cost and material calculations](robot-parts-v1.json) using Git inputs. |
+| `just replay robot-parts-v1 robot-parts .local` | [Check the design and parts list](../research/production-graph/components.md#replay) against seven private source files and one arXiv shard. |
 | `just replay production-graph-v1 robot-scenarios` | [Robot fleet and material scenarios](production-graph-v1.json) using Git inputs. |
 | `just replay production-graph-v1 production-graph .local` | [All six checks](../research/production-graph/#replay) with the original collection cache, annual exports, private paper mirror and manufacturer documents. |
 | `just replay observation-graph-v1 observation-graph` | [Twelve decisions](observation-graph-v1.json) from [three finite graphs](../research/observability/graph.md) using Git inputs. |
