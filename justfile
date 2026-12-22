@@ -290,7 +290,7 @@ verify-robot-parts root=".local":
 
 # Test the search on synthetic transactions and check the published aggregates.
 verify-brand-rules:
-    uv run --locked --offline python -m pytest -q research/production-graph/test_brands.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_brands.py
 
 # Compare transaction text with recipient labels in equal six-month windows.
 verify-brand-mentions root=".local":
