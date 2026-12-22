@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (25)
+## Ready to investigate (26)
 
 <a id="search-review"></a>
 
@@ -110,6 +110,18 @@ Randomize source hints and coding assistance within familiarity blocks. Use inde
 **Test**  Report time to verified result, unresolved errors, repeat effort and later maintenance by task. Count timeouts.
 
 `worlds.search` · check · about 60 min for the next step · Needs [worlds.queues](#worlds-queues) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-transfer"></a>
+
+### Do product families predict locality beyond a general adjustment for sparse groups?
+
+A single recipient accounted for most of the observed improvement over one global forecast.
+
+Before opening FY2026 outcomes, lock the split, recipient exclusions and forecasts. Compare family pooling with a support-only rate, matched shuffled families and a family estimate excluding the target group. Weight recipients equally.
+
+**Test**  Score new recipient clusters on a common labeled set. Require lower Brier loss against both support-only and shuffled controls with paired intervals below zero. Report missing-label bounds, revisions and coverage by support.
+
+`worlds.transfer` · check · about 60 min for the next step · [research/procurement-locality/transfer.md](../research/procurement-locality/transfer.md)
 
 <a id="evidence-context"></a>
 

@@ -1,6 +1,6 @@
 # Do pooled locality rates transfer to new recipients?
 
-**Better than raw group rates, but not clearly better than one global rate.** For 364 later awards with 0–4 training awards in their purchase group, pooling through product families scores a Brier of 0.207. Raw group rates score 0.420 and the global frequency 0.241. The interval against the global frequency includes zero, so the test committed in advance does not support transfer.
+**The test did not establish a gain over the global rate.** For 364 later awards with 0–4 training awards in their purchase group, pooling through product families scores a Brier of 0.207. Raw group rates score 0.420 and the global frequency 0.241. The interval against the global frequency includes zero, so the test committed in advance does not support transfer.
 
 One recipient supplies 19% of those awards. Without it, the gain over the global frequency falls from 0.033 to 0.003.
 
@@ -56,10 +56,22 @@ Shrinkage reliably avoids the extreme forecasts that raw rates make from a few a
 
 ## Limits
 
-- The slice covers contracts awarded by Defense and funded by civilian agencies. It does not represent civilian purchasing.
+- The protocol describes the funding as civilian. The actual filter selects Defense awards with a funding agency code other than 097. It does not represent civilian purchasing.
 - The outcome is a match between reported states. It is not evidence of where goods were made or of any supplier relationship.
 - The beta-binomial model treats awards in a group as independent. Repeated awards to one recipient violate this and can make the priors too confident.
 - There is one time split and one assignment of recipients to folds.
+
+## When should pooling help?
+
+Suppose a group has n > 0 observations. Its raw rate X estimates a true probability t without bias and has variance v. Give a fixed prior mean m a positive weight w. The pooled forecast is (nX + wm)/(n+w). For an independent future binary outcome with probability t, expected Brier loss is t(1−t) plus the forecast’s mean squared error. Pooling changes the latter from v to
+
+```text
+(n²v + w²(m − t)²) / (n + w)².
+```
+
+The gain is positive exactly when **w(m − t)² < (2n + w)v**. Large sampling noise favors pooling. A distant prior with excessive weight can erase the benefit. With zero observations there is no raw rate to shrink. Our actual comparator falls back to the global frequency.
+
+[Lean](Pooling.lean) checks four algebraic steps in scaled integer units, including the threshold after clearing positive denominators. Run `just verify-transfer` with the pinned Lean toolchain and cached Python dependencies. The unbiasedness, independence and fixed-prior assumptions are inputs to this argument. In the empirical model the family estimate uses the group’s own training data and the estimated weights vary. The theorem cannot certify the fitted model. A useful comparison would estimate family rates excluding the target group.
 
 ## Next question
 
@@ -70,7 +82,7 @@ Shrinkage reliably avoids the extreme forecasts that raw rates make from a few a
 Use the repository's Python environment. The tests need no private data:
 
 ```sh
-python -m pytest -q research/procurement-locality/test_transfer.py
+python -m pytest -q research/procurement-locality/test_procurement_transfer.py
 ```
 
 The full run needs `unzip` and the same `ARCHIVE` as the [earlier study](README.md#replay). It checks the archive and forecast digests, then scores in memory:

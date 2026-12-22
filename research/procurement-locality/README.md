@@ -4,6 +4,8 @@
 
 This is exploratory. No protocol was committed before scoring, and the slice was chosen because the local cache had no archive awarded by civilian agencies.
 
+See the [transfer experiment](transfer.md) for the harder question of predicting locality for previously unseen recipients.
+
 ## Result
 
 | Measure | Awards | Observed | Shuffled mean | Shuffled 95% range |

@@ -1811,5 +1811,28 @@
         "body": "A component can predict well in isolation yet miss shared constraints and policy feedback."
       }
     ]
+  },
+  {
+    "id": "worlds.transfer",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Do product families predict locality beyond a general adjustment for sparse groups?",
+    "reason": "A single recipient accounted for most of the observed improvement over one global forecast.",
+    "next_step": "Before opening FY2026 outcomes, lock the split, recipient exclusions and forecasts. Compare family pooling with a support-only rate, matched shuffled families and a family estimate excluding the target group. Weight recipients equally.",
+    "test": "Score new recipient clusters on a common labeled set. Require lower Brier loss against both support-only and shuffled controls with paired intervals below zero. Report missing-label bounds, revisions and coverage by support.",
+    "needs": [],
+    "related": [
+      "worlds.geography",
+      "capacity.chips"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/procurement-locality/transfer.md",
+        "body": "In FY2025 family pooling scored 0.207 against 0.241 globally for 364 sparse awards. The paired difference interval included zero."
+      }
+    ]
   }
 ]
