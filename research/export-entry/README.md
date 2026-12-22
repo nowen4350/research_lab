@@ -1,5 +1,7 @@
 # Medical goods in the Harvard Atlas
 
+[Partner changes across 2,964 events](partners.md) · [Forecast comparison](forecast.md)
+
 **Which level of detail should a supply-chain graph use?** US imports under HS92 heading 9021 looked more diversified in 2024 than in 2020 if we grouped artificial joints, hearing aids, pacemakers and five other categories together. At six digits, the average moved the other way. Changing shares of purchases explain the reversal in the detailed average.
 
 This is exploratory. The budget was two years of US imports and five historical export cohorts across the nine headings in [our Comtrade selection](../../data/collections/clinical.md). No model training or held-out test. Values are current USD. The [Atlas releases](../../data/collections/README.md#harvard-atlas) use HS92. Product groupings include some nonmedical uses.

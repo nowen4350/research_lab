@@ -26,6 +26,8 @@ Every difference is mixed minus text. Ranges allow every consistent completion o
 
 **Coverage.** The current lab snapshot supplied 351,419 records with at least one anchor after filters, including a publication-year cutoff and exclusion of 41,836 previously judged PMIDs. Across the 40 topics, 635 distinct top seeds cited 6,087 distinct papers, of which 5,305 were eligible. The test used exact terms, outgoing citations and structured treatment questions. A new study should split by underlying trial as well as date, use free-text summaries and judge a random sample of displaced and newly retrieved papers. The missing labels may differ systematically by retrieval method.
 
+The full private replay on the data host took 325 seconds, including 304 seconds to filter and score text and 19.7 seconds for the reference lookup. An independent run returned identical lists for both budgets. This is one measurement under shared machine load.
+
 ## Replay
 
 From the repository root with the private lists and grades together in one folder, verify the stored digests and score without reopening the literature. Use the locked Python environment.
