@@ -45,7 +45,7 @@ On 31 structured topics a shared ordering admitted one new citation into five an
 
 An extra review is worthwhile only if the expected decision improvement covers the cost and delay.
 
-The retrospective replay missed nine confident errors when it escalated only abstentions. Reserve new source families and independent wording. Include a blinded audit of answered claims and measure lookup and verification time. [Continue here](../research/agent-language/escalation.md)
+Neither pass corrected the six high-confidence errors on human-authored table claims. Test an independently implemented verifier with row lookup and arithmetic. Price deferral and measure actual human review time. [Continue here](../research/agent-language/tables.md)
 
 **Test**  Compare source-backed decisions at equal cost, net value at equal accuracy, and calibration of predicted gains. Have an independent reviewer score unsupported conclusions and unanswered questions.
 

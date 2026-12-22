@@ -1,5 +1,7 @@
 # Can a research agent check its own claims?
 
+[When should a checker ask for another pass?](tables.md) Compare review queues on human-authored statements.
+
 **66 of 352 apparently unconnected pairs already had evidence of a link.** We found 56 earlier joint citations by widening a PubMed search. We found 15 direct references in Crossref that our PubMed records lacked. Five pairs appeared in both groups. Each count here is of pairs, irrespective of how many papers cited them.
 
 This is a property of a deliberately selected sample. The other 286 pairs remain unresolved. A computer can verify “these records show this citation” or “this search returned zero.” It cannot certify that a person has discovered something nobody else has seen.
