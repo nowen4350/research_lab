@@ -31,6 +31,8 @@ For the complete numerical replay run `just verify-data-centers .local`. The 49 
 | [Five operator disclosures and four ERCOT files](operator-files.json) | [Reported consumption and growth](operator-results.json) and selected milestones |
 | [Fifteen project records](project-files.json), [chip estimates](sales-files.json) | [Physical counts and sales flow](build-inputs.json), with [reviewed manual inputs](references.json) for context |
 
+For the original code, use the three [release commands](../../releases/) pinned by [data-centers-v1](../../releases/data-centers-v1.json). The source digests live in the versioned manifests above.
+
 The full replay regenerates and compares nine aggregate files, checking the forecast seal before the November test. Narrative citations and manual inputs still require source review. No GPU telemetry or private project register was obtained. The optional [literature replay](sources.md) is independent of the numerical inputs.
 
 ## Proven statements

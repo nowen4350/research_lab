@@ -4,6 +4,9 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay data-centers-v1 datacenter-model` | [Buildout model](data-centers-v1.json), 36 study tests and two scenario files from Git. Needs the locked Python development packages in the uv cache. |
+| `just replay data-centers-v1 data-centers .local` | [Generation, power use, GPU milestones and material quantities](../research/data-centers/#replay) from 49 verified files under `datacenters/raw` within the given root. Compares nine aggregate files. |
+| `just replay data-centers-v1 datacenter-papers "$MARKDOWN_ROOT"` | [Literature check](../research/data-centers/sources.md) against 869 arXiv Parquet files. Checks query coverage and four text digests. |
 | `just replay brand-mentions-v1 brand-rules` | [Search rules and aggregate checks](brand-mentions-v1.json) using Git inputs. |
 | `just replay brand-mentions-v1 brand-mentions .local` | [Two equal windows of award actions](../research/production-graph/brands.md#replay) using two Treasury ZIPs from August 2026. |
 | `just replay brand-mentions-v1 description-coverage .local` | [Repeated wording and text coverage](../research/production-graph/brands.md#how-much-do-the-component-descriptions-tell-us) using the same ZIPs. |
