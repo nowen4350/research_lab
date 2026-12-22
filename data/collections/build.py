@@ -9,7 +9,7 @@ import duckdb
 import openpyxl
 import pyarrow as pa
 
-from . import expansion, health
+from . import expansion, health, inputs
 from .catalog import RECIPE, US
 from .fetch import DELTAS
 
@@ -65,6 +65,8 @@ def logistics(db, archive, scratch):
 
 
 def materialize(db, key, archive, source, scratch):
+    if source.reader in {"codes", "benchmark", "energy", "mine_counts"}:
+        return inputs.materialize(db, archive, source.reader, scratch)
     if source.reader in {"filers", "minerals"}:
         from . import supply
 
@@ -117,6 +119,8 @@ def build(files, target, release, catalog=US):
         for key, path in files.items():
             with ZipFile(path) as archive:
                 materialize(db, key, archive, catalog[key], scratch)
+        if any(s.reader == "benchmark" for s in catalog.values()):
+            inputs.crosswalk(db)
         return check(db, catalog)
 
 

@@ -21,3 +21,25 @@ def test_paths():
         for _, material, _, _, nodes, relations, evidence in rows:
             assert len(nodes) == len(set(nodes)) == len(relations) == len(evidence) == 4
             assert nodes[0] == material and nodes[-1] == "motor vehicles"
+
+
+def test_inventory_conservation():
+    from decimal import Decimal
+
+    kg = Decimal("3386.3499316")
+    with duckdb.connect() as db:
+        db.execute("""CREATE SCHEMA base;
+          CREATE TABLE base.current_material_quantity_per_turbine AS
+          SELECT 'land-based wind' AS facility_id,'copper' AS material_type_id,
+            '3386.3499316' AS kg_per_turbine""")
+        rows = db.execute(Path(__file__).with_name("queue.sql").read_text()).fetchall()
+    assert len(rows) == 9
+    for scenario, month, completed, remaining, possible, capacity, total in rows:
+        delivered = (
+            10000
+            + (18000 if month > 1 else 0)
+            + (4000 if scenario.startswith("extra delivery") else 0)
+        )
+        assert remaining >= 0 and remaining + kg * total == delivered
+        assert completed == min(possible, capacity)
+    assert [r[-1] for r in rows if r[1] == 3] == [7, 9, 8]

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from . import expansion, gleif, health, procurement, supply, trademarks
+from . import expansion, gleif, health, inputs, procurement, supply, trademarks
 
 CENSUS = "https://www2.census.gov/"
 DEFAULT_GROUP = "us-v1"
@@ -46,6 +46,10 @@ class Source:
             *health.READERS,
             "contracts",
             "gleif",
+            "codes",
+            "benchmark",
+            "energy",
+            "mine_counts",
             "minerals",
             "sample",
             "trademark",
@@ -117,3 +121,4 @@ GROUPS.update(health.groups())
 GROUPS.update(trademarks.groups(Source))
 GROUPS.update(gleif.groups(Source))
 GROUPS.update(supply.groups(Source))
+GROUPS.update(inputs.groups(Source, US["bea"].url))
