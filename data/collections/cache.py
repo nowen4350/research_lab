@@ -59,12 +59,16 @@ def pin_file(root, source, path):
 
 
 def acquire(root, source, prior):
-    if source.transport in {"bundle", "stream", "treasury", "trademark", "csv_stream"}:
+    if source.transport in {"bundle", "stream", "treasury", "trademark", "csv_stream", "atlas"}:
         from .expansion import bundle, request
 
         with tempfile.TemporaryDirectory(dir=root) as scratch:
             path = Path(scratch) / "download.zip"
-            if source.transport == "csv_stream":
+            if source.transport == "atlas":
+                from . import atlas
+
+                atlas.download(path, source)
+            elif source.transport == "csv_stream":
                 from urllib.request import urlopen
 
                 with urlopen(source.url, timeout=480) as response:
@@ -131,11 +135,38 @@ def verified_files(root, lock):
 def pin(root, group, sources):
     lock = {"format": 1} if group == DEFAULT_GROUP else {"format": 2, "collection": group}
     lock["sources"] = sources
-    lock["counts"] = build(verified_files(root, lock), ":memory:", "candidate", GROUPS[group])
-    for key, row in sources.items():
-        if "reported_rows" in row and lock["counts"][key] != row["reported_rows"]:
-            raise ValueError(f"Row count differs from provider for {key}")
+    files = verified_files(root, lock)
+
+    def candidate(path):
+        counts = build(files, path, "candidate", GROUPS[group])
+        for key, row in sources.items():
+            if "reported_rows" in row and counts[key] != row["reported_rows"]:
+                raise ValueError(f"Row count differs from provider for {key}")
+        return counts
+
+    if group in {"atlas-v1", "atlas-bilateral-v1"}:
+        # Keep the large, already validated build. Its content ID needs the final row counts.
+        with tempfile.TemporaryDirectory(dir=root) as tmp:
+            stage = Path(tmp) / "build"
+            stage.mkdir()
+            path = stage / "data.duckdb"
+            lock["counts"] = candidate(path)
+            release = identity(lock)
+            folder = root / f"{release}-v{RECIPE}"
+            if not folder.exists():
+                with duckdb.connect(str(path)) as db:
+                    db.execute("UPDATE provenance SET release_id=?", [release])
+                seal(stage, folder, release, lock)
+    else:
+        lock["counts"] = candidate(":memory:")
     return lock
+
+
+def seal(stage, folder, release, lock):
+    node = {"release": release, "recipe": RECIPE, "counts": lock["counts"]}
+    record = marts.receipt(stage / "data.duckdb", node)
+    (stage / "receipt.json").write_bytes(encode(record))
+    stage.rename(folder)
 
 
 def database(root, lock, files=None):
@@ -150,8 +181,7 @@ def database(root, lock, files=None):
             candidate = stage / "data.duckdb"
             if build(files, candidate, release, catalog) != lock["counts"]:
                 raise ValueError("Counts differ from lock")
-            (stage / "receipt.json").write_bytes(encode(marts.receipt(candidate, node)))
-            stage.rename(folder)
+            seal(stage, folder, release, lock)
     marts.checked(folder, expected=node)
     path = folder / "data.duckdb"
     with duckdb.connect(str(path), read_only=True) as db:

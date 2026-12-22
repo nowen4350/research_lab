@@ -24,6 +24,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
+| [Medical exports and imports](export-entry/) | Does related trade predict export entry? Does pooling products conceal partner concentration? | `just collections sql --collection atlas-v1 < research/export-entry/entry.sql` with atlas-v1. [Other queries](export-entry/#replay) also use atlas-bilateral-v1 or medical-imports-v1. |
 | [Material dependencies](material-paths/) | Trace possible paths from helium and rare earths to vehicles. | Check [USLCI coverage](material-paths/recipes.md#inventory-coverage) with uslci-v1, replay [a pipe recipe](material-paths/recipes.md) with two USLCI records, [check USGS codes](material-paths/enduses.md) with enduses-v1 and production-v1, [check production models](material-paths/production.md#replay) or [replay four queries](material-paths/#replay) using minerals, SEC, GLEIF and trademarks. |
 | [Company evidence](company-evidence/) | Compare trademark applicants, legal entities and reported Defense country fields. | Follow the [offline checks](company-evidence/#replay) with four collections. |
 | [Grant follow-up](grant-traces/) | [Trace one paper](grant-traces/#follow-one-paper), [test 100 reviews](grant-traces/transfer.md) and [compare ledgers](grant-traces/differences.md). | `just verify-funding "$FUNDING"` with [local funding tables](../data/funding/) and two PMID-year extracts. |

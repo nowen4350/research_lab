@@ -65,6 +65,10 @@ def logistics(db, archive, scratch):
 
 
 def materialize(db, key, archive, source, scratch):
+    if source.reader == "atlas":
+        from . import atlas
+
+        return atlas.materialize(db, key, archive, source, scratch)
     if source.reader == "indicator":
         from . import indicators
 
@@ -138,7 +142,12 @@ def materialize(db, key, archive, source, scratch):
 
 
 def build(files, target, release, catalog=US):
-    with TemporaryDirectory() as scratch, duckdb.connect(str(target), config={"threads": 2}) as db:
+    # Large Atlas CSVs can exceed the RAM-backed system temporary directory.
+    disk = str(target) != ":memory:" and any(s.reader == "atlas" for s in catalog.values())
+    with (
+        TemporaryDirectory(dir=Path(target).parent if disk else None) as scratch,
+        duckdb.connect(str(target), config={"threads": 2}) as db,
+    ):
         db.execute(
             "CREATE TABLE provenance AS SELECT ? AS release_id, ? AS recipe", [release, RECIPE]
         )

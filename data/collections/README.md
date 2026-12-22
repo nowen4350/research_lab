@@ -29,6 +29,10 @@ Each named snapshot builds a separate DuckDB file. Pick the smallest set needed 
 | [filers-v1](filers-v1.json) | Four [SEC submissions mirror](https://huggingface.co/datasets/syncster-data/economic-data/blob/10990903244941e14a354db9882057f32968a2a7/sec/README.md) company files. 990,482 unique CIKs with selected identifiers, former names and classifications. No filing text. Mirror coverage and freshness are unverified against EDGAR. |
 | [freight-v1](freight-v1.json) | [DOT FAF6.0](https://www.bts.gov/faf) 2022 state freight estimates. 599,529 rows by geography, mode, commodity and trade type. Weight in thousand short tons and value in millions of 2022 dollars. The ZIP includes code tables. |
 | [storms-v1](storms-v1.json) | [NOAA storm event details](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/) for 2022 and 2025. 69,887 and 73,505 rows. Distinguish zones from counties and preserve damage suffixes. These are event reports, not measured shipment delays. |
+| [atlas-v1](atlas-v1.json) | [Harvard Growth Lab](https://atlas.hks.harvard.edu/data-downloads/) [HS92 goods](https://doi.org/10.7910/DVN/T4CHWJ) v18, 1995–2024. Includes national totals by product, bilateral totals across goods, [classifications](https://doi.org/10.7910/DVN/3BAL1O) v12, [growth projections and complexity rankings](https://doi.org/10.7910/DVN/XTAQMC) v12 and [product space](https://doi.org/10.7910/DVN/FCDZBN) v4. The 4,316 top edges are a visualization subset. |
+| [atlas-bilateral-v1](atlas-bilateral-v1.json) | HS92 v18 country × partner × six-digit goods × year. Four disjoint tables from `trade_1995_1999` through `trade_2020_2024`. Use one reporting side and flow direction to avoid counting a shipment twice. |
+| [atlas-services-v1](atlas-services-v1.json) | [Services](https://doi.org/10.7910/DVN/NDDMSN) v4, 1980–2024. Country and world series only. |
+| [atlas-conversions-v1](atlas-conversions-v1.json) | [Weighted classification conversions](https://doi.org/10.7910/DVN/6AADMR) v3. The original HS92 to SITC3 CSV lacks a source code column. Exclude `incomplete_hs92_to_sitc3` from mappings. |
 | [trade-v1](trade-v1.json) | [Census goods trade](https://www.census.gov/foreign-trade/balance/) in millions of dollars, 9,217 partner-year rows across 263 codes from 1985 through partial 2026. IYR and EYR are imports and exports. Regions overlap countries. Unreleased months can appear as zeros. |
 | [trademarks-v1](companies.md#trademark-cases) | 14,456,825 distinct cases and 33,297,154 owner records through November 2026. |
 | [gleif-v1](companies.md#legal-entities) | Legal entities, reported relationships and parent reporting exceptions. |
@@ -110,6 +114,12 @@ ORDER BY amount DESC LIMIT 10;
 | `items`, `changes` | [DLA PUB LOG](https://www.dla.mil/Information-Operations/Services/Applications/PUB-LOG/ProceduresManuals/). The November 27, 2026 package supplied two change archives. `items` contains 4,826 added and 2,039,194 changed National Item Identification Numbers. `changes` counts lines by file and operation, including the empty item deletion file. CAGE lines can hold multiple codes. These counts cannot establish firm counts, deliveries or supplier relationships. |
 
 Keep procurement, shipment manifests and firm-level identifiers separate until a source establishes the relationship. A useful next study could compare the county distribution of health establishments with one CDC access measure while accounting for coverage and geographic changes. Use the production crosswalk for 2017 NAICS only. Later vintages need a separate concordance.
+
+### Harvard Atlas
+
+Use [the medical goods study](../../research/export-entry/) for example joins. Keep product codes as strings, including leading zeros. Use the dictionary and classification for the same revision and level. Trade is in current USD. A country pair records trade across borders. It does not identify a producer, owner or production input.
+
+The [manifest](atlas-files.json) pins 56 original Dataverse files by dataset, version, file ID, bytes and MD5. [The loader](atlas.py) checks the raw contents on acquisition and rebuild. Restore a collection from the compressed lock for exact replay. The full set represents 16.64 GB of CSV. The bilateral build needs space beside the database for one expanded file at a time, up to 5.6 GB. For a new edition keep the old manifest, add new versioned groups, check original file metadata and compare codes and date coverage before promoting new locks.
 
 ## Refresh safely
 

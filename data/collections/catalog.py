@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from . import (
     assembly,
+    atlas,
     batpac,
     enduses,
     expansion,
@@ -54,6 +55,7 @@ class Source:
             "csv_stream",
             "uslci",
             "assembly",
+            "atlas",
         } or self.reader not in {
             "csv",
             "matrix",
@@ -76,6 +78,7 @@ class Source:
             "market",
             "uslci",
             "assembly",
+            "atlas",
             "revision",
             "batpac",
             "minerals",
@@ -158,3 +161,4 @@ GROUPS.update(batpac.groups(Source))
 GROUPS.update(markets.groups(Source))
 GROUPS.update(imaging.groups(Source))
 GROUPS.update(indicators.groups(Source))
+GROUPS.update(atlas.groups(Source))
