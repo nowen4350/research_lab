@@ -57,6 +57,7 @@ def reference(db, ranker=queues, name="threshold-lock.json"):
             yield from map(Candidate._make, chunk)
 
     result = {}
+    policies = None
     check = hashlib.sha256()
     for key, block in groupby(records(), lambda r: r[:2]):
         rows = list(block)
@@ -66,13 +67,17 @@ def reference(db, ranker=queues, name="threshold-lock.json"):
         weights = ranker(rows, rates)
         saved = []
         for row, w in zip(rows, weights, strict=True):
+            if policies is None:
+                policies = w._fields
+            elif w._fields != policies:
+                raise ValueError("Policy names or order changed within the ranking")
             check.update(json.dumps([key, row.code, w]).encode())
             y, z = row.crossed, row.substantial
             saved.append(
                 ((row.code, None, None, 1, int(y is not None), int(bool(y)), int(bool(z))), w)
             )
         result[key] = saved
-    if decisions.keys() != result.keys():
+    if not policies or decisions.keys() != result.keys():
         raise ValueError("Population mismatch")
     lock = dict(
         queues=len(result),
@@ -80,7 +85,7 @@ def reference(db, ranker=queues, name="threshold-lock.json"):
         decisions=check.hexdigest(),
         protocol=hashlib.sha256((HERE / "threshold-protocol.md").read_bytes()).hexdigest(),
     )
-    return bind(lock, name, weights[0]._fields), result
+    return bind(lock, name, policies), result
 
 
 def score(result):

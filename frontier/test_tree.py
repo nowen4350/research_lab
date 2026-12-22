@@ -64,6 +64,7 @@ def test_index_gate(tmp_path):
         ),
         ("research/study/lock.json", "research/study/results.json"),
         ("research/study/rank-lock.json", "research/study/other-lock.json"),
+        ("research/study/protocol.md", "research/study/new-protocol.md"),
         ("research/study/rank-protocol.md", "research/study/other-protocol.md"),
     ],
 )

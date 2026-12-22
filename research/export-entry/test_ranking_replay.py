@@ -83,3 +83,17 @@ def test_named_policies_reproduce_positional_rankings(db):
     reset()
     with pytest.raises(ValueError, match="order"):
         threshold.reference(db, precision.tiebreak)
+
+
+def test_cannot_mix_policies_in_a_single_ranking(db):
+    lock, _ = product_leads.freeze(db)
+    (product_leads.HERE / "leads-lock.json").write_text(json.dumps(lock))
+    db.execute("DROP TABLE panel")
+    db.execute("DETACH base")
+
+    def mixed(rows, rates):
+        ordinary = threshold.queues(rows, rates)
+        return [precision.Controls(*ordinary[0]), *ordinary[1:]]
+
+    with pytest.raises(ValueError, match="changed within"):
+        threshold.reference(db, mixed)

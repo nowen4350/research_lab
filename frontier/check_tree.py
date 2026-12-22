@@ -34,6 +34,7 @@ def audit(root):
         "research/*-v[0-9]*.json",
         "research/*/lock.json",
         "research/*-lock.json",
+        "research/*/protocol.md",
         "research/*-protocol.md",
     ]
     for compare in comparisons:
