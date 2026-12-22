@@ -77,10 +77,10 @@ def freeze(db):
     return lock, decisions
 
 
-def metrics(items):
-    result = {k: [0.0] * 7 for k in MODELS}
+def metrics(items, models=MODELS):
+    result = {k: [0.0] * 7 for k in models}
     for (_, _, _, n, complete, y, z), weights in items:
-        for model, w in zip(MODELS, weights, strict=True):
+        for model, w in zip(models, weights, strict=True):
             delta = w - weights[0]
             unknown = n - complete
             add(
@@ -103,15 +103,15 @@ def metrics(items):
     return result
 
 
-def report(decisions):
-    totals = defaultdict(lambda: {k: [0.0] * 7 for k in MODELS})
+def report(decisions, methods=MODELS):
+    totals = defaultdict(lambda: {k: [0.0] * 7 for k in methods})
     country = defaultdict(lambda: [0.0] * 3)
     for (year, c), items in decisions.items():
-        rows = metrics(items)
+        rows = metrics(items, methods)
         for k, v in rows.items():
             for period in (str(year), "all"):
                 add(totals[period][k], v)
-        a, b = rows["industry"], rows["shared"]
+        a, b = rows["industry"], rows[methods[2]]
         add(country[c], (a[0], b[1] - a[1], b[2] - a[2]))
     out = {}
     for period, models in totals.items():
@@ -139,7 +139,7 @@ def report(decisions):
     for col in zip(*draws, strict=True):
         q = quantiles(col, n=1000, method="inclusive")
         intervals.append([round(q[i], 6) for i in (24, 499, 974)])
-    return dict(countries=len(rows), scores=out, shared_gain_intervals=intervals)
+    return {"countries": len(rows), "scores": out, f"{methods[2]}_gain_intervals": intervals}
 
 
 if __name__ == "__main__":
