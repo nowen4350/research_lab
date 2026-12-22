@@ -65,7 +65,11 @@ def logistics(db, archive, scratch):
 
 
 def materialize(db, key, archive, source, scratch):
-    if source.reader == "gleif":
+    if source.reader in {"filers", "minerals"}:
+        from . import supply
+
+        supply.materialize(db, source, archive, scratch)
+    elif source.reader == "gleif":
         from . import gleif
 
         gleif.materialize(db, key, archive, scratch)
@@ -96,7 +100,7 @@ def materialize(db, key, archive, source, scratch):
     elif source.reader == "logistics":
         logistics(db, archive, scratch)
     elif source.reader == "csv":
-        path = Path(scratch) / "source.csv"
+        path = Path(scratch) / ("source.csv.gz" if source.member.endswith(".gz") else "source.csv")
         path.write_bytes(archive.read(source.member))
         db.read_csv(str(path), delimiter=source.delimiter, header=True, all_varchar=True).project(
             source.projection

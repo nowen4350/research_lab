@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from . import expansion, gleif, health, procurement, trademarks
+from . import expansion, gleif, health, procurement, supply, trademarks
 
 CENSUS = "https://www2.census.gov/"
 DEFAULT_GROUP = "us-v1"
@@ -33,6 +33,7 @@ class Source:
             "treasury",
             "sample",
             "trademark",
+            "filers",
             "pmc",
         } or self.reader not in {
             "csv",
@@ -45,8 +46,10 @@ class Source:
             *health.READERS,
             "contracts",
             "gleif",
+            "minerals",
             "sample",
             "trademark",
+            "filers",
             "subawards",
         }:
             raise ValueError("Unsupported transport or reader")
@@ -113,3 +116,4 @@ GROUPS.update(procurement.groups(Source))
 GROUPS.update(health.groups())
 GROUPS.update(trademarks.groups(Source))
 GROUPS.update(gleif.groups(Source))
+GROUPS.update(supply.groups(Source))

@@ -45,6 +45,10 @@ def partial(url, size, etag):
 
 
 def download(source):
+    if source.transport == "filers":
+        from . import supply
+
+        return supply.download()
     if source.transport == "sample":
         from .procurement import sample
 
