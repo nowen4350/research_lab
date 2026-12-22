@@ -53,6 +53,21 @@ def relabel(items, labels, check):
             )
 
 
+def refresh_outcomes(db, items, floor):
+    followup(db, floor)
+    for y in (2004, 2009, 2014, 2019):
+        labels = {
+            (y, c, k): (v, e)
+            for c, k, v, e in db.execute(
+                "SELECT country_id,product_hs92_code,sustained,endpoint "
+                "FROM outcomes WHERE cohort=?",
+                [y],
+            ).fetchall()
+        }
+        relabel({key: v for key, v in items.items() if key[0] == y}, labels, floor == 1_000_000)
+        del labels
+
+
 def run(db):
     lock, items = reference(db)
     if lock != json.loads((HERE / "threshold-lock.json").read_bytes()):
@@ -62,18 +77,7 @@ def run(db):
         raise ValueError("Base replay failed")
     result = {}
     for floor in (1_000_000, 10_000_000):
-        followup(db, floor)
-        for y in (2004, 2009, 2014, 2019):
-            labels = {
-                (y, c, k): (v, e)
-                for c, k, v, e in db.execute(
-                    "SELECT country_id,product_hs92_code,sustained,endpoint "
-                    "FROM outcomes WHERE cohort=?",
-                    [y],
-                ).fetchall()
-            }
-            relabel({key: v for key, v in items.items() if key[0] == y}, labels, floor == 1_000_000)
-            del labels
+        refresh_outcomes(db, items, floor)
         outcome = report(items, METHODS)
         if floor == 1_000_000:
             for year, models in outcome["scores"].items():

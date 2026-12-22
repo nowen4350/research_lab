@@ -1,6 +1,6 @@
 # Medical goods in the Harvard Atlas
 
-[Partner changes across 2,964 events](partners.md) · [Forecast comparison](forecast.md) · [History and oracle limits](lookback.md) · [Consumer goods test](consumer-results.md) · [Shared distance](transfer.md) · [Ten product leads](leads.md) · [Untrained baseline](threshold.md) · [Sustained exports](persistence.md)
+[Partner changes across 2,964 events](partners.md) · [Forecast comparison](forecast.md) · [History and oracle limits](lookback.md) · [Consumer goods test](consumer-results.md) · [Shared distance](transfer.md) · [Ten product leads](leads.md) · [Untrained baseline](threshold.md) · [Sustained exports](persistence.md) · [Exporter size](populations.md)
 
 **Which level of detail should a supply-chain graph use?** US imports under HS92 heading 9021 looked more diversified in 2024 than in 2020 if we grouped artificial joints, hearing aids, pacemakers and five other categories together. At six digits, the average moved the other way. Changing shares of purchases explain the reversal in the detailed average.
 

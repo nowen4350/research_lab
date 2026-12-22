@@ -1,5 +1,7 @@
 # What if the exports need to last?
 
+[Population check](populations.md) breaks this result down by exporter size and Atlas ranking membership.
+
 **Requiring three consecutive years reverses the observed ranking.** Selecting products closest to the specialization threshold yielded 11.20 confirmed sustained successes per 100 research slots. The trained industry model yielded 10.48. The direct sort lost in one cohort and missing records could reverse the pooled result, so neither cleared the decision rule.
 
 [Protocol](persistence-protocol.md) · [Previously frozen lists](threshold-lock.json) · [Outcomes](persistence.json) · [Gap audit](gaps.json)

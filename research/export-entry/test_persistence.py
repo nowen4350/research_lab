@@ -29,3 +29,13 @@ def test_reversal_needs_a_strict_win():
 
     assert reversal([0.125, 0.5, 1], 1.5) == 3
     assert reversal([0.5, 1], 1.5) is None
+
+
+def test_membership_at_thresholds():
+    from exporter_groups import scopes
+
+    assert scopes(False, 10**10) == {"all": True, "ranked": False, "10B": True, "100B": False}
+    assert scopes(True, 10**11)["100B"]
+    assert not scopes(True, 10**10 - 1)["10B"]
+    with pytest.raises(ValueError):
+        scopes(True, None)
