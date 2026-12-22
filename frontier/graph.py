@@ -4,7 +4,7 @@ import json
 import re
 from math import comb
 
-import ledger as book
+import question_ledger as book
 
 SCHEMA = json.loads((book.HERE / "paper-links.schema.json").read_text())
 DEFS = SCHEMA["$defs"]

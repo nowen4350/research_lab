@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (32)
+## Ready to investigate (36)
 
 <a id="search-review"></a>
 
@@ -195,6 +195,18 @@ Freeze cases by corporate family, prompts and stopping budgets. Randomize shared
 
 `agents.independence` · check · about 60 min for the next step · [research/company-evidence/votes.md](../research/company-evidence/votes.md)
 
+<a id="capacity-buildings"></a>
+
+### Which building inputs transfer between data centers per energized megawatt of IT load?
+
+Two disclosed designs differ greatly in concrete volume per MW. Installed steel, modeled building materials and complete electrical equipment have different measurement boundaries.
+
+Collect matched construction quantities, electrical scope, cooling design, usable IT capacity, location and delivery dates. Keep utility works and servers in separate accounts.
+
+**Test**  Hold out each developer. Compare concrete, steel and copper predictions against a single intensity per MW. Report coverage and absolute errors by material for comparable boundaries.
+
+`capacity.buildings` · collect · about 60 min for the next step · [research/data-centers/materials.md](../research/data-centers/materials.md)
+
 <a id="capacity-care"></a>
 
 ### What is the time and cost of a care episode through follow-up or death?
@@ -230,6 +242,18 @@ On 48 held-out products, pooling found 102 recorded inputs against 101 for indus
 **Test**  Compare held-out calibration and infeasible flows against observed industry averages. Report abstentions and sensitivity to priors.
 
 `capacity.graph` · reason · about 60 min for the next step · Needs [capacity.software](#capacity-software), [capacity.reversal](#capacity-reversal) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+<a id="capacity-hourly"></a>
+
+### When can flexible batch work replace four hours of storage at fixed delivered work?
+
+A pooled portfolio with 50% extra generation and a 24-hour store covered all hours in two years but needed backup for 63 hours in the third. Annual energy alone misses that risk.
+
+Collect time-stamped job arrivals, service deadlines, idle power, spare throughput and regional generation forecasts. Fix capacity before the test year and give the scheduler only information then available.
+
+**Test**  Compare storage, shifting and both at equal job completion and deadline limits in held-out regions and years. Report peak backup, backup energy and missed deadlines. Compare total costs including extra servers.
+
+`capacity.hourly` · collect · about 60 min for the next step · [research/data-centers/hourly.md](../research/data-centers/hourly.md)
 
 <a id="capacity-light"></a>
 
@@ -362,6 +386,30 @@ Search for open experiments that vary peer visibility while fixing product quali
 **Test**  Estimate the interaction with visibility and retain private choice and quality controls. Report uncertainty and limits on transport.
 
 `worlds.status` · collect · about 60 min for the next step · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="capacity-commissioning"></a>
+
+### Which milestones predict the first paid work for a cohort of GPUs?
+
+A 2,304-GPU cluster was powered before customer acceptance. Other operators give a date without reporting equipment arrivals or actual usage.
+
+Register consecutive announcements with a fixed cutoff. Track rack receipts, energization, acceptance, billable service and measured work separately for the same units. Record partial deliveries and unresolved cohorts.
+
+**Test**  Compare forecasts of paid service by the original quarter with guidance alone. Hold out operators and later quarters, score Brier loss and report bounds for missing outcomes. Check actual job telemetry separately.
+
+`capacity.commissioning` · collect · about 90 min for the next step · [research/data-centers/projects.md](../research/data-centers/projects.md)
+
+<a id="capacity-datacenters"></a>
+
+### How much usable electricity arrives beyond the regional generator list visible four years ahead?
+
+Only 10.5% of the nameplate capacity that started in January through November 2026 matched the December 2022 plans by plant, unit and fuel. A project list can both miss entrants and contain delayed starts.
+
+Link successive inventories to monthly net generation, retirements and transmission regions. Distinguish new units from changed identifiers. Build a separate series of regional load excluding data centers.
+
+**Test**  Freeze regional forecasts before scoring new years. Compare a fixed list, a schedule-adjusted list and a model allowing new entrants on absolute delivered energy error. Check prediction intervals and the largest misses.
+
+`capacity.datacenters` · collect · about 90 min for the next step · [research/data-centers/energy.md](../research/data-centers/energy.md)
 
 <a id="systems-origin"></a>
 

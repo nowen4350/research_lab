@@ -1,0 +1,597 @@
+{
+  "test": {
+    "brier": {
+      "history": 0.228734,
+      "schedule": 0.3537522,
+      "stage": 0.1990909
+    },
+    "confirmed_mw": 30246.4,
+    "criterion_met": true,
+    "forecast_minus_confirmed_mw": {
+      "history": -517.793,
+      "schedule": 16556.7,
+      "stage": -293.639
+    },
+    "planned_mw": 46803.1,
+    "plants": 470,
+    "stage_minus": {
+      "history": {
+        "change": -0.029643,
+        "interval": [
+          -0.051889,
+          -0.0078061
+        ]
+      },
+      "schedule": {
+        "change": -0.1546613,
+        "interval": [
+          -0.2283344,
+          -0.0865657
+        ]
+      }
+    },
+    "units": 552
+  },
+  "unseen_keys": {
+    "brier": {
+      "history": 0.2170519,
+      "schedule": 0.3105442,
+      "stage": 0.1710876
+    },
+    "confirmed_mw": 26626.3,
+    "criterion_met": true,
+    "forecast_minus_confirmed_mw": {
+      "history": -2095.917,
+      "schedule": 11993.0,
+      "stage": -2590.509
+    },
+    "planned_mw": 38619.3,
+    "plants": 355,
+    "stage_minus": {
+      "history": {
+        "change": -0.0459642,
+        "interval": [
+          -0.0715461,
+          -0.0225194
+        ]
+      },
+      "schedule": {
+        "change": -0.1394566,
+        "interval": [
+          -0.2203447,
+          -0.0668953
+        ]
+      }
+    },
+    "units": 420
+  },
+  "years": {
+    "2023": {
+      "by_source": {
+        "gas": {
+          "by_original_month_mw": 3066.4,
+          "confirmed_mw": 7789.3,
+          "earlier_year_mw": 7.4,
+          "operating_units": 39,
+          "other_mw": {
+            "still_planned": 452.9
+          },
+          "planned_mw": 8242.2,
+          "reported_size_mw": 7394.1,
+          "retained_90pct_mw": 7237.5,
+          "units": 52
+        },
+        "other": {
+          "by_original_month_mw": 18.0,
+          "confirmed_mw": 1211.6,
+          "earlier_year_mw": 0.0,
+          "operating_units": 11,
+          "other_mw": {
+            "still_planned": 58.1
+          },
+          "planned_mw": 1269.7,
+          "reported_size_mw": 1211.6,
+          "retained_90pct_mw": 1211.6,
+          "units": 21
+        },
+        "solar": {
+          "by_original_month_mw": 3167.4,
+          "confirmed_mw": 9287.7,
+          "earlier_year_mw": 208.4,
+          "operating_units": 198,
+          "other_mw": {
+            "changed_fuel": 250.0,
+            "still_planned": 9921.2,
+            "unmatched": 220.3
+          },
+          "planned_mw": 19679.2,
+          "reported_size_mw": 9373.6,
+          "retained_90pct_mw": 9149.7,
+          "units": 376
+        },
+        "storage": {
+          "by_original_month_mw": 1031.7,
+          "confirmed_mw": 3881.7,
+          "earlier_year_mw": 2.4,
+          "operating_units": 66,
+          "other_mw": {
+            "still_planned": 3798.4,
+            "unmatched": 117.1
+          },
+          "planned_mw": 7797.2,
+          "reported_size_mw": 3802.1,
+          "retained_90pct_mw": 3633.9,
+          "units": 140
+        },
+        "wind": {
+          "by_original_month_mw": 899.0,
+          "confirmed_mw": 3377.2,
+          "earlier_year_mw": 0.0,
+          "operating_units": 17,
+          "other_mw": {
+            "still_planned": 1040.8
+          },
+          "planned_mw": 4418.0,
+          "reported_size_mw": 3365.1,
+          "retained_90pct_mw": 3276.9,
+          "units": 24
+        }
+      },
+      "by_stage": {
+        "advanced": {
+          "by_original_month_mw": 4843.4,
+          "confirmed_mw": 15823.5,
+          "earlier_year_mw": 214.3,
+          "operating_units": 184,
+          "other_mw": {
+            "still_planned": 2942.8,
+            "unmatched": 75.2
+          },
+          "planned_mw": 18841.5,
+          "reported_size_mw": 15563.7,
+          "retained_90pct_mw": 15271.7,
+          "units": 229
+        },
+        "earlier_or_other": {
+          "by_original_month_mw": 150.0,
+          "confirmed_mw": 679.7,
+          "earlier_year_mw": 0.0,
+          "operating_units": 15,
+          "other_mw": {
+            "still_planned": 3368.6,
+            "unmatched": 123.8
+          },
+          "planned_mw": 4172.1,
+          "reported_size_mw": 630.2,
+          "retained_90pct_mw": 541.7,
+          "units": 99
+        },
+        "started": {
+          "by_original_month_mw": 2157.4,
+          "confirmed_mw": 5162.6,
+          "earlier_year_mw": 1.5,
+          "operating_units": 66,
+          "other_mw": {
+            "changed_fuel": 250.0,
+            "still_planned": 5161.6,
+            "unmatched": 21.3
+          },
+          "planned_mw": 10595.5,
+          "reported_size_mw": 5150.5,
+          "retained_90pct_mw": 5062.3,
+          "units": 145
+        }
+      },
+      "generation": {
+        "by_original_month_mw": 7150.8,
+        "confirmed_mw": 21665.8,
+        "earlier_year_mw": 215.8,
+        "operating_units": 265,
+        "other_mw": {
+          "changed_fuel": 250.0,
+          "still_planned": 11473.0,
+          "unmatched": 220.3
+        },
+        "planned_mw": 33609.1,
+        "reported_size_mw": 21344.4,
+        "retained_90pct_mw": 20875.7,
+        "units": 473
+      }
+    },
+    "2024": {
+      "by_source": {
+        "gas": {
+          "by_original_month_mw": 439.4,
+          "confirmed_mw": 1213.2,
+          "earlier_year_mw": 0.0,
+          "operating_units": 33,
+          "other_mw": {
+            "still_planned": 1539.5
+          },
+          "planned_mw": 2752.7,
+          "reported_size_mw": 1248.6,
+          "retained_90pct_mw": 1213.2,
+          "units": 57
+        },
+        "other": {
+          "by_original_month_mw": 0.0,
+          "confirmed_mw": 1126.6,
+          "earlier_year_mw": 0.0,
+          "operating_units": 6,
+          "other_mw": {
+            "still_planned": 85.2,
+            "unmatched": 3.3
+          },
+          "planned_mw": 1215.1,
+          "reported_size_mw": 1126.6,
+          "retained_90pct_mw": 1126.6,
+          "units": 22
+        },
+        "solar": {
+          "by_original_month_mw": 8021.1,
+          "confirmed_mw": 19216.6,
+          "earlier_year_mw": 369.0,
+          "operating_units": 246,
+          "other_mw": {
+            "changed_fuel": 32.0,
+            "still_planned": 10140.1,
+            "unmatched": 138.8
+          },
+          "planned_mw": 29527.5,
+          "reported_size_mw": 19256.6,
+          "retained_90pct_mw": 19216.6,
+          "units": 400
+        },
+        "storage": {
+          "by_original_month_mw": 1672.7,
+          "confirmed_mw": 6024.3,
+          "earlier_year_mw": 0.0,
+          "operating_units": 90,
+          "other_mw": {
+            "changed_fuel": 147.0,
+            "still_planned": 3812.3,
+            "unmatched": 21.4
+          },
+          "planned_mw": 10005.0,
+          "reported_size_mw": 6138.5,
+          "retained_90pct_mw": 6000.3,
+          "units": 171
+        },
+        "wind": {
+          "by_original_month_mw": 1691.9,
+          "confirmed_mw": 2925.3,
+          "earlier_year_mw": 0.0,
+          "operating_units": 17,
+          "other_mw": {
+            "still_planned": 2177.2,
+            "unmatched": 1215.0
+          },
+          "planned_mw": 6317.5,
+          "reported_size_mw": 2905.8,
+          "retained_90pct_mw": 2869.3,
+          "units": 27
+        }
+      },
+      "by_stage": {
+        "advanced": {
+          "by_original_month_mw": 7656.3,
+          "confirmed_mw": 17460.0,
+          "earlier_year_mw": 369.0,
+          "operating_units": 226,
+          "other_mw": {
+            "changed_fuel": 32.0,
+            "still_planned": 7007.7,
+            "unmatched": 5.4
+          },
+          "planned_mw": 24505.1,
+          "reported_size_mw": 17497.8,
+          "retained_90pct_mw": 17460.0,
+          "units": 304
+        },
+        "earlier_or_other": {
+          "by_original_month_mw": 768.0,
+          "confirmed_mw": 1137.0,
+          "earlier_year_mw": 0.0,
+          "operating_units": 21,
+          "other_mw": {
+            "still_planned": 3379.9,
+            "unmatched": 1340.6
+          },
+          "planned_mw": 5857.5,
+          "reported_size_mw": 1137.0,
+          "retained_90pct_mw": 1137.0,
+          "units": 83
+        },
+        "started": {
+          "by_original_month_mw": 1728.1,
+          "confirmed_mw": 5884.7,
+          "earlier_year_mw": 0.0,
+          "operating_units": 55,
+          "other_mw": {
+            "still_planned": 3554.4,
+            "unmatched": 11.1
+          },
+          "planned_mw": 9450.2,
+          "reported_size_mw": 5902.8,
+          "retained_90pct_mw": 5828.7,
+          "units": 119
+        }
+      },
+      "generation": {
+        "by_original_month_mw": 10152.4,
+        "confirmed_mw": 24481.7,
+        "earlier_year_mw": 369.0,
+        "operating_units": 302,
+        "other_mw": {
+          "changed_fuel": 32.0,
+          "still_planned": 13942.0,
+          "unmatched": 1357.1
+        },
+        "planned_mw": 39812.8,
+        "reported_size_mw": 24537.6,
+        "retained_90pct_mw": 24425.7,
+        "units": 506
+      }
+    },
+    "2025": {
+      "by_source": {
+        "gas": {
+          "by_original_month_mw": 1806.4,
+          "confirmed_mw": 3473.7,
+          "earlier_year_mw": 0.0,
+          "operating_units": 62,
+          "other_mw": {
+            "still_planned": 1220.1
+          },
+          "planned_mw": 4693.8,
+          "reported_size_mw": 3600.3,
+          "retained_90pct_mw": 3473.7,
+          "units": 75
+        },
+        "other": {
+          "by_original_month_mw": 10.3,
+          "confirmed_mw": 20.9,
+          "earlier_year_mw": 0.0,
+          "operating_units": 8,
+          "other_mw": {
+            "still_planned": 52.2,
+            "unmatched": 20.1
+          },
+          "planned_mw": 93.2,
+          "reported_size_mw": 20.9,
+          "retained_90pct_mw": 20.9,
+          "units": 27
+        },
+        "solar": {
+          "by_original_month_mw": 7496.6,
+          "confirmed_mw": 15051.3,
+          "earlier_year_mw": 120.4,
+          "operating_units": 272,
+          "other_mw": {
+            "still_planned": 8910.5,
+            "unmatched": 208.2
+          },
+          "planned_mw": 24170.0,
+          "reported_size_mw": 15260.4,
+          "retained_90pct_mw": 15048.7,
+          "units": 419
+        },
+        "storage": {
+          "by_original_month_mw": 4157.5,
+          "confirmed_mw": 10424.8,
+          "earlier_year_mw": 60.0,
+          "operating_units": 114,
+          "other_mw": {
+            "still_planned": 2955.4,
+            "unmatched": 327.5
+          },
+          "planned_mw": 13707.7,
+          "reported_size_mw": 10574.6,
+          "retained_90pct_mw": 10424.8,
+          "units": 166
+        },
+        "wind": {
+          "by_original_month_mw": 1679.5,
+          "confirmed_mw": 3841.3,
+          "earlier_year_mw": 0.0,
+          "operating_units": 24,
+          "other_mw": {
+            "still_planned": 1677.1
+          },
+          "planned_mw": 5518.4,
+          "reported_size_mw": 3841.3,
+          "retained_90pct_mw": 3841.3,
+          "units": 27
+        }
+      },
+      "by_stage": {
+        "advanced": {
+          "by_original_month_mw": 7596.6,
+          "confirmed_mw": 14633.1,
+          "earlier_year_mw": 113.4,
+          "operating_units": 256,
+          "other_mw": {
+            "still_planned": 6380.0,
+            "unmatched": 202.7
+          },
+          "planned_mw": 21215.8,
+          "reported_size_mw": 14642.2,
+          "retained_90pct_mw": 14630.5,
+          "units": 322
+        },
+        "earlier_or_other": {
+          "by_original_month_mw": 943.5,
+          "confirmed_mw": 1882.1,
+          "earlier_year_mw": 5.0,
+          "operating_units": 20,
+          "other_mw": {
+            "still_planned": 2701.3,
+            "unmatched": 24.3
+          },
+          "planned_mw": 4607.7,
+          "reported_size_mw": 2038.7,
+          "retained_90pct_mw": 1882.1,
+          "units": 61
+        },
+        "started": {
+          "by_original_month_mw": 2452.7,
+          "confirmed_mw": 5872.0,
+          "earlier_year_mw": 2.0,
+          "operating_units": 90,
+          "other_mw": {
+            "still_planned": 2778.6,
+            "unmatched": 1.3
+          },
+          "planned_mw": 8651.9,
+          "reported_size_mw": 6042.0,
+          "retained_90pct_mw": 5872.0,
+          "units": 165
+        }
+      },
+      "generation": {
+        "by_original_month_mw": 10992.8,
+        "confirmed_mw": 22387.2,
+        "earlier_year_mw": 120.4,
+        "operating_units": 366,
+        "other_mw": {
+          "still_planned": 11859.9,
+          "unmatched": 228.3
+        },
+        "planned_mw": 34475.4,
+        "reported_size_mw": 22722.9,
+        "retained_90pct_mw": 22384.6,
+        "units": 548
+      }
+    },
+    "2026": {
+      "by_source": {
+        "gas": {
+          "by_original_month_mw": 1202.2,
+          "confirmed_mw": 4460.3,
+          "earlier_year_mw": 0.0,
+          "operating_units": 50,
+          "other_mw": {
+            "still_planned": 1318.5,
+            "unmatched": 2.6
+          },
+          "planned_mw": 5781.4,
+          "reported_size_mw": 4351.7,
+          "retained_90pct_mw": 4460.3,
+          "units": 77
+        },
+        "other": {
+          "by_original_month_mw": 5.0,
+          "confirmed_mw": 78.7,
+          "earlier_year_mw": 0.0,
+          "operating_units": 11,
+          "other_mw": {
+            "still_planned": 41.9
+          },
+          "planned_mw": 120.6,
+          "reported_size_mw": 69.1,
+          "retained_90pct_mw": 25.7,
+          "units": 28
+        },
+        "solar": {
+          "by_original_month_mw": 6786.5,
+          "confirmed_mw": 18018.4,
+          "earlier_year_mw": 339.6,
+          "operating_units": 244,
+          "other_mw": {
+            "still_planned": 13109.9,
+            "unmatched": 950.5
+          },
+          "planned_mw": 32078.8,
+          "reported_size_mw": 18026.9,
+          "retained_90pct_mw": 18018.4,
+          "units": 425
+        },
+        "storage": {
+          "by_original_month_mw": 4741.9,
+          "confirmed_mw": 12659.5,
+          "earlier_year_mw": 500.0,
+          "operating_units": 132,
+          "other_mw": {
+            "still_planned": 5349.0,
+            "unmatched": 1432.3
+          },
+          "planned_mw": 19440.8,
+          "reported_size_mw": 12659.1,
+          "retained_90pct_mw": 12659.5,
+          "units": 214
+        },
+        "wind": {
+          "by_original_month_mw": 5162.7,
+          "confirmed_mw": 7689.0,
+          "earlier_year_mw": 400.0,
+          "operating_units": 18,
+          "other_mw": {
+            "still_planned": 1133.3
+          },
+          "planned_mw": 8822.3,
+          "reported_size_mw": 7689.0,
+          "retained_90pct_mw": 7689.0,
+          "units": 22
+        }
+      },
+      "by_stage": {
+        "advanced": {
+          "by_original_month_mw": 6236.4,
+          "confirmed_mw": 19116.6,
+          "earlier_year_mw": 739.6,
+          "operating_units": 197,
+          "other_mw": {
+            "still_planned": 7773.2,
+            "unmatched": 219.7
+          },
+          "planned_mw": 27109.5,
+          "reported_size_mw": 19008.5,
+          "retained_90pct_mw": 19116.6,
+          "units": 291
+        },
+        "earlier_or_other": {
+          "by_original_month_mw": 120.0,
+          "confirmed_mw": 431.4,
+          "earlier_year_mw": 0.0,
+          "operating_units": 12,
+          "other_mw": {
+            "still_planned": 4267.9,
+            "unmatched": 578.7
+          },
+          "planned_mw": 5278.0,
+          "reported_size_mw": 435.8,
+          "retained_90pct_mw": 431.4,
+          "units": 70
+        },
+        "started": {
+          "by_original_month_mw": 6800.0,
+          "confirmed_mw": 10698.4,
+          "earlier_year_mw": 0.0,
+          "operating_units": 114,
+          "other_mw": {
+            "still_planned": 3562.5,
+            "unmatched": 154.7
+          },
+          "planned_mw": 14415.6,
+          "reported_size_mw": 10692.4,
+          "retained_90pct_mw": 10645.4,
+          "units": 191
+        }
+      },
+      "generation": {
+        "by_original_month_mw": 13156.4,
+        "confirmed_mw": 30246.4,
+        "earlier_year_mw": 739.6,
+        "operating_units": 323,
+        "other_mw": {
+          "still_planned": 15603.6,
+          "unmatched": 953.1
+        },
+        "planned_mw": 46803.1,
+        "reported_size_mw": 30136.7,
+        "retained_90pct_mw": 30193.4,
+        "units": 552
+      }
+    }
+  }
+}

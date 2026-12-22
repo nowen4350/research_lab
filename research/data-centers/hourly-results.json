@@ -1,0 +1,1560 @@
+{
+  "2023": {
+    "missing_region_hours_solar_wind": {
+      "CAL": [
+        0,
+        0
+      ],
+      "CAR": [
+        0,
+        8760
+      ],
+      "CENT": [
+        0,
+        0
+      ],
+      "FLA": [
+        0,
+        8760
+      ],
+      "MIDA": [
+        1,
+        1
+      ],
+      "MIDW": [
+        0,
+        0
+      ],
+      "NE": [
+        0,
+        0
+      ],
+      "NW": [
+        0,
+        0
+      ],
+      "NY": [
+        0,
+        0
+      ],
+      "SE": [
+        0,
+        0
+      ],
+      "SW": [
+        0,
+        0
+      ],
+      "TEN": [
+        0,
+        0
+      ],
+      "TEX": [
+        0,
+        0
+      ]
+    },
+    "regions": {
+      "CAL": {
+        "adjusted_gwh": {
+          "solar": 42039.471,
+          "wind": 16939.989
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2340.3818,
+              "backup_pct": 26.7167,
+              "curtailed_gwh": 2340.3818,
+              "hours_needing_backup": 4776,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.98583
+            },
+            "24": {
+              "backup_gwh": 1184.9183,
+              "backup_pct": 13.5265,
+              "curtailed_gwh": 981.013,
+              "hours_needing_backup": 1856,
+              "loss_gwh": 203.9053,
+              "peak_backup_gw": 0.98345
+            },
+            "4": {
+              "backup_gwh": 1480.2305,
+              "backup_pct": 16.8976,
+              "curtailed_gwh": 1328.4391,
+              "hours_needing_backup": 2376,
+              "loss_gwh": 151.7914,
+              "peak_backup_gw": 0.98345
+            }
+          },
+          "1.5": {
+            "24": {
+              "backup_gwh": 279.2503,
+              "backup_pct": 3.1878,
+              "curtailed_gwh": 4437.7072,
+              "hours_needing_backup": 430,
+              "loss_gwh": 221.5431,
+              "peak_backup_gw": 0.97518
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 109.911,
+          "wind": 0.0
+        },
+        "entries": 43800,
+        "hours": 8760,
+        "ideal_energy_gwh": 1005.592,
+        "shifted_backup_pct": {
+          "0.1": 23.6574,
+          "0.25": 19.9925,
+          "0.5": 16.2657
+        },
+        "solar_observed": 35011,
+        "wind_observed": 17491,
+        "zero_fill_4h": {
+          "backup_gwh": 1480.2305,
+          "backup_pct": 16.8976,
+          "curtailed_gwh": 1328.4391,
+          "hours_needing_backup": 2376,
+          "loss_gwh": 151.7914,
+          "peak_backup_gw": 0.98345
+        }
+      },
+      "MIDA": {
+        "adjusted_gwh": {
+          "solar": 9003.333,
+          "wind": 29534.926
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2563.5965,
+              "backup_pct": 29.2648,
+              "curtailed_gwh": 2563.5965,
+              "hours_needing_backup": 5065,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.97842
+            },
+            "24": {
+              "backup_gwh": 807.37,
+              "backup_pct": 9.2166,
+              "curtailed_gwh": 497.4477,
+              "hours_needing_backup": 1408,
+              "loss_gwh": 309.9223,
+              "peak_backup_gw": 0.97842
+            },
+            "4": {
+              "backup_gwh": 1532.5064,
+              "backup_pct": 17.4944,
+              "curtailed_gwh": 1350.5494,
+              "hours_needing_backup": 2792,
+              "loss_gwh": 181.9571,
+              "peak_backup_gw": 0.97842
+            }
+          },
+          "1.5": {
+            "24": {
+              "backup_gwh": 67.8753,
+              "backup_pct": 0.7748,
+              "curtailed_gwh": 4169.9037,
+              "hours_needing_backup": 128,
+              "loss_gwh": 277.9716,
+              "peak_backup_gw": 0.86602
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 0.0,
+          "wind": 0.0
+        },
+        "entries": 8760,
+        "hours": 8760,
+        "ideal_energy_gwh": 377.856,
+        "shifted_backup_pct": {
+          "0.1": 26.0362,
+          "0.25": 21.873,
+          "0.5": 16.6475
+        },
+        "solar_observed": 8759,
+        "wind_observed": 8759,
+        "zero_fill_4h": {
+          "backup_gwh": 1532.9439,
+          "backup_pct": 17.4994,
+          "curtailed_gwh": 1350.9916,
+          "hours_needing_backup": 2791,
+          "loss_gwh": 181.9523,
+          "peak_backup_gw": 1.0
+        }
+      },
+      "TEX": {
+        "adjusted_gwh": {
+          "solar": 31867.752,
+          "wind": 107973.835
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2172.2061,
+              "backup_pct": 24.7969,
+              "curtailed_gwh": 2172.2061,
+              "hours_needing_backup": 5260,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.97183
+            },
+            "24": {
+              "backup_gwh": 656.03,
+              "backup_pct": 7.4889,
+              "curtailed_gwh": 388.4696,
+              "hours_needing_backup": 1248,
+              "loss_gwh": 267.5605,
+              "peak_backup_gw": 0.97183
+            },
+            "4": {
+              "backup_gwh": 1094.5954,
+              "backup_pct": 12.4954,
+              "curtailed_gwh": 904.4288,
+              "hours_needing_backup": 2138,
+              "loss_gwh": 190.1666,
+              "peak_backup_gw": 0.97183
+            }
+          },
+          "1.5": {
+            "24": {
+              "backup_gwh": 68.5688,
+              "backup_pct": 0.7827,
+              "curtailed_gwh": 4260.5961,
+              "hours_needing_backup": 109,
+              "loss_gwh": 187.9728,
+              "peak_backup_gw": 0.92047
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 0.0,
+          "wind": 0.0
+        },
+        "entries": 8760,
+        "hours": 8760,
+        "ideal_energy_gwh": 436.591,
+        "shifted_backup_pct": {
+          "0.1": 21.1176,
+          "0.25": 16.3813,
+          "0.5": 11.3979
+        },
+        "solar_observed": 8760,
+        "wind_observed": 8760,
+        "zero_fill_4h": {
+          "backup_gwh": 1094.5954,
+          "backup_pct": 12.4954,
+          "curtailed_gwh": 904.4288,
+          "hours_needing_backup": 2138,
+          "loss_gwh": 190.1666,
+          "peak_backup_gw": 0.97183
+        }
+      },
+      "pooled": {
+        "adjusted_gwh": {
+          "solar": 148851.291,
+          "wind": 420107.517
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2002.847,
+              "backup_pct": 22.8636,
+              "curtailed_gwh": 2002.847,
+              "hours_needing_backup": 5137,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.8188
+            },
+            "24": {
+              "backup_gwh": 452.1893,
+              "backup_pct": 5.162,
+              "curtailed_gwh": 178.5439,
+              "hours_needing_backup": 1054,
+              "loss_gwh": 273.6455,
+              "peak_backup_gw": 0.809
+            },
+            "4": {
+              "backup_gwh": 833.248,
+              "backup_pct": 9.512,
+              "curtailed_gwh": 626.8482,
+              "hours_needing_backup": 1958,
+              "loss_gwh": 206.3998,
+              "peak_backup_gw": 0.81651
+            }
+          },
+          "1.5": {
+            "24": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 4237.8931,
+              "hours_needing_backup": 0,
+              "loss_gwh": 142.1069,
+              "peak_backup_gw": 0.0
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 31.261,
+          "wind": 0.0
+        },
+        "entries": 541655,
+        "hours": 8760,
+        "ideal_energy_gwh": 327.915,
+        "shifted_backup_pct": {
+          "0.1": 18.9631,
+          "0.25": 13.9283,
+          "0.5": 8.3429
+        },
+        "solar_observed": 376521,
+        "wind_observed": 280192,
+        "zero_fill_4h": {
+          "backup_gwh": 833.218,
+          "backup_pct": 9.5116,
+          "curtailed_gwh": 626.8091,
+          "hours_needing_backup": 1958,
+          "loss_gwh": 206.4089,
+          "peak_backup_gw": 0.81651
+        }
+      }
+    }
+  },
+  "2024": {
+    "missing_region_hours_solar_wind": {
+      "CAL": [
+        0,
+        0
+      ],
+      "CAR": [
+        0,
+        8784
+      ],
+      "CENT": [
+        0,
+        0
+      ],
+      "FLA": [
+        0,
+        8784
+      ],
+      "MIDA": [
+        1,
+        1
+      ],
+      "MIDW": [
+        0,
+        0
+      ],
+      "NE": [
+        0,
+        0
+      ],
+      "NW": [
+        0,
+        0
+      ],
+      "NY": [
+        0,
+        0
+      ],
+      "SE": [
+        0,
+        0
+      ],
+      "SW": [
+        0,
+        0
+      ],
+      "TEN": [
+        0,
+        0
+      ],
+      "TEX": [
+        0,
+        0
+      ]
+    },
+    "regions": {
+      "CAL": {
+        "adjusted_gwh": {
+          "solar": 49936.762,
+          "wind": 20742.627
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2263.0908,
+              "backup_pct": 25.7638,
+              "curtailed_gwh": 2263.0908,
+              "hours_needing_backup": 4928,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 1.0
+            },
+            "24": {
+              "backup_gwh": 1171.1619,
+              "backup_pct": 13.3329,
+              "curtailed_gwh": 978.4685,
+              "hours_needing_backup": 1918,
+              "loss_gwh": 192.6933,
+              "peak_backup_gw": 1.0
+            },
+            "4": {
+              "backup_gwh": 1429.1234,
+              "backup_pct": 16.2696,
+              "curtailed_gwh": 1281.9527,
+              "hours_needing_backup": 2376,
+              "loss_gwh": 147.1707,
+              "peak_backup_gw": 1.0
+            }
+          },
+          "1.5": {
+            "24": {
+              "backup_gwh": 223.3068,
+              "backup_pct": 2.5422,
+              "curtailed_gwh": 4409.5502,
+              "hours_needing_backup": 376,
+              "loss_gwh": 205.7566,
+              "peak_backup_gw": 0.94632
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 87.438,
+          "wind": 0.0
+        },
+        "entries": 43920,
+        "hours": 8784,
+        "ideal_energy_gwh": 1072.811,
+        "shifted_backup_pct": {
+          "0.1": 22.6308,
+          "0.25": 18.9106,
+          "0.5": 15.3385
+        },
+        "solar_observed": 35110,
+        "wind_observed": 17541,
+        "zero_fill_4h": {
+          "backup_gwh": 1429.1234,
+          "backup_pct": 16.2696,
+          "curtailed_gwh": 1281.9527,
+          "hours_needing_backup": 2376,
+          "loss_gwh": 147.1707,
+          "peak_backup_gw": 1.0
+        }
+      },
+      "MIDA": {
+        "adjusted_gwh": {
+          "solar": 15910.534,
+          "wind": 31108.49
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2513.6479,
+              "backup_pct": 28.6162,
+              "curtailed_gwh": 2513.6479,
+              "hours_needing_backup": 5030,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.98493
+            },
+            "24": {
+              "backup_gwh": 840.3357,
+              "backup_pct": 9.5667,
+              "curtailed_gwh": 545.0454,
+              "hours_needing_backup": 1452,
+              "loss_gwh": 295.2904,
+              "peak_backup_gw": 0.98272
+            },
+            "4": {
+              "backup_gwh": 1520.1207,
+              "backup_pct": 17.3056,
+              "curtailed_gwh": 1344.7924,
+              "hours_needing_backup": 2721,
+              "loss_gwh": 175.3283,
+              "peak_backup_gw": 0.98272
+            }
+          },
+          "1.5": {
+            "24": {
+              "backup_gwh": 95.1908,
+              "backup_pct": 1.0837,
+              "curtailed_gwh": 4215.4529,
+              "hours_needing_backup": 199,
+              "loss_gwh": 271.7378,
+              "peak_backup_gw": 0.88126
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 0.0,
+          "wind": 0.0
+        },
+        "entries": 8784,
+        "hours": 8784,
+        "ideal_energy_gwh": 460.837,
+        "shifted_backup_pct": {
+          "0.1": 25.4313,
+          "0.25": 21.3863,
+          "0.5": 16.3815
+        },
+        "solar_observed": 8783,
+        "wind_observed": 8783,
+        "zero_fill_4h": {
+          "backup_gwh": 1520.2355,
+          "backup_pct": 17.3069,
+          "curtailed_gwh": 1344.8622,
+          "hours_needing_backup": 2722,
+          "loss_gwh": 175.3733,
+          "peak_backup_gw": 0.98272
+        }
+      },
+      "TEX": {
+        "adjusted_gwh": {
+          "solar": 47748.997,
+          "wind": 111711.897
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2193.6051,
+              "backup_pct": 24.9727,
+              "curtailed_gwh": 2193.6051,
+              "hours_needing_backup": 5259,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.96044
+            },
+            "24": {
+              "backup_gwh": 649.4671,
+              "backup_pct": 7.3938,
+              "curtailed_gwh": 376.9722,
+              "hours_needing_backup": 1192,
+              "loss_gwh": 272.4949,
+              "peak_backup_gw": 0.96044
+            },
+            "4": {
+              "backup_gwh": 1167.7362,
+              "backup_pct": 13.2939,
+              "curtailed_gwh": 986.7005,
+              "hours_needing_backup": 2209,
+              "loss_gwh": 181.0357,
+              "peak_backup_gw": 0.96044
+            }
+          },
+          "1.5": {
+            "24": {
+              "backup_gwh": 68.4676,
+              "backup_pct": 0.7795,
+              "curtailed_gwh": 4257.8518,
+              "hours_needing_backup": 131,
+              "loss_gwh": 202.6158,
+              "peak_backup_gw": 0.87555
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 0.0,
+          "wind": 0.0
+        },
+        "entries": 8784,
+        "hours": 8784,
+        "ideal_energy_gwh": 409.693,
+        "shifted_backup_pct": {
+          "0.1": 21.3973,
+          "0.25": 16.9454,
+          "0.5": 12.2681
+        },
+        "solar_observed": 8784,
+        "wind_observed": 8784,
+        "zero_fill_4h": {
+          "backup_gwh": 1167.7362,
+          "backup_pct": 13.2939,
+          "curtailed_gwh": 986.7005,
+          "hours_needing_backup": 2209,
+          "loss_gwh": 181.0357,
+          "peak_backup_gw": 0.96044
+        }
+      },
+      "pooled": {
+        "adjusted_gwh": {
+          "solar": 205475.956,
+          "wind": 453452.657
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 1966.8781,
+              "backup_pct": 22.3916,
+              "curtailed_gwh": 1966.8781,
+              "hours_needing_backup": 5163,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.86642
+            },
+            "24": {
+              "backup_gwh": 570.444,
+              "backup_pct": 6.4941,
+              "curtailed_gwh": 324.0145,
+              "hours_needing_backup": 1273,
+              "loss_gwh": 246.4295,
+              "peak_backup_gw": 0.86642
+            },
+            "4": {
+              "backup_gwh": 833.0767,
+              "backup_pct": 9.484,
+              "curtailed_gwh": 632.994,
+              "hours_needing_backup": 1944,
+              "loss_gwh": 200.0826,
+              "peak_backup_gw": 0.86642
+            }
+          },
+          "1.5": {
+            "24": {
+              "backup_gwh": 28.799,
+              "backup_pct": 0.3279,
+              "curtailed_gwh": 4290.2417,
+              "hours_needing_backup": 63,
+              "loss_gwh": 130.5573,
+              "peak_backup_gw": 0.79696
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 46.863,
+          "wind": 0.0
+        },
+        "entries": 535824,
+        "hours": 8784,
+        "ideal_energy_gwh": 435.35,
+        "shifted_backup_pct": {
+          "0.1": 18.5703,
+          "0.25": 13.6527,
+          "0.5": 8.6152
+        },
+        "solar_observed": 377684,
+        "wind_observed": 281060,
+        "zero_fill_4h": {
+          "backup_gwh": 833.1,
+          "backup_pct": 9.4843,
+          "curtailed_gwh": 633.0182,
+          "hours_needing_backup": 1943,
+          "loss_gwh": 200.0818,
+          "peak_backup_gw": 0.86642
+        }
+      }
+    }
+  },
+  "2025": {
+    "missing_region_hours_solar_wind": {
+      "CAL": [
+        0,
+        0
+      ],
+      "CAR": [
+        0,
+        8760
+      ],
+      "CENT": [
+        0,
+        0
+      ],
+      "FLA": [
+        0,
+        8760
+      ],
+      "MIDA": [
+        1,
+        1
+      ],
+      "MIDW": [
+        0,
+        0
+      ],
+      "NE": [
+        0,
+        0
+      ],
+      "NW": [
+        0,
+        0
+      ],
+      "NY": [
+        6,
+        6
+      ],
+      "SE": [
+        0,
+        0
+      ],
+      "SW": [
+        0,
+        0
+      ],
+      "TEN": [
+        0,
+        0
+      ],
+      "TEX": [
+        24,
+        24
+      ]
+    },
+    "regions": {
+      "CAL": {
+        "adjusted_gwh": {
+          "solar": 54924.449,
+          "wind": 21685.325
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2271.0471,
+              "backup_pct": 25.9252,
+              "curtailed_gwh": 2271.0471,
+              "hours_needing_backup": 5012,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.97755
+            },
+            "12": {
+              "backup_gwh": 1217.0501,
+              "backup_pct": 13.8933,
+              "curtailed_gwh": 1031.0506,
+              "hours_needing_backup": 2015,
+              "loss_gwh": 185.9995,
+              "peak_backup_gw": 0.97755
+            },
+            "168": {
+              "backup_gwh": 1021.6565,
+              "backup_pct": 11.6627,
+              "curtailed_gwh": 801.1758,
+              "hours_needing_backup": 1660,
+              "loss_gwh": 220.4807,
+              "peak_backup_gw": 0.97755
+            },
+            "24": {
+              "backup_gwh": 1173.0197,
+              "backup_pct": 13.3906,
+              "curtailed_gwh": 979.2501,
+              "hours_needing_backup": 1922,
+              "loss_gwh": 193.7695,
+              "peak_backup_gw": 0.97755
+            },
+            "4": {
+              "backup_gwh": 1403.5454,
+              "backup_pct": 16.0222,
+              "curtailed_gwh": 1250.4569,
+              "hours_needing_backup": 2343,
+              "loss_gwh": 153.0885,
+              "peak_backup_gw": 0.97755
+            },
+            "72": {
+              "backup_gwh": 1117.6565,
+              "backup_pct": 12.7586,
+              "curtailed_gwh": 914.1169,
+              "hours_needing_backup": 1823,
+              "loss_gwh": 203.5395,
+              "peak_backup_gw": 0.97755
+            }
+          },
+          "1.25": {
+            "0": {
+              "backup_gwh": 1722.4323,
+              "backup_pct": 19.6625,
+              "curtailed_gwh": 3912.4323,
+              "hours_needing_backup": 3866,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.97194
+            },
+            "12": {
+              "backup_gwh": 596.4728,
+              "backup_pct": 6.8091,
+              "curtailed_gwh": 2587.7741,
+              "hours_needing_backup": 1044,
+              "loss_gwh": 198.6987,
+              "peak_backup_gw": 0.97194
+            },
+            "168": {
+              "backup_gwh": 350.0932,
+              "backup_pct": 3.9965,
+              "curtailed_gwh": 2297.9157,
+              "hours_needing_backup": 600,
+              "loss_gwh": 242.1775,
+              "peak_backup_gw": 0.97194
+            },
+            "24": {
+              "backup_gwh": 521.4647,
+              "backup_pct": 5.9528,
+              "curtailed_gwh": 2499.5292,
+              "hours_needing_backup": 919,
+              "loss_gwh": 211.9355,
+              "peak_backup_gw": 0.97194
+            },
+            "4": {
+              "backup_gwh": 924.5876,
+              "backup_pct": 10.5547,
+              "curtailed_gwh": 2973.7914,
+              "hours_needing_backup": 1611,
+              "loss_gwh": 140.7961,
+              "peak_backup_gw": 0.97194
+            },
+            "72": {
+              "backup_gwh": 446.0932,
+              "backup_pct": 5.0924,
+              "curtailed_gwh": 2410.8569,
+              "hours_needing_backup": 776,
+              "loss_gwh": 225.2363,
+              "peak_backup_gw": 0.97194
+            }
+          },
+          "1.5": {
+            "0": {
+              "backup_gwh": 1375.8149,
+              "backup_pct": 15.7056,
+              "curtailed_gwh": 5755.8149,
+              "hours_needing_backup": 3102,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.96632
+            },
+            "12": {
+              "backup_gwh": 314.345,
+              "backup_pct": 3.5884,
+              "curtailed_gwh": 4507.0267,
+              "hours_needing_backup": 581,
+              "loss_gwh": 187.3182,
+              "peak_backup_gw": 0.96632
+            },
+            "168": {
+              "backup_gwh": 91.8354,
+              "backup_pct": 1.0483,
+              "curtailed_gwh": 4245.2508,
+              "hours_needing_backup": 175,
+              "loss_gwh": 226.5846,
+              "peak_backup_gw": 0.96632
+            },
+            "24": {
+              "backup_gwh": 242.1507,
+              "backup_pct": 2.7643,
+              "curtailed_gwh": 4422.0923,
+              "hours_needing_backup": 453,
+              "loss_gwh": 200.0584,
+              "peak_backup_gw": 0.96632
+            },
+            "4": {
+              "backup_gwh": 660.981,
+              "backup_pct": 7.5454,
+              "curtailed_gwh": 4914.8338,
+              "hours_needing_backup": 1201,
+              "loss_gwh": 126.1472,
+              "peak_backup_gw": 0.96632
+            },
+            "72": {
+              "backup_gwh": 187.8354,
+              "backup_pct": 2.1442,
+              "curtailed_gwh": 4358.1919,
+              "hours_needing_backup": 335,
+              "loss_gwh": 209.6434,
+              "peak_backup_gw": 0.96632
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 141.887,
+          "wind": 0.0
+        },
+        "entries": 43800,
+        "hours": 8760,
+        "ideal_energy_gwh": 1055.605,
+        "mix_check": {
+          "0": {
+            "backup_gwh": 1744.0877,
+            "backup_pct": 19.9097,
+            "curtailed_gwh": 1674.7782,
+            "hours_needing_backup": 3496,
+            "loss_gwh": 69.3095,
+            "peak_backup_gw": 0.96607
+          },
+          "0.25": {
+            "backup_gwh": 1415.4795,
+            "backup_pct": 16.1584,
+            "curtailed_gwh": 1368.6429,
+            "hours_needing_backup": 3158,
+            "loss_gwh": 46.8366,
+            "peak_backup_gw": 0.96696
+          },
+          "0.75": {
+            "backup_gwh": 2159.7057,
+            "backup_pct": 24.6542,
+            "curtailed_gwh": 1920.8808,
+            "hours_needing_backup": 3206,
+            "loss_gwh": 238.825,
+            "peak_backup_gw": 0.98814
+          },
+          "1": {
+            "backup_gwh": 3407.5771,
+            "backup_pct": 38.8993,
+            "curtailed_gwh": 3160.862,
+            "hours_needing_backup": 3777,
+            "loss_gwh": 246.715,
+            "peak_backup_gw": 1.0
+          }
+        },
+        "shifted_backup_pct": {
+          "0.1": 22.5731,
+          "0.25": 18.6834,
+          "0.5": 15.1472
+        },
+        "solar_observed": 35008,
+        "wind_observed": 17512,
+        "zero_fill_4h": {
+          "backup_gwh": 1403.5454,
+          "backup_pct": 16.0222,
+          "curtailed_gwh": 1250.4569,
+          "hours_needing_backup": 2343,
+          "loss_gwh": 153.0885,
+          "peak_backup_gw": 0.97755
+        }
+      },
+      "MIDA": {
+        "adjusted_gwh": {
+          "solar": 24673.512,
+          "wind": 32116.185
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2468.2805,
+              "backup_pct": 28.1767,
+              "curtailed_gwh": 2468.2805,
+              "hours_needing_backup": 4878,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.98915
+            },
+            "12": {
+              "backup_gwh": 1024.98,
+              "backup_pct": 11.7007,
+              "curtailed_gwh": 770.2799,
+              "hours_needing_backup": 1791,
+              "loss_gwh": 254.7001,
+              "peak_backup_gw": 0.98915
+            },
+            "168": {
+              "backup_gwh": 633.6226,
+              "backup_pct": 7.2331,
+              "curtailed_gwh": 309.8594,
+              "hours_needing_backup": 1124,
+              "loss_gwh": 323.7632,
+              "peak_backup_gw": 0.98915
+            },
+            "24": {
+              "backup_gwh": 877.4552,
+              "backup_pct": 10.0166,
+              "curtailed_gwh": 596.7214,
+              "hours_needing_backup": 1508,
+              "loss_gwh": 280.7339,
+              "peak_backup_gw": 0.98915
+            },
+            "4": {
+              "backup_gwh": 1490.4046,
+              "backup_pct": 17.0138,
+              "curtailed_gwh": 1317.8383,
+              "hours_needing_backup": 2662,
+              "loss_gwh": 172.5663,
+              "peak_backup_gw": 0.98915
+            },
+            "72": {
+              "backup_gwh": 729.6226,
+              "backup_pct": 8.329,
+              "curtailed_gwh": 422.8006,
+              "hours_needing_backup": 1264,
+              "loss_gwh": 306.822,
+              "peak_backup_gw": 0.98915
+            }
+          },
+          "1.25": {
+            "0": {
+              "backup_gwh": 1968.8728,
+              "backup_pct": 22.4757,
+              "curtailed_gwh": 4158.8728,
+              "hours_needing_backup": 4057,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.98644
+            },
+            "12": {
+              "backup_gwh": 405.9656,
+              "backup_pct": 4.6343,
+              "curtailed_gwh": 2320.1585,
+              "hours_needing_backup": 697,
+              "loss_gwh": 275.8071,
+              "peak_backup_gw": 0.98644
+            },
+            "168": {
+              "backup_gwh": 19.185,
+              "backup_pct": 0.219,
+              "curtailed_gwh": 1865.1224,
+              "hours_needing_backup": 29,
+              "loss_gwh": 344.0626,
+              "peak_backup_gw": 0.86902
+            },
+            "24": {
+              "backup_gwh": 254.582,
+              "backup_pct": 2.9062,
+              "curtailed_gwh": 2142.0601,
+              "hours_needing_backup": 429,
+              "loss_gwh": 302.5219,
+              "peak_backup_gw": 0.96733
+            },
+            "4": {
+              "backup_gwh": 976.7986,
+              "backup_pct": 11.1507,
+              "curtailed_gwh": 2991.7267,
+              "hours_needing_backup": 1747,
+              "loss_gwh": 175.0719,
+              "peak_backup_gw": 0.98644
+            },
+            "72": {
+              "backup_gwh": 115.185,
+              "backup_pct": 1.3149,
+              "curtailed_gwh": 1978.0636,
+              "hours_needing_backup": 173,
+              "loss_gwh": 327.1214,
+              "peak_backup_gw": 0.96733
+            }
+          },
+          "1.5": {
+            "0": {
+              "backup_gwh": 1609.3746,
+              "backup_pct": 18.3719,
+              "curtailed_gwh": 5989.3746,
+              "hours_needing_backup": 3469,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.98372
+            },
+            "12": {
+              "backup_gwh": 163.6697,
+              "backup_pct": 1.8684,
+              "curtailed_gwh": 4288.5453,
+              "hours_needing_backup": 282,
+              "loss_gwh": 255.1244,
+              "peak_backup_gw": 0.9608
+            },
+            "168": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 4095.9927,
+              "hours_needing_backup": 0,
+              "loss_gwh": 284.0073,
+              "peak_backup_gw": 0.0
+            },
+            "24": {
+              "backup_gwh": 68.7652,
+              "backup_pct": 0.785,
+              "curtailed_gwh": 4176.893,
+              "hours_needing_backup": 108,
+              "loss_gwh": 271.8722,
+              "peak_backup_gw": 0.93402
+            },
+            "4": {
+              "backup_gwh": 704.6098,
+              "backup_pct": 8.0435,
+              "curtailed_gwh": 4924.9454,
+              "hours_needing_backup": 1284,
+              "loss_gwh": 159.6644,
+              "peak_backup_gw": 0.98372
+            },
+            "72": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 4095.9927,
+              "hours_needing_backup": 0,
+              "loss_gwh": 284.0073,
+              "peak_backup_gw": 0.0
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 0.0,
+          "wind": 0.0
+        },
+        "entries": 8760,
+        "hours": 8760,
+        "ideal_energy_gwh": 481.102,
+        "mix_check": {
+          "0": {
+            "backup_gwh": 2263.3452,
+            "backup_pct": 25.8373,
+            "curtailed_gwh": 2207.8801,
+            "hours_needing_backup": 3785,
+            "loss_gwh": 55.4651,
+            "peak_backup_gw": 0.99209
+          },
+          "0.25": {
+            "backup_gwh": 1588.2806,
+            "backup_pct": 18.1311,
+            "curtailed_gwh": 1512.7959,
+            "hours_needing_backup": 3281,
+            "loss_gwh": 75.4847,
+            "peak_backup_gw": 0.98994
+          },
+          "0.75": {
+            "backup_gwh": 2361.8555,
+            "backup_pct": 26.9618,
+            "curtailed_gwh": 2135.1265,
+            "hours_needing_backup": 3635,
+            "loss_gwh": 226.7289,
+            "peak_backup_gw": 0.99127
+          },
+          "1": {
+            "backup_gwh": 3697.0672,
+            "backup_pct": 42.204,
+            "curtailed_gwh": 3468.2926,
+            "hours_needing_backup": 4173,
+            "loss_gwh": 228.7746,
+            "peak_backup_gw": 1.0
+          }
+        },
+        "shifted_backup_pct": {
+          "0.1": 24.9882,
+          "0.25": 20.8897,
+          "0.5": 15.8747
+        },
+        "solar_observed": 8759,
+        "wind_observed": 8759,
+        "zero_fill_4h": {
+          "backup_gwh": 1490.6282,
+          "backup_pct": 17.0163,
+          "curtailed_gwh": 1318.0658,
+          "hours_needing_backup": 2662,
+          "loss_gwh": 172.5624,
+          "peak_backup_gw": 1.0
+        }
+      },
+      "TEX": {
+        "adjusted_gwh": {
+          "solar": 67595.347,
+          "wind": 115110.147
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 2154.941,
+              "backup_pct": 24.5998,
+              "curtailed_gwh": 2154.941,
+              "hours_needing_backup": 5212,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.97616
+            },
+            "12": {
+              "backup_gwh": 750.0133,
+              "backup_pct": 8.5618,
+              "curtailed_gwh": 502.0849,
+              "hours_needing_backup": 1383,
+              "loss_gwh": 247.9284,
+              "peak_backup_gw": 0.97616
+            },
+            "168": {
+              "backup_gwh": 417.2427,
+              "backup_pct": 4.763,
+              "curtailed_gwh": 110.5901,
+              "hours_needing_backup": 811,
+              "loss_gwh": 306.6526,
+              "peak_backup_gw": 0.96599
+            },
+            "24": {
+              "backup_gwh": 628.4069,
+              "backup_pct": 7.1736,
+              "curtailed_gwh": 359.0185,
+              "hours_needing_backup": 1172,
+              "loss_gwh": 269.3884,
+              "peak_backup_gw": 0.97616
+            },
+            "4": {
+              "backup_gwh": 1111.8489,
+              "backup_pct": 12.6923,
+              "curtailed_gwh": 927.7738,
+              "hours_needing_backup": 2110,
+              "loss_gwh": 184.0751,
+              "peak_backup_gw": 0.97616
+            },
+            "72": {
+              "backup_gwh": 513.2427,
+              "backup_pct": 5.8589,
+              "curtailed_gwh": 223.5313,
+              "hours_needing_backup": 972,
+              "loss_gwh": 289.7115,
+              "peak_backup_gw": 0.96599
+            }
+          },
+          "1.25": {
+            "0": {
+              "backup_gwh": 1538.2659,
+              "backup_pct": 17.5601,
+              "curtailed_gwh": 3728.2659,
+              "hours_needing_backup": 3955,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.97021
+            },
+            "12": {
+              "backup_gwh": 229.6384,
+              "backup_pct": 2.6214,
+              "curtailed_gwh": 2188.7041,
+              "hours_needing_backup": 424,
+              "loss_gwh": 230.9343,
+              "peak_backup_gw": 0.97021
+            },
+            "168": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 1918.5413,
+              "hours_needing_backup": 0,
+              "loss_gwh": 271.4587,
+              "peak_backup_gw": 0.0
+            },
+            "24": {
+              "backup_gwh": 97.6341,
+              "backup_pct": 1.1145,
+              "curtailed_gwh": 2033.4049,
+              "hours_needing_backup": 186,
+              "loss_gwh": 254.2291,
+              "peak_backup_gw": 0.95749
+            },
+            "4": {
+              "backup_gwh": 658.5122,
+              "backup_pct": 7.5173,
+              "curtailed_gwh": 2693.2615,
+              "hours_needing_backup": 1247,
+              "loss_gwh": 155.2507,
+              "peak_backup_gw": 0.97021
+            },
+            "72": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 1918.5413,
+              "hours_needing_backup": 0,
+              "loss_gwh": 271.4587,
+              "peak_backup_gw": 0.0
+            }
+          },
+          "1.5": {
+            "0": {
+              "backup_gwh": 1148.8781,
+              "backup_pct": 13.115,
+              "curtailed_gwh": 5528.8781,
+              "hours_needing_backup": 3017,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.96425
+            },
+            "12": {
+              "backup_gwh": 90.9645,
+              "backup_pct": 1.0384,
+              "curtailed_gwh": 4284.2739,
+              "hours_needing_backup": 169,
+              "loss_gwh": 186.6906,
+              "peak_backup_gw": 0.94899
+            },
+            "168": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 4177.2568,
+              "hours_needing_backup": 0,
+              "loss_gwh": 202.7432,
+              "peak_backup_gw": 0.0
+            },
+            "24": {
+              "backup_gwh": 26.8022,
+              "backup_pct": 0.306,
+              "curtailed_gwh": 4208.7888,
+              "hours_needing_backup": 51,
+              "loss_gwh": 198.0134,
+              "peak_backup_gw": 0.87359
+            },
+            "4": {
+              "backup_gwh": 438.0711,
+              "backup_pct": 5.0008,
+              "curtailed_gwh": 4692.6345,
+              "hours_needing_backup": 835,
+              "loss_gwh": 125.4365,
+              "peak_backup_gw": 0.96425
+            },
+            "72": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 4177.2568,
+              "hours_needing_backup": 0,
+              "loss_gwh": 202.7432,
+              "peak_backup_gw": 0.0
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 0.0,
+          "wind": 0.0
+        },
+        "entries": 8760,
+        "hours": 8760,
+        "ideal_energy_gwh": 441.341,
+        "mix_check": {
+          "0": {
+            "backup_gwh": 1529.3158,
+            "backup_pct": 17.4579,
+            "curtailed_gwh": 1454.6638,
+            "hours_needing_backup": 3078,
+            "loss_gwh": 74.652,
+            "peak_backup_gw": 0.98714
+          },
+          "0.25": {
+            "backup_gwh": 1066.266,
+            "backup_pct": 12.172,
+            "curtailed_gwh": 1000.385,
+            "hours_needing_backup": 2656,
+            "loss_gwh": 65.881,
+            "peak_backup_gw": 0.96438
+          },
+          "0.75": {
+            "backup_gwh": 2159.2916,
+            "backup_pct": 24.6494,
+            "curtailed_gwh": 1924.199,
+            "hours_needing_backup": 3335,
+            "loss_gwh": 235.0925,
+            "peak_backup_gw": 0.98795
+          },
+          "1": {
+            "backup_gwh": 3511.3389,
+            "backup_pct": 40.0838,
+            "curtailed_gwh": 3270.9999,
+            "hours_needing_backup": 3894,
+            "loss_gwh": 240.339,
+            "peak_backup_gw": 1.0
+          }
+        },
+        "shifted_backup_pct": {
+          "0.1": 20.9841,
+          "0.25": 16.4572,
+          "0.5": 11.6359
+        },
+        "solar_observed": 8736,
+        "wind_observed": 8736,
+        "zero_fill_4h": {
+          "backup_gwh": 1123.7482,
+          "backup_pct": 12.8282,
+          "curtailed_gwh": 940.0861,
+          "hours_needing_backup": 2103,
+          "loss_gwh": 183.6622,
+          "peak_backup_gw": 1.0
+        }
+      },
+      "pooled": {
+        "adjusted_gwh": {
+          "solar": 269595.012,
+          "wind": 463576.548
+        },
+        "cases": {
+          "1": {
+            "0": {
+              "backup_gwh": 1981.9487,
+              "backup_pct": 22.625,
+              "curtailed_gwh": 1981.9487,
+              "hours_needing_backup": 5159,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.85544
+            },
+            "12": {
+              "backup_gwh": 583.4828,
+              "backup_pct": 6.6608,
+              "curtailed_gwh": 336.6947,
+              "hours_needing_backup": 1331,
+              "loss_gwh": 246.7881,
+              "peak_backup_gw": 0.85544
+            },
+            "168": {
+              "backup_gwh": 373.7331,
+              "backup_pct": 4.2664,
+              "curtailed_gwh": 89.9304,
+              "hours_needing_backup": 908,
+              "loss_gwh": 283.8027,
+              "peak_backup_gw": 0.76888
+            },
+            "24": {
+              "backup_gwh": 517.8175,
+              "backup_pct": 5.9112,
+              "curtailed_gwh": 259.4414,
+              "hours_needing_backup": 1183,
+              "loss_gwh": 258.3761,
+              "peak_backup_gw": 0.85544
+            },
+            "4": {
+              "backup_gwh": 822.409,
+              "backup_pct": 9.3882,
+              "curtailed_gwh": 617.7843,
+              "hours_needing_backup": 1915,
+              "loss_gwh": 204.6247,
+              "peak_backup_gw": 0.85544
+            },
+            "72": {
+              "backup_gwh": 469.7331,
+              "backup_pct": 5.3623,
+              "curtailed_gwh": 202.8716,
+              "hours_needing_backup": 1099,
+              "loss_gwh": 266.8616,
+              "peak_backup_gw": 0.84819
+            }
+          },
+          "1.25": {
+            "0": {
+              "backup_gwh": 1274.3271,
+              "backup_pct": 14.5471,
+              "curtailed_gwh": 3464.3271,
+              "hours_needing_backup": 4317,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.8193
+            },
+            "12": {
+              "backup_gwh": 53.2795,
+              "backup_pct": 0.6082,
+              "curtailed_gwh": 2027.8006,
+              "hours_needing_backup": 130,
+              "loss_gwh": 215.479,
+              "peak_backup_gw": 0.81023
+            },
+            "168": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 1965.1187,
+              "hours_needing_backup": 0,
+              "loss_gwh": 224.8813,
+              "peak_backup_gw": 0.0
+            },
+            "24": {
+              "backup_gwh": 11.9667,
+              "backup_pct": 0.1366,
+              "curtailed_gwh": 1979.1972,
+              "hours_needing_backup": 28,
+              "loss_gwh": 222.7695,
+              "peak_backup_gw": 0.63663
+            },
+            "4": {
+              "backup_gwh": 290.5441,
+              "backup_pct": 3.3167,
+              "curtailed_gwh": 2306.9353,
+              "hours_needing_backup": 694,
+              "loss_gwh": 173.6088,
+              "peak_backup_gw": 0.8193
+            },
+            "72": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 1965.1187,
+              "hours_needing_backup": 0,
+              "loss_gwh": 224.8813,
+              "peak_backup_gw": 0.0
+            }
+          },
+          "1.5": {
+            "0": {
+              "backup_gwh": 781.9559,
+              "backup_pct": 8.9264,
+              "curtailed_gwh": 5161.9559,
+              "hours_needing_backup": 3106,
+              "loss_gwh": 0.0,
+              "peak_backup_gw": 0.78316
+            },
+            "12": {
+              "backup_gwh": 5.4194,
+              "backup_pct": 0.0619,
+              "curtailed_gwh": 4248.3836,
+              "hours_needing_backup": 18,
+              "loss_gwh": 137.0358,
+              "peak_backup_gw": 0.4554
+            },
+            "168": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 4242.0078,
+              "hours_needing_backup": 0,
+              "loss_gwh": 137.9922,
+              "peak_backup_gw": 0.0
+            },
+            "24": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 4242.0078,
+              "hours_needing_backup": 0,
+              "loss_gwh": 137.9922,
+              "peak_backup_gw": 0.0
+            },
+            "4": {
+              "backup_gwh": 121.3891,
+              "backup_pct": 1.3857,
+              "curtailed_gwh": 4384.8184,
+              "hours_needing_backup": 304,
+              "loss_gwh": 116.5706,
+              "peak_backup_gw": 0.78316
+            },
+            "72": {
+              "backup_gwh": 0.0,
+              "backup_pct": 0.0,
+              "curtailed_gwh": 4242.0078,
+              "hours_needing_backup": 0,
+              "loss_gwh": 137.9922,
+              "peak_backup_gw": 0.0
+            }
+          }
+        },
+        "clipped_gwh": {
+          "solar": 37.83,
+          "wind": 0.0
+        },
+        "entries": 532152,
+        "hours": 8760,
+        "ideal_energy_gwh": 425.458,
+        "mix_check": {
+          "0": {
+            "backup_gwh": 1028.1838,
+            "backup_pct": 11.7373,
+            "curtailed_gwh": 983.6466,
+            "hours_needing_backup": 2845,
+            "loss_gwh": 44.5372,
+            "peak_backup_gw": 0.8571
+          },
+          "0.25": {
+            "backup_gwh": 719.6849,
+            "backup_pct": 8.2156,
+            "curtailed_gwh": 657.17,
+            "hours_needing_backup": 2360,
+            "loss_gwh": 62.5149,
+            "peak_backup_gw": 0.78316
+          },
+          "0.75": {
+            "backup_gwh": 1778.9225,
+            "backup_pct": 20.3073,
+            "curtailed_gwh": 1535.9047,
+            "hours_needing_backup": 2916,
+            "loss_gwh": 243.0178,
+            "peak_backup_gw": 0.92772
+          },
+          "1": {
+            "backup_gwh": 2931.2378,
+            "backup_pct": 33.4616,
+            "curtailed_gwh": 2679.8334,
+            "hours_needing_backup": 3403,
+            "loss_gwh": 251.4044,
+            "peak_backup_gw": 1.0
+          }
+        },
+        "shifted_backup_pct": {
+          "0.1": 18.7529,
+          "0.25": 13.711,
+          "0.5": 8.3952
+        },
+        "solar_observed": 376538,
+        "wind_observed": 278021,
+        "zero_fill_4h": {
+          "backup_gwh": 824.8036,
+          "backup_pct": 9.4156,
+          "curtailed_gwh": 620.4097,
+          "hours_needing_backup": 1920,
+          "loss_gwh": 204.3939,
+          "peak_backup_gw": 0.85535
+        }
+      }
+    }
+  }
+}

@@ -1,13 +1,40 @@
-# How much of a data center build becomes usable computing capacity?
+# From announced megawatts to working GPUs
 
-A utility can connect a building before the servers arrive. A customer can subscribe to installed servers and leave them idle. We follow those stages separately.
+**Power for the entire year is a different question from power at the hour a customer needs it.** Our US scenario finds roughly enough extra annual energy for projected data center growth alone if today's listed projects finish on time. Modest additional demand or delays erase that margin. New projects can also appear faster than older plans suggest.
 
-## Generator schedules
+Research as of December 22, 2026. We use US generation data, worldwide company disclosures and an Irish metered series. Data center totals include conventional computing unless a source explicitly isolates AI.
 
-The first [test](grid-protocol.md) compares a plant's reported construction stage with an assumption that every MW scheduled for January through November will be in service by November. Training uses three older years. The [locked prediction](grid-lock.json) preserves the 2026 comparison.
+| Question | What we found |
+|---|---|
+| [Are the GPUs going into service?](projects.md) | A 1,024-GPU cluster took at least 105 days from receipt to service. A separate 2,304-GPU cohort met its target quarter. A global installed share cannot be recovered from sales. |
+| [Which inputs matter?](materials.md) | One delivered 168 MW building used more than 6,100 reported tons of steel and nearly 25,000 yd³ of concrete. Different designs give very different intensities. Trace 32 new [graph relationships](components.json). |
+| [How much energy?](energy.md) | US demand grows 457 TWh in the lab's reference case, or 52 GW around the clock. Our fixed-rate fleet calculation gives 463 TWh extra delivered in 2030, falling to 389 with a year's slip. |
+| [How much of the requested power gets used?](texas.md) | ERCOT found that site peaks averaged 49.8% of requested MW for data centers entering service in 2022–24. A separate survey found 14 of 429 proposed facilities expected no net grid draw in 2032. |
+| [Do the grid projects open on time?](schedule.md) | Of 46.80 GW scheduled for January–November 2026 in the previous December, 30.25 GW were confirmed operating by November. Only 13.16 GW reported starts by their original month. |
+| [Will the energy be there each hour?](hourly.md) | In a pooled wind and solar example with annual energy matched to load and a four-hour battery, backup still supplies 9.4–9.5% of demand across three years. |
 
-Run `uv run --locked --offline python -m pytest -q research/data-centers` on the small public examples. To reproduce the prediction, keep the eight [EIA-860M archives](grid-files.json) in `.local/datacenters/raw/` with their original names and run the following from the repository root.
+Only the [generation schedule comparison](grid-protocol.md) had a forecast sealed before scoring. The other results are exploratory measurements, operator reports and explicit scenarios. See the [evidence and search notes](sources.md).
 
-```sh
-uv run --locked --offline python research/data-centers/schedule.py .local --freeze | diff - research/data-centers/grid-lock.json
-```
+## Replay
+
+From the repository root, run `just verify-datacenter-model` first. It needs only the Git tree and locked Python environment. It recalculates the [annual scenarios](supply-results.json), [equipment and sales scenarios](build-results.json) and tests the graph, numerical bounds and historical aggregates. Change the hypothetical load with `uv run --locked --offline python research/data-centers/buildout.py size 100 --pue 1.2 --load 0.7`.
+
+For the complete numerical replay run `just verify-data-centers .local`. The 45 exact source files (487,470,783 bytes) live under `.local/datacenters/raw/` on the compute host. Put each file at the manifest key, using the original bytes. Public URLs may be revised. All numerical replays are offline and the input checks reject changed bytes.
+
+| Input digests | Calculation |
+|---|---|
+| [Eight generator files](grid-files.json) | [Sealed schedule](grid-lock.json) and [coverage](pipeline-results.json) against later inventories |
+| [Five power sources](supply-files.json) plus November 2026 | [Summer MW, capacity factors, end use, net generation and demand](power-inputs.json) |
+| [Four older](prior-hourly-files.json) and [three newer](hourly-files.json) hourly files | [Energy matching and flexible work](hourly-results.json) |
+| [Five operator disclosures and four ERCOT files](operator-files.json) | [Reported consumption and growth](operator-results.json) and selected milestones |
+| [Fifteen project records](project-files.json), [chip estimates](sales-files.json) | [Physical counts and sales flow](build-inputs.json), with [reviewed manual inputs](references.json) for context |
+
+The full replay regenerates and compares eight aggregate files, checking the forecast seal before the November test. Narrative citations and manual inputs still require source review. No GPU telemetry or private project register was obtained. The optional [literature replay](sources.md) is independent of the numerical inputs.
+
+## Proven statements
+
+Run `just verify-proofs` using the [pinned Lean setup](../../proofs/). [DataCenters.lean](../../proofs/Studies/DataCenters.lean) applies [Buffer.lean](../../proofs/ResearchLab/Economics/Buffer.lean). With one-hour steps, 1 GW constant demand, lossless storage and unlimited charging power, `hourly_storage_iff` characterizes a repeating feasible GWh inventory at annual parity. [Enumeration](test_hours.py) and [hourly data](hourly-results.json) connect the formula to numbers. In a closed cohort of 100 shipped GPUs with 60 active and 90 slots, `possible_installations` allows 60–90 installed. [Tests](test_buildout.py) enumerate the example. `november_peak_bound` limits simultaneous power and total energy from a sum of individual site peaks. The [Texas example](texas.md#what-the-measured-peaks-bound) explains time units and measurement assumptions. The proofs rely on those assumptions.
+
+## Next observations
+
+Track original commissioning dates, partial deliveries, customer acceptance and first useful GPU-hours on the same cohort. For electricity, use held-out regional years and a fixed build plan with measured delivery constraints before claiming firm service. Keep annual energy, peak demand, locally deliverable power and actual work separate throughout.

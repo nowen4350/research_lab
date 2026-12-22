@@ -274,6 +274,27 @@ verify-observation-graph:
     set -euo pipefail
     uv run --locked --offline python research/observability/observe.py examples | diff - research/observability/decisions.json
 
+# Recompute energy and equipment scenarios from the public aggregates and test the graph.
+verify-datacenter-model:
+    uv run --locked --offline python research/data-centers/supply.py
+    uv run --locked --offline python research/data-centers/buildout.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/data-centers
+
+# Optional metadata discovery replay with the private arXiv Markdown library.
+verify-datacenter-papers root:
+    uv run --locked --offline python research/data-centers/paper_check.py {{quote(root)}}
+
+# Read the saved generator vintages, hourly reports and first-party disclosures.
+verify-data-centers root=".local":
+    uv run --locked --offline python research/data-centers/schedule.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/pipeline.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/power_inputs.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/supply.py
+    uv run --locked --offline python research/data-centers/hours.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/operators.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/build_inputs.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/buildout.py
+
 # The public stress test uses only the committed scenarios. The inventory replay is offline.
 verify-robot-scenarios:
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py

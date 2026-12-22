@@ -26,6 +26,8 @@ The original 54 reviewed relationships include alternatives, reference designs a
 
 Add `--kit` for [56 additional relationships](components.md#count-the-paths), including the Berkeley design, catalog companies and separate mineral processing stages. [Run the parts calculation](components.md#replay) to multiply quantities along shared paths.
 
+Add `--centers` for [32 more links](../data-centers/components.json) covering a reference rack, power supplies, building materials and two deployments. Run `PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py 'design:DGX GB200 NVL72' --centers --hops 2`. The [data center study](../data-centers/) distinguishes engineering specifications, installed materials and customer acceptance. The original totals below exclude this option.
+
 For the private inventory, `--root` adds 5,194 recorded process inputs, 1,341 possible production processes and four reviewed category mappings. The second command below finds eleven processes consuming the specific primary refinery copper flow. There is no assumed link between a process in that inventory and an individual supplier.
 
 Together, the [design records](graph.json), [robot parts](robot-parts.json), [dated ownership links](periods.json) and [inventory](inventory.sql) contain **2,847 distinct nodes and 6,649 directed links**. The total is 110 reviewed links plus 5,194 recorded inputs, 1,341 candidate process links and four category mappings. This count includes historical periods, alternative designs and separate groups of nodes with no known link between them. The brand search contributes no supplier links.

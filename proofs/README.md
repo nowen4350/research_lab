@@ -75,6 +75,8 @@ For example, a team cuts its cost from 100 to 70 and pays 10 for automation. The
 
 [Components](ResearchLab/Economics/Components.lean) proves the whole-unit capacity bound for a fixed design. [RobotParts](Studies/RobotParts.lean) applies it to three simultaneous semiconductor budgets. The [parts study](../research/production-graph/components.md#cost-and-throughput) separates the observed requirements from the hypothetical available counts.
 
+[Buffer](ResearchLab/Economics/Buffer.lean) characterizes feasible lossless storage and bounds partially observed installed stock. [DataCenters](Studies/DataCenters.lean) specializes those results and bounds coincident electricity demand from individual peaks. See the [study assumptions and checks](../research/data-centers/#proven-statements).
+
 ## Economics source pins
 
 The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.

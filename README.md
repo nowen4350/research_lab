@@ -32,6 +32,7 @@ A faster step can move work into somebody else's queue. The lab connects small m
 
 | Question | What we learned | Evidence |
 |---|---|---|
+| [Can a data center run on a year’s worth of wind and solar?](research/data-centers/hourly.md) | Even with four hours of storage, a constant load needed 9.4–9.5% of its energy from backup when wind and solar matched annual consumption. | Hourly simulation with three years of US generation data |
 | [Does cheaper coding deliver more working systems?](research/productive-capacity/worlds.md) | Free coding produced 40 additional configurations. A four-day parts outage held installations to 112 with or without free coding. | Ten-day simulation |
 | [When can automation help one team and hurt the organization?](proofs/#incentives-across-teams) | The team saves more than the fee, but less than the fee plus the work shifted downstream. | Lean proof under explicit cost assumptions |
 | [Can similar purchases tell us where work will happen?](research/procurement-locality/transfer.md) | Pooling helped on sparse groups. The advantage over a global forecast nearly disappeared after excluding one large recipient. | Retrospective test on 364 awards |

@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import graph
-import ledger as book
+import question_ledger as book
 
 
 def citation(ref, label=None):
