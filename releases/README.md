@@ -4,6 +4,7 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay observability-v1 observability .local` | [Observability](observability-v1.json) with [regional lights, patent, TRI, mineral and CMS inputs](../research/observability/#replay). |
 | `just replay air-v1 air .local` | [Industry classification](air-v1.json) using the verified 2024 TRI file in [registries](../data/registries/). |
 | `just replay registries-v1 registries .local` | [Environmental registries](registries-v1.json) using [five verified inputs](../data/registries/) and the [company network caches](../research/company-evidence/network.md#replay). Replays both the registry links and voting comparison. |
 | `just replay footprint-v1 footprint .local` | [Historical patents and address roles](footprint-v1.json) using [earlier patent shards](../research/material-paths/history.md#replay) and [cached archives](../research/company-evidence/places.md#replay) under the same private root. |
