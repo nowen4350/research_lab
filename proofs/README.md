@@ -7,7 +7,7 @@ Use this Lake project for results that several studies could apply. It pins [Lea
 With [Elan](https://lean-lang.org/install/) installed, run from the repository root. Initial setup needs network access. Fetch the [compiled cache](https://github.com/leanprover-community/mathlib4/blob/v4.33.1/Cache/README.md) for the imports and their dependencies.
 
 ```sh
-(cd proofs && lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Max Mathlib.Data.Real.Basic)
+(cd proofs && lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Max Mathlib.Data.Real.Basic Mathlib.Logic.Function.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic)
 just verify-proofs
 ```
 
@@ -29,8 +29,27 @@ Inside this project use `import ResearchLab.Information`. Search by type with [L
 
 ## Evidence and assumptions
 
-1. **Compiled theorem.** Import it, check the exact statement, and prove the application satisfies its hypotheses. Add public results to [the entry point](ResearchLab.lean) and [audit](Audit.lean). The audit checks the three current results against Lean's standard `propext`, `Classical.choice` and `Quot.sound`. It rejects a new postulate or `sorryAx` in their dependencies.
+1. **Compiled theorem.** Import it, check the exact statement, and prove the application satisfies its hypotheses. Add public results to [the entry point](ResearchLab.lean) and [audit](Audit.lean). The audit checks the six current results against Lean's standard `propext`, `Classical.choice` and `Quot.sound`. It rejects a new postulate or `sorryAx` in their dependencies.
 2. **Published mathematical argument.** Cite the edition, theorem or page, variables and assumptions. If the result has no compatible formalization, pass its statement as an explicit hypothesis to a conditional theorem. Label the conclusion conditional. A citation does not discharge a Lean proof obligation.
 3. **Empirical premise.** Link the data release, calibration and sensitivity check. A theorem can establish what follows from a demand curve without establishing that the curve fits.
 
-For economics, search [Econlib](https://github.com/danlyng/Econlib) for preferences, risk and equilibrium and [EconCSLib](https://github.com/gametheoryinlean/EconCSLib) for games, voting and mechanism design. Their default toolchains differed from this project's at review. These are reading leads. Before adding a dependency check its license, revision, theorem assumptions and axiom dependencies in a compatible build.
+## Incentives across teams
+
+[Incentives.lean](ResearchLab/Incentives.lean) imports both economics libraries together with our information module. It checks three statements.
+
+- **Best response.** Fix everybody else's choices. If a decision maker was already playing a best response and their payoff at every possible profile is unchanged, no unilateral switch becomes strictly preferred. We apply EconCSLib’s `IsBestResponse.congr_payoff` and use Econlib’s `preferenceOfUtilityIn_lt_iff` to translate the result to preferences. This says nothing about a new equilibrium after other people change their actions.
+- **Cost threshold.** Let S be the chooser’s gross saving, F the automation fee and R the extra work shifted to others. Private cost falls while total cost rises exactly when **F < S < F + R**. The fee is an external expense paid once. Costs are in common units.
+- **Preference reversal.** When utility equals negative cost, those same strict inequalities characterize opposite preferences over manual and automated work. Ties at either endpoint are excluded.
+
+For example, a team cuts its cost from 100 to 70 and pays 10 for automation. The team saves 20. If downstream verification adds 25, the organization spends 105. These are invented costs. Measuring displaced work is necessary before applying the result to a real workflow.
+
+## Economics source pins
+
+The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.
+
+| Source and exact revision | Imported files | Upstream Lean |
+|---|---|---|
+| [Econlib](https://github.com/danlyng/Econlib/tree/d7bd9477476cade1c6695c8891746048ceddc52f) | [Preferences.Basic](vendor/Econlib/Econlib/Preferences/Basic.lean), [license](vendor/Econlib/LICENSE) | 4.29.0 |
+| [EconCSLib](https://github.com/gametheoryinlean/EconCSLib/tree/343df1d29c8339bb51f633c035992c53131f04cf) | [StrategicGame.Basic](vendor/EconCSLib/EconCSLib/GameTheory/StrategicGame/Basic.lean), [BestResponse](vendor/EconCSLib/EconCSLib/GameTheory/StrategicGame/BestResponse.lean), [license](vendor/EconCSLib/LICENSE), [notice](vendor/EconCSLib/NOTICE) | 4.36.0 |
+
+Both use Apache 2.0. The two deprecation warnings about `Set.mem_setOf_eq` come from the unchanged Econlib file. To update, copy the original paths and license files from a reviewed revision into its library directory under vendor. Compare with upstream, update the revision above and regenerate [SHA256SUMS](vendor/SHA256SUMS). Run `just verify-proofs` with GNU sha256sum, Lake and the pinned toolchain. It checks the files, builds the library and audits our results. The upstream repositories are unnecessary for replay.

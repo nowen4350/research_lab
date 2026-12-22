@@ -166,6 +166,7 @@ worlds:
 
 # Check the shared Mathlib library and its declared axiom dependencies.
 verify-proofs:
+    cd proofs/vendor && sha256sum --check SHA256SUMS
     cd proofs && lake build && lake env lean Audit.lean
 
 verify-transfer:
