@@ -1,5 +1,7 @@
 # Can a checker tell when a claim needs review?
 
+[Follow-up on 6,123 unseen claims](lookup.md) tests a row verifier with no learned scores.
+
 **Neither checker earned the right to answer automatically under the stated costs.** The split queue beat reviewing only uncertain statements in both collection rounds, but a uniform sample beat both. No queue repaired the six high-confidence errors. The second pass shares most of the first reader's assumptions. Auditing with the same evidence can leave a common error untouched.
 
 [Protocol](table-protocol.md) · [Ranking commitment](https://github.com/nowen4350/research_lab/commit/815a651) · [Aggregate results](table-results.json) · [Post-score transitions](table-abstain.json)
