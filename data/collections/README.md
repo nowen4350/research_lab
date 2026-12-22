@@ -4,6 +4,8 @@ The [first release](us-v1.json) connects national industry flows with county dat
 
 ## Choose a collection
 
+See [imaging, cases and medical supply chains](clinical.md) for 14 additional snapshots, coverage limits and a check of the links between them.
+
 `just collections list` shows the collection name, input, transfer method, reader, output tables and upstream URL. The default `us-v1` uses all six sources. `geography-v1` uses just the Census points and county overlaps.
 
 Each named snapshot builds a separate DuckDB file. Pick the smallest set needed for a question. The [health guide](health.md) describes all 12 Medicare, FDA and PMC inputs and their refresh procedures.

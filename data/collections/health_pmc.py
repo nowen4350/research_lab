@@ -95,9 +95,13 @@ def article_xml(item):
 def download(url):
     from .fetch import LIMIT, packed
 
-    if url != URL:
+    if url == BUCKET + "#case-selection":
+        selection = SELECTION.with_name("biliary-selection.json")
+    elif url == URL:
+        selection = SELECTION
+    else:
         raise ValueError("Unknown PMC selection")
-    pinned = json.loads(SELECTION.read_text())["articles"]
+    pinned = json.loads(selection.read_text())["articles"]
     with ThreadPoolExecutor(16) as pool:
         files = dict(pool.map(article_xml, sorted(pinned.items())))
     data = packed({"selection.json": json.dumps(pinned, sort_keys=True).encode(), **files})

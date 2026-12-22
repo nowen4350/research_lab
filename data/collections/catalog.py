@@ -9,8 +9,11 @@ from . import (
     expansion,
     gleif,
     health,
+    imaging,
+    indicators,
     inputs,
     inventory_lca,
+    markets,
     procurement,
     revisions,
     supply,
@@ -48,6 +51,7 @@ class Source:
             "trademark",
             "filers",
             "pmc",
+            "csv_stream",
             "uslci",
             "assembly",
         } or self.reader not in {
@@ -67,6 +71,9 @@ class Source:
             "mine_counts",
             "enduses",
             "yearbook",
+            "indicator",
+            "imaging",
+            "market",
             "uslci",
             "assembly",
             "revision",
@@ -148,3 +155,6 @@ GROUPS.update(inventory_lca.groups(Source))
 GROUPS.update(revisions.groups(Source))
 GROUPS.update(assembly.groups(Source))
 GROUPS.update(batpac.groups(Source))
+GROUPS.update(markets.groups(Source))
+GROUPS.update(imaging.groups(Source))
+GROUPS.update(indicators.groups(Source))

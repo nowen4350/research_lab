@@ -59,12 +59,17 @@ def pin_file(root, source, path):
 
 
 def acquire(root, source, prior):
-    if source.transport in {"bundle", "stream", "treasury", "trademark"}:
+    if source.transport in {"bundle", "stream", "treasury", "trademark", "csv_stream"}:
         from .expansion import bundle, request
 
         with tempfile.TemporaryDirectory(dir=root) as scratch:
             path = Path(scratch) / "download.zip"
-            if source.transport == "trademark":
+            if source.transport == "csv_stream":
+                from urllib.request import urlopen
+
+                with urlopen(source.url, timeout=480) as response:
+                    pack_stream(response, path, source)
+            elif source.transport == "trademark":
                 from . import trademarks
 
                 trademarks.bundle(path, source)
@@ -169,3 +174,18 @@ def local(root, lock, action):
         "bytes",
         identity(lock),
     )
+
+
+def pack_stream(response, path, source):
+    from zipfile import ZIP_DEFLATED
+
+    with (
+        ZipFile(path, "x", compression=ZIP_DEFLATED) as archive,
+        archive.open(source.member, "w") as target,
+    ):
+        total = 0
+        while data := response.read(2**20):
+            total += len(data)
+            if total > source.max_bytes:
+                raise ValueError("Input exceeds size limit")
+            target.write(data)

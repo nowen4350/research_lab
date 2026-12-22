@@ -65,6 +65,18 @@ def logistics(db, archive, scratch):
 
 
 def materialize(db, key, archive, source, scratch):
+    if source.reader == "indicator":
+        from . import indicators
+
+        return indicators.materialize(db, key, archive, source)
+    if source.reader == "imaging":
+        from . import imaging
+
+        return imaging.materialize(db, key, archive, source, scratch)
+    if source.reader == "market":
+        from . import markets
+
+        return markets.materialize(db, key, archive, scratch)
     if source.reader == "batpac":
         from . import batpac
 
