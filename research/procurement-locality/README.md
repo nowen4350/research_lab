@@ -1,6 +1,6 @@
 # Is purchased work performed near the recipient?
 
-**In one narrow slice of federal purchasing, yes.** Among 5,713 comparable FY2025 awards, 47.2% have the same recipient and performance state. Shuffling performance places among awards with the same funding agency and product code gives 10.8%. The slice covers contracts awarded by Defense and funded by a civilian agency. It cannot represent civilian purchasing as a whole.
+**In one narrow slice of federal purchasing, yes.** Among 5,713 comparable FY2025 awards, 47.2% have the same recipient and performance state. Shuffling performance places among awards with the same funding agency and product code gives 10.8%. The slice covers contracts awarded by Defense with funding agency code other than 097. It cannot represent civilian purchasing as a whole.
 
 This is exploratory. No protocol was committed before scoring, and the slice was chosen because the local cache had no archive awarded by civilian agencies.
 
@@ -56,4 +56,4 @@ python research/procurement-locality/locality.py --archive "$ARCHIVE" --census "
 | `ARCHIVE` | [USAspending](https://www.usaspending.gov/download_center/award_data_archive) `FY2025_097_Contracts_Full_20260806.zip` | `f8b8bb48e7d4652fe271dc39c25352ec058a694a985633f4d76c9b3c830a81d9` |
 | `CENSUS` | `data.duckdb` built from [us-v1](../../data/collections/us-v1.json), using the 2023 Gazetteer | Source digest in the lock |
 
-Next, run the same code on civilian awarding agency archives. Then repeat it within buying office and region to test whether the gap persists.
+Next, test civilian awarding agency archives with a separately defined funding filter. Then repeat it within buying office and region to test whether the gap persists.

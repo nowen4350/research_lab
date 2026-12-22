@@ -14,8 +14,8 @@ import duckdb
 
 SEED = 20261222
 
-# The caller supplies an archive awarded by one department. Keep purchases that a
-# civilian agency funded. Identifiers stay in memory and never reach the output.
+# The reference archive covers Defense awards. Keep actions funded outside code 097.
+# Identifiers stay in memory and never reach the output.
 ACTIONS = """
 SELECT contract_award_unique_key, action_date, contract_transaction_unique_key,
     CAST(CAST(federal_action_obligation AS DECIMAL(24,2)) * 100 AS BIGINT),
@@ -32,7 +32,10 @@ WHERE funding_agency_code <> '097'
 
 def read_member(archive, member):
     command = ["unzip", "-p", archive, member]
-    with subprocess.Popen(command, stdout=subprocess.PIPE) as source, duckdb.connect() as db:
+    with (
+        subprocess.Popen(command, stdout=subprocess.PIPE) as source,
+        duckdb.connect(config={"threads": 1}) as db,
+    ):
         rows = db.execute(ACTIONS, [f"/dev/fd/{source.stdout.fileno()}"]).fetchall()
     if source.returncode:
         raise ValueError(f"unzip failed for {member}")
@@ -43,7 +46,7 @@ def read_archive(archive):
     members = [name for name in ZipFile(archive).namelist() if name.endswith(".csv")]
     if not members:
         raise ValueError("No CSV members")
-    with ThreadPoolExecutor(len(members)) as pool:
+    with ThreadPoolExecutor(min(5, len(members))) as pool:
         parts = pool.map(lambda member: read_member(archive, member), members)
         return [row for part in parts for row in part]
 

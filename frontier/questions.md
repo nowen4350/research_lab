@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (19)
+## Ready to investigate (25)
 
 <a id="search-review"></a>
 
@@ -86,6 +86,30 @@ Search local papers for design, inspection and setup trials. Extract labor, comp
 **Test**  Compare total unit costs at equal quality and volume. Require replicated improvements and include null results and slower cases.
 
 `capacity.factory` · check · about 60 min for the next step · Needs [capacity.software](#capacity-software) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+<a id="worlds-geography"></a>
+
+### Does proximity improve the ranking of possible suppliers after product, scale and year?
+
+Reported addresses and service sites can differ from shipping origins.
+
+Within-state freight accounted for 38.93% of domestic electronics, electrical and office equipment value against 5.35% under independent state pairing by mode. A separate 5,713-award comparison finds 47.2% same-state versus 10.8% shuffled. Test whether travel time adds held-out supplier recall beyond size and industry, retaining distant alternatives. [Continue here](../research/productive-capacity/worlds.md)
+
+**Test**  Measure held-out buyer recall at a fixed review budget and spatial blocking misses. Separate same-site services from goods and keep unknowns unlabeled.
+
+`worlds.geography` · check · about 60 min for the next step · Needs [worlds.feedback](#worlds-feedback) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-search"></a>
+
+### How much effort moves from discovery to verification when agents build a warehouse?
+
+Discovery, access, implementation and maintenance are separate tasks.
+
+Randomize source hints and coding assistance within familiarity blocks. Use independent reviewers and an identical output contract.
+
+**Test**  Report time to verified result, unresolved errors, repeat effort and later maintenance by task. Count timeouts.
+
+`worlds.search` · check · about 60 min for the next step · Needs [worlds.queues](#worlds-queues) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
 
 <a id="evidence-context"></a>
 
@@ -207,6 +231,54 @@ A 2024 manufacturer report documents US top-freezer refrigerator production desp
 
 `capacity.output` · collect · about 60 min for the next step · Needs [capacity.reversal](#capacity-reversal) · [research/domestic-output/README.md](../research/domestic-output/README.md)
 
+<a id="worlds-copper"></a>
+
+### How much of a copper shock can reach transformer production?
+
+The same sector buys copper products directly and through wire and cable. A reverse purchase creates a cycle.
+
+Choose a civilian product specification. Bound copper mass, substitutes, inventory and replenishment delays without converting BEA dollars to kilograms.
+
+**Test**  Reconcile material balance at every period and compare unmet demand under alternative lead times. Deduplicate shared stock.
+
+`worlds.copper` · collect · about 60 min for the next step · Needs [worlds.feedback](#worlds-feedback) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-institutions"></a>
+
+### When does cheaper coordination favor outsourcing or new investment?
+
+Search and monitoring costs, expectations and eligibility can change decisions in opposite directions.
+
+Compare internal production, contracted production and waiting under uncertain demand and dated procurement constraints.
+
+**Test**  Freeze comparison cohorts and distinguish commitments from announcements. Check pre-trends and negative controls.
+
+`worlds.institutions` · reason · about 60 min for the next step · Needs [worlds.queues](#worlds-queues) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-patient"></a>
+
+### Which extra observation can distinguish growth from measurement error under population shift?
+
+Pooled means do not identify an individual trajectory.
+
+Find reusable longitudinal cohorts with repeat measurements. Compare hierarchical site and subtype effects, alternative error models and informative sampling.
+
+**Test**  Hold out sites and later scans. Report interval coverage, threshold calibration, missing follow-up and net value at several loss ratios. Abstain outside support.
+
+`worlds.patient` · check · about 60 min for the next step · Needs [worlds.scans](#worlds-scans), [worlds.tail](#worlds-tail) · [research/growth-feasibility/README.md](../research/growth-feasibility/README.md)
+
+<a id="worlds-status"></a>
+
+### How much demand reflects visibility to peers rather than functional variety?
+
+Status, perceived quality and private preferences can generate the same observed premium.
+
+Search for open experiments that vary peer visibility while fixing product quality and information.
+
+**Test**  Estimate the interaction with visibility and retain private choice and quality controls. Report uncertainty and limits on transport.
+
+`worlds.status` · collect · about 60 min for the next step · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
 <a id="systems-origin"></a>
 
 ### Could a blood measurement distinguish a distant tissue effect from a local response or a shared cause?
@@ -243,7 +315,7 @@ Build lagged regional material balances under low and high compute demand. Inclu
 
 `capacity.resources` · check · about 60 min for the next step · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
-## Waiting for evidence (3)
+## Waiting for evidence (4)
 
 <a id="capacity-decision"></a>
 
@@ -269,6 +341,18 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
+<a id="worlds-ensemble"></a>
+
+### Which small models remain useful when composed into a larger economic forecast?
+
+A component can predict well in isolation yet miss shared constraints and policy feedback.
+
+Compare a fixed-input model, a stock-flow simulation and a demand-responsive alternative. Record units, shared shocks and boundary conditions.
+
+**Test**  Freeze firm and time holdouts. Score delivery quantiles, peak backlog and policy regret versus a constant baseline. Test conservation and sensitivity to each component.
+
+`worlds.ensemble` · reason · about 60 min for the next step · Needs [worlds.copper](#worlds-copper), [worlds.geography](#worlds-geography), [worlds.institutions](#worlds-institutions), [worlds.search](#worlds-search), [worlds.status](#worlds-status) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
 <a id="capacity-handoff"></a>
 
 ### Where does time accumulate between technician submission and clinician action?
@@ -281,7 +365,7 @@ Find aggregate timing studies separating upload, availability, assignment, read,
 
 `capacity.handoff` · check · about 60 min for the next step · Needs [capacity.care](#capacity-care) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
-## Checks with results (36)
+## Checks with results (40)
 
 <a id="search-stopping"></a>
 
@@ -514,6 +598,38 @@ Exploratory. Fourteen of 4,121 products reversed. Only magnesium matched a prima
 Exploratory 2017 scenario. Eliminating both sectors’ value added gives 135.419 basis points for chip machinery, 6.437 for devices and 28.186 for hospitals. In-house automation remains outside the model. [Read the check](../research/productive-capacity/README.md)
 
 `capacity.software` · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+<a id="worlds-feedback"></a>
+
+### When does the more distant supplier deliver sooner?
+
+Synthetic. The distant route averaged 30.25 hours versus 32.75 for a busy local supplier. Physical returns raised the distant mean to 33.50 and its 50-hour miss probability from 4% to 20%. [Read the check](../research/productive-capacity/worlds.md)
+
+`worlds.feedback` · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-queues"></a>
+
+### Can free coding fail to increase completed installations?
+
+Synthetic. Free coding raised ten-day deliveries from 120 to 160 at 16 daily reviews. A four-day parts outage held both installation totals at 112. Lean checks queue conservation. [Read the check](../research/productive-capacity/worlds.md)
+
+`worlds.queues` · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-scans"></a>
+
+### Do mean and variance suffice to assess unusual growth with two noisy measurements?
+
+Synthetic. At a gap of one arbitrary unit and measured rate two, the wide and mixture models give 22.0% and 55.6% above two despite matching mean and variance. Neither is a patient estimate. [Read the check](../research/growth-feasibility/README.md)
+
+`worlds.scans` · [research/growth-feasibility/README.md](../research/growth-feasibility/README.md)
+
+<a id="worlds-tail"></a>
+
+### Can equally risky marginal forecasts justify different evidence budgets?
+
+Synthetic. At 0.1% marginal probability the same initial expected loss of 10 allows net information value of 7.055 with a selective signal or −1 with a noisy signal. Joint failure pairs vary a hundredfold. [Read the check](../research/productive-capacity/worlds.md)
+
+`worlds.tail` · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
 
 <a id="stats-citations"></a>
 

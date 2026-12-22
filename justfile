@@ -160,6 +160,18 @@ verify-funding root: (verify-grant-refresh root) (verify-grant-amounts root)
     uv run --locked python -m data.funding.inventory {{quote(root)}} --check
     uv run --locked python research/grant-traces/grant_trail.py {{quote(root)}} 37122368 --check
 
+# Replay synthetic queues, decisions and transport, then check five Lean theorems.
+worlds:
+    cd research/productive-capacity && python3 worlds.py && python3 leadtime.py && lean Worlds.lean
+
+verify-worlds: worlds
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity research/growth-feasibility research/procurement-locality
+
+verify-worlds-data root:
+    python3 research/productive-capacity/distance.py {{quote(root)}}
+    python3 -m data.collections sql --root {{quote(root)}} --collection freight-v1 < research/productive-capacity/freight.sql
+    python3 -m data.collections sql --root {{quote(root)}} --collection production-v1 < research/productive-capacity/copper.sql
+
 # Check the arithmetic in Lean and compare finite solutions with SWI-Prolog.
 logic:
     python3 research/early-warning/check.py

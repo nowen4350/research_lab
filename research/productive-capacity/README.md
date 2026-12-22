@@ -2,6 +2,8 @@
 
 The [frontier](../../frontier/questions.md) asks whether a fixed research budget can identify the next useful measurement across factories and care delivery. The first exploratory comparison holds production methods fixed. A second, harder question is whether cheaper design, documentation or coordination changes the method itself.
 
+See [small models and their connections](worlds.md) for the software team simulation, physical supply shock, lead times, copper flows, decision value and Lean proofs.
+
 ## A zero-cost stress test
 
 Run from the root against the [2017 BEA benchmark in production-v1](../../data/collections/production-v1.json).

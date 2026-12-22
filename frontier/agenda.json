@@ -1547,5 +1547,269 @@
         "body": "The cheapest task to automate may leave the binding constraint untouched."
       }
     ]
+  },
+  {
+    "id": "worlds.queues",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Can free coding fail to increase completed installations?",
+    "reason": "Review and physical inputs can each bind.",
+    "next_step": "Connect two teams to a shared reviewer and a stock of kits.",
+    "test": "Produce an explicit counterexample and check queue conservation.",
+    "needs": [],
+    "related": [
+      "capacity.software"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "Review and physical inputs can each bind."
+      }
+    ]
+  },
+  {
+    "id": "worlds.search",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "How much effort moves from discovery to verification when agents build a warehouse?",
+    "reason": "Discovery, access, implementation and maintenance are separate tasks.",
+    "next_step": "Randomize source hints and coding assistance within familiarity blocks. Use independent reviewers and an identical output contract.",
+    "test": "Report time to verified result, unresolved errors, repeat effort and later maintenance by task. Count timeouts.",
+    "needs": [
+      "worlds.queues"
+    ],
+    "related": [
+      "agents.cost",
+      "capacity.factory"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "Discovery, access, implementation and maintenance are separate tasks."
+      }
+    ]
+  },
+  {
+    "id": "worlds.feedback",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "When does the more distant supplier deliver sooner?",
+    "reason": "Transport and feedback have different clocks.",
+    "next_step": "Vary queue time and physical return requirements under equal rejection rates.",
+    "test": "Compute mean arrival and deadline misses and demonstrate a ranking reversal.",
+    "needs": [],
+    "related": [
+      "systems.delay"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "Transport and feedback have different clocks."
+      }
+    ]
+  },
+  {
+    "id": "worlds.geography",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Does proximity improve the ranking of possible suppliers after product, scale and year?",
+    "reason": "Reported addresses and service sites can differ from shipping origins.",
+    "next_step": "Block by eligibility, type and year. Compare size-only, distance, and travel-time rankings against independently verified links with distant controls.",
+    "test": "Measure held-out buyer recall at a fixed review budget and spatial blocking misses. Separate same-site services from goods and keep unknowns unlabeled.",
+    "needs": [
+      "worlds.feedback"
+    ],
+    "related": [
+      "capacity.chips",
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "Reported addresses and service sites can differ from shipping origins."
+      }
+    ]
+  },
+  {
+    "id": "worlds.copper",
+    "track": "worlds",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "How much of a copper shock can reach transformer production?",
+    "reason": "The same sector buys copper products directly and through wire and cable. A reverse purchase creates a cycle.",
+    "next_step": "Choose a civilian product specification. Bound copper mass, substitutes, inventory and replenishment delays without converting BEA dollars to kilograms.",
+    "test": "Reconcile material balance at every period and compare unmet demand under alternative lead times. Deduplicate shared stock.",
+    "needs": [
+      "worlds.feedback"
+    ],
+    "related": [
+      "capacity.resources",
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "The same sector buys copper products directly and through wire and cable. A reverse purchase creates a cycle."
+      }
+    ]
+  },
+  {
+    "id": "worlds.tail",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Can equally risky marginal forecasts justify different evidence budgets?",
+    "reason": "Common shocks make joint failures expensive.",
+    "next_step": "Compare an uncertain group with known risk and vary the signal quality.",
+    "test": "Hold mean event probability fixed and find an action switch after costs.",
+    "needs": [],
+    "related": [
+      "lab.challenge"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "Common shocks make joint failures expensive."
+      }
+    ]
+  },
+  {
+    "id": "worlds.scans",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Do mean and variance suffice to assess unusual growth with two noisy measurements?",
+    "reason": "Rate uncertainty depends on gap and population shape.",
+    "next_step": "Compare a matched mixture with a single distribution over several measurement gaps.",
+    "test": "Show whether tail estimates differ for identical measurements and matching first two moments.",
+    "needs": [],
+    "related": [
+      "systems.origin"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/growth-feasibility/README.md",
+        "body": "Rate uncertainty depends on gap and population shape."
+      }
+    ]
+  },
+  {
+    "id": "worlds.patient",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Which extra observation can distinguish growth from measurement error under population shift?",
+    "reason": "Pooled means do not identify an individual trajectory.",
+    "next_step": "Find reusable longitudinal cohorts with repeat measurements. Compare hierarchical site and subtype effects, alternative error models and informative sampling.",
+    "test": "Hold out sites and later scans. Report interval coverage, threshold calibration, missing follow-up and net value at several loss ratios. Abstain outside support.",
+    "needs": [
+      "worlds.scans",
+      "worlds.tail"
+    ],
+    "related": [
+      "reads.timing",
+      "capacity.care"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/growth-feasibility/README.md",
+        "body": "Pooled means do not identify an individual trajectory."
+      }
+    ]
+  },
+  {
+    "id": "worlds.institutions",
+    "track": "worlds",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 60,
+    "question": "When does cheaper coordination favor outsourcing or new investment?",
+    "reason": "Search and monitoring costs, expectations and eligibility can change decisions in opposite directions.",
+    "next_step": "Compare internal production, contracted production and waiting under uncertain demand and dated procurement constraints.",
+    "test": "Freeze comparison cohorts and distinguish commitments from announcements. Check pre-trends and negative controls.",
+    "needs": [
+      "worlds.queues"
+    ],
+    "related": [
+      "capacity.factory"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "Search and monitoring costs, expectations and eligibility can change decisions in opposite directions."
+      }
+    ]
+  },
+  {
+    "id": "worlds.status",
+    "track": "worlds",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "How much demand reflects visibility to peers rather than functional variety?",
+    "reason": "Status, perceived quality and private preferences can generate the same observed premium.",
+    "next_step": "Search for open experiments that vary peer visibility while fixing product quality and information.",
+    "test": "Estimate the interaction with visibility and retain private choice and quality controls. Report uncertainty and limits on transport.",
+    "needs": [],
+    "related": [
+      "capacity.software"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "Status, perceived quality and private preferences can generate the same observed premium."
+      }
+    ]
+  },
+  {
+    "id": "worlds.ensemble",
+    "track": "worlds",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Which small models remain useful when composed into a larger economic forecast?",
+    "reason": "A component can predict well in isolation yet miss shared constraints and policy feedback.",
+    "next_step": "Compare a fixed-input model, a stock-flow simulation and a demand-responsive alternative. Record units, shared shocks and boundary conditions.",
+    "test": "Freeze firm and time holdouts. Score delivery quantiles, peak backlog and policy regret versus a constant baseline. Test conservation and sensitivity to each component.",
+    "needs": [
+      "worlds.copper",
+      "worlds.geography",
+      "worlds.institutions",
+      "worlds.search",
+      "worlds.status"
+    ],
+    "related": [
+      "lab.challenge",
+      "capacity.decision"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "A component can predict well in isolation yet miss shared constraints and policy feedback."
+      }
+    ]
   }
 ]
