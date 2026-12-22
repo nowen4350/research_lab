@@ -18,7 +18,11 @@ For a separate time check, [yearbook-v1](../../data/collections/yearbook-v1.json
 
 In a separate exploratory check, I took the 94 unmatched pairs and followed each possible starting edition (2002, 2007 or 2012) forward through successive Census full concordances. Taking the union of distinct 2017 destinations per pair left 86 with one candidate, two with multiple candidates and six without one. The workbook cites older classifications. A single candidate still needs the historical industry description checked. These candidates stay out of the exact count.
 
-The three files under [Census concordances](https://www.census.gov/naics/concordances/concordances.html) contain the old code in column A and the successor in C, starting at row 4. The exploratory inputs are separate from the warehouse locks.
+The three files under [Census concordances](https://www.census.gov/naics/concordances/concordances.html) contain the old code in column A and the successor in C, starting at row 4. The [revision lock](../../data/collections/naics-revisions-v1.json) preserves all 3,453 concordance rows. Replay the [candidate counts](revisions.sql) with the two caches above and naics-revisions-v1.
+
+```sh
+just collections sql --collection enduses-v1 --attach prod=production-v1 --attach rev=naics-revisions-v1 < research/material-paths/revisions.sql
+```
 
 | File | SHA-256 |
 | --- | --- |

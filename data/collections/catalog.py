@@ -2,7 +2,20 @@
 
 from dataclasses import dataclass
 
-from . import enduses, expansion, gleif, health, inputs, procurement, supply, trademarks
+from . import (
+    assembly,
+    batpac,
+    enduses,
+    expansion,
+    gleif,
+    health,
+    inputs,
+    inventory_lca,
+    procurement,
+    revisions,
+    supply,
+    trademarks,
+)
 
 CENSUS = "https://www2.census.gov/"
 DEFAULT_GROUP = "us-v1"
@@ -35,6 +48,8 @@ class Source:
             "trademark",
             "filers",
             "pmc",
+            "uslci",
+            "assembly",
         } or self.reader not in {
             "csv",
             "matrix",
@@ -52,6 +67,10 @@ class Source:
             "mine_counts",
             "enduses",
             "yearbook",
+            "uslci",
+            "assembly",
+            "revision",
+            "batpac",
             "minerals",
             "sample",
             "trademark",
@@ -125,3 +144,7 @@ GROUPS.update(gleif.groups(Source))
 GROUPS.update(supply.groups(Source))
 GROUPS.update(inputs.groups(Source, US["bea"].url))
 GROUPS.update(enduses.groups(Source))
+GROUPS.update(inventory_lca.groups(Source))
+GROUPS.update(revisions.groups(Source))
+GROUPS.update(assembly.groups(Source))
+GROUPS.update(batpac.groups(Source))

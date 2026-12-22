@@ -45,6 +45,14 @@ def partial(url, size, etag):
 
 
 def download(source):
+    if source.transport == "assembly":
+        from . import assembly
+
+        return assembly.download()
+    if source.transport == "uslci":
+        from . import inventory_lca
+
+        return inventory_lca.download(source)
     if source.transport == "filers":
         from . import supply
 

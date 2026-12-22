@@ -4,7 +4,30 @@ Yes for this example. The [US Life Cycle Inventory](https://www.lcacommons.gov/l
 
 This is a process model. Water and fuel can be consumed during production. The finished product need not contain them. The records do not identify a supplier. The example selects one upstream process. A larger graph should keep alternatives separate, including geography, vintage, output basis, coproducts and uncertainty. A useful next test is how many input flows have zero, one or several compatible producers.
 
+## Inventory coverage
+
+The [USLCI snapshot](../../data/collections/uslci-v1.json) includes 1,408 unit processes, 26 aggregated results, 5,708 flows, 153 units and 79,831 exchanges. A flow can represent a product, waste or an environmental exchange. The source archive preserves additional metadata and formulas. Use the stored amounts for this snapshot only.
+
+```sh
+just collections sql --collection uslci-v1 < research/material-paths/providers.sql
+```
+
+[Candidate counts](providers.sql) use 5,588 positive, non-reference product inputs to unit processes, excluding avoided flows. Match a different unit process's positive reference output with the same flow and property. Count once per input even when producers overlap.
+
+| Unit rule | No candidate | One | Several | Matched default provider |
+| --- | ---: | ---: | ---: | ---: |
+| Same unit ID | 2,547 | 2,245 | 796 | 2,984 |
+| Same unit group | 1,741 | 2,649 | 1,198 | 3,786 |
+
+Of 4,541 inputs naming a default provider, 3,786 matched that provider under the broader rule. Check geography, time and technology before selecting a process. The query counts compatible units without adding quantities. Convert within a group using the input factor divided by the output factor. These links describe model alternatives. They do not identify individual firms.
+
 ## Replay
+
+The [warehouse query](pipe_inventory.sql) reproduces all 13 names, quantities and units from the two-record query exactly. Run it offline after building uslci-v1.
+
+```sh
+just collections sql --collection uslci-v1 < research/material-paths/pipe_inventory.sql
+```
 
 From the repository root, use the two private records and [DuckDB SQL](pipe.sql).
 
