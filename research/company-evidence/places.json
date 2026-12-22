@@ -1,0 +1,97 @@
+{
+  "coverage": [
+    {
+      "role": "headquarters",
+      "observations": 1,
+      "us_city_rows": 1,
+      "cities": 1
+    },
+    {
+      "role": "legal",
+      "observations": 1,
+      "us_city_rows": 1,
+      "cities": 1
+    },
+    {
+      "role": "owner",
+      "observations": 1353,
+      "us_city_rows": 1340,
+      "cities": 9
+    },
+    {
+      "role": "performance",
+      "observations": 12604,
+      "us_city_rows": 12124,
+      "cities": 81
+    },
+    {
+      "role": "recipient",
+      "observations": 12604,
+      "us_city_rows": 12604,
+      "cities": 21
+    }
+  ],
+  "overlap": [
+    {
+      "first_role": "headquarters",
+      "second_role": "legal",
+      "cities": 1
+    },
+    {
+      "first_role": "owner",
+      "second_role": "performance",
+      "cities": 2
+    },
+    {
+      "first_role": "owner",
+      "second_role": "recipient",
+      "cities": 1
+    },
+    {
+      "first_role": "performance",
+      "second_role": "recipient",
+      "cities": 19
+    }
+  ],
+  "examples": [
+    {
+      "location": "WA/RENTON",
+      "role": "performance",
+      "observations": 4
+    }
+  ],
+  "codes": [
+    {
+      "cohort": "all",
+      "codes": 47422,
+      "multi_uei": 75,
+      "multi_city": 2449,
+      "no_complete_address": 3589,
+      "one_address": 36283,
+      "multi_address": 7550
+    },
+    {
+      "cohort": "pilot",
+      "codes": 29,
+      "multi_uei": 0,
+      "multi_city": 4,
+      "no_complete_address": 0,
+      "one_address": 16,
+      "multi_address": 13
+    }
+  ],
+  "agreement": [
+    {
+      "cohort": "all",
+      "actions": 4490292,
+      "comparable": 4276305,
+      "same_city": 3359517
+    },
+    {
+      "cohort": "pilot",
+      "actions": 12604,
+      "comparable": 12124,
+      "same_city": 9948
+    }
+  ]
+}

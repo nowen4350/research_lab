@@ -245,3 +245,8 @@ verify-company-network root=".local/source-cache":
 verify-capabilities root=".local/source-cache":
     PYTHONPATH=. uv run --locked --offline python research/material-paths/patent_topics.py check {{quote(root)}}
     PYTHONPATH=. uv run --locked --offline python research/material-paths/capabilities.py {{quote(root)}} --check
+
+# Offline evidence from additional patent years and three original address archives.
+verify-footprint root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/material-paths/history.py {{quote(root)}} --check
+    PYTHONPATH=. uv run --locked --offline python research/company-evidence/places.py {{quote(root)}}/source-cache --check

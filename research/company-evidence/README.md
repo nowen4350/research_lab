@@ -1,5 +1,7 @@
 # What does a country field tell us about Defense purchasing?
 
+[Address roles and CAGE stability](places.md) compares recipient cities, performance, trademark ownership and registered addresses.
+
 [Entity resolution and supplier removal](network.md) compares name rules against reported identifiers and measures lost subaward links.
 
 This exploratory check asks whether US trademark records can help identify Chinese companies in FY2025 Defense purchasing. First measure what the awards themselves report. Then test how often a strict name rule produces a candidate for independent verification. Keep names private. A match is useful only if a separate identifier or contemporary document can verify the relationship.

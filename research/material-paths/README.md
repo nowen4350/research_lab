@@ -1,5 +1,7 @@
 # How far can we trace a material into a vehicle?
 
+[Five years of patent evidence](history.md) extend the single-year screen using the same applicant groups.
+
 [Company capabilities](capabilities.md) connects site descriptions and tests whether patent topics transfer between applicant names.
 
 Explore [a physical recipe for concrete pipe](recipes.md), [mineral end uses by industry](enduses.md) and [industry inputs, plant composition and changing bottlenecks](production.md).
