@@ -1,0 +1,7 @@
+# Does lower probability error improve a short research list?
+
+Exploratory follow-up to the [shared adjustment](transfer.md) after inspecting historical aggregate scores. We have no evidence that ten is an optimal budget. Treat a slot as a chance to investigate one product, priced equally everywhere.
+
+For each country and baseline year in 2004, 2009, 2014 and 2019 offer up to ten slots to eligible four-digit products. Use the same leave-country-out, prior-cohort-only fits as before. Include candidates even when the endpoint will be missing. Rank by the industry model, its distance split, the shared adjustment and uniform selection. Take the exact expected share of any boundary tie. Use the primary crossing forecast for every comparison.
+
+Count confirmed crossings per 100 reserved slots. Give every unknown zero credit initially. For differences, bound every unknown consistently across both queues, allowing either label. Also count confirmed crossings worth at least $1 million on those same lists. Report both annual and pooled results and the expected number of reassigned slots based on the total variation in inclusion rates. Summarize uncertainty by 5,000 paired resamples of whole countries, retaining all years and fixed rankings. Require the shared rule to beat industry in every cohort, a positive lower resampling endpoint and a positive worst-case missing-label difference to change the queue. This exercise measures the yield of a retrospective shortlist, with no assumed effect of reviewing a lead.
