@@ -35,11 +35,11 @@ def prepare(db):
         CREATE TEMP TABLE cells AS
         SELECT dense_rank() OVER (ORDER BY country) AS ci,
                dense_rank() OVER (ORDER BY sector) AS si,
-               cohort,medical,100*(position_band+1)+10*size_band+trend AS basis,proximity,
+               cohort,medical,basis,proximity,
                count(*)::BIGINT AS n, countif(crossed)::BIGINT AS hits,
                countif(substantial)::BIGINT AS large_hits
         FROM panel WHERE crossed IS NOT NULL
-        GROUP BY country,sector,cohort,medical,position_band,size_band,trend,proximity""")
+        GROUP BY country,sector,cohort,medical,basis,proximity""")
     return db.execute("SELECT max(ci),max(si) FROM cells").fetchone()
 
 

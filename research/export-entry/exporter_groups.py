@@ -5,7 +5,8 @@ from collections import Counter
 
 import duckdb
 from persistence import refresh_outcomes
-from threshold import HERE, METHODS, reference, report, score
+from product_leads import HERE, confirm, report
+from threshold import reference, score
 
 
 def scopes(flag, total):
@@ -18,7 +19,7 @@ def compare(items, baseline, expected):
     output = {}
     for subset in scopes(True, 0):
         selected = {k: v for k, v in items.items() if baseline[k][subset]}
-        results = report(selected, METHODS)
+        results = report(selected, baseline="industry", contrast="exact")
         if subset == "all" and results != expected:
             raise ValueError("Failed all-queue control")
         table = results["scores"]
@@ -50,8 +51,7 @@ def membership(db, items):
 
 def run(db):
     lock, items = reference(db)
-    if lock != json.loads((HERE / "threshold-lock.json").read_bytes()):
-        raise ValueError("Ranking mismatch")
+    confirm(lock, "threshold-lock.json")
     info, iso = membership(db, items)
     old = score(items)
     if old != json.loads((HERE / "threshold.json").read_bytes()):
@@ -66,9 +66,10 @@ def run(db):
     locations = Counter()
     for key, block in items.items():
         for row, w in block:
-            if row[4] or not (w[0] or w[2]):
+            if row[4] or not (w.industry or w.exact):
                 continue
-            side = "industry" if w[0] > w[2] else "exact" if w[0] < w[2] else "equal"
+            gap = w.industry - w.exact
+            side = "industry" if gap > 0 else "exact" if gap < 0 else "equal"
             counts[("ranked/" if info[key]["ranked"] else "other/") + side] += 1
             if side == "industry":
                 locations[iso[key[1]]] += 1

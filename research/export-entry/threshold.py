@@ -4,55 +4,72 @@ import argparse
 import hashlib
 import json
 from itertools import groupby
+from typing import NamedTuple
 
 import duckdb
-from product_leads import HERE, LIMIT, freeze, inclusion, report
+from product_leads import HERE, LIMIT, bind, confirm, freeze, inclusion, report
 
-METHODS = ("industry", "band", "exact", "uniform")
+
+class Sorts(NamedTuple):
+    industry: float
+    band: float
+    exact: float
+    uniform: float
+
+
+class Candidate(NamedTuple):
+    cohort: int
+    country: int
+    code: str
+    rca: float
+    band: int
+    basis: int
+    sector: str
+    proximity: int
+    crossed: bool | None
+    substantial: bool | None
+
+    @property
+    def group(self):
+        """The features shared by every product with one model score."""
+        return self.basis, self.sector, self.proximity
 
 
 def queues(rows, rates):
-    keys = [
-        (100 * (b + 1) + 10 * size + trend, s, p) for _, _, _, _, b, size, trend, s, p, _, _ in rows
-    ]
     n = len(rows)
-    bands = inclusion([r[4] for r in rows], [1] * n, LIMIT)
-    exact = inclusion([r[3] for r in rows], [1] * n, LIMIT)
-    return [(rates[k], b, e, min(1, LIMIT / n)) for k, b, e in zip(keys, bands, exact, strict=True)]
+    bands = inclusion([r.band for r in rows], [1] * n, LIMIT)
+    exact = inclusion([r.rca for r in rows], [1] * n, LIMIT)
+    return [
+        Sorts(industry=rates[r.group], band=b, exact=e, uniform=min(1, LIMIT / n))
+        for r, b, e in zip(rows, bands, exact, strict=True)
+    ]
 
 
-def reference(db, ranker=queues):
+def reference(db, ranker=queues, name="threshold-lock.json"):
     old, decisions = freeze(db)
-    if old != json.loads((HERE / "leads-lock.json").read_bytes()):
-        raise ValueError("Reference rankings changed")
-    # Preserve all joins and exclusions. Carry the original identifier and continuous RCA too.
-    sql = (HERE / "panel.sql").read_text()
-    start = "SELECT a.country_id AS country"
-    if sql.count(start) != 1:
-        raise ValueError("Review panel projection")
-    detail = sql.replace(start, "SELECT a.code,a.rca,a.country_id AS country")
-    stream = db.execute(f"""SELECT cohort,country,code,rca,position_band,size_band,trend,sector,
-                     proximity,crossed,substantial FROM ({detail}) WHERE cohort>1999
+    confirm(old, "leads-lock.json")
+    stream = db.execute("""SELECT cohort,country,code,rca,position_band,basis,sector,
+                     proximity,crossed,substantial FROM panel WHERE cohort>1999
                      ORDER BY cohort,country,code""")
 
     def records():
         while chunk := stream.fetchmany(5000):
-            yield from chunk
+            yield from map(Candidate._make, chunk)
 
     result = {}
     check = hashlib.sha256()
     for key, block in groupby(records(), lambda r: r[:2]):
         rows = list(block)
-        if len({r[2] for r in rows}) != len(rows):
+        if len({r.code for r in rows}) != len(rows):
             raise ValueError("Repeated product")
-        rates = {r[:3]: w[0] for r, w in decisions[key]}
+        rates = {r[:3]: w.industry for r, w in decisions[key]}
         weights = ranker(rows, rates)
         saved = []
         for row, w in zip(rows, weights, strict=True):
-            check.update(json.dumps([key, row[2], w]).encode())
-            y, z = row[-2:]
+            check.update(json.dumps([key, row.code, w]).encode())
+            y, z = row.crossed, row.substantial
             saved.append(
-                ((row[2], None, None, 1, int(y is not None), int(bool(y)), int(bool(z))), w)
+                ((row.code, None, None, 1, int(y is not None), int(bool(y)), int(bool(z))), w)
             )
         result[key] = saved
     if decisions.keys() != result.keys():
@@ -63,11 +80,11 @@ def reference(db, ranker=queues):
         decisions=check.hexdigest(),
         protocol=hashlib.sha256((HERE / "threshold-protocol.md").read_bytes()).hexdigest(),
     )
-    return lock, result
+    return bind(lock, name, weights[0]._fields), result
 
 
 def score(result):
-    output = report(result, METHODS)
+    output = report(result, baseline="industry", contrast="exact")
     old = json.loads((HERE / "leads.json").read_bytes())
     for y, models in output["scores"].items():
         for k in ("industry", "uniform"):
@@ -90,6 +107,5 @@ if __name__ == "__main__":
     if args.freeze:
         print(json.dumps(lock, indent=2))
     else:
-        if lock != json.loads((HERE / "threshold-lock.json").read_bytes()):
-            raise ValueError("Ranking mismatch")
+        confirm(lock, "threshold-lock.json")
         print(json.dumps(score(assignments), indent=2))

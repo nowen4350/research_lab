@@ -5,7 +5,8 @@ from collections import defaultdict
 
 import duckdb
 from persistence import followup
-from threshold import HERE, reference
+from product_leads import HERE, confirm
+from threshold import reference
 
 
 def reversal(weights, margin):
@@ -23,14 +24,13 @@ def reversal(weights, margin):
 
 def run(db):
     lock, assignments = reference(db)
-    if lock != json.loads((HERE / "threshold-lock.json").read_bytes()):
-        raise ValueError("Wrong rankings")
+    confirm(lock, "threshold-lock.json")
     observed = json.loads((HERE / "persistence.json").read_bytes())["1000000"]["scores"]["all"]
     selected = [
-        (y, c, r[0], w[0], w[2])
+        (y, c, r[0], w.industry, w.exact)
         for (y, c), items in assignments.items()
         for r, w in items
-        if w[0] or w[2]
+        if w.industry or w.exact
     ]
     db.execute("""CREATE TEMP TABLE shortlists(cohort INTEGER, country_id INTEGER,
             product_hs92_code VARCHAR,industry DOUBLE,direct DOUBLE)""")

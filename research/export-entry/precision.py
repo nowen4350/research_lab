@@ -3,33 +3,39 @@
 import argparse
 import hashlib
 import json
+from typing import NamedTuple
 
 import duckdb
 from exporter_groups import membership
 from persistence import refresh_outcomes
-from threshold import HERE, LIMIT, inclusion, queues, reference, report
+from product_leads import HERE, LIMIT, confirm, inclusion, report
+from threshold import queues, reference
 
-NAMES = ("tiebreak", "band", "exact", "industry")
+
+class Controls(NamedTuple):
+    tiebreak: float
+    band: float
+    exact: float
+    industry: float
 
 
 def tiebreak(rows, rates):
-    old = queues(rows, rates)
-    keys = [
-        (rates[(100 * (b + 1) + 10 * size + trend, s, p)], rca)
-        for _, _, _, rca, b, size, trend, s, p, _, _ in rows
-    ]
+    keys = [(rates[r.group], r.rca) for r in rows]
     corrected = inclusion(keys, [1] * len(rows), LIMIT)
-    return [(new, b, e, i) for new, (i, b, e, _) in zip(corrected, old, strict=True)]
+    return [
+        Controls(tiebreak=new, band=old.band, exact=old.exact, industry=old.industry)
+        for new, old in zip(corrected, queues(rows, rates), strict=True)
+    ]
 
 
 def compare(items, info, expected):
     output = {}
     for subset in next(iter(info.values())):
         selected = {k: v for k, v in items.items() if info[k][subset]}
-        result = report(selected, NAMES)
+        result = report(selected, baseline="tiebreak", contrast="exact")
         if subset == "all":
             for year, models in result["scores"].items():
-                for name in NAMES[1:]:
+                for name in ("band", "exact", "industry"):
                     for key in ("slots", "missing", "hits", "large_hits"):
                         if models[name][key] != expected[year][name][key]:
                             raise ValueError("Reference changed")
@@ -47,12 +53,11 @@ def compare(items, info, expected):
 
 
 def run(db, freeze=False):
-    lock, items = reference(db, tiebreak)
+    lock, items = reference(db, tiebreak, "precision-lock.json")
     lock["extension"] = hashlib.sha256((HERE / "precision-protocol.md").read_bytes()).hexdigest()
     if freeze:
         return lock
-    if lock != json.loads((HERE / "precision-lock.json").read_bytes()):
-        raise ValueError("Ranking changed")
+    confirm(lock, "precision-lock.json")
     info, _ = membership(db, items)
     old = json.loads((HERE / "threshold.json").read_bytes())["scores"]
     single = compare(items, info, old)

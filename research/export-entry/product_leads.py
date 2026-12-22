@@ -5,13 +5,42 @@ import json
 import random
 from collections import defaultdict
 from statistics import quantiles
+from typing import NamedTuple
 
 import duckdb
 from atlas_forecast import HERE, YEARS, panel
 from transfer_distance import add, levels, predict
 
-MODELS = ("industry", "split", "shared", "uniform")
 LIMIT = 10
+# Digests in these locks cover weights by position, without the policy names.
+UNNAMED = {
+    "leads-lock.json": ("industry", "split", "shared", "uniform"),
+    "threshold-lock.json": ("industry", "band", "exact", "uniform"),
+    "precision-lock.json": ("tiebreak", "band", "exact", "industry"),
+}
+
+
+class Leads(NamedTuple):
+    """Inclusion weights for one group. JSON keeps them as a plain list."""
+
+    industry: float
+    split: float
+    shared: float
+    uniform: float
+
+
+def bind(lock, name, policies):
+    """Fix the names and order of an old lock's policies. Record them in any new lock."""
+    if name not in UNNAMED:
+        return {**lock, "policies": list(policies)}
+    if policies != UNNAMED[name]:
+        raise ValueError(f"Policy names or order differ from {name}")
+    return lock
+
+
+def confirm(lock, name):
+    if lock != json.loads((HERE / name).read_bytes()):
+        raise ValueError(f"Rankings differ from {name}")
 
 
 def inclusion(scores, sizes, budget):
@@ -35,11 +64,10 @@ def rank(history, own, groups):
     scores = []
     for b, s, d, n in groups:
         _, industry, _, split, shared = predict(history, own, levels(b, s, d), 1)
-        scores.append((industry, split, shared, 0))
+        scores.append(Leads(industry=industry, split=split, shared=shared, uniform=0))
         sizes.append(n)
-    return list(
-        zip(*(inclusion(col, sizes, LIMIT) for col in zip(*scores, strict=True)), strict=True)
-    )
+    columns = (inclusion(col, sizes, LIMIT) for col in zip(*scores, strict=True))
+    return [Leads(*weights) for weights in zip(*columns, strict=True)]
 
 
 def freeze(db):
@@ -49,9 +77,8 @@ def freeze(db):
     decisions = {}
     for year in YEARS:
         rows = db.execute(
-            """SELECT country, 100*(position_band+1)+10*size_band+trend,
-                    sector, proximity,count(*),count(crossed),count(*) FILTER (WHERE crossed),
-                    count(*) FILTER (WHERE substantial)
+            """SELECT country,basis,sector,proximity,count(*),count(crossed),
+                    count(*) FILTER (WHERE crossed),count(*) FILTER (WHERE substantial)
                 FROM panel WHERE cohort=? GROUP BY ALL ORDER BY ALL""",
             [year],
         ).fetchall()
@@ -74,14 +101,15 @@ def freeze(db):
         queues=len(decisions),
         decisions=check.hexdigest(),
     )
-    return lock, decisions
+    return bind(lock, "leads-lock.json", Leads._fields), decisions
 
 
-def metrics(items, models=MODELS):
-    result = {k: [0.0] * 7 for k in models}
+def metrics(items, baseline):
+    result = {k: [0.0] * 7 for k in items[0][1]._fields}
     for (_, _, _, n, complete, y, z), weights in items:
-        for model, w in zip(models, weights, strict=True):
-            delta = w - weights[0]
+        start = getattr(weights, baseline)
+        for model, w in weights._asdict().items():
+            delta = w - start
             unknown = n - complete
             add(
                 result[model],
@@ -103,19 +131,20 @@ def metrics(items, models=MODELS):
     return result
 
 
-def report(decisions, methods=MODELS):
-    totals = defaultdict(lambda: {k: [0.0] * 7 for k in methods})
+def report(decisions, *, baseline, contrast):
+    """Compare every policy with the baseline and resample the contrast by country."""
+    totals = defaultdict(lambda: defaultdict(lambda: [0.0] * 7))
     country = defaultdict(lambda: [0.0] * 3)
     for (year, c), items in decisions.items():
-        rows = metrics(items, methods)
+        rows = metrics(items, baseline)
         for k, v in rows.items():
             for period in (str(year), "all"):
                 add(totals[period][k], v)
-        a, b = rows[methods[0]], rows[methods[2]]
+        a, b = rows[baseline], rows[contrast]
         add(country[c], (a[0], b[1] - a[1], b[2] - a[2]))
     out = {}
     for period, models in totals.items():
-        base = models[methods[0]][1]
+        base = models[baseline][1]
         out[period] = {}
         for k, (slots, y, z, missing, moved, lo, hi) in models.items():
             out[period][k] = dict(
@@ -139,7 +168,7 @@ def report(decisions, methods=MODELS):
     for col in zip(*draws, strict=True):
         q = quantiles(col, n=1000, method="inclusive")
         intervals.append([round(q[i], 6) for i in (24, 499, 974)])
-    return {"countries": len(rows), "scores": out, f"{methods[2]}_gain_intervals": intervals}
+    return {"countries": len(rows), "scores": out, f"{contrast}_gain_intervals": intervals}
 
 
 if __name__ == "__main__":
@@ -153,6 +182,5 @@ if __name__ == "__main__":
     if args.freeze:
         print(json.dumps(lock, indent=2))
     else:
-        if lock != json.loads((HERE / "leads-lock.json").read_bytes()):
-            raise ValueError("Shortlists changed")
-        print(json.dumps(report(decisions), indent=2))
+        confirm(lock, "leads-lock.json")
+        print(json.dumps(report(decisions, baseline="industry", contrast="shared"), indent=2))

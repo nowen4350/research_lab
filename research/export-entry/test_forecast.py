@@ -9,13 +9,12 @@ def test_no_lookahead_and_pseudocounts():
     with duckdb.connect() as db:
         db.execute("""
         CREATE TABLE panel AS FROM (VALUES
-        (1,'30',1999,true,0,1,0,1,true,true),
-        (2,'30',1999,true,0,1,0,2,false,false),
-        (1,'30',2004,true,0,1,0,1,true,false),
-        (2,'30',2004,true,0,1,0,1,true,false),
-        (2,'90',2009,false,0,1,0,1,false,false)
-        ) t(country,sector,cohort,medical,position_band,size_band,trend,proximity,
-            crossed,substantial)
+        (1,'30',1999,true,110,1,true,true),
+        (2,'30',1999,true,110,2,false,false),
+        (1,'30',2004,true,110,1,true,false),
+        (2,'30',2004,true,110,1,true,false),
+        (2,'90',2009,false,110,1,false,false)
+        ) t(country,sector,cohort,medical,basis,proximity,crossed,substantial)
         """)
         assert prepare(db) == (2, 2)
         out = evaluate(db, [1, 1], [1, 1], True)

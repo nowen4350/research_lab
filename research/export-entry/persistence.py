@@ -3,7 +3,8 @@
 import json
 
 import duckdb
-from threshold import HERE, METHODS, reference, report, score
+from product_leads import HERE, confirm, report
+from threshold import reference, score
 
 
 def followup(db, floor):
@@ -70,15 +71,14 @@ def refresh_outcomes(db, items, floor):
 
 def run(db):
     lock, items = reference(db)
-    if lock != json.loads((HERE / "threshold-lock.json").read_bytes()):
-        raise ValueError("Ranking mismatch")
+    confirm(lock, "threshold-lock.json")
     old = score(items)
     if old != json.loads((HERE / "threshold.json").read_bytes()):
         raise ValueError("Base replay failed")
     result = {}
     for floor in (1_000_000, 10_000_000):
         refresh_outcomes(db, items, floor)
-        outcome = report(items, METHODS)
+        outcome = report(items, baseline="industry", contrast="exact")
         if floor == 1_000_000:
             for year, models in outcome["scores"].items():
                 for name, row in models.items():

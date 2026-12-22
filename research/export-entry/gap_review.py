@@ -7,8 +7,8 @@ import sys
 from collections import Counter
 
 import duckdb
+from atlas_data import HERE
 from followup_gaps import run
-from threshold import HERE
 
 sys.path.insert(0, str(HERE.parent))
 try:
