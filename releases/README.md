@@ -4,6 +4,9 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay brand-mentions-v1 brand-rules` | [Search rules and aggregate checks](brand-mentions-v1.json) using Git inputs. |
+| `just replay brand-mentions-v1 brand-mentions .local` | [Two equal windows of award actions](../research/production-graph/brands.md#replay) using two Treasury ZIPs from August 2026. |
+| `just replay brand-mentions-v1 description-coverage .local` | [Repeated wording and text coverage](../research/production-graph/brands.md#how-much-do-the-component-descriptions-tell-us) using the same ZIPs. |
 | `just replay robot-parts-v1 component-model` | [Parts, cost and material calculations](robot-parts-v1.json) using Git inputs. |
 | `just replay robot-parts-v1 robot-parts .local` | [Check the design and parts list](../research/production-graph/components.md#replay) against seven private source files and one arXiv shard. |
 | `just replay production-graph-v1 robot-scenarios` | [Robot fleet and material scenarios](production-graph-v1.json) using Git inputs. |
@@ -61,6 +64,8 @@ External checks use the data directory you supply. They must validate their own 
 Saved and external checks use `uv` offline with the original locked runtime packages. If the cache is empty, run `uv sync --locked --no-dev` in a checkout of that commit first. Python, `uv`, `just` and the OS are supplied by the host. These checks compare the results specified by each study. They do not preserve a complete operating system, recreate a remote service or guarantee compatibility with future interpreters.
 
 ## Publish a new version
+
+The replay runner disables development dependencies by default. If a check needs pytest, use `UV_NO_DEV=0 uv run --locked --offline python -m pytest` in its recipe, as in `verify-brand-rules`. Test the pinned command from a clean snapshot before publication.
 
 1. Keep cohort selection, scoring rules and SQL with the study. Give a shared loader a stable input schema and a test. Change a definition or source in a new run directory. Keep the original result and document which change explains a difference.
 2. Commit the tested code and aggregates first. Choose a specific commit for the new release. For the same checks and paths, reuse the prior manifest as a template. The command reads the current named files, hashes them again and saves any new bytes privately.

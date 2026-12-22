@@ -28,9 +28,14 @@ Add `--kit` for [56 additional relationships](components.md#count-the-paths), in
 
 For the private inventory, `--root` adds 5,194 recorded process inputs, 1,341 possible production processes and four reviewed category mappings. The second command below finds eleven processes consuming the specific primary refinery copper flow. There is no assumed link between a process in that inventory and an individual supplier.
 
+Together, the [design records](graph.json), [robot parts](robot-parts.json), [dated ownership links](periods.json) and [inventory](inventory.sql) contain **2,847 distinct nodes and 6,649 directed links**. The total is 110 reviewed links plus 5,194 recorded inputs, 1,341 candidate process links and four category mappings. This count includes historical periods, alternative designs and separate groups of nodes with no known link between them. The brand search contributes no supplier links.
+
+The last example below follows the Berkeley kit through its boards and chips. Six steps give 38 distinct links and 28 downstream nodes. The private inventory option can be omitted for this design.
+
 ```sh
 PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py board --find --root .local --limit 10
 PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py material:copper --reverse --root .local --hops 2
+PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py 'design:Berkeley Humanoid Lite' --kit --root .local --hops 6 --limit 40
 ```
 
 ## Replay
