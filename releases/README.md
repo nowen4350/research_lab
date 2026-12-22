@@ -4,6 +4,8 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay production-graph-v1 robot-scenarios` | [Robot fleet and material scenarios](production-graph-v1.json) using Git inputs. |
+| `just replay production-graph-v1 production-graph .local` | [All six checks](../research/production-graph/#replay) with the original collection cache, annual exports, private paper mirror and manufacturer documents. |
 | `just replay observation-graph-v1 observation-graph` | [Twelve decisions](observation-graph-v1.json) from [three finite graphs](../research/observability/graph.md) using Git inputs. |
 | `just replay observability-v1 observability .local` | [Observability](observability-v1.json) with [regional lights, patent, TRI, mineral and CMS inputs](../research/observability/#replay). |
 | `just replay air-v1 air .local` | [Industry classification](air-v1.json) using the verified 2024 TRI file in [registries](../data/registries/). |
