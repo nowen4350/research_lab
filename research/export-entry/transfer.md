@@ -1,6 +1,6 @@
 # What transfers across industries?
 
-**Share the distance adjustment for the next replication.** When we left each country’s history out, a small adjustment shared across industries improved on the industry model in all four cohorts. Splitting each industry separately by distance did worse in every cohort. The shared gain was only about 0.11% of baseline loss. It is too early to conclude that the signal changes which products to investigate.
+**Share the distance adjustment for the next replication.** When we left each country’s history out, a small adjustment shared across industries improved on the industry model in all four cohorts. Splitting each industry separately by distance did worse in every cohort. The shared gain was only about 0.11% of baseline loss. The [ten-slot follow-up](leads.md) found too little evidence to change which products to investigate.
 
 [Exploratory protocol](transfer-protocol.md) · [Code](transfer_distance.py) · [Results](transfer.json) · [Earlier comparison](forecast.md)
 

@@ -50,7 +50,8 @@ def freeze(db):
     for year in YEARS:
         rows = db.execute(
             """SELECT country, 100*(position_band+1)+10*size_band+trend,
-                    sector, proximity,count(*),count(crossed),count(*) FILTER (WHERE crossed),count(*) FILTER (WHERE substantial)
+                    sector, proximity,count(*),count(crossed),count(*) FILTER (WHERE crossed),
+                    count(*) FILTER (WHERE substantial)
                 FROM panel WHERE cohort=? GROUP BY ALL ORDER BY ALL""",
             [year],
         ).fetchall()
