@@ -193,3 +193,51 @@ def test_replay_miniature_annual_export(tmp_path, monkeypatch):
     assert data["components"]["without_mark"] == 1
     assert leads["LENOVO"] == {("A", ID)}
     assert ID not in json.dumps(data)
+
+
+def test_description_groups_are_within_code_and_across_recipients():
+    from description_coverage import coverage
+
+    data = [row(f"s{i}", "Part name", buyer=f"TEST{i:08d}", psc="5962") for i in range(5)]
+    data.extend(
+        [
+            row("d", "Part name", psc="5961"),
+            row("d", "abcdef 123456", psc="5961"),
+            row("r", "Part name", psc="5961"),
+            row("j", "Part name", psc="7010"),
+            row("q", "state abc34!", psc="7010"),
+            row("z", "Part name", psc="5962"),
+            row("z", "PART6", psc="5962"),
+        ]
+    )
+    with sample(*data) as (db, _):
+        db.execute("ALTER TABLE annual ADD COLUMN psc_label VARCHAR DEFAULT 'part  NAME'")
+        out = coverage(db)
+        assert out["component"] == dict(
+            awards=8, actions=10, label_only=6, shared_by_two=5, shared_by_five=5, any_mixed_token=1
+        )
+        assert out["other"] == dict(
+            awards=2, actions=2, label_only=1, shared_by_two=0, shared_by_five=0, any_mixed_token=1
+        )
+
+
+def test_saved_nested_counts_and_decision():
+    report = json.loads((HERE / "brand-results.json").read_bytes())
+    leads = []
+    assert set(report) == {"2025", "2026", "comparison"}
+    for year in ("2025", "2026"):
+        window = report[year]
+        assert set(window["brands"]) == set(RULES)
+        leads.append({b: set() for b in RULES})
+        for b, counts in window["brands"].items():
+            assert counts["mentioned"] >= counts["with_product"] >= counts["narrow"]
+            assert counts["narrow"] == sum(
+                counts[k] for k in ("unnamed", "both", "additional_awards")
+            )
+            assert counts["additional_recipients"] <= counts["additional_awards"]
+            assert counts["in_labels"] >= counts["both"]
+            if counts["additional_awards"]:
+                leads[-1][b].add(("x", ID))
+        chip = window["components"]
+        assert chip["awards"] == chip["mentioned"] + chip["without_mark"] > 0
+    assert report["comparison"]["prediction_met"] is compare(*leads)["prediction_met"]

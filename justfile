@@ -287,3 +287,15 @@ verify-component-model:
 
 verify-robot-parts root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py --kit {{quote(root)}}
+
+# Test the search on synthetic transactions and check the published aggregates.
+verify-brand-rules:
+    uv run --locked --offline python -m pytest -q research/production-graph/test_brands.py
+
+# Compare transaction text with recipient labels in equal six-month windows.
+verify-brand-mentions root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/brand_read.py {{quote(root)}}
+
+# Separate exploratory check on repeated wording, with the same locked ZIPs.
+verify-description-coverage root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/description_coverage.py {{quote(root)}}

@@ -69,7 +69,7 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 
 The 2024 mainland partner share of US HS92 8542 imports was 6.370%. Aggregate trade cannot resolve suppliers.
 
-Two wafer reports share a recipient and prime. Independent papers name that vendor, with no order match. Blindly review dated records against other countries and a name-only baseline. Distinguish suppliers from owners and documented delivery. [Continue here](../research/production-graph/procurement.md)
+Two wafer reports share a prime. The October–March FY2025 and FY2026 search found three Lexmark mentions missed by recipient names, but no selected chip maker or mark in 4,254 component award observations. Blindly check invoices and dated product IDs against a name-only baseline and other countries. Separate resellers, ownership and verified delivery. [Continue here](../research/production-graph/brands.md)
 
 **Test**  Blind review against a name-only baseline. Count unresolved links, resellers, manufacturing sites, ownership and verified defense purchases separately.
 
