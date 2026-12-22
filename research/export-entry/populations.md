@@ -23,7 +23,7 @@ The outcome requires specialization and at least $1 million in exports in years 
 
 For the original one-year crossing without the dollar floor, the sort's gains per 100 were −0.90 overall, +0.02 among ranked economies, +2.48 for $10B and +4.92 for $100B. Only the last two had consistent signs in every period with both ranges above zero. Neither rule had missing outcomes on its selected $100B lists.
 
-These results compare existing forecasts on different populations. They cannot tell us whether training exclusively on larger exporters would improve the model. A direct sort also has a built-in advantage in precision because the model rounds starting positions into bands.
+These results compare existing forecasts on different populations. They cannot tell us whether training exclusively on larger exporters would improve the model. Our [tie-break comparison](precision.md) examines whether a direct sort has a built-in advantage in precision because the model rounds starting positions into bands.
 
 ## Replay
 

@@ -1,6 +1,10 @@
 # Medical goods in the Harvard Atlas
 
-[Partner changes across 2,964 events](partners.md) · [Forecast comparison](forecast.md) · [History and oracle limits](lookback.md) · [Consumer goods test](consumer-results.md) · [Shared distance](transfer.md) · [Ten product leads](leads.md) · [Untrained baseline](threshold.md) · [Sustained exports](persistence.md) · [Exporter size](populations.md)
+**Where to start**
+
+- To investigate alternative suppliers, compare [2,964 partner changes](partners.md), [history and oracle limits](lookback.md) and [a consumer goods test](consumer-results.md).
+- To forecast a new export specialization, compare [industry forecasts](forecast.md) with [sharing the distance adjustment](transfer.md).
+- For a decision with a budget, start with [ten product leads](leads.md) and [an untrained baseline](threshold.md). Requiring [sustained exports](persistence.md) changes the ordering. [Exporter size](populations.md) and [precision](precision.md) explain why the choice of comparison matters.
 
 **Which level of detail should a supply-chain graph use?** US imports under HS92 heading 9021 looked more diversified in 2024 than in 2020 if we grouped artificial joints, hearing aids, pacemakers and five other categories together. At six digits, the average moved the other way. Changing shares of purchases explain the reversal in the detailed average.
 
