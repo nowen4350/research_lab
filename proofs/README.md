@@ -7,11 +7,37 @@ Use this Lake project for results that several studies could apply. It pins [Lea
 With [Elan](https://lean-lang.org/install/) installed, run from the repository root. Initial setup needs network access. Fetch the [compiled cache](https://github.com/leanprover-community/mathlib4/blob/v4.33.1/Cache/README.md) for the imports and their dependencies.
 
 ```sh
-(cd proofs && lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Max Mathlib.Data.Real.Basic Mathlib.Logic.Function.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic)
+(cd proofs && lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Max Mathlib.Data.Real.Basic Mathlib.Logic.Function.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Tactic.NormNum)
 just verify-proofs
 ```
 
-For a warm checkout run only `just verify-proofs`. It builds [ResearchLab](ResearchLab.lean) and runs the [axiom checks](Audit.lean). The separate Python QA suite does not install Lean. Keep .lake local. Change the toolchain, dependency revision and manifest together on a deliberate upgrade.
+For a warm checkout run only `just verify-proofs`. It builds [ResearchLab](ResearchLab.lean) and [Studies](Studies.lean) and runs the [axiom checks](Audit.lean). The separate Python QA suite does not install Lean. Keep .lake local. Change the toolchain, dependency revision and manifest together on a deliberate upgrade.
+
+## Where a proof belongs
+
+Use one Lake project for new work. The [shared library](ResearchLab.lean) defines reusable results. The [applications](Studies.lean) specialize those results for individual studies. Each study keeps its data, interpretation, runnable model and empirical tests in [research](../research/). Existing standalone Std proofs retain their original commands so old releases remain reproducible.
+
+| Layer | Example | What belongs here |
+|---|---|---|
+| General decision theory | [Information](ResearchLab/Information.lean) | Definitions and theorems with explicit hypotheses, independent of any dataset |
+| A reusable extension | [Opportunity cost](ResearchLab/Information/OpportunityCost.lean) | The cost of displacing future work, shared by two applications |
+| Economics | [Incentives](ResearchLab/Incentives.lean) | Preference comparisons and results that use external economics libraries |
+| A study application | [SecondRead](Studies/SecondRead.lean) and [Supply](Studies/Supply.lean) | Domain assumptions, units, parameter choices and a conclusion the study can use |
+| External source | [Economics pins](#economics-source-pins) | Unchanged upstream files, provenance, licenses and checksums |
+
+### Add a result
+
+1. Search for the statement in Lean and Mathlib first. For reusable work, add a focused module under `ResearchLab/<Topic>/` and use a matching namespace. For an application, use `Studies/<Study>.lean` and `namespace Studies.<Study>`. Import the narrowest shared modules. A study may have several independent files. Factor common dependencies into the shared library.
+2. Import each new file directly from the corresponding entry point. Keep both entry points as import lists. Shared modules cannot import studies. Study modules cannot import each other. This lets two studies share a result without acquiring each other's assumptions.
+3. In the study README link the exact declaration, state units and hypotheses, and distinguish derived conclusions from measured inputs. Test the connection to the executable model. Preserve a published statement by giving a materially different theorem a new name. Pin releases to the tested Git commit.
+4. Run `just verify-proofs`. The [audit](Audit.lean) checks direct registration, dependency direction and transitive axioms of compiled declarations from both trees. It allows only `propext`, `Classical.choice` and `Quot.sound`. It fails on empty libraries. [Small fixtures](test-audit.sh) check that an omitted file, a postulate, an unfinished proof, an empty study library and a forbidden import all fail. For a quick edit, run `lake build Studies.Supply` inside `proofs/`.
+
+### One theorem, two questions
+
+In [slot_threshold](ResearchLab/Information/OpportunityCost.lean), using a slot is strictly worthwhile when the immediate reduction in expected loss exceeds the fee plus the increase in optimal future loss. Use the same units throughout. Future losses exclude the immediate action and fee to avoid counting them twice.
+
+- [Second reads](../research/second-read/decisions.md). `Studies.SecondRead.displaced_review` identifies when a locally helpful review fails to improve the whole queue. A tie does not give a strict improvement.
+- [Late shipments](../data/supply-chain/). `Studies.Supply.delay_budget` uses the [planning example](../research/value-of-information/). With no future queue, the extra delay charge must be below 2.10 utility units for the two-check allowance to remain strictly better. Lean takes 3.10 and 1.00 as inputs, scaled by ten. Run `python3 research/value-of-information supply --trace` from the repository root to check those inputs.
 
 ## Reuse a result
 
@@ -29,7 +55,7 @@ Inside this project use `import ResearchLab.Information`. Search by type with [L
 
 ## Evidence and assumptions
 
-1. **Compiled theorem.** Import it, check the exact statement, and prove the application satisfies its hypotheses. Add public results to [the entry point](ResearchLab.lean) and [audit](Audit.lean). The audit checks the six current results against Lean's standard `propext`, `Classical.choice` and `Quot.sound`. It rejects a new postulate or `sorryAx` in their dependencies.
+1. **Compiled theorem.** Import it, check the exact statement, and prove the application satisfies its hypotheses. The audit checks each registered module automatically.
 2. **Published mathematical argument.** Cite the edition, theorem or page, variables and assumptions. If the result has no compatible formalization, pass its statement as an explicit hypothesis to a conditional theorem. Label the conclusion conditional. A citation does not discharge a Lean proof obligation.
 3. **Empirical premise.** Link the data release, calibration and sensitivity check. A theorem can establish what follows from a demand curve without establishing that the curve fits.
 

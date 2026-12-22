@@ -4,6 +4,8 @@
 
 [Protocol](protocol.md) · [Frozen choices](https://github.com/nowen4350/research_lab/commit/60ac85c4a01232efc7c86ea0fc0df43377c286cc) · [Costs and routing](decisions.md) · [Learning when to stop](allocation.md) · [Reader count audit](units.md) · [Prior studies](sources.md) · [Replay](#replay)
 
+[Queue proof](../../proofs/Studies/SecondRead.lean). `Studies.SecondRead.displaced_review` assumes a strictly helpful review in isolation. It compares its net gain with the future loss from spending the slot, in the same units. This is a symbolic result. The observed rereads do not estimate the future loss. Check with `just verify-proofs`.
+
 ## Try it without downloading anything
 
 ```bash

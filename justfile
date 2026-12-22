@@ -168,6 +168,7 @@ worlds:
 verify-proofs:
     cd proofs/vendor && sha256sum --check SHA256SUMS
     cd proofs && lake build && lake env lean Audit.lean
+    bash proofs/test-audit.sh
 
 verify-transfer:
     cd research/procurement-locality && lean Pooling.lean

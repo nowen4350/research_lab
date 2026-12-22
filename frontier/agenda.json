@@ -1834,5 +1834,29 @@
         "body": "In FY2025 family pooling scored 0.207 against 0.241 globally for 364 sparse awards. The paired difference interval included zero."
       }
     ]
+  },
+  {
+    "id": "worlds.slot",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Can we price the last review slot before we know which case comes next?",
+    "reason": "A review can improve the current decision and still cost more than it saves if another case loses the slot.",
+    "next_step": "Build small simulated queues of shipments and second reads. Compare an immediate-gain rule, a rule using estimated future loss and an exact finite-horizon policy. Freeze the costs, arrival distributions, policies and test seeds before evaluating fresh queues.",
+    "test": "At equal capacity, compare paired total loss including skipped cases under stable arrivals and a late surge. Check the exact policy by enumeration. Require a lower loss interval than immediate gain in both domains before trying a real replay. Include ties and a zero-displacement control.",
+    "needs": [],
+    "related": [
+      "logic.spillover",
+      "capacity.decision",
+      "reads.routing"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:proofs/README.md",
+        "body": "The slot threshold separates the fee from the change in optimal future loss. Its use in a new queue still requires estimating that change."
+      }
+    ]
   }
 ]

@@ -15,6 +15,11 @@ Keep the research reproducible from Git. Keep the underlying collections private
 - Preserve [named releases](releases/). For a changed shared dependency or published result, replay the affected prior check from its pinned tree and test the current one. Pin new results to a tested commit and input digests. Add a release for a correction and explain the change. Never rewrite an old release or replace the inputs it needs.
 - Put the replay command and input requirement in the [study index](research/README.md). Run `just docs` after moving pages. It checks local links, headings and the index against published paths. Use `python3 frontier next --goal ID` for work that advances a particular dependency chain.
 
+## Lean proofs
+
+- Follow [the Lean layout](proofs/#where-a-proof-belongs). Use the pinned project in `proofs/` for new work. Put reusable mathematics in `ResearchLab/` and study applications in `Studies/`. Keep published standalone proofs replayable.
+- Import new modules directly from their library entry point. Link each application from the study with its hypotheses, units, theorem name and the check for any numerical inputs. Keep paper-only claims as explicit hypotheses. Run `just verify-proofs` as well as the study replay. Python QA does not run Lean.
+
 ## Record what changed
 
 - State the question, comparison, budget and success criterion. For a held-out test, commit the protocol and a digest of predictions before scoring. Label exploratory work and changes after seeing results.

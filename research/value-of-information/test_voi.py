@@ -74,6 +74,7 @@ def test_supply_optimal_first_question_changes_with_budget():
     assert [best(State(i)) for i in range(3)] == ["wait", "call", "tracking"]
     assert evaluate(p, 2, planner(p, greedy=True)).net == F(26, 10)
     result = evaluate(p, 2, best)
+    assert evaluate(p, 1, best).net == F(1)  # Other endpoint of Studies.Supply.delay_budget
     assert result.net == F(31, 10)
     assert result.cost == F(1, 2) + F(4, 10)
 

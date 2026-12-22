@@ -6,6 +6,8 @@ A patient record is incomplete. A shipment may be late. An invoice and its expor
 
 Compare exact planning, one-step lookahead and tabular Q-learning in three small, synthetic investigations. The examples run offline using only the Python 3.12–3.14 standard library. They contain no patient records. The utilities are invented for the exercise and have no clinical interpretation.
 
+[Shipment proof](../../proofs/Studies/Supply.lean). `Studies.Supply.delay_budget` uses the synthetic net utilities 3.10 and 1.00 from `python3 research/value-of-information supply --trace`. With no later queue and an extra charge only on the two-check policy, a charge of 2.10 utility units gives a tie. Lean works in tenths. Run `just verify-proofs` to verify the threshold.
+
 For a decision based on the missing judgments from a real search, try [which paper to review next](../question-search/review.md). The comparison counts come from the search. The probability models are illustrative.
 
 For a shared resource, [who gets a second opinion?](../second-read/decisions.md) compares planning with known rates to a hindsight bound on real rereads. The cost of a review includes the opportunity another case loses.

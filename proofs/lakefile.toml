@@ -1,6 +1,6 @@
 name = "researchlab"
 version = "0.1.0"
-defaultTargets = ["ResearchLab"]
+defaultTargets = ["ResearchLab", "Studies"]
 
 [[require]]
 name = "mathlib"
@@ -19,3 +19,6 @@ roots = ["Econlib.Preferences.Basic"]
 name = "EconCSLib"
 srcDir = "vendor/EconCSLib"
 roots = ["EconCSLib.GameTheory.StrategicGame.BestResponse", "EconCSLib.GameTheory.StrategicGame.Basic"]
+
+[[lean_lib]]
+name = "Studies"

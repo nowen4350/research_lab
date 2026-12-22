@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (26)
+## Ready to investigate (27)
 
 <a id="search-review"></a>
 
@@ -110,6 +110,18 @@ Randomize source hints and coding assistance within familiarity blocks. Use inde
 **Test**  Report time to verified result, unresolved errors, repeat effort and later maintenance by task. Count timeouts.
 
 `worlds.search` · check · about 60 min for the next step · Needs [worlds.queues](#worlds-queues) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-slot"></a>
+
+### Can we price the last review slot before we know which case comes next?
+
+A review can improve the current decision and still cost more than it saves if another case loses the slot.
+
+Build small simulated queues of shipments and second reads. Compare an immediate-gain rule, a rule using estimated future loss and an exact finite-horizon policy. Freeze the costs, arrival distributions, policies and test seeds before evaluating fresh queues.
+
+**Test**  At equal capacity, compare paired total loss including skipped cases under stable arrivals and a late surge. Check the exact policy by enumeration. Require a lower loss interval than immediate gain in both domains before trying a real replay. Include ties and a zero-displacement control.
+
+`worlds.slot` · check · about 60 min for the next step · [proofs/README.md](../proofs/README.md)
 
 <a id="worlds-transfer"></a>
 
