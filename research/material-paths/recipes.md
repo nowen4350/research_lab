@@ -50,3 +50,26 @@ sha256sum pipe.json upstream.json
 | upstream.json | 00.01.019 | 81af63ff8520e8b729c20fdb8a2563d86be34b5bfb32fdcae9a8c27cbeac3912 |
 
 Discovery on the local PubMed and arXiv abstract index with `python -m papers search '"bill of materials" "life cycle"' --scope abstract --limit 3` found eight hits including [PMID 34017158](https://pubmed.ncbi.nlm.nih.gov/34017158/). The numeric evidence comes directly from the two USLCI records.
+
+## How much of a graph can we actually build?
+
+[Product pairs](product_edges.sql) connect positive product inputs to positive reference products within a unit process, excluding avoided flows. Across 1,320 processes this gives 4,973 distinct input–process–output triples including 34 with identical input and output IDs. Dropping the process dimension leaves **4,125 directed product pairs** from 1,001 inputs to 786 outputs. Purchased energy or transport can support production without entering the physical product.
+
+[Process pairs](process_edges.sql) instead connect a compatible producer to a consuming process. Under the same unit-group rule as above, 16,361 candidate links reduce to 13,240 directed pairs spanning 487 product flows. Restricting to compatible providers named by the inventory leaves 3,786 links, 3,552 pairs and 485 product flows. These refer to modeled processes. Several processes can describe similar operations.
+
+### What does Boeing do and where?
+
+The [2025 patent partition](../../data/collections/patents-v1.json) has 176 rows with Boeing in the applicant field. Zero USLCI process names or descriptions contain Boeing. Patents are leads for technical vocabulary. They do not establish a production site.
+
+The first [company claims](site-claims.json) preserve geographic scope. [Boeing South Carolina](https://www.boeing.com/company/global-presence/united-states/south-carolina) describes the 787 composite sequence from storage through automated fiber placement, autoclave curing and fuselage assembly. The [North Charleston description](https://jobs.boeing.com/en/manufacturing-jobs-north-charleston) places major section assembly, final assembly and delivery there. Keep broader steps at regional scope. The sequences omit intermediate operations and imply no specific supplier, quantity, exclusive capability or match to a USLCI process.
+
+Replay on the PN51 from the repository root.
+
+```sh
+for query in product_edges process_edges; do
+  just collections sql --root .local/source-cache --collection uslci-v1 < "research/material-paths/$query.sql"
+done
+just collections sql --root .local/source-cache --collection uslci-v1 --attach ip=patents-v1 -c "
+SELECT (SELECT count(*) FROM base.processes WHERE name ILIKE '%boeing%' OR description ILIKE '%boeing%') AS processes,
+       (SELECT count(*) FROM ip.patents WHERE applicant ILIKE '%boeing%') AS applicants"
+```

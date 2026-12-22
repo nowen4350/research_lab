@@ -4,7 +4,7 @@ Keep the research reproducible from Git. Keep the underlying collections private
 
 ## Pick up an investigation
 
-- Run research jobs, simulations, replays and QA on the PN51 (`fedora@data-server`). Keep `wow-server` available for coordination and lightweight edits. Use an isolated working directory on the compute host and reuse read-only data there.
+- Run research jobs, simulations, replays and QA on the PN51 (`fedora@data-server`). Keep `wow-server` available for coordination and lightweight edits. Use `/srv/data/research-lab/repo` on the compute host with `.local/source-cache` linked to the read-only source cache. Fetch changes into a separate branch and preserve outstanding work.
 
 - Run `git status -sb`. Preserve unrelated work. Check [open questions](frontier/questions.md) and `python3 frontier show ID` before repeating a study. Run `python3 frontier init` when setting up or bringing in new public entries.
 - Search the [local paper library](papers/) first. Record the snapshot, identifiers, query, filters and missing coverage. Verify important claims against sources. Use live searches for verification, gaps and explicit requests.

@@ -1,0 +1,230 @@
+{
+  "addresses": [
+    {
+      "stratum": "absent",
+      "method": "address_required",
+      "profiles": 19448,
+      "ambiguous": 174,
+      "correct": 0,
+      "wrong": 52,
+      "abstain": 19396
+    },
+    {
+      "stratum": "absent",
+      "method": "name",
+      "profiles": 19448,
+      "ambiguous": 174,
+      "correct": 0,
+      "wrong": 157,
+      "abstain": 19291
+    },
+    {
+      "stratum": "absent",
+      "method": "strict",
+      "profiles": 19448,
+      "ambiguous": 174,
+      "correct": 0,
+      "wrong": 23,
+      "abstain": 19425
+    },
+    {
+      "stratum": "absent",
+      "method": "tiebreak",
+      "profiles": 19448,
+      "ambiguous": 174,
+      "correct": 0,
+      "wrong": 185,
+      "abstain": 19263
+    },
+    {
+      "stratum": "different_or_missing",
+      "method": "address_required",
+      "profiles": 177,
+      "ambiguous": 32,
+      "correct": 105,
+      "wrong": 4,
+      "abstain": 68
+    },
+    {
+      "stratum": "different_or_missing",
+      "method": "name",
+      "profiles": 177,
+      "ambiguous": 32,
+      "correct": 127,
+      "wrong": 2,
+      "abstain": 48
+    },
+    {
+      "stratum": "different_or_missing",
+      "method": "strict",
+      "profiles": 177,
+      "ambiguous": 32,
+      "correct": 0,
+      "wrong": 2,
+      "abstain": 175
+    },
+    {
+      "stratum": "different_or_missing",
+      "method": "tiebreak",
+      "profiles": 177,
+      "ambiguous": 32,
+      "correct": 146,
+      "wrong": 6,
+      "abstain": 25
+    },
+    {
+      "stratum": "same_address",
+      "method": "address_required",
+      "profiles": 656,
+      "ambiguous": 216,
+      "correct": 598,
+      "wrong": 0,
+      "abstain": 58
+    },
+    {
+      "stratum": "same_address",
+      "method": "name",
+      "profiles": 656,
+      "ambiguous": 216,
+      "correct": 405,
+      "wrong": 4,
+      "abstain": 247
+    },
+    {
+      "stratum": "same_address",
+      "method": "strict",
+      "profiles": 656,
+      "ambiguous": 216,
+      "correct": 532,
+      "wrong": 0,
+      "abstain": 124
+    },
+    {
+      "stratum": "same_address",
+      "method": "tiebreak",
+      "profiles": 656,
+      "ambiguous": 216,
+      "correct": 598,
+      "wrong": 4,
+      "abstain": 54
+    }
+  ],
+  "edges": [
+    {
+      "kind": "IS_DIRECTLY_CONSOLIDATED_BY",
+      "links": 90558
+    },
+    {
+      "kind": "IS_ULTIMATELY_CONSOLIDATED_BY",
+      "links": 95025
+    },
+    {
+      "kind": "prime_parent",
+      "links": 7968
+    },
+    {
+      "kind": "reported_cage",
+      "links": 47497
+    },
+    {
+      "kind": "reports_lei",
+      "links": 749
+    },
+    {
+      "kind": "sub_parent",
+      "links": 4475
+    },
+    {
+      "kind": "subaward",
+      "links": 41954
+    }
+  ],
+  "reports": [
+    {
+      "total": 146094,
+      "excluded": 0,
+      "self_reports": 34,
+      "cn": 6
+    }
+  ],
+  "names": [
+    {
+      "keys": 56995,
+      "shared": 1518,
+      "largest": 71
+    }
+  ],
+  "matching": [
+    {
+      "source": "sec",
+      "method": "exact",
+      "probes": 768,
+      "unmatched": 269,
+      "ambiguous": 11,
+      "unique_match": 488,
+      "agrees": 472,
+      "differs": 16
+    },
+    {
+      "source": "sec",
+      "method": "normalized",
+      "probes": 768,
+      "unmatched": 233,
+      "ambiguous": 11,
+      "unique_match": 524,
+      "agrees": 507,
+      "differs": 17
+    },
+    {
+      "source": "uei",
+      "method": "exact",
+      "probes": 59731,
+      "unmatched": 55832,
+      "ambiguous": 84,
+      "unique_match": 3815,
+      "agrees": null,
+      "differs": null
+    },
+    {
+      "source": "uei",
+      "method": "normalized",
+      "probes": 59731,
+      "unmatched": 54238,
+      "ambiguous": 141,
+      "unique_match": 5352,
+      "agrees": null,
+      "differs": null
+    }
+  ],
+  "baseline": [
+    {
+      "primes": 1494,
+      "suppliers": 20330,
+      "self_pairs": 7,
+      "single_external": 323,
+      "isolating_suppliers": 313
+    }
+  ],
+  "removal": [
+    {
+      "rule": "any_cn",
+      "removed_ids": 5,
+      "before_edges": 41954,
+      "lost_edges": 5,
+      "remaining": 41949,
+      "removed_primes": 0,
+      "affected_primes": 2,
+      "isolated_primes": 0
+    },
+    {
+      "rule": "all_cn",
+      "removed_ids": 5,
+      "before_edges": 41954,
+      "lost_edges": 5,
+      "remaining": 41949,
+      "removed_primes": 0,
+      "affected_primes": 2,
+      "isolated_primes": 0
+    }
+  ]
+}
