@@ -4,7 +4,7 @@
 
 [Exploratory protocol](transfer-protocol.md) · [Code](transfer_distance.py) · [Results](transfer.json) · [Earlier comparison](forecast.md)
 
-The target is reaching a revealed comparative advantage of at least one five years later, starting below one. A higher value of this indicator means a larger share of a country's exports than that product's share in world exports. The forecast uses the Atlas measure of how far the product lies from the country's existing capabilities. Distance here is unrelated to shipping miles.
+The target is reaching a revealed comparative advantage of at least one five years later, starting below one. A higher value of this indicator means a larger share of a country's exports than that product's share in world exports. The forecast uses the [Atlas measure](https://atlas.hks.harvard.edu/glossary/) of how far the product lies from the country's existing capabilities. Distance here is unrelated to shipping miles.
 
 We used the same historical cohorts after seeing the earlier scores. For each test country we subtracted its earlier counts at **every** level. The model retains the country’s baseline characteristics, and published world aggregates can include that country. The shared model takes the industry probability and adds half the change that distance makes in a model without industry, clipping at zero and one. This lets a small industry use information from other industries. The previous split estimates separate changes for each industry.
 
