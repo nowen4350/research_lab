@@ -1,5 +1,5 @@
 import pytest
-from allocation import Record, choose, estimates, folds, summarize
+from reader_queue import Record, choose, estimates, folds, summarize
 
 
 def record(reader, film, miss=0, extra=0):

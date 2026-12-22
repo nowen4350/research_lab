@@ -2,7 +2,7 @@ import random
 
 import duckdb
 import pytest
-from forecast import evaluate, prepare, summarize, weights
+from atlas_forecast import evaluate, prepare, summarize, weights
 
 
 def test_no_lookahead_and_pseudocounts():

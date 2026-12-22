@@ -31,6 +31,6 @@ Relearning the order at equal error prices cost seven more misses while avoiding
 With the [cached Collab-CXR input](README.md#replay), run from the repository root. The [aggregate results](allocation.json) include all nine price combinations. The resampling comparison is restricted to the primary setting. Input attribution and terms are in the parent study.
 
 ```sh
-python research/second-read/allocation.py | diff - research/second-read/allocation.json
+python research/second-read/reader_queue.py | diff - research/second-read/allocation.json
 python -m pytest -q research/second-read/test_allocation.py
 ```

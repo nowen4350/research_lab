@@ -33,7 +33,7 @@ Two blank reader packets are ready for the first nine judgments. Collect both se
 
 Reranking the same 100 papers cannot recover a known hit in 13 of the first 60 cases or eight of the next 30. More candidates also cost time and may repeat the same evidence.
 
-Specify a fresh test split by study and time. Compare 100 summary matches with a fixed mixture of 80 summary matches and 20 from references or shared subject headings. Decide how to handle duplicates and empty slots.
+On 31 structured topics a shared ordering admitted one new citation into five and covered no extra topics. Test free-text summaries with a trial-disjoint split. Blind a sample of incoming and displaced papers to address missing judgments. [Continue here](../research/search-expansion/README.md)
 
 **Test**  Freeze a five-read budget, candidate rules and a common final ordering. Report known matches in 100 and five, judgments missing, cohort reuse and elapsed time. Compare with 100 summary matches at equal cost.
 
