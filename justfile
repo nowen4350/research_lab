@@ -250,3 +250,8 @@ verify-capabilities root=".local/source-cache":
 verify-footprint root=".local":
     PYTHONPATH=. uv run --locked --offline python research/material-paths/history.py {{quote(root)}} --check
     PYTHONPATH=. uv run --locked --offline python research/company-evidence/places.py {{quote(root)}}/source-cache --check
+
+# Use cached environmental lists plus the existing procurement and legal entity databases.
+verify-registries root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/company-evidence/registry_study.py {{quote(root)}} --check
+    PYTHONPATH=. uv run --locked --offline python research/company-evidence/votes.py {{quote(root)}}/source-cache --check

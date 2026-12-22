@@ -1881,5 +1881,28 @@
         "body": "A filing can propose a topic to investigate. Separate site descriptions support a process claim."
       }
     ]
+  },
+  {
+    "id": "agents.independence",
+    "track": "agents",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Does an independent evidence source prevent more false company links than another reviewer?",
+    "reason": "On the same procurement fields, two or more rules were wrong together 44 times among 939 profiles with any vote.",
+    "next_step": "Freeze cases by corporate family, prompts and stopping budgets. Randomize shared context, fresh context and a separate registry source. Mask the reference identifiers.",
+    "test": "Measure joint errors, accepted false links, coverage and cost on untouched families. Require fewer wrong links at matched coverage and budget. Keep repeated instruction edits outside the test set.",
+    "needs": [],
+    "related": [
+      "agents.cost",
+      "capacity.portfolios"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/company-evidence/votes.md",
+        "body": "Agreement can survive a shared error. A deterministic baseline sets the comparison."
+      }
+    ]
   }
 ]

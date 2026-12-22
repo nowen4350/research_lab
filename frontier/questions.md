@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (25)
+## Ready to investigate (26)
 
 <a id="search-review"></a>
 
@@ -182,6 +182,18 @@ A masked packet covers all 488 unresolved cases with unequal weights and 240 obs
 **Test**  Use reported overlap to audit mapping and valuation. Retain unresolved cases and recompute paired bounds. Only declare a stable ordering if the bounds exclude zero. Never infer a producer or origin from a trade flow alone.
 
 `supply.persistence` · check · about 45 min for the next step · [research/export-entry/persistence.md](../research/export-entry/persistence.md)
+
+<a id="agents-independence"></a>
+
+### Does an independent evidence source prevent more false company links than another reviewer?
+
+On the same procurement fields, two or more rules were wrong together 44 times among 939 profiles with any vote.
+
+Freeze cases by corporate family, prompts and stopping budgets. Randomize shared context, fresh context and a separate registry source. Mask the reference identifiers.
+
+**Test**  Measure joint errors, accepted false links, coverage and cost on untouched families. Require fewer wrong links at matched coverage and budget. Keep repeated instruction edits outside the test set.
+
+`agents.independence` · check · about 60 min for the next step · [research/company-evidence/votes.md](../research/company-evidence/votes.md)
 
 <a id="capacity-care"></a>
 
