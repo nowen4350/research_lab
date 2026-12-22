@@ -23,7 +23,7 @@ Per 100 slots the shared advantage was +0.305, +0.162, −0.355 and +0.380 in th
 - Keeping rankings fixed and resampling countries 5,000 times gave a central 95% range of −0.225 to +0.458 for confirmed hits. Requiring $1 million gave −0.116 to +0.457.
 - Counting unknowns as zero gives +0.122. Completing each missing outcome the same way in both lists yields sharp limits of −0.297 to +0.945. Unknowns in slots both rules selected with equal probability cannot change the difference.
 
-The much larger gap between uniform and industry survives even the least favorable missing labels. A next test could isolate how much of this comes from simply selecting products closest to one at baseline. There is no intervention here and no estimate of what a human would uncover by reading a lead.
+The much larger gap between uniform and industry survives even the least favorable missing labels. [Sorting by the baseline alone](threshold.md) recovered most of that difference. There is no intervention here and no estimate of what a human would uncover by reading a lead.
 
 ## Replay
 
