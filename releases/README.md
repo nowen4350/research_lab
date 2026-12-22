@@ -4,6 +4,7 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay footprint-v1 footprint .local` | [Historical patents and address roles](footprint-v1.json) using [earlier patent shards](../research/material-paths/history.md#replay) and [cached archives](../research/company-evidence/places.md#replay) under the same private root. |
 | `just replay capabilities-v1 capabilities .local/source-cache` | [Company capabilities](capabilities-v1.json) using [patents-v1 and sourced operations](../research/material-paths/capabilities.md#replay). |
 | `just replay company-network-v1 company-network .local/source-cache` | [Company network](company-network-v1.json) using the [three databases and subaward ZIP](../research/company-evidence/network.md#replay). Compares address ranking, identifier links and both removal scenarios. |
 | `just replay frontiers-v1 frontiers` | [Five studies](frontiers-v1.json) with locked Python packages cached. Recomputes synthetic queue scores and runs 24 checks. The [study index](../research/) links the separate archive replays and Lean checks. |
