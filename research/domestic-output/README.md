@@ -1,0 +1,88 @@
+# Which goods might the US no longer manufacture?
+
+**Trade data can shortlist candidates. It cannot show that production stopped.** Fourteen products changed from balanced or net-export trade in 1995–97 to at least 90% imports in 2022–24. For one of them, magnesium metal, a separate USGS series reports zero primary production since 2023. Recycled output continues. For the other thirteen, this study cannot say whether domestic production survives.
+
+This is an exploratory pilot. Thresholds were chosen after looking at counts, and there is no held-out test. Every number is in [result.json](result.json).
+
+## Products whose trade reversed
+
+[The screen](trade.sql) uses Harvard Atlas HS92 v18 at six digits, chapters 28–96. These cover most manufactured goods and leave out food, fuels and ores. The measure is imports divided by imports plus exports. A reversal needs a share of at most 50% in each of 1995, 1996 and 1997, at least 90% in each of 2022, 2023 and 2024, and average recent imports of $100 million in current dollars.
+
+Of 4,162 product codes, 4,121 have all six years. The other 41 are excluded from the screen. Products above 90% carried 10.4% of import value in the early window and 17.1% in the recent one. Another 96 products were at or above 90% in all six years, so any loss of production could predate the data.
+
+| HS92 | Product | 1995–97 | 2022–24 | Recent imports, $M a year |
+| --- | --- | ---: | ---: | ---: |
+| 841810 | Combined refrigerator-freezers | 12.0% | 97.2% | 6,524 |
+| 284420 | Enriched uranium and plutonium | 31.8% | 98.2% | 3,477 |
+| 871190 | Motorcycles outside the piston-engine codes | 4.2% | 93.4% | 1,941 |
+| 691010 | Porcelain bathroom and kitchen fixtures | 40.1% | 94.8% | 1,186 |
+| 284110 | Metallic aluminates | 33.5% | 98.1% | 1,125 |
+| 850422 | Liquid dielectric transformers, 650–10,000 kVA | 43.7% | 93.0% | 1,024 |
+| 890520 | Floating or submersible drilling platforms | 24.0% | 97.9% | 1,022 |
+| 291736 | Terephthalic acid and salts | 4.6% | 98.7% | 698 |
+| 681019 | Cement and concrete tiles | 42.4% | 93.6% | 649 |
+| 761410 | Uninsulated aluminum cable, steel core | 38.4% | 96.3% | 315 |
+| 630110 | Electric blankets | 23.2% | 99.0% | 243 |
+| 810411 | Unwrought magnesium, over 99.8% | 31.4% | 96.0% | 223 |
+| 700991 | Unframed glass mirrors | 45.2% | 92.1% | 215 |
+| 570232 | Woven pile carpets, synthetic, not made up | 47.1% | 93.5% | 107 |
+
+The list depends on the rules. Using window averages instead of every year gives 33 products. Across recent cutoffs of 80%, 90% and 95% and import floors of $10 million, $100 million and $1 billion, the count runs from 4 to 94.
+
+## Does heavy importing mean no output?
+
+No, at the level BEA publishes. The detailed supply and use tables cover 231 manufactured commodities in 2007, 2012 and 2017. All 231 had positive domestic output in all three years. In 2017, 14 had imports of at least 90% of two-way trade. All 14 still had output, with a median of $6.9 billion.
+
+Imports as a share of supply, meaning domestic output plus imports, is a better measure of reliance. It passed 50% in 14 commodities in 2007, 16 in 2012 and 24 in 2017. Nine commodities lack an import value in 2017 and stay unknown. The highest shares were:
+
+| BEA commodity | Output 2007, $M | Output 2017, $M | Import share 2007 | Import share 2017 |
+| --- | ---: | ---: | ---: | ---: |
+| Audio and video equipment | 14,143 | 3,097 | 77.4% | 90.3% |
+| Dolls, toys and games | 3,078 | 2,207 | 85.2% | 89.8% |
+| Leather and allied products | 8,499 | 4,963 | 78.0% | 88.7% |
+| Apparel | 20,223 | 11,586 | 80.1% | 88.0% |
+| Electronic computers | 40,729 | 8,156 | 44.6% | 87.6% |
+
+These are current dollars, so price and classification changes affect the trend. Each category pools many goods. A television or a laptop could have no US producer while its category still shows billions in output.
+
+We assigned each of the 14 reversed products to its closest BEA parent by judgment. There is no HS to NAICS concordance in the lab. All parents had output in 2017, from $3.3 billion to $117.6 billion, which neither confirms nor rules out production of the specific product.
+
+## Where a source reports zero production
+
+[USGS](minerals.sql) publishes physical output by production stage, so it can report zero directly. Of 132 US production series for 2021–25, 15 were zero in all five years:
+
+- **Refinery, primary or unspecified stage:** bismuth, gallium, germanium, indium, lead, strontium, thallium, vanadium from primary ore.
+- **Mine:** chromium, natural graphite, manganese, niobium, tantalum, tungsten.
+- **Diamond:** one industrial stones series. Another manufactured diamond series is positive.
+
+Two more changed from withheld to zero:
+
+- **Primary magnesium metal** was withheld in 2021–22 and zero in 2023–25. Secondary output from scrap was 110,000 tonnes in 2025.
+- **Titanium sponge** was withheld in 2021–24 and zero in 2025. Titanium dioxide pigment output was 1,000,000 tonnes in 2025.
+
+In the latest year 94 series were positive, 17 zero, 16 withheld and five unknown. Zero applies only to the named stage. Zero refinery output of lead does not mean the US makes no recycled lead. USGS marks many 2025 values as estimates. The file does not define its dash, which we read as zero following the USGS table convention. That reading was not rechecked online.
+
+## What stays unknown
+
+- Exports can include re-exports, so an export does not prove US production. Imports say nothing about products made and sold at home.
+- Atlas reconciles reports from both trading partners and converts later classifications to HS92. A reversal can come from a changed code. Metallic aluminates (284110) are the clearest warning: imports jumped from $3.8 million in 2006 to $31.5 million in 2007, then from $74 million in 2017 to $288 million in 2018 and $1,018 million in 2022. Other chemicals may have been mapped into this code. Motorcycles (871190) may now include electric models that barely existed in 1995. We have not tested either explanation.
+- BEA stops at 2017 here. Output uses basic prices, while exports can include margins. The import share of supply avoids exports for that reason.
+- The magnesium link compares a customs product with a production stage by name. USGS withheld the 2021–22 values, so we cannot date the last output.
+
+**Next check:** take the 14 products to a product-level source of domestic shipments, or a dated producer list, for the same years. One confirmed domestic producer rejects "no longer made". A missing record leaves the question open.
+
+## Replay
+
+Run from the repository root. The tests use invented records and need no private files.
+
+```sh
+uv run --locked python -m pytest -q research/domestic-output
+```
+
+The full check takes a few seconds. It needs the cached `atlas-v1` and `minerals-v1` databases and the BEA archive from [production-v1](../../data/collections/production-v1.json). Pass another cache directory as the first argument.
+
+```sh
+uv run --locked python research/domestic-output/domestic_output.py .local/collections --check
+```
+
+Omit `--check` to print the result. Release identities and the BEA archive digest are pinned in [the script](domestic_output.py). Databases attach read-only. All study tables are temporary views in memory, and nothing is written.

@@ -1,0 +1,561 @@
+{
+  "inputs": {
+    "atlas-v1": "9ff61c0987b1063221dfc078e8657d929b3e708ce848af511c5ac21ce12c0f98",
+    "minerals-v1": "965d8a646f384255c3956557b7a46f0c7266c3cb08baf6f873bb6a7b7c8f96ea",
+    "production-v1": "c7107a05389c3118f24a3f51b49aa8a4234cb65f1a17702074f0e03d1125ede6"
+  },
+  "trade": {
+    "products": 4162,
+    "complete": 4121,
+    "average_reversals": 33,
+    "high_in_all_six_years": 96,
+    "early_high_import_share": 0.1038,
+    "late_high_import_share": 0.1708,
+    "reversals": [
+      {
+        "code": "841810",
+        "name": "Refrigerator with freezer, two-door",
+        "early": 0.12,
+        "late": 0.972,
+        "imports_m": 6524.0
+      },
+      {
+        "code": "284420",
+        "name": "Uranium (enriched), plutonium",
+        "early": 0.318,
+        "late": 0.982,
+        "imports_m": 3477.0
+      },
+      {
+        "code": "871190",
+        "name": "Motorcycle, non-spark ignition engine",
+        "early": 0.042,
+        "late": 0.934,
+        "imports_m": 1941.0
+      },
+      {
+        "code": "691010",
+        "name": "Porcelain bathroom, kitchen fixtures",
+        "early": 0.401,
+        "late": 0.948,
+        "imports_m": 1186.0
+      },
+      {
+        "code": "284110",
+        "name": "Metallic aluminates",
+        "early": 0.335,
+        "late": 0.981,
+        "imports_m": 1125.0
+      },
+      {
+        "code": "850422",
+        "name": "Liquid dielectric transformers 650-10,000KVA",
+        "early": 0.437,
+        "late": 0.93,
+        "imports_m": 1024.0
+      },
+      {
+        "code": "890520",
+        "name": "Floating, submersible drilling platform",
+        "early": 0.24,
+        "late": 0.979,
+        "imports_m": 1022.0
+      },
+      {
+        "code": "291736",
+        "name": "Terephthalic acid, salts",
+        "early": 0.046,
+        "late": 0.987,
+        "imports_m": 698.0
+      },
+      {
+        "code": "681019",
+        "name": "Tiles of cement, concrete",
+        "early": 0.424,
+        "late": 0.936,
+        "imports_m": 649.0
+      },
+      {
+        "code": "761410",
+        "name": "Aluminum wires, uninsulated",
+        "early": 0.384,
+        "late": 0.963,
+        "imports_m": 315.0
+      },
+      {
+        "code": "630110",
+        "name": "Electric blankets, of textile material",
+        "early": 0.232,
+        "late": 0.99,
+        "imports_m": 243.0
+      },
+      {
+        "code": "810411",
+        "name": "Magnesium, unwrought, >99.8%",
+        "early": 0.314,
+        "late": 0.96,
+        "imports_m": 223.0
+      },
+      {
+        "code": "700991",
+        "name": "Glass mirrors, unframed",
+        "early": 0.452,
+        "late": 0.921,
+        "imports_m": 215.0
+      },
+      {
+        "code": "570232",
+        "name": "Carpets, manmade yarn, woven pile, not madeup",
+        "early": 0.471,
+        "late": 0.935,
+        "imports_m": 107.0
+      }
+    ],
+    "thresholds": [
+      {
+        "cut": 0.8,
+        "floor_m": 10,
+        "reversals": 94
+      },
+      {
+        "cut": 0.8,
+        "floor_m": 100,
+        "reversals": 50
+      },
+      {
+        "cut": 0.8,
+        "floor_m": 1000,
+        "reversals": 16
+      },
+      {
+        "cut": 0.9,
+        "floor_m": 10,
+        "reversals": 29
+      },
+      {
+        "cut": 0.9,
+        "floor_m": 100,
+        "reversals": 14
+      },
+      {
+        "cut": 0.9,
+        "floor_m": 1000,
+        "reversals": 7
+      },
+      {
+        "cut": 0.95,
+        "floor_m": 10,
+        "reversals": 13
+      },
+      {
+        "cut": 0.95,
+        "floor_m": 100,
+        "reversals": 7
+      },
+      {
+        "cut": 0.95,
+        "floor_m": 1000,
+        "reversals": 4
+      }
+    ]
+  },
+  "output": {
+    "commodities": 231,
+    "output": {
+      "2007": {
+        "positive": 231,
+        "zero": 0,
+        "blank": 0,
+        "imports_majority_of_supply": 14
+      },
+      "2012": {
+        "positive": 231,
+        "zero": 0,
+        "blank": 0,
+        "imports_majority_of_supply": 16
+      },
+      "2017": {
+        "positive": 231,
+        "zero": 0,
+        "blank": 0,
+        "imports_majority_of_supply": 24
+      }
+    },
+    "supply_unknown_2017": 9,
+    "use_unknown_2017": 11,
+    "import_heavy_trade_2017": {
+      "commodities": 14,
+      "positive_output": 14,
+      "median_output_m": 6889.5,
+      "median_supply_share": 0.562
+    },
+    "highest_supply_shares": [
+      {
+        "code": "334300",
+        "name": "Audio and video equipment manufacturing",
+        "output_m": [
+          14143,
+          3012,
+          3097
+        ],
+        "import_supply_share": [
+          0.774,
+          0.928,
+          0.903
+        ]
+      },
+      {
+        "code": "339930",
+        "name": "Doll, toy, and game manufacturing",
+        "output_m": [
+          3078,
+          1820,
+          2207
+        ],
+        "import_supply_share": [
+          0.852,
+          0.9,
+          0.898
+        ]
+      },
+      {
+        "code": "316000",
+        "name": "Leather and allied product manufacturing",
+        "output_m": [
+          8499,
+          6922,
+          4963
+        ],
+        "import_supply_share": [
+          0.78,
+          0.84,
+          0.887
+        ]
+      },
+      {
+        "code": "315000",
+        "name": "Apparel manufacturing",
+        "output_m": [
+          20223,
+          12884,
+          11586
+        ],
+        "import_supply_share": [
+          0.801,
+          0.865,
+          0.88
+        ]
+      },
+      {
+        "code": "334111",
+        "name": "Electronic computer manufacturing",
+        "output_m": [
+          40729,
+          8280,
+          8156
+        ],
+        "import_supply_share": [
+          0.446,
+          0.873,
+          0.876
+        ]
+      },
+      {
+        "code": "334118",
+        "name": "Computer terminals and other computer peripheral equipment manufacturing",
+        "output_m": [
+          14013,
+          11497,
+          8074
+        ],
+        "import_supply_share": [
+          0.759,
+          0.739,
+          0.823
+        ]
+      },
+      {
+        "code": "334220",
+        "name": "Broadcast and wireless communications equipment",
+        "output_m": [
+          38236,
+          28600,
+          25918
+        ],
+        "import_supply_share": [
+          0.551,
+          0.696,
+          0.788
+        ]
+      },
+      {
+        "code": "335210",
+        "name": "Small electrical appliance manufacturing",
+        "output_m": [
+          3240,
+          3219,
+          3311
+        ],
+        "import_supply_share": [
+          0.729,
+          0.755,
+          0.78
+        ]
+      },
+      {
+        "code": "337122",
+        "name": "Nonupholstered wood household furniture manufacturing",
+        "output_m": [
+          6938,
+          4127,
+          3829
+        ],
+        "import_supply_share": [
+          0.621,
+          0.695,
+          0.76
+        ]
+      },
+      {
+        "code": "314120",
+        "name": "Curtain and linen mills",
+        "output_m": [
+          4338,
+          3754,
+          3938
+        ],
+        "import_supply_share": [
+          0.691,
+          0.733,
+          0.76
+        ]
+      }
+    ]
+  },
+  "parents": [
+    {
+      "product": "841810",
+      "parent": "335220",
+      "name": "Major household appliance manufacturing",
+      "parent_output_2017_m": 20478,
+      "parent_import_supply_share_2017": 0.451
+    },
+    {
+      "product": "284420",
+      "parent": "325180",
+      "name": "Other basic inorganic chemical manufacturing",
+      "parent_output_2017_m": 33613,
+      "parent_import_supply_share_2017": 0.207
+    },
+    {
+      "product": "871190",
+      "parent": "336991",
+      "name": "Motorcycle, bicycle, and parts manufacturing",
+      "parent_output_2017_m": 7230,
+      "parent_import_supply_share_2017": 0.395
+    },
+    {
+      "product": "691010",
+      "parent": "327100",
+      "name": "Clay product and refractory manufacturing",
+      "parent_output_2017_m": 8352,
+      "parent_import_supply_share_2017": 0.455
+    },
+    {
+      "product": "284110",
+      "parent": "325180",
+      "name": "Other basic inorganic chemical manufacturing",
+      "parent_output_2017_m": 33613,
+      "parent_import_supply_share_2017": 0.207
+    },
+    {
+      "product": "850422",
+      "parent": "335311",
+      "name": "Power, distribution, and specialty transformer manufacturing",
+      "parent_output_2017_m": 5205,
+      "parent_import_supply_share_2017": 0.305
+    },
+    {
+      "product": "890520",
+      "parent": "336611",
+      "name": "Ship building and repairing",
+      "parent_output_2017_m": 24878,
+      "parent_import_supply_share_2017": 0.02
+    },
+    {
+      "product": "291736",
+      "parent": "325190",
+      "name": "Other basic organic chemical manufacturing",
+      "parent_output_2017_m": 117605,
+      "parent_import_supply_share_2017": 0.209
+    },
+    {
+      "product": "681019",
+      "parent": "327330",
+      "name": "Concrete pipe, brick, and block manufacturing",
+      "parent_output_2017_m": 6104,
+      "parent_import_supply_share_2017": 0.007
+    },
+    {
+      "product": "761410",
+      "parent": "33131B",
+      "name": "Aluminum product manufacturing from purchased aluminum",
+      "parent_output_2017_m": 25546,
+      "parent_import_supply_share_2017": 0.188
+    },
+    {
+      "product": "630110",
+      "parent": "335210",
+      "name": "Small electrical appliance manufacturing",
+      "parent_output_2017_m": 3311,
+      "parent_import_supply_share_2017": 0.78
+    },
+    {
+      "product": "810411",
+      "parent": "331410",
+      "name": "Nonferrous metal (except aluminum) smelting and refining",
+      "parent_output_2017_m": 15472,
+      "parent_import_supply_share_2017": 0.551
+    },
+    {
+      "product": "700991",
+      "parent": "327200",
+      "name": "Glass and glass product manufacturing",
+      "parent_output_2017_m": 26227,
+      "parent_import_supply_share_2017": 0.226
+    },
+    {
+      "product": "570232",
+      "parent": "314110",
+      "name": "Carpet and rug mills",
+      "parent_output_2017_m": 9612,
+      "parent_import_supply_share_2017": 0.226
+    }
+  ],
+  "minerals": {
+    "series": 132,
+    "chapters": 76,
+    "five_years": 132,
+    "zero_all_years": 15,
+    "zero_latest": 17,
+    "positive_latest": 94,
+    "withheld_latest": 16,
+    "unknown_latest": 5,
+    "series_with_zero": [
+      {
+        "chapter": "ANTIMONY",
+        "commodity": "Antimony",
+        "detail": "Production, Smelter: Primary",
+        "states": "zero, positive, positive, positive, positive"
+      },
+      {
+        "chapter": "ANTIMONY",
+        "commodity": "Antimony",
+        "detail": "Production: Mine (recoverable antimony)",
+        "states": "zero, zero, zero, zero, withheld"
+      },
+      {
+        "chapter": "BISMUTH",
+        "commodity": "Bismuth",
+        "detail": "Production: Refinery",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "CHROMIUM",
+        "commodity": "Chromium",
+        "detail": "Production: Mine",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "DIAMOND (INDUSTRIAL)",
+        "commodity": "Diamond (Stones, natural and synthetic)",
+        "detail": "Production: Manufactured diamond",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "GALLIUM",
+        "commodity": "Gallium",
+        "detail": "Production, primary",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "GERMANIUM",
+        "commodity": "Germanium",
+        "detail": "Production, refinery: Primary",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "GRAPHITE (NATURAL)",
+        "commodity": "Graphite (Natural)",
+        "detail": "Production, mine",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "INDIUM",
+        "commodity": "Indium",
+        "detail": "Production, refinery",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "LEAD",
+        "commodity": "Lead",
+        "detail": "Production: Primary refinery",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "MAGNESIUM METAL",
+        "commodity": "Magnesium Metal",
+        "detail": "Production: Primary",
+        "states": "withheld, withheld, zero, zero, zero"
+      },
+      {
+        "chapter": "MANGANESE",
+        "commodity": "Manganese",
+        "detail": "Production, mine",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "NIOBIUM (COLUMBIUM)",
+        "commodity": "Niobium (Columbium)",
+        "detail": "Production, mine",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "STRONTIUM",
+        "commodity": "Strontium",
+        "detail": "Production",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "TANTALUM",
+        "commodity": "Tantalum",
+        "detail": "Production: Mine",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "THALLIUM",
+        "commodity": "Thallium",
+        "detail": "Production, refinery",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "TITANIUM AND TITANIUM DIOXIDE",
+        "commodity": "Titanium sponge metal",
+        "detail": "Production",
+        "states": "withheld, withheld, withheld, withheld, zero"
+      },
+      {
+        "chapter": "TUNGSTEN",
+        "commodity": "Tungsten",
+        "detail": "Production: Mine",
+        "states": "zero, zero, zero, zero, zero"
+      },
+      {
+        "chapter": "VANADIUM",
+        "commodity": "Vanadium",
+        "detail": "Production from primary ore and concentrate",
+        "states": "zero, zero, zero, zero, zero"
+      }
+    ]
+  }
+}
