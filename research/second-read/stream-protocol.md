@@ -1,0 +1,9 @@
+# Is it worth reserving reviews for later arrivals?
+
+Exploratory extension of the [allocation study](allocation.md), using its previously scored 1,750 paired readings, features, labels, 35 reader folds and frozen input. This is a new ordering experiment on familiar observations. It cannot isolate AI effects. The [synthetic slot test](../value-of-information/slots-protocol.md) passed its gate in four constrained settings.
+
+Give each reader ten optional reviews across fifty arrivals. A miss costs three units, an extra positive one. Reviewing costs 0.05. The first call stands unless selected. Estimate gross savings exactly as in the earlier study, excluding the reader and every target film from training. Subtract the fee. For future opportunities use the empirical frequencies of feature bins in training and their fitted net gains, assuming independent draws. Use only the current gain, remaining horizon and slots in each online decision.
+
+Compare taking each strictly positive gain while feasible with taking only if it strictly exceeds the estimated marginal future value of retaining a slot. Use a tolerance of 1e-10. The reference with advance access to all initial features takes the ten largest positive predictions, never peeking at outcomes. Use 64 synthetic orders per reader, shuffling the stable tie-key order with seeds 8490–8553. Seal a digest of the choices before aggregating new policy scores.
+
+Primary comparison is the difference in total net benefit of reserving versus taking immediately, averaged over orders. Report misses and extra positives avoided, reviews and the number of readers with gains or losses. Use leave-one-reader-out differences with predictions fixed as a sensitivity check. Require positive gain even after removing any one reader before proposing independent evaluation. Shared films and reused training observations limit generalization. Order variability is not uncertainty over new readers.
