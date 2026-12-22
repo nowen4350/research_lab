@@ -1265,5 +1265,287 @@
         "body": "At least 66 of 120 unresolved rows would need positive labels to overturn the observed difference even in the most favorable order."
       }
     ]
+  },
+  {
+    "id": "capacity.address",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "How specific is the correspondence key on the 2023 Thermal Master imaging filing?",
+    "reason": "High-volume representatives can connect unrelated applicants.",
+    "next_step": "Separate homonyms and count names at the key with and without entity code 99.",
+    "test": "Report coverage, shared keys at ten names and whether the lead survives both screens.",
+    "needs": [],
+    "related": [
+      "systems.origin"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/company-evidence/correspondence.md",
+        "body": "High-volume representatives can connect unrelated applicants."
+      }
+    ]
+  },
+  {
+    "id": "capacity.channel",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Can an independent record establish a direct sale of the imaging product to Russia?",
+    "reason": "A retail listing cannot distinguish a manufacturer sale from a reseller offer.",
+    "next_step": "Look for dated public records identifying seller, destination and model. Check stable company identifiers against the filing roles.",
+    "test": "Require a completed transaction with corroborated parties. Keep resale, offer and unknown distinct.",
+    "needs": [
+      "capacity.address"
+    ],
+    "related": [
+      "systems.origin"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/company-evidence/correspondence.md",
+        "body": "A retail listing cannot distinguish a manufacturer sale from a reseller offer."
+      }
+    ]
+  },
+  {
+    "id": "capacity.chips",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Which US electronics purchases can be traced to a documented Chinese supplier?",
+    "reason": "The 2024 mainland partner share of US HS92 8542 imports was 6.370%. Aggregate trade cannot resolve suppliers.",
+    "next_step": "Sample chip filings and matched controls including other countries. Require independent identifiers and dated product or procurement records.",
+    "test": "Blind review against a name-only baseline. Count unresolved links, resellers, manufacturing sites, ownership and verified defense purchases separately.",
+    "needs": [
+      "capacity.address"
+    ],
+    "related": [
+      "supply.persistence"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/company-evidence/correspondence.md",
+        "body": "The 2024 mainland partner share of US HS92 8542 imports was 6.370%. Aggregate trade cannot resolve suppliers."
+      }
+    ]
+  },
+  {
+    "id": "capacity.reversal",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Which sustained US trade reversals have corroborating production zeros?",
+    "reason": "Two-way trade omits domestic sales.",
+    "next_step": "Compare Atlas reversals against BEA output and USGS production.",
+    "test": "Report denominators, stage-specific zeros, threshold sensitivity and unmatched products.",
+    "needs": [],
+    "related": [
+      "supply.persistence"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/domestic-output/README.md",
+        "body": "Two-way trade omits domestic sales."
+      }
+    ]
+  },
+  {
+    "id": "capacity.output",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Which of the remaining thirteen goods are still made domestically?",
+    "reason": "Classification changes can mimic lost capacity.",
+    "next_step": "Audit HS revisions and find dated product-level shipments or producers, starting with transformers.",
+    "test": "One verified producer refutes absence for that product and year. Keep suppression and missing reports unknown.",
+    "needs": [
+      "capacity.reversal"
+    ],
+    "related": [
+      "supply.persistence"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/domestic-output/README.md",
+        "body": "Classification changes can mimic lost capacity."
+      }
+    ]
+  },
+  {
+    "id": "capacity.software",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "How large is the fixed-input cost channel if software value added approaches zero?",
+    "reason": "Direct purchases omit software embodied in other inputs.",
+    "next_step": "Trace two software industries through BEA total requirements.",
+    "test": "Compare six industries at 50%, 90% and 100% cuts and preserve missing purchases.",
+    "needs": [],
+    "related": [
+      "agents.cost"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/README.md",
+        "body": "Direct purchases omit software embodied in other inputs."
+      }
+    ]
+  },
+  {
+    "id": "capacity.factory",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Which production tasks could AI make dramatically cheaper per accepted unit?",
+    "reason": "Coding studies disagree across settings and the fixed-input scenario misses process changes.",
+    "next_step": "Search local papers for design, inspection and setup trials. Extract labor, compute, utilization, yield and verification costs with controls.",
+    "test": "Compare total unit costs at equal quality and volume. Require replicated improvements and include null results and slower cases.",
+    "needs": [
+      "capacity.software"
+    ],
+    "related": [
+      "agents.cost"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/README.md",
+        "body": "Coding studies disagree across settings and the fixed-input scenario misses process changes."
+      }
+    ]
+  },
+  {
+    "id": "capacity.care",
+    "track": "capacity",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 60,
+    "question": "What is the time and cost of a care episode through follow-up or death?",
+    "reason": "Transfers, repeated tests and censoring can hide work.",
+    "next_step": "Build synthetic event paths from referral to discharge, transfer, follow-up or death. Distinguish resource use from elapsed time.",
+    "test": "Reconcile service counts and costs, handle parallel tasks and flag missing end states without imputing death.",
+    "needs": [],
+    "related": [
+      "reads.timing"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/README.md",
+        "body": "Transfers, repeated tests and censoring can hide work."
+      }
+    ]
+  },
+  {
+    "id": "capacity.handoff",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Where does time accumulate between technician submission and clinician action?",
+    "reason": "First open and final signature can respond differently to workflow changes.",
+    "next_step": "Find aggregate timing studies separating upload, availability, assignment, read, correction and acknowledgement. Compare routing, software and staffing changes.",
+    "test": "Compare median and tail times with rework and unresolved cases by urgency and shift. Require a control before attributing changes to AI.",
+    "needs": [
+      "capacity.care"
+    ],
+    "related": [
+      "reads.routing",
+      "reads.timing"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/README.md",
+        "body": "First open and final signature can respond differently to workflow changes."
+      }
+    ]
+  },
+  {
+    "id": "capacity.resources",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 3,
+    "minutes": 60,
+    "question": "Does AI-related mineral demand improve regional conflict forecasts?",
+    "reason": "Resource exposure alone cannot distinguish demand shocks from existing instability.",
+    "next_step": "Build lagged regional material balances under low and high compute demand. Include recycling, substitution and reporting coverage.",
+    "test": "Freeze time and region holdouts. Compare calibration and log loss against prior conflict, governance and prices. Run placebo leads and report missingness.",
+    "needs": [],
+    "related": [
+      "systems.origin"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/README.md",
+        "body": "Resource exposure alone cannot distinguish demand shocks from existing instability."
+      }
+    ]
+  },
+  {
+    "id": "capacity.graph",
+    "track": "capacity",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Can a constrained input graph infer hidden requirements without false certainty?",
+    "reason": "Purchases, technical requirements and conjectured recipes carry different evidence.",
+    "next_step": "Mask documented civilian process edges. Fit hierarchical priors across similar processes with unit, capacity and stock balance constraints.",
+    "test": "Compare held-out calibration and infeasible flows against observed industry averages. Report abstentions and sensitivity to priors.",
+    "needs": [
+      "capacity.software",
+      "capacity.reversal"
+    ],
+    "related": [
+      "systems.origin"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/README.md",
+        "body": "Purchases, technical requirements and conjectured recipes carry different evidence."
+      }
+    ]
+  },
+  {
+    "id": "capacity.decision",
+    "track": "capacity",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Can one policy choose the most useful next measurement in both factories and care?",
+    "reason": "The cheapest task to automate may leave the binding constraint untouched.",
+    "next_step": "Use posterior draws and constrained schedules to value observations net of collection and delay. Freeze choices and budgets before replay.",
+    "test": "Beat cheapest-first on held-out net benefit in each domain. Compare with perfect information and report uncertainty and harms.",
+    "needs": [
+      "capacity.graph",
+      "capacity.factory",
+      "capacity.handoff"
+    ],
+    "related": [
+      "lab.challenge"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/productive-capacity/README.md",
+        "body": "The cheapest task to automate may leave the binding constraint untouched."
+      }
+    ]
   }
 ]

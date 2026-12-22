@@ -2,6 +2,8 @@
 
 This exploratory check asks whether US trademark records can help identify Chinese companies in FY2025 Defense purchasing. First measure what the awards themselves report. Then test how often a strict name rule produces a candidate for independent verification. Keep names private. A match is useful only if a separate identifier or contemporary document can verify the relationship.
 
+See the [correspondence and integrated circuit screen](correspondence.md) for coverage, ambiguity and replay.
+
 ## Direct observations
 
 [Prime transactions](../../data/collections/contracts-v1.json) cover 4,490,292 actions. [Reported procurement subawards](../../data/collections/subawards-v1.json) cover 146,094 rows. These are different reporting systems. The [country check](countries.py) counts CN and CHN only, keeping Hong Kong and Macao separate. It scans the original archives because the local projections omit some country fields.

@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (12)
+## Ready to investigate (19)
 
 <a id="search-review"></a>
 
@@ -62,6 +62,30 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 **Test**  A second reader should identify the same policy comparison and distinguish a prognostic association from a treatment effect. If no study qualifies, specify the missing evidence.
 
 `cca.policy` · reason · about 45 min for the next step · Needs [cca.reports](#cca-reports), [cca.provenance](#cca-provenance), [logic.bounds](#logic-bounds) · [pmid:15774793](https://pubmed.ncbi.nlm.nih.gov/15774793) · [research/early-warning/README.md](../research/early-warning/README.md)
+
+<a id="capacity-chips"></a>
+
+### Which US electronics purchases can be traced to a documented Chinese supplier?
+
+The 2024 mainland partner share of US HS92 8542 imports was 6.370%. Aggregate trade cannot resolve suppliers.
+
+An exact module identifier connects a Shanghai certificate to a US civilian catalog offer in 2021. The catalog changed revisions. Seek a dated transaction and compare linkage against matched controls. [Continue here](../research/company-evidence/correspondence.md)
+
+**Test**  Blind review against a name-only baseline. Count unresolved links, resellers, manufacturing sites, ownership and verified defense purchases separately.
+
+`capacity.chips` · check · about 60 min for the next step · Needs [capacity.address](#capacity-address) · [research/company-evidence/correspondence.md](../research/company-evidence/correspondence.md)
+
+<a id="capacity-factory"></a>
+
+### Which production tasks could AI make dramatically cheaper per accepted unit?
+
+Coding studies disagree across settings and the fixed-input scenario misses process changes.
+
+Search local papers for design, inspection and setup trials. Extract labor, compute, utilization, yield and verification costs with controls.
+
+**Test**  Compare total unit costs at equal quality and volume. Require replicated improvements and include null results and slower cases.
+
+`capacity.factory` · check · about 60 min for the next step · Needs [capacity.software](#capacity-software) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
 <a id="evidence-context"></a>
 
@@ -135,6 +159,54 @@ A masked packet covers all 488 unresolved cases with unequal weights and 240 obs
 
 `supply.persistence` · check · about 45 min for the next step · [research/export-entry/persistence.md](../research/export-entry/persistence.md)
 
+<a id="capacity-care"></a>
+
+### What is the time and cost of a care episode through follow-up or death?
+
+Transfers, repeated tests and censoring can hide work.
+
+Build synthetic event paths from referral to discharge, transfer, follow-up or death. Distinguish resource use from elapsed time.
+
+**Test**  Reconcile service counts and costs, handle parallel tasks and flag missing end states without imputing death.
+
+`capacity.care` · reason · about 60 min for the next step · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+<a id="capacity-channel"></a>
+
+### Can an independent record establish a direct sale of the imaging product to Russia?
+
+A retail listing cannot distinguish a manufacturer sale from a reseller offer.
+
+Look for dated public records identifying seller, destination and model. Check stable company identifiers against the filing roles.
+
+**Test**  Require a completed transaction with corroborated parties. Keep resale, offer and unknown distinct.
+
+`capacity.channel` · collect · about 60 min for the next step · Needs [capacity.address](#capacity-address) · [research/company-evidence/correspondence.md](../research/company-evidence/correspondence.md)
+
+<a id="capacity-graph"></a>
+
+### Can a constrained input graph infer hidden requirements without false certainty?
+
+Purchases, technical requirements and conjectured recipes carry different evidence.
+
+Mask documented civilian process edges. Fit hierarchical priors across similar processes with unit, capacity and stock balance constraints.
+
+**Test**  Compare held-out calibration and infeasible flows against observed industry averages. Report abstentions and sensitivity to priors.
+
+`capacity.graph` · reason · about 60 min for the next step · Needs [capacity.software](#capacity-software), [capacity.reversal](#capacity-reversal) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+<a id="capacity-output"></a>
+
+### Which of the remaining thirteen goods are still made domestically?
+
+Classification changes can mimic lost capacity.
+
+A 2024 manufacturer report documents US top-freezer refrigerator production despite the 97.2% import share of two-way trade. Check the other twelve unresolved products against dated production records. [Continue here](../research/domestic-output/README.md)
+
+**Test**  One verified producer refutes absence for that product and year. Keep suppression and missing reports unknown.
+
+`capacity.output` · collect · about 60 min for the next step · Needs [capacity.reversal](#capacity-reversal) · [research/domestic-output/README.md](../research/domestic-output/README.md)
+
 <a id="systems-origin"></a>
 
 ### Could a blood measurement distinguish a distant tissue effect from a local response or a shared cause?
@@ -159,7 +231,31 @@ Define an observable milestone, such as a public comparative report answering a 
 
 `forecasts.horizon` · reason · about 40 min for the next step · Needs [links.scope](#links-scope) · [research/evidence-frontier/README.md](../research/evidence-frontier/README.md) · [data/arxiv/README.md](../data/arxiv/README.md)
 
-## Waiting for evidence (1)
+<a id="capacity-resources"></a>
+
+### Does AI-related mineral demand improve regional conflict forecasts?
+
+Resource exposure alone cannot distinguish demand shocks from existing instability.
+
+Build lagged regional material balances under low and high compute demand. Include recycling, substitution and reporting coverage.
+
+**Test**  Freeze time and region holdouts. Compare calibration and log loss against prior conflict, governance and prices. Run placebo leads and report missingness.
+
+`capacity.resources` · check · about 60 min for the next step · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+## Waiting for evidence (3)
+
+<a id="capacity-decision"></a>
+
+### Can one policy choose the most useful next measurement in both factories and care?
+
+The cheapest task to automate may leave the binding constraint untouched.
+
+Use posterior draws and constrained schedules to value observations net of collection and delay. Freeze choices and budgets before replay.
+
+**Test**  Beat cheapest-first on held-out net benefit in each domain. Compare with perfect information and report uncertainty and harms.
+
+`capacity.decision` · reason · about 60 min for the next step · Needs [capacity.graph](#capacity-graph), [capacity.factory](#capacity-factory), [capacity.handoff](#capacity-handoff) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
 <a id="lab-challenge"></a>
 
@@ -173,7 +269,19 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (33)
+<a id="capacity-handoff"></a>
+
+### Where does time accumulate between technician submission and clinician action?
+
+First open and final signature can respond differently to workflow changes.
+
+Find aggregate timing studies separating upload, availability, assignment, read, correction and acknowledgement. Compare routing, software and staffing changes.
+
+**Test**  Compare median and tail times with rework and unresolved cases by urgency and shift. Require a control before attributing changes to AI.
+
+`capacity.handoff` · check · about 60 min for the next step · Needs [capacity.care](#capacity-care) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+## Checks with results (36)
 
 <a id="search-stopping"></a>
 
@@ -382,6 +490,30 @@ The simulated tracker lowered loss from 5.090 to 3.575 across 32 reserved settin
 In FY2019, 197 of 827 early gaps persisted through five years. The frozen rule found 19 per 100 reviews against 23.82 expected under random selection and 29 for the largest obligations. It missed both goals and had higher mean squared probability error than pooling. Both counts fell within the random range of 16 to 32. [Read the check](../research/grant-traces/transfer.md)
 
 `funding.review` · [research/grant-traces/README.md](../research/grant-traces/README.md) · [research/grant-traces/protocol.md](../research/grant-traces/protocol.md)
+
+<a id="capacity-address"></a>
+
+### How specific is the correspondence key on the 2023 Thermal Master imaging filing?
+
+Exploratory. Of 301,234 located filings, 294,978 used 738 shared keys. The imaging key spans 1,803 names and 174 chip-term filings. The strict screen loses the lead. [Read the check](../research/company-evidence/correspondence.md)
+
+`capacity.address` · [research/company-evidence/correspondence.md](../research/company-evidence/correspondence.md)
+
+<a id="capacity-reversal"></a>
+
+### Which sustained US trade reversals have corroborating production zeros?
+
+Exploratory. Fourteen of 4,121 products reversed. Only magnesium matched a primary production halt. Recycling continued and 13 remain unresolved. [Read the check](../research/domestic-output/README.md)
+
+`capacity.reversal` · [research/domestic-output/README.md](../research/domestic-output/README.md)
+
+<a id="capacity-software"></a>
+
+### How large is the fixed-input cost channel if software value added approaches zero?
+
+Exploratory 2017 scenario. Eliminating both sectors’ value added gives 135.419 basis points for chip machinery, 6.437 for devices and 28.186 for hospitals. In-house automation remains outside the model. [Read the check](../research/productive-capacity/README.md)
+
+`capacity.software` · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
 <a id="stats-citations"></a>
 

@@ -1,8 +1,8 @@
 # Which goods might the US no longer manufacture?
 
-**Trade data can shortlist candidates. It cannot show that production stopped.** Fourteen products changed from balanced or net-export trade in 1995–97 to at least 90% imports in 2022–24. For one of them, magnesium metal, a separate USGS series reports zero primary production since 2023. Recycled output continues. For the other thirteen, this study cannot say whether domestic production survives.
+**Trade data can shortlist candidates. It cannot show that production stopped.** Fourteen products changed from balanced or net-export trade in 1995–97 to at least 90% imports in 2022–24. For one of them, magnesium metal, USGS dates the halt in primary production to 2022. Recycled output continues. A manufacturer documents continued US refrigerator-freezer production. Twelve other products remain unresolved.
 
-This is an exploratory pilot. Thresholds were chosen after looking at counts, and there is no held-out test. Every number is in [result.json](result.json).
+This is an exploratory pilot. Thresholds were chosen after looking at counts, and there is no held-out test. The offline screen is in [result.json](result.json). The linked report checks below are separate manual follow-ups.
 
 ## Products whose trade reversed
 
@@ -57,19 +57,23 @@ We assigned each of the 14 reversed products to its closest BEA parent by judgme
 
 Two more changed from withheld to zero:
 
-- **Primary magnesium metal** was withheld in 2021–22 and zero in 2023–25. Secondary output from scrap was 110,000 tonnes in 2025.
+- **Primary magnesium metal** was withheld in 2021–22 and zero in 2023–25. Estimated secondary output from scrap was 110,000 tonnes in 2025.
 - **Titanium sponge** was withheld in 2021–24 and zero in 2025. Titanium dioxide pigment output was 1,000,000 tonnes in 2025.
 
-In the latest year 94 series were positive, 17 zero, 16 withheld and five unknown. Zero applies only to the named stage. Zero refinery output of lead does not mean the US makes no recycled lead. USGS marks many 2025 values as estimates. The file does not define its dash, which we read as zero following the USGS table convention. That reading was not rechecked online.
+In the latest year 94 series were positive, 17 zero, 16 withheld and five unknown. Zero applies only to the named stage. Zero refinery output of lead does not mean the US makes no recycled lead. USGS marks many 2025 values as estimates. We read dashes as zero. The [2026 USGS magnesium report](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-magnesium-metal.pdf) confirms that convention for magnesium and distinguishes withheld figures. We did not check every commodity footnote.
+
+## A counterexample from Alabama
+
+For HS 841810 the 97.2% figure is imports divided by imports plus exports over 2022–24. The [manufacturer’s 2024 Alabama report](https://geappliancesco.com/content/2024_Economic_Impact_Report_Alabama.pdf) describes the Decatur top-freezer refrigerator operation and new equipment for making case interiors. This is positive evidence of domestic production in that category during the window. It gives neither a domestic market share nor an audited customs classification. It also illustrates why company ownership and manufacturing location need separate fields.
 
 ## What stays unknown
 
 - Exports can include re-exports, so an export does not prove US production. Imports say nothing about products made and sold at home.
 - Atlas reconciles reports from both trading partners and converts later classifications to HS92. A reversal can come from a changed code. Metallic aluminates (284110) are the clearest warning: imports jumped from $3.8 million in 2006 to $31.5 million in 2007, then from $74 million in 2017 to $288 million in 2018 and $1,018 million in 2022. Other chemicals may have been mapped into this code. Motorcycles (871190) may now include electric models that barely existed in 1995. We have not tested either explanation.
 - BEA stops at 2017 here. Output uses basic prices, while exports can include margins. The import share of supply avoids exports for that reason.
-- The magnesium link compares a customs product with a production stage by name. USGS withheld the 2021–22 values, so we cannot date the last output.
+- The magnesium link compares a customs product with a production stage by name. The USGS narrative dates the halt to 2022 even though the table withholds that year’s value. The series alone cannot date the last shipment.
 
-**Next check:** take the 14 products to a product-level source of domestic shipments, or a dated producer list, for the same years. One confirmed domestic producer rejects "no longer made". A missing record leaves the question open.
+**Next check:** take the 12 unresolved products to a product-level source of domestic shipments, or a dated producer list, for the same years. One confirmed domestic producer rejects "no longer made". A missing record leaves the question open.
 
 ## Replay
 
