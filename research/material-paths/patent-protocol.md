@@ -1,0 +1,9 @@
+# Can one applicant's filings guide a search through another's?
+
+Exploratory retrieval experiment on the 2025 US filing partition. We inspected examples before choosing eight title patterns. Exclude the eight pilot name tokens in [the script](patent_topics.py) from training and scoring. Drop empty titles and applicant keys. Normalize first applicant names by NFC, case folding and replacing punctuation with spaces. No assumption of corporate identity. Variants and related applications can cross groups.
+
+SHA-256 of each name modulo three assigns remainder zero to evaluation. Use the other two thirds to estimate title mention rates for the first listed four-character CPC subclass. In each evaluation name with at least four filings, sort by SHA-256 of application ID. Use positions 1,3,… for classification features only. Reserve positions 2,4,… for title scoring only. This is a random split within the year. No test title contributes a code to its own prediction.
+
+Rank ten names per topic. Compare visible filing volume, count in the highest smoothed training-rate subclass with at least 50 examples, and sum of smoothed rates across visible filings. Add 20 pseudo-observations at the global training rate. Missing or novel codes receive that rate. Break ties by volume then name. Commit [queue digest](patent-lock.json) before scoring. Report all topics, positive names and matching titles per scored filing including the full eligible pool. Count name-topic hits across the 80 slots. Prefer pooled ranking only if it beats both alternatives on hits and on total mentions divided by all selected scored filings. Repeated names can occupy several slots.
+
+The target is vocabulary in other applications. Patent families, incomplete classification, distinct branches of one organization and uneven portfolio sizes can inflate results. No inference about factory operation or future filing dates.
