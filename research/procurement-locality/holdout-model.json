@@ -1,0 +1,56 @@
+{
+  "population": {
+    "first_actions": 3378,
+    "recipient_not_in_us_state": 28,
+    "performed_abroad": 9,
+    "eligible": 3341
+  },
+  "train_awards": 3077,
+  "train_recipients": 1609,
+  "train_edited_since_test_start": 1007,
+  "vintage_train_awards": 1691,
+  "models": {
+    "main": {
+      "support_rates": [
+        0.4089,
+        0.39,
+        0.4748,
+        0.6068
+      ],
+      "global_rate": 0.5053,
+      "family_pull": "64",
+      "group_strength": 8,
+      "support_group_strength": 4,
+      "development_awards": 868,
+      "development_brier": {
+        "family": 0.2313,
+        "support_group": 0.2331,
+        "support": 0.2393,
+        "shuffled_mean": 0.233,
+        "shuffles_at_or_below_family": 3
+      },
+      "model_sha256": "b0d6a4134ab3b77399bd1c8fc0b5f2b702450f8f926ad86eb9a87178c201193b"
+    },
+    "vintage": {
+      "support_rates": [
+        0.394,
+        0.4081,
+        0.4973,
+        0.6555
+      ],
+      "global_rate": 0.5124,
+      "family_pull": "inf",
+      "group_strength": 4,
+      "support_group_strength": 4,
+      "development_awards": 671,
+      "development_brier": {
+        "family": 0.2282,
+        "support_group": 0.2282,
+        "support": 0.2404,
+        "shuffled_mean": 0.228,
+        "shuffles_at_or_below_family": 200
+      },
+      "model_sha256": "829e813385134af4bc3391a6d308afc1c1567c232eef03ba9ef182bdedba7065"
+    }
+  }
+}
