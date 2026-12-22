@@ -28,7 +28,14 @@ def audit(root):
     )
     if base.returncode == 0:
         comparisons.append(["--cached", base.stdout.strip()])
-    protected = ["releases/*.json", "data/*-v[0-9]*.json", "research/*-v[0-9]*.json"]
+    protected = [
+        "releases/*.json",
+        "data/*-v[0-9]*.json",
+        "research/*-v[0-9]*.json",
+        "research/*/lock.json",
+        "research/*-lock.json",
+        "research/*-protocol.md",
+    ]
     for compare in comparisons:
         changes = subprocess.check_output(
             [
@@ -46,7 +53,8 @@ def audit(root):
         )
         if changes:
             raise ValueError(
-                f"Keep published releases intact. Add a new version instead.\n{changes}"
+                "Keep published releases, locks and protocols intact. "
+                f"Add a new version instead.\n{changes}"
             )
     return len(indexed)
 

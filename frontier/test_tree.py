@@ -56,20 +56,28 @@ def test_index_gate(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "scope", ["releases", "data/provider", "data/marts/locks", "research/study"]
+    ("published", "added"),
+    [
+        *(
+            (f"{scope}/lab-v1.json", f"{scope}/lab-v2.json")
+            for scope in ("releases", "data/provider", "data/marts/locks", "research/study")
+        ),
+        ("research/study/lock.json", "research/study/results.json"),
+        ("research/study/rank-lock.json", "research/study/other-lock.json"),
+        ("research/study/rank-protocol.md", "research/study/other-protocol.md"),
+    ],
 )
-def test_release_files_are_append_only(tmp_path, scope):
+def test_published_files_are_append_only(tmp_path, published, added):
     def git(*args):
         subprocess.run(["git", *args], cwd=tmp_path, check=True)
 
     git("init", "-q")
-    folder = tmp_path / scope
-    folder.mkdir(parents=True)
-    old = folder / "lab-v1.json"
+    old = tmp_path / published
+    old.parent.mkdir(parents=True)
     old.write_text("pin")
     git("add", ".")
     git("-c", "user.name=Lab", "-c", "user.email=test@example.org", "commit", "-qm", "first")
-    (folder / "lab-v2.json").write_text("new")
+    (tmp_path / added).write_text("new")
     git("add", ".")
     assert audit(tmp_path) == 2
     old.write_text("changed")
@@ -85,5 +93,22 @@ def test_release_files_are_append_only(tmp_path, scope):
     git("branch", "published", "HEAD")
     git("branch", "--set-upstream-to=published")
     git("-c", "user.name=Lab", "-c", "user.email=test@example.org", "commit", "-qm", "oops")
-    with pytest.raises(ValueError, match="lab-v1.json"):
+    with pytest.raises(ValueError, match=published):
         audit(tmp_path)
+
+
+def test_study_results_and_notes_stay_editable(tmp_path):
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True)
+
+    git("init", "-q")
+    study = tmp_path / "research/study"
+    study.mkdir(parents=True)
+    files = [study / name for name in ("results.json", "protocol-notes.md", "blocks.json")]
+    for path in files:
+        path.write_text("first")
+    git("add", ".")
+    git("-c", "user.name=Lab", "-c", "user.email=test@example.org", "commit", "-qm", "first")
+    for path in files:
+        path.write_text("second")
+    assert audit(tmp_path) == 3
