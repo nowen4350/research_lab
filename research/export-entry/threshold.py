@@ -21,7 +21,7 @@ def queues(rows, rates):
     return [(rates[k], b, e, min(1, LIMIT / n)) for k, b, e in zip(keys, bands, exact, strict=True)]
 
 
-def reference(db):
+def reference(db, ranker=queues):
     old, decisions = freeze(db)
     if old != json.loads((HERE / "leads-lock.json").read_bytes()):
         raise ValueError("Reference rankings changed")
@@ -46,7 +46,7 @@ def reference(db):
         if len({r[2] for r in rows}) != len(rows):
             raise ValueError("Repeated product")
         rates = {r[:3]: w[0] for r, w in decisions[key]}
-        weights = queues(rows, rates)
+        weights = ranker(rows, rates)
         saved = []
         for row, w in zip(rows, weights, strict=True):
             check.update(json.dumps([key, row[2], w]).encode())

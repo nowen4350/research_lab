@@ -36,10 +36,7 @@ def compare(items, baseline, expected):
     return output
 
 
-def run(db):
-    lock, items = reference(db)
-    if lock != json.loads((HERE / "threshold-lock.json").read_bytes()):
-        raise ValueError("Ranking mismatch")
+def membership(db, items):
     data = db.execute("""SELECT year,country_id,c.country_iso3_code,CAST(in_rankings AS BOOLEAN),
             a.export_value FROM base.hs92_country_year a
             JOIN base.location_country c USING(country_id)
@@ -48,6 +45,14 @@ def run(db):
     iso = {c: v for _, c, v, _, _ in data}
     if len(info) != len(items) or len(data) != len({(y, c) for y, c, *_ in data}):
         raise ValueError("Baseline lookup")
+    return info, iso
+
+
+def run(db):
+    lock, items = reference(db)
+    if lock != json.loads((HERE / "threshold-lock.json").read_bytes()):
+        raise ValueError("Ranking mismatch")
+    info, iso = membership(db, items)
     old = score(items)
     if old != json.loads((HERE / "threshold.json").read_bytes()):
         raise ValueError("Threshold replay")

@@ -111,11 +111,11 @@ def report(decisions, methods=MODELS):
         for k, v in rows.items():
             for period in (str(year), "all"):
                 add(totals[period][k], v)
-        a, b = rows["industry"], rows[methods[2]]
+        a, b = rows[methods[0]], rows[methods[2]]
         add(country[c], (a[0], b[1] - a[1], b[2] - a[2]))
     out = {}
     for period, models in totals.items():
-        base = models["industry"][1]
+        base = models[methods[0]][1]
         out[period] = {}
         for k, (slots, y, z, missing, moved, lo, hi) in models.items():
             out[period][k] = dict(

@@ -33,3 +33,15 @@ def test_direct_sort_uses_no_future_fields_and_keeps_boundary_ties():
     assert w == queues([(*r[:-2], True, True) for r in rows], rates)
     assert [i[2] for i in w] == [0, 0.5, 0.5] + [1] * 9
     assert all(i[1] == 10 / 12 for i in w)
+
+
+def test_exact_tie_break_preserves_strict_model_order():
+    from precision import tiebreak
+
+    rows = [
+        (2004, 1, j, x, 9, 2, 0, "30", 1 if j == 0 else 2, None, None)
+        for j, x in enumerate([0.91, 0.92, 0.92] + [0.99] * 9)
+    ]
+    weights = tiebreak(rows, {(1020, "30", 1): 0.6, (1020, "30", 2): 0.5})
+    assert [i[0] for i in weights] == [1, 0, 0] + [1] * 9
+    assert [i[2] for i in weights] == [0, 0.5, 0.5] + [1] * 9
