@@ -10,7 +10,7 @@ from io import TextIOWrapper
 from zipfile import ZipFile
 
 from dispatch import freeze, plan, read
-from flights import DESTINATIONS, HERE, ORIGINS, ROOT, context, digest, encode, pinned
+from flights import DESTINATIONS, HERE, ORIGINS, ROOT, context, digest, encode, pinned, save
 
 SOURCE = "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_12.zip"
 SHA = "8884ae0ca2377b889b38fd065e6d70edfeda447af53085d4bc6a6bb25e4c72a8"
@@ -21,7 +21,7 @@ WEIGHTS = (3, -1, 1, -3, 0)
 def convert(root, download=False):
     folder = root / "transfer"
     folder.mkdir(exist_ok=True)
-    path = pinned(folder / "official.zip", SOURCE, SHA, download=download)
+    path = pinned(folder / "official.zip", SOURCE, SHA, download=download, limit=40_000_000)
     records = {}
     with ZipFile(path) as z:
         (name,) = [f for f in z.namelist() if f.lower().endswith(".csv")]
@@ -54,9 +54,7 @@ def convert(root, download=False):
         raw = encode((k, records[k][col]) for k in sorted(records))
         hashes[key] = digest(raw)
         target = folder / (key + ".jsonl")
-        if target.exists() and target.read_bytes() != raw:
-            raise ValueError("Different partition")
-        target.write_bytes(raw)
+        save(target, raw)
     return hashes
 
 

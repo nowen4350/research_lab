@@ -16,7 +16,7 @@ To see the work blocking the main question, run `python3 frontier init` followed
 | --- | --- | --- |
 | [Clinical search](question-search/) · Which detail helps find a paper? | Asking the question type found a known match in the first five for 32 vs 29 of 60 cases, then [11 vs 9 of 30](question-search/transfer.md). Missing judgments could reverse both comparisons. [Try choosing the next review](question-search/transfer-review.md). | `just verify-search` |
 | [Replication](replication/) · Which seven sets of estimates should we buy? | The model predicted a saving of 0.48 points per 28 decisions and lost 0.15 against stopping. The test used 722 observations from 48 other source groups. | `just verify-replication` |
-| [Transit](transit/) · Which flights deserve a departure update? | Checking the closest calls beat choosing by predicted savings. The latter beat random overall but won in only two of eight destinations. | `just verify-transit` |
+| [Transit](transit/) · Which flights deserve a departure update? | Checking the closest calls beat choosing by predicted savings. The latter beat random overall but won in only two of eight destinations. | `just verify-transit` and [2014 check](transit/switches.md#replay) with both December archives |
 
 The costs in these studies are illustrative. A search hit measures retrieval. A forecast score measures accuracy at stated costs. Neither establishes a benefit to a patient.
 

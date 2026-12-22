@@ -1,5 +1,7 @@
 # Which departures are worth checking?
 
+See the [December 2014 transfer test](switches.md) for a second year with frozen predictions.
+
 A dispatch desk can buy updates for a quarter of the flights on each day's schedule. Can a rule learned on other routes tell the desk **which flights to check**? Compare buying updates at random, looking where an alert decision is close and estimating the expected improvement in that decision.
 
 [Protocol](protocol.md) · [Question](../../frontier/questions.md#supply-external) · [Aggregate scores](results.json) · [The original synthetic shipment](../../data/supply-chain/) · [A different test with replication data](../replication/)

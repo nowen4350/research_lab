@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (12)
+## Ready to investigate (11)
 
 <a id="search-review"></a>
 
@@ -74,18 +74,6 @@ Start with the judged, non-identifying retrieval tasks. Hide one field, price th
 **Test**  Freeze the candidate set and cost budget. Report held-out relevance, missing judgments and reader agreement separately. Do not convert relevance scores into clinical benefit.
 
 `evidence.context` · collect · about 25 min for the next step · [research/evidence-frontier/protocol.md](../research/evidence-frontier/protocol.md) · [arxiv:2601.06407](https://arxiv.org/abs/2601.06407)
-
-<a id="supply-switches"></a>
-
-### Can we forecast the value of raising and withdrawing alerts separately in another year?
-
-Two policies spent the same amount. The one that changed fewer decisions saved more, and two destinations drove the average advantage over random.
-
-Identify a new year with the same fields. Freeze separate forecasts of avoided and introduced errors for both directions, including unavailable updates.
-
-**Test**  Keep the original prices and reserve updates for a quarter of each day’s flights. Compare against the old rule, close calls and random checks before and after omitting each destination. State what observation would rule out using the policy.
-
-`supply.switches` · collect · about 25 min for the next step · Needs [supply.external](#supply-external) · [research/transit/README.md](../research/transit/README.md)
 
 <a id="agents-intent"></a>
 
@@ -173,7 +161,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (32)
+## Checks with results (33)
 
 <a id="search-stopping"></a>
 
@@ -342,6 +330,14 @@ On 1,750 paired reads of one finding, selecting the largest disagreements lowere
 For 27 missing judgments, updating the order reduced the worst excess effort across two assumed rates to 0.56 reviews. Choosing randomly between those two orders at the outset could achieve 0.79 at best. Checking every completion confirmed that some answers still need all 27 grades. No new reader judgments have been collected. [Read the check](../research/question-search/transfer-review.md)
 
 `search.adapt` · Needs [search.stopping](#search-stopping), [search.transfer](#search-transfer) · [research/question-search/review-costs.json](../research/question-search/review-costs.json)
+
+<a id="supply-switches"></a>
+
+### Can we forecast the value of raising and withdrawing alerts separately in another year?
+
+On 6,764 December 2014 schedules the adjusted queue expected 238 correct raises and saw 162. It lost 14 points to the original rule at equal cost. Omitting Boston reversed that comparison. [Read the check](../research/transit/switches.md)
+
+`supply.switches` · Needs [supply.external](#supply-external) · [research/transit/README.md](../research/transit/README.md)
 
 <a id="agents-language"></a>
 
