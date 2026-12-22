@@ -17,7 +17,7 @@ The fraction divides the sort's improvement over uniform by the industry's impro
 
 Exact sorting changed confirmed hits per 100 by −0.15, −2.26, −1.20 and +0.02 across the four cohorts. The pooled difference was −0.90, with a central 95% range of −1.82 to +0.03 from 5,000 paired country resamples holding selections fixed. Allowing either label for every missing endpoint gave −3.23 to +2.58. For the additional dollar floor the observed difference was +0.05 with a resampling range of −0.67 to +0.80.
 
-A single crossing favors products near the line. A stronger test of persistence would require a substantial export value and repeated crossings in later years, retaining the same slots and reporting missing follow-up. Even that would measure trade persistence rather than specific production facilities or supplier availability.
+A single crossing favors products near the line. The [follow-up](persistence.md) requires a substantial export value and repeated crossings in later years, retaining the same slots and reporting missing follow-up. Even that would measure trade persistence rather than specific production facilities or supplier availability.
 
 ## Replay
 

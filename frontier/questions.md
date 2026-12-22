@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (11)
+## Ready to investigate (12)
 
 <a id="search-review"></a>
 
@@ -122,6 +122,18 @@ A New Zealand lottery followed 88 researchers but consent bars sharing applicant
 **Test**  Specify the assignment mechanism and estimand. Check comparable groups, other funding and missing outcomes before identifying any marginal return. Report why the effect remains unidentified if the required observations are unavailable.
 
 `funding.margin` · collect · about 45 min for the next step · [pmid:21857758](https://pubmed.ncbi.nlm.nih.gov/21857758) · [pmid:31575871](https://pubmed.ncbi.nlm.nih.gov/31575871)
+
+<a id="supply-persistence"></a>
+
+### Can another reporting source resolve which products sustain a trade foothold?
+
+A simple sort led the industry model on sustained exports, but the result can reverse under missing labels. Six-digit data from the same release recovered none of the gaps.
+
+Freeze the 120 unresolved rows favoring the industry model and a comparison set favoring the direct sort. Check another reporting source for compatible annual HS92 exports. Document country coverage, valuation and revisions before combining observations.
+
+**Test**  Use reported overlap to audit mapping and valuation. Retain unresolved cases and recompute paired bounds. Only declare a stable ordering if the bounds exclude zero. Never infer a producer or origin from a trade flow alone.
+
+`supply.persistence` · check · about 45 min for the next step · [research/export-entry/persistence.md](../research/export-entry/persistence.md)
 
 <a id="systems-origin"></a>
 
