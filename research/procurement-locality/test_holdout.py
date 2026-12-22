@@ -1,18 +1,24 @@
 import csv
+import importlib.util
 import random
 import sys
 from pathlib import Path
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parent))
-import holdout as study
-from transfer import Award
+# An unrelated study also imports a top-level transfer.py during collection.
+HERE = Path(__file__).parent
+SPEC = importlib.util.spec_from_file_location("procurement_transfer", HERE / "transfer.py")
+local_transfer = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(local_transfer)
+with patch.dict(sys.modules, transfer=local_transfer):
+    import holdout as study
 
 
 def award(i, group, label, recipient=None, date="2025-01-01"):
-    return Award(str(i), date, date, recipient or f"r{i}", group, group[0], label)
+    return local_transfer.Award(str(i), date, date, recipient or f"r{i}", group, group[0], label)
 
 
 def world(signal, seed=3):

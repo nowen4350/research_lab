@@ -1,5 +1,7 @@
 # Is purchased work performed near the recipient?
 
+[FY2026 transfer test](holdout.md). Replay with both August 2026 contract archives.
+
 **In one narrow slice of federal purchasing, yes.** Among 5,713 comparable FY2025 awards, 47.2% have the same recipient and performance state. Shuffling performance places among awards with the same funding agency and product code gives 10.8%. The slice covers contracts awarded by Defense with funding agency code other than 097. It cannot represent civilian purchasing as a whole.
 
 This is exploratory. No protocol was committed before scoring, and the slice was chosen because the local cache had no archive awarded by civilian agencies.

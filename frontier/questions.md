@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (27)
+## Ready to investigate (24)
 
 <a id="search-review"></a>
 
@@ -81,7 +81,7 @@ An exact module identifier connects a Shanghai certificate to a US civilian cata
 
 Coding studies disagree across settings and the fixed-input scenario misses process changes.
 
-Search local papers for design, inspection and setup trials. Extract labor, compute, utilization, yield and verification costs with controls.
+Screening and cycle times give partial evidence. Measure review, escapes and rework per accepted unit at matched volume and quality across sites. [Continue here](../research/productive-capacity/production.md)
 
 **Test**  Compare total unit costs at equal quality and volume. Require replicated improvements and include null results and slower cases.
 
@@ -110,30 +110,6 @@ Randomize source hints and coding assistance within familiarity blocks. Use inde
 **Test**  Report time to verified result, unresolved errors, repeat effort and later maintenance by task. Count timeouts.
 
 `worlds.search` · check · about 60 min for the next step · Needs [worlds.queues](#worlds-queues) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
-
-<a id="worlds-slot"></a>
-
-### Can we price the last review slot before we know which case comes next?
-
-A review can improve the current decision and still cost more than it saves if another case loses the slot.
-
-Build small simulated queues of shipments and second reads. Compare an immediate-gain rule, a rule using estimated future loss and an exact finite-horizon policy. Freeze the costs, arrival distributions, policies and test seeds before evaluating fresh queues.
-
-**Test**  At equal capacity, compare paired total loss including skipped cases under stable arrivals and a late surge. Check the exact policy by enumeration. Require a lower loss interval than immediate gain in both domains before trying a real replay. Include ties and a zero-displacement control.
-
-`worlds.slot` · check · about 60 min for the next step · [proofs/README.md](../proofs/README.md)
-
-<a id="worlds-transfer"></a>
-
-### Do product families predict locality beyond a general adjustment for sparse groups?
-
-A single recipient accounted for most of the observed improvement over one global forecast.
-
-Before opening FY2026 outcomes, lock the split, recipient exclusions and forecasts. Compare family pooling with a support-only rate, matched shuffled families and a family estimate excluding the target group. Weight recipients equally.
-
-**Test**  Score new recipient clusters on a common labeled set. Require lower Brier loss against both support-only and shuffled controls with paired intervals below zero. Report missing-label bounds, revisions and coverage by support.
-
-`worlds.transfer` · check · about 60 min for the next step · [research/procurement-locality/transfer.md](../research/procurement-locality/transfer.md)
 
 <a id="evidence-context"></a>
 
@@ -255,18 +231,6 @@ A 2024 manufacturer report documents US top-freezer refrigerator production desp
 
 `capacity.output` · collect · about 60 min for the next step · Needs [capacity.reversal](#capacity-reversal) · [research/domestic-output/README.md](../research/domestic-output/README.md)
 
-<a id="worlds-copper"></a>
-
-### How much of a copper shock can reach transformer production?
-
-The same sector buys copper products directly and through wire and cable. A reverse purchase creates a cycle.
-
-Choose a civilian product specification. Bound copper mass, substitutes, inventory and replenishment delays without converting BEA dollars to kilograms.
-
-**Test**  Reconcile material balance at every period and compare unmet demand under alternative lead times. Deduplicate shared stock.
-
-`worlds.copper` · collect · about 60 min for the next step · Needs [worlds.feedback](#worlds-feedback) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
-
 <a id="worlds-institutions"></a>
 
 ### When does cheaper coordination favor outsourcing or new investment?
@@ -285,7 +249,7 @@ Compare internal production, contracted production and waiting under uncertain d
 
 Pooled means do not identify an individual trajectory.
 
-Find reusable longitudinal cohorts with repeat measurements. Compare hierarchical site and subtype effects, alternative error models and informative sampling.
+On 91 targets in 22 held-out people the far versus near scan log-score difference was −0.03 [−0.11, 0.06]. Find independent sites with repeat measurements and test decision losses under shift. [Continue here](../research/growth-feasibility/aneurysm.md)
 
 **Test**  Hold out sites and later scans. Report interval coverage, threshold calibration, missing follow-up and net value at several loss ratios. Abstain outside support.
 
@@ -389,7 +353,7 @@ Find aggregate timing studies separating upload, availability, assignment, read,
 
 `capacity.handoff` · check · about 60 min for the next step · Needs [capacity.care](#capacity-care) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
-## Checks with results (40)
+## Checks with results (43)
 
 <a id="search-stopping"></a>
 
@@ -486,6 +450,22 @@ Seven payoff lines win somewhere. Under a false assumption of shared regimes, th
 The December 17, 2026 PubMed search for all eight IDs returned two protocols and one surgical trial report, matching the three non-background registry references. None answers the surveillance policy question. [Read the check](../research/early-warning/contrasts.md)
 
 `cca.reports` · Needs [cca.registry](#cca-registry) · [research/early-warning/registry-results.json](../research/early-warning/registry-results.json) · [research/evidence-frontier/README.md](../research/evidence-frontier/README.md) · [pmid:42386316](https://pubmed.ncbi.nlm.nih.gov/42386316)
+
+<a id="worlds-slot"></a>
+
+### Can we price the last review slot before we know which case comes next?
+
+Reserving slots reduced loss in all four constrained simulations. All four controls agreed. A replay on existing readings improved the weighted score by 7.03 under simulated ordering, with seven of 35 readers worse off. [Read the check](../research/value-of-information/slots.md)
+
+`worlds.slot` · [proofs/README.md](../proofs/README.md)
+
+<a id="worlds-transfer"></a>
+
+### Do product families predict locality beyond a general adjustment for sparse groups?
+
+Unsupported and underpowered. Among 21 new recipient clusters, family pooling scored 0.286 against 0.282 for support and 0.300 for shuffled families. Both paired intervals crossed zero. [Read the check](../research/procurement-locality/holdout.md)
+
+`worlds.transfer` · [research/procurement-locality/transfer.md](../research/procurement-locality/transfer.md)
 
 <a id="cca-estimate"></a>
 
@@ -622,6 +602,14 @@ Exploratory. Fourteen of 4,121 products reversed. Only magnesium matched a prima
 Exploratory 2017 scenario. Eliminating both sectors’ value added gives 135.419 basis points for chip machinery, 6.437 for devices and 28.186 for hospitals. In-house automation remains outside the model. [Read the check](../research/productive-capacity/README.md)
 
 `capacity.software` · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+<a id="worlds-copper"></a>
+
+### How much of a copper shock can reach transformer production?
+
+With 230 kg opening copper, delaying replenishment one, three, six or thirteen weeks cost 0, 12, 24 or 42 unit-weeks in a twelve-week scenario. Substitution helped at 460 kg and raised modeled energy losses. [Read the check](../research/productive-capacity/production.md)
+
+`worlds.copper` · Needs [worlds.feedback](#worlds-feedback) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
 
 <a id="worlds-feedback"></a>
 

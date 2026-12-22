@@ -97,9 +97,7 @@ def load(path):
     with tarfile.open(path) as archive:
         frame = Reader(unpack(archive.extractfile(MEMBER).read())).item()["aneur"]
     people = defaultdict(list)
-    for person, age, size in zip(
-        frame["ptnum"], frame["age"], frame["diam"], strict=True
-    ):
+    for person, age, size in zip(frame["ptnum"], frame["age"], frame["diam"], strict=True):
         people[int(person)].append((float(age), float(size)))
     if (sum(map(len, people.values())), len(people)) != (ROWS, PEOPLE):
         raise ValueError("unexpected row or participant count")

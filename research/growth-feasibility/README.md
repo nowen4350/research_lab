@@ -1,5 +1,7 @@
 # What can two noisy scans say about growth?
 
+[Held-out aneurysm forecasts](aneurysm.md). Replay with the msm 1.9 archive.
+
 Two sizes give one estimated rate. This synthetic example asks how far apart the scans must be, and what else is needed before that rate supports a statement about unusually fast growth.
 
 Every population, unit and cutoff here is invented. Nothing is fitted to patient data. The results describe the model and must not be used to interpret a scan, assign a cause or choose care.

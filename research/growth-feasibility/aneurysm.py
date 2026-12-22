@@ -105,7 +105,7 @@ def near_repeat(episodes):
     gaps = [
         y[1] - x[1]
         for scans in episodes
-        for x, y in zip(scans, scans[1:])
+        for x, y in zip(scans, scans[1:], strict=False)
         if 0 < y[0] - x[0] < NEAR
     ]
     middle = median(gaps)
@@ -214,7 +214,7 @@ def measures(rows, name):
             return ratio * (event and not flag) + (flag and not event)
 
         out[f"loss_{ratio}"] = {
-            "model": average(lambda r: loss(r, above(r) * ratio > 1 - above(r))),
+            "model": average(lambda r, ratio=ratio: loss(r, above(r) * ratio > 1 - above(r))),
             "flag all": average(lambda r: loss(r, True)),
             "flag none": average(lambda r: loss(r, False)),
         }
@@ -224,8 +224,7 @@ def measures(rows, name):
 def score(people, rows, test=True):
     groups = split(people, test)
     rows = [
-        r | {"seen": dict(groups[r["person"]][r["index"] + 1 :])[r["target_age"]]}
-        for r in rows
+        r | {"seen": dict(groups[r["person"]][r["index"] + 1 :])[r["target_age"]]} for r in rows
     ]
     both = [r for r in rows if "add near" in r["made"]]
     large = [r for r in rows if r["large"]]
@@ -240,9 +239,7 @@ def score(people, rows, test=True):
         }
 
     def gain(part, better, worse):
-        return interval(
-            by_person(part, lambda r: log_score(r, better) - log_score(r, worse))
-        )
+        return interval(by_person(part, lambda r: log_score(r, better) - log_score(r, worse)))
 
     missing = {"below cutoff": [0, 0], "at or above cutoff": [0, 0]}
     for scans in groups.values():

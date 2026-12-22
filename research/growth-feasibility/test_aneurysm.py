@@ -26,9 +26,7 @@ def test_reader_decodes_a_small_frame():
     frame = struct.pack(">ii", 19 | 512, 2) + column
     frame += tagged(b"names", names(b"diam", b"ptnum"), True) + end
     raw = b"RDX2\nX\n" + struct.pack(">iii", 2, 0, 0) + tagged(b"aneur", frame, True) + end
-    assert Reader(unpack(raw)).item() == {
-        "aneur": {"diam": [30.0, 31.5], "ptnum": [7, None]}
-    }
+    assert Reader(unpack(raw)).item() == {"aneur": {"diam": [30.0, 31.5], "ptnum": [7, None]}}
     with pytest.raises(ValueError, match="truncated"):
         Reader(raw[:60]).item()
 

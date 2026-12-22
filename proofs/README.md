@@ -21,8 +21,8 @@ Use one Lake project for new work. The [shared library](ResearchLab.lean) define
 |---|---|---|
 | General decision theory | [Information](ResearchLab/Information.lean) | Definitions and theorems with explicit hypotheses, independent of any dataset |
 | A reusable extension | [Opportunity cost](ResearchLab/Information/OpportunityCost.lean) | The cost of displacing future work, shared by two applications |
-| Economics | [Incentives](ResearchLab/Incentives.lean) | Preference comparisons and results that use external economics libraries |
-| A study application | [SecondRead](Studies/SecondRead.lean) and [Supply](Studies/Supply.lean) | Domain assumptions, units, parameter choices and a conclusion the study can use |
+| Economics | [Incentives](ResearchLab/Incentives.lean) and [Capacity](ResearchLab/Economics/Capacity.lean) | Preference comparisons and spending under capacity constraints |
+| A study application | [SecondRead](Studies/SecondRead.lean), [Supply](Studies/Supply.lean) and [Production](Studies/Production.lean) | Domain assumptions, units, parameter choices and a conclusion the study can use |
 | External source | [Economics pins](#economics-source-pins) | Unchanged upstream files, provenance, licenses and checksums |
 
 ### Add a result

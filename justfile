@@ -231,3 +231,8 @@ verify-atlas-studies root=".local/collections":
     verify_atlas_result routes route-results --score
     verify_atlas_result lookback lookback
     verify_atlas_result consumer consumer-results --score
+
+# Recompute queue scores, production scenarios and policy checks with Git alone.
+verify-frontiers:
+    uv run --locked --offline python research/value-of-information/score_slots.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/value-of-information/test_slots.py research/productive-capacity/test_production.py research/second-read/test_stream.py research/procurement-locality/test_holdout.py research/growth-feasibility/test_aneurysm.py

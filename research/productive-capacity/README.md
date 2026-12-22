@@ -1,5 +1,7 @@
 # Which bottleneck would cheaper software actually remove?
 
+[Copper delays and software review capacity](production.md). Run `just verify-frontiers` with Git inputs. [Studies.Production.review_threshold](../../proofs/Studies/Production.lean) assumes a price of 50 per order and 400 orders demanded. [Numerical checks](test_production.py) verify the strict 200-order boundary.
+
 The [frontier](../../frontier/questions.md) asks whether a fixed research budget can identify the next useful measurement across factories and care delivery. The first exploratory comparison holds production methods fixed. A second, harder question is whether cheaper design, documentation or coordination changes the method itself.
 
 See [small models and their connections](worlds.md) for the software team simulation, physical supply shock, lead times, copper flows, decision value and Lean proofs.

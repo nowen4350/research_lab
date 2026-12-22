@@ -1,5 +1,7 @@
 # Value of information
 
+[Reserving the last slot](slots.md). Run `just verify-frontiers` with Git inputs.
+
 **Which question is worth asking next, and when should we stop investigating?**
 
 A patient record is incomplete. A shipment may be late. An invoice and its export disagree by a cent. In all three cases, we can spend time investigating, or make the best decision we can with what we know. The interesting case is when one answer changes which question we should ask next.

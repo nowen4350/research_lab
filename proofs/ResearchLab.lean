@@ -1,3 +1,4 @@
 import ResearchLab.Information
 import ResearchLab.Incentives
 import ResearchLab.Information.OpportunityCost
+import ResearchLab.Economics.Capacity
