@@ -4,6 +4,7 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay transfer-v1 transfer` | Four Lean pooling theorems and seven offline tests. Requires Lean 4.33.1, unzip and cached development packages. The [separate empirical replay](../research/procurement-locality/transfer.md) requires the FY2025 archive. |
 | `just replay worlds-v1 worlds` | [Linked models](../research/productive-capacity/worlds.md), five Lean theorems and 23 offline tests. Needs Lean 4.33.1, unzip and the locked development packages in the uv cache. |
 | `just replay worlds-v1 worlds-data .local/collections` | Census radius audit and freight and copper tables from us-v1, freight-v1 and production-v1. The [real award replay](../research/procurement-locality/#replay) uses a separately supplied ZIP. |
 | `just replay lab-v1` | Git alone. Use `motion` or `numbers` as the last argument for a smaller check. |
