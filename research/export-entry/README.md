@@ -4,7 +4,7 @@
 
 - To investigate alternative suppliers, compare [2,964 partner changes](partners.md), [history and oracle limits](lookback.md) and [a consumer goods test](consumer-results.md).
 - To forecast a new export specialization, compare [industry forecasts](forecast.md) with [sharing the distance adjustment](transfer.md).
-- For a decision with a budget, start with [ten product leads](leads.md) and [an untrained baseline](threshold.md). Requiring [sustained exports](persistence.md) changes the ordering. [Exporter size](populations.md) and [precision](precision.md) explain why the choice of comparison matters.
+- For a decision with a budget, start with [ten product leads](leads.md) and [an untrained baseline](threshold.md). Requiring [sustained exports](persistence.md) changes the ordering. [Exporter size](populations.md) and [precision](precision.md) explain why the choice of comparison matters. [External review](review.md) lists the missing evidence.
 
 **Which level of detail should a supply-chain graph use?** US imports under HS92 heading 9021 looked more diversified in 2024 than in 2020 if we grouped artificial joints, hearing aids, pacemakers and five other categories together. At six digits, the average moved the other way. Changing shares of purchases explain the reversal in the detailed average.
 
@@ -44,6 +44,8 @@ The same countries recur, controls repeat and matching changes the population. P
 Literature discovery used the local abstract index (PubMed `full-pubmed26n1767-e21942ab6af869c6`, arXiv `reading-04566c8439fd6f69`, three hits, two requested) with `python -m papers search '"product space" "comparative advantage"' --scope abstract --limit 2` ([one lead](https://arxiv.org/abs/2203.16316)). The numerical results use only the locked tables.
 
 ## Replay
+
+For the study suite, run `just verify-atlas-studies` with the locked environment and both Atlas core and bilateral databases cached. It checks twelve sets of point estimates and eleven aggregate files offline. It excludes the [long refit](forecast.md#replay) and the [external review packet](review.md#replay). The SQL queries below can also be run individually.
 
 From the repository root with the cached databases, the first command needs only [atlas-v1](../../data/collections/atlas-v1.json). The others add [bilateral goods](../../data/collections/atlas-bilateral-v1.json) or Comtrade. The locks record SHA-256 for each input.
 

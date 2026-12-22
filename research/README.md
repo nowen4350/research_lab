@@ -4,6 +4,12 @@
 
 To see the work blocking the main question, run `python3 frontier init` followed by `python3 frontier next --goal lab.challenge`. Read the [working guide](../AGENTS.md) before starting a new test.
 
+## When does better evidence change a decision?
+
+- **A better score can leave the same practical choice.** [Sharing trade information](export-entry/transfer.md) improved probability forecasts in four cohorts. At [ten slots per list](export-entry/leads.md), the advantage reversed in one cohort.
+- **A review can fix one error and introduce another.** In a [second-read replay](second-read/allocation.md), disagreement avoided more misses, while a learned queue avoided more extra positive calls. Which is preferable depends on the losses and time budget.
+- **Check the cost of doing nothing.** [Always deferring](agent-language/tables.md) beat both lexical readers at the primary price. A [row checker](agent-language/lookup.md) improved on deferral but answered only 3.46% of eligible claims.
+
 ## What needs an independent check?
 
 - **Does acting on an earlier warning help?** The [first review](early-warning/policy.md) classified 51 papers. Two independent readers can now use the [same rubric](early-warning/policy-form.md) to look for a direct comparison. Keep earlier detection and better outcomes separate.
@@ -16,7 +22,7 @@ To see the work blocking the main question, run `python3 frontier init` followed
 | --- | --- | --- |
 | [Clinical search](question-search/) · Which detail helps find a paper? | Asking the question type found a known match in the first five for 32 vs 29 of 60 cases, then [11 vs 9 of 30](question-search/transfer.md). Missing judgments could reverse both comparisons. [Try choosing the next review](question-search/transfer-review.md). | `just verify-search` |
 | [Replication](replication/) · Which seven sets of estimates should we buy? | The model predicted a saving of 0.48 points per 28 decisions and lost 0.15 against stopping. The test used 722 observations from 48 other source groups. | `just verify-replication` |
-| [Transit](transit/) · Which flights deserve a departure update? | Checking the closest calls beat choosing by predicted savings. The latter beat random overall but won in only two of eight destinations. | `just verify-transit` with 2013 inputs, then [2014](transit/switches.md#replay) and [2015–24](transit/years.md#replay) with December archives |
+| [Transit](transit/) · Which flights deserve a departure update? | Closest calls won in 2013. The original savings model beat a December adjustment in eight of ten later years. | `just verify-transit` with 2013 inputs, then [2014](transit/switches.md#replay) and [2015–24](transit/years.md#replay) with December archives |
 
 The costs in these studies are illustrative. A search hit measures retrieval. A forecast score measures accuracy at stated costs. Neither establishes a benefit to a patient.
 
@@ -25,7 +31,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
 | [Reference expansion](search-expansion/) | Can twenty citation slots recover papers missed by keywords? | [Replay](search-expansion/#replay) with private rankings and NIST judgments using `python research/search-expansion/score_expansion.py .local/expansion-study`. |
-| [Medical exports and imports](export-entry/) | Does related trade predict export entry? [Replay ten-slot lists](export-entry/leads.md#replay) with atlas-v1. Does [earlier trade](export-entry/consumer-results.md) identify better alternative partners? | `just collections sql --collection atlas-v1 < research/export-entry/entry.sql` with atlas-v1. [Other queries](export-entry/#replay) also use atlas-bilateral-v1 or medical-imports-v1. |
+| [Medical exports and imports](export-entry/) | Run `just verify-atlas-studies` with core and bilateral data. Does related trade predict export entry? [Replay ten-slot lists](export-entry/leads.md#replay) with atlas-v1. Does [earlier trade](export-entry/consumer-results.md) identify better alternative partners? | `just collections sql --collection atlas-v1 < research/export-entry/entry.sql` with atlas-v1. [Other queries](export-entry/#replay) also use atlas-bilateral-v1 or medical-imports-v1. |
 | [Material dependencies](material-paths/) | Trace possible paths from helium and rare earths to vehicles. | Check [USLCI coverage](material-paths/recipes.md#inventory-coverage) with uslci-v1, replay [a pipe recipe](material-paths/recipes.md) with two USLCI records, [check USGS codes](material-paths/enduses.md) with enduses-v1 and production-v1, [check production models](material-paths/production.md#replay) or [replay four queries](material-paths/#replay) using minerals, SEC, GLEIF and trademarks. |
 | [Company evidence](company-evidence/) | Compare trademark applicants, legal entities and reported Defense country fields. | Follow the [offline checks](company-evidence/#replay) with four collections. |
 | [Grant follow-up](grant-traces/) | [Trace one paper](grant-traces/#follow-one-paper), [test 100 reviews](grant-traces/transfer.md) and [compare ledgers](grant-traces/differences.md). | `just verify-funding "$FUNDING"` with [local funding tables](../data/funding/) and two PMID-year extracts. |

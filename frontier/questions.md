@@ -129,7 +129,7 @@ A New Zealand lottery followed 88 researchers but consent bars sharing applicant
 
 A simple sort led the industry model on sustained exports, but the result can reverse under missing labels. Six-digit data from the same release recovered none of the gaps.
 
-Freeze the 120 unresolved rows favoring the industry model and a comparison set favoring the direct sort. Check another reporting source for compatible annual HS92 exports. Document country coverage, valuation and revisions before combining observations.
+A masked packet covers all 488 unresolved cases with unequal weights and 240 observed controls. Verify exporter, HS92, year and valuation coverage against another reporting source before recomputing the bounds. [Continue here](../research/export-entry/review.md)
 
 **Test**  Use reported overlap to audit mapping and valuation. Retain unresolved cases and recompute paired bounds. Only declare a stable ordering if the bounds exclude zero. Never infer a producer or origin from a trade flow alone.
 

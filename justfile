@@ -184,3 +184,27 @@ collections *args="check":
 # Rebuild all six original US inputs in memory without contacting providers.
 verify-collections root:
     @uv run --locked python -m data.collections.replay {{quote(root)}}
+
+# Check cached Atlas study aggregates locally. The long refit is opt-in in forecast.md.
+verify-atlas-studies:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    study=research/export-entry
+    verify_atlas_result() {
+        local script="$1" expected="$2"
+        shift 2
+        uv run --locked --offline python "$study/$script.py" "$@" | cmp - "$study/$expected.json"
+        printf '%s matched\n' "$expected"
+    }
+    uv run --locked --offline python "$study/check_forecast.py"
+    verify_atlas_result fixed_fit fixed
+    verify_atlas_result transfer_distance transfer
+    verify_atlas_result product_leads leads
+    verify_atlas_result threshold threshold
+    verify_atlas_result persistence persistence
+    verify_atlas_result followup_gaps gaps
+    verify_atlas_result exporter_groups populations
+    verify_atlas_result precision precision
+    verify_atlas_result routes route-results --score
+    verify_atlas_result lookback lookback
+    verify_atlas_result consumer consumer-results --score

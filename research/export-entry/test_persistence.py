@@ -39,3 +39,23 @@ def test_membership_at_thresholds():
     assert not scopes(True, 10**10 - 1)["10B"]
     with pytest.raises(ValueError):
         scopes(True, None)
+
+
+def test_packet_masks_results_and_keeps_all_discordant_unknowns():
+    from gap_review import select
+
+    rows = [
+        (2004, 1, "0001", 1, 0, None, 2, "AAA"),
+        (2004, 2, "0001", 0, 1, None, 0, "BBB"),
+        (2004, 3, "0001", 0, 1, True, 3, "CCC"),
+        (2004, 4, "0001", 1, 0, False, 3, "DDD"),
+        (2004, 5, "0001", 1, 1, None, 0, "EEE"),
+        (2004, 6, "0001", 1, 0, False, 1, "FFF"),
+    ]
+    records, summary = select(rows, 1)
+    assert (records, summary) == select(reversed(rows), 1)
+    assert set(summary.values()) == {1}
+    assert {r["atlas_country"] for r in records} == {1, 2, 3, 4}
+    assert all(set(r) == {"iso3", "atlas_country", "id", "years", "hs92"} for r in records)
+    with pytest.raises(ValueError, match="controls"):
+        select(rows, 2)
