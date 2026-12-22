@@ -9,7 +9,7 @@ import duckdb
 import openpyxl
 import pyarrow as pa
 
-from . import expansion, health, inputs
+from . import enduses, expansion, health, inputs
 from .catalog import RECIPE, US
 from .fetch import DELTAS
 
@@ -65,6 +65,8 @@ def logistics(db, archive, scratch):
 
 
 def materialize(db, key, archive, source, scratch):
+    if source.reader in {"enduses", "yearbook"}:
+        return enduses.materialize(db, key, archive, source, scratch)
     if source.reader in {"codes", "benchmark", "energy", "mine_counts"}:
         return inputs.materialize(db, archive, source.reader, scratch)
     if source.reader in {"filers", "minerals"}:

@@ -24,7 +24,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
-| [Material dependencies](material-paths/) | Trace possible paths from helium and rare earths to vehicles. | [Check production models](material-paths/production.md#replay) or [replay four queries](material-paths/#replay) using minerals, SEC, GLEIF and trademarks. |
+| [Material dependencies](material-paths/) | Trace possible paths from helium and rare earths to vehicles. | Replay [a pipe recipe](material-paths/recipes.md) with two USLCI records, [check USGS codes](material-paths/enduses.md) with enduses-v1 and production-v1, [check production models](material-paths/production.md#replay) or [replay four queries](material-paths/#replay) using minerals, SEC, GLEIF and trademarks. |
 | [Company evidence](company-evidence/) | Compare trademark applicants, legal entities and reported Defense country fields. | Follow the [offline checks](company-evidence/#replay) with four collections. |
 | [Grant follow-up](grant-traces/) | [Trace one paper](grant-traces/#follow-one-paper), [test 100 reviews](grant-traces/transfer.md) and [compare ledgers](grant-traces/differences.md). | `just verify-funding "$FUNDING"` with [local funding tables](../data/funding/) and two PMID-year extracts. |
 | [Second reads](second-read/) | Compare ten rereads per radiologist, a [two-stage queue](second-read/decisions.md) and the [count of readers vs sessions](second-read/units.md). | `just verify-reads` with [Collab-CXR](second-read/#replay). `python3 research/second-read/capacity.py` with Git alone. |
