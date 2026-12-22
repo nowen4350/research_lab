@@ -47,7 +47,8 @@ def source(root, name):
     return archive(root, name, "supply-files.json")
 
 
-def panel(root):
+def panel(root, years=(2024, 2025)):
+    wanted = set(map(str, years))
     history = {k: {} for k in set(TECH.values())}
     for file, labels in PANELS.items():
         html = source(root, file).read_text()
@@ -55,7 +56,7 @@ def panel(root):
             cells = [
                 s.strip().replace(",", "") for s in re.findall(r"<td [^>]*>([^<>]*)</td>", line)
             ]
-            if not cells or cells[0] not in {"2024", "2025"}:
+            if not cells or cells[0] not in wanted:
                 continue
             year = cells[0]
             for tech, mw, cf in zip(labels, cells[1::2], cells[2::2], strict=True):
@@ -64,12 +65,12 @@ def panel(root):
                 if year in history[tech] or not cf.endswith("%") or not 0 < float(cf[:-1]) <= 100:
                     raise ValueError("Annual capacity table format changed")
                 history[tech][year] = {"summer_mw": float(mw), "cf_pct": float(cf[:-1])}
-    if not all(set(x) == {"2024", "2025"} for x in history.values()):
+    if not all(set(x) == wanted for x in history.values()):
         raise ValueError("Missing EIA technology-year")
     return history
 
 
-def national(root, filename, msn):
+def national(root, filename, msn, years=(2019, 2024, 2025)):
     data = {}
     with source(root, filename).open(newline="") as f:
         for row in csv.DictReader(f):
@@ -79,7 +80,7 @@ def national(root, filename, msn):
             if row["Unit"] != "Million Kilowatthours" or code in data:
                 raise ValueError("Bad EIA unit or duplicate month")
             data[code] = float(row["Value"]) / 1000
-    output = {str(y): round(data[100 * y + 13], 6) for y in (2019, 2024, 2025)}
+    output = {str(y): round(data[100 * y + 13], 6) for y in years}
     for y in (2025, 2026):
         keys = [100 * (y - 1) + m for m in (10, 11, 12)] + [100 * y + m for m in range(1, 10)]
         output[f"year_to_sep_{y}"] = round(sum(data[k] for k in keys), 6)
@@ -114,22 +115,23 @@ def demand(root):
     }
 
 
-def fraction(year, month, delay=0):
-    """Fraction of 2030 after the event month. Retirement uses the same convention."""
+def fraction(year, month, delay=0, *, target=2030):
+    """Fraction of the target year after the event month. Retirement uses the same convention."""
     if year <= 0 or not 1 <= month <= 12 or delay < 0:
         raise ValueError("Invalid month")
-    return min(12, max(0, (2031 - year - delay) * 12 - month)) / 12
+    return min(12, max(0, (target + 1 - year - delay) * 12 - month)) / 12
 
 
 def values(record, field):
     return str(record[field] or "").strip()
 
 
-def units(sheet):
+def units(sheet, vintage):
     rows = sheet.iter_rows(values_only=True)
-    if "November 2026" not in str(next(rows)[0]):
+    if f"November {vintage}" not in str(next(rows)[0]):
         raise ValueError("Wrong generator vintage")
-    next(rows)
+    if vintage >= 2020:
+        next(rows)  # Older files go directly from the title to the column headers.
     fields = [" ".join(str(x).split()) for x in next(rows)]
     for row in rows:
         record = dict(zip(fields, row, strict=True))
@@ -138,7 +140,8 @@ def units(sheet):
         yield record
 
 
-def aggregate(records):
+def aggregate(records, *, vintage=2026):
+    target = vintage + 4
     stats = Counter()
     profiles = {tech: Counter() for tech in set(TECH.values())}
     seen = set()
@@ -146,7 +149,7 @@ def aggregate(records):
         status = values(record, "Status")
         prefix = "Planned Operation" if planned else "Planned Retirement"
         year = int(values(record, prefix + " Year") or 0)
-        if planned and not 0 < year <= 2030:
+        if planned and not 0 < year <= target:
             continue
         tech = TECH.get(values(record, "Technology"))
         mw = float(values(record, "Net Summer Capacity (MW)") or 0)
@@ -154,8 +157,8 @@ def aggregate(records):
             if tech and status.startswith("(OA)"):
                 stats["expected_return_mw"] += mw
                 month = int(values(record, prefix + " Month") or 6)
-                share = 1 - fraction(year, month) if 0 < year <= 2030 else 1
-                profiles[tech]["return_2030"] += mw * share
+                share = 1 - fraction(year, month, target=target) if 0 < year <= target else 1
+                profiles[tech][f"return_{target}"] += mw * share
             continue
         if not tech:
             label = "plans" if planned else "operating"
@@ -176,39 +179,49 @@ def aggregate(records):
         month = int(values(record, prefix + " Month") or 0)
         if planned:
             stats["plans"] += 1
-            if (year, month) <= (2026, 11):
+            if (year, month) <= (vintage, 11):
                 stats["already_due_mw"] += mw
             t["new"] += mw
-            t["new_2030"] += mw * fraction(year, month)
-            t["late_2030"] += mw * fraction(year, month, 1)
+            t[f"new_{target}"] += mw * fraction(year, month, target=target)
+            t[f"late_{target}"] += mw * fraction(year, month, 1, target=target)
             if status.startswith(("(V)", "(U)", "(TS)")):
-                t["started_2030"] += mw * fraction(year, month)
+                t[f"started_{target}"] += mw * fraction(year, month, target=target)
         else:
             stats["operating"] += 1
             t["operating"] += mw
-            if 0 < year <= 2030:
+            if 0 < year <= target:
                 stats["retirements"] += 1
                 if not month:
                     stats["missing_retirement_month_mw"] += mw
                 t["retire"] += mw
-                t["retire_2030"] += mw * fraction(year, month or 6)
+                t[f"retire_{target}"] += mw * fraction(year, month or 6, target=target)
     return {tech: {k: round(x, 5) for k, x in c.items()} for tech, c in profiles.items()}, {
         k: round(x, 3) for k, x in stats.items()
     }
 
 
-def run(root):
-    history = panel(root)
-    file = archive(root, "november_generator2026.xlsx")
+def fleet_snapshot(root, vintage, manifest):
+    file = archive(root, f"november_generator{vintage}.xlsx", manifest)
     book = load_workbook(file, read_only=True, data_only=True)
     try:
         fleet, stats = aggregate(
-            (name == "Planned", r) for name in ("Operating", "Planned") for r in units(book[name])
+            (
+                (name == "Planned", r)
+                for name in ("Operating", "Planned")
+                for r in units(book[name], vintage)
+            ),
+            vintage=vintage,
         )
     finally:
         book.close()
     if not all(p.get("operating", 0) > 0 for p in fleet.values()) or not stats["plans"]:
         raise ValueError("No units in scope")
+    return fleet, stats
+
+
+def run(root):
+    history = panel(root)
+    fleet, stats = fleet_snapshot(root, 2026, "grid-files.json")
     return {
         "observed_mw_and_cf": history,
         "net_summer_mw": fleet,

@@ -26,7 +26,7 @@ Run `just verify-datacenter-papers "$MARKDOWN_ROOT"` against the selected versio
 
 ## External records
 
-The local texts did not supply current commissioning records, complete material-ledger data or observations from the US grid. We checked those against operator disclosures, equipment manuals, the Irish CSO, ERCOT, US EIA, Berkeley Lab and industry publications. The [replay table](README.md#replay) links the hashes for the 45 original inputs. Each analysis cites its own records and states how the measures differ.
+The local texts did not supply current commissioning records, complete material-ledger data or observations from the US grid. We checked those against operator disclosures, equipment manuals, the Irish CSO, ERCOT, US EIA, Berkeley Lab and industry publications. The [replay table](README.md#replay) links the hashes for the 49 original inputs. Each analysis cites its own records and states how the measures differ.
 
 Some figures have only manual source verification, including the [S&P estimates, E2E engineering report and Oracle call](references.json), the dated [Axe Compute disclosures](projects.md#power-before-customer-acceptance), statements of guidance, and the drawing of the [component graph](components.json). The source digests in the numerical replays cover only the files named in their manifests. A replay checks reproducibility, not the accuracy of a company's statements. Public filings may change, and a company's announcement can lag physical completion.
 

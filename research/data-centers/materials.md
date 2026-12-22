@@ -2,7 +2,7 @@
 
 ## The annual construction flow
 
-[S&P Global's 2025 scenario, slide 28](https://www.spglobal.com/content/dam/spglobal/s1/en/documents/general/investor-client-council-h1-2025-presentation-slides.pdf#page=28) puts 2026 material demand from data center growth at roughly **26 million metric tonnes of concrete, 6.5 million of steel and 1.4 million of copper**. These are modeled annual amounts for the industry, assuming steel-based facilities. Concrete includes aggregates and water. The figure is for concrete as a product, so counting its mass again as cement would overstate cement demand.
+[S&P Global's 2025 scenario, slide 28](https://www.spglobal.com/content/dam/spglobal/s1/en/documents/general/investor-client-council-h1-2025-presentation-slides.pdf#page=28) puts 2026 material demand from data center growth at roughly **26 million metric tonnes of concrete, 6.5 million of steel and 1.4 million of copper**. These are modeled annual amounts for industry growth. The slide assumes steel-based facilities and shows an upper range for the building shell. The figures are useful for scale, with no measured 2026 total in that publication. Concrete includes aggregates and water. The figure is for concrete as a product, so counting its mass again as cement would overstate cement demand.
 
 For scale, the copper number is 4.8% of [2025 world refinery output of 29 Mt](../production-graph/robotics.md). This compares different years. Finished copper demand is supplied in part by recycling. The ratio is neither spare capacity nor the share that has to come from new mines.
 

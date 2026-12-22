@@ -8,7 +8,8 @@ Research as of December 22, 2026. We use US generation data, worldwide company d
 |---|---|
 | [Are the GPUs going into service?](projects.md) | A 1,024-GPU cluster took at least 105 days from receipt to service. A separate 2,304-GPU cohort met its target quarter. A global installed share cannot be recovered from sales. |
 | [Which inputs matter?](materials.md) | One delivered 168 MW building used more than 6,100 reported tons of steel and nearly 25,000 yd³ of concrete. Different designs give very different intensities. Trace 32 new [graph relationships](components.json). |
-| [How much energy?](energy.md) | US demand grows 457 TWh in the lab's reference case, or 52 GW around the clock. Our fixed-rate fleet calculation gives 463 TWh extra delivered in 2030, falling to 389 with a year's slip. |
+| [How much energy?](energy.md) | US data center demand grows 457 TWh from 2024 to 2030 in Berkeley Lab's reference case, or 52 GW around the clock. Our fleet calculation gives 462.5 TWh extra delivered in 2030, falling to 389.5 with a year's slip. |
+| [How close was this calculation in earlier years?](history.md) | The average absolute difference from later national generation growth after a loss allowance was 67.6 TWh in four overlapping comparisons, much larger than the 5.5 TWh scenario margin. |
 | [How much of the requested power gets used?](texas.md) | ERCOT found that site peaks averaged 49.8% of requested MW for data centers entering service in 2022–24. A separate survey found 14 of 429 proposed facilities expected no net grid draw in 2032. |
 | [Do the grid projects open on time?](schedule.md) | Of 46.80 GW scheduled for January–November 2026 in the previous December, 30.25 GW were confirmed operating by November. Only 13.16 GW reported starts by their original month. |
 | [Will the energy be there each hour?](hourly.md) | In a pooled wind and solar example with annual energy matched to load and a four-hour battery, backup still supplies 9.4–9.5% of demand across three years. |
@@ -19,17 +20,18 @@ Only the [generation schedule comparison](grid-protocol.md) had a forecast seale
 
 From the repository root, run `just verify-datacenter-model` first. It needs only the Git tree and locked Python environment. It recalculates the [annual scenarios](supply-results.json), [equipment and sales scenarios](build-results.json) and tests the graph, numerical bounds and historical aggregates. Change the hypothetical load with `uv run --locked --offline python research/data-centers/buildout.py size 100 --pue 1.2 --load 0.7`.
 
-For the complete numerical replay run `just verify-data-centers .local`. The 45 exact source files (487,470,783 bytes) live under `.local/datacenters/raw/` on the compute host. Put each file at the manifest key, using the original bytes. Public URLs may be revised. All numerical replays are offline and the input checks reject changed bytes.
+For the complete numerical replay run `just verify-data-centers .local`. The 49 exact source files (520,169,155 bytes) live under `.local/datacenters/raw/` on the compute host. Put each file at the manifest key, using the original bytes. Public URLs may be revised. All numerical replays are offline and the input checks reject changed bytes.
 
 | Input digests | Calculation |
 |---|---|
 | [Eight generator files](grid-files.json) | [Sealed schedule](grid-lock.json) and [coverage](pipeline-results.json) against later inventories |
 | [Five power sources](supply-files.json) plus November 2026 | [Summer MW, capacity factors, end use, net generation and demand](power-inputs.json) |
+| [Four November lists](past-files.json) and national power sources | [Earlier four-year planning comparisons](fleet-history.json) against 2022–25 |
 | [Four older](prior-hourly-files.json) and [three newer](hourly-files.json) hourly files | [Energy matching and flexible work](hourly-results.json) |
 | [Five operator disclosures and four ERCOT files](operator-files.json) | [Reported consumption and growth](operator-results.json) and selected milestones |
 | [Fifteen project records](project-files.json), [chip estimates](sales-files.json) | [Physical counts and sales flow](build-inputs.json), with [reviewed manual inputs](references.json) for context |
 
-The full replay regenerates and compares eight aggregate files, checking the forecast seal before the November test. Narrative citations and manual inputs still require source review. No GPU telemetry or private project register was obtained. The optional [literature replay](sources.md) is independent of the numerical inputs.
+The full replay regenerates and compares nine aggregate files, checking the forecast seal before the November test. Narrative citations and manual inputs still require source review. No GPU telemetry or private project register was obtained. The optional [literature replay](sources.md) is independent of the numerical inputs.
 
 ## Proven statements
 

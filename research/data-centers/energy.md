@@ -41,7 +41,7 @@ For each change in MW, multiply by the applicable share of the year, capacity fa
 
 Positive values mean more modeled incremental energy than incremental demand. Negative values leave a requirement for other sources or less demand. The last row fixes the lab's conditional estimate of other growth even when varying data center demand. We have no independent decomposition of the NERC total.
 
-**The +5.5 TWh reference difference with flat other demand is small relative to modeling error.** Losing 1.25% of the listed additions' energy erases it. In the opposite direction, only 38.2% of nameplate MW starting in 2023–November 2026 and still operating appeared by unit and fuel in the December 2022 plans. See the [two directions of the schedule test](schedule.md#reverse-the-denominator).
+**The +5.5 TWh reference difference with flat other demand is small relative to modeling error.** The same method applied to [four older November lists](history.md) missed growth inferred from later capacity at fixed rates by 45.3 TWh on average in absolute terms. Against growth in total net generation after the loss allowance, the corresponding error was 67.6 TWh. Losing 1.25% of the listed additions' energy erases it. In the opposite direction, only 38.2% of nameplate MW starting in 2023–November 2026 and still operating appeared by unit and fuel in the December 2022 plans. See the [two directions of the schedule test](schedule.md#reverse-the-denominator).
 
 | One change at a time | Modeled TWh increase |
 |---|---:|

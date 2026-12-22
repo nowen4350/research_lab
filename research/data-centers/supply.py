@@ -21,6 +21,7 @@ def flows(
     *,
     factor="2025",
     base_factor=None,
+    base_year="2024",
     plans="new_2030",
     retire="retire_2030",
     cc_points=0,
@@ -37,7 +38,7 @@ def flows(
         ref = hist[name]
         cf = ref[factor]["cf_pct"] + (cc_points if name == "gas_cc" else 0)
         baseline = delivered(
-            ref["2024"]["summer_mw"], ref[base_factor or factor]["cf_pct"], delivery, base_hours
+            ref[base_year]["summer_mw"], ref[base_factor or factor]["cf_pct"], delivery, base_hours
         )
         available = row["operating"] + (row.get("return_2030", 0) if returns else 0)
         operating = delivered(available, cf, delivery) - baseline

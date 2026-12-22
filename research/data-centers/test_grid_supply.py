@@ -1,6 +1,7 @@
 from dataclasses import replace
 
 import pytest
+from fleet_history import compare as compare_history
 from inventory import Unit
 from ledger import read
 from pipeline import compare
@@ -100,3 +101,43 @@ def test_cross_check_reported_capacity():
     assert annual["2025"]["all"]["confirmed_plan_size"] == cohort["confirmed_mw"]
     assert annual["2025"]["all"]["scheduled"] == cohort["planned_mw"]
     assert cohort["criterion_met"] and cohort["stage_minus"]["history"]["interval"][1] < 0
+
+
+def test_earlier_vintage_uses_its_calendar_and_prior_rates():
+    plan = entry(11, "V", "Planned Operation", year=2022, month=6)
+    plan2 = entry(12, "V", "Planned Operation", year=2023, month=6)
+    units, counts = aggregate([(True, plan), (True, plan2)], vintage=2018)
+    assert counts["plans"] == 1
+    assert units["solar_pv"]["new_2022"] == 6
+    assert units["solar_pv"]["late_2022"] == 0
+
+    history = {
+        "gas_cc": {
+            "2016": {"summer_mw": 1000, "cf_pct": 50},
+            "2017": {"cf_pct": 50},
+            "2022": {"summer_mw": 2000, "cf_pct": 25},
+        }
+    }
+    fleet = {"gas_cc": {"operating": 1000, "new_2022": 1100, "retire_2022": 100}}
+    result = compare_history(2018, fleet, history, {"2016": 25, "2022": 26})["comparisons_twh"]
+    assert result["listed"] == result["reported_fleet_at_fixed_rates"] == 4.161
+    assert result["same_groups_at_reported_rates"] == -0.011
+    assert result["all_net_generation_after_allowance"] == 0.95
+
+
+def test_past_plan_aggregation():
+    results = read("fleet-history.json")
+    assert set(results) == {"2018", "2019", "2020", "2021"}
+    errors = []
+    for row in results.values():
+        metrics = row["comparisons_twh"]
+        parts = row["listed_minus_reported_fleet_by_tech_twh"]
+        assert len(parts) == 11
+        assert sum(parts.values()) == pytest.approx(
+            metrics["listed_minus_reported_fleet"], abs=0.006
+        )
+        assert sum(map(abs, parts.values())) == pytest.approx(
+            metrics["sum_of_absolute_fleet_differences"], abs=0.006
+        )
+        errors.append(abs(metrics["listed_minus_generation"]))
+    assert round(sum(errors) / len(errors), 1) == 67.6

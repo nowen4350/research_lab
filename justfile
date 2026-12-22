@@ -289,6 +289,7 @@ verify-data-centers root=".local":
     uv run --locked --offline python research/data-centers/schedule.py {{quote(root)}}
     uv run --locked --offline python research/data-centers/pipeline.py {{quote(root)}}
     uv run --locked --offline python research/data-centers/power_inputs.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/fleet_history.py {{quote(root)}}
     uv run --locked --offline python research/data-centers/supply.py
     uv run --locked --offline python research/data-centers/hours.py {{quote(root)}}
     uv run --locked --offline python research/data-centers/operators.py {{quote(root)}}
