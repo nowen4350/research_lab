@@ -79,6 +79,10 @@ def score(root):
     plan, lock = prepare(root)
     if lock != json.loads((HERE / "switch-lock.json").read_bytes()):
         raise ValueError("Forecast lock changed")
+    return observe(root, plan, lock)
+
+
+def observe(root, plan, lock):
     inputs = []
     for key in ("departures", "arrivals"):
         data, h = read(root / "transfer", key)

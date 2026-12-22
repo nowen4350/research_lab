@@ -18,10 +18,11 @@ NAMES = ("raise_good", "raise_bad", "withdraw_good", "withdraw_bad", "unavailabl
 WEIGHTS = (3, -1, 1, -3, 0)
 
 
-def convert(root, download=False):
+def convert(root, download=False, *, year=2014, sha=SHA):
     folder = root / "transfer"
-    folder.mkdir(exist_ok=True)
-    path = pinned(folder / "official.zip", SOURCE, SHA, download=download, limit=40_000_000)
+    folder.mkdir(exist_ok=True, parents=True)
+    url = SOURCE.replace("2014_12", f"{year}_12")
+    path = pinned(folder / "official.zip", url, sha, download=download, limit=40_000_000)
     records = {}
     with ZipFile(path) as z:
         (name,) = [f for f in z.namelist() if f.lower().endswith(".csv")]
@@ -30,7 +31,7 @@ def convert(root, download=False):
                 a, b = r["Origin"], r["Dest"]
                 if a not in ORIGINS or b not in DESTINATIONS:
                     continue
-                if int(r["Year"]) != 2014 or int(r["Month"]) != 12:
+                if int(r["Year"]) != year or int(r["Month"]) != 12:
                     raise ValueError("Wrong month")
                 number = int(r["Flight_Number_Reporting_Airline"])
                 clock = int(r["CRSDepTime"])
@@ -118,16 +119,18 @@ def forecast(root, schedule):
     return decisions
 
 
-def prepare(root, download=False):
-    partitions = convert(root, download)
-    schedule, source = read(root / "transfer", "schedule")
+def prepare(root, download=False, *, year=2014, sha=SHA):
+    folder = root if year == 2014 else root / "years" / str(year)
+    protocol = "switch-protocol.md" if year == 2014 else "years-protocol.md"
+    partitions = convert(folder, download, year=year, sha=sha)
+    schedule, source = read(folder / "transfer", "schedule")
     if partitions["schedule"] != source:
         raise ValueError("Schedule changed")
     choices = forecast(root, schedule)
     rows = choices["reservations"]
     lock = dict(
-        archive=SHA,
-        protocol=digest((HERE / "switch-protocol.md").read_bytes()),
+        archive=sha,
+        protocol=digest((HERE / protocol).read_bytes()),
         partitions=partitions,
         training=digest((HERE / "commitment.json").read_bytes()),
         scheduled=len(rows),
