@@ -59,6 +59,8 @@ Yet the internal motion differs. Both tables have column sums of eight, so a uni
 
 **Which view is worth buying?** In a [simulated fork](fork.md), waiting for the side view can help even when the branches have exactly the same height. Across 32 reserved settings the lowest-loss tracker was faster but chose the wrong branch more often. Two simple shortcuts saved 63.1% of the wait while preserving each setting's rates of wrong and unresolved decisions. A counterexample shows when the shortcuts fall short.
 
+[When can an unseen reply be ignored?](rare.md) A simulation tests how much calibration the shortcut needs and what happens after the error distribution changes.
+
 ## Check the paper trail
 
 ```bash

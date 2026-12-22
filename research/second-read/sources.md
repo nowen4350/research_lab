@@ -44,3 +44,13 @@ lab-papers show pmid:40319039
 | `"decide lab"` | Both | 1 |
 
 We verified material claims against abstracts, articles, the data dictionary and source code. The local Collab-CXR query missed the 2026 Scientific Reports article. Its abstract and analysis code were found on the web. No formal sensitivity estimate for this search is available.
+
+## Looking for an unaided repeat
+
+On 22 December 2026, [a broader abstract screen](timing.sql) in the same local PubMed snapshot matched 103 records describing imaging, assistance and repeat observations with a possible comparison. A second text filter prioritized five abstracts mentioning controls or repeated forms of assistance. None of those five descriptions established the required comparison. The other 98 were not individually adjudicated.
+
+- [PMID 29853222](https://pubmed.ncbi.nlm.nih.gov/29853222/) reverses the order of assisted and unaided interpretation after a month. Each sequence still contains an assisted reading.
+- [PMID 15195010](https://pubmed.ncbi.nlm.nih.gov/15195010/) uses one conventional reading and two different aids. [PMID 22447377](https://pubmed.ncbi.nlm.nih.gov/22447377/) examines feedback and assistance.
+- [PMID 42520630](https://pubmed.ncbi.nlm.nih.gov/42520630/) concerns selection into a third reading. [PMID 36292124](https://pubmed.ncbi.nlm.nih.gov/36292124/) discusses screening controls.
+
+Replay with `data/pubmed/sql < research/second-read/timing.sql` against the full native snapshot. Abstracts can omit the comparison, and a literal search for “second look” also retrieves a product name. A useful next search would inspect arm descriptions in trial registries for two unaided decisions by the same reader, in addition to delayed assistance.

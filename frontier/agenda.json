@@ -1219,5 +1219,29 @@
         "body": "Near misses and narrow wins illustrate why attrition deserves its own outcome."
       }
     ]
+  },
+  {
+    "id": "machines.audit",
+    "track": "machines",
+    "kind": "check",
+    "priority": 3,
+    "minutes": 30,
+    "question": "Can a small ongoing audit catch an error shift before it changes many labels?",
+    "reason": "A stationary skip rule can fail when an interrupt becomes more common after calibration.",
+    "next_step": "Compare a running likelihood ratio with scheduled restarts under an immediate and a late change. Charge for audits and for skipped disagreements.",
+    "test": "Bound the chance of a false alarm over one fixed horizon. Report detection by the deadline, expected measurements and missed disagreements. Include a setting where the audit is too slow.",
+    "needs": [
+      "machines.rare"
+    ],
+    "related": [
+      "agents.cost"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "body": "The calibrated shortcut was fragile under a change in the reply law.",
+        "ref": "repo:research/micromachines/rare.md"
+      }
+    ]
   }
 ]

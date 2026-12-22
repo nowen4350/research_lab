@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (14)
+## Ready to investigate (13)
 
 <a id="search-review"></a>
 
@@ -105,7 +105,7 @@ Collect independently authored statements and intended meanings from new report 
 
 The paired film study always gave AI access on the second pass. Recall, practice and fatigue can also change a judgment.
 
-NCT07675694 compares the order of the film and AI output. Both arms see the output. Look for a repeat-read arm that never receives it and check the reference, time budget and decision endpoint. [Continue here](../research/second-read/sources.md)
+A broader screen prioritized five of 103 abstracts and identified no confirmed unaided repeat arm among the five. Search registry arm descriptions and adjudicate delayed assistance versus two unaided decisions on the same images. [Continue here](../research/second-read/sources.md)
 
 **Test**  For one finding and a fixed time budget, separate corrections, reversals, shared errors, delays and changes in action. Require a separate group with no suggestion on either pass before attributing an effect to AI.
 
@@ -147,18 +147,6 @@ Draw three candidate causal graphs with the same observed association. List whic
 
 `systems.origin` · collect · about 25 min for the next step · [pmid:42735774](https://pubmed.ncbi.nlm.nih.gov/42735774) · [nct:NCT06653127](https://clinicaltrials.gov/study/NCT06653127)
 
-<a id="machines-rare"></a>
-
-### When can a tracker safely ignore a reply it has never seen?
-
-We skipped a purchase when every possible reply led to the same action. A short recording can make a rare reply look impossible.
-
-Fix a budget for a finite calibration record. Compare treating missing replies as impossible, keeping the full list, and using simultaneous upper confidence bounds on the missed probability.
-
-**Test**  On a new synthetic error family, freeze choices before opening rare outcomes. Report time saved, changes to wrong and unresolved rates, and the frequency of failed guarantees by setting. Include a shift in the error law.
-
-`machines.rare` · reason · about 30 min for the next step · Needs [machines.fork](#machines-fork) · [research/micromachines/fork.md](../research/micromachines/fork.md)
-
 <a id="systems-delay"></a>
 
 ### How can we tell a twenty-year influence from a short-lived warning sign of disease?
@@ -197,7 +185,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (29)
+## Checks with results (31)
 
 <a id="search-stopping"></a>
 
@@ -422,6 +410,22 @@ Among 628 expressions there were nine large gaps in seven abstracts. One was a c
 The disjoint tables account for all 55 differences among 4,524 projects in FY2016 and 60 of 4,902 in FY2019. A change of institution was recorded for 19 of 55 and 16 of 60. The next year contained a single exactly offsetting action in 31 and 26 cases. The numbers alone do not show which payments correct prior periods. No amounts were reassigned. [Read the check](../research/grant-traces/differences.md)
 
 `funding.amounts` · [research/grant-traces/fy2016-v1.json](../research/grant-traces/fy2016-v1.json)
+
+<a id="machines-audit"></a>
+
+### Can a small ongoing audit catch an error shift before it changes many labels?
+
+For one simulated stream, auditing every fifth opportunity with a midpoint restart caught 89.7% of midpoint changes but only 2.7% of changes in the last quarter. The nine schedules had at most 3.65% false alarms at the null boundary. [Read the check](../research/micromachines/rare.md)
+
+`machines.audit` · Needs [machines.rare](#machines-rare) · [research/micromachines/rare.md](../research/micromachines/rare.md)
+
+<a id="machines-rare"></a>
+
+### When can a tracker safely ignore a reply it has never seen?
+
+In 32 synthetic settings, a zero-change rule with simultaneous bounds saved time at 640 examples per context. Worst stationary failure stayed below 0.09%. With a 0.1% to 5% interrupt shift it approached certainty. [Read the check](../research/micromachines/rare.md)
+
+`machines.rare` · Needs [machines.fork](#machines-fork) · [research/micromachines/fork.md](../research/micromachines/fork.md)
 
 <a id="machines-hidden"></a>
 

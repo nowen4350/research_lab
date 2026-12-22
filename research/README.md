@@ -40,7 +40,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 | Study | What to try | Run from the root |
 | --- | --- | --- |
-| [Micromachines](micromachines/) | Trace six linked reports, [check federal award links](micromachines/bench.md), [recover hidden motion](micromachines/measurement.md) and [test which reading to skip](micromachines/fork.md). | `just verify-motion` with Git alone. Live grant checks are optional. |
+| [Micromachines](micromachines/) | Trace six linked reports, [check federal award links](micromachines/bench.md), [recover hidden motion](micromachines/measurement.md) and [test which reading to skip](micromachines/fork.md). [Calibrate the shortcut](micromachines/rare.md#replay) with `python research/micromachines/rare_score.py`. | `just verify-motion` with Git alone. Live grant checks are optional. |
 | [Value of information](value-of-information/) | Compare exact, greedy and learned decisions on synthetic problems, including a [late shipment](../data/supply-chain/). | `just decisions` |
 | [Shared vehicle](early-warning/spillover.md) in Early warning | Check when saving one long delivery can delay three others. | `python3 research/early-warning/spillover.py` |
 
