@@ -1,5 +1,7 @@
 # How far can we trace a material into a vehicle?
 
+[Company capabilities](capabilities.md) connects site descriptions and tests whether patent topics transfer between applicant names.
+
 Explore [a physical recipe for concrete pipe](recipes.md), [mineral end uses by industry](enduses.md) and [industry inputs, plant composition and changing bottlenecks](production.md).
 
 A US import share measures the first link. A documented use gives a possible next link. The [DuckDB query](paths.sql) found three paths across two inputs. None identifies the supplier of a particular vehicle.

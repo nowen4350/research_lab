@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (24)
+## Ready to investigate (25)
 
 <a id="search-review"></a>
 
@@ -230,6 +230,18 @@ A 2024 manufacturer report documents US top-freezer refrigerator production desp
 **Test**  One verified producer refutes absence for that product and year. Keep suppression and missing reports unknown.
 
 `capacity.output` · collect · about 60 min for the next step · Needs [capacity.reversal](#capacity-reversal) · [research/domestic-output/README.md](../research/domestic-output/README.md)
+
+<a id="capacity-portfolios"></a>
+
+### Do patent classifications help find independently documented manufacturing operations?
+
+One subclass found matching titles in 30 of 80 slots. Title retrieval leaves actual manufacturing untested.
+
+Select a civilian process and hold out whole corporate families. Freeze a queue against volume and industry baselines before independent reviewers inspect sources.
+
+**Test**  Require more verified operations per equal review budget than both controls. Report uncertain identity, missing documentation, dates and site specificity separately.
+
+`capacity.portfolios` · check · about 60 min for the next step · [research/material-paths/capabilities.md](../research/material-paths/capabilities.md)
 
 <a id="worlds-institutions"></a>
 

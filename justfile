@@ -240,3 +240,8 @@ verify-frontiers:
 # Read three local databases and the verified subaward ZIP, returning aggregates only.
 verify-company-network root=".local/source-cache":
     PYTHONPATH=. uv run --locked --offline python research/company-evidence/network.py {{quote(root)}} --check
+
+# Rebuild patent-topic rankings and sourced process claims without a network connection.
+verify-capabilities root=".local/source-cache":
+    PYTHONPATH=. uv run --locked --offline python research/material-paths/patent_topics.py check {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/material-paths/capabilities.py {{quote(root)}} --check
