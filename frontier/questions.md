@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (26)
+## Ready to investigate (30)
 
 <a id="search-review"></a>
 
@@ -231,6 +231,18 @@ Mask documented civilian process edges. Fit hierarchical priors across similar p
 
 `capacity.graph` · reason · about 60 min for the next step · Needs [capacity.software](#capacity-software), [capacity.reversal](#capacity-reversal) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
+<a id="capacity-light"></a>
+
+### Do satellite observations improve regional estimates of industrial output beyond trade and electricity?
+
+Lighting, combustion and industrial demand can move together for different reasons.
+
+Check coverage of public Chinese regional production series first. Match geographic boundaries. Freeze later years and held-out provinces. Compare lagged production, weather, policy, trade and power with added nighttime light, thermal and NO2 observations separately.
+
+**Test**  Require at least 3% lower RMSE with a positive province-clustered lower bound. Reject specificity if services improve equally or shuffling within region and season retains the gain. Track missing cloudy periods.
+
+`capacity.light` · check · about 60 min for the next step · [research/company-evidence/air.md](../research/company-evidence/air.md)
+
 <a id="capacity-output"></a>
 
 ### Which of the remaining thirteen goods are still made domestically?
@@ -254,6 +266,42 @@ Select a civilian process and hold out whole corporate families. Freeze a queue 
 **Test**  Require more verified operations per equal review budget than both controls. Report uncertain identity, missing documentation, dates and site specificity separately.
 
 `capacity.portfolios` · check · about 60 min for the next step · [research/material-paths/capabilities.md](../research/material-paths/capabilities.md)
+
+<a id="capacity-signatures"></a>
+
+### Can independent evidence distinguish industries with unfamiliar air release lists?
+
+Chemicals alone scored 1,327 of 3,487 novel lists against 1,334 for list length.
+
+Freeze a later cohort with unseen families. Compare past patent topics against volume and industry priors, with audited company links and a within-industry shuffle. Separately forecast new reports after excluding rule changes.
+
+**Test**  Require positive paired gain over both controls on novel lists, report abstentions and test Canadian transfer without retuning. Count reports separately from verified operations.
+
+`capacity.signatures` · check · about 60 min for the next step · [research/company-evidence/air.md](../research/company-evidence/air.md)
+
+<a id="worlds-balance"></a>
+
+### Which measurement most reduces decision loss when several observations share a cause?
+
+Grid emissions and electricity can constrain the same quantity twice.
+
+Write a graph with mass, energy, inventories, shared errors and observation costs. Start with national aluminum production. Freeze estimates before revealing independent output and compare with trade alone.
+
+**Test**  Check mass conservation, interval coverage and procurement regret at equal cost. Prove in Lean when a redundant observation leaves the feasible projection unchanged.
+
+`worlds.balance` · check · about 60 min for the next step · [research/company-evidence/air.md](../research/company-evidence/air.md)
+
+<a id="worlds-demand"></a>
+
+### When a task becomes nearly free, which bottleneck determines access ten years later?
+
+A faster task can increase demand, shifting delays into another queue.
+
+Backtest ten-year scenarios for imaging service volume and waits where available. Vary prices, reimbursement, labor, referrals and follow-up capacity. Separate latent demand from observed visits.
+
+**Test**  Compare dated forecasts with persistence and fixed demand on held-out systems. Score volume and waiting time separately. Withhold conclusions on health outcomes without independent endpoints.
+
+`worlds.demand` · check · about 60 min for the next step · [research/company-evidence/air.md](../research/company-evidence/air.md)
 
 <a id="worlds-institutions"></a>
 

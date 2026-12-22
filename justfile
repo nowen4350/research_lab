@@ -255,3 +255,6 @@ verify-footprint root=".local":
 verify-registries root=".local":
     PYTHONPATH=. uv run --locked --offline python research/company-evidence/registry_study.py {{quote(root)}} --check
     PYTHONPATH=. uv run --locked --offline python research/company-evidence/votes.py {{quote(root)}}/source-cache --check
+
+verify-air root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/company-evidence/air.py {{quote(root)}} --check

@@ -1,5 +1,7 @@
 # What does a country field tell us about Defense purchasing?
 
+[Air releases and hidden production](air.md) tests which industries share the same observations.
+
 [Environmental registries](registries.md) add facility and industry evidence. [Voting on candidate identities](votes.md) tests the cost of shared errors.
 
 [Address roles and CAGE stability](places.md) compares recipient cities, performance, trademark ownership and registered addresses.

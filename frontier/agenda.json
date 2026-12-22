@@ -1904,5 +1904,97 @@
         "body": "Agreement can survive a shared error. A deterministic baseline sets the comparison."
       }
     ]
+  },
+  {
+    "id": "capacity.signatures",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Can independent evidence distinguish industries with unfamiliar air release lists?",
+    "reason": "Chemicals alone scored 1,327 of 3,487 novel lists against 1,334 for list length.",
+    "next_step": "Freeze a later cohort with unseen families. Compare past patent topics against volume and industry priors, with audited company links and a within-industry shuffle. Separately forecast new reports after excluding rule changes.",
+    "test": "Require positive paired gain over both controls on novel lists, report abstentions and test Canadian transfer without retuning. Count reports separately from verified operations.",
+    "needs": [],
+    "related": [
+      "capacity.portfolios",
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/company-evidence/air.md",
+        "body": "The EPA comparison and finite balance illustrate what a shared observation can leave unresolved."
+      }
+    ]
+  },
+  {
+    "id": "capacity.light",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Do satellite observations improve regional estimates of industrial output beyond trade and electricity?",
+    "reason": "Lighting, combustion and industrial demand can move together for different reasons.",
+    "next_step": "Check coverage of public Chinese regional production series first. Match geographic boundaries. Freeze later years and held-out provinces. Compare lagged production, weather, policy, trade and power with added nighttime light, thermal and NO2 observations separately.",
+    "test": "Require at least 3% lower RMSE with a positive province-clustered lower bound. Reject specificity if services improve equally or shuffling within region and season retains the gain. Track missing cloudy periods.",
+    "needs": [],
+    "related": [
+      "capacity.signatures",
+      "capacity.output"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/company-evidence/air.md",
+        "body": "The EPA comparison and finite balance illustrate what a shared observation can leave unresolved."
+      }
+    ]
+  },
+  {
+    "id": "worlds.balance",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Which measurement most reduces decision loss when several observations share a cause?",
+    "reason": "Grid emissions and electricity can constrain the same quantity twice.",
+    "next_step": "Write a graph with mass, energy, inventories, shared errors and observation costs. Start with national aluminum production. Freeze estimates before revealing independent output and compare with trade alone.",
+    "test": "Check mass conservation, interval coverage and procurement regret at equal cost. Prove in Lean when a redundant observation leaves the feasible projection unchanged.",
+    "needs": [],
+    "related": [
+      "worlds.ensemble",
+      "capacity.light"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/company-evidence/air.md",
+        "body": "The EPA comparison and finite balance illustrate what a shared observation can leave unresolved."
+      }
+    ]
+  },
+  {
+    "id": "worlds.demand",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "When a task becomes nearly free, which bottleneck determines access ten years later?",
+    "reason": "A faster task can increase demand, shifting delays into another queue.",
+    "next_step": "Backtest ten-year scenarios for imaging service volume and waits where available. Vary prices, reimbursement, labor, referrals and follow-up capacity. Separate latent demand from observed visits.",
+    "test": "Compare dated forecasts with persistence and fixed demand on held-out systems. Score volume and waiting time separately. Withhold conclusions on health outcomes without independent endpoints.",
+    "needs": [],
+    "related": [
+      "capacity.care",
+      "worlds.ensemble"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/company-evidence/air.md",
+        "body": "The EPA comparison and finite balance illustrate what a shared observation can leave unresolved."
+      }
+    ]
   }
 ]
