@@ -1,0 +1,637 @@
+{
+  "years": {
+    "2015": {
+      "n": 6589,
+      "missing": 137,
+      "vs_original": [
+        -0.37942,
+        -0.440127,
+        -0.318713
+      ],
+      "without_boston": 0.693986,
+      "vs_near": 0.956139,
+      "vs_random": 2.315569,
+      "vs_schedule": 10.946274
+    },
+    "2016": {
+      "n": 6427,
+      "missing": 86,
+      "vs_original": [
+        -1.244749,
+        -1.244749,
+        -1.244749
+      ],
+      "without_boston": 0.390244,
+      "vs_near": -0.031119,
+      "vs_random": 2.218078,
+      "vs_schedule": 9.714486
+    },
+    "2017": {
+      "n": 6601,
+      "missing": 98,
+      "vs_original": [
+        -1.227087,
+        -1.287684,
+        -1.16649
+      ],
+      "without_boston": -0.691754,
+      "vs_near": 0.37873,
+      "vs_random": 1.238503,
+      "vs_schedule": 9.466747
+    },
+    "2018": {
+      "n": 8427,
+      "missing": 58,
+      "vs_original": [
+        -1.993592,
+        -1.993592,
+        -1.993592
+      ],
+      "without_boston": -0.671818,
+      "vs_near": -0.569598,
+      "vs_random": 0.701817,
+      "vs_schedule": 8.190934
+    },
+    "2019": {
+      "n": 8638,
+      "missing": 151,
+      "vs_original": [
+        0.243112,
+        0.243112,
+        0.243112
+      ],
+      "without_boston": 1.158368,
+      "vs_near": 0.277842,
+      "vs_random": 2.583842,
+      "vs_schedule": 10.714865
+    },
+    "2020": {
+      "n": 3295,
+      "missing": 83,
+      "vs_original": [
+        -3.368741,
+        -3.368741,
+        -3.368741
+      ],
+      "without_boston": -4.049743,
+      "vs_near": -0.424886,
+      "vs_random": -1.695878,
+      "vs_schedule": 7.200303
+    },
+    "2021": {
+      "n": 8046,
+      "missing": 203,
+      "vs_original": [
+        -1.889137,
+        -1.889137,
+        -1.889137
+      ],
+      "without_boston": 0.32084,
+      "vs_near": 0.534427,
+      "vs_random": 2.049976,
+      "vs_schedule": 10.801641
+    },
+    "2022": {
+      "n": 8299,
+      "missing": 298,
+      "vs_original": [
+        0.759128,
+        0.722979,
+        0.771177
+      ],
+      "without_boston": 1.280297,
+      "vs_near": 0.32534,
+      "vs_random": 2.613139,
+      "vs_schedule": 11.144716
+    },
+    "2023": {
+      "n": 7733,
+      "missing": 48,
+      "vs_original": [
+        -2.961335,
+        -3.025992,
+        -2.870813
+      ],
+      "without_boston": -1.452138,
+      "vs_near": -0.918143,
+      "vs_random": -0.796451,
+      "vs_schedule": 8.029225
+    },
+    "2024": {
+      "n": 8164,
+      "missing": 77,
+      "vs_original": [
+        -0.502205,
+        -0.5512,
+        -0.453209
+      ],
+      "without_boston": 0.676978,
+      "vs_near": 0.183733,
+      "vs_random": 2.417363,
+      "vs_schedule": 10.725747
+    }
+  },
+  "sign_changes": 4,
+  "observed": {
+    "raise_good": 1892,
+    "raise_bad": 666,
+    "withdraw_good": 3667,
+    "withdraw_bad": 222,
+    "unavailable": 290
+  },
+  "expected": {
+    "raise_good": 2264.09,
+    "raise_bad": 527.71,
+    "withdraw_good": 3353.6,
+    "withdraw_bad": 317.19,
+    "unavailable": 575.43
+  },
+  "comparisons": {
+    "none": {
+      "value": {
+        "mean": -1.256403,
+        "wins": 2,
+        "range": [
+          -3.368741,
+          0.759128
+        ],
+        "low_mean": -1.283513,
+        "low_wins": 2,
+        "high_mean": -1.229116,
+        "without_2020": -1.021698,
+        "wins_without_2020": 2
+      },
+      "near": {
+        "mean": 0.071246,
+        "wins": 6,
+        "range": [
+          -0.918143,
+          0.956139
+        ],
+        "low_mean": 0.028706,
+        "low_wins": 6,
+        "high_mean": 0.099637,
+        "without_2020": 0.126372,
+        "wins_without_2020": 6
+      },
+      "random": {
+        "mean": 1.364596,
+        "wins": 8,
+        "range": [
+          -1.695878,
+          2.613139
+        ],
+        "low_mean": 1.301369,
+        "low_wins": 8,
+        "high_mean": 1.453868,
+        "without_2020": 1.704648,
+        "wins_without_2020": 8
+      },
+      "schedule": {
+        "mean": 9.693494,
+        "wins": 10,
+        "range": [
+          7.200303,
+          11.144716
+        ],
+        "low_mean": 9.652763,
+        "low_wins": 10,
+        "high_mean": 9.754809,
+        "without_2020": 9.970515,
+        "wins_without_2020": 9
+      }
+    },
+    "ATL": {
+      "value": {
+        "mean": -1.388554,
+        "wins": 1,
+        "range": [
+          -3.216172,
+          0.815851
+        ],
+        "low_mean": -1.412853,
+        "low_wins": 1,
+        "high_mean": -1.366997,
+        "without_2020": -1.185486,
+        "wins_without_2020": 1
+      },
+      "near": {
+        "mean": 0.177466,
+        "wins": 6,
+        "range": [
+          -0.614715,
+          0.814041
+        ],
+        "low_mean": 0.129669,
+        "low_wins": 6,
+        "high_mean": 0.210847,
+        "without_2020": 0.121561,
+        "wins_without_2020": 5
+      },
+      "random": {
+        "mean": 2.264393,
+        "wins": 9,
+        "range": [
+          -0.375228,
+          3.718713
+        ],
+        "low_mean": 2.192137,
+        "low_wins": 9,
+        "high_mean": 2.364348,
+        "without_2020": 2.557684,
+        "wins_without_2020": 9
+      },
+      "schedule": {
+        "mean": 10.587139,
+        "wins": 10,
+        "range": [
+          8.118651,
+          12.208625
+        ],
+        "low_mean": 10.538895,
+        "low_wins": 10,
+        "high_mean": 10.657079,
+        "without_2020": 10.861416,
+        "wins_without_2020": 9
+      }
+    },
+    "BNA": {
+      "value": {
+        "mean": -1.747815,
+        "wins": 1,
+        "range": [
+          -3.560606,
+          0.15254
+        ],
+        "low_mean": -1.768622,
+        "low_wins": 1,
+        "high_mean": -1.721344,
+        "without_2020": -1.621017,
+        "wins_without_2020": 1
+      },
+      "near": {
+        "mean": -0.321914,
+        "wins": 3,
+        "range": [
+          -1.50614,
+          0.659428
+        ],
+        "low_mean": -0.367405,
+        "low_wins": 3,
+        "high_mean": -0.291378,
+        "without_2020": -0.307588,
+        "wins_without_2020": 3
+      },
+      "random": {
+        "mean": 1.28002,
+        "wins": 8,
+        "range": [
+          -1.363044,
+          2.45601
+        ],
+        "low_mean": 1.219308,
+        "low_wins": 8,
+        "high_mean": 1.3733,
+        "without_2020": 1.573693,
+        "wins_without_2020": 8
+      },
+      "schedule": {
+        "mean": 9.578998,
+        "wins": 10,
+        "range": [
+          7.446289,
+          11.152996
+        ],
+        "low_mean": 9.543382,
+        "low_wins": 10,
+        "high_mean": 9.641903,
+        "without_2020": 9.815966,
+        "wins_without_2020": 9
+      }
+    },
+    "BOS": {
+      "value": {
+        "mean": -0.234474,
+        "wins": 6,
+        "range": [
+          -4.049743,
+          1.280297
+        ],
+        "low_mean": -0.265599,
+        "low_wins": 6,
+        "high_mean": -0.206323,
+        "without_2020": 0.189445,
+        "wins_without_2020": 6
+      },
+      "near": {
+        "mean": -0.340975,
+        "wins": 5,
+        "range": [
+          -2.613848,
+          1.694731
+        ],
+        "low_mean": -0.381389,
+        "low_wins": 5,
+        "high_mean": -0.314648,
+        "without_2020": -0.099464,
+        "wins_without_2020": 5
+      },
+      "random": {
+        "mean": -0.15315,
+        "wins": 6,
+        "range": [
+          -3.989963,
+          1.599344
+        ],
+        "low_mean": -0.219437,
+        "low_wins": 6,
+        "high_mean": -0.052491,
+        "without_2020": 0.273162,
+        "wins_without_2020": 6
+      },
+      "schedule": {
+        "mean": 7.885003,
+        "wins": 10,
+        "range": [
+          4.795883,
+          9.766117
+        ],
+        "low_mean": 7.845867,
+        "low_wins": 10,
+        "high_mean": 7.951593,
+        "without_2020": 8.228239,
+        "wins_without_2020": 9
+      }
+    },
+    "DEN": {
+      "value": {
+        "mean": -0.812536,
+        "wins": 2,
+        "range": [
+          -2.667531,
+          1.088114
+        ],
+        "low_mean": -0.836165,
+        "low_wins": 2,
+        "high_mean": -0.788211,
+        "without_2020": -0.672127,
+        "wins_without_2020": 2
+      },
+      "near": {
+        "mean": 0.749464,
+        "wins": 8,
+        "range": [
+          -0.093839,
+          1.461551
+        ],
+        "low_mean": 0.70865,
+        "low_wins": 8,
+        "high_mean": 0.775011,
+        "without_2020": 0.695083,
+        "wins_without_2020": 7
+      },
+      "random": {
+        "mean": 0.865742,
+        "wins": 8,
+        "range": [
+          -1.171635,
+          2.100857
+        ],
+        "low_mean": 0.805565,
+        "low_wins": 8,
+        "high_mean": 0.938518,
+        "without_2020": 1.092117,
+        "wins_without_2020": 8
+      },
+      "schedule": {
+        "mean": 9.272667,
+        "wins": 10,
+        "range": [
+          7.870813,
+          10.988079
+        ],
+        "low_mean": 9.237982,
+        "low_wins": 10,
+        "high_mean": 9.309376,
+        "without_2020": 9.428429,
+        "wins_without_2020": 9
+      }
+    },
+    "DFW": {
+      "value": {
+        "mean": -1.399923,
+        "wins": 2,
+        "range": [
+          -3.856448,
+          0.79513
+        ],
+        "low_mean": -1.426107,
+        "low_wins": 2,
+        "high_mean": -1.370737,
+        "without_2020": -1.126975,
+        "wins_without_2020": 2
+      },
+      "near": {
+        "mean": 0.116703,
+        "wins": 5,
+        "range": [
+          -1.029583,
+          1.062468
+        ],
+        "low_mean": 0.088874,
+        "low_wins": 5,
+        "high_mean": 0.138242,
+        "without_2020": 0.161725,
+        "wins_without_2020": 5
+      },
+      "random": {
+        "mean": 1.94211,
+        "wins": 8,
+        "range": [
+          -0.6902,
+          3.682405
+        ],
+        "low_mean": 1.890416,
+        "low_wins": 8,
+        "high_mean": 2.013663,
+        "without_2020": 2.234589,
+        "wins_without_2020": 8
+      },
+      "schedule": {
+        "mean": 10.406001,
+        "wins": 10,
+        "range": [
+          8.216893,
+          12.275201
+        ],
+        "low_mean": 10.36565,
+        "low_wins": 10,
+        "high_mean": 10.469392,
+        "without_2020": 10.649235,
+        "wins_without_2020": 9
+      }
+    },
+    "ORD": {
+      "value": {
+        "mean": -1.086438,
+        "wins": 2,
+        "range": [
+          -3.272365,
+          0.84384
+        ],
+        "low_mean": -1.120082,
+        "low_wins": 2,
+        "high_mean": -1.052618,
+        "without_2020": -0.843558,
+        "wins_without_2020": 2
+      },
+      "near": {
+        "mean": 0.034843,
+        "wins": 4,
+        "range": [
+          -0.894997,
+          1.420713
+        ],
+        "low_mean": -0.012009,
+        "low_wins": 4,
+        "high_mean": 0.067993,
+        "without_2020": 0.093042,
+        "wins_without_2020": 4
+      },
+      "random": {
+        "mean": 2.301273,
+        "wins": 9,
+        "range": [
+          -1.776177,
+          4.068271
+        ],
+        "low_mean": 2.236228,
+        "low_wins": 9,
+        "high_mean": 2.394485,
+        "without_2020": 2.754323,
+        "wins_without_2020": 9
+      },
+      "schedule": {
+        "mean": 10.647539,
+        "wins": 10,
+        "range": [
+          7.178558,
+          12.707701
+        ],
+        "low_mean": 10.606538,
+        "low_wins": 10,
+        "high_mean": 10.7102,
+        "without_2020": 11.032981,
+        "wins_without_2020": 9
+      }
+    },
+    "PBI": {
+      "value": {
+        "mean": -1.698142,
+        "wins": 1,
+        "range": [
+          -4.016672,
+          0.631886
+        ],
+        "low_mean": -1.728584,
+        "low_wins": 1,
+        "high_mean": -1.667468,
+        "without_2020": -1.440528,
+        "wins_without_2020": 1
+      },
+      "near": {
+        "mean": 0.064868,
+        "wins": 7,
+        "range": [
+          -1.010548,
+          1.113325
+        ],
+        "low_mean": 0.017249,
+        "low_wins": 7,
+        "high_mean": 0.096719,
+        "without_2020": 0.184359,
+        "wins_without_2020": 7
+      },
+      "random": {
+        "mean": 1.151661,
+        "wins": 8,
+        "range": [
+          -2.525749,
+          2.752477
+        ],
+        "low_mean": 1.084067,
+        "low_wins": 8,
+        "high_mean": 1.245747,
+        "without_2020": 1.560262,
+        "wins_without_2020": 8
+      },
+      "schedule": {
+        "mean": 9.451036,
+        "wins": 10,
+        "range": [
+          6.502212,
+          11.131023
+        ],
+        "low_mean": 9.405584,
+        "low_wins": 10,
+        "high_mean": 9.519918,
+        "without_2020": 9.778683,
+        "wins_without_2020": 9
+      }
+    },
+    "PHX": {
+      "value": {
+        "mean": -1.564034,
+        "wins": 1,
+        "range": [
+          -3.562942,
+          0.566459
+        ],
+        "low_mean": -1.591333,
+        "low_wins": 1,
+        "high_mean": -1.539763,
+        "without_2020": -1.341933,
+        "wins_without_2020": 1
+      },
+      "near": {
+        "mean": 0.097711,
+        "wins": 6,
+        "range": [
+          -0.505093,
+          0.680747
+        ],
+        "low_mean": 0.054114,
+        "low_wins": 6,
+        "high_mean": 0.123094,
+        "without_2020": 0.152634,
+        "wins_without_2020": 6
+      },
+      "random": {
+        "mean": 1.365331,
+        "wins": 8,
+        "range": [
+          -1.487757,
+          2.537559
+        ],
+        "low_mean": 1.302388,
+        "low_wins": 8,
+        "high_mean": 1.4557,
+        "without_2020": 1.682341,
+        "wins_without_2020": 8
+      },
+      "schedule": {
+        "mean": 9.793194,
+        "wins": 10,
+        "range": [
+          7.591522,
+          11.087677
+        ],
+        "low_mean": 9.751449,
+        "low_wins": 10,
+        "high_mean": 9.853786,
+        "without_2020": 10.037825,
+        "wins_without_2020": 9
+      }
+    }
+  }
+}
