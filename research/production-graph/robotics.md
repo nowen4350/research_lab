@@ -67,6 +67,8 @@ The same first choices hold at equal shortage and excess cost and at a budget of
 
 ## Semiconductors
 
+For a separate design with counts cross-checked against three schematics, see the [Berkeley parts analysis](components.md). It also compares [2035 finished magnet demand and production](components.md#a-separate-scenario-for-full-size-robots) in matching units.
+
 To bound one controller layer only, assume either four or 23 dies per robot at one node, 10 mm² per die, 200 mm wafers, 80% usable area and 90% good-die yield. Floor gross dies before applying yield. At the steady billion-robot peak this gives approximately 253,000 or 1,453,000 wafer starts/year. Across 4–20 mm², both paths and both controller counts the range is 101,054 to 3,944,784. This exercise borrows a position count from Poppy. Die size, layout, node and yield are hypothetical. Compute accelerators, memory, sensors, packaging and power stages need their own bills of materials. Do not add this result to another whole-device forecast.
 
 ## Where supply might come from

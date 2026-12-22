@@ -73,6 +73,8 @@ For example, a team cuts its cost from 100 to 70 and pays 10 for automation. The
 
 [Stocks](ResearchLab/Economics/Stocks.lean) gives a balance over time, a cumulative bound under an annual ceiling and a feasibility condition when returns arrive after use. [Robotics](Studies/Robotics.lean) applies the bound in kilograms to a hypothetical fleet. Check the [timing assumptions, scope and numerical inputs](../research/production-graph/#what-the-proofs-establish) before reusing the result.
 
+[Components](ResearchLab/Economics/Components.lean) proves the whole-unit capacity bound for a fixed design. [RobotParts](Studies/RobotParts.lean) applies it to three simultaneous semiconductor budgets. The [parts study](../research/production-graph/components.md#cost-and-throughput) separates the observed requirements from the hypothetical available counts.
+
 ## Economics source pins
 
 The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.

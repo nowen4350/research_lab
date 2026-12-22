@@ -7,6 +7,7 @@ Start with a reported transaction, a documented component or a quantity of mater
 | [Which companies recur across buyers?](distribution.md) | Ingram Micro appears under 14 prime recipients between its 2016 and 2021 changes of ownership. Nine were present before the first deal. | Review an acquisition sample chosen independently of award counts. Check the product on an invoice before inferring its source. |
 | [What do the procurement and paper records show?](procurement.md) | Of 27 mainland-coded subrecipient IDs in the FY2011–26 files, none spans both multiple prime IDs and multiple fiscal years. The US subsidiary checks find connections that country codes miss. | Verify the roles of buyer, reseller, fabricator and owner separately. No estimate of current military dependence follows. |
 | [Can we infer hidden inputs?](inputs.md) | At five slots per product, pooling recovered 102 recorded inputs against 101 for the industry baseline and 66 for global frequencies. The [planned criterion](input-protocol.md) failed. | Introduce new candidates from independent catalogs. The training vocabulary missed 98 of 539 links altogether. |
+| [Which parts go into a documented robot?](components.md) | Berkeley's two actuator designs share a board. The graph counts 22 control microcontrollers and 132 power transistors per kit. | Verify actual populated boards, alternate suppliers and measured motor composition. |
 | [Where would a billion more robots get their materials?](robotics.md) | In the central scenarios the annual peak is 357–485 thousand tonnes of finished NdFeB magnets. Growth timing and retirement matter even with the same final fleet. | Check adoption first, then magnet mass per robot. Verify the design and measure production by stage before projecting a shortage. |
 
 The ownership review and design examples are exploratory. The robot fleets are hypothetical. Only the masked-input comparison had a protocol and prediction digest committed before scoring.
@@ -20,7 +21,9 @@ PYTHONPATH=. uv run --locked --offline python research/production-graph/product_
 PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py 'company:Ingram Micro Inc.' --on 2019-01-01
 ```
 
-The 54 reviewed relationships include alternatives, reference designs and historical records. Only explicit part counts carry quantities, and alternatives cannot be added. By default the graph shows all periods. `--on` restricts it to corporate links with two dated transactions, excluding both closing days. An empty search fails. Missing evidence cannot rule out a relationship.
+The original 54 reviewed relationships include alternatives, reference designs and historical records. Only explicit part counts carry quantities, and alternatives cannot be added. By default the graph shows all periods. `--on` restricts it to corporate links with two dated transactions, excluding both closing days. An empty search fails. Missing evidence cannot rule out a relationship.
+
+Add `--kit` for [56 additional relationships](components.md#count-the-paths), including the Berkeley design, catalog companies and separate mineral processing stages. [Run the parts calculation](components.md#replay) to multiply quantities along shared paths.
 
 For the private inventory, `--root` adds 5,194 recorded process inputs, 1,341 possible production processes and four reviewed category mappings. The second command below finds eleven processes consuming the specific primary refinery copper flow. There is no assumed link between a process in that inventory and an individual supplier.
 
@@ -31,7 +34,7 @@ PYTHONPATH=. uv run --locked --offline python research/production-graph/product_
 
 ## Replay
 
-The first check verifies the fleet and decision tables using only Git inputs. The second runs the study tests. The [robot model](robotics.md#try-a-different-design) also accepts custom assumptions.
+Use `just verify-component-model` for the [separate parts study](components.md#replay) or `just verify-robot-parts .local` to verify its original sources. The first check below verifies the fleet and decision tables using only Git inputs. The second runs the study tests. The [robot model](robotics.md#try-a-different-design) also accepts custom assumptions.
 
 ```sh
 just verify-robot-scenarios

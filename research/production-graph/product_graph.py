@@ -36,11 +36,19 @@ class Edge(NamedTuple):
     before: str | None = None
 
 
-def records(on=None):
+def records(on=None, *, kit=False):
     """With an as-of date return only relationships with an explicit open interval."""
     d = json.loads((HERE / "graph.json").read_bytes())
     edges = [Edge(*x) for x in d["edges"]]
     sources = d["sources"]
+    if kit:
+        if on is not None:
+            raise ValueError("The component sheet has no ownership intervals")
+        extra = json.loads((HERE / "robot-parts.json").read_bytes())
+        if sources.keys() & extra["sources"].keys():
+            raise ValueError("Duplicate source key")
+        sources.update(extra["sources"])
+        edges.extend(Edge(*row) for row in extra["edges"])
     if on is not None:
         edges = []
     for row in read_periods():
@@ -184,12 +192,15 @@ def main():
     ap.add_argument(
         "--on", type=date.fromisoformat, help="Only dated ownership links covering YYYY-MM-DD"
     )
+    ap.add_argument(
+        "--kit", action="store_true", help="Include the Berkeley kit and mineral stages"
+    )
     args = ap.parse_args()
-    if args.root and args.on:
-        ap.error("The inventory has no dated relationship intervals. Omit --root with --on.")
+    if (args.root or args.kit) and args.on:
+        ap.error("Use --on by itself for dated ownership links.")
     if args.limit < 1:
         ap.error("A positive output limit is required")
-    edges, sources = records(args.on)
+    edges, sources = records(args.on, kit=args.kit)
     if args.root:
         edges.extend(inventory(args.root))
         sources["inventory"] = "../../data/collections/uslci-v1.json"

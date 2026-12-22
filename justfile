@@ -280,3 +280,10 @@ verify-robot-scenarios:
 
 verify-production-graph root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py {{quote(root)}}
+
+# Check the public fixed-design model or the kit against its source papers and schematics.
+verify-component-model:
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py --kit
+
+verify-robot-parts root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py --kit {{quote(root)}}

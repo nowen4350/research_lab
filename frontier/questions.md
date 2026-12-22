@@ -285,7 +285,7 @@ Select a civilian process and hold out whole corporate families. Freeze a queue 
 
 The same hypothetical 2040 fleet can require very different peak output. The largest uncertainty after adoption in the example is magnet mass per robot.
 
-Collect independently measured motor counts, magnet chemistry and mass, service lives, use hours, fabrication yield and recoverable scrap for civilian robot classes. Record magnet-free designs too.
+One workbook and three board revisions agree on the selected electronics counts. Neither the paper nor these counts identify magnet mass per motor. Check measured motor composition and service hours on an independent family before transferring the fleet scenario. [Continue here](../research/production-graph/components.md)
 
 **Test**  Hold out a design family. Compare intervals for kilograms per operating hour with one fleet average. Test annual stock balance and whether supplier expansion decisions survive plausible substitutions and recovery lags.
 

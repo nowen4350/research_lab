@@ -75,6 +75,12 @@ Rows overlap by design. No FY2025 prime action reports a mainland recipient. The
 
 For historical context, [GAO](https://files.gao.gov/reports/GAO-25-107283/index.html) found almost all FY2020–24 microcircuit obligations recorded US manufacture and origin despite limited visibility into components. The [2012 Senate investigation](https://www.armed-services.senate.gov/imo/media/doc/Counterfeit-Electronic-Parts.pdf#page=10) separately documented an indirect route through a distributor and relayed the Air Force estimate of about 84,000 suspect parts from Hong Dark Electronic Trade. This historical finding applies only to the investigated records. Nothing connects it to the present examples.
 
+## What an audit can establish
+
+The [Inspector General's public findings for DODIG-2019-106](https://www.dodig.mil/reports.html/Article/1920236/audit-of-the-dods-management-of-the-cybersecurity-risks-for-government-purchase/) identify Lenovo computers and Lexmark printers among FY2018 Army and Air Force government purchase card transactions. The at-least-$32.8 million figure covers the broader group of IT items examined, including other brands. It cannot be assigned to either company. The public summary describes management commitments to update policy and training. [Oversight.gov](https://www.oversight.gov/reports/audit/audit-dods-management-cybersecurity-risks-government-purchase-card-purchases) dates the report to July 30, 2019.
+
+This supports historical purchases of products sold under those brands. Neither the seller nor the prime award nor the component origin follows from that finding. Keep it separate from the [dated ownership cases](distribution.md), even when years overlap. No assessment of product security or current status is made here.
+
 ## What full text adds
 
 Local PubMed abstract queries for `"Jinan Jingzheng"` and `"NANOLN"` returned zero hits in `full-pubmed26n1767-e21942ab6af869c6`. We then compared fields **within** 167,600 distinct papers in 57 physics shards from the [pinned arXiv Markdown mirror](https://huggingface.co/datasets/ragarwal/arxiv-markdown/tree/64afbfa92b18789ab91e5f6cb84543202187d49a). This mirror covers selected subjects and dates. The initial supplier was chosen after seeing the award report.
