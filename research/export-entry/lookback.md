@@ -25,7 +25,7 @@ Compare means including zero-gain events. Omit each year in turn. Count the addi
 | Best of four or any prior three-year direct partner, in hindsight | 38.00 |
 | Any other partner, in hindsight | 39.74 |
 
-The smoothed choice beat current-only in each annual omission by 0.65–1.34 points. Simply using the three-year direct choice beat current-only by 1.24–1.98 points across the same omissions. These overlapping checks cannot establish uncertainty for a new market. The [consumer comparison](consumer.md) asks whether the simpler rule transfers.
+The smoothed choice beat current-only in each annual omission by 0.65–1.34 points. Simply using the three-year direct choice beat current-only by 1.24–1.98 points across the same omissions. These overlapping checks cannot establish uncertainty for a new market. The [consumer comparison](consumer-results.md) asks whether the simpler rule transfers.
 
 Expanding the candidate set to include any recent direct link accounts for 91.1% of the possible gain beyond choosing perfectly among the four rules. This is an upper bound on opportunity from reranking known relationships. A practical ranker still has to distinguish them before seeing outcomes. Perfect selection is unattainable here, and extra coverage alone says nothing about the economic benefit of acting.
 

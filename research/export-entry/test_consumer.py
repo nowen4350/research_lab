@@ -26,3 +26,20 @@ def test_history_reaches_dormant_partner_and_excludes_leader():
             (2016,1,2,'420201',3500000),(2016,1,5,'420201',1000000),(2016,1,6,'420201',1500000)
         """)
         assert events(db) == [(1, 2015, "4202", True, True, 0.25, 0.75)]
+
+
+def test_committed_protocol_has_its_original_digest():
+    import hashlib
+    import json
+
+    from consumer import HERE
+
+    for name, lock, key in [
+        ("consumer.md", "consumer-lock.json", "protocol"),
+        ("routes.md", "route-lock.json", "routes.md"),
+        ("routes.sql", "route-lock.json", "routes.sql"),
+    ]:
+        assert (
+            hashlib.sha256((HERE / name).read_bytes()).hexdigest()
+            == json.loads((HERE / lock).read_bytes())[key]
+        )
