@@ -47,6 +47,8 @@ Literature discovery used the local abstract index (PubMed `full-pubmed26n1767-e
 
 For the study suite, run `just verify-atlas-studies` with the locked environment and both Atlas core and bilateral databases cached. It checks twelve sets of point estimates and eleven aggregate files offline. It excludes the [long refit](forecast.md#replay) and the [external review packet](review.md#replay). The SQL queries below can also be run individually.
 
+For the [pinned study release](../../releases/atlas-v1.json), run `just replay atlas-v1 atlas-studies .local/collections` in a full clone. The runner uses the archived code and accepts the same cache directory.
+
 Databases kept elsewhere can be passed as a directory, as in `just verify-atlas-studies /data/collections`. Running a script directly uses `.local/collections` unless `ATLAS_COLLECTIONS` names another directory. Both are opened read-only.
 
 The three published ranking locks identify policies by position, so [the code](product_leads.py) fixes their names and order. Give a new ranking its own lock name and the lock records its policy names.
