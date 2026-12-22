@@ -1,0 +1,61 @@
+{
+  "fit": {
+    "participants": 70,
+    "small_participants": 49,
+    "near_repeat": {
+      "pairs": 141,
+      "error_sd": 3.721,
+      "robust_sd": 2.097,
+      "changes_of_10_or_more": 7
+    },
+    "models": {
+      "error only": {
+        "params": [
+          5.2754,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "log_likelihood": -1182.779
+      },
+      "common rate": {
+        "params": [
+          4.6309,
+          1.5195,
+          0.0,
+          0.0
+        ],
+        "log_likelihood": -1136.882
+      },
+      "varied rate": {
+        "params": [
+          3.6836,
+          1.4922,
+          1.7637,
+          0.0
+        ],
+        "log_likelihood": -1092.26
+      },
+      "varied rate and wander": {
+        "params": [
+          3.4453,
+          1.4316,
+          1.4902,
+          2.0352
+        ],
+        "log_likelihood": -1090.441
+      },
+      "small only": {
+        "params": [
+          3.8809,
+          1.3184,
+          1.7598,
+          0.0
+        ],
+        "log_likelihood": -774.851
+      }
+    }
+  },
+  "targets": 357,
+  "predictions_sha256": "c68fda26315adb62b4f023d467216cd4df81349be31f9d5c6d2702a83777dc48"
+}
