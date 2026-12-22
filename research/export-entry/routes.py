@@ -3,28 +3,11 @@
 import argparse
 import hashlib
 import json
-import sys
-from pathlib import Path
 
 import duckdb
+from atlas_data import HERE, INPUTS, attach
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT))
-try:
-    from data.collections import cache, release
-finally:
-    sys.path.pop(0)
-
-INPUT = "f8542d3c07d9bdc00d09ebd4371024f1495d8bba88b737c170f3fa4ff08132af"
-
-
-def attach(db):
-    lock = json.loads((ROOT / "data/collections/atlas-bilateral-v1.json").read_bytes())
-    if release.identity(lock) != INPUT:
-        raise ValueError("Wrong bilateral inputs")
-    path = cache.database(ROOT / ".local/collections", lock)
-    db.execute("ATTACH '" + str(path).replace("'", "''") + "' AS base (READ_ONLY)")
+INPUT = INPUTS["atlas-bilateral-v1"]
 
 
 def project(db, end):
@@ -120,7 +103,7 @@ def main():
     parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
     with duckdb.connect(config={"memory_limit": "2GB", "threads": 2}) as db:
-        attach(db)
+        attach(db, "atlas-bilateral-v1")
         project(db, 2023)
         lock = plan(db)
         if not args.score:

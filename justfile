@@ -186,9 +186,10 @@ verify-collections root:
     @uv run --locked python -m data.collections.replay {{quote(root)}}
 
 # Check cached Atlas study aggregates locally. The long refit is opt-in in forecast.md.
-verify-atlas-studies:
+verify-atlas-studies root=".local/collections":
     #!/usr/bin/env bash
     set -euo pipefail
+    export ATLAS_COLLECTIONS={{quote(root)}}
     study=research/export-entry
     verify_atlas_result() {
         local script="$1" expected="$2"

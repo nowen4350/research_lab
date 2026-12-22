@@ -8,7 +8,8 @@ from collections import defaultdict
 from statistics import quantiles
 
 import duckdb
-from routes import HERE, INPUT, attach
+from atlas_data import HERE, attach
+from routes import INPUT
 
 HEADINGS = ("4202", "6109", "6110", "6203", "6204", "6403", "6404", "6911", "9403")
 
@@ -129,7 +130,7 @@ def main():
     parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
     with duckdb.connect(config={"memory_limit": "2GB", "threads": 2}) as db:
-        attach(db)
+        attach(db, "atlas-bilateral-v1")
         extract(db)
         lock = freeze(db)
         if not args.score:

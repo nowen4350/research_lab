@@ -3,7 +3,8 @@
 import json
 
 import duckdb
-from routes import HERE, attach, plan, project, score
+from atlas_data import HERE, attach
+from routes import plan, project, score
 
 
 def inspect(db):
@@ -41,7 +42,7 @@ def inspect(db):
 
 def main():
     with duckdb.connect(config={"threads": 2, "memory_limit": "2GB"}) as db:
-        attach(db)
+        attach(db, "atlas-bilateral-v1")
         project(db, 2024)
         db.execute("CREATE TEMP TABLE final AS FROM flows WHERE yr=2024")
         db.execute("DELETE FROM flows WHERE yr=2024")

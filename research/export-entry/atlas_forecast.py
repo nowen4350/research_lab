@@ -9,27 +9,16 @@ from pathlib import Path
 from statistics import quantiles
 
 import duckdb
+from atlas_data import HERE, INPUTS, attach
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT))
-try:
-    from data.collections import cache, release
-finally:
-    sys.path.pop(0)
-
-INPUT = "9ff61c0987b1063221dfc078e8657d929b3e708ce848af511c5ac21ce12c0f98"
+INPUT = INPUTS["atlas-v1"]
 MODES = ("countries", "crossed")
 MODELS = ("simple", "industry", "distance_only", "both")
 YEARS = (1999, 2004, 2009, 2014, 2019)
 
 
 def panel(db):
-    lock = json.loads((ROOT / "data/collections/atlas-v1.json").read_bytes())
-    if release.identity(lock) != INPUT:
-        raise ValueError("Changed Atlas release")
-    path = cache.database(ROOT / ".local/collections", lock)
-    db.execute("ATTACH '" + str(path).replace("'", "''") + "' AS base (READ_ONLY)")
+    attach(db, "atlas-v1")
     db.execute("CREATE TEMP TABLE panel AS " + (HERE / "panel.sql").read_text())
     counts = db.execute("""
         SELECT cohort,count(*),count(crossed),countif(crossed),countif(substantial),
