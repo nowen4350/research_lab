@@ -53,7 +53,7 @@ If starting with an empty cache, use `refresh --collection geography-v1` with a 
 
 ## Rebuild or query
 
-Run from the repository root. `just collections` verifies the local archives offline. `build` checks them, builds a missing database and prints its path. A repeat checks the saved source ID, recipe version and table counts. Use a fresh `--root` for an independent rebuild. Configure the existing private research bucket environment for R2 commands only.
+Run from the repository root. `just collections` verifies the local archives offline. `build` checks them, builds a missing database and prints its path. A repeat checks the saved source ID, recipe version, reader pins and table counts. Use a fresh `--root` for an independent rebuild. Configure the existing private research bucket environment for R2 commands only.
 
 ```sh
 just collections verify
@@ -140,8 +140,8 @@ Objects use `keep/collections/v1/sha256/`. The compressed receipt under `release
 ## Add an input
 
 1. Define a `Source` in [catalog.py](catalog.py). Supply the public URL, exact archive member, delimiter, projection and a validation predicate for each output table. Use `plain` for text that needs compressing and `zip` for an upstream archive. For CSV inputs the table name is the group key. The reader preserves codes as strings unless the projection explicitly casts them. The default cap is 125 MB. For larger archives set an explicit byte ceiling and use a streaming transfer. Keep temporary space for the largest expanded member on disk, using `TMPDIR` if necessary.
-2. Give the group a new versioned name in `GROUPS`. Reuse earlier definitions by value and preserve existing groups and URLs. A group can contain a single table. A new source edition gets a fresh definition. When a transform changes, bump the recipe and keep the recorded reader revision for prior studies. The [release code](release.py) binds the original format to `us-v1` and stores the group name on newer formats.
-3. For a new file layout, add a reader in [build.py](build.py). Keep transfer details in [fetch.py](fetch.py), archive validation in [release.py](release.py), and publication in [store.py](store.py). Keep all required tables nonempty. Document partial validation when some rows legitimately lack values.
+2. Give the group a new versioned name in `GROUPS`. Reuse earlier definitions by value and preserve existing groups and URLs. A group can contain a single table. A new source edition gets a fresh definition. [Reader pins](readers.json) hold a digest of the code behind each reader, and of the columns each published CSV group selects. After an edit, only the groups using that reader refuse to open until you update its digest. Also raise its `revision` if any table changes. That builds a new database beside the old one. Leave the revision alone only after a full rebuild gives identical tables. The shared `RECIPE` stays at 2. The [release code](release.py) binds the original format to `us-v1` and stores the group name on newer formats.
+3. For a new file layout, add a reader in [build.py](build.py). Register its module in [readers.py](readers.py) and pin it. Keep transfer details in [fetch.py](fetch.py), archive validation in [release.py](release.py), and publication in [store.py](store.py). Keep all required tables nonempty. Document partial validation when some rows legitimately lack values.
 4. Test with invented records first. [The tests](test_collections.py) show a new one-table group, an offline subset, a selective update and a restore after interrupted publication. Run `just qa`, then check a real candidate with an empty and a warm cache before adding a reviewed lock. Keep private ZIPs and DuckDB files outside Git.
 
 For multi-gigabyte sources use the [specialized warehouse loaders](../). Publish smaller reusable study transformations via [versioned DuckDB inputs](../marts/).

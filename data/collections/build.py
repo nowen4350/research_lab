@@ -64,6 +64,14 @@ def logistics(db, archive, scratch):
     db.executemany("INSERT INTO changes VALUES (?, ?, ?)", records)
 
 
+def delimited(db, key, archive, source, scratch):
+    path = Path(scratch) / ("source.csv.gz" if source.member.endswith(".gz") else "source.csv")
+    path.write_bytes(archive.read(source.member))
+    db.read_csv(str(path), delimiter=source.delimiter, header=True, all_varchar=True).project(
+        source.projection
+    ).create(key)
+
+
 def materialize(db, key, archive, source, scratch):
     if source.reader == "atlas":
         from . import atlas
@@ -132,11 +140,7 @@ def materialize(db, key, archive, source, scratch):
     elif source.reader == "logistics":
         logistics(db, archive, scratch)
     elif source.reader == "csv":
-        path = Path(scratch) / ("source.csv.gz" if source.member.endswith(".gz") else "source.csv")
-        path.write_bytes(archive.read(source.member))
-        db.read_csv(str(path), delimiter=source.delimiter, header=True, all_varchar=True).project(
-            source.projection
-        ).create(key)
+        delimited(db, key, archive, source, scratch)
     else:
         raise ValueError(f"Unknown reader for {key}")
 

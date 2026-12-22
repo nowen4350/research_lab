@@ -13,6 +13,7 @@ from data.durable import hashes
 from .build import build, check
 from .catalog import DEFAULT_GROUP, GROUPS, RECIPE
 from .fetch import download
+from .readers import revisions_for
 from .release import (
     check_file,
     copy_stream,
@@ -146,24 +147,35 @@ def pin(root, group, sources):
 
     if group in {"atlas-v1", "atlas-bilateral-v1"}:
         # Keep the large, already validated build. Its content ID needs the final row counts.
+        revised = revisions_for(group, GROUPS[group])
         with tempfile.TemporaryDirectory(dir=root) as tmp:
             stage = Path(tmp) / "build"
             stage.mkdir()
             path = stage / "data.duckdb"
             lock["counts"] = candidate(path)
             release = identity(lock)
-            folder = root / f"{release}-v{RECIPE}"
+            folder, node = location(root, lock, revised)
             if not folder.exists():
                 with duckdb.connect(str(path)) as db:
                     db.execute("UPDATE provenance SET release_id=?", [release])
-                seal(stage, folder, release, lock)
+                seal(stage, folder, node)
     else:
         lock["counts"] = candidate(":memory:")
     return lock
 
 
-def seal(stage, folder, release, lock):
+def location(root, lock, revised):
+    """Readers at their first revision keep the paths and receipts they already have."""
+    release = identity(lock)
     node = {"release": release, "recipe": RECIPE, "counts": lock["counts"]}
+    folder = f"{release}-v{RECIPE}"
+    if revised:
+        node["readers"] = revised
+        folder += "-" + marts.fingerprint(revised)[:12]
+    return root / folder, node
+
+
+def seal(stage, folder, node):
     record = marts.receipt(stage / "data.duckdb", node)
     (stage / "receipt.json").write_bytes(encode(record))
     stage.rename(folder)
@@ -172,8 +184,7 @@ def seal(stage, folder, release, lock):
 def database(root, lock, files=None):
     catalog = GROUPS[group_name(lock)]
     release = identity(lock)
-    node = {"release": release, "recipe": RECIPE, "counts": lock["counts"]}
-    folder = root / f"{release}-v{RECIPE}"
+    folder, node = location(root, lock, revisions_for(group_name(lock), catalog))
     if files is not None and not folder.exists():
         with tempfile.TemporaryDirectory(dir=root) as tmp:
             stage = Path(tmp) / "build"
@@ -181,7 +192,7 @@ def database(root, lock, files=None):
             candidate = stage / "data.duckdb"
             if build(files, candidate, release, catalog) != lock["counts"]:
                 raise ValueError("Counts differ from lock")
-            seal(stage, folder, release, lock)
+            seal(stage, folder, node)
     marts.checked(folder, expected=node)
     path = folder / "data.duckdb"
     with duckdb.connect(str(path), read_only=True) as db:
