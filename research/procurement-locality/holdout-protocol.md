@@ -36,4 +36,5 @@ Each recipient cluster has equal weight. The result is supported **only if** `fa
 
 1. Commit this file, the code, its tests and the FY2025 fit.
 2. Read FY2026 features with a query that does not select any performance field or the recipient state's value. Commit a digest of all forecasts, including every permutation.
+   The first run of this step crashed in a descriptive count of late edits and printed no counts or forecasts. The count was fixed in a separate commit. The model and scoring did not change.
 3. Read outcomes, check the digest and score once. Publish the result whatever its sign. Label later analysis as added after scoring.

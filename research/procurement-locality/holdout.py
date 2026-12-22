@@ -7,6 +7,7 @@ import random
 import subprocess
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -448,11 +449,9 @@ def main():
         "recipients": len({a.recipient for a in awards}),
         "last_action": max(a.date for a in awards),
         "edited_90_days_after_action": sum(
-            duckdb.execute(
-                "SELECT count(*) FROM unnest(?::VARCHAR[], ?::VARCHAR[]) t(a, b)"
-                " WHERE CAST(left(b, 10) AS DATE) - CAST(a AS DATE) >= 90",
-                [[a.date for a in awards], [a.modified for a in awards]],
-            ).fetchone()
+            bool(a.modified)
+            and (date.fromisoformat(a.modified[:10]) - date.fromisoformat(a.date[:10])).days >= 90
+            for a in awards
         ),
         "support": dict(
             zip(
