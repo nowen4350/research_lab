@@ -258,3 +258,13 @@ verify-registries root=".local":
 
 verify-air root=".local":
     PYTHONPATH=. uv run --locked --offline python research/company-evidence/air.py {{quote(root)}} --check
+
+verify-observability root=".local":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export PYTHONPATH=.
+    study=research/observability
+    for job in imaging signals metal portfolios; do
+        uv run --locked --offline python "$study/$job.py" {{quote(root)}} score | diff - "$study/$job.json"
+        echo "$job matched"
+    done

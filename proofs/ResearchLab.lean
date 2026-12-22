@@ -1,3 +1,4 @@
+import ResearchLab.Projection
 import ResearchLab.Information
 import ResearchLab.Incentives
 import ResearchLab.Information.OpportunityCost

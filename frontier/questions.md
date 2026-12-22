@@ -237,7 +237,7 @@ Mask documented civilian process edges. Fit hierarchical priors across similar p
 
 Lighting, combustion and industrial demand can move together for different reasons.
 
-Check coverage of public Chinese regional production series first. Match geographic boundaries. Freeze later years and held-out provinces. Compare lagged production, weather, policy, trade and power with added nighttime light, thermal and NO2 observations separately.
+On 34 regional units the median difference between direct and chained 2021–25 radiance growth was 0.1101 percentage points. Obtain aligned output and service data before testing the forecast. [Continue here](../research/observability/README.md)
 
 **Test**  Require at least 3% lower RMSE with a positive province-clustered lower bound. Reject specificity if services improve equally or shuffling within region and season retains the gain. Track missing cloudy periods.
 
@@ -273,7 +273,7 @@ Select a civilian process and hold out whole corporate families. Freeze a queue 
 
 Chemicals alone scored 1,327 of 3,487 novel lists against 1,334 for list length.
 
-Freeze a later cohort with unseen families. Compare past patent topics against volume and industry priors, with audited company links and a within-industry shuffle. Separately forecast new reports after excluding rule changes.
+Top patent subclass recovered 121 of 360 unfamiliar lists against 96 with air alone. The paired interval includes zero. Verify links independently and repeat in a later cohort before switching models. [Continue here](../research/observability/README.md)
 
 **Test**  Require positive paired gain over both controls on novel lists, report abstentions and test Canadian transfer without retuning. Count reports separately from verified operations.
 
@@ -285,7 +285,7 @@ Freeze a later cohort with unseen families. Compare past patent topics against v
 
 Grid emissions and electricity can constrain the same quantity twice.
 
-Write a graph with mass, energy, inventories, shared errors and observation costs. Start with national aluminum production. Freeze estimates before revealing independent output and compare with trade alone.
+Lean verifies the projection criterion. In the finite example, measuring other demand switches from zero value to resolving output after grid emissions are known. Exclude USGS apparent consumption as a predictor because it includes primary production. [Continue here](../research/observability/README.md)
 
 **Test**  Check mass conservation, interval coverage and procurement regret at equal cost. Prove in Lean when a redundant observation leaves the feasible projection unchanged.
 
@@ -297,7 +297,7 @@ Write a graph with mass, energy, inventories, shared errors and observation cost
 
 A faster task can increase demand, shifting delays into another queue.
 
-Backtest ten-year scenarios for imaging service volume and waits where available. Vary prices, reimbursement, labor, referrals and follow-up capacity. Separate latent demand from observed visits.
+The +1% annual scenario beat flat rates in 48 of 51 Medicare jurisdictions over 2014–24. The downstream queue is illustrative. Seek paired wait and referral observations with dated changes in reading capacity. [Continue here](../research/observability/README.md)
 
 **Test**  Compare dated forecasts with persistence and fixed demand on held-out systems. Score volume and waiting time separately. Withhold conclusions on health outcomes without independent endpoints.
 
