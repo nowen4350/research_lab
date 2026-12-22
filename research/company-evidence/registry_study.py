@@ -14,8 +14,7 @@ HERE = Path(__file__).parent
 
 def build(db, root):
     lock = json.loads(Path("data/collections/gleif-v1.json").read_text())
-    path = cache.database(root / "source-cache", lock)
-    db.execute("ATTACH '" + str(path).replace("'", "''") + "' AS reg (READ_ONLY)")
+    cache.attach(db, root / "source-cache", lock, "reg")
     paths = sources.files(root / "registries")
     municipal.build(db, paths)
     north_america.reports(db, paths)

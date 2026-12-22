@@ -11,6 +11,23 @@ Start with the smallest input that answers the question. Run `just collections l
 | Local build | Rebuildable DuckDB files and caches. A study can attach several read-only databases or materialize a smaller table when a scan becomes expensive. |
 | Study | The question, version selection, SQL, tests and reviewed findings live with [the study](../research/). Promote reused transformations to a named mart. |
 
+## Reuse a collection
+
+For a one-off join, use `just collections sql --collection NAME --attach other=SECOND` and query `base` and `other`. For Python studies, use [cache.attach](collections/cache.py) on an existing connection. Pass the directory containing the built collections, the study's pinned lock and a lowercase SQL alias. The helper checks the cached release and opens it read-only. Study-specific views can stay in memory.
+
+```python
+import json
+from pathlib import Path
+
+from data import marts
+from data.collections import cache
+
+lock = json.loads(Path("data/collections/minerals-v1.json").read_bytes())
+with marts.connect() as db:
+    cache.attach(db, Path(".local/collections"), lock)
+    print(db.sql("SELECT count(*) FROM base.minerals").fetchall())
+```
+
 ## Sources and studies
 
 | Source | Included here | How to use it |

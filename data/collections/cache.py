@@ -204,6 +204,11 @@ def database(root, lock, files=None):
     return path
 
 
+def attach(db, root, lock, alias="base"):
+    """Check a locked collection and attach its existing database read-only."""
+    marts.attach(db, database(root, lock), alias)
+
+
 def local(root, lock, action):
     files = verified_files(root, lock)
     if action == "build":

@@ -5,14 +5,13 @@ import sys
 from pathlib import Path
 
 from .build import build
-from .release import identity, matches, paths
+from .cache import verified_files
+from .release import identity
 
 
 def verify(root):
     lock = json.loads(Path(__file__).with_name("us-v1.json").read_bytes())
-    files = paths(root, lock)
-    for name, path in files.items():
-        matches(path.read_bytes(), lock["sources"][name])
+    files = verified_files(root, lock)
     counts = build(files, ":memory:", identity(lock))
     if counts != lock["counts"]:
         raise ValueError("Rebuilt counts differ from the US release")

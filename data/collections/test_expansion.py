@@ -43,6 +43,13 @@ def test_stream_roundtrip_and_corruption(tmp_path, monkeypatch):
     store.remote(cloud, lock, tmp_path, "restore")
     assert raw.read_bytes() == original
     cache.local(tmp_path, lock, "build")
+    with duckdb.connect() as db:
+        cache.attach(db, tmp_path, lock, "snapshot")
+        assert db.sql("SELECT count(*) FROM snapshot.publog").fetchall() == [(2,)]
+        with pytest.raises(duckdb.Error, match="(?i)read.only"):
+            db.execute("DELETE FROM snapshot.publog")
+        with pytest.raises(ValueError, match="Invalid SQL identifier"):
+            cache.attach(db, tmp_path, lock, "bad alias")
     cli.query(tmp_path, lock, [], "SELECT count(*) FROM base.publog")
     with pytest.raises(ValueError, match="single SELECT"):
         cli.query(tmp_path, lock, [], "DELETE FROM base.publog")

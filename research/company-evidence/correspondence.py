@@ -30,8 +30,7 @@ def run(root, catalog, memory, addresses=False):
         raise ValueError("Unexpected trademark release")
     settings = {"threads": 2, "memory_limit": "5GB", "max_temp_directory_size": "0B"}
     with TemporaryDirectory(dir=memory) as tmp, duckdb.connect(config=settings) as db:
-        path = cache.database(root, lock)
-        db.execute("ATTACH '" + str(path).replace("'", "''") + "' AS base (READ_ONLY)")
+        cache.attach(db, root, lock)
         for name, key in (("case_file", "marks"), ("correspondent", "classes")):
             member = f"data/{name}/data_0.parquet"
             part = Path(tmp) / (name + ".parquet")

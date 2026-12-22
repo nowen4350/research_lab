@@ -43,8 +43,7 @@ def build(db, root):
             if db.sql("select count(*) from raw").fetchall() != [(lock["counts"][name],)]:
                 raise ValueError("Subaward count changed")
         else:
-            path = str(cache.database(root, lock)).replace("'", "''")
-            db.execute(f"ATTACH '{path}' AS {alias} (READ_ONLY)")
+            cache.attach(db, root, lock, alias)
     db.execute((HERE / "network.sql").read_text())
     db.execute((HERE / "address.sql").read_text())
 

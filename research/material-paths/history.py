@@ -25,8 +25,7 @@ def project(db, paths, root):
             [int(Path(path).name[:4]), path],
         )
     lock = json.loads(LOCK.read_bytes())
-    source = str(cache.database(root, lock)).replace("'", "''")
-    db.execute(f"ATTACH '{source}' AS current_year (READ_ONLY)")
+    cache.attach(db, root, lock, "current_year")
     db.execute("""INSERT INTO history SELECT 2025,application_id,filed,applicant,title,
         coalesce(regexp_matches(upper(cpc[1]),'^[A-HY][0-9]{2}[A-Z]'),false)
         FROM current_year.patents""")
