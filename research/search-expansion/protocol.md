@@ -1,0 +1,15 @@
+# Can references buy a better candidate list?
+
+This is a new retrieval test for [search.expand](../../frontier/questions.md). Use [NIST 2020 Precision Medicine](https://trec.nist.gov/data/precmed2020.html) topics and phase-one abstract grades. No topic training. The earlier [evidence study](../evidence-frontier/) used 2017–19. Exclude all its judged numeric PMIDs before ranking. This is a split by publication and topic edition. Different reports of one study or related topics can recur. No claims about trial independence or patient benefit.
+
+Freeze this protocol first, then commit a digest of all lists before retrieving the grades. Use all 40 questions for retrieval, score those present in the reduced file and report dropped topics. The [overview](https://trec.nist.gov/pubs/trec29/papers/OVERVIEW.PM.pdf) describes a historical MEDLINE snapshot. Approximate it using the lab's current PubMed records dated through 2018, with a title or abstract. Suppress retracted publications, retraction notices, expressions of concern and published errata. Today's references and indexing can leak later revisions.
+
+## Two budgets
+
+- Select documents with an exact gene or treatment token from any topic. Use ASCII alphanumeric tokens, case insensitive. Search for at least one of the topic's own gene or treatment tokens, counting disease terms as additional ranking evidence. Use BM25 on this common filtered corpus with k1 = 1.2 and b = 0.75, title token occurrences counted twice in term frequency and once in length. Use positive IDF log(1 + (N − df + 0.5)/(df + 0.5)). Break ties by ascending PMID.
+- Take the first 100. For the comparison retain the first 80, then take up to 20 previously unseen PMIDs cited by the top 20 results. Count each seed at most once per reference. Prefer more distinct seeds, then greater sum of reciprocal seed ranks, then smaller PMID. Exclude the full original 100, apply the same publication exclusions and date cutoff, and waive the token filter on references. Fill unused slots from the original tail in order. Do not use inbound citations. Require 100 unique papers in both lists.
+- One reading check uses the first four hits and the first eligible expansion, falling back to rank five. Compare with the original first five. This deliberately gives one slot to discovery.
+
+## Success and uncertainty
+
+Primary score is the change in distinct known grade-2 topic-paper pairs in the 100. Also report cases with any, exclusive rescues and losses, grade-1-or-better sensitivity, and missing judgments per arm. Compare the 20 exchanged slots separately. Bound the change under arbitrary binary completion of unjudged exclusive pairs (shared pairs cancel). A positive observed margin merits further review only if coverage of topics does not fall. Require a strictly positive lower bound before claiming superiority. Report five-slot coverage as a separate endpoint. Judgments are pooled and incomplete, and the track's highest grade can include animal evidence. Keep this distinct from a test of usefulness for clinical decisions.
