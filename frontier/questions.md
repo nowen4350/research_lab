@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (30)
+## Ready to investigate (32)
 
 <a id="search-review"></a>
 
@@ -69,7 +69,7 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 
 The 2024 mainland partner share of US HS92 8542 imports was 6.370%. Aggregate trade cannot resolve suppliers.
 
-An exact module identifier connects a Shanghai certificate to a US civilian catalog offer in 2021. The catalog changed revisions. Seek a dated transaction and compare linkage against matched controls. [Continue here](../research/company-evidence/correspondence.md)
+Two wafer reports share a recipient and prime. Independent papers name that vendor, with no order match. Blindly review dated records against other countries and a name-only baseline. Distinguish suppliers from owners and documented delivery. [Continue here](../research/production-graph/procurement.md)
 
 **Test**  Blind review against a name-only baseline. Count unresolved links, resellers, manufacturing sites, ownership and verified defense purchases separately.
 
@@ -225,7 +225,7 @@ Look for dated public records identifying seller, destination and model. Check s
 
 Purchases, technical requirements and conjectured recipes carry different evidence.
 
-Mask documented civilian process edges. Fit hierarchical priors across similar processes with unit, capacity and stock balance constraints.
+On 48 held-out products, pooling found 102 recorded inputs against 101 for industry frequencies. The loss test failed against industry. Add independent candidate sources and measured constraints, then test a new product family. [Continue here](../research/production-graph/inputs.md)
 
 **Test**  Compare held-out calibration and infeasible flows against observed industry averages. Report abstentions and sensitivity to priors.
 
@@ -255,6 +255,18 @@ A 2024 manufacturer report documents US top-freezer refrigerator production desp
 
 `capacity.output` · collect · about 60 min for the next step · Needs [capacity.reversal](#capacity-reversal) · [research/domestic-output/README.md](../research/domestic-output/README.md)
 
+<a id="capacity-parents"></a>
+
+### How often does a current parent label misdate an earlier reported relationship?
+
+Of 133 reports between two Ingram Micro transactions, 111 now name a later owner. The case was selected after inspecting the counts.
+
+Choose deals from an independent filing register. Mask federal parent fields and collect closing dates and entity matches with two readers before measuring awards.
+
+**Test**  Compare dated identity links with the current name baseline. Report unresolved cases, pre-existing buyers, agreement, and errors by year and by company. Repeat with a second archive vintage.
+
+`capacity.parents` · check · about 60 min for the next step · [research/production-graph/distribution.md](../research/production-graph/distribution.md)
+
 <a id="capacity-portfolios"></a>
 
 ### Do patent classifications help find independently documented manufacturing operations?
@@ -266,6 +278,18 @@ Select a civilian process and hold out whole corporate families. Freeze a queue 
 **Test**  Require more verified operations per equal review budget than both controls. Report uncertain identity, missing documentation, dates and site specificity separately.
 
 `capacity.portfolios` · check · about 60 min for the next step · [research/material-paths/capabilities.md](../research/material-paths/capabilities.md)
+
+<a id="capacity-robots"></a>
+
+### Which robot designs need the most new magnet production for the same service?
+
+The same hypothetical 2040 fleet can require very different peak output. The largest uncertainty after adoption in the example is magnet mass per robot.
+
+Collect independently measured motor counts, magnet chemistry and mass, service lives, use hours, fabrication yield and recoverable scrap for civilian robot classes. Record magnet-free designs too.
+
+**Test**  Hold out a design family. Compare intervals for kilograms per operating hour with one fleet average. Test annual stock balance and whether supplier expansion decisions survive plausible substitutions and recovery lags.
+
+`capacity.robots` · collect · about 60 min for the next step · [research/production-graph/robotics.md](../research/production-graph/robotics.md)
 
 <a id="capacity-signatures"></a>
 

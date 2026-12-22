@@ -273,3 +273,10 @@ verify-observation-graph:
     #!/usr/bin/env bash
     set -euo pipefail
     uv run --locked --offline python research/observability/observe.py examples | diff - research/observability/decisions.json
+
+# The public stress test uses only the committed scenarios. The inventory replay is offline.
+verify-robot-scenarios:
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py
+
+verify-production-graph root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py {{quote(root)}}

@@ -1996,5 +1996,52 @@
         "body": "The EPA comparison and finite balance illustrate what a shared observation can leave unresolved."
       }
     ]
+  },
+  {
+    "id": "capacity.parents",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "How often does a current parent label misdate an earlier reported relationship?",
+    "reason": "Of 133 reports between two Ingram Micro transactions, 111 now name a later owner. The case was selected after inspecting the counts.",
+    "next_step": "Choose deals from an independent filing register. Mask federal parent fields and collect closing dates and entity matches with two readers before measuring awards.",
+    "test": "Compare dated identity links with the current name baseline. Report unresolved cases, pre-existing buyers, agreement, and errors by year and by company. Repeat with a second archive vintage.",
+    "needs": [],
+    "related": [
+      "capacity.chips",
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/production-graph/distribution.md",
+        "body": "Of 133 reports between two Ingram Micro transactions, 111 now name a later owner. The case was selected after inspecting the counts."
+      }
+    ]
+  },
+  {
+    "id": "capacity.robots",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Which robot designs need the most new magnet production for the same service?",
+    "reason": "The same hypothetical 2040 fleet can require very different peak output. The largest uncertainty after adoption in the example is magnet mass per robot.",
+    "next_step": "Collect independently measured motor counts, magnet chemistry and mass, service lives, use hours, fabrication yield and recoverable scrap for civilian robot classes. Record magnet-free designs too.",
+    "test": "Hold out a design family. Compare intervals for kilograms per operating hour with one fleet average. Test annual stock balance and whether supplier expansion decisions survive plausible substitutions and recovery lags.",
+    "needs": [],
+    "related": [
+      "capacity.graph",
+      "capacity.decision",
+      "capacity.output"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/production-graph/robotics.md",
+        "body": "The same hypothetical 2040 fleet can require very different peak output. The largest uncertainty after adoption in the example is magnet mass per robot."
+      }
+    ]
   }
 ]

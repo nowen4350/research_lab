@@ -69,6 +69,10 @@ Inside this project use `import ResearchLab.Information`. Search by type with [L
 
 For example, a team cuts its cost from 100 to 70 and pays 10 for automation. The team saves 20. If downstream verification adds 25, the organization spends 105. These are invented costs. Measuring displaced work is necessary before applying the result to a real workflow.
 
+## Material flows
+
+[Stocks](ResearchLab/Economics/Stocks.lean) gives a balance over time, a cumulative bound under an annual ceiling and a feasibility condition when returns arrive after use. [Robotics](Studies/Robotics.lean) applies the bound in kilograms to a hypothetical fleet. Check the [timing assumptions, scope and numerical inputs](../research/production-graph/#what-the-proofs-establish) before reusing the result.
+
 ## Economics source pins
 
 The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.

@@ -1,12 +1,65 @@
 # How far can we trace a product?
 
-A product can have a documented input, several compatible makers and a reported purchase. Each supports a different claim. The aim is to tell which missing link is worth checking next.
+Start with a reported transaction, a documented component or a quantity of material. Keep those claims separate. A distributor may be under foreign ownership while buying domestic goods. A design may accept several chips. An import share tells us little about the parts inside a particular robot.
+
+| Question | Result | What to check next |
+| --- | --- | --- |
+| [Which companies recur across buyers?](distribution.md) | Ingram Micro appears under 14 prime recipients between its 2016 and 2021 changes of ownership. Nine were present before the first deal. | Review an acquisition sample chosen independently of award counts. Check the product on an invoice before inferring its source. |
+| [What do the procurement and paper records show?](procurement.md) | Of 27 mainland-coded subrecipient IDs in the FY2011–26 files, none spans both multiple prime IDs and multiple fiscal years. The US subsidiary checks find connections that country codes miss. | Verify the roles of buyer, reseller, fabricator and owner separately. No estimate of current military dependence follows. |
+| [Can we infer hidden inputs?](inputs.md) | At five slots per product, pooling recovered 102 recorded inputs against 101 for the industry baseline and 66 for global frequencies. The [planned criterion](input-protocol.md) failed. | Introduce new candidates from independent catalogs. The training vocabulary missed 98 of 539 links altogether. |
+| [Where would a billion more robots get their materials?](robotics.md) | In the central scenarios the annual peak is 357–485 thousand tonnes of finished NdFeB magnets. Growth timing and retirement matter even with the same final fleet. | Check adoption first, then magnet mass per robot. Verify the design and measure production by stage before projecting a shortage. |
+
+The ownership review and design examples are exploratory. The robot fleets are hypothetical. Only the masked-input comparison had a protocol and prediction digest committed before scoring.
+
+## Follow a link
+
+From the repository root with the locked environment installed, start with the public [design records](graph.json) and [dated relationships](periods.json). The graph walks up to eight steps, returns the number of matches before the display limit and identifies a source for each link.
+
+```sh
+PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py 'design:RoArm-M2-S' --hops 4
+PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py 'company:Ingram Micro Inc.' --on 2019-01-01
+```
+
+The 54 reviewed relationships include alternatives, reference designs and historical records. Only explicit part counts carry quantities, and alternatives cannot be added. By default the graph shows all periods. `--on` restricts it to corporate links with two dated transactions, excluding both closing days. An empty search fails. Missing evidence cannot rule out a relationship.
+
+For the private inventory, `--root` adds 5,194 recorded process inputs, 1,341 possible production processes and four reviewed category mappings. The second command below finds eleven processes consuming the specific primary refinery copper flow. There is no assumed link between a process in that inventory and an individual supplier.
+
+```sh
+PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py board --find --root .local --limit 10
+PYTHONPATH=. uv run --locked --offline python research/production-graph/product_graph.py material:copper --reverse --root .local --hops 2
+```
 
 ## Replay
 
-Run `python -m pytest -q research/production-graph` for small invented cases. To reproduce the [masked input test](input-protocol.md), use the read-only [USLCI collection](../../data/collections/uslci-v1.json) in the named cache. The split uses 126 training products and 48 held-out products. The [forecast digest](input-lock.json) is checked before scoring.
+The first check verifies the fleet and decision tables using only Git inputs. The second runs the study tests. The [robot model](robotics.md#try-a-different-design) also accepts custom assumptions.
 
 ```sh
-PYTHONPATH=. python research/production-graph/hidden_inputs.py .local/source-cache --freeze | diff - research/production-graph/input-lock.json
-PYTHONPATH=. python research/production-graph/hidden_inputs.py .local/source-cache
+just verify-robot-scenarios
+uv run --locked --offline python -m pytest -q research/production-graph
 ```
+
+For the full offline replay give the directory with both `source-cache/` and `industry/`. Each [section](study_replay.py) checks its output against the committed aggregate. Run one section at a time with `--section`. To check just the frozen forecasts, use `--freeze` and compare with the original digest.
+
+```sh
+just verify-production-graph .local
+PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py .local --section papers
+PYTHONPATH=. uv run --locked --offline python research/production-graph/hidden_inputs.py .local/source-cache --freeze | diff - research/production-graph/input-lock.json
+```
+
+| Section | Required private inputs relative to the given directory |
+| --- | --- |
+| `simulation` | None |
+| `inputs` and `products` | Read-only [uslci-v1](../../data/collections/uslci-v1.json) in `source-cache/`. The design check also needs `industry/poppy.json`, `industry/roarm.html` and `industry/evidence/driver.pdf` from the Poppy configuration, Waveshare page and linked schematic in the [graph](graph.json). [Checksums](product_graph.py) fix the revisions. |
+| `markets` | Built [atlas-v1](../../data/collections/atlas-v1.json), [atlas-bilateral-v1](../../data/collections/atlas-bilateral-v1.json) and [minerals-v1](../../data/collections/minerals-v1.json) in `source-cache/` |
+| `papers` | [Mirror manifest and 57 physics shards](paper_trace.py) under `industry/markdown/` with the original `papers/physics/` paths |
+| `purchasing` | [Annual export digests](years.json) for `industry/fyYYYY-YYYY.zip`, FY2011–26 except FY2025. The [subawards-v1](../../data/collections/subawards-v1.json) and [contracts-v1](../../data/collections/contracts-v1.json) archives supply FY2025 from `source-cache/`. Also use the built [gleif-v1](../../data/collections/gleif-v1.json) and its archives, both [August contract files](vintages.py) under `industry/august/` and the [pinned civilian award response](parent_check.py) at `industry/evidence/nist.json`. |
+
+The purchasing run uses three DuckDB threads with an 8 GiB memory limit, plus temporary space for one uncompressed member at a time. On Linux it uses `/dev/shm` when present. Allow at least 2.2 GB there in addition to the database working memory. All persistent warehouse inputs open read-only. Expanded CSVs and temporary joins do not become another permanent database.
+
+**Live refresh is separate.** For example, `PYTHONPATH=. uv run --locked --offline python research/production-graph/treasury_inputs.py .local/new-vintage 2024` submits a new Treasury export and saves its request and digest. The offline flag applies to package installation. A fresh download may have different bytes or revised records. Keep the original files for replay and assign new digests to any subsequent study.
+
+## What the proofs establish
+
+[Stocks.lean](../../proofs/ResearchLab/Economics/Stocks.lean) proves `stock_balance` by summing annual changes. Count installed material and the recovery bank together. Each year's outside input minus irreversible loss equals the change in that total. Given nonnegative losses and an annual input ceiling, `stock_ceiling` bounds the cumulative addition. For a separate buying policy with zero opening inventory, constant deliveries and unlimited storage, `delivery_iff_prefix` checks every year's gross requirement against deliveries through that year and recoveries from strictly earlier years.
+
+[Robotics.lean](../../proofs/Studies/Robotics.lean) applies the bound in `Studies.Robotics.magnet_floor`. From zero opening stock, 14 years at no more than 140 million kg a year cannot suffice for a billion units with 2 kg each. This uses a hypothetical supply limit and the low end of the intensity range. [Numerical checks](test_robot_demand.py) compare annual mass balance, the delivery criterion and this example with the [simulator](robot_demand.py). Run `just verify-proofs` with the [pinned Lean environment](../../proofs/). The proofs are conditional on these premises. Real capacities, lifetimes, adoption and bills of materials require measurements.

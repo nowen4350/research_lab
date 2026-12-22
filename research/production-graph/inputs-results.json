@@ -1,0 +1,231 @@
+{
+  "empty": 0,
+  "industries": 17,
+  "mean_shuffle_loss": 8.786424,
+  "policies": {
+    "global": {
+      "abstentions": 0,
+      "calibration_n_predicted_recorded": [
+        [
+          19872,
+          0.022678,
+          0.019475
+        ],
+        [
+          144,
+          0.246032,
+          0.1875
+        ],
+        [
+          48,
+          0.555556,
+          0.5625
+        ],
+        [
+          0,
+          null,
+          null
+        ],
+        [
+          0,
+          null,
+          null
+        ]
+      ],
+      "high_leads": 48,
+      "hits": 66,
+      "loss": 8.306595,
+      "precision_at_five": 0.275,
+      "precision_at_half": 0.5625,
+      "recall_at_five": 0.122449,
+      "slots": 240
+    },
+    "industry": {
+      "abstentions": 5,
+      "calibration_n_predicted_recorded": [
+        [
+          19147,
+          0.006934,
+          0.008147
+        ],
+        [
+          589,
+          0.270997,
+          0.195246
+        ],
+        [
+          170,
+          0.497087,
+          0.517647
+        ],
+        [
+          70,
+          0.669733,
+          0.414286
+        ],
+        [
+          88,
+          0.917572,
+          0.602273
+        ]
+      ],
+      "high_leads": 271,
+      "hits": 101,
+      "loss": 6.825462,
+      "precision_at_five": 0.420833,
+      "precision_at_half": 0.553506,
+      "recall_at_five": 0.187384,
+      "slots": 240
+    },
+    "pooled": {
+      "abstentions": 12,
+      "calibration_n_predicted_recorded": [
+        [
+          19435,
+          0.014735,
+          0.009776
+        ],
+        [
+          432,
+          0.268319,
+          0.3125
+        ],
+        [
+          123,
+          0.47041,
+          0.504065
+        ],
+        [
+          70,
+          0.681996,
+          0.714286
+        ],
+        [
+          4,
+          0.822222,
+          1.0
+        ]
+      ],
+      "high_leads": 112,
+      "hits": 102,
+      "loss": 6.415311,
+      "precision_at_five": 0.425,
+      "precision_at_half": 0.660714,
+      "recall_at_five": 0.189239,
+      "slots": 240
+    },
+    "strong": {
+      "abstentions": 19,
+      "calibration_n_predicted_recorded": [
+        [
+          19730,
+          0.020398,
+          0.014293
+        ],
+        [
+          245,
+          0.271124,
+          0.412245
+        ],
+        [
+          71,
+          0.454981,
+          0.619718
+        ],
+        [
+          18,
+          0.639291,
+          0.777778
+        ],
+        [
+          0,
+          null,
+          null
+        ]
+      ],
+      "high_leads": 29,
+      "hits": 103,
+      "loss": 6.948856,
+      "precision_at_five": 0.429167,
+      "precision_at_half": 0.758621,
+      "recall_at_five": 0.191095,
+      "slots": 240
+    },
+    "weak": {
+      "abstentions": 11,
+      "calibration_n_predicted_recorded": [
+        [
+          19282,
+          0.010278,
+          0.009128
+        ],
+        [
+          468,
+          0.267763,
+          0.202991
+        ],
+        [
+          208,
+          0.482543,
+          0.475962
+        ],
+        [
+          49,
+          0.721988,
+          0.591837
+        ],
+        [
+          57,
+          0.863526,
+          0.736842
+        ]
+      ],
+      "high_leads": 216,
+      "hits": 101,
+      "loss": 6.524889,
+      "precision_at_five": 0.420833,
+      "precision_at_half": 0.513889,
+      "recall_at_five": 0.187384,
+      "slots": 240
+    }
+  },
+  "pooled_minus": {
+    "global": [
+      -1.891284,
+      -3.788573,
+      -0.5165
+    ],
+    "industry": [
+      -0.410151,
+      -1.258647,
+      0.343492
+    ]
+  },
+  "positive_links": 539,
+  "products": 48,
+  "secondary": {
+    "electronics": {
+      "loss": {
+        "global": 25.579743,
+        "industry": 14.008264,
+        "pooled": 15.208986,
+        "strong": 18.538269,
+        "weak": 14.236224
+      },
+      "n": 4
+    },
+    "nonduplicate": {
+      "loss": {
+        "global": 9.399763,
+        "industry": 8.430203,
+        "pooled": 7.828596,
+        "strong": 8.244743,
+        "weak": 8.029308
+      },
+      "n": 31
+    }
+  },
+  "shuffles_at_least_as_good": 0,
+  "supported": false,
+  "unseen_links": 98
+}
