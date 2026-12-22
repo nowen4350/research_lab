@@ -268,3 +268,8 @@ verify-observability root=".local":
         uv run --locked --offline python "$study/$job.py" {{quote(root)}} score | diff - "$study/$job.json"
         echo "$job matched"
     done
+
+verify-observation-graph:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run --locked --offline python research/observability/observe.py examples | diff - research/observability/decisions.json

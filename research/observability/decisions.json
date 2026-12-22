@@ -1,0 +1,444 @@
+{
+  "industrial-1-trade": {
+    "states": 270,
+    "branches": [
+      {
+        "answer": 0,
+        "probability": "1/5",
+        "next": "order 5"
+      },
+      {
+        "answer": 1,
+        "probability": "1/5",
+        "next": "order 6"
+      },
+      {
+        "answer": 2,
+        "probability": "1/5",
+        "next": "order 7"
+      },
+      {
+        "answer": 3,
+        "probability": "1/5",
+        "next": "order 8"
+      },
+      {
+        "answer": 4,
+        "probability": "1/5",
+        "next": "order 9"
+      }
+    ],
+    "posterior": {
+      "4": "1/15",
+      "5": "2/15",
+      "6": "1/5",
+      "7": "1/5",
+      "8": "1/5",
+      "9": "2/15",
+      "10": "1/15"
+    },
+    "stop": "order 7",
+    "utility": "-4/3",
+    "choice": "domestic",
+    "gain": "17/30",
+    "gains": {
+      "domestic": "17/30",
+      "load": "13/30",
+      "emissions": "4/15",
+      "stock": "1/30",
+      "other": "-1/10"
+    }
+  },
+  "industrial-2-trade": {
+    "states": 270,
+    "branches": [
+      {
+        "answer": 8,
+        "probability": "1/135",
+        "next": "order 4"
+      },
+      {
+        "answer": 9,
+        "probability": "1/135",
+        "next": "order 4"
+      },
+      {
+        "answer": 10,
+        "probability": "1/45",
+        "next": "other"
+      },
+      {
+        "answer": 11,
+        "probability": "1/45",
+        "next": "other"
+      },
+      {
+        "answer": 12,
+        "probability": "2/45",
+        "next": "other"
+      },
+      {
+        "answer": 13,
+        "probability": "2/45",
+        "next": "other"
+      },
+      {
+        "answer": 14,
+        "probability": "1/15",
+        "next": "other"
+      },
+      {
+        "answer": 15,
+        "probability": "1/15",
+        "next": "other"
+      },
+      {
+        "answer": 16,
+        "probability": "4/45",
+        "next": "other"
+      },
+      {
+        "answer": 17,
+        "probability": "11/135",
+        "next": "other"
+      },
+      {
+        "answer": 18,
+        "probability": "13/135",
+        "next": "other"
+      },
+      {
+        "answer": 19,
+        "probability": "11/135",
+        "next": "other"
+      },
+      {
+        "answer": 20,
+        "probability": "4/45",
+        "next": "other"
+      },
+      {
+        "answer": 21,
+        "probability": "1/15",
+        "next": "other"
+      },
+      {
+        "answer": 22,
+        "probability": "1/15",
+        "next": "other"
+      },
+      {
+        "answer": 23,
+        "probability": "2/45",
+        "next": "other"
+      },
+      {
+        "answer": 24,
+        "probability": "2/45",
+        "next": "other"
+      },
+      {
+        "answer": 25,
+        "probability": "1/45",
+        "next": "other"
+      },
+      {
+        "answer": 26,
+        "probability": "1/45",
+        "next": "other"
+      },
+      {
+        "answer": 27,
+        "probability": "1/135",
+        "next": "order 10"
+      },
+      {
+        "answer": 28,
+        "probability": "1/135",
+        "next": "order 10"
+      }
+    ],
+    "posterior": {
+      "4": "1/15",
+      "5": "2/15",
+      "6": "1/5",
+      "7": "1/5",
+      "8": "1/5",
+      "9": "2/15",
+      "10": "1/15"
+    },
+    "stop": "order 7",
+    "utility": "-4/3",
+    "choice": "load",
+    "gain": "767/675",
+    "gains": {
+      "load": "767/675",
+      "domestic": "17/15",
+      "stock": "17/15",
+      "other": "17/15",
+      "emissions": "191/180"
+    }
+  },
+  "industrial-1-emissions": {
+    "states": 12,
+    "branches": [
+      {
+        "answer": 8,
+        "probability": "1/12",
+        "next": "order 4"
+      },
+      {
+        "answer": 6,
+        "probability": "1/6",
+        "next": "order 5"
+      },
+      {
+        "answer": 4,
+        "probability": "1/4",
+        "next": "order 6"
+      },
+      {
+        "answer": 2,
+        "probability": "1/4",
+        "next": "order 7"
+      },
+      {
+        "answer": 0,
+        "probability": "1/4",
+        "next": "order 8"
+      }
+    ],
+    "posterior": {
+      "4": "1/12",
+      "5": "1/6",
+      "6": "1/4",
+      "7": "1/4",
+      "8": "1/4"
+    },
+    "stop": "order 6",
+    "utility": "-13/12",
+    "choice": "other",
+    "gain": "59/60",
+    "gains": {
+      "other": "59/60",
+      "domestic": "2/5",
+      "stock": "-1/60",
+      "load": "-1/10"
+    }
+  },
+  "industrial-2-emissions": {
+    "states": 12,
+    "branches": [
+      {
+        "answer": 8,
+        "probability": "1/12",
+        "next": "order 4"
+      },
+      {
+        "answer": 6,
+        "probability": "1/6",
+        "next": "order 5"
+      },
+      {
+        "answer": 4,
+        "probability": "1/4",
+        "next": "order 6"
+      },
+      {
+        "answer": 2,
+        "probability": "1/4",
+        "next": "order 7"
+      },
+      {
+        "answer": 0,
+        "probability": "1/4",
+        "next": "order 8"
+      }
+    ],
+    "posterior": {
+      "4": "1/12",
+      "5": "1/6",
+      "6": "1/4",
+      "7": "1/4",
+      "8": "1/4"
+    },
+    "stop": "order 6",
+    "utility": "-13/12",
+    "choice": "other",
+    "gain": "59/60",
+    "gains": {
+      "other": "59/60",
+      "domestic": "107/120",
+      "stock": "53/60",
+      "load": "53/60"
+    }
+  },
+  "sensors-1-copy": {
+    "states": 4,
+    "branches": [],
+    "posterior": {
+      "0": "1/4",
+      "1": "3/4"
+    },
+    "stop": "one",
+    "utility": "3/4",
+    "choice": "one",
+    "gain": "0",
+    "gains": {
+      "second": "-1/20"
+    }
+  },
+  "sensors-2-copy": {
+    "states": 4,
+    "branches": [],
+    "posterior": {
+      "0": "1/4",
+      "1": "3/4"
+    },
+    "stop": "one",
+    "utility": "3/4",
+    "choice": "one",
+    "gain": "0",
+    "gains": {
+      "second": "-1/20"
+    }
+  },
+  "sensors-1-independent": {
+    "states": 2,
+    "branches": [],
+    "posterior": {
+      "0": "1/10",
+      "1": "9/10"
+    },
+    "stop": "one",
+    "utility": "9/10",
+    "choice": "one",
+    "gain": "0",
+    "gains": {
+      "copy": "-1/20"
+    }
+  },
+  "sensors-2-independent": {
+    "states": 2,
+    "branches": [],
+    "posterior": {
+      "0": "1/10",
+      "1": "9/10"
+    },
+    "stop": "one",
+    "utility": "9/10",
+    "choice": "one",
+    "gain": "0",
+    "gains": {
+      "copy": "-1/20"
+    }
+  },
+  "shipment-1-start": {
+    "states": 3,
+    "branches": [
+      {
+        "answer": "shipped",
+        "probability": "4/5",
+        "next": "wait"
+      },
+      {
+        "answer": "pending",
+        "probability": "1/5",
+        "next": "replace"
+      }
+    ],
+    "posterior": {
+      "0": "3/5",
+      "1": "1/5",
+      "2": "1/5"
+    },
+    "stop": "wait",
+    "utility": "0",
+    "choice": "call",
+    "gain": "1",
+    "gains": {
+      "call": "1",
+      "tracking": "7/10"
+    }
+  },
+  "shipment-2-start": {
+    "states": 3,
+    "branches": [
+      {
+        "answer": "current",
+        "probability": "3/5",
+        "next": "wait"
+      },
+      {
+        "answer": "stale",
+        "probability": "2/5",
+        "next": "call"
+      }
+    ],
+    "posterior": {
+      "0": "3/5",
+      "1": "1/5",
+      "2": "1/5"
+    },
+    "stop": "wait",
+    "utility": "0",
+    "choice": "tracking",
+    "gain": "31/10",
+    "gains": {
+      "tracking": "31/10",
+      "call": "13/5"
+    }
+  },
+  "shipment-1-stale": {
+    "states": 2,
+    "branches": [
+      {
+        "answer": "pending",
+        "probability": "1/2",
+        "next": "replace"
+      },
+      {
+        "answer": "shipped",
+        "probability": "1/2",
+        "next": "expedite"
+      }
+    ],
+    "posterior": {
+      "1": "1/2",
+      "2": "1/2"
+    },
+    "stop": "replace",
+    "utility": "3",
+    "choice": "call",
+    "gain": "6",
+    "gains": {
+      "call": "6"
+    }
+  },
+  "shipment-2-stale": {
+    "states": 2,
+    "branches": [
+      {
+        "answer": "pending",
+        "probability": "1/2",
+        "next": "replace"
+      },
+      {
+        "answer": "shipped",
+        "probability": "1/2",
+        "next": "expedite"
+      }
+    ],
+    "posterior": {
+      "1": "1/2",
+      "2": "1/2"
+    },
+    "stop": "replace",
+    "utility": "3",
+    "choice": "call",
+    "gain": "6",
+    "gains": {
+      "call": "6"
+    }
+  }
+}

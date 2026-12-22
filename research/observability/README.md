@@ -1,6 +1,8 @@
 # Which extra observation changes the answer?
 
-Run `python -m pytest -q research/observability` for six small checks. [Full replay](#replay) uses private cached inputs. Each comparison answers a different question about observing a system.
+[Choosing a measurement](graph.md) turns the industrial balance into an executable probability model.
+
+Run `python -m pytest -q research/observability` for the focused checks. [Full replay](#replay) uses private cached inputs. Each comparison answers a different question about observing a system.
 
 ## Industry labels from two sources
 
