@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (13)
+## Ready to investigate (12)
 
 <a id="search-review"></a>
 
@@ -147,18 +147,6 @@ Draw three candidate causal graphs with the same observed association. List whic
 
 `systems.origin` · collect · about 25 min for the next step · [pmid:42735774](https://pubmed.ncbi.nlm.nih.gov/42735774) · [nct:NCT06653127](https://clinicaltrials.gov/study/NCT06653127)
 
-<a id="systems-delay"></a>
-
-### How can we tell a twenty-year influence from a short-lived warning sign of disease?
-
-Confounding, changes in medical attention and an undetected illness can all alter an association over time.
-
-Extract eligibility, exposure date, comparison group, lag intervals, follow-up and competing events from a long-term observational report. Sketch a stock-and-flow model alongside a causal graph.
-
-**Test**  Show which lags the data support. Compare predictions after excluding early follow-up, and flag any twenty-year extrapolation beyond observed support.
-
-`systems.delay` · check · about 30 min for the next step · [pmid:22240785](https://pubmed.ncbi.nlm.nih.gov/22240785)
-
 <a id="forecasts-horizon"></a>
 
 ### What could we forecast about the medical evidence frontier in 5, 10, 15 and 20 years?
@@ -185,7 +173,7 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
-## Checks with results (31)
+## Checks with results (32)
 
 <a id="search-stopping"></a>
 
@@ -426,6 +414,14 @@ For one simulated stream, auditing every fifth opportunity with a midpoint resta
 In 32 synthetic settings, a zero-change rule with simultaneous bounds saved time at 640 examples per context. Worst stationary failure stayed below 0.09%. With a 0.1% to 5% interrupt shift it approached certainty. [Read the check](../research/micromachines/rare.md)
 
 `machines.rare` · Needs [machines.fork](#machines-fork) · [research/micromachines/fork.md](../research/micromachines/fork.md)
+
+<a id="systems-delay"></a>
+
+### How can we tell a twenty-year influence from a short-lived warning sign of disease?
+
+In one Swedish cohort, leaving out years 1–4 lowered the absolute count discrepancy across four late projections. Follow-up from year ten was pooled. Opposite associations at year 20 fit the same total. [Read the check](../research/cholangiocarcinoma/lag.md)
+
+`systems.delay` · [pmid:22240785](https://pubmed.ncbi.nlm.nih.gov/22240785)
 
 <a id="machines-hidden"></a>
 

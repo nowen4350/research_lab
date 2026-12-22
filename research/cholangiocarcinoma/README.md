@@ -1,5 +1,7 @@
 # How does the literature sample change over time?
 
+[How long does a reported association persist?](lag.md) Check one registry study against the timing it actually reports.
+
 In 2025, **5 of 1,770** abstracts matching cholangiocarcinoma or bile duct cancer directly contained Bayesian language. Adding records that used only broader biliary terms raised the count to **21 of 2,179**. That changes the apparent rate from 0.28% to 0.96%. It also changes the question.
 
 **Follow a shared source.** [Eleven reports name the same data release](shared-data.md). Seven have a recorded citation to a common reference. [Compare the same estimate in five abstracts](shared-data.md#what-happens-when-we-compare-one-number) with `python3 research/cholangiocarcinoma/cell_check.py`, using only the printed values in Git.
