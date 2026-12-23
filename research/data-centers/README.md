@@ -60,6 +60,8 @@ The [capacity-2027-v1 release](../../releases/capacity-2027-v1.json) pins all th
 
 ## Construction replay
 
+The [construction-v1 release](../../releases/construction-v1.json) pins both checks. Run `just replay construction-v1 construction` or `just replay construction-v1 construction-data .local` to check the original tree.
+
 Run `just verify-construction` from Git. It repeats the [utility](meter.md) and [fleet](next-supply.md) calculations from aggregates, tests both construction models on synthetic histories and verifies the [forecast lock](construction-lock.json). For the national estimate from source, run `just verify-construction-data .local`. In addition to the locked environment, this offline recipe needs Pillow 13.0.0 in the uv cache. The optional command `uv run --locked --with pillow==13.0.0 python -c "import PIL"` prepares it.
 
 The 27 archived files total 103,854,570 bytes under `.local/datacenters/raw/`. The [five additions](construction-files.json) are three construction charts, a data dictionary and a duration paper. The other inputs are the [Cleanview Q3 article](outlook-files.json), [nine utility reports](utility-files.json), the nine November inventories for 2018–26 from the [past](past-files.json), [grid](grid-files.json) and [calendar](calendar-files.json) manifests, and three [EIA files](supply-files.json) named `capA.html`, `capB.html` and `us_gen.csv`. Replay checks the bytes before reading the sources. [Timing and coverage notes](sources.md#construction-and-operating-dates) explain where judgment enters.
