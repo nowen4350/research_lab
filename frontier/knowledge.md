@@ -32,6 +32,7 @@ just knowledge impact research/data-centers/operator-files.json#/tx-peak.pdf --k
 just knowledge impact https://dataverse.harvard.edu/api/access/datafile/13685115 --kind claim
 just knowledge impact arxiv:0909.3890 --references --depth 1
 just knowledge shared model:breadth model:entry --kind entry
+just knowledge shared research/data-centers/power-gate.md research/data-centers/turbines.md --kind evidence
 just knowledge shared model:peer-vote model:reader-stream --kind input
 just knowledge rank --kind paper --limit 10
 just knowledge risks
@@ -49,6 +50,8 @@ Trace an example with `just knowledge why assumption:dispatch-repeat --kind entr
 
 Sharing a file can mean using disjoint rows. Different files or article identifiers can describe the same people, sites or underlying observations. Check the population, unit, period and follow-up in [the notebook](README.md#find-reports-using-the-same-data). For example, the [six-effect table](../research/evidence-frontier/effects.csv) records an earlier related report in the notes. That reference is not a seventh estimate. A lack of shared links never proves independence.
 
+The [turbine schedule](../research/data-centers/turbines.md#why-december-deserves-a-closer-look) and the [power study](../research/data-centers/power-gate.md#which-2027-projects-were-already-underway) draw on the same [Yates disclosures](lineage/disclosures.json). A delivery report and a projected start leave acceptance dates and alternative offers unknown. The [open capacity question](questions.md#worlds-slack) therefore records a lead only. Reproduce the disclosure checks with `just replay capacity-2027-v1 capacity-2027-data .local` and the [archived inputs](../research/data-centers/README.md#2027-replay).
+
 ## Correct a source or retire an assumption
 
 1. Run `just knowledge impact ID` and save a private snapshot before the edit. For an upstream correction record the original ID, exact version, changed field or passage, and how to recognize affected uses.
@@ -60,15 +63,19 @@ Sharing a file can mean using disjoint rows. Different files or article identifi
 mkdir -p .local
 just knowledge export > .local/before.json
 # After editing and staging new paths
-just knowledge changes .local/before.json --kind claim
-just knowledge changes .local/before.json --kind paper
+just knowledge changes .local/before.json --kind claim --explain
+just knowledge changes .local/before.json --kind paper --explain
 just knowledge index > frontier/knowledge-index.md
 just verify-knowledge
 ```
 
-`changes` compares file digests, cited sections, node metadata and dependency edges and follows **both** graphs. A deleted link can otherwise make its former consumers invisible. A change to a calibration paragraph brings its application back for review. A new challenge also flags its target. Use a named release with a graph, for example `just knowledge changes @capital-v1 --kind paper`, to rebuild the baseline if you have no export. The release comparison uses the current extractor with the earlier public files. The export retains the actual recorded edges and base commit even between releases.
+`changes` compares file digests, cited sections, node metadata and dependency edges and follows **both** graphs. A deleted link can otherwise make its former consumers invisible. A change to a calibration paragraph brings its application back for review. New or revised contrary evidence also flags its target. Use `--explain` for one shortest route to a reason per alert. Additional reasons may exist. A changed dependency can flag a paper whose text is identical.
+
+Use a named release with a graph, for example `just knowledge changes @capital-v1 --kind paper --explain`, to rebuild the baseline if you have no export. The release comparison uses the current extractor with the earlier public files. The export retains the actual recorded edges and base commit even between releases.
 
 The graph cannot detect a change at an external URL until someone checks and records a new version. A change anywhere in a shared file can flag multiple results. Check the cited location before treating each as affected.
+
+The first graph in `capital-v1` recorded some disclosures only as links or as parts of larger manifests. The [review of those citations](lineage/disclosures.json) added specific evidence for six papers. The data-center overview also uses one of them. Comparing `capital-v1` with `knowledge-v1` under the same extractor shows those seven review items. An export made with the earlier extractor also flags changes in how whole manifests and PDF pages are linked. Neither difference is a revision to the paper text.
 
 For a specific number, use a reviewed target such as `field:research/data-centers/operator-results.json#/ercot/approved_loads_nov_2026/hours`. A missing or nonnumeric field fails the check. With two snapshots, `changes` compares each selected value independently. A withdrawal of the entire file via `impact` includes all of its fields. Check units, keys and population definitions separately. Use a whole-file dependency too when adjacent metadata can change the meaning.
 
@@ -77,6 +84,7 @@ For a specific number, use a reviewed target such as `field:research/data-center
 - Give the paper a question, scope, units, comparison, source versions and a test that could change the conclusion. Keep methods, results and interpretation distinguishable. Link precise passages in the study and reuse existing internal studies by path.
 - Add a small JSON file to [lineage](lineage/) or extend a related one. The [trade](lineage/trade.json), [dispatch](lineage/electricity.json) and [income](lineage/income.json) examples show complete paths. A node needs a stable ID, title, status and specific test. A link needs a source, relation, one or more targets, an existing Markdown location and the reason for the connection. File paths start at the repository root.
 - Use `reports` for a paper's claims, `uses` for required inputs, `assumes` for a premise, `calibrated_by` for evidence or a model used to set it, and `applies` for a named theorem. Trace an empirical premise through to its measurements. Record hypotheses, invented scenarios and observations separately. Use `context` for inspiration. When a question uses just one finding, link the question directly to that claim.
+- For a citation to an archived URL, link the specific entry that supplied the observation. Use `context` on that entry for background only. The check matches PDF page links to the underlying URL. If a whole manifest is a required input, all its entries count as dependencies. Point to individual entries when the study only needs a subset. Check the version manually if the same URL served more than one file.
 - For Lean, [refresh the compiler record](../proofs/README.md#trace-and-revise-a-proof). Record why the application satisfies each hypothesis. Keep vendor versions and file checks with the [proof library](../proofs/). Include the replay command for numerical inputs.
 - Run `just knowledge gaps`, `just knowledge check` and `just qa`. Also run `just verify-proofs` when Lean changes. The checks reject missing primary links, unreviewed program or record files, dangling targets, missing source locations, stale proof digests, uncovered named theorems, dependency cycles and empirical premises without calibration.
 

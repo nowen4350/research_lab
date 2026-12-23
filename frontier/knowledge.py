@@ -45,6 +45,8 @@ DEPENDENCIES = {
     "lean_uses",
     "defined_in",
     "field_of",
+    "contains",
+    "page_of",
     "pins",
     "origin",
     "revision",
@@ -207,18 +209,24 @@ class Knowledge:
         del paths[key]
         return paths
 
-    def affected(self, roots, *, compared_fields=False):
-        """Follow whole-file withdrawals, or use exact field differences when available."""
-        seen = set(roots)
-        todo = list(seen)
-        while todo:
-            for edge in self.incoming.get(todo.pop(), ()):
-                if compared_fields and edge.relation == "field_of":
+    def consumers(self, roots, *, comparing=False):
+        """One shortest route to a cause, starting at all causes at once."""
+        paths = dict.fromkeys(sorted(roots), ())
+        queue = deque(paths)
+        while queue:
+            key = queue.popleft()
+            for edge in sorted(self.incoming.get(key, ())):
+                if comparing and edge.relation == "field_of":
+                    # Compared each selected numeric field separately.
                     continue
-                if edge.dependency and edge.source not in seen:
-                    seen.add(edge.source)
-                    todo.append(edge.source)
-        return seen
+                follow = edge.dependency or (comparing and edge.relation == "challenged_by")
+                if follow and edge.source not in paths:
+                    paths[edge.source] = (edge, *paths[key])
+                    queue.append(edge.source)
+        return paths
+
+    def affected(self, roots):
+        return set(self.consumers(roots))
 
     def shared(self, keys, *, references=False):
         """Common upstream records, retaining the separate route from each consumer."""
@@ -229,7 +237,7 @@ class Knowledge:
         for key in sorted(common):
             yield key, {root: route[key] for root, route in paths.items()}
 
-    def changes(self, previous):
+    def changes(self, previous, *, explanations=None):
         """Impact across revisions, including lost links and deleted nodes."""
         if previous.get("version") != 1 or not previous.get("nodes") or not previous.get("edges"):
             raise ValueError("Expected a previous knowledge export")
@@ -237,33 +245,48 @@ class Knowledge:
         old.nodes = previous["nodes"]
         for row in previous["edges"]:
             old.link(**{k: row[k] for k in Link.__annotations__})
-        changed = {
-            k for k in old.nodes.keys() | self.nodes.keys() if old.nodes.get(k) != self.nodes.get(k)
-        }
-        changed.update(
-            e.source
-            for e in self.edges ^ old.edges
-            if e.dependency or e.relation == "challenged_by"
-        )
-        revisit = set()
+        reasons = {}
+        for key in old.nodes.keys() | self.nodes.keys():
+            left, right = old.nodes.get(key), self.nodes.get(key)
+            if left == right:
+                continue
+            if not left or not right:
+                reasons[key] = "record added" if right else "record removed"
+            elif left.get("status") != right.get("status"):
+                reasons[key] = f"status {left.get('status')} → {right.get('status')}"
+            elif left["kind"] == right["kind"] == "field":
+                reasons[key] = f"value {left['value']} → {right['value']}"
+            elif left.get("sha256") != right.get("sha256"):
+                reasons[key] = "file contents changed"
+            else:
+                reasons[key] = "record changed"
+        for e in sorted(self.edges ^ old.edges):
+            if e.dependency or e.relation == "challenged_by":
+                action = "added" if e in self.edges else "removed"
+                reasons.setdefault(e.source, f"{action} {e.relation} · {e.target} · {e.locator}")
+        changed = set(reasons)
         old_locations = previous.get("locations", {})
-        for edge in self.edges & old.edges:
+        for edge in sorted(self.edges & old.edges):
             if not edge.review or edge.locator not in old_locations:
                 continue
             if old_locations[edge.locator] == self.locations.get(edge.locator):
                 continue
-            if edge.dependency and self.nodes[edge.source]["kind"] in STATUS:
-                revisit.add(edge.source)
-        roots = changed | revisit
-        affected = old.affected(roots, compared_fields=True) | self.affected(
-            roots, compared_fields=True
-        )
-        for key in sorted(affected):
+            relevant = edge.dependency or edge.relation == "challenged_by"
+            if relevant and self.nodes[edge.source]["kind"] in STATUS:
+                reasons.setdefault(edge.source, f"revised passage · {edge.locator}")
+        before = old.consumers(reasons, comparing=True)
+        after = self.consumers(reasons, comparing=True)
+        for key in sorted(before.keys() | after.keys()):
             label = "changed" if key in changed else "recheck"
             if key not in self.nodes:
                 label = "removed"
             elif key not in old.nodes:
                 label = "new"
+            if explanations is not None:
+                route = min((p[key] for p in (after, before) if key in p), key=len)
+                cause = route[-1].target if route else key
+                trail = "".join(f"{e.relation} → {e.target} · " for e in route)
+                explanations[key] = trail + reasons[cause]
             yield key, label, self.nodes.get(key, old.nodes.get(key))["kind"]
 
     def rank(self):
@@ -288,12 +311,38 @@ class Knowledge:
         return sorted(rows, key=lambda row: (-row[0], -row[1], row[2]))
 
     def gaps(self):
+        # A paper can cite a single PDF page while the archive pins the whole
+        # file. Require someone to classify that connection before relying on it.
+        archived = defaultdict(set)
+        for edge in self.edges:
+            if edge.relation == "origin" and self.nodes[edge.source]["kind"] == "input":
+                archived[edge.target].add(edge.source)
         for key, node in sorted(self.nodes.items()):
             kind = node["kind"]
-            if kind == "paper" and not any(
-                e.review and e.dependency for e in self.outgoing.get(key, ())
+            if kind == "paper":
+                edges = self.outgoing.get(key, ())
+                if not any(e.review and e.dependency for e in edges):
+                    yield f"No reviewed dependencies · {key}"
+                inputs = set(self.walk(key))
+                for e in edges:
+                    if e.review and e.relation == "context":
+                        inputs.add(e.target)
+                        if self.nodes[e.target]["kind"] == "entry":
+                            inputs.update(self.walk(e.target))
+                for ref in sorted({e.target for e in edges if e.relation == "references"}):
+                    base = next(
+                        (e.target for e in self.outgoing.get(ref, ()) if e.relation == "page_of"),
+                        ref,
+                    )
+                    if base in archived and inputs.isdisjoint(archived[base]):
+                        yield f"Unclassified archived citation · {key} · {ref}"
+            if (
+                kind == "entry"
+                and key.startswith(("research/", "releases/"))
+                and not any(e.review for e in self.incoming.get(key, ()))
+                and not any(self.nodes[x]["kind"] == "paper" for x in self.walk(key, reverse=True))
             ):
-                yield f"No reviewed dependencies · {key}"
+                yield f"Unassigned study input · {key}"
             if (
                 kind in {"theorem", "definition", "example", "model", "claim", "evidence"}
                 and node.get("status") != "withdrawn"
@@ -374,11 +423,13 @@ def report(db, args):
     if args.action == "gaps":
         rows = list(db.gaps())
     elif args.action == "changes":
-        rows = [
-            f"{label} · {key}"
-            for key, label, kind in db.changes(baseline(args.previous, ROOT))
-            if not args.kind or kind == args.kind
-        ]
+        rows = []
+        causes = {} if args.explain else None
+        previous = baseline(args.previous, ROOT)
+        for key, label, kind in db.changes(previous, explanations=causes):
+            if not args.kind or kind == args.kind:
+                suffix = f"\n    {causes[key]}" if causes else ""
+                rows.append(f"{label} · {key}{suffix}")
     elif args.action == "shared":
         rows = []
         for key, paths in db.shared(args.ids, references=args.references):
@@ -475,6 +526,7 @@ def main():
             cmd.add_argument("id")
         if action == "changes":
             cmd.add_argument("previous", help="previous graph export or @release-name")
+            cmd.add_argument("--explain", action="store_true", help="show one reason per alert")
         if action == "shared":
             cmd.add_argument("ids", nargs="+", help="look for inputs common to every ID")
         if action in ("why", "impact", "rank", "changes", "shared"):

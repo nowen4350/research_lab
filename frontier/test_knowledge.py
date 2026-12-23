@@ -145,6 +145,56 @@ def test_numeric_field_fails_closed():
             select({"a/b~": [wrong]})
 
 
+def test_citations_to_pinned_pages_need_a_decision():
+    db = Knowledge()
+    report, file = "research/topic/README.md", "research/topic/files.json"
+    db.node(report, "paper")
+    db.node(file, "record")
+    db.node("source", "source")
+    url = "https://example.org/report.pdf"
+    item = f"{file}#/report"
+    db.link(report, "uses", "source", report, review="inventory")
+    db.link(report, "context", file, report, review="inventory")
+    manifest(db, file, {"report": {"url": url, "sha256": "b" * 64}})
+    markdown(db, report, f"[Page]({url}#page=9)", set(db.nodes))
+    db.validate()
+    missing = list(db.gaps())
+    assert any("Unassigned study input" in line for line in missing)
+    assert any("Unclassified archived citation" in line for line in missing)
+    db.link(report, "context", item, report, review="inventory")
+    assert not list(db.gaps())
+    assert report not in db.affected([url])
+    db.link(report, "uses", file, report, review="second use")
+    assert report in db.affected([url]) and report in db.affected([item])
+    assert not list(db.gaps())
+
+
+def test_readers_of_a_dated_disclosure(lab):
+    prefix = "research/data-centers/"
+    shared = dict(lab.shared([prefix + "power-gate.md", prefix + "turbines.md"]))
+    sources = {k for k in lab.walk("evidence:yates-9") if lab.nodes[k]["kind"] == "entry"}
+    assert sources == {
+        prefix + "outlook-files.json#/southern-3q26.pdf",
+        prefix + "outlook-files.json#/yates-9.html",
+    }
+    assert sources <= shared.keys()
+    assert "evidence:yates-9" in shared
+    # An open lead cannot supply the missing calendar.
+    assert "evidence:yates-9" not in lab.walk("q:worlds.slack")
+    assert "evidence:yates-9" in lab.walk("q:worlds.slack", references=True)
+    entries = {
+        k
+        for k, v in lab.nodes.items()
+        if v["kind"] == "entry" and k.startswith(("research/", "releases/"))
+    }
+    assert len(entries) >= 100
+    assert all(
+        any(lab.nodes[x]["kind"] == "paper" for x in lab.affected([k]))
+        or any(e.review and e.relation == "context" for e in lab.incoming[k])
+        for k in entries
+    )
+
+
 def test_graph_change_includes_removed_support():
     before, after = Knowledge(), Knowledge()
     for db in [before, after]:
@@ -157,13 +207,33 @@ def test_graph_change_includes_removed_support():
     before.link("claim", "uses", "old", "paper")
     previous = json.loads(json.dumps(before.export()))
     assert not list(before.changes(previous))
-    assert list(after.changes(previous)) == [
+    explanations = {}
+    assert list(after.changes(previous, explanations=explanations)) == [
         ("claim", "changed", "claim"),
         ("old", "removed", "input"),
         ("result", "recheck", "paper"),
     ]
+    assert explanations["result"] == "reports → claim · removed uses · old · paper"
     with pytest.raises(ValueError):
         list(after.changes({}))
+
+
+def test_changed_challenge_calls_for_review_without_becoming_support():
+    db = Knowledge()
+    db.node("paper", "paper")
+    db.node("premise", "assumption", status="hypothesis")
+    db.node("objection", "record", sha256="b" * 64)
+    db.link("paper", "assumes", "premise", "p")
+    db.link("premise", "challenged_by", "objection", "q")
+    assert db.affected(["objection"]) == {"objection"}
+    old = json.loads(json.dumps(db.export()))
+    old["nodes"]["objection"]["sha256"] = "a" * 64
+    explanations = {}
+    assert ("paper", "recheck", "paper") in list(db.changes(old, explanations=explanations))
+    assert "challenged_by → objection · file contents changed" in explanations["paper"]
+    db.nodes["premise"]["status"] = "withdrawn"
+    list(db.changes(old, explanations=explanations))
+    assert "status hypothesis → withdrawn" in explanations["paper"]
 
 
 def test_revised_section_triggers_only_the_relevant_application(tmp_path):

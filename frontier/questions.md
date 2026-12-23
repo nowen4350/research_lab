@@ -69,7 +69,7 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 
 We need a measure of capacity left after prior orders, at the actual acceptance date and quality standard.
 
-Find a single comparable product with dated configurations, offered acceptance slots, compatible stock, opening backlog, contractual charges and prior commitments. Document the unobserved fields before fitting anything.
+The two Yates Unit 9 disclosures give a delivery announcement and a projected service quarter. Neither identifies an available acceptance slot. Seek a dated offer and rejected alternatives for the same revision, with compatible stock, opening backlog, prior commitments and itemized charges. Keep the actual service record separate. [Continue here](../research/data-centers/power-gate.md)
 
 **Test**  Freeze the target and deadline. Check that independent physical bounds contain accepted output. Use a second period to compare the prefix bound against the annual-total test, recording unused eligible slots and missed constraints.
 

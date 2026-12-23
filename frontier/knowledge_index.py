@@ -1,6 +1,6 @@
 """Reading copy of the reviewed links. The graph also includes all ordinary references."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 
@@ -58,6 +58,7 @@ def render(db):
         raise ValueError(f"No reviewed use of {key}")
 
     papers, theorems = of_kind("paper"), of_kind("theorem")
+    premises = Counter(db.nodes[k]["status"] for k in of_kind("assumption"))
     studies = defaultdict(list)
     for key in papers:
         studies[key.split("/")[1]].append(key)
@@ -110,7 +111,12 @@ def render(db):
             "",
             "## Assumptions",
             "",
-            "The count includes every report reachable through recorded dependencies. "
+            " · ".join(f"**{status.capitalize()}** {n}" for status, n in premises.most_common()),
+            "",
+            "Empirical means there is a recorded calibration. Using it for another decision "
+            "still requires checking that the situation matches.",
+            "",
+            "The Papers column counts every report reachable through recorded dependencies. "
             "A correction may affect only one comparison in a report.",
             "",
             "| Premise and status | What could change the application? | Papers |",

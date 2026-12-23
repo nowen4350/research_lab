@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:yates-9",
+      "status": "observed",
+      "title": "Georgia Power reported receiving the Unit 9 turbine and generator in a December 2025 announcement. A later filing projected service in Q2 2027.",
+      "test": "Verify the unit and the date of each statement. Seek the acceptance log and actual service date before estimating a realized lag."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/data-centers/power-gate.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:yates-9"
+      ],
+      "locator": "research/data-centers/power-gate.md#which-2027-projects-were-already-underway",
+      "reason": "The interval starts at a delivery announcement and ends at a projected service quarter. It is not an observed duration."
+    },
+    {
+      "source": "research/data-centers/turbines.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:yates-9"
+      ],
+      "locator": "research/data-centers/turbines.md#why-december-deserves-a-closer-look",
+      "reason": "The status comparison checks what was already delivered against an inventory of planned units."
+    },
+    {
+      "source": "evidence:yates-9",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/outlook-files.json#/yates-9.html",
+        "research/data-centers/outlook-files.json#/southern-3q26.pdf"
+      ],
+      "locator": "research/data-centers/power-gate.md#which-2027-projects-were-already-underway",
+      "reason": "Georgia Power announced receipt of the M501JAC and generator on December 15, 2025. The September 2026 Southern filing, page 56 of the archived copy, gives Q2 2027 for Unit 9. The release date may follow receipt."
+    },
+    {
+      "source": "evidence:yates-9",
+      "relation": "context",
+      "targets": [
+        "research/data-centers/outlook_inputs.py"
+      ],
+      "locator": "research/data-centers/power-gate.md#which-2027-projects-were-already-underway",
+      "reason": "The broader outlook replay checks project dates across twenty files. The two dated disclosures alone supply this observation."
+    },
+    {
+      "source": "q:worlds.slack",
+      "relation": "context",
+      "targets": [
+        "evidence:yates-9"
+      ],
+      "locator": "research/data-centers/power-gate.md#which-2027-projects-were-already-underway",
+      "reason": "This is a lead for matching calendars. The two disclosures do not supply prior commitments, alternative slots or a design fee."
+    },
+    {
+      "source": "research/data-centers/turbines.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/outlook-files.json#/tva-fy26.pdf",
+        "research/data-centers/outlook-files.json#/hallsville.html",
+        "research/data-centers/outlook-files.json#/mohave.html",
+        "research/data-centers/outlook-files.json#/ni-q3-26.pdf",
+        "research/data-centers/outlook-files.json#/ameren-slides.pdf"
+      ],
+      "locator": "research/data-centers/turbines.md#why-december-deserves-a-closer-look",
+      "reason": "Project checks use the Kingston spending and completion statements, Hallsville approval, Mohave schedule, Schahfer work and Castle Bluff approval. They do not train the historical timing model."
+    },
+    {
+      "source": "research/data-centers/turbines.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/outlook-files.json#/steo-archive26.pdf"
+      ],
+      "locator": "research/data-centers/turbines.md#what-is-actually-on-the-schedule",
+      "reason": "The December outlook supplies a net comparison with a different coverage rule from the gross list."
+    },
+    {
+      "source": "research/data-centers/turbines.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/outlook-files.json#/ge-dec03.pdf",
+        "research/data-centers/outlook-files.json#/iea.pdf",
+        "research/data-centers/outlook-files.json#/cleanview-btm.html"
+      ],
+      "locator": "research/data-centers/turbines.md#could-a-developer-bypass-the-grid",
+      "reason": "The H-class example, supplier capacity and behind-the-meter scenarios describe distinct limits on the timing exercise."
+    },
+    {
+      "source": "research/data-centers/turbines.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/outlook-files.json#/pjm-27-revision.pdf",
+        "research/data-centers/outlook-files.json#/pjm-29.pdf"
+      ],
+      "locator": "research/data-centers/turbines.md#could-a-developer-bypass-the-grid",
+      "reason": "The two auction outcomes come from different periods and reflect accredited capacity in each auction."
+    },
+    {
+      "source": "research/data-centers/materials.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/operator-files.json#/goog.pdf",
+        "research/data-centers/operator-files.json#/meta.pdf",
+        "research/data-centers/operators.py"
+      ],
+      "locator": "research/data-centers/materials.md#what-operators-consumed",
+      "reason": "Google pages 93–96 and Meta pages 74–76 give company-specific consumption and water totals."
+    },
+    {
+      "source": "research/data-centers/projects.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/operator-files.json#/coreplan.pdf",
+        "research/data-centers/operator-files.json#/hive_plan.html",
+        "research/data-centers/operator-files.json#/teraq2.html",
+        "research/data-centers/operators.py"
+      ],
+      "locator": "research/data-centers/projects.md#other-delivery-checks",
+      "reason": "The CoreWeave plan, HIVE target and TeraWulf completion relate to different components of a delivery."
+    },
+    {
+      "source": "research/data-centers/sources.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction-files.json#/cv-2026-11-dictionary.pdf",
+        "research/data-centers/construction-files.json#/feds-2025-109.pdf",
+        "research/data-centers/outlook-files.json#/cleanview-q3.html"
+      ],
+      "locator": "research/data-centers/sources.md#construction-and-operating-dates",
+      "reason": "The construction notes document the unit, the stock comparison and the duration ratio from the completed-project sample."
+    },
+    {
+      "source": "research/material-paths/production.md",
+      "relation": "uses",
+      "targets": [
+        "data/collections/production-v1.json#/sources/naics",
+        "data/collections/production-v1.json#/sources/bea"
+      ],
+      "locator": "research/material-paths/production.md#from-naics-to-industry-purchases",
+      "reason": "The industry lookup joins the Census code list to the BEA tables before assigning input amounts."
+    },
+    {
+      "source": "research/production-graph/robotics.md",
+      "relation": "context",
+      "targets": [
+        "research/production-graph/robot-parts-lock.json#/files/iea.pdf"
+      ],
+      "locator": "research/production-graph/robotics.md#fleet-and-materials",
+      "reason": "The material distinction on page 23 explains why no fixed metal conversion is applied. The projected flows do not use a ratio from this page."
+    }
+  ]
+}

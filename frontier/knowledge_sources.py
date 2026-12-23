@@ -86,7 +86,11 @@ def reference(db, ref):
             return db.node("arxiv:" + code, "article")
     if host == "clinicaltrials.gov" and re.fullmatch(r"study/NCT\d+", path):
         return db.node("nct:" + path[6:], "registry")
-    return db.node(ref, "source")
+    source = db.node(ref, "source")
+    if path.lower().endswith(".pdf") and url.fragment.startswith("page="):
+        base = db.node(ref.partition("#")[0], "source")
+        db.link(source, "page_of", base, ref)
+    return source
 
 
 def mentions(db, file, text, locator):
@@ -203,6 +207,14 @@ def program(db, file, text, files):
                         break
 
 
+def archive_entry(db, file, at, title, key, suffix=""):
+    """A whole manifest depends on every entry. A selected entry pins just its own bytes."""
+    item = db.node(at, "entry", title=title)
+    db.link(item, "pins", key, at + suffix)
+    db.link(file, "contains", item, at)
+    db.link(item, "listed_in", file, at)
+
+
 def manifest(db, file, value, pointer=""):
     """Index URLs and byte identities at their exact location, including nested locks."""
     at = file + "#" + pointer
@@ -231,9 +243,7 @@ def manifest(db, file, value, pointer=""):
                 # One release may include tables or years absent from an analysis.
                 # A reviewed link can select only the entries the analysis read.
                 if pointer:
-                    item = db.node(at, "entry", title=pointer.rsplit("/", 1)[-1])
-                    db.link(item, "pins", key, at + "/sha256")
-                    db.link(item, "listed_in", file, at)
+                    archive_entry(db, file, at, pointer.rsplit("/", 1)[-1], key, "/sha256")
         items = value.items()
     elif isinstance(value, list):
         if (
@@ -245,9 +255,7 @@ def manifest(db, file, value, pointer=""):
             key = db.node("sha256:" + value[1], "input")
             db.link(key, "origin", reference(db, value[0]), at)
             if pointer:
-                item = db.node(at, "entry", title=pointer.rsplit("/", 1)[-1])
-                db.link(item, "pins", key, at + "/1")
-                db.link(item, "listed_in", file, at)
+                archive_entry(db, file, at, pointer.rsplit("/", 1)[-1], key, "/1")
         items = enumerate(value)
     elif isinstance(value, str):
         if DIGEST.fullmatch(value):
@@ -255,9 +263,7 @@ def manifest(db, file, value, pointer=""):
             db.link(file, "pins", key, at)
             if file.startswith("releases/") and pointer.startswith("/files/"):
                 name = pointer.removeprefix("/files/").replace("~1", "/").replace("~0", "~")
-                item = db.node(at, "entry", title=name)
-                db.link(item, "pins", key, at)
-                db.link(item, "listed_in", file, at)
+                archive_entry(db, file, at, name, key)
         elif value.startswith(("https://", "http://")) and not re.search(r"\s", value):
             db.link(file, "references", reference(db, value), at)
         else:
