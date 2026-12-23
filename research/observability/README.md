@@ -2,6 +2,8 @@
 
 [Choosing a measurement](graph.md) turns the industrial balance into an executable probability model.
 
+In the synthetic example, [price and measurement error together](graph.md#when-price-and-error-change-together) reverse the first choice even when neither change does so alone. Run `just verify-observation-costs` with Git inputs and `just verify-proofs` for the conditional result.
+
 Run `python -m pytest -q research/observability` for the focused checks. [Full replay](#replay) uses private cached inputs. Each comparison answers a different question about observing a system.
 
 ## Industry labels from two sources

@@ -369,7 +369,7 @@ Top patent subclass recovered 121 of 360 unfamiliar lists against 96 with air al
 
 Grid emissions and electricity can constrain the same quantity twice.
 
-In the synthetic two-check graph the grid meter loses its advantage at one unit of error in one reading out of 137 or a 2.96% price premium. Calibrate costs and errors for the meter, domestic use and inventory against independent output. Exclude USGS apparent consumption because it includes production. [Continue here](../research/observability/graph.md)
+The synthetic meter's break-even premium falls from 2.96% to 0.93% when its error rate rises from zero to 0.5%. The loss from crossing that boundary can be tiny. Calibrate costs and errors for the meter, domestic use and inventory against independent output. Exclude USGS apparent consumption because it includes production. [Continue here](../research/observability/graph.md)
 
 **Test**  Check mass conservation, interval coverage and procurement regret at equal cost. Prove in Lean when a redundant observation leaves the feasible projection unchanged.
 

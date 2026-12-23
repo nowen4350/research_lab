@@ -47,7 +47,21 @@ The exact difference in expected utility is `(2/675) × (1 − 137p)` over the t
 
 **Why three points suffice.** For a fixed plan, including what to do after every possible answer, expected utility is linear in the mixture of accurate and faulty readings. The best plan for a given first check is the maximum of these lines, hence convex. Its values at both ends bound it above by the line joining them. Equality at an interior point forces equality throughout. The [exact checks](test_observation_costs.py) verify this separately for meter, domestic use and inventory. The two other checks stay below or on the constant domestic-use value at both ends, so neither can beat it inside the interval. Stopping gains zero.
 
-Run `just verify-observation-costs` with Git inputs only. This exploratory check chooses the error law and interval for illustration. The next empirical comparison needs independent estimates of error and price for all three measurements. Using apparent consumption computed from production would give away the answer.
+### When price and error change together
+
+At a 0.5% error rate, the meter still wins. A 1% surcharge on an accurate meter also leaves it ahead. **Together the two changes reverse the decision**, by just 1/15,000 of a loss unit. A choice that looks sensitive can still have very little money riding on it.
+
+Let `f` be the extra fee in loss units each time the meter is used, including as the second check. The base price remains 0.1. Over `0 ≤ p ≤ 0.01` and `f ≥ 0`, the meter is strictly better as the first check exactly when
+
+```text
+137 p + (675/2) f < 1.
+```
+
+Equality gives a tie. At `p = 1/200` the break-even premium is `7/7500` loss units, or about 0.93% of the base fee. The comparison includes every other first check and stopping. Domestic use and inventory recover output in all 270 states without the meter. This guarantees a gain of 17/15 even at high premiums. A premium can only reduce the value of other alternatives. Every meter-first plan pays it once.
+
+[Studies.Meter.meter_first_iff](../../proofs/Studies/Meter.lean) proves the cutoff conditional on the planner's endpoint bounds, the interior tie and that fallback. [Menu.exact_line](../../proofs/ResearchLab/Information/Measurement.lean) allows a finite menu of plans whose second choices depend on the first reading. For each fixed plan the chance of paying the premium must be independent of whether the meter would err. The Python checks establish the numerical inputs separately. Lean does not certify the implementation.
+
+Run `just verify-observation-costs` for the exact arithmetic and `just verify-proofs` for Lean. This exploratory check chooses the error law and interval for illustration. The next empirical comparison needs independent estimates of error and price for all three measurements. Using apparent consumption computed from production would give away the answer.
 
 ## How to add a model
 
