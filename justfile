@@ -361,6 +361,12 @@ verify-equipment-papers root:
 verify-robot-scenarios:
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py
 
+verify-robot-magnets:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_magnet_hours.py
+
+verify-robot-magnets-data root=".local/robot-magnets/pinned":
+    uv run --locked --offline python research/production-graph/magnet_hours.py --sources {{quote(root)}}
+
 verify-production-graph root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py {{quote(root)}}
 

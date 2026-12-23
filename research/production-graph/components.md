@@ -47,7 +47,7 @@ Suppose the assembler can obtain 2,200 controllers, 6,600 drivers and 13,000 pow
 
 ## A separate scenario for full-size robots
 
-We still lack measured magnet masses for the Berkeley design. Use the [two published intensity estimates and cohort model](robotics.md#fleet-and-materials) for a different, hypothetical full-size fleet. Assume 2.5 kg of finished NdFeB per new or replacement unit and an eight-year life. In 2035 the first 2027 cohort needs replacing.
+We still lack measured magnet masses for the Berkeley design. A [check of five other robots](magnet-hours.md) found none either. Use the [two published intensity estimates and cohort model](robotics.md#fleet-and-materials) for a different, hypothetical full-size fleet. Assume 2.5 kg of finished NdFeB per new or replacement unit and an eight-year life. In 2035 the first 2027 cohort needs replacing.
 
 The [IEA, pp. 45–46](https://iea.blob.core.windows.net/assets/88d2b060-4c5b-46cc-8727-c60576cb937d/RareearthelementsPathwaystosecureanddiversifiedsupplychains.pdf#page=45) puts projected 2035 production from operating and announced projects in diversified regions at approximately **57,000 tonnes of NdFeB**. It expresses that as about 18,000 tonnes of contained magnet rare earths. Compare *finished magnets* in the same calendar year. These regions exclude the dominant supplier. The IEA also discusses existing producers and announced entrants. The [graph](robot-parts.json) connects examples to stages, with no assumed commercial link to the robot.
 

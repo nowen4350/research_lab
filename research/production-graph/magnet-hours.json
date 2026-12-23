@@ -1,0 +1,124 @@
+{
+  "searched": "2026-12-22",
+  "sources": {
+    "vacuum-2019": {
+      "title": "Review study on vacuum cleaners, final report, Viegand Maagøe and Van Holsteijn en Kemna for the European Commission, June 2019",
+      "url": "https://www.energimyndigheten.se/globalassets/energieffektivisering_/jag-ar-saljare-eller-tillverkare/dokument/produkter-med-krav/dammsugare/vacuum-cleaner-review_final-report_june2019.pdf",
+      "sha256": "28b5ba3167281531233e26cf099200a569e76a09f7f7ddfe53e10d5dfe745e13",
+      "quotes": {
+        "99": ["6-year lifetime", "3 years"],
+        "127": ["weeks) 200", "30 minutes", "104 hours"],
+        "173": ["BLDC-type"],
+        "190": ["1436 400 823", "3440 5041"],
+        "191": ["rare earths"],
+        "216": ["4,991"],
+        "244": ["1200 hour"]
+      }
+    },
+    "roxxter-2024": {
+      "title": "Robotic ease of Disassembly Metric (Re-DiM), Procedia CIRP 122, 677–682",
+      "url": "https://doi.org/10.1016/j.procir.2024.02.021",
+      "sha256": "88294d6451237fa642bd1942cc19d25ab20ffef7ecbdf02cd5806eb4bac33272",
+      "quotes": {"4": ["Bosch Roxxter", "10-year warranty"]},
+      "terms": {"magnet": 0, "neodym": 0, "ndfeb": 0}
+    },
+    "irb120-2022": {
+      "title": "ABB Product manual IRB 120, 3HAC035728-001 Revision W",
+      "url": "https://library.e.abb.com/public/35c8d30aebad4d13b945a1943e354ac5/3HAC035728%20PM%20IRB%20120-en.pdf",
+      "sha256": "4ccd98dc0050018f32f290b976f7fd3a93400cbddbfe0f6e9a06bbab240520fa",
+      "quotes": {
+        "42": ["25 kgIRB 120"],
+        "82": ["be necessary in average around 30000 hours"],
+        "244": ["Brakes, motorsNeodymium", "The table specifies some of the materials"]
+      }
+    },
+    "ur5-2021": {
+      "title": "Impact of Cycle Time and Payload of an Industrial Robot on Resource Efficiency, Robotics 10(1), 33",
+      "url": "https://doi.org/10.3390/robotics10010033",
+      "sha256": "801cef55bd1f30856319b18fe7ddd3eb974c806ceb539c0592b1f740bdfe2eca",
+      "quotes": {
+        "8": ["not publicly available"],
+        "9": ["controller are estimated"],
+        "16": ["1, 2, 3 70 × 18-HW 0.71", "4, 5, 6 50 × 08-HW 0.24", "1, 2, 3 3.5 × 104"]
+      },
+      "terms": {"neodym": 0, "ndfeb": 0}
+    },
+    "vector-2023": {
+      "title": "Hoogerbrugge, Measuring the environmental impact of a livestock feeding robot life cycle, TU Delft, 2023",
+      "url": "https://repository.tudelft.nl/record/uuid:d80d67e7-ed1a-42e2-996a-61927b05433b",
+      "sha256": "cafed1cd0eecfcc2a83f2a24f941ed46cc71152017a67ea8e8cd2e98f32f47a5",
+      "quotes": {
+        "44": ["at least 10 years"],
+        "98": ["estimate 2.650 34.517 1", "estimate 2.650 14.023 1"]
+      },
+      "terms": {"magnet": 0, "neodym": 0, "ndfeb": 0}
+    },
+    "joint-2026": {
+      "title": "Multiphysics Assessment of a Frameless PMSM for Humanoid Robot Joints, Energies 19(22), 5389",
+      "url": "https://doi.org/10.3390/en19225389",
+      "sha256": "208cd3aca82c661d7b6049db6104c9ed6b83aed41e7fa6ce3bdf78f2616dec8d",
+      "quotes": {
+        "8": ["80 mm Dsi", "20 mm Lef", "0.5 mm δ", "2 mm hm", "All dimensions should nevertheless be verified"],
+        "9": ["(0.833) αp", "N42SH — Permanent magnet"]
+      }
+    }
+  },
+  "designs": [
+    {
+      "name": "EU robot vacuum base case",
+      "family": "robot vacuum",
+      "source": "vacuum-2019",
+      "function": "floor cleaning",
+      "chemistry": null,
+      "magnet": null,
+      "hours": {"low": 600, "high": 624, "basis": "assumed", "event": "product life"}
+    },
+    {
+      "name": "Bosch Roxxter",
+      "family": "robot vacuum",
+      "source": "roxxter-2024",
+      "function": "floor cleaning",
+      "chemistry": null,
+      "magnet": null,
+      "hours": null
+    },
+    {
+      "name": "ABB IRB 120",
+      "family": "industrial arm",
+      "source": "irb120-2022",
+      "function": "general handling, 3 kg payload",
+      "chemistry": "contains neodymium",
+      "magnet": null,
+      "hours": {"low": 30000, "high": 30000, "basis": "manufacturer", "event": "possible overhaul"}
+    },
+    {
+      "name": "Universal Robots UR5",
+      "family": "industrial arm",
+      "source": "ur5-2021",
+      "function": "simulated pick and place",
+      "chemistry": null,
+      "magnet": null,
+      "motors_kg": {"value": 2.85, "basis": "estimated"},
+      "hours": {"low": 35000, "high": 35000, "basis": "manufacturer", "event": "rated reducer life"}
+    },
+    {
+      "name": "Lely Vector",
+      "family": "feeding robot",
+      "source": "vector-2023",
+      "function": "feed available to about 200 animals",
+      "chemistry": null,
+      "magnet": null,
+      "motors_kg": {"value": 48.54, "basis": "inventory"},
+      "hours": {"low": 87600, "high": 87600, "basis": "design", "event": "calendar availability"}
+    },
+    {
+      "name": "Frameless joint motor",
+      "family": "simulated component",
+      "source": "joint-2026",
+      "function": "one motor, no robot",
+      "chemistry": "sintered NdFeB N42SH",
+      "magnet": {"low": 59.7, "high": 61.3, "basis": "geometry", "scope": "one motor"},
+      "hours": null
+    }
+  ]
+}

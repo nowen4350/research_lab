@@ -345,7 +345,7 @@ Match accepted site phases to dated monthly MWh and coincident peaks. Retain pha
 
 The same hypothetical 2040 fleet can require very different peak output. The largest uncertainty after adoption in the example is magnet mass per robot.
 
-One workbook and three board revisions agree on the selected electronics counts. Neither the paper nor these counts identify magnet mass per motor. Check measured motor composition and service hours on an independent family before transferring the fleet scenario. [Continue here](../research/production-graph/components.md)
+None of five civilian robot cases provided whole-robot magnet mass and observed hours to retirement. Pair a complete magnet inventory with run-time and replacement records for one retired model before testing another family. [Continue here](../research/production-graph/magnet-hours.md)
 
 **Test**  Hold out a design family. Compare intervals for kilograms per operating hour with one fleet average. Test annual stock balance and whether supplier expansion decisions survive plausible substitutions and recovery lags.
 
