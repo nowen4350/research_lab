@@ -53,6 +53,8 @@ Run `just verify-capacity-2027-data .local` for the offline numerical replay fro
 | [Twenty outlook and project sources](outlook-files.json) plus [five power sources](supply-files.json) | [Forecast extraction](outlook-inputs.json), [national baseline](power-inputs.json) and [scenarios](pace-results.json) |
 | [Nine utility reports](utility-files.json) | [Demand forecast errors and revisions](utility-results.json) |
 
+The [capacity-2027-v1 release](../../releases/capacity-2027-v1.json) pins all three [2027 replay commands](../../releases/) to the tested code. Run `just replay capacity-2027-v1 capacity-2027` to reproduce the Git-only comparison.
+
 ## Proven statements
 
 Run `just verify-proofs` using the [pinned Lean setup](../../proofs/). [DataCenters.lean](../../proofs/Studies/DataCenters.lean) applies [Buffer.lean](../../proofs/ResearchLab/Economics/Buffer.lean). With one-hour steps, 1 GW constant demand, lossless storage and unlimited charging power, `hourly_storage_iff` characterizes a repeating feasible GWh inventory at annual parity. [Enumeration](test_hours.py) and [hourly data](hourly-results.json) connect the formula to numbers. In a closed cohort of 100 shipped GPUs with 60 active and 90 slots, `possible_installations` allows 60–90 installed. [Tests](test_buildout.py) enumerate the example. `november_peak_bound` limits simultaneous power and total energy from a sum of individual site peaks. The [Texas example](texas.md#what-the-measured-peaks-bound) explains time units and measurement assumptions. The proofs rely on those assumptions.

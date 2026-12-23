@@ -51,6 +51,8 @@ Compare annual net generation from natural gas at US facilities, including comme
 | 2024 | +63.84 | +59.67 | 1,358 | +11.42 |
 | 2025 | −58.90 | −59.14 | 1,404 | −43.02 |
 
+As a separate check, we compared all seven annual changes with the natural gas series (`NGETPUS`, annual rows ending in 13) in [EIA table 7.2a](https://www.eia.gov/totalenergy/data/browser/?tbl=T07.02A), using `us_gen.csv` from the [power manifest](supply-files.json). All agreed within 2 MWh before rounding the display. That reconciles the national totals. The series share a data source, and this check cannot validate which units supplied the power.
+
 For example, 1,335 plants generated **45 TWh more** gas-fired electricity in 2023 with unchanged reported gas units. So total electricity can grow faster than turbine installations over a year. None of this identifies spare capacity on a hot afternoon, how much growth was caused by data centers, or whether a utility could repeat it. Substitution for coal, gas prices, weather, maintenance and regional congestion can all affect the result.
 
 ## Counting rules and checks

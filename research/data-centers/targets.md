@@ -45,11 +45,15 @@ Rystad also puts total data center use near 400 TWh in 2027 and its share of US 
 
 Under the 12-month ramp, 30 GW whole-site leaves just **2.96 TWh** of the illustrative 38 TWh for growth at older centers. The 34 GW IT case would require older centers to shed **9.65 TWh** to fit that same figure. Even against the full 57 TWh, it leaves only 9.35 TWh for all other changes combined. Slower ramps, lower draw, efficiency gains, later openings, supply above forecast or declines in other loads could reconcile the numbers.
 
-The largest missing term is the preceding year's openings. With the same 12-month ramp, every 1 GW opened in 2026 adds 4.672 TWh in 2027 as it fills. Assume earlier centers are flat.
+Another missing term is the preceding year's openings. At a 12-month ramp, every 1 GW opened in 2026 adds 4.672 TWh in 2027 as it fills. The table holds older centers flat and uses the same ramp for both cohorts.
 
-| 2026 whole-site openings | 0 GW | 5 GW | 10 GW | 20 GW | 30 GW |
+| 2027 growth in TWh, with 30 GW new | 0 GW in 2026 | 5 GW | 10 GW | 20 GW | 30 GW |
 |---|---:|---:|---:|---:|---:|
-| 2027 growth including 30 GW new | 35.04 | 58.40 | 81.76 | 128.48 | 175.20 TWh |
+| 12 months to mature | 35.04 | 58.40 | 81.76 | 128.48 | 175.20 |
+| 24 months to mature | 17.52 | 32.12 | 46.72 | 75.92 | 105.12 |
+| 60 months to mature | 7.01 | 12.85 | 18.69 | 30.37 | 42.05 |
+
+With 10 GW of earlier openings, changing the ramp from one year to two lowers 2027 growth from 81.76 to 46.72 TWh. That change alone moves the result from above to below EIA's 57 TWh national increase. At longer ramps more of the earlier fleet may still be filling, which the table omits. Reproduce any cell with the [scenario command](README.md#2027-replay), varying `--prior` and `--ramp`.
 
 ## What breaks if the pace continues?
 

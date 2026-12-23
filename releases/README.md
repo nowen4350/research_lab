@@ -4,6 +4,9 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay capacity-2027-v1 capacity-2027` | [2027 buildout and commissioning](capacity-2027-v1.json). Recompute four comparisons from Git, check the forecast lock and run 25 focused tests. |
+| `just replay capacity-2027-v1 capacity-2027-data .local` | [Power schedules, generation, demand and utility forecasts](../research/data-centers/#2027-replay) from 59 exact files under `datacenters/raw`. Checks seven aggregate files. |
+| `just replay capacity-2027-v1 capacity-2027-papers "$MARKDOWN_ROOT"` | [Turbine search](../research/data-centers/sources.md#gas-turbines-and-project-timing) in 869 arXiv Parquet files. Checks 17 matches and three full-text digests. |
 | `just replay data-centers-v1 datacenter-model` | [Buildout model](data-centers-v1.json), 36 study tests and two scenario files from Git. Needs the locked Python development packages in the uv cache. |
 | `just replay data-centers-v1 data-centers .local` | [Generation, power use, GPU milestones and material quantities](../research/data-centers/#replay) from 49 verified files under `datacenters/raw` within the given root. Compares nine aggregate files. |
 | `just replay data-centers-v1 datacenter-papers "$MARKDOWN_ROOT"` | [Literature check](../research/data-centers/sources.md) against 869 arXiv Parquet files. Checks query coverage and four text digests. |
