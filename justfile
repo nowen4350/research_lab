@@ -71,6 +71,12 @@ verify-repeat-control:
 verify-repeat-control-data root=".local/second-read-control/v1":
     python3 research/second-read/repeat_control.py --replay {{quote(root)}}
 
+verify-peer-vote:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/second-read/test_peer_vote.py
+
+verify-peer-vote-data root=".local/second-read":
+    uv run --locked --offline python research/second-read/peer_vote.py {{quote(root)}} --check
+
 # Replay both clinical searches and verify their nine- and 27-pair review plans offline.
 verify-search run=".local/question-search":
     python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades --check --budget
@@ -363,6 +369,13 @@ verify-producers:
 verify-producers-data root=".local/domestic-output/producers":
     python3 research/domestic-output/producers.py {{quote(root)}}
 
+verify-epd-materials:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/domestic-output/test_epd_materials.py
+    python3 research/domestic-output/epd_materials.py
+
+verify-epd-materials-data root=".local/epd-materials/sources":
+    uv run --locked --offline --with cryptography==51.0.1 python research/domestic-output/epd_materials.py --sources {{quote(root)}}
+
 # The public stress test uses only the committed scenarios. The inventory replay is offline.
 verify-robot-scenarios:
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py
@@ -372,6 +385,13 @@ verify-robot-magnets:
 
 verify-robot-magnets-data root=".local/robot-magnets/pinned":
     uv run --locked --offline python research/production-graph/magnet_hours.py --sources {{quote(root)}}
+
+verify-robot-lifetimes:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_roomba_lifetimes.py
+
+verify-robot-lifetimes-data root=".local/robot-lifetimes/pinned":
+    uv run --locked --offline python research/production-graph/roomba_lifetimes.py --repairs {{quote(root)}}/openrepair-202607.csv | diff - research/production-graph/roomba-lifetimes-results.json
+    uv run --locked --offline --with cryptography==51.0.1 python research/production-graph/roomba_lifetimes.py --sources {{quote(root)}}
 
 verify-production-graph root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py {{quote(root)}}

@@ -1,0 +1,395 @@
+{
+  "reviewed_through": "2026-12-22",
+  "sample": "Convenience sample found by search, not a random draw of declarations",
+  "pages": "PDF page numbers, starting at 1",
+  "documents": [
+    {
+      "file": "prysmian-acsr.pdf",
+      "declaration": "EPD834",
+      "url": "https://na.prysmian.com/sites/na.prysmian.com/files/2025-08/EPD-Prysmian-TransPowr-ASCR-Bare-Overhead-Conductor.pdf",
+      "sha256": "88c4315cbef0117cc4b536bbb5818e53ceaf6b9d3fef7f9e7c9d380e40d5a05d",
+      "issued": "2024-11-20",
+      "year": 2023,
+      "producer": "Prysmian",
+      "address": "Highland Heights, Kentucky",
+      "product": "FALCON/ACSR/GA2",
+      "family": "bare steel-core aluminum conductor",
+      "scope": "single_plant",
+      "plants": [{"place": "Williamsport, Pennsylvania", "country": "US"}],
+      "process": ["wire drawing", "stranding"],
+      "composition": {
+        "basis": "point",
+        "unit": "percent",
+        "per": "product as delivered",
+        "rows": [["aluminum", 66.56], ["steel", 33.44]],
+        "note": "Called an average in the text and a maximum in the table heading"
+      },
+      "declared_mass": {
+        "kg": 3073,
+        "per": "km of conductor",
+        "note": "The table gives kg for a functional unit. Per km is our reading of the allocation sentence."
+      },
+      "conflicts": ["The implied aluminum mass falls below a nominal 1,590 kcmil comparison. Confirm the product size and mass basis before use."],
+      "anchors": [
+        {"field": "plant", "page": 1, "text": ["Williamsport, Pennsylvania plant"]},
+        {"field": "year", "page": 2, "text": ["PRIMARY DATA 2023"]},
+        {"field": "address", "page": 2, "text": ["Highland Heights, KY"]},
+        {"field": "declaration", "page": 2, "text": ["EPD834"]},
+        {
+          "field": "composition",
+          "page": 5,
+          "text": ["66.56%", "33.44%", "average composition"],
+          "read": "page image, because extracted text separates labels from values"
+        },
+        {"field": "mass", "page": 8, "text": ["3073", "kilogram per kilometer"]},
+        {"field": "process", "page": 10, "text": ["drawn and stranded"]},
+        {"field": "single plant", "page": 10, "text": ["Prysmian's manufacturing plants"]}
+      ]
+    },
+    {
+      "file": "prysmian-tw-sd.pdf",
+      "declaration": "EPD833",
+      "url": "https://na.prysmian.com/sites/na.prysmian.com/files/2025-08/EPD-Prysmian-TransPowr-ASCR-TW-Bare-Overhead-Conductor-and-TransPowr-ACSR-SD-Bare-Overhead-Conductor.pdf",
+      "sha256": "16c0e0d5f28d4d57606d9d085687511e47b1356a186ca9676f8d184e6fff78d3",
+      "issued": "2024-11-18",
+      "year": 2023,
+      "producer": "Prysmian",
+      "address": "Highland Heights, Kentucky",
+      "product": "POTOMAC/ACSR/TW/GA2/NS",
+      "family": "bare steel-core aluminum conductor",
+      "scope": "single_plant",
+      "plants": [{"place": "Williamsport, Pennsylvania", "country": "US"}],
+      "process": ["wire drawing", "stranding"],
+      "composition": {
+        "basis": "point",
+        "unit": "percent",
+        "per": "product as delivered",
+        "rows": [["aluminum", 83.64], ["steel", 16.36]],
+        "note": "Called an average in the text and a maximum in the table heading"
+      },
+      "declared_mass": {
+        "kg": 2676,
+        "per": "km of conductor",
+        "note": "The table gives kg for a functional unit. Per km is our reading of the allocation sentence."
+      },
+      "conflicts": [],
+      "anchors": [
+        {"field": "plant", "page": 1, "text": ["Williamsport, Pennsylvania plant"]},
+        {"field": "year", "page": 2, "text": ["PRIMARY DATA 2023"]},
+        {"field": "address", "page": 2, "text": ["Highland Heights, KY"]},
+        {"field": "declaration", "page": 2, "text": ["EPD833"]},
+        {
+          "field": "composition",
+          "page": 4,
+          "text": ["83.64%", "16.36%", "average composition"],
+          "read": "page image, because extracted text separates labels from values"
+        },
+        {"field": "mass", "page": 7, "text": ["2676", "kilogram per kilometer"]},
+        {"field": "process", "page": 10, "text": ["drawn and stranded"]},
+        {"field": "single plant", "page": 10, "text": ["Prysmian's manufacturing plants"]}
+      ]
+    },
+    {
+      "file": "goldbond-lite-national-city.pdf",
+      "declaration": "EPD11346",
+      "url": "https://info.nsf.org/Certified/Sustain/ProdCert/EPD11346.pdf",
+      "sha256": "e541929c93d65d8f1af5d56646b397099d0f6664f75b5567819e076b126e43f4",
+      "issued": "2026-09-11",
+      "year": 2025,
+      "producer": "Gold Bond Building Products",
+      "address": "Charlotte, North Carolina",
+      "product": "High Strength LITE gypsum board",
+      "family": "gypsum board",
+      "scope": "single_plant",
+      "plants": [{"place": "National City, Michigan", "country": "US"}],
+      "process": ["grinding", "calcining", "forming", "drying"],
+      "composition": {
+        "basis": "point",
+        "unit": "kg",
+        "per": "92.9 m2 installed area, excluding packaging",
+        "rows": [["gypsum, including internal reclaim", 562], ["paper", 37], ["additives", 12]]
+      },
+      "declared_mass": {"kg": 611, "per": "92.9 m2 installed area"},
+      "conflicts": [],
+      "anchors": [
+        {"field": "plant", "page": 5, "text": ["production site(s)", "National City"]},
+        {"field": "year", "page": 2, "text": ["Primary Data 2025"]},
+        {"field": "address", "page": 2, "text": ["Charlotte, NC"]},
+        {"field": "declaration", "page": 1, "text": ["EPD11346"]},
+        {"field": "composition", "page": 4, "text": ["562", "Paper 37", "Additives 12"]},
+        {"field": "mass", "page": 3, "text": ["kg 611"]},
+        {"field": "process", "page": 5, "text": ["ground and heated"]},
+        {"field": "scope", "page": 4, "text": ["facility-specific data and results"]}
+      ]
+    },
+    {
+      "file": "goldbond-xp-hi-impact.pdf",
+      "declaration": "EPD11358",
+      "url": "https://info.nsf.org/Certified/Sustain/ProdCert/EPD11358.pdf",
+      "sha256": "9fe0a037823c8f288a1269a8c267feb823263b161896af0d7b164790c00b9b43",
+      "issued": "2026-09-11",
+      "year": 2025,
+      "producer": "Gold Bond Building Products",
+      "address": "Charlotte, North Carolina",
+      "product": "XP Hi-Impact gypsum board",
+      "family": "gypsum board",
+      "scope": "multi_plant_average",
+      "plants": [{"place": "Rotan, Texas", "country": "US"}, {"place": "Waukegan, Illinois", "country": "US"}],
+      "process": ["grinding", "calcining", "forming", "drying"],
+      "composition": {
+        "basis": "point",
+        "unit": "kg",
+        "per": "92.9 m2 installed area, excluding packaging",
+        "rows": [["gypsum, including internal reclaim", 1212], ["paper", 39], ["additives", 38]]
+      },
+      "declared_mass": {"kg": 1289, "per": "92.9 m2 installed area"},
+      "conflicts": [],
+      "anchors": [
+        {
+          "field": "plant",
+          "page": 5,
+          "text": ["production site(s)", "Rotan", "Waukegan"]
+        },
+        {"field": "year", "page": 2, "text": ["Primary Data 2025"]},
+        {"field": "address", "page": 2, "text": ["Charlotte, NC"]},
+        {"field": "declaration", "page": 1, "text": ["EPD11358"]},
+        {"field": "composition", "page": 4, "text": ["1212", "Paper 39", "Additives 38"]},
+        {"field": "mass", "page": 3, "text": ["kg 1289"]},
+        {"field": "process", "page": 5, "text": ["ground and heated"]},
+        {"field": "scope", "page": 4, "text": ["production-weighted average"]}
+      ]
+    },
+    {
+      "file": "goldbond-ultra-shield.pdf",
+      "declaration": "EPD11356",
+      "url": "https://info.nsf.org/Certified/Sustain/ProdCert/EPD11356.pdf",
+      "sha256": "78fc575bdb7477accac3a1ae38e9fe83c0624d98d38d0afceb3f8f5d62011cfc",
+      "issued": "2026-09-11",
+      "year": 2025,
+      "producer": "Gold Bond Building Products",
+      "address": "Charlotte, North Carolina",
+      "product": "Ultra-Shield FS gypsum board",
+      "family": "gypsum board",
+      "scope": "multi_plant_average",
+      "plants": [
+        {"place": "National City, Michigan", "country": "US"},
+        {"place": "Phoenix, Arizona", "country": "US"},
+        {"place": "Shoals, Indiana", "country": "US"}
+      ],
+      "process": ["grinding", "calcining", "forming", "drying"],
+      "composition": {
+        "basis": "point",
+        "unit": "kg",
+        "per": "92.9 m2 installed area, excluding packaging",
+        "rows": [["gypsum, including internal reclaim", 1236], ["paper", 40], ["additives", 53]]
+      },
+      "declared_mass": {"kg": 1329, "per": "92.9 m2 installed area"},
+      "conflicts": [],
+      "anchors": [
+        {
+          "field": "plant",
+          "page": 5,
+          "text": ["production site(s)", "National City", "Pheonix", "Shoals"]
+        },
+        {"field": "year", "page": 2, "text": ["Primary Data 2025"]},
+        {"field": "address", "page": 2, "text": ["Charlotte, NC"]},
+        {"field": "declaration", "page": 1, "text": ["EPD11356"]},
+        {"field": "composition", "page": 4, "text": ["1236", "Paper 40", "Additives 53"]},
+        {"field": "mass", "page": 3, "text": ["kg 1329"]},
+        {"field": "process", "page": 5, "text": ["ground and heated"]},
+        {"field": "scope", "page": 4, "text": ["production-weighted average"]}
+      ]
+    },
+    {
+      "file": "ccrete-v1.pdf",
+      "declaration": "NRMCA 20355",
+      "revision": 1,
+      "url": "https://www.nrmca.org/wp-content/uploads/C-Crete_EPD_v1_20355_6.19.2026.pdf",
+      "sha256": "45412b076b2fbc935045f02aa1ddc38c75f952f7f0cc0b13078a2af94342fd79",
+      "issued": "2026-06-17",
+      "year": 2025,
+      "producer": "C-Crete Technologies",
+      "address": "San Leandro, California",
+      "product": "Low-clinker cement, five types",
+      "family": "cement",
+      "scope": "single_plant",
+      "plants": [{"place": "San Leandro, California", "country": "US"}],
+      "process": ["dosing", "mixing"],
+      "composition": {
+        "basis": "randomized",
+        "unit": "percent",
+        "per": "cement",
+        "rows": [
+          ["natural mineral, with clinker", [0, 80]],
+          ["portland cement, with clinker", [5, 60]],
+          ["slag, with clinker", [0, 90]],
+          ["fly ash, with clinker", [0, 80]],
+          ["natural mineral, no clinker", [0, 80]],
+          ["slag, no clinker", [70, 95]]
+        ],
+        "note": "The declaration says the percentages were randomized for confidentiality"
+      },
+      "declared_mass": null,
+      "conflicts": ["Page 10 says raw materials come from within the US by truck. Page 5 lists sea freight."],
+      "anchors": [
+        {"field": "plant", "page": 3, "text": ["San Leandro"]},
+        {"field": "year", "page": 5, "text": ["December 2025"]},
+        {"field": "address", "page": 1, "text": ["San Leandro"]},
+        {"field": "declaration", "page": 2, "text": ["20355"]},
+        {"field": "composition", "page": 4, "text": ["percentages have been randomized", "5-60", "70-95"]},
+        {"field": "origin claim", "page": 10, "text": ["sourced domestically"]},
+        {"field": "sea freight", "page": 5, "text": ["sea freight"]},
+        {"field": "A2 transport, kg CO2e per t", "page": 11, "text": ["Slag with clinker 2.13E+02 2.74E-02"]}
+      ]
+    },
+    {
+      "file": "ccrete-v2.pdf",
+      "declaration": "NRMCA 20355",
+      "revision": 2,
+      "url": "https://www.nrmca.org/wp-content/uploads/C-Crete_EPD-20355_7.24.26.pdf",
+      "sha256": "2abd2cf542220c21bc45ebe25e70583fee82ae5cf00bbbc6b4b8cd2adec7ae59",
+      "issued": "2026-06-17",
+      "year": 2025,
+      "producer": "C-Crete Technologies",
+      "address": "San Leandro, California",
+      "product": "Low-clinker cement, five types",
+      "family": "cement",
+      "scope": "single_plant",
+      "plants": [{"place": "San Leandro, California", "country": "US"}],
+      "process": ["dosing", "mixing"],
+      "composition": {
+        "basis": "randomized",
+        "unit": "percent",
+        "per": "cement",
+        "rows": [
+          ["natural mineral, with clinker", [0, 80]],
+          ["portland cement, with clinker", [5, 60]],
+          ["slag, with clinker", [0, 90]],
+          ["fly ash, with clinker", [0, 80]],
+          ["natural mineral, no clinker", [0, 80]],
+          ["slag, no clinker", [70, 95]]
+        ],
+        "note": "The declaration says the percentages were randomized for confidentiality"
+      },
+      "declared_mass": null,
+      "conflicts": ["Page 10 says raw materials come from within the US by truck. Page 5 lists sea freight."],
+      "anchors": [
+        {"field": "plant", "page": 3, "text": ["San Leandro"]},
+        {"field": "year", "page": 5, "text": ["December 2025"]},
+        {"field": "address", "page": 1, "text": ["San Leandro"]},
+        {"field": "declaration", "page": 2, "text": ["20355"]},
+        {"field": "composition", "page": 4, "text": ["percentages have been randomized", "5-60", "70-95"]},
+        {"field": "origin claim", "page": 10, "text": ["sourced domestically"]},
+        {"field": "sea freight", "page": 5, "text": ["sea freight"]},
+        {"field": "A2 transport, kg CO2e per t", "page": 11, "text": ["Slag with clinker 2.13E+02 1.28E+01"]}
+      ]
+    },
+    {
+      "file": "knife-river.pdf",
+      "declaration": "NRMCAEPD:10023",
+      "url": "https://www.nrmca.org/wp-content/uploads/2019/10/KnifeRiverEPD-DocumentNRMCAEPD10023.pdf",
+      "sha256": "a664fb112d730bc32f52e22c4dd7beed441cb25fd81fb8881413c7b8aaa87ec9",
+      "issued": "2018-10-05",
+      "year": null,
+      "producer": "Knife River",
+      "address": "Portland, Oregon",
+      "product": "171 ready-mixed concretes",
+      "family": "ready-mixed concrete",
+      "scope": "multi_plant_separate",
+      "plants": [
+        {"place": "Sherwood, Oregon", "country": "US"},
+        {"place": "Hillsboro, Oregon", "country": "US"},
+        {"place": "Portland, Oregon", "country": "US"},
+        {"place": "Troutdale, Oregon", "country": "US"}
+      ],
+      "process": ["batching"],
+      "composition": {"basis": "list_only", "unit": null, "per": null, "rows": []},
+      "declared_mass": null,
+      "conflicts": [],
+      "anchors": [
+        {
+          "field": "plant",
+          "page": 3,
+          "text": ["Sherwood, OR", "Hillsboro, OR", "Portland, OR", "Troutdale, OR"]
+        },
+        {"field": "address", "page": 2, "text": ["Portland OR 97231"]},
+        {"field": "declaration", "page": 2, "text": ["NRMCAEPD:10023"]},
+        {"field": "composition", "page": 4, "text": ["may contain cement, fly ash, slag"]},
+        {"field": "separate results", "page": 25, "text": ["Coffee Lake Plant, per cubic yard"]}
+      ]
+    },
+    {
+      "file": "srm-mobile.pdf",
+      "declaration": "EPD10783",
+      "url": "https://info.nsf.org/Certified/Sustain/ProdCert/EPD10783.pdf",
+      "sha256": "352f61475851cad0e832441fca9831c9718d866136f09f8dcca7031c0e14d740",
+      "issued": "2022-09-26",
+      "year": 2020,
+      "producer": "Smyrna Ready Mix",
+      "address": "Gallatin, Tennessee",
+      "product": "Ready-mixed concretes, one plant",
+      "family": "ready-mixed concrete",
+      "scope": "unlocated",
+      "plants": [],
+      "process": ["batching"],
+      "composition": {
+        "basis": "order_only",
+        "unit": null,
+        "per": null,
+        "rows": [],
+        "note": "Mix designs are withheld. Ingredients are listed in mass order, with fly ash and slag percentages whose base is not stated."
+      },
+      "declared_mass": null,
+      "conflicts": ["Strengths of 1,000 to 5,000 are labelled MPa. They look like psi."],
+      "anchors": [
+        {"field": "plant name", "page": 2, "text": ["Facility Under Study Facebook Mobile Plant"]},
+        {"field": "year", "page": 2, "text": ["primary data 2020"]},
+        {"field": "address", "page": 2, "text": ["Gallatin, TN"]},
+        {"field": "declaration", "page": 2, "text": ["EPD10783"]},
+        {
+          "field": "composition",
+          "page": 3,
+          "text": ["precise mix designs are considered proprietary", "(MPa)"]
+        }
+      ]
+    },
+    {
+      "file": "kohler-3722t.pdf",
+      "declaration": "4788111728.248.1",
+      "url": "https://techcomm.kohler.com/techcomm/pdf/EPD_3722T_0_A.pdf",
+      "sha256": "d6105296dfc5169c3614413669c2e40aac271d74ccffbebcaf1f5d9ae2742d1e",
+      "issued": "2020-10-01",
+      "year": 2016,
+      "producer": "Kohler",
+      "address": "Kohler, Wisconsin",
+      "product": "San Raphael K-3722T-0 toilet",
+      "family": "vitreous china toilet",
+      "scope": "multi_plant_set",
+      "plants": [{"place": "Foshan", "country": "CN"}, {"place": "Zibo", "country": "CN"}],
+      "process": ["slip casting", "glazing", "firing"],
+      "composition": {
+        "basis": "range",
+        "unit": "percent",
+        "per": "product with hardware and packaging",
+        "rows": [
+          ["clay", [45, 55]],
+          ["feldspar", [25, 35]],
+          ["silica", [10, 20]],
+          ["hardware and packaging", [5, 10]]
+        ]
+      },
+      "declared_mass": {"kg": 87.8, "per": "packaged toilet"},
+      "conflicts": [],
+      "anchors": [
+        {"field": "plant", "page": 1, "text": ["Foshan, China", "Zibo, China"], "read": "page image"},
+        {"field": "mass", "page": 1, "text": ["87.8"], "read": "page image"},
+        {"field": "year", "page": 2, "text": ["2016"], "read": "page image or label order"},
+        {"field": "address", "page": 2, "text": ["Kohler, WI"]},
+        {"field": "declaration", "page": 2, "text": ["4788111728.248.1"]},
+        {"field": "composition", "page": 4, "text": ["45-55", "25-35", "10-20", "5-10"], "read": "page image"},
+        {"field": "process", "page": 5, "text": ["casting slip"]},
+        {"field": "company map", "page": 5, "text": ["Not all products are produced in all plants"]}
+      ]
+    }
+  ]
+}

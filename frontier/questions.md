@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (39)
+## Ready to investigate (42)
 
 <a id="search-review"></a>
 
@@ -231,6 +231,18 @@ Look for dated public records identifying seller, destination and model. Check s
 
 `capacity.channel` · collect · about 60 min for the next step · Needs [capacity.address](#capacity-address) · [research/company-evidence/correspondence.md](../research/company-evidence/correspondence.md)
 
+<a id="capacity-declarations"></a>
+
+### How often can a product declaration supply a reproducible link from one US factory to a material quantity?
+
+A company's location can differ from its plants. A product average across several plants cannot identify the recipe of any one plant.
+
+Freeze a dated list from a declaration operator covering US gypsum board and cable. Sample 50 declarations across the two product groups, or take the census if smaller. Have two readers independently code plant, data year, unit, input and revision.
+
+**Test**  Report the share with at least one conflict-free single-plant quantity and the readers' agreement before reconciliation. Compare with using the company address for location. Keep undisclosed, randomized and pooled recipes in the denominator. Check supplier origin separately.
+
+`capacity.declarations` · collect · about 60 min for the next step · [research/domestic-output/epd-materials.md](../research/domestic-output/epd-materials.md)
+
 <a id="capacity-delivery"></a>
 
 ### Can dated turbine deliveries and existing plant dispatch support incremental data center load in the same region and month?
@@ -266,6 +278,18 @@ Collect time-stamped job arrivals, service deadlines, idle power, spare throughp
 **Test**  Compare storage, shifting and both at equal job completion and deadline limits in held-out regions and years. Report peak backup, backup energy and missed deadlines. Compare total costs including extra servers.
 
 `capacity.hourly` · collect · about 60 min for the next step · [research/data-centers/hourly.md](../research/data-centers/hourly.md)
+
+<a id="capacity-lifetimes"></a>
+
+### Can one robot model support an estimate of replacement material per service hour?
+
+A package inventory and the ages of machines seen at repair events describe different populations. Units still working and units discarded without repair both matter.
+
+Look for a purchase cohort of one model with a reconciled inventory. Record hours, battery replacements, time last seen working and retirement. Separate the dock, accessories and any repeated replacement parts.
+
+**Test**  Audit the mass balance and compare survival estimates using the full cohort against repair visits alone. Include late entry and right censoring. Report restricted hours only over follow-up with observed support and leave magnet intensity open until those parts are measured.
+
+`capacity.lifetimes` · collect · about 60 min for the next step · [research/production-graph/roomba-lifetimes.md](../research/production-graph/roomba-lifetimes.md)
 
 <a id="capacity-light"></a>
 
@@ -362,6 +386,18 @@ Top patent subclass recovered 121 of 360 unfamiliar lists against 96 with air al
 **Test**  Require positive paired gain over both controls on novel lists, report abstentions and test Canadian transfer without retuning. Count reports separately from verified operations.
 
 `capacity.signatures` · check · about 60 min for the next step · [research/company-evidence/air.md](../research/company-evidence/air.md)
+
+<a id="reads-independent"></a>
+
+### At equal staff time, when does a blinded colleague improve on the original reader reconsidering a film with AI?
+
+A second reader costs time, may repeat the first error and may need a third reader. A different case queue can change the result.
+
+Find independent data with an initial call and randomized assignment to unaided reread, AI reread or a blinded colleague. Check how disagreements were resolved and whether review, coordination and waiting times are recorded.
+
+**Test**  Freeze one finding, the same routing rule, time budget and error costs before scoring. Compare weighted errors with both alternatives and stopping. Require compatible coverage and a gain whose interval stays positive across readers and films. Report misses, extra positives and delay separately.
+
+`reads.independent` · collect · about 60 min for the next step · [research/second-read/peer-vote.md](../research/second-read/peer-vote.md)
 
 <a id="worlds-balance"></a>
 

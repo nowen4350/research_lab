@@ -2207,5 +2207,75 @@
         "body": "The national test compares 143 unchanged sites, a separate opening cohort and conditional factory timelines. Local dispatch remains unresolved."
       }
     ]
+  },
+  {
+    "id": "reads.independent",
+    "track": "evidence",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "At equal staff time, when does a blinded colleague improve on the original reader reconsidering a film with AI?",
+    "reason": "A second reader costs time, may repeat the first error and may need a third reader. A different case queue can change the result.",
+    "next_step": "Find independent data with an initial call and randomized assignment to unaided reread, AI reread or a blinded colleague. Check how disagreements were resolved and whether review, coordination and waiting times are recorded.",
+    "test": "Freeze one finding, the same routing rule, time budget and error costs before scoring. Compare weighted errors with both alternatives and stopping. Require compatible coverage and a gain whose interval stays positive across readers and films. Report misses, extra positives and delay separately.",
+    "needs": [],
+    "related": [
+      "reads.timing",
+      "reads.routing",
+      "agents.cost"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/second-read/peer-vote.md",
+        "body": "Across 1,738 eligible first reads, the equal-time peer vote and AI reread could not be distinguished at equal error costs. Peer voting was simulated."
+      }
+    ]
+  },
+  {
+    "id": "capacity.declarations",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "How often can a product declaration supply a reproducible link from one US factory to a material quantity?",
+    "reason": "A company's location can differ from its plants. A product average across several plants cannot identify the recipe of any one plant.",
+    "next_step": "Freeze a dated list from a declaration operator covering US gypsum board and cable. Sample 50 declarations across the two product groups, or take the census if smaller. Have two readers independently code plant, data year, unit, input and revision.",
+    "test": "Report the share with at least one conflict-free single-plant quantity and the readers' agreement before reconciliation. Compare with using the company address for location. Keep undisclosed, randomized and pooled recipes in the denominator. Check supplier origin separately.",
+    "needs": [],
+    "related": [
+      "capacity.output",
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/domestic-output/epd-materials.md",
+        "body": "The pilot yielded five quantities tied to a single US plant without a flagged conflict, spread across two of nine declarations. It established no input origins."
+      }
+    ]
+  },
+  {
+    "id": "capacity.lifetimes",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Can one robot model support an estimate of replacement material per service hour?",
+    "reason": "A package inventory and the ages of machines seen at repair events describe different populations. Units still working and units discarded without repair both matter.",
+    "next_step": "Look for a purchase cohort of one model with a reconciled inventory. Record hours, battery replacements, time last seen working and retirement. Separate the dock, accessories and any repeated replacement parts.",
+    "test": "Audit the mass balance and compare survival estimates using the full cohort against repair visits alone. Include late entry and right censoring. Report restricted hours only over follow-up with observed support and leave magnet intensity open until those parts are measured.",
+    "needs": [],
+    "related": [
+      "capacity.robots",
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/production-graph/roomba-lifetimes.md",
+        "body": "Six of seven package inventories matched within four grams. Only 516 of 1,467 robot repair visits included an age. None supplied a full cohort for the same model."
+      }
+    ]
   }
 ]

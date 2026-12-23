@@ -1,0 +1,787 @@
+{
+  "peer_times_imputed": 2,
+  "published_totals_matched": 13,
+  "readers": 35,
+  "films": 322,
+  "peers": 159,
+  "first": {
+    "reads": 1738,
+    "false_negative": 90,
+    "false_positive": 223
+  },
+  "same_films": {
+    "all_films": {
+      "first": {
+        "reads": 1738,
+        "false_negative": 90,
+        "false_positive": 223
+      },
+      "reread": {
+        "false_negative": 74.0,
+        "false_positive": 232.0,
+        "corrections": 131.0,
+        "reversals": 124.0,
+        "reads": 1738.0,
+        "minutes": 3546.2
+      },
+      "vote": {
+        "false_negative": 128.476213,
+        "false_positive": 93.022902,
+        "corrections": 162.959907,
+        "reversals": 71.459022,
+        "reads": 2149.689061,
+        "minutes": 6254.080221
+      },
+      "vote_minus_reread_95": {
+        "false_negative": [
+          22.532593,
+          92.695215
+        ],
+        "false_positive": [
+          -205.981729,
+          -81.303943
+        ],
+        "weighted_1": [
+          -151.140234,
+          -18.265834
+        ],
+        "weighted_3": [
+          -88.275597,
+          151.605883
+        ],
+        "weighted_10": [
+          96.719092,
+          775.179002
+        ]
+      }
+    },
+    "first_neg_ai_neg": {
+      "first": {
+        "reads": 1195,
+        "false_negative": 54,
+        "false_positive": 0
+      },
+      "reread": {
+        "false_negative": 45.0,
+        "false_positive": 67.0,
+        "corrections": 9.0,
+        "reversals": 67.0,
+        "reads": 1195.0,
+        "minutes": 2165.866667
+      },
+      "vote": {
+        "false_negative": 48.996154,
+        "false_positive": 11.110099,
+        "corrections": 5.003846,
+        "reversals": 11.110099,
+        "reads": 1296.666858,
+        "minutes": 3247.757771
+      },
+      "vote_minus_reread_95": {
+        "false_negative": [
+          -6.026628,
+          17.354672
+        ],
+        "false_positive": [
+          -96.264611,
+          -26.205473
+        ],
+        "weighted_1": [
+          -92.996104,
+          -22.111189
+        ],
+        "weighted_3": [
+          -89.74701,
+          3.26148
+        ],
+        "weighted_10": [
+          -118.768511,
+          122.784163
+        ]
+      }
+    },
+    "first_neg_ai_pos": {
+      "first": {
+        "reads": 133,
+        "false_negative": 36,
+        "false_positive": 0
+      },
+      "reread": {
+        "false_negative": 12.0,
+        "false_positive": 40.0,
+        "corrections": 24.0,
+        "reversals": 40.0,
+        "reads": 133.0,
+        "minutes": 449.816667
+      },
+      "vote": {
+        "false_negative": 28.772139,
+        "false_positive": 9.641003,
+        "corrections": 7.227861,
+        "reversals": 9.641003,
+        "reads": 174.549231,
+        "minutes": 658.497664
+      },
+      "vote_minus_reread_95": {
+        "false_negative": [
+          4.537659,
+          36.215649
+        ],
+        "false_positive": [
+          -56.617937,
+          -12.941735
+        ],
+        "weighted_1": [
+          -42.360176,
+          12.010343
+        ],
+        "weighted_3": [
+          -24.481428,
+          79.355757
+        ],
+        "weighted_10": [
+          15.362047,
+          322.669016
+        ]
+      }
+    },
+    "first_pos_ai_neg": {
+      "first": {
+        "reads": 229,
+        "false_negative": 0,
+        "false_positive": 170
+      },
+      "reread": {
+        "false_negative": 10.0,
+        "false_positive": 79.0,
+        "corrections": 91.0,
+        "reversals": 10.0,
+        "reads": 229.0,
+        "minutes": 472.1
+      },
+      "vote": {
+        "false_negative": 21.703458,
+        "false_positive": 44.197197,
+        "corrections": 125.802803,
+        "reversals": 21.703458,
+        "reads": 408.251091,
+        "minutes": 1272.100263
+      },
+      "vote_minus_reread_95": {
+        "false_negative": [
+          -1.8441,
+          28.041455
+        ],
+        "false_positive": [
+          -70.319343,
+          -8.530277
+        ],
+        "weighted_1": [
+          -57.849841,
+          7.801246
+        ],
+        "weighted_3": [
+          -48.580801,
+          53.391774
+        ],
+        "weighted_10": [
+          -56.678875,
+          237.203088
+        ]
+      }
+    },
+    "first_pos_ai_pos": {
+      "first": {
+        "reads": 181,
+        "false_negative": 0,
+        "false_positive": 53
+      },
+      "reread": {
+        "false_negative": 7.0,
+        "false_positive": 46.0,
+        "corrections": 7.0,
+        "reversals": 7.0,
+        "reads": 181.0,
+        "minutes": 458.416667
+      },
+      "vote": {
+        "false_negative": 29.004462,
+        "false_positive": 28.074603,
+        "corrections": 24.925397,
+        "reversals": 29.004462,
+        "reads": 270.221881,
+        "minutes": 1075.724523
+      },
+      "vote_minus_reread_95": {
+        "false_negative": [
+          5.975323,
+          44.9557
+        ],
+        "false_positive": [
+          -37.049405,
+          -3.025416
+        ],
+        "weighted_1": [
+          -21.169425,
+          31.64704
+        ],
+        "weighted_3": [
+          -2.29269,
+          117.416853
+        ],
+        "weighted_10": [
+          46.121051,
+          424.775179
+        ]
+      }
+    }
+  },
+  "minutes_per_reader": {
+    "10": {
+      "uncertainty": {
+        "reread": {
+          "films_sent": 135.870168,
+          "false_negative": 96.76401,
+          "false_positive": 204.589976,
+          "corrections": 32.938043,
+          "reversals": 21.292029,
+          "reads": 135.870168,
+          "minutes": 350.0
+        },
+        "vote": {
+          "films_sent": 61.177421,
+          "false_negative": 94.510434,
+          "false_positive": 203.478564,
+          "corrections": 22.212011,
+          "reversals": 7.201008,
+          "reads": 100.21613,
+          "minutes": 350.0
+        },
+        "vote_minus_reread": {
+          "false_negative": -2.253576,
+          "false_positive": -1.111412
+        },
+        "tie_miss_weight": null
+      },
+      "gap": {
+        "reread": {
+          "films_sent": 125.048368,
+          "false_negative": 81.135947,
+          "false_positive": 225.854379,
+          "corrections": 25.582484,
+          "reversals": 19.572811,
+          "reads": 125.048368,
+          "minutes": 350.0
+        },
+        "vote": {
+          "films_sent": 73.106526,
+          "false_negative": 91.440554,
+          "false_positive": 209.682771,
+          "corrections": 19.002565,
+          "reversals": 7.12589,
+          "reads": 110.977141,
+          "minutes": 350.0
+        },
+        "vote_minus_reread": {
+          "false_negative": 10.304606,
+          "false_positive": -16.171608
+        },
+        "tie_miss_weight": 1.569357
+      },
+      "uniform": {
+        "reread": {
+          "films_sent": 171.612698,
+          "false_negative": 88.432971,
+          "false_positive": 223.836216,
+          "corrections": 12.959344,
+          "reversals": 12.228531,
+          "reads": 171.612698,
+          "minutes": 350.0
+        },
+        "vote": {
+          "films_sent": 97.244735,
+          "false_negative": 92.149741,
+          "false_positive": 215.720418,
+          "corrections": 9.125689,
+          "reversals": 3.995849,
+          "reads": 120.284172,
+          "minutes": 350.0
+        },
+        "vote_minus_reread": {
+          "false_negative": 3.71677,
+          "false_positive": -8.115797
+        },
+        "tie_miss_weight": 2.183562
+      }
+    },
+    "20": {
+      "uncertainty": {
+        "reread": {
+          "films_sent": 278.997023,
+          "false_negative": 96.0,
+          "false_positive": 189.085969,
+          "corrections": 59.856718,
+          "reversals": 31.942687,
+          "reads": 278.997023,
+          "minutes": 700.0
+        },
+        "vote": {
+          "films_sent": 124.415247,
+          "false_negative": 100.208809,
+          "false_positive": 180.417683,
+          "corrections": 46.615088,
+          "reversals": 14.241581,
+          "reads": 203.663933,
+          "minutes": 700.0
+        },
+        "vote_minus_reread": {
+          "false_negative": 4.208809,
+          "false_positive": -8.668287
+        },
+        "tie_miss_weight": 2.059558
+      },
+      "gap": {
+        "reread": {
+          "films_sent": 264.453664,
+          "false_negative": 75.444181,
+          "false_positive": 228.0,
+          "corrections": 47.334914,
+          "reversals": 37.779095,
+          "reads": 264.453664,
+          "minutes": 700.0
+        },
+        "vote": {
+          "films_sent": 145.963884,
+          "false_negative": 94.40397,
+          "false_positive": 200.365627,
+          "corrections": 31.176789,
+          "reversals": 12.946385,
+          "reads": 211.916897,
+          "minutes": 700.0
+        },
+        "vote_minus_reread": {
+          "false_negative": 18.959789,
+          "false_positive": -27.634373
+        },
+        "tie_miss_weight": 1.457525
+      },
+      "uniform": {
+        "reread": {
+          "films_sent": 343.225397,
+          "false_negative": 86.865942,
+          "false_positive": 224.672432,
+          "corrections": 25.918688,
+          "reversals": 24.457061,
+          "reads": 343.225397,
+          "minutes": 700.0
+        },
+        "vote": {
+          "films_sent": 194.489469,
+          "false_negative": 94.299483,
+          "false_positive": 208.440837,
+          "corrections": 18.251378,
+          "reversals": 7.991697,
+          "reads": 240.568343,
+          "minutes": 700.0
+        },
+        "vote_minus_reread": {
+          "false_negative": 7.433541,
+          "false_positive": -16.231595
+        },
+        "tie_miss_weight": 2.183562
+      }
+    },
+    "40": {
+      "uncertainty": {
+        "reread": {
+          "films_sent": 580.73355,
+          "false_negative": 94.0,
+          "false_positive": 172.592387,
+          "corrections": 94.184774,
+          "reversals": 47.777161,
+          "reads": 580.73355,
+          "minutes": 1400.0
+        },
+        "vote": {
+          "films_sent": 262.124996,
+          "false_negative": 108.135212,
+          "false_positive": 148.579309,
+          "corrections": 82.900685,
+          "reversals": 26.615206,
+          "reads": 411.523934,
+          "minutes": 1400.0
+        },
+        "vote_minus_reread": {
+          "false_negative": 14.135212,
+          "false_positive": -24.013078
+        },
+        "tie_miss_weight": 1.698813
+      },
+      "gap": {
+        "reread": {
+          "films_sent": 566.562908,
+          "false_negative": 72.0,
+          "false_positive": 228.437465,
+          "corrections": 85.500093,
+          "reversals": 72.937558,
+          "reads": 566.562908,
+          "minutes": 1400.0
+        },
+        "vote": {
+          "films_sent": 299.897158,
+          "false_negative": 95.740824,
+          "false_positive": 179.632918,
+          "corrections": 59.515556,
+          "reversals": 21.889298,
+          "reads": 425.988421,
+          "minutes": 1400.0
+        },
+        "vote_minus_reread": {
+          "false_negative": 23.740824,
+          "false_positive": -48.804547
+        },
+        "tie_miss_weight": 2.055723
+      },
+      "uniform": {
+        "reread": {
+          "films_sent": 686.450794,
+          "false_negative": 83.731884,
+          "false_positive": 226.344863,
+          "corrections": 51.837375,
+          "reversals": 48.914122,
+          "reads": 686.450794,
+          "minutes": 1400.0
+        },
+        "vote": {
+          "films_sent": 388.978939,
+          "false_negative": 98.598966,
+          "false_positive": 193.881674,
+          "corrections": 36.502755,
+          "reversals": 15.983394,
+          "reads": 481.136686,
+          "minutes": 1400.0
+        },
+        "vote_minus_reread": {
+          "false_negative": 14.867082,
+          "false_positive": -32.463189
+        },
+        "tie_miss_weight": 2.183562
+      }
+    }
+  },
+  "at_20_minutes": {
+    "uncertainty": {
+      "readers_vote_better": 22,
+      "readers_reread_better": 13,
+      "leave_one_reader_out": [
+        -8.777944,
+        -2.096459
+      ],
+      "break_even_handling_minutes": {
+        "1": 0.6,
+        "3": 0.0,
+        "10": 0.0
+      },
+      "vote_minus_reread_95": {
+        "false_negative": [
+          -13.727037,
+          20.152043
+        ],
+        "false_positive": [
+          -41.181368,
+          19.297005
+        ],
+        "weighted_1": [
+          -38.442223,
+          25.035972
+        ],
+        "weighted_3": [
+          -55.722926,
+          58.508971
+        ],
+        "weighted_10": [
+          -147.069716,
+          187.481383
+        ]
+      }
+    },
+    "gap": {
+      "readers_vote_better": 16,
+      "readers_reread_better": 17,
+      "leave_one_reader_out": [
+        -10.896807,
+        -5.424666
+      ],
+      "break_even_handling_minutes": {
+        "1": 4.9,
+        "3": 0.0,
+        "10": 0.0
+      },
+      "vote_minus_reread_95": {
+        "false_negative": [
+          2.780559,
+          39.533978
+        ],
+        "false_positive": [
+          -52.605916,
+          -6.491172
+        ],
+        "weighted_1": [
+          -39.018188,
+          21.173697
+        ],
+        "weighted_3": [
+          -24.94564,
+          94.584254
+        ],
+        "weighted_10": [
+          1.696988,
+          366.506965
+        ]
+      }
+    },
+    "uniform": {
+      "readers_vote_better": 24,
+      "readers_reread_better": 11,
+      "leave_one_reader_out": [
+        -9.538276,
+        -6.487375
+      ],
+      "vote_minus_reread_95": {
+        "false_negative": [
+          2.048182,
+          13.589638
+        ],
+        "false_positive": [
+          -28.873016,
+          -6.3651
+        ],
+        "weighted_1": [
+          -20.936167,
+          1.786725
+        ],
+        "weighted_3": [
+          -12.266727,
+          27.617294
+        ],
+        "weighted_10": [
+          4.963588,
+          120.534084
+        ]
+      }
+    }
+  },
+  "other_contrasts_at_20_minutes": {
+    "uncertain_vote_vs_first": {
+      "false_negative": 10.208809,
+      "false_positive": -42.582317,
+      "range_95": {
+        "false_negative": [
+          -1.696398,
+          24.331934
+        ],
+        "false_positive": [
+          -66.71769,
+          -24.889249
+        ],
+        "weighted_1": [
+          -58.645121,
+          -8.894176
+        ],
+        "weighted_3": [
+          -52.749898,
+          35.395793
+        ],
+        "weighted_10": [
+          -60.192285,
+          205.183489
+        ]
+      },
+      "tie_miss_weight": 4.171134
+    },
+    "uncertain_reread_vs_first": {
+      "false_negative": 6.0,
+      "false_positive": -33.914031,
+      "range_95": {
+        "false_negative": [
+          -9.694229,
+          29.598451
+        ],
+        "false_positive": [
+          -66.161947,
+          -2.472349
+        ],
+        "weighted_1": [
+          -64.953732,
+          9.752871
+        ],
+        "weighted_3": [
+          -68.75408,
+          56.147306
+        ],
+        "weighted_10": [
+          -131.577991,
+          263.348337
+        ]
+      },
+      "tie_miss_weight": 5.652338
+    },
+    "gap_reread_vs_first": {
+      "false_negative": -14.555819,
+      "false_positive": 5.0,
+      "range_95": {
+        "false_negative": [
+          -33.257168,
+          0.99718
+        ],
+        "false_positive": [
+          -22.32668,
+          32.963968
+        ],
+        "weighted_1": [
+          -40.801504,
+          21.92486
+        ],
+        "weighted_3": [
+          -99.990464,
+          13.182058
+        ],
+        "weighted_10": [
+          -331.054319,
+          12.781837
+        ]
+      },
+      "tie_miss_weight": 0.343505
+    },
+    "uncertain_vote_vs_gap_reread": {
+      "false_negative": 24.764628,
+      "false_positive": -47.582317,
+      "range_95": {
+        "false_negative": [
+          5.011029,
+          49.177477
+        ],
+        "false_positive": [
+          -81.922817,
+          -17.285914
+        ],
+        "weighted_1": [
+          -60.754898,
+          17.210251
+        ],
+        "weighted_3": [
+          -42.827882,
+          107.077806
+        ],
+        "weighted_10": [
+          0.893938,
+          450.361482
+        ]
+      },
+      "tie_miss_weight": 1.921382
+    }
+  },
+  "sensitivity_uncertainty": {
+    "cap_10_minutes_per_read": {
+      "reread": {
+        "films_sent": 281.710025,
+        "false_negative": 96.0,
+        "false_positive": 188.560279,
+        "corrections": 60.488579,
+        "reversals": 32.048858,
+        "reads": 281.710025,
+        "minutes": 700.0
+      },
+      "vote": {
+        "films_sent": 130.220057,
+        "false_negative": 100.542092,
+        "false_positive": 178.566412,
+        "corrections": 48.535464,
+        "reversals": 14.643968,
+        "reads": 212.711688,
+        "minutes": 700.0
+      },
+      "vote_minus_reread": {
+        "false_negative": 4.542092,
+        "false_positive": -9.993867
+      },
+      "tie_miss_weight": 2.200278
+    },
+    "ten_human_reads_per_reader": {
+      "reread": {
+        "films_sent": 350.0,
+        "false_negative": 96.0,
+        "false_positive": 180.0,
+        "corrections": 74.0,
+        "reversals": 37.0,
+        "reads": 350.0,
+        "minutes": 861.483333
+      },
+      "vote": {
+        "films_sent": 220.848514,
+        "false_negative": 104.504543,
+        "false_positive": 155.357015,
+        "corrections": 74.711507,
+        "reversals": 21.573065,
+        "reads": 350.0,
+        "minutes": 1187.260782
+      },
+      "vote_minus_reread": {
+        "false_negative": 8.504543,
+        "false_positive": -24.642985
+      },
+      "tie_miss_weight": 2.897626
+    },
+    "cutoff_0.4": {
+      "reread": {
+        "films_sent": 278.997023,
+        "false_negative": 85.971344,
+        "false_positive": 218.057313,
+        "corrections": 51.856718,
+        "reversals": 22.885374,
+        "reads": 278.997023,
+        "minutes": 700.0
+      },
+      "vote": {
+        "films_sent": 125.412648,
+        "false_negative": 91.586638,
+        "false_positive": 206.211714,
+        "corrections": 47.274301,
+        "reversals": 12.072653,
+        "reads": 205.195946,
+        "minutes": 700.0
+      },
+      "vote_minus_reread": {
+        "false_negative": 5.615294,
+        "false_positive": -11.845599
+      },
+      "tie_miss_weight": 2.109524
+    },
+    "cutoff_0.6": {
+      "reread": {
+        "films_sent": 278.997023,
+        "false_negative": 117.942687,
+        "false_positive": 141.114626,
+        "corrections": 50.828061,
+        "reversals": 38.885374,
+        "reads": 278.997023,
+        "minutes": 700.0
+      },
+      "vote": {
+        "films_sent": 153.954155,
+        "false_negative": 132.807761,
+        "false_positive": 126.547727,
+        "corrections": 20.742198,
+        "reversals": 9.097687,
+        "reads": 203.64996,
+        "minutes": 700.0
+      },
+      "vote_minus_reread": {
+        "false_negative": 14.865074,
+        "false_positive": -14.566899
+      },
+      "tie_miss_weight": 0.979941
+    }
+  },
+  "repetitions": 1000
+}
