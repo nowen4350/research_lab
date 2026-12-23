@@ -1,6 +1,6 @@
 # Evidence and search notes
 
-The study uses three evidence types. Reported observations come from filings, meter statistics or project inventories. Estimates include both industry forecasts and revenue-based hardware counts. The [supply](energy.md), [storage](hourly.md) and [rack](materials.md) scenarios answer conditional questions. Only the [generator test](schedule.md) froze a forecast before viewing the held-out statuses.
+The study uses three evidence types. Reported observations come from filings, meter statistics or project inventories. Estimates include both industry forecasts and revenue-based hardware counts. The [supply](energy.md), [storage](hourly.md) and [rack](materials.md) scenarios answer conditional questions. Of the completed comparisons, only the [generator test](schedule.md) froze a forecast before viewing the held-out statuses.
 
 ## Literature first
 
@@ -31,3 +31,9 @@ The local texts did not supply current commissioning records, complete material-
 Some figures have only manual source verification, including the [S&P estimates, E2E engineering report and Oracle call](references.json), the dated [Axe Compute disclosures](projects.md#power-before-customer-acceptance), statements of guidance, and the drawing of the [component graph](components.json). The source digests in the numerical replays cover only the files named in their manifests. A replay checks reproducibility, not the accuracy of a company's statements. Public filings may change, and a company's announcement can lag physical completion.
 
 These examples select unusually transparent reporters, span multiple countries and use different definitions of delivery. There is no common denominator for a global project success rate. A follow-up needs consecutive cohorts before outcomes, preserved original guidance and explicit censoring at the observation date.
+
+## Gas turbines and project timing
+
+On the same arXiv snapshot, [search](turbine-query.sql) for gas turbine, gas-fired, combined-cycle or gas plant terms alongside data centers, manufacturing, supply chains, lead times or resource adequacy. The title and abstract query without a date filter matched 17 of 1,730,536 records. Three papers were selected for their links to the question. [Onsite generation scenarios](https://arxiv.org/abs/2608.08170) compare technologies, [microgrid storage](https://arxiv.org/abs/2609.19342) models outages and [turbine fatigue](https://arxiv.org/abs/2605.01173) concerns fluctuations. None establishes US turbine deliveries or commissioning dates. The [inventory analysis](turbines.md) therefore uses producer and operator records.
+
+Run `just verify-capacity-2027-papers "$MARKDOWN_ROOT"` to verify all 869 shards, the match count and [three full-text digests](turbine-reading.json). The snapshot has limited coverage of industrial engineering and utility planning. These searches document discovery only.

@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (36)
+## Ready to investigate (37)
 
 <a id="search-review"></a>
 
@@ -303,6 +303,18 @@ Select a civilian process and hold out whole corporate families. Freeze a queue 
 
 `capacity.portfolios` · check · about 60 min for the next step · [research/material-paths/capabilities.md](../research/material-paths/capabilities.md)
 
+<a id="capacity-ramps"></a>
+
+### How quickly does announced data center capacity become metered load, and how much scheduled gas capacity starts in 2027?
+
+The same 30 GW of whole-site openings can consume 35 TWh in year one or 105 TWh if sites fill immediately. Forecasting a connection date alone misses the older sites still ramping.
+
+Match accepted site phases to dated monthly MWh and coincident peaks. Retain phases that slip. Score the locked NOVEC July 2027 peak and the November 2026 gas schedule when their specified observations appear.
+
+**Test**  Compare NOVEC with continuing the last increase. Compare gas commissioning by stage with a pooled rate and the unadjusted schedule on absolute error. Keep both outcomes separate from a US count of data center openings.
+
+`capacity.ramps` · collect · about 60 min for the next step · [research/data-centers/targets-protocol.md](../research/data-centers/targets-protocol.md)
+
 <a id="capacity-robots"></a>
 
 ### Which robot designs need the most new magnet production for the same service?
@@ -405,7 +417,7 @@ Register consecutive announcements with a fixed cutoff. Track rack receipts, ene
 
 Only 10.5% of the nameplate capacity that started in January through November 2026 matched the December 2022 plans by plant, unit and fuel. A project list can both miss entrants and contain delayed starts.
 
-Link successive inventories to monthly net generation, retirements and transmission regions. Distinguish new units from changed identifiers. Build a separate series of regional load excluding data centers.
+We can now separate changes at stable gas plants from observed opening-year generation at new sites. Link plant totals to regional delivery and retirements. Add entrants missing from the four-year plan and measure non-data-center load separately. [Continue here](../research/data-centers/output.md)
 
 **Test**  Freeze regional forecasts before scoring new years. Compare a fixed list, a schedule-adjusted list and a model allowing new entrants on absolute delivered energy error. Check prediction intervals and the largest misses.
 

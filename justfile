@@ -296,6 +296,27 @@ verify-data-centers root=".local":
     uv run --locked --offline python research/data-centers/build_inputs.py {{quote(root)}}
     uv run --locked --offline python research/data-centers/buildout.py
 
+# Compare utility and gas forecasts, then run the 2027 energy scenarios.
+verify-capacity-2027:
+    uv run --locked --offline python research/data-centers/opening_output.py
+    uv run --locked --offline python research/data-centers/utility_track.py
+    uv run --locked --offline python research/data-centers/gas_schedule.py
+    uv run --locked --offline python research/data-centers/build_pace.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/data-centers/test_build_pace.py research/data-centers/test_opening_output.py
+
+# Rebuild the inputs from archived November plans, later outcomes and disclosures.
+verify-capacity-2027-data root=".local":
+    uv run --locked --offline python research/data-centers/calendar_fleet.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/opening_output.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/outlook_inputs.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/utility_track.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/power_inputs.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/gas_schedule.py
+    uv run --locked --offline python research/data-centers/build_pace.py
+
+verify-capacity-2027-papers root:
+    uv run --locked --offline python research/data-centers/paper_check.py {{quote(root)}} --turbines
+
 # The public stress test uses only the committed scenarios. The inventory replay is offline.
 verify-robot-scenarios:
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py

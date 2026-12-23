@@ -1,11 +1,16 @@
 # From announced megawatts to working GPUs
 
+**[Can the US deliver 30 GW of new data centers in 2027?](targets.md)** Construction at that scale looks possible. Filling the buildings with working equipment takes longer. At 80% average use with a one-year ramp, 30 GW of whole-site openings would add 35 TWh in the first year. Repeating the build each year eventually adds 210 TWh annually, even before other customers grow.
+
 **Power for the entire year is a different question from power at the hour a customer needs it.** Our US scenario finds roughly enough extra annual energy for projected data center growth alone if today's listed projects finish on time. Modest additional demand or delays erase that margin. New projects can also appear faster than older plans suggest.
 
 Research as of December 22, 2026. We use US generation data, worldwide company disclosures and an Irish metered series. Data center totals include conventional computing unless a source explicitly isolates AI.
 
 | Question | What we found |
 |---|---|
+| [Can gas turbines keep up?](turbines.md) | The November 2026 list has 12.49 GW of gas generation due in 2027. Two historical models put 6.42 and 9.00 GW of that list in service during the year. |
+| [How much did new gas plants generate?](output.md) | Across 31 matched projects, original dates and summer ratings at continuous output implied 134 TWh. Opening years produced 64 TWh. In 2023, plants with unchanged reported gas units generated 45 TWh more than a year earlier. |
+| [Are utilities hitting projections?](utilities.md) | NOVEC's July 2026 data center peak grew by 466 MW against 666 MW projected. Dominion beat its 2025 billing forecast. These were different metrics. |
 | [Are the GPUs going into service?](projects.md) | A 1,024-GPU cluster took at least 105 days from receipt to service. A separate 2,304-GPU cohort met its target quarter. A global installed share cannot be recovered from sales. |
 | [Which inputs matter?](materials.md) | One delivered 168 MW building used more than 6,100 reported tons of steel and nearly 25,000 yd³ of concrete. Different designs give very different intensities. Trace 32 new [graph relationships](components.json). |
 | [How much energy?](energy.md) | US data center demand grows 457 TWh from 2024 to 2030 in Berkeley Lab's reference case, or 52 GW around the clock. Our fleet calculation gives 462.5 TWh extra delivered in 2030, falling to 389.5 with a year's slip. |
@@ -14,7 +19,7 @@ Research as of December 22, 2026. We use US generation data, worldwide company d
 | [Do the grid projects open on time?](schedule.md) | Of 46.80 GW scheduled for January–November 2026 in the previous December, 30.25 GW were confirmed operating by November. Only 13.16 GW reported starts by their original month. |
 | [Will the energy be there each hour?](hourly.md) | In a pooled wind and solar example with annual energy matched to load and a four-hour battery, backup still supplies 9.4–9.5% of demand across three years. |
 
-Only the [generation schedule comparison](grid-protocol.md) had a forecast sealed before scoring. The other results are exploratory measurements, operator reports and explicit scenarios. See the [evidence and search notes](sources.md).
+Among completed comparisons, only the [generation schedule comparison](grid-protocol.md) had a forecast sealed before scoring. Two [2027 tests](targets-protocol.md) await observations. Other results are exploratory measurements, operator reports and explicit scenarios. See the [evidence and search notes](sources.md).
 
 ## Replay
 
@@ -35,9 +40,24 @@ For the original code, use the three [release commands](../../releases/) pinned 
 
 The full replay regenerates and compares nine aggregate files, checking the forecast seal before the November test. Narrative citations and manual inputs still require source review. No GPU telemetry or private project register was obtained. The optional [literature replay](sources.md) is independent of the numerical inputs.
 
+## 2027 replay
+
+Start with `just verify-capacity-2027` from Git. It checks the [future forecast lock](targets-lock.json), recalculates four comparisons and runs the focused tests. Change whole-site additions, previous openings, ramp months and average mature draw with `uv run --locked --offline python research/data-centers/build_pace.py scenario --gw 30 --prior 5 --ramp 12 --share 0.8`. For IT capacity, set `--pue` to an explicit facility multiplier. The code adds only the cohorts specified.
+
+Run `just verify-capacity-2027-data .local` for the offline numerical replay from 59 source files (401,983,831 bytes) under `.local/datacenters/raw/`. Seventeen overlap the earlier replay. The optional `just verify-capacity-2027-papers "$MARKDOWN_ROOT"` repeats the [local paper search](sources.md). All addresses and hashes are in the linked manifests. Secondary citations in the text, site identity judgments and the plotted actual/forecast boundaries require human review.
+
+| Archived sources | Checks |
+|---|---|
+| [Four additional generator inventories](calendar-files.json) plus [eight](grid-files.json) and [four](past-files.json) from the original release | [Calendar totals](calendar-results.json) and [gas forecasts](gas-results.json) |
+| [Nine plant generation workbooks](output-files.json) with November inventories | [New and unchanged plant production](output-results.json) |
+| [Twenty outlook and project sources](outlook-files.json) plus [five power sources](supply-files.json) | [Forecast extraction](outlook-inputs.json), [national baseline](power-inputs.json) and [scenarios](pace-results.json) |
+| [Nine utility reports](utility-files.json) | [Demand forecast errors and revisions](utility-results.json) |
+
 ## Proven statements
 
 Run `just verify-proofs` using the [pinned Lean setup](../../proofs/). [DataCenters.lean](../../proofs/Studies/DataCenters.lean) applies [Buffer.lean](../../proofs/ResearchLab/Economics/Buffer.lean). With one-hour steps, 1 GW constant demand, lossless storage and unlimited charging power, `hourly_storage_iff` characterizes a repeating feasible GWh inventory at annual parity. [Enumeration](test_hours.py) and [hourly data](hourly-results.json) connect the formula to numbers. In a closed cohort of 100 shipped GPUs with 60 active and 90 slots, `possible_installations` allows 60–90 installed. [Tests](test_buildout.py) enumerate the example. `november_peak_bound` limits simultaneous power and total energy from a sum of individual site peaks. The [Texas example](texas.md#what-the-measured-peaks-bound) explains time units and measurement assumptions. The proofs rely on those assumptions.
+
+[Cohorts.lean](../../proofs/ResearchLab/Economics/Cohorts.lean) defines annual additions and a common profile of use by age. `cohort_change` separates new load and changes in earlier cohorts. `constant_entry_change` gives the exact annual difference for fixed additions, even with declining use. `cohort_growth_floor` supplies a lower bound if the profile starts nonnegative and never declines. In [DataCenters.lean](../../proofs/Studies/DataCenters.lean), `Studies.DataCenters.annual_build_floor` specializes the result to at least 30 GW added annually and at least 7,008 GWh per GW for the oldest cohort. Under those assumptions the annual change from these cohorts is at least 210,240 GWh. [Tests](test_build_pace.py) check the conversion, 81 short profiles and 240 combinations of additions and monotone profiles. The theorem cannot tell us which ramp will occur.
 
 ## Next observations
 

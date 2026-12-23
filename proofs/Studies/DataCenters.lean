@@ -1,4 +1,6 @@
 import ResearchLab.Economics.Buffer
+import ResearchLab.Economics.Cohorts
+import Mathlib.Tactic.NormNum
 
 namespace Studies.DataCenters
 
@@ -44,5 +46,18 @@ theorem november_peak_bound (hours : ℕ) (sites : Finset ℕ) (peak : ℕ → �
   have month : (∑ t ∈ range hours, ∑ i ∈ sites, draw i t) ≤ ∑ _t ∈ range hours, (4833 : ℝ) :=
     sum_le_sum fun t ht => hour t (mem_range.mp ht)
   exact ⟨hour, by simpa only [sum_const, card_range] using month⟩
+
+/-- At least 30 GW enter each year. All cohorts follow the same increasing
+GWh per GW curve. If the oldest reaches at least 7008 GWh per GW (80% of
+8760 hours), these cohorts alone add at least 210240 GWh over the prior year. -/
+theorem annual_build_floor (entry profile : ℕ → ℝ) (n : ℕ)
+    (pace : ∀ c ≤ n, 30 ≤ entry c)
+    (initial : 0 ≤ profile 0) (ramp : ∀ a < n, profile a ≤ profile (a + 1))
+    (mature : 7008 ≤ profile n) :
+    210240 ≤ cohortFlow entry profile (n + 1) - cohortFlow entry profile n := by
+  calc
+    (210240 : ℝ) = 30 * 7008 := by norm_num
+    _ ≤ 30 * profile n := mul_le_mul_of_nonneg_left mature (by norm_num)
+    _ ≤ _ := cohort_growth_floor entry profile n 30 pace initial ramp
 
 end Studies.DataCenters

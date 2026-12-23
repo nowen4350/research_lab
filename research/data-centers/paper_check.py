@@ -8,15 +8,20 @@ import duckdb
 from ledger import HERE, read
 
 
-def check(root):
+def check(root, *, turbines=False):
+    query, reading, count = (
+        ("turbine-query.sql", "turbine-reading.json", 17)
+        if turbines
+        else ("paper-query.sql", "reading.json", 893)
+    )
     paths = sorted(map(str, (root / "papers").glob("*/*/*.parquet")))
     if len(paths) != 869:
         raise ValueError("Expected 869 Markdown shards")
-    expected = read("reading.json")
+    expected = read(reading)
     with duckdb.connect(config={"threads": 3, "memory_limit": "4GiB", "temp_directory": ""}) as db:
         n = db.execute("SELECT count(*) FROM read_parquet(?)", [paths]).fetchone()[0]
-        hits = db.execute((HERE / "paper-query.sql").read_text(), [paths]).fetchall()
-        if n != 1730536 or len(hits) != 893:
+        hits = db.execute((HERE / query).read_text(), [paths]).fetchall()
+        if n != 1730536 or len(hits) != count:
             raise ValueError("Changed snapshot or search coverage")
         found = set()
         for key, path in hits:
@@ -35,4 +40,6 @@ def check(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    check(p.parse_args().root)
+    p.add_argument("--turbines", action="store_true")
+    args = p.parse_args()
+    check(args.root, turbines=args.turbines)

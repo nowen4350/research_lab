@@ -2136,5 +2136,29 @@
         "body": "Two disclosed designs differ greatly in concrete volume per MW. Installed steel, modeled building materials and complete electrical equipment have different measurement boundaries."
       }
     ]
+  },
+  {
+    "id": "capacity.ramps",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "How quickly does announced data center capacity become metered load, and how much scheduled gas capacity starts in 2027?",
+    "reason": "The same 30 GW of whole-site openings can consume 35 TWh in year one or 105 TWh if sites fill immediately. Forecasting a connection date alone misses the older sites still ramping.",
+    "next_step": "Match accepted site phases to dated monthly MWh and coincident peaks. Retain phases that slip. Score the locked NOVEC July 2027 peak and the November 2026 gas schedule when their specified observations appear.",
+    "test": "Compare NOVEC with continuing the last increase. Compare gas commissioning by stage with a pooled rate and the unadjusted schedule on absolute error. Keep both outcomes separate from a US count of data center openings.",
+    "needs": [],
+    "related": [
+      "capacity.datacenters",
+      "capacity.commissioning",
+      "capacity.hourly"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/data-centers/targets-protocol.md",
+        "body": "Predictions fixed for the original gas schedule and the July 2027 peak at a single cooperative. The two checks cannot confirm national data center commissioning."
+      }
+    ]
   }
 ]

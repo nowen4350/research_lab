@@ -36,6 +36,8 @@ def test_index_gate(tmp_path):
         "research/production-graph/evidence/nist.json",
         "research/data-centers/november_generator2026.xlsx",
         "research/data-centers/terawulf.html",
+        "research/data-centers/dom-2025.txt",
+        "research/data-centers/dom-2025-p5.png",
         "research/data-centers/timelines_by_chip.csv",
         "research/data-centers/2604.07345.md",
         "research/data-centers/hits.json",
