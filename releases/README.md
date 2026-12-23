@@ -4,6 +4,8 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay repeat-control-v1 repeat-control` | [Nine reviewed designs](repeat-control-v1.json) and tests for the [unaided repeat comparison](../research/second-read/registry.md) with Git inputs. |
+| `just replay repeat-control-v1 repeat-control-data` | Rescreen the seven queries from the private ClinicalTrials.gov response, checking 812 distinct studies and 29 flagged identifiers. |
 | `just replay equipment-v1 equipment` | [GPU, turbine and plant comparisons](equipment-v1.json) from Git, including the reviewed company figures and 21 tests. |
 | `just replay equipment-v1 equipment-data .local` | [Equipment and dispatch](../research/data-centers/#equipment-replay) from 23 archived files under `datacenters/raw`. Rebuild the monthly plant panels, schedules and GPU mix. |
 | `just replay equipment-v1 equipment-papers "$MARKDOWN_ROOT"` | [Cluster power search](../research/data-centers/gpu-power.md#power-cross-checks) in 869 arXiv shards, including a check of the selected paper. |
