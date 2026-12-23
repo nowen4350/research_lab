@@ -4,6 +4,8 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay physical-v1 physical` | [Physical trade checks](physical-v1.json) from Git, including quantity flags and the domestic export split. |
+| `just replay physical-v1 physical-data .local` | [Six UN Comtrade responses and the minerals-v1 cache](../research/domestic-output/physical.md#replay). Rebuild the 50 product-years and ten production figures. |
 | `just replay gpu-market-v1 gpu-market` | [GPU offers and price comparisons](gpu-market-v1.json) from Git. Ten tests of counts, dates, price changes and feasible sales. |
 | `just replay gpu-market-v1 gpu-market-data` | Rebuild [three result tables](../research/data-centers/#gpu-market-replay) from 83 saved inputs. |
 | `just replay gpu-market-v1 knowledge` | Rebuild the evidence graph and test how revisions affect its conclusions. Git and cached Python packages. |
