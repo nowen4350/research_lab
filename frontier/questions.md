@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (37)
+## Ready to investigate (38)
 
 <a id="search-review"></a>
 
@@ -266,6 +266,18 @@ On 34 regional units the median difference between direct and chained 2021–25 
 **Test**  Require at least 3% lower RMSE with a positive province-clustered lower bound. Reject specificity if services improve equally or shuffling within region and season retains the gain. Track missing cloudy periods.
 
 `capacity.light` · check · about 60 min for the next step · [research/company-evidence/air.md](../research/company-evidence/air.md)
+
+<a id="capacity-openings"></a>
+
+### Do national construction starts and unfinished GW predict operating data centers in 2027?
+
+A stable timing model gives 23.46 GW. It cannot fit both stock readings exactly. A change in completion rates could put 30 GW within reach.
+
+Look for dated building transitions and revisions. Compare with the fixed national prediction when a complete 2027 series appears. Score the separate generation and utility checks on their own measures.
+
+**Test**  Compare absolute error against 30 GW on gross US whole-facility openings. Require comparable operating status, unique buildings and a complete year. Keep the result unknown if coverage or definitions prevent the comparison.
+
+`capacity.openings` · collect · about 60 min for the next step · [research/data-centers/construction-protocol.md](../research/data-centers/construction-protocol.md)
 
 <a id="capacity-output"></a>
 

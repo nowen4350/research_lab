@@ -95,4 +95,4 @@ def test_saved_aggregates_reproduce_and_reconcile():
         net(plan["listed"]), abs=0.01
     )
     power = read("power-inputs.json")["us_net_generation_twh"]
-    assert all(saved["generation_twh"][k] == v for k, v in power.items() if k != "2019")
+    assert all(saved["generation_twh"][k] == v for k, v in power.items())

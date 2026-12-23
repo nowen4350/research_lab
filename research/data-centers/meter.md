@@ -37,7 +37,7 @@ In 2024 and 2025, higher load per center offset most or all of the shortfall in 
 
 Knowing the center count in advance would not have been enough. The true count times the last known MW per center missed by 80 MW on average, close to repeating the last MW increase. The utility's projected count times that same density missed by 58 MW, partly because counts that were too high offset densities that were too low. For 2027 that version gives 2,186 MW from 104 projected centers. It relies on a utility projection, so it stays outside the five forecasts.
 
-This split is arithmetic. It cannot say whether larger buildings, faster filling or reclassified sites changed the average. Counts were also restated: July 2024 went from 55 to 59 to 58. On the 2026 report's figures the 2024 split becomes −85 MW from centers and +133 from MW per center, with the same signs.
+This split is arithmetic. It cannot say whether larger buildings, faster filling or reclassified sites changed the average. For July 2024 the count went from 55 to 59 to 58. On the 2026 report's figures the 2024 split becomes −85 MW from centers and +133 from MW per center, with the same signs.
 
 ## Limits
 
@@ -46,11 +46,11 @@ This split is arithmetic. It cannot say whether larger buildings, faster filling
 - One July hour is not annual energy, connected capacity or national demand. Do not add this forecast to the [US scenarios](targets.md).
 - None of the rules knows about connection dates, grid limits or customer plans.
 
-The next evidence is the first reported July 2027 actual. A fair test of the compound rule would need its forecast sealed separately before then.
+The next evidence is the first reported July 2027 actual. The [separate check](construction-protocol.md) fixes the compound forecast before that observation.
 
 ## Replay
 
-These commands need only Git and the locked environment:
+These commands need only Git and the locked environment.
 
 ```sh
 uv run --locked --offline python research/data-centers/meter.py

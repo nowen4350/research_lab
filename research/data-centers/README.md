@@ -1,13 +1,16 @@
 # From announced megawatts to working GPUs
 
-**[Can the US deliver 30 GW of new data centers in 2027?](targets.md)** Construction at that scale looks possible. Filling the buildings with working equipment takes longer. At 80% average use with a one-year ramp, 30 GW of whole-site openings would add 35 TWh in the first year. Repeating the build each year eventually adds 210 TWh annually, even before other customers grow.
+**[Our estimate for 2027](construction.md) is 23.5 GW of US data centers newly operating.** If the slowdown implied by two construction snapshots persists, a second model gives 21.8 GW. A recovery gives 28.9 GW. These are ratings for whole buildings. A [30 GW stress test](targets.md) asks what it takes to sustain that pace.
 
-**Power for the entire year is a different question from power at the hour a customer needs it.** Our US scenario finds roughly enough extra annual energy for projected data center growth alone if today's listed projects finish on time. Modest additional demand or delays erase that margin. New projects can also appear faster than older plans suggest.
+The largest near-term electricity increase may come from buildings already open. In a one-year ramp to 80% draw, the model adds 104 TWh of demand in 2027, of which 80 TWh comes from earlier openings. [US generator records](next-supply.md) imply 87 TWh more delivered for all customers after a timing adjustment and 110 TWh without it. The generation errors are too large to infer a shortage.
 
 Research as of December 22, 2026. We use US generation data, worldwide company disclosures and an Irish metered series. Data center totals include conventional computing unless a source explicitly isolates AI.
 
 | Question | What we found |
 |---|---|
+| [Can starts predict openings?](construction.md) | The 23.5 GW estimate mostly comes from existing construction. A fixed distribution of build times misses the second snapshot. |
+| [What can the fleet supply?](next-supply.md) | Adjusting scheduled additions and retirements improved estimates of fleet changes. It did worse at predicting actual generation in five annual checks. |
+| [Could we forecast a utility peak ourselves?](meter.md) | Three-year compound growth gave the smallest error on three past Julys. Leaving one year out can change the winner. |
 | [Can gas turbines keep up?](turbines.md) | The November 2026 list has 12.49 GW of gas generation due in 2027. Two historical models put 6.42 and 9.00 GW of that list in service during the year. |
 | [How much did new gas plants generate?](output.md) | Across 31 matched projects, original dates and summer ratings at continuous output implied 134 TWh. Opening years produced 64 TWh. In 2023, plants with unchanged reported gas units generated 45 TWh more than a year earlier. |
 | [Are utilities hitting projections?](utilities.md) | NOVEC's July 2026 data center peak grew by 466 MW against 666 MW projected. Dominion beat its 2025 billing forecast. These were different metrics. |
@@ -19,7 +22,7 @@ Research as of December 22, 2026. We use US generation data, worldwide company d
 | [Do the grid projects open on time?](schedule.md) | Of 46.80 GW scheduled for January–November 2026 in the previous December, 30.25 GW were confirmed operating by November. Only 13.16 GW reported starts by their original month. |
 | [Will the energy be there each hour?](hourly.md) | In a pooled wind and solar example with annual energy matched to load and a four-hour battery, backup still supplies 9.4–9.5% of demand across three years. |
 
-Among completed comparisons, only the [generation schedule comparison](grid-protocol.md) had a forecast sealed before scoring. Two [2027 tests](targets-protocol.md) await observations. Other results are exploratory measurements, operator reports and explicit scenarios. See the [evidence and search notes](sources.md).
+Among completed comparisons, only the [generation schedule comparison](grid-protocol.md) had a forecast sealed before scoring. The [gas and utility tests](targets-protocol.md) and [three new comparisons](construction-protocol.md) await observations. Other results are exploratory measurements, operator reports and explicit scenarios. See the [evidence and search notes](sources.md).
 
 ## Replay
 
@@ -55,11 +58,19 @@ Run `just verify-capacity-2027-data .local` for the offline numerical replay fro
 
 The [capacity-2027-v1 release](../../releases/capacity-2027-v1.json) pins all three [2027 replay commands](../../releases/) to the tested code. Run `just replay capacity-2027-v1 capacity-2027` to reproduce the Git-only comparison.
 
+## Construction replay
+
+Run `just verify-construction` from Git. It repeats the [utility](meter.md) and [fleet](next-supply.md) calculations from aggregates, tests both construction models on synthetic histories and verifies the [forecast lock](construction-lock.json). For the national estimate from source, run `just verify-construction-data .local`. In addition to the locked environment, this offline recipe needs Pillow 13.0.0 in the uv cache. The optional command `uv run --locked --with pillow==13.0.0 python -c "import PIL"` prepares it.
+
+The 27 archived files total 103,854,570 bytes under `.local/datacenters/raw/`. The [five additions](construction-files.json) are three construction charts, a data dictionary and a duration paper. The other inputs are the [Cleanview Q3 article](outlook-files.json), [nine utility reports](utility-files.json), the nine November inventories for 2018–26 from the [past](past-files.json), [grid](grid-files.json) and [calendar](calendar-files.json) manifests, and three [EIA files](supply-files.json) named `capA.html`, `capB.html` and `us_gen.csv`. Replay checks the bytes before reading the sources. [Timing and coverage notes](sources.md#construction-and-operating-dates) explain where judgment enters.
+
 ## Proven statements
 
 Run `just verify-proofs` using the [pinned Lean setup](../../proofs/). [DataCenters.lean](../../proofs/Studies/DataCenters.lean) applies [Buffer.lean](../../proofs/ResearchLab/Economics/Buffer.lean). With one-hour steps, 1 GW constant demand, lossless storage and unlimited charging power, `hourly_storage_iff` characterizes a repeating feasible GWh inventory at annual parity. [Enumeration](test_hours.py) and [hourly data](hourly-results.json) connect the formula to numbers. In a closed cohort of 100 shipped GPUs with 60 active and 90 slots, `possible_installations` allows 60–90 installed. [Tests](test_buildout.py) enumerate the example. `november_peak_bound` limits simultaneous power and total energy from a sum of individual site peaks. The [Texas example](texas.md#what-the-measured-peaks-bound) explains time units and measurement assumptions. The proofs rely on those assumptions.
 
 [Cohorts.lean](../../proofs/ResearchLab/Economics/Cohorts.lean) defines annual additions and a common profile of use by age. `cohort_change` separates new load and changes in earlier cohorts. `constant_entry_change` gives the exact annual difference for fixed additions, even with declining use. `cohort_growth_floor` supplies a lower bound if the profile starts nonnegative and never declines. In [DataCenters.lean](../../proofs/Studies/DataCenters.lean), `Studies.DataCenters.annual_build_floor` specializes the result to at least 30 GW added annually and at least 7,008 GWh per GW for the oldest cohort. Under those assumptions the annual change from these cohorts is at least 210,240 GWh. [Tests](test_build_pace.py) check the conversion, 81 short profiles and 240 combinations of additions and monotone profiles. The theorem cannot tell us which ramp will occur.
+
+[Mixtures.lean](../../proofs/ResearchLab/Economics/Mixtures.lean) proves `mixture_bound` for nonnegative weights summing to one. [Construction.lean](../../proofs/Studies/Construction.lean) applies it in `Studies.Construction.operating_ceiling`. Assume the same mix of delays for every month and a 58 GW backlog. If each delay satisfies $72B+100Y \le 6925$ for backlog and annual openings in GW, the mixture yields at most 27.49 GW of openings. [Construction replay](construction.py) checks all 43 inequalities on the archived series. [Tests](test_construction.py) check the certificate, mass balance and the way monthly electricity use adds up. This does not constrain changing completion rates.
 
 ## Next observations
 

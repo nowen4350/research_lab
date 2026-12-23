@@ -2160,5 +2160,28 @@
         "body": "Predictions fixed for the original gas schedule and the July 2027 peak at a single cooperative. The two checks cannot confirm national data center commissioning."
       }
     ]
+  },
+  {
+    "id": "capacity.openings",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Do national construction starts and unfinished GW predict operating data centers in 2027?",
+    "reason": "A stable timing model gives 23.46 GW. It cannot fit both stock readings exactly. A change in completion rates could put 30 GW within reach.",
+    "next_step": "Look for dated building transitions and revisions. Compare with the fixed national prediction when a complete 2027 series appears. Score the separate generation and utility checks on their own measures.",
+    "test": "Compare absolute error against 30 GW on gross US whole-facility openings. Require comparable operating status, unique buildings and a complete year. Keep the result unknown if coverage or definitions prevent the comparison.",
+    "needs": [],
+    "related": [
+      "capacity.ramps",
+      "capacity.datacenters"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/data-centers/construction-protocol.md",
+        "body": "Forecasts frozen before 2027. Construction status, annual generation and one utility peak answer separate questions."
+      }
+    ]
   }
 ]

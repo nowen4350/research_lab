@@ -62,14 +62,14 @@ Observed changes are total US net generation scaled to 365 days. "Later fleet" r
 
 ## Replay
 
-Rescore the saved annual aggregates from Git, then run the tests:
+Rescore the saved annual aggregates from Git, then run the tests.
 
 ```sh
 uv run --locked --offline python research/data-centers/next_supply.py
 UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/data-centers/test_next_supply.py
 ```
 
-Rebuild from nine November inventories, the two capacity-factor tables and the national generation series. It takes about 35 seconds and uses four processes:
+Rebuild from nine November inventories, the two capacity-factor tables and the national generation series. It takes about 35 seconds and uses four processes.
 
 ```sh
 uv run --locked --offline python research/data-centers/next_supply.py .local

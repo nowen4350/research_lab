@@ -2,6 +2,8 @@
 
 **Opening that much capacity looks possible. Running it all immediately looks implausible.** The strongest evidence for the construction target is the number of buildings already underway. The hardest part of repeating it is serving growing demand from several years of openings at once, in places where power delivery is already tight. The public evidence does not give a reliable national probability of success.
 
+Our [construction model](construction.md) now estimates 23.5 GW of newly operating facilities. The 30 GW used below is a stress test. See also the [independent generation calculation](next-supply.md).
+
 US evidence available December 22, 2026. Each row below asks a different question.
 
 | Claim | What would count | Assessment |

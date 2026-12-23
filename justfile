@@ -317,6 +317,19 @@ verify-capacity-2027-data root=".local":
 verify-capacity-2027-papers root:
     uv run --locked --offline python research/data-centers/paper_check.py {{quote(root)}} --turbines
 
+# Check the national model, utility comparison, fleet estimates and frozen predictions.
+verify-construction:
+    uv run --locked --offline python research/data-centers/meter.py
+    uv run --locked --offline python research/data-centers/next_supply.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/data-centers/test_construction.py research/data-centers/test_meter.py research/data-centers/test_next_supply.py
+
+# National chart extraction needs Pillow only for these pinned images.
+verify-construction-data root=".local":
+    uv run --locked --offline python research/data-centers/utility_track.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/meter.py
+    uv run --locked --offline python research/data-centers/next_supply.py {{quote(root)}}
+    uv run --locked --offline --with pillow==13.0.0 python research/data-centers/construction.py {{quote(root)}}
+
 # The public stress test uses only the committed scenarios. The inventory replay is offline.
 verify-robot-scenarios:
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py
