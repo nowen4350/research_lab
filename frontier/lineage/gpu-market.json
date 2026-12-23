@@ -63,6 +63,15 @@
   ],
   "links": [
     {
+      "source": "research/data-centers/README.md",
+      "relation": "uses",
+      "targets": [
+        "releases/gpu-market-v1.json"
+      ],
+      "locator": "research/data-centers/README.md#gpu-market-replay",
+      "reason": "The complete offline replay uses all 83 inputs. The individual observations below use separate archives for equipment, colocation and each price benchmark."
+    },
+    {
       "source": "research/data-centers/gpu-market.md",
       "relation": "uses",
       "targets": [

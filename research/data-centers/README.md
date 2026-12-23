@@ -83,6 +83,8 @@ Run `just verify-equipment-papers "$MARKDOWN_ROOT"` against the [arXiv collectio
 
 ## GPU market replay
 
+The [December 23 release](../../releases/gpu-market-v1.json) pins the code and input digests. Run `just replay gpu-market-v1 gpu-market` for the original tests and `just replay gpu-market-v1 gpu-market-data` for the three tables using the saved files.
+
 Start with `just verify-gpu-market` from Git and the locked Python environment. The [tests](test_gpu_market.py) reconcile [broker counts](gpu-market-results.json), [benchmark comparisons](rental-comparison.json), [price changes](rental-results.json) and the illustrative receipts ceiling. The [market note](gpu-market.md) describes sources and exclusions.
 
 For the raw replay, `just verify-gpu-market-data .local` checks 83 files totaling 5,395,118 bytes under `.local/datacenters/raw/`. The [listing reader](gpu_market.py) uses the [32 hardware inputs](gpu-offer-files.json) and [37 colocation inputs](colo-offer-files.json). The [price reader](rental_prices.py) uses [eight Ornn inputs](rental-files.json) and [six Silicon Data inputs](silicon-files.json). The pages were captured separately on December 23, 2026. The readers check the saved bytes, category cursors, post IDs, public status and condition fields, settlement calendars and window arithmetic. Live URLs change. A later snapshot needs its own lock.

@@ -4,6 +4,10 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay gpu-market-v1 gpu-market` | [GPU offers and price comparisons](gpu-market-v1.json) from Git. Ten tests of counts, dates, price changes and feasible sales. |
+| `just replay gpu-market-v1 gpu-market-data` | Rebuild [three result tables](../research/data-centers/#gpu-market-replay) from 83 saved inputs. |
+| `just replay gpu-market-v1 knowledge` | Rebuild the evidence graph and test how revisions affect its conclusions. Git and cached Python packages. |
+| `just replay gpu-market-v1 cached-proofs proofs/.lake/packages` | Check the B300 receipts ceiling and the full [Lean library](../proofs/) with the pinned toolchain and package cache. |
 | `just replay knowledge-v1 knowledge` | [Corrected evidence links](knowledge-v1.json) with Git and cached development packages. [Review the change](../frontier/knowledge.md#correct-a-source-or-retire-an-assumption) from the first graph in capital-v1. |
 | `just replay capital-v1 knowledge` | [Rebuild the dependency graph](capital-v1.json) and check changes to evidence, claims and proofs. Git and cached development packages. |
 | `just replay capital-v1 capital` | [Cheaper software](../research/productive-capacity/), validation, price and expansion examples, and the trade fixtures. Git and cached development packages. |
