@@ -1,0 +1,304 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:gpu-posts",
+      "status": "observed",
+      "title": "Of 94 GPU posts, 48 showed Sold. Six of the remaining 46 had a Used field and 22 lacked a condition field.",
+      "test": "Check the four category pages and join each public detail by URL and post ID. Review missing conditions and possible reposts."
+    },
+    {
+      "id": "evidence:colo-offers",
+      "status": "observed",
+      "title": "Twelve offers stated a numeric rack density. The maximum of 35 kW fell short of one request for 140 kW per rack.",
+      "test": "Check the archived request, density fields, dates and cooling specifications. Obtain the unreported specifications before inferring scarcity."
+    },
+    {
+      "id": "assumption:distinct-lots",
+      "status": "scenario",
+      "title": "Treat the three canceled orders as disjoint lots at face value.",
+      "test": "Trace title and serial numbers, proof of possession and order records. A relisted subset violates this assumption."
+    },
+    {
+      "id": "claim:canceled-lots",
+      "status": "conditional",
+      "title": "The three canceled titles imply 4,760 GPU positions if each lot exists as advertised and none overlap.",
+      "test": "Recheck systems per lot and GPUs per system. A different quantity or overlapping inventory changes the total."
+    },
+    {
+      "id": "evidence:ocpi",
+      "status": "observed",
+      "title": "The six daily Ornn price series have lower means and medians in the last 30 days than the prior 30.",
+      "test": "Check all 540 settlements for the model, price unit and date. Compare the first and last blocks and vary window width."
+    },
+    {
+      "id": "evidence:silicon-rents",
+      "status": "observed",
+      "title": "Five Silicon Data neo-cloud tables cover the same four complete weeks as the Ornn comparison.",
+      "test": "Read the dated rows, verify coverage and the selected segments and remove the two unpaired endpoints."
+    },
+    {
+      "id": "claim:rental-direction",
+      "status": "observed",
+      "title": "The two benchmarks show opposite changes for all five matched families over adjacent 14-day periods.",
+      "test": "Rebuild the four weekly sums per family per source and repeat with the final two weeks. Check product mix and contract class before interpreting differences."
+    },
+    {
+      "id": "assumption:spot-pricing",
+      "status": "scenario",
+      "title": "Bill all sales each day at the B300 index. The prior fleet sells 90 GPU-hours per day and both windows allow up to 100 per day.",
+      "test": "Use fleet invoices, contract mix, outages and capacity records to test this hypothetical. Caps or realizable prices can differ by day."
+    },
+    {
+      "id": "model:spot-receipts",
+      "status": "scenario",
+      "title": "The best possible gross receipts at a fixed daily hours limit equal that limit times the sum of nonnegative daily prices.",
+      "test": "Enumerate feasible short schedules, including ties and zero prices, and verify equality with full sales."
+    },
+    {
+      "id": "claim:spot-ceiling",
+      "status": "conditional",
+      "title": "At the two B300 price sums, even 100 hours sold per day falls $46.70 short of the prior 90-hour daily scenario.",
+      "test": "Recompute both integer cent totals and apply the Lean theorem. A different index, billing rule or daily cap may reverse the inequality."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:gpu-posts",
+        "evidence:colo-offers"
+      ],
+      "locator": "research/data-centers/gpu-market.md#a-site-can-have-enough-megawatts-and-still-miss-the-job",
+      "reason": "Compare the same broker’s hardware and facility posts. The buyer requested compatible IT power by an explicit date."
+    },
+    {
+      "source": "evidence:gpu-posts",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/gpu-offer-files.json",
+        "research/data-centers/gpu_market.py",
+        "research/data-centers/ledger.py",
+        "research/data-centers/gpu-market-results.json",
+        "research/data-centers/test_gpu_market.py"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-was-actually-for-sale",
+      "reason": "The unfiltered page, four category pages and 25 public detail pages distinguish titles from condition fields. The homepage limits interpretation of offers."
+    },
+    {
+      "source": "evidence:colo-offers",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/colo-offer-files.json",
+        "research/data-centers/gpu_market.py",
+        "research/data-centers/ledger.py",
+        "research/data-centers/gpu-market-results.json",
+        "research/data-centers/test_gpu_market.py"
+      ],
+      "locator": "research/data-centers/gpu-market.md#a-site-can-have-enough-megawatts-and-still-miss-the-job",
+      "reason": "Check the two pages, 34 public details and one buyer specification. The Northeast example uses the individual phase dates in the notes."
+    },
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "reports",
+      "targets": [
+        "claim:canceled-lots"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-was-actually-for-sale",
+      "reason": "Summing the units in titles requires an extra assumption beyond counting advertisements."
+    },
+    {
+      "source": "claim:canceled-lots",
+      "relation": "uses",
+      "targets": [
+        "evidence:gpu-posts",
+        "research/data-centers/gpu-offer-files.json#/mart-nvl72.html"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-was-actually-for-sale",
+      "reason": "The two B300 offers specify eight GPUs per server. The NVIDIA configuration gives 72 per GB300 NVL72 rack."
+    },
+    {
+      "source": "claim:canceled-lots",
+      "relation": "assumes",
+      "targets": [
+        "assumption:distinct-lots"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-was-actually-for-sale",
+      "reason": "Separate IDs do not verify distinct inventory."
+    },
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "context",
+      "targets": [
+        "https://news.ycombinator.com/item?id=51027798",
+        "https://news.ycombinator.com/item?id=51027799",
+        "https://www.youtube.com/watch?v=1VSE7szTivg"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-was-actually-for-sale",
+      "reason": "The thread raised the question. The interview description attributes the warehouse estimate to Sixth Street. We excluded it from arithmetic."
+    },
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "reports",
+      "targets": [
+        "claim:rental-direction"
+      ],
+      "locator": "research/data-centers/gpu-market.md#do-rental-prices-agree",
+      "reason": "Compare weekly and fortnightly means for the same five family labels."
+    },
+    {
+      "source": "claim:rental-direction",
+      "relation": "uses",
+      "targets": [
+        "evidence:ocpi",
+        "evidence:silicon-rents",
+        "research/data-centers/rental-comparison.json",
+        "research/data-centers/rental_prices.py",
+        "research/data-centers/test_gpu_market.py"
+      ],
+      "locator": "research/data-centers/gpu-market.md#do-rental-prices-agree",
+      "reason": "Both panels contribute daily prices for November 25 through December 22. The calculation compares changes within each panel."
+    },
+    {
+      "source": "evidence:ocpi",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/rental-files.json",
+        "research/data-centers/rental_prices.py",
+        "research/data-centers/rental-results.json",
+        "research/data-centers/ledger.py"
+      ],
+      "locator": "research/data-centers/gpu-market.md#do-rental-prices-agree",
+      "reason": "Check the public data description, methodology and all six histories for the daily comparisons through December 22."
+    },
+    {
+      "source": "evidence:silicon-rents",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/silicon-files.json",
+        "research/data-centers/rental_prices.py",
+        "research/data-centers/ledger.py"
+      ],
+      "locator": "research/data-centers/gpu-market.md#do-rental-prices-agree",
+      "reason": "Use the five visible benchmark tables and the standardization procedure. Do not use summary badges for period returns."
+    },
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "context",
+      "targets": [
+        "arxiv:2612.00970",
+        "arxiv:2611.17796"
+      ],
+      "locator": "research/data-centers/gpu-market.md#evidence-and-replay",
+      "reason": "The abstracts motivate testing benchmark sensitivity and date coverage. Neither article supplies prices."
+    },
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "reports",
+      "targets": [
+        "claim:spot-ceiling"
+      ],
+      "locator": "research/data-centers/gpu-market.md#how-much-extra-work-would-offset-a-lower-price",
+      "reason": "Evaluate a conditional gross receipts target without forecasting paid hours."
+    },
+    {
+      "source": "claim:spot-ceiling",
+      "relation": "uses",
+      "targets": [
+        "model:spot-receipts",
+        "proofs/CheckRentals.lean",
+        "research/data-centers/rental-files.json#/ocpi-b300.json",
+        "research/data-centers/rental_prices.py",
+        "research/data-centers/ledger.py",
+        "field:research/data-centers/rental-results.json#/markets/B300/sum_daily_cents/1",
+        "field:research/data-centers/rental-results.json#/markets/B300/sum_daily_cents/2"
+      ],
+      "locator": "research/data-centers/gpu-market.md#how-much-extra-work-would-offset-a-lower-price",
+      "reason": "Check the price sums in cents for the two 30-day periods. Only the B300 series is needed for this numerical application."
+    },
+    {
+      "source": "claim:spot-ceiling",
+      "relation": "assumes",
+      "targets": [
+        "assumption:spot-pricing"
+      ],
+      "locator": "research/data-centers/gpu-market.md#how-much-extra-work-would-offset-a-lower-price",
+      "reason": "The hypothetical fleet takes the daily index and can sell up to its full cap at that price."
+    },
+    {
+      "source": "model:spot-receipts",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DataCenters.spot_revenue_iff"
+      ],
+      "locator": "research/data-centers/gpu-market.md#how-much-extra-work-would-offset-a-lower-price",
+      "reason": "The daily prices and the hours limit are nonnegative. Multiplication gives an attainable upper bound when all hours can sell."
+    },
+    {
+      "source": "model:spot-receipts",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/test_gpu_market.py"
+      ],
+      "locator": "research/data-centers/gpu-market.md#how-much-extra-work-would-offset-a-lower-price",
+      "reason": "Enumerate synthetic schedules and compare the published cap and dollar arithmetic."
+    },
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction.md",
+        "research/data-centers/power-gate.md",
+        "research/data-centers/projects.md",
+        "research/data-centers/gpu-power.md",
+        "field:research/data-centers/construction-results.json#/increment_twh_by_opening_year/12m_80%/total",
+        "field:research/data-centers/construction-results.json#/increment_twh_by_opening_year/12m_50%/total",
+        "field:research/data-centers/power-gate.json#/balance/earlier_openings_twh"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-changes-in-the-2027-outlook",
+      "reason": "Keep the original facility, load and dispatch definitions. Test how the existing ramp alternatives change annual energy. The Georgia acceptance report is a separate cohort."
+    },
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "uses",
+      "targets": [
+        "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+        "field:research/data-centers/equipment-evidence.json#/core_scientific/leased_mw",
+        "field:research/data-centers/equipment-evidence.json#/core_scientific/billable_mw"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-changes-in-the-2027-outlook",
+      "reason": "The September 30 filing distinguishes contracted capacity and billed MW in the colocation discussion."
+    },
+    {
+      "source": "research/data-centers/README.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:gpu-posts",
+        "claim:rental-direction",
+        "claim:spot-ceiling"
+      ],
+      "locator": "research/data-centers/README.md#gpu-market-replay",
+      "reason": "The overview summarizes the condition count and paired trends and links the price scenario to its numerical check."
+    },
+    {
+      "source": "q:capacity.rentals",
+      "relation": "uses",
+      "targets": [
+        "claim:rental-direction",
+        "evidence:colo-offers"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-would-change-our-view",
+      "reason": "The conflicting series and incomplete specifications motivate a matched observation of paid quantities and installed capacity."
+    },
+    {
+      "source": "research/data-centers/gpu-market.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.commissioning",
+        "q:capacity.delivery"
+      ],
+      "locator": "research/data-centers/gpu-market.md#what-would-change-our-view",
+      "reason": "The observations do not resolve the separate studies of acceptance timing and regional hourly delivery."
+    }
+  ]
+}

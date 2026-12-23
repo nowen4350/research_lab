@@ -4,6 +4,7 @@ import Studies.Production
 import Studies.Robotics
 import Studies.RobotParts
 import Studies.DataCenters
+import Studies.GpuRentals
 import Studies.Construction
 import Studies.Meter
 import Studies.Software

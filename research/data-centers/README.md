@@ -1,10 +1,12 @@
 # From announced megawatts to working GPUs
 
-**[Our estimate for 2027](construction.md) is 23.5 GW of US data centers newly operating.** If the slowdown implied by two construction snapshots persists, a second model gives 21.8 GW. A recovery gives 28.9 GW. These are ratings for whole buildings. A [30 GW stress test](targets.md) asks what it takes to sustain that pace.
+**[Our estimate for 2027](construction.md) is 23.5 GW of newly operating US data center buildings, measured at full facility ratings.** This tells us little about spare power at peak hours or paid compute. If the slowdown implied by two construction snapshots persists, a second model gives 21.8 GW. A recovery gives 28.9 GW. A [30 GW stress test](targets.md) asks what it takes to sustain that pace.
 
 The largest near-term electricity increase may come from buildings already open. In a one-year ramp to 80% draw, the model adds 104 TWh of demand in 2027, of which 80 TWh comes from earlier openings. [US generator records](next-supply.md) imply 87 TWh more delivered for all customers after a timing adjustment and 110 TWh without it. The generation errors are too large to infer a shortage.
 
-Research as of December 22, 2026. We use US generation data, worldwide company disclosures and an Irish metered series. Data center totals include conventional computing unless a source explicitly isolates AI.
+The [December 23 market check](gpu-market.md) finds six public used offers among 46 GPU posts without a Sold badge, with condition missing for 22. Two rental benchmarks disagree on the direction of the two-week change for five GPU families. Paid hours remain unknown.
+
+The baseline through December 22, 2026 uses US generation data, worldwide company disclosures and an Irish metered series. Data center totals include conventional computing unless a source explicitly isolates AI.
 
 | Question | What we found |
 |---|---|
@@ -79,7 +81,15 @@ Run `just verify-equipment-data .local` to rebuild [quarterly mix and schedules]
 
 Run `just verify-equipment-papers "$MARKDOWN_ROOT"` against the [arXiv collection](sources.md#literature-first) to check retrieval and the selected full text. All three recipes run offline.
 
+## GPU market replay
+
+Start with `just verify-gpu-market` from Git and the locked Python environment. The [tests](test_gpu_market.py) reconcile [broker counts](gpu-market-results.json), [benchmark comparisons](rental-comparison.json), [price changes](rental-results.json) and the illustrative receipts ceiling. The [market note](gpu-market.md) describes sources and exclusions.
+
+For the raw replay, `just verify-gpu-market-data .local` checks 83 files totaling 5,395,118 bytes under `.local/datacenters/raw/`. The [listing reader](gpu_market.py) uses the [32 hardware inputs](gpu-offer-files.json) and [37 colocation inputs](colo-offer-files.json). The [price reader](rental_prices.py) uses [eight Ornn inputs](rental-files.json) and [six Silicon Data inputs](silicon-files.json). The pages were captured separately on December 23, 2026. The readers check the saved bytes, category cursors, post IDs, public status and condition fields, settlement calendars and window arithmetic. Live URLs change. A later snapshot needs its own lock.
+
 ## Proven statements
+
+[`Studies.DataCenters.spot_revenue_iff`](../../proofs/Studies/GpuRentals.lean) bounds gross receipts in cents given nonnegative daily prices per GPU-hour and a fixed nonnegative daily hours limit. The upper bound is attainable if all hours can sell at those prices. [The application](gpu-market.md#how-much-extra-work-would-offset-a-lower-price) uses an illustrative fleet. `just verify-proofs` checks the [B300 example](../../proofs/CheckRentals.lean) against the published sums.
 
 Run `just verify-proofs` using the [pinned Lean setup](../../proofs/). [DataCenters.lean](../../proofs/Studies/DataCenters.lean) applies [Buffer.lean](../../proofs/ResearchLab/Economics/Buffer.lean). With one-hour steps, 1 GW constant demand, lossless storage and unlimited charging power, `hourly_storage_iff` characterizes a repeating feasible GWh inventory at annual parity. [Enumeration](test_hours.py) and [hourly data](hourly-results.json) connect the formula to numbers. In a closed cohort of 100 shipped GPUs with 60 active and 90 slots, `possible_installations` allows 60–90 installed. [Tests](test_buildout.py) enumerate the example. `november_peak_bound` limits simultaneous power and total energy from a sum of individual site peaks. The [Texas example](texas.md#what-the-measured-peaks-bound) explains time units and measurement assumptions. The proofs rely on those assumptions.
 

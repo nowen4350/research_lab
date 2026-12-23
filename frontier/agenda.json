@@ -2465,5 +2465,25 @@
         "body": "A project can be chosen on the original terms as well as after the software discount."
       }
     ]
+  },
+  {
+    "id": "capacity.rentals",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "When GPU rental prices fall, do ready fleets lose paid hours or does new capacity enter service?",
+    "reason": "Two benchmarks moved in opposite directions for five families on the same dates. Neither counts hours sold. Some advertised buildings miss rack requirements or service dates.",
+    "next_step": "Find a provider reporting paid and available GPU-hours by region, GPU family and contract class. Separate previously accepted machines from new arrivals and track exits, delays and repricing.",
+    "test": "Before scoring later months, freeze the fleet and price measure. Check changes in paid hours and renewal prices in the ready cohort, changes in total sales including entrants and time from receipt to acceptance. Keep unmatched machines and unknown outcomes visible.",
+    "needs": [],
+    "related": ["capacity.commissioning", "capacity.delivery"],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/data-centers/gpu-market.md",
+        "body": "The broker snapshot and 28 matched pricing days motivate a check using quantities and compatible capacity."
+      }
+    ]
   }
 ]

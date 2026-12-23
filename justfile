@@ -202,6 +202,7 @@ verify-breadth root=".local/collections":
 verify-proofs:
     cd proofs/vendor && sha256sum --check SHA256SUMS
     cd proofs && lake build && lake env lean Audit.lean && lake env lean CheckPeak.lean
+    cd proofs && lake env lean CheckRentals.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -400,6 +401,16 @@ verify-equipment-data root=".local":
 
 verify-equipment-papers root:
     uv run --locked --offline python research/data-centers/paper_check.py {{quote(root)}} --equipment
+
+# Check the broker counts, benchmark comparisons and revenue ceiling from Git.
+verify-gpu-market:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/data-centers/test_gpu_market.py
+
+# Rebuild the aggregates from archived public pages and daily settlements.
+verify-gpu-market-data root=".local":
+    uv run --locked --offline python research/data-centers/gpu_market.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/rental_prices.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/rental_prices.py {{quote(root)}} --matched
 
 verify-producers:
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/domestic-output/test_producers.py

@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (43)
+## Ready to investigate (44)
 
 <a id="search-review"></a>
 
@@ -374,6 +374,18 @@ Match accepted site phases to dated monthly MWh and coincident peaks. Retain pha
 **Test**  Compare NOVEC with continuing the last increase. Compare gas commissioning by stage with a pooled rate and the unadjusted schedule on absolute error. Keep both outcomes separate from a US count of data center openings.
 
 `capacity.ramps` · collect · about 60 min for the next step · [research/data-centers/targets-protocol.md](../research/data-centers/targets-protocol.md)
+
+<a id="capacity-rentals"></a>
+
+### When GPU rental prices fall, do ready fleets lose paid hours or does new capacity enter service?
+
+Two benchmarks moved in opposite directions for five families on the same dates. Neither counts hours sold. Some advertised buildings miss rack requirements or service dates.
+
+Find a provider reporting paid and available GPU-hours by region, GPU family and contract class. Separate previously accepted machines from new arrivals and track exits, delays and repricing.
+
+**Test**  Before scoring later months, freeze the fleet and price measure. Check changes in paid hours and renewal prices in the ready cohort, changes in total sales including entrants and time from receipt to acceptance. Keep unmatched machines and unknown outcomes visible.
+
+`capacity.rentals` · collect · about 60 min for the next step · [research/data-centers/gpu-market.md](../research/data-centers/gpu-market.md)
 
 <a id="capacity-robots"></a>
 
