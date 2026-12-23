@@ -369,7 +369,7 @@ Top patent subclass recovered 121 of 360 unfamiliar lists against 96 with air al
 
 Grid emissions and electricity can constrain the same quantity twice.
 
-Lean verifies the projection criterion. The observation graph changes its first choice with a second measurement, but gains only 2/675 over starting with domestic use. Test robustness to price and meter error before independent output validation. Exclude USGS apparent consumption because it includes production. [Continue here](../research/observability/graph.md)
+In the synthetic two-check graph the grid meter loses its advantage at one unit of error in one reading out of 137 or a 2.96% price premium. Calibrate costs and errors for the meter, domestic use and inventory against independent output. Exclude USGS apparent consumption because it includes production. [Continue here](../research/observability/graph.md)
 
 **Test**  Check mass conservation, interval coverage and procurement regret at equal cost. Prove in Lean when a redundant observation leaves the feasible projection unchanged.
 

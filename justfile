@@ -274,6 +274,9 @@ verify-observation-graph:
     set -euo pipefail
     uv run --locked --offline python research/observability/observe.py examples | diff - research/observability/decisions.json
 
+verify-observation-costs:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/observability/test_observation_costs.py
+
 # Recompute energy and equipment scenarios from the public aggregates and test the graph.
 verify-datacenter-model:
     uv run --locked --offline python research/data-centers/supply.py
