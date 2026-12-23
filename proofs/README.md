@@ -7,11 +7,23 @@ Use this Lake project for results that several studies could apply. It pins [Lea
 With [Elan](https://lean-lang.org/install/) installed, run from the repository root. Initial setup needs network access. Fetch the [compiled cache](https://github.com/leanprover-community/mathlib4/blob/v4.33.1/Cache/README.md) for the imports and their dependencies.
 
 ```sh
-(cd proofs && lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Max Mathlib.Data.Real.Basic Mathlib.Logic.Function.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Tactic.NormNum)
+(cd proofs && lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Max Mathlib.Data.Real.Basic Mathlib.Logic.Function.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Tactic.NormNum Mathlib.Tactic.Linarith Mathlib.Tactic.Ring)
 just verify-proofs
 ```
 
 For a warm checkout run only `just verify-proofs`. It builds [ResearchLab](ResearchLab.lean) and [Studies](Studies.lean) and runs the [axiom checks](Audit.lean). The separate Python QA suite does not install Lean. Keep .lake local. Change the toolchain, dependency revision and manifest together on a deliberate upgrade.
+
+## Trace and revise a proof
+
+For a worked example follow [the Texas report](../research/data-centers/texas.md#what-the-measured-peaks-bound) through [the graph](../frontier/lineage/peaks.json). Run `just verify-operators .local` for the nine archived sources. During `just verify-proofs`, [CheckPeak.lean](CheckPeak.lean) reads the published integer MW, hours and MWh and checks that `Studies.DataCenters.november_peak_bound` actually yields those bounds. Its input is the public aggregate. Verifying what the meters cover remains a separate task.
+
+[Expansion](ResearchLab/Economics/Expansion.lean) derives the funding ceiling directly from the bill and solves for an optional project's price. [The two sites](Studies/Expansion.lean) show why an advantage in final output need not imply a larger response to a price drop. See [the assumptions and numerical checks](../research/productive-capacity/expansion.md).
+
+The [proof index](../frontier/knowledge-index.md#proofs) pairs each theorem with its source line, direct lab lemmas and downstream reading. For example, `just knowledge impact lean:ResearchLab.Flow.deadline_iff` follows the calendar result into [production](../research/productive-capacity/capital.md). [Trade](../research/export-entry/breadth.md) tests whether the necessary physical inputs can be recovered from export data. [Income](../research/productive-capacity/income.md) separates who benefits from how prices are set.
+
+After changing Lean run `just proof-links`, inspect the diff of [declarations.json](declarations.json) and run `just verify-proofs`. [Trace.lean](Trace.lean) reads the elaborated types and bodies. The [driver](dependencies.py) compiles standalone studies in a temporary directory, follows generated helpers and records the next named lab declarations and vendored constants. Use one declaration header per line with the name on that line. The inventory keeps anonymous examples separate. External libraries have version pins, without a separate record for every Mathlib lemma.
+
+Link each result from its companion paper in [the graph](../frontier/knowledge.md). Add measured inputs and interpretation to the **application**. The proof can remain valid when a proposed application fails.
 
 ## Where a proof belongs
 
@@ -61,6 +73,8 @@ Inside this project use `import ResearchLab.Information`. Search by type with [L
 3. **Empirical premise.** Link the data release, calibration and sensitivity check. A theorem can establish what follows from a demand curve without establishing that the curve fits.
 
 ## Incentives across teams
+
+[When a quality check pays](../research/productive-capacity/validation.md) connects the results below to the [binary rule](ResearchLab/Information/Binary.lean) and [a worked example](Studies/Validation.lean) with a range of rework rates.
 
 [Incentives.lean](ResearchLab/Incentives.lean) imports both economics libraries together with our information module. It checks three statements.
 

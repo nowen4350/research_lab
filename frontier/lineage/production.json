@@ -1,0 +1,447 @@
+{
+  "nodes": [
+    {
+      "id": "model:installations",
+      "status": "scenario",
+      "title": "Dated jobs pass from discovery through shared review to installation.",
+      "test": "Compare each intermediate backlog against daily handoffs. Allow unused slots and blocked downstream work."
+    },
+    {
+      "id": "assumption:instant-code",
+      "status": "scenario",
+      "title": "Free coding also releases the completed work immediately.",
+      "test": "Separate speed from price by changing each while holding the other fixed, as in the two-plant study."
+    },
+    {
+      "id": "model:returns",
+      "status": "scenario",
+      "title": "Serial delivery attempts with a queue, transit, feedback and inspection.",
+      "test": "Compare delay distributions by rejection history and by physical versus digital return."
+    },
+    {
+      "id": "assumption:repeat-attempt",
+      "status": "scenario",
+      "title": "Every rejection restarts an independent attempt with the same rejection probability.",
+      "test": "Estimate repeat failure and queue times separately for the first and subsequent attempts."
+    },
+    {
+      "id": "model:elasticity",
+      "status": "scenario",
+      "title": "Spending on completed orders under a price change and a review limit.",
+      "test": "Replay the 48 variants. Examine repeat customers with fixed acceptance quality and separate charges."
+    },
+    {
+      "id": "assumption:pass-through",
+      "status": "scenario",
+      "title": "All savings reach buyers in the first comparison and demand elasticity is two.",
+      "test": "Measure quotes, cancellations, order volume and units of review separately. The theorem does not estimate these parameters."
+    },
+    {
+      "id": "model:copper",
+      "status": "scenario",
+      "title": "Weekly whole-unit builds with a shared copper stock and a late batch.",
+      "test": "Vary the delay, opening inventory and number of substitutes. Reconcile every kilogram."
+    },
+    {
+      "id": "assumption:cc-copper",
+      "status": "empirical",
+      "title": "The historical design's 115 kg of copper applies to each CC′ build in the exercise.",
+      "test": "Check the exact revision of the manufacturer's bill before applying it to a current product."
+    },
+    {
+      "id": "assumption:qualified",
+      "status": "scenario",
+      "title": "The alternative transformer design is already qualified for the selected early orders.",
+      "test": "Verify promised performance, eligibility dates, redesign time and delivery contracts."
+    },
+    {
+      "id": "model:pooling",
+      "status": "scenario",
+      "title": "Expected squared error of a fixed weighted average and a raw group rate.",
+      "test": "Test a family prior estimated without the target group. Estimate dependence and evaluate later outcomes separately."
+    },
+    {
+      "id": "assumption:pooling-risk",
+      "status": "hypothesis",
+      "title": "The raw group rate is unbiased, prior and weight fixed, and the future draw independent with the same event probability.",
+      "test": "Test drift, reuse of the group in the prior, and common recipient or time shocks."
+    },
+    {
+      "id": "model:screening",
+      "status": "scenario",
+      "title": "Allocate a fixed number of screens and full reviews between two replenishing streams.",
+      "test": "Change one confirmation and the slot count, then compare first choices and reported expected values."
+    },
+    {
+      "id": "assumption:historic-rates",
+      "status": "empirical",
+      "title": "The illustrative streams use the published referral and confirmation fractions for future draws.",
+      "test": "Check source counts, subsequent selection and time dependence before any transfer."
+    },
+    {
+      "id": "assumption:replenishing",
+      "status": "scenario",
+      "title": "Each screen draws independently and a referral uses a full review immediately.",
+      "test": "Replace replenishment with finite lists and log the real arrival and review order."
+    },
+    {
+      "id": "model:sequential",
+      "status": "scenario",
+      "title": "A finite choice of observations and stop actions under stated loss and cost.",
+      "test": "Check posterior normalization, available actions, and total utility against exhaustive short plans."
+    },
+    {
+      "id": "model:industrial",
+      "status": "scenario",
+      "title": "A finite balance model orders measurements by the reduction in expected absolute error.",
+      "test": "Compare the one- and two-observation menus under alternative state weights and measurement errors."
+    },
+    {
+      "id": "assumption:state-weights",
+      "status": "scenario",
+      "title": "Each industrial state consistent with the stated trade evidence has equal initial weight.",
+      "test": "Replace the weights by a documented distribution and check the optimum at each budget."
+    },
+    {
+      "id": "evidence:transformer-designs",
+      "status": "observed",
+      "title": "Three historical transformer examples give design-specific copper requirements.",
+      "test": "Compare the design names, rated capacity, kilograms and loss terms in tables 1 and 2."
+    },
+    {
+      "id": "evidence:screen-counts",
+      "status": "observed",
+      "title": "Discrepancies screened, referrals and local confirmations in two published streams.",
+      "test": "Check the nested denominators in the source and the Stream constants in capacity.py."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/worlds.md",
+      "relation": "uses",
+      "targets": [
+        "model:installations"
+      ],
+      "locator": "research/productive-capacity/worlds.md#team--organization--installation",
+      "reason": "Daily flow is conserved across the two teams and review desk. Kits can constrain the final installation."
+    },
+    {
+      "source": "model:installations",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/worlds.py",
+        "lean:Worlds.balance",
+        "lean:Worlds.connect",
+        "lean:Worlds.saturated"
+      ],
+      "locator": "research/productive-capacity/worlds.md#team--organization--installation",
+      "reason": "Daily flow is conserved across the two teams and review desk. Kits can constrain the final installation."
+    },
+    {
+      "source": "model:installations",
+      "relation": "assumes",
+      "targets": [
+        "assumption:instant-code"
+      ],
+      "locator": "research/productive-capacity/worlds.md#team--organization--installation",
+      "reason": "Free coding also releases the completed work immediately."
+    },
+    {
+      "source": "research/productive-capacity/worlds.md",
+      "relation": "uses",
+      "targets": [
+        "model:returns"
+      ],
+      "locator": "research/productive-capacity/worlds.md#location--delay--rework",
+      "reason": "The travel comparison depends on both the attempt length and feedback time."
+    },
+    {
+      "source": "model:returns",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/leadtime.py",
+        "lean:Worlds.distance_switch"
+      ],
+      "locator": "research/productive-capacity/worlds.md#location--delay--rework",
+      "reason": "The travel comparison depends on both the attempt length and feedback time."
+    },
+    {
+      "source": "model:returns",
+      "relation": "assumes",
+      "targets": [
+        "assumption:repeat-attempt"
+      ],
+      "locator": "research/productive-capacity/worlds.md#location--delay--rework",
+      "reason": "Every rejection restarts an independent attempt with the same rejection probability."
+    },
+    {
+      "source": "research/productive-capacity/production.md",
+      "relation": "uses",
+      "targets": [
+        "model:elasticity"
+      ],
+      "locator": "research/productive-capacity/production.md#free-coding-with-scarce-review",
+      "reason": "The first row uses 400 requested orders and a price of 50. The algebraic threshold can be reused with other inputs."
+    },
+    {
+      "source": "model:elasticity",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/production.py",
+        "lean:Studies.Production.review_threshold"
+      ],
+      "locator": "research/productive-capacity/production.md#free-coding-with-scarce-review",
+      "reason": "The first row uses 400 requested orders and a price of 50. The algebraic threshold can be reused with other inputs."
+    },
+    {
+      "source": "model:elasticity",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pass-through"
+      ],
+      "locator": "research/productive-capacity/production.md#free-coding-with-scarce-review",
+      "reason": "All savings reach buyers in the first comparison and demand elasticity is two."
+    },
+    {
+      "source": "research/productive-capacity/production.md",
+      "relation": "uses",
+      "targets": [
+        "model:copper"
+      ],
+      "locator": "research/productive-capacity/production.md#how-long-can-copper-stock-cover-a-delay",
+      "reason": "Use the design-specific copper bills in the weekly backlog scenario."
+    },
+    {
+      "source": "model:copper",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/production.py"
+      ],
+      "locator": "research/productive-capacity/production.md#how-long-can-copper-stock-cover-a-delay",
+      "reason": "Use the design-specific copper bills in the weekly backlog scenario."
+    },
+    {
+      "source": "model:copper",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cc-copper"
+      ],
+      "locator": "research/productive-capacity/production.md#how-long-can-copper-stock-cover-a-delay",
+      "reason": "The cited CC′ bill supplies the quantity coefficient. No current substitution approval follows."
+    },
+    {
+      "source": "assumption:cc-copper",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:transformer-designs"
+      ],
+      "locator": "research/productive-capacity/production.md#how-long-can-copper-stock-cover-a-delay",
+      "reason": "The cited CC′ bill supplies the quantity coefficient. No current substitution approval follows."
+    },
+    {
+      "source": "model:copper",
+      "relation": "assumes",
+      "targets": [
+        "assumption:qualified"
+      ],
+      "locator": "research/productive-capacity/production.md#how-long-can-copper-stock-cover-a-delay",
+      "reason": "The alternative transformer design is already qualified for the selected early orders."
+    },
+    {
+      "source": "research/procurement-locality/transfer.md",
+      "relation": "uses",
+      "targets": [
+        "model:pooling"
+      ],
+      "locator": "research/procurement-locality/transfer.md#when-should-pooling-help",
+      "reason": "Lean handles the scaled algebra. The fitted transfer experiment uses overlapping data and varying weights."
+    },
+    {
+      "source": "model:pooling",
+      "relation": "uses",
+      "targets": [
+        "lean:Pooling.excess",
+        "lean:Pooling.pooled_error",
+        "lean:Pooling.risk_difference",
+        "lean:Pooling.improves"
+      ],
+      "locator": "research/procurement-locality/transfer.md#when-should-pooling-help",
+      "reason": "Lean handles the scaled algebra. The fitted transfer experiment uses overlapping data and varying weights."
+    },
+    {
+      "source": "model:pooling",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pooling-risk"
+      ],
+      "locator": "research/procurement-locality/transfer.md#when-should-pooling-help",
+      "reason": "The raw group rate is unbiased, prior and weight fixed, and the future draw independent with the same event probability."
+    },
+    {
+      "source": "research/second-read/decisions.md",
+      "relation": "uses",
+      "targets": [
+        "model:screening"
+      ],
+      "locator": "research/second-read/decisions.md#when-the-bottleneck-moves",
+      "reason": "The calculation consumes a full review only when a screen leads to referral. Its objective is confirmations in an illustrative queue."
+    },
+    {
+      "source": "model:screening",
+      "relation": "uses",
+      "targets": [
+        "research/second-read/capacity.py"
+      ],
+      "locator": "research/second-read/decisions.md#when-the-bottleneck-moves",
+      "reason": "The calculation consumes a full review only when a screen leads to referral. Its objective is confirmations in an illustrative queue."
+    },
+    {
+      "source": "model:screening",
+      "relation": "assumes",
+      "targets": [
+        "assumption:historic-rates"
+      ],
+      "locator": "research/second-read/decisions.md#when-the-bottleneck-moves",
+      "reason": "The historical fractions set the two rates per stream. The queue and budgets are invented."
+    },
+    {
+      "source": "assumption:historic-rates",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:screen-counts"
+      ],
+      "locator": "research/second-read/decisions.md#when-the-bottleneck-moves",
+      "reason": "The historical fractions set the two rates per stream. The queue and budgets are invented."
+    },
+    {
+      "source": "model:screening",
+      "relation": "assumes",
+      "targets": [
+        "assumption:replenishing"
+      ],
+      "locator": "research/second-read/decisions.md#when-the-bottleneck-moves",
+      "reason": "Each screen draws independently and a referral uses a full review immediately."
+    },
+    {
+      "source": "research/value-of-information/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:sequential"
+      ],
+      "locator": "research/value-of-information/README.md#what-changes-when-we-can-ask-twice",
+      "reason": "The small visit illustrates the difference between choosing a check now and reserving a second question."
+    },
+    {
+      "source": "model:sequential",
+      "relation": "uses",
+      "targets": [
+        "research/value-of-information/voi.py",
+        "research/value-of-information/cases/patient.json"
+      ],
+      "locator": "research/value-of-information/README.md#what-changes-when-we-can-ask-twice",
+      "reason": "The small visit illustrates the difference between choosing a check now and reserving a second question."
+    },
+    {
+      "source": "research/observability/graph.md",
+      "relation": "uses",
+      "targets": [
+        "model:industrial"
+      ],
+      "locator": "research/observability/graph.md#industrial-example",
+      "reason": "The order of observations depends on price, measurement outcomes and the remaining budget."
+    },
+    {
+      "source": "model:industrial",
+      "relation": "uses",
+      "targets": [
+        "research/observability/observe.py",
+        "research/observability/observation_graph.py"
+      ],
+      "locator": "research/observability/graph.md#industrial-example",
+      "reason": "The order of observations depends on price, measurement outcomes and the remaining budget."
+    },
+    {
+      "source": "model:industrial",
+      "relation": "assumes",
+      "targets": [
+        "assumption:state-weights"
+      ],
+      "locator": "research/observability/graph.md#industrial-example",
+      "reason": "Each industrial state consistent with the stated trade evidence has equal initial weight."
+    },
+    {
+      "source": "evidence:transformer-designs",
+      "relation": "uses",
+      "targets": [
+        "https://platform.europeanmoocs.eu/users/1000027285/EcoDesignCaseStudies/Case7-trafo-100-25.pdf#page=2"
+      ],
+      "locator": "research/productive-capacity/production.md#how-long-can-copper-stock-cover-a-delay",
+      "reason": "The table supplies historical input quantities, not production capacity."
+    },
+    {
+      "source": "evidence:screen-counts",
+      "relation": "uses",
+      "targets": [
+        "pmid:38466390"
+      ],
+      "locator": "research/second-read/decisions.md#when-the-bottleneck-moves",
+      "reason": "Results on processing and review supply the two sets of counts. Publication identifiers refer to the same study."
+    },
+    {
+      "source": "research/second-read/capacity.json",
+      "relation": "uses",
+      "targets": [
+        "model:screening"
+      ],
+      "locator": "research/second-read/decisions.md#when-the-bottleneck-moves",
+      "reason": "The expected values and the single-confirmation perturbation come from the two-stage planner."
+    },
+    {
+      "source": "research/observability/graph.md",
+      "relation": "uses",
+      "targets": [
+        "research/observability/decisions.json"
+      ],
+      "locator": "research/observability/graph.md#try-it",
+      "reason": "Twelve recorded choices are replayed by the graph check."
+    },
+    {
+      "source": "research/productive-capacity/worlds.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/distance.py",
+        "data/collections/freight-v1.json",
+        "data/collections/production-v1.json"
+      ],
+      "locator": "research/productive-capacity/worlds.md",
+      "reason": "The spatial benchmark, state freight comparison and spending table are separate checks in this report."
+    },
+    {
+      "source": "q:worlds.queues",
+      "relation": "uses",
+      "targets": [
+        "model:installations"
+      ],
+      "locator": "research/productive-capacity/worlds.md#team--organization--installation",
+      "reason": "The installed quantity can differ from completed code or the number of releases."
+    },
+    {
+      "source": "q:worlds.feedback",
+      "relation": "uses",
+      "targets": [
+        "model:returns"
+      ],
+      "locator": "research/productive-capacity/worlds.md#location--delay--rework",
+      "reason": "Compare travel and return times under the same rejection rule."
+    },
+    {
+      "source": "q:worlds.copper",
+      "relation": "uses",
+      "targets": [
+        "model:copper"
+      ],
+      "locator": "research/productive-capacity/production.md#how-long-can-copper-stock-cover-a-delay",
+      "reason": "The substitution experiment depends on the design-specific bill, delay and qualifications."
+    }
+  ]
+}

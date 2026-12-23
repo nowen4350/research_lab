@@ -1,0 +1,364 @@
+"""Exercise provenance failures and actual routes from the repository's research."""
+
+import json
+import subprocess
+
+import pytest
+from knowledge import ROOT, Knowledge, baseline
+from knowledge_index import render
+from knowledge_sources import build, indexed, manifest, markdown, program, proofs, reference
+
+
+@pytest.fixture(scope="module")
+def lab():
+    db = Knowledge()
+    build(db, ROOT)
+    db.validate()
+    return db
+
+
+def test_companion_coverage_and_reading_copy(lab):
+    lab.check()
+    assert render(lab) == (ROOT / "frontier/knowledge-index.md").read_text()
+    assert sum(v["kind"] == "theorem" for v in lab.nodes.values()) >= 97
+    assert sum(v["kind"] == "model" for v in lab.nodes.values()) >= 51
+    project = lab.walk("q:worlds.expansion")
+    assert {"lean:Studies.Expansion.reversal", "lean:ResearchLab.Flow.optimal"} <= project.keys()
+    assert "assumption:optional" in project
+    assert "assumption:optional" not in lab.walk("q:worlds.design")
+    assert sum(v["kind"] == "example" for v in lab.nodes.values()) >= 6
+    assert not any(k.startswith(".local/") for k in lab.nodes)
+    assert "q:worlds.design" in lab.walk("lean:ResearchLab.Flow.optimal", reverse=True)
+    assert "lean:ResearchLab.Flow.deadline_iff" in lab.walk("q:worlds.design")
+    assert "lean:ResearchLab.Incidence.no_best_strict" in lab.walk("q:worlds.ownership")
+    checked = lab.walk("q:worlds.validation")
+    assert "lean:ResearchLab.free_information" in checked
+    assert "lean:ResearchLab.oracle_bound" in checked
+    assert "assumption:best-response" not in checked
+    assert "lean:ResearchLab.Information.Binary.uniform_iff" in checked
+
+
+def test_extraction_routes_in_actual_terms(lab):
+    assert "lean:ResearchLab.Information.Menu.exact_line" in lab.walk("claim:meter")
+    assert "lean:ResearchLab.Economics.buffer_iff" in lab.walk("claim:storage")
+    assert "vendor:IsBestResponse.congr_payoff" in lab.walk("lean:ResearchLab.no_preferred_switch")
+    assert "research/early-warning/cohorts.md" in lab.walk("pmid:39532185", reverse=True)
+
+
+def test_contested_application_and_proven_result_are_separable(lab):
+    affected = lab.walk("assumption:breadth-transfer", reverse=True)
+    assert "claim:proxy" in affected
+    assert "research/export-entry/breadth.md" in affected
+    assert "claim:unidentified" not in affected
+    assert "claim:export-scales" not in affected
+    assert "q:worlds.breadth" not in affected
+    assert not any(k.startswith("lean:") for k in affected)
+    # An input correction affects the reported counts, not a theorem or the interval result.
+    source = "https://dataverse.harvard.edu/api/access/datafile/13685115"
+    corrected = lab.affected([source])
+    assert {"claim:export-scales", "q:worlds.breadth"} <= corrected
+    assert "claim:unidentified" not in corrected
+
+
+def test_counterfactual_withdrawal_of_energy_source(lab):
+    key = "research/data-centers/hourly-files.json"
+    origin = next(k for k in lab.walk(key) if k.startswith("https://www.eia.gov/"))
+    changed = lab.walk(origin, reverse=True)
+    assert "claim:hourly-example" in changed
+    assert "claim:storage" not in changed
+    assert "lean:Studies.DataCenters.hourly_storage_iff" not in changed
+    assert "assumption:dispatch-repeat" in lab.walk("claim:annual-loading")
+    recent = "research/data-centers/output-files.json#/f923_2022.zip"
+    early = "research/data-centers/output-files.json#/f923_2018.zip"
+    evidence = lab.walk("assumption:dispatch-repeat")
+    assert recent in evidence and early not in evidence
+    assert len([k for k in evidence if lab.nodes[k]["kind"] == "entry"]) == 10
+    shared = dict(lab.shared(["model:breadth", "model:entry"]))
+    assert [k for k in shared if lab.nodes[k]["kind"] == "entry"] == [
+        "data/collections/atlas-v1.json#/sources/hs92_country_product_year_4"
+    ]
+
+
+def test_references_do_not_confer_support_and_cycles_terminate():
+    db = Knowledge()
+    for key in ("upstream", "paper", "comment"):
+        db.node(key, "paper")
+    db.link("paper", "uses", "upstream", "a")
+    db.link("comment", "cites", "paper", "b")
+    db.link("paper", "references", "comment", "c")
+    db.validate()
+    assert not db.walk("comment")
+    assert len(db.walk("comment", references=True)) == 2
+    assert not db.walk("upstream", reverse=True, depth=0)
+    assert set(db.walk("upstream", reverse=True, references=True, depth=1)) == {"paper"}
+    assert db.affected(["upstream"]) == {"paper", "upstream"}
+    db.link("upstream", "uses", "paper", "d")
+    with pytest.raises(ValueError, match="cycle"):
+        db.validate()
+
+
+def test_public_report_to_lean_and_which_result_changes(lab):
+    file = "research/data-centers/operator-results.json"
+    base = f"field:{file}#/ercot/approved_loads_nov_2026/"
+    energy, power = "claim:november-energy", "claim:coincident-limit"
+    proof = "lean:Studies.DataCenters.november_peak_bound"
+    study = "research/data-centers/texas.md"
+    chain = lab.walk(energy)
+    assert {power, proof, "proofs/CheckPeak.lean", "assumption:reported-sum"} <= chain.keys()
+    reports = [k for k in chain if lab.nodes[k]["kind"] == "entry"]
+    assert reports == ["research/data-centers/operator-files.json#/tx-peak.pdf"]
+    assert {energy, power} <= lab.affected([file])
+    assert {energy, power} <= lab.affected(reports)
+    assert proof not in lab.affected(reports)
+    assert power not in lab.affected(["assumption:local-month"])
+
+    def correction(field):
+        previous = json.loads(json.dumps(lab.export()))
+        previous["nodes"][file]["sha256"] = "a" * 64
+        previous["nodes"][base + field]["value"] += 1
+        return {k for k, _, _ in lab.changes(previous)}
+
+    changed = correction("hours")
+    assert {study, energy} <= changed
+    assert {proof, power, "assumption:reported-sum"}.isdisjoint(changed)
+    changed = correction("sum_of_peaks_mw")
+    assert {study, energy, power, "assumption:reported-sum"} <= changed
+    assert proof not in changed
+
+
+def test_numeric_field_fails_closed():
+    def select(data):
+        db = Knowledge()
+        db.node("result", "claim")
+        db.node("record", "record")
+        field = "field:record#/a~1b~0/0"
+        db.link("result", "uses", field, "test")
+        manifest(db, "record", data)
+        db.validate()
+        return db.nodes[field]["value"]
+
+    assert select({"a/b~": [0]}) == 0
+    with pytest.raises(ValueError, match="Dangling"):
+        select({"a/b~": []})
+    for wrong in (None, "721", False, [], {}):
+        with pytest.raises(ValueError, match="numeric field"):
+            select({"a/b~": [wrong]})
+
+
+def test_graph_change_includes_removed_support():
+    before, after = Knowledge(), Knowledge()
+    for db in [before, after]:
+        db.node("claim", "claim")
+        db.node("result", "paper")
+        db.node("citing", "paper")
+        db.link("result", "reports", "claim", "paper")
+        db.link("citing", "references", "result", "page")
+    before.node("old", "input")
+    before.link("claim", "uses", "old", "paper")
+    previous = json.loads(json.dumps(before.export()))
+    assert not list(before.changes(previous))
+    assert list(after.changes(previous)) == [
+        ("claim", "changed", "claim"),
+        ("old", "removed", "input"),
+        ("result", "recheck", "paper"),
+    ]
+    with pytest.raises(ValueError):
+        list(after.changes({}))
+
+
+def test_revised_section_triggers_only_the_relevant_application(tmp_path):
+    def example(cost):
+        db = Knowledge()
+        db.node("paper.md", "paper")
+        db.node("input", "input")
+        text = f"# Forecast\n## Costs\n### Setup\n{cost}\n## Timing\nTwo days\n"
+        markdown(db, "paper.md", text, {"paper.md"})
+        for claim in ("costs", "timing"):
+            db.node(claim, "claim")
+            db.link("paper.md", "reports", claim, "paper.md", review="notes")
+            db.link(claim, "uses", "input", f"paper.md#{claim}", review="notes")
+        return db
+
+    path = tmp_path / "before.json"
+    path.write_text(json.dumps(example(60).export()))
+    saved = baseline(str(path), tmp_path)
+    assert list(example(60).changes(saved)) == []
+    assert list(example(0).changes(saved)) == [
+        ("costs", "recheck", "claim"),
+        ("paper.md", "recheck", "paper"),
+    ]
+
+
+def test_links_across_archived_samples(lab):
+    joint = lab.shared(["model:claims", "model:literature"])
+    entries = [key for key, _ in joint if lab.nodes[key]["kind"] == "entry"]
+    assert entries == ["releases/lab-v1.json#/files/evidence-frontier~1cohort.jsonl.gz"]
+    assert "assumption:exchangeable" in lab.walk("model:replication")
+    assert "evidence:effects" in lab.affected(["pmid:39079993"])
+    assert "evidence:effects" not in lab.affected(["pmid:14722144"])
+
+
+def test_review_validation():
+    db = Knowledge()
+    db.node("paper.md", "paper")
+    db.anchors["paper.md"] = {"results"}
+    row = {
+        "source": "paper.md",
+        "relation": "applies",
+        "targets": ["lean:T"],
+        "locator": "paper.md#missing",
+        "reason": "Uses T for its upper bound.",
+    }
+
+    def add(**changes):
+        db.add_reviews("review", {"nodes": [], "links": [{**row, **changes}]})
+
+    with pytest.raises(ValueError, match="Missing review location"):
+        add()
+    row["locator"] = "paper.md#results"
+    with pytest.raises(ValueError, match="Invalid review"):
+        add(reason="")
+    with pytest.raises(ValueError, match="Invalid review"):
+        add(relation="unregistered")
+    add()
+    with pytest.raises(ValueError, match="Duplicate"):
+        add()
+    with pytest.raises(ValueError, match="Dangling"):
+        db.validate()
+    db.node("lean:T", "theorem")
+    db.validate()
+    add(source="lean:T", relation="uses", targets=["paper.md"])
+    with pytest.raises(ValueError, match="application"):
+        db.validate()
+
+
+def test_empirical_assumption_needs_evidence():
+    db = Knowledge()
+    db.node("claim", "claim")
+    db.node("input", "assumption", status="empirical")
+    db.link("claim", "assumes", "input", "results", review="manual")
+    with pytest.raises(ValueError, match="without calibration"):
+        db.validate()
+    db.node("series", "evidence", status="synthetic")
+    db.link("input", "calibrated_by", "series", "table", review="manual")
+    with pytest.raises(ValueError, match="without calibration"):
+        db.validate()
+    db.nodes["series"]["status"] = "observed"
+    with pytest.raises(ValueError, match="No recorded source for series"):
+        db.validate()
+    db.node("data", "input")
+    db.link("series", "uses", "data", "table")
+    db.validate()
+    db.node("fit", "model", status="calibrated")
+    with pytest.raises(ValueError, match="No recorded source"):
+        db.validate()
+    db.link("fit", "uses", "series", "table")
+    db.validate()
+
+
+def test_private_files_and_symlinks_are_excluded(tmp_path, monkeypatch):
+    monkeypatch.delenv("RESEARCH_LAB_REPLAY_COMMIT", raising=False)
+
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init")
+    with pytest.raises(ValueError, match="No files"):
+        indexed(tmp_path)
+    (tmp_path / "article.md").touch()
+    (tmp_path / "private.md").touch()
+    git("add", "article.md")
+    assert indexed(tmp_path) == {"article.md"}
+    git("-c", "user.name=Lab", "-c", "user.email=test@example.org", "commit", "-qm", "first")
+    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True).strip()
+    archive = tmp_path / ".local/tmp/replay-demo"
+    archive.mkdir(parents=True)
+    (archive / "article.md").touch()
+    (archive / "private.md").touch()
+    with monkeypatch.context() as context:
+        context.setenv("RESEARCH_LAB_REPLAY_COMMIT", rev)
+        assert indexed(archive) == {"article.md"}
+        context.setenv("RESEARCH_LAB_REPLAY_COMMIT", "HEAD")
+        with pytest.raises(ValueError, match="full replay commit"):
+            indexed(archive)
+    (tmp_path / "public").symlink_to(tmp_path / "private.md")
+    git("add", "public")
+    with pytest.raises(ValueError, match="regular"):
+        indexed(tmp_path)
+
+
+def test_sources_and_location():
+    db = Knowledge()
+    db.node("paper.md", "paper")
+    db.node("next/README.md", "paper")
+    markdown(db, "paper.md", "[Observation](next/) · PMID 12345", set(db.nodes))
+    assert set(db.walk("paper.md", references=True)) == {"next/README.md", "pmid:12345"}
+    assert reference(db, "https://pubmed.ncbi.nlm.nih.gov/12345/") == "pmid:12345"
+    assert reference(db, "https://arxiv.org/pdf/2302.06590.pdf#page=2") == "arxiv:2302.06590"
+    assert reference(db, "https://arxiv.org/abs/2302.06590v2") == "arxiv:2302.06590v2"
+    assert (
+        reference(db, "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723488/#sec16") == "pmc:11723488"
+    )
+    markdown(db, "paper.md", "(10.1000/Topic.11). arXiv:2302.06590v2", set(db.nodes))
+    assert {"doi:10.1000/topic.11", "arxiv:2302.06590v2"} <= set(
+        db.walk("paper.md", references=True)
+    )
+    db.node("lock", "manifest")
+    manifest(db, "lock", {"a/b": [{"sha256": "a" * 64, "url": "https://example.org/raw"}]})
+    assert len(db.walk("lock")["https://example.org/raw"]) == 2
+    assert db.walk("lock")["sha256:" + "a" * 64][0].locator == "lock#/a~1b/0/sha256"
+
+
+def test_code_embedded_input_and_shared_sources():
+    db = Knowledge()
+    for name in ["a", "b", "c"]:
+        db.node(name, "program")
+    digest, url = "a" * 64, "https://example.org/data"
+    text = f'SOURCE = ("https://example.org/" "data")\nSHA256 = "{digest}"'
+    program(db, "a", text, set())
+    manifest(db, "b", {"sha256": digest, "url": url})
+    program(db, "c", text + '\nSHA = "' + "b" * 64 + '"', set())
+    db.validate()
+    assert set(dict(db.shared(["a", "b"]))) == {"sha256:" + digest, url}
+    assert not list(db.shared(["a", "b", "c"]))
+    assert url in dict(db.shared(["a", "b", "c"], references=True))
+    with pytest.raises(ValueError, match="distinct"):
+        list(db.shared(["a", "a"]))
+
+
+def test_calibration_is_separate_from_qualification(lab):
+    key = next(k for k in lab.nodes if k.endswith("Case7-trafo-100-25.pdf#page=2"))
+    hit = lab.affected([key])
+    assert {"evidence:transformer-designs", "assumption:cc-copper", "q:worlds.copper"} <= hit
+    assert "assumption:qualified" not in hit
+    assert "model:elasticity" not in hit
+    assert "model:screening" in lab.affected(["pmid:38466390"])
+    assert "lean:Studies.SecondRead.displaced_review" not in lab.affected(["pmid:38466390"])
+
+
+def test_stale_proof_inventory_cannot_pass():
+    db = Knowledge()
+    path = "proofs/ResearchLab/Example.lean"
+    db.node(path, "lean-file", sha256="a" * 64)
+    record = {"sources": {path: "b" * 64}, "declarations": {}}
+    with pytest.raises(ValueError, match="Stale"):
+        proofs(db, record, {path})
+    with pytest.raises(ValueError, match="modules"):
+        proofs(db, record, set())
+
+
+def test_source_tables_and_withdrawal(lab):
+    effects = lab.walk("research/evidence-frontier/effects.csv")
+    assert len({k for k in effects if k.startswith("pmid:")}) == 6
+    assert "pmid:35364066" in effects
+    assert "pmid:14722144" not in effects  # related follow-up, no separate estimate
+    assert "pmid:14722144" in lab.walk("research/evidence-frontier/effects.csv", references=True)
+    assert "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf" in lab.walk(
+        "research/production-graph/robot-parts-lock.json"
+    )
+    db = Knowledge()
+    db.node("a", "assumption", review="ledger", status="scenario")
+    with pytest.raises(ValueError, match="Unused"):
+        db.validate()
+    db.nodes["a"]["status"] = "withdrawn"
+    db.validate()

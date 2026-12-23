@@ -13,12 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 MARKDOWN = MarkdownIt().enable("table")
 
 
-def scan(text):
+def scan(text, *, headings=None):
     links, anchors = [], set()
     heading = False
     for block in MARKDOWN.parse(text):
         if block.type == "heading_open":
             heading = True
+            level = int(block.tag[1:])
         if block.type == "inline":
             if heading:
                 title = "".join(
@@ -30,6 +31,8 @@ def scan(text):
                     index += 1
                     key = f"{slug}-{index}"
                 anchors.add(key)
+                if headings is not None and block.map:
+                    headings.append((key, level, block.map[0]))
                 heading = False
             for t in block.children:
                 if t.type in ("link_open", "image"):

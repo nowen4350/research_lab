@@ -2,6 +2,8 @@
 
 [Browse the questions and results](questions.md) · [Read the first study](../research/early-warning/) · [See how to evaluate a research decision](../concepts/frontier.md)
 
+The [knowledge graph](knowledge.md) connects research papers, implementations, assumptions, versioned evidence and Lean declarations. Start with [the reading copy](knowledge-index.md) or run `just knowledge why q:worlds.design`. This uses the repository alone and never opens a private notebook.
+
 The notebook records the next observation worth getting, how to check it and which decisions depend on it. SQLite holds the questions and notes. DuckDB reads the literature only when asked. No model, service or cloud account is required to work on the questions.
 
 ## Start a session

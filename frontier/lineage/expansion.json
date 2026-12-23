@@ -1,0 +1,146 @@
+{
+  "nodes": [
+    {
+      "id": "claim:project",
+      "status": "conditional",
+      "title": "A project can deliver a missed positive target exactly at the intersection of the revised physical limit and its residual cash ceiling.",
+      "test": "Compute each candidate's dated slots, acquisition cost and prior obligations before comparing maximum delivery."
+    },
+    {
+      "id": "claim:catch-up",
+      "status": "conditional",
+      "title": "In the two-day example the smaller line gains more from free design exactly at project charges 1–20. The larger line can always match its output.",
+      "test": "Check both pre-discount and post-discount project choices at zero cost and near the price cutoffs."
+    },
+    {
+      "id": "model:capacity-project",
+      "status": "scenario",
+      "title": "One optional investment adds a dated block of acceptance capacity within a shared cash budget.",
+      "test": "Check whether timing, financing, alternative uses or demand change the feasible menu."
+    },
+    {
+      "id": "assumption:optional",
+      "status": "scenario",
+      "title": "The project is optional, paid once and adds known slots without displacing any other activity.",
+      "test": "Obtain the qualification window, staffing, net available slots, payment schedule and rejected options."
+    },
+    {
+      "id": "assumption:matching",
+      "status": "scenario",
+      "title": "Both lines have ten jobs, ten kits, 100 ticks, equal production terms and the same offer of seven added day-two slots.",
+      "test": "Match offers at both sites. A different lead time, common supplier or non-interchangeable unit breaks this example."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/expansion.md",
+      "relation": "reports",
+      "targets": [
+        "claim:project",
+        "claim:catch-up"
+      ],
+      "locator": "research/productive-capacity/expansion.md",
+      "reason": "Separate the general feasibility condition from the price-specific ranking."
+    },
+    {
+      "source": "claim:project",
+      "relation": "uses",
+      "targets": [
+        "model:capacity-project",
+        "claim:deadline"
+      ],
+      "locator": "research/productive-capacity/expansion.md#a-reusable-test",
+      "reason": "The maximum compares each optional calendar against the same jobs and money budget."
+    },
+    {
+      "source": "claim:project",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Capital.output_exact",
+        "lean:ResearchLab.Capital.expanded_exact",
+        "lean:ResearchLab.Capital.project_limit",
+        "lean:ResearchLab.Capital.more_slots_expanded"
+      ],
+      "locator": "research/productive-capacity/expansion.md#a-reusable-test",
+      "reason": "The unexpanded line can decline the project. Solve the funding constraint at the requested positive output."
+    },
+    {
+      "source": "model:capacity-project",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/capital.py",
+        "research/productive-capacity/test_capital.py"
+      ],
+      "locator": "research/productive-capacity/expansion.md#verification",
+      "reason": "The executable maximum is compared with exhaustive schedules for both choices."
+    },
+    {
+      "source": "model:capacity-project",
+      "relation": "assumes",
+      "targets": [
+        "assumption:billing",
+        "assumption:optional"
+      ],
+      "locator": "research/productive-capacity/expansion.md#a-reusable-test",
+      "reason": "One extra setup purchase changes the offered slots. Kit availability and the release calendar stay fixed."
+    },
+    {
+      "source": "claim:catch-up",
+      "relation": "uses",
+      "targets": [
+        "claim:project"
+      ],
+      "locator": "research/productive-capacity/expansion.md#solve-for-the-project-price",
+      "reason": "Choose the better plan for each deadline and each of the two software prices."
+    },
+    {
+      "source": "claim:catch-up",
+      "relation": "assumes",
+      "targets": [
+        "assumption:matching"
+      ],
+      "locator": "research/productive-capacity/expansion.md#one-extra-day",
+      "reason": "Both sites can buy the identical seven-slot project. The price comparison uses integer ticks."
+    },
+    {
+      "source": "claim:catch-up",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Expansion.levels",
+        "lean:Studies.Expansion.early",
+        "lean:Studies.Expansion.projects",
+        "lean:Studies.Expansion.reversal"
+      ],
+      "locator": "research/productive-capacity/expansion.md#solve-for-the-project-price",
+      "reason": "The smaller site can gain more even though the larger one always matches its level."
+    },
+    {
+      "source": "model:capacity-project",
+      "relation": "context",
+      "targets": [
+        "arxiv:1406.0055",
+        "research/data-centers/power-gate.md"
+      ],
+      "locator": "research/productive-capacity/expansion.md#evidence-for-a-real-comparison",
+      "reason": "Distinguish commitment, installation and productive use. These sources supply no numerical project terms."
+    },
+    {
+      "source": "q:worlds.expansion",
+      "relation": "uses",
+      "targets": [
+        "claim:catch-up"
+      ],
+      "locator": "research/productive-capacity/expansion.md#solve-for-the-project-price",
+      "reason": "A blanket prediction from fixed capital fails once a common delayed expansion becomes available."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "context",
+      "targets": [
+        "claim:catch-up"
+      ],
+      "locator": "research/productive-capacity/expansion.md#evidence-for-a-real-comparison",
+      "reason": "The constructed reversal identifies an offer and qualification date to measure. It supplies no ranking for countries."
+    }
+  ]
+}

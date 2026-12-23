@@ -1,0 +1,213 @@
+{
+  "nodes": [
+    {
+      "id": "claim:meter",
+      "status": "conditional",
+      "title": "The two-check meter choice can reverse under a price and error change.",
+      "test": "Check the sign against a recomputed plan at both endpoints and the crossing."
+    },
+    {
+      "id": "assumption:meter-bounds",
+      "status": "scenario",
+      "title": "The two observation menus satisfy the numerical bounds of Studies.Meter.Calibration.",
+      "test": "Check each inequality with the exact planner before applying the theorem."
+    },
+    {
+      "id": "model:meter",
+      "status": "scenario",
+      "title": "A two-check industrial balance with a noisy reading and a premium.",
+      "test": "Re-enumerate the finite menus including the possibility of buying the meter second."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/early-warning/README.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Warning.earlier_clock",
+        "lean:Warning.sharp",
+        "lean:Warning.known_overlap"
+      ],
+      "locator": "research/early-warning/README.md",
+      "reason": "Clock changes and binary outcome bounds use separate hypotheses."
+    },
+    {
+      "source": "research/early-warning/cohorts.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Warning.reuse_iff"
+      ],
+      "locator": "research/early-warning/cohorts.md",
+      "reason": "Per-site overlap cannot exceed the sum of compatible counts."
+    },
+    {
+      "source": "research/early-warning/spillover.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Warning.feasible_flips",
+        "lean:Warning.linked_spill_range",
+        "lean:Warning.spill_range",
+        "lean:Warning.spill_zero",
+        "lean:Warning.displaced",
+        "lean:Warning.vehicle_range",
+        "lean:Warning.vehicle_priority"
+      ],
+      "locator": "research/early-warning/spillover.md",
+      "reason": "Binary flips and the priority vehicle restriction bound displacement."
+    },
+    {
+      "source": "research/procurement-locality/transfer.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Pooling.excess",
+        "lean:Pooling.pooled_error",
+        "lean:Pooling.risk_difference",
+        "lean:Pooling.improves"
+      ],
+      "locator": "research/procurement-locality/transfer.md",
+      "reason": "Integer risk differences establish the conditions under which pooling helps."
+    },
+    {
+      "source": "research/productive-capacity/worlds.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Worlds.balance",
+        "lean:Worlds.connect",
+        "lean:Worlds.saturated",
+        "lean:Worlds.information",
+        "lean:Worlds.distance_switch"
+      ],
+      "locator": "research/productive-capacity/worlds.md",
+      "reason": "These five arithmetic results concern the earlier queue, information and rework examples."
+    },
+    {
+      "source": "research/productive-capacity/production.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Production.review_threshold"
+      ],
+      "locator": "research/productive-capacity/production.md",
+      "reason": "The spending threshold requires the stated price, baseline and demand."
+    },
+    {
+      "source": "research/production-graph/README.md",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Economics.stock_balance",
+        "lean:ResearchLab.Economics.stock_ceiling",
+        "lean:ResearchLab.Economics.delivery_iff_prefix",
+        "lean:Studies.Robotics.magnet_floor"
+      ],
+      "locator": "research/production-graph/README.md",
+      "reason": "Material ledgers and delayed returns restrict the fleet."
+    },
+    {
+      "source": "research/production-graph/components.md",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Economics.component_limits",
+        "lean:ResearchLab.Economics.tight_component",
+        "lean:Studies.RobotParts.assembly_limit"
+      ],
+      "locator": "research/production-graph/components.md",
+      "reason": "Integer component requirements constrain toy assembly budgets."
+    },
+    {
+      "source": "research/second-read/README.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.SecondRead.displaced_review"
+      ],
+      "locator": "research/second-read/README.md",
+      "reason": "Account for the opportunity cost of taking an extra slot."
+    },
+    {
+      "source": "research/value-of-information/README.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Supply.delay_budget"
+      ],
+      "locator": "research/value-of-information/README.md",
+      "reason": "The delay charge competes with the estimated benefit of information."
+    },
+    {
+      "source": "research/observability/README.md",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.projection_unchanged_iff"
+      ],
+      "locator": "research/observability/README.md",
+      "reason": "A new observation can leave all possible outputs feasible."
+    },
+    {
+      "source": "proofs/README.md",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.oracle_bound",
+        "lean:ResearchLab.free_information",
+        "lean:ResearchLab.fee_threshold"
+      ],
+      "locator": "proofs/README.md#reuse-a-result",
+      "reason": "The comparison requires a feasible menu including constant actions and a common loss scale."
+    },
+    {
+      "source": "proofs/README.md",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.no_preferred_switch",
+        "lean:ResearchLab.automation_gap",
+        "lean:ResearchLab.preference_reversal"
+      ],
+      "locator": "proofs/README.md#incentives-across-teams",
+      "reason": "Payoff invariance and cost thresholds are conditional on the team game."
+    },
+    {
+      "source": "research/observability/graph.md",
+      "relation": "reports",
+      "targets": [
+        "claim:meter"
+      ],
+      "locator": "research/observability/graph.md#when-price-and-error-change-together",
+      "reason": "The exact switching threshold depends on the numerical bounds for two menus."
+    },
+    {
+      "source": "claim:meter",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Meter.meter_first_iff",
+        "lean:Studies.Meter.advantage"
+      ],
+      "locator": "research/observability/graph.md#when-price-and-error-change-together",
+      "reason": "The application assumes the Calibration structure."
+    },
+    {
+      "source": "claim:meter",
+      "relation": "assumes",
+      "targets": [
+        "assumption:meter-bounds"
+      ],
+      "locator": "research/observability/graph.md#when-price-and-error-change-together",
+      "reason": "An executable calculation is needed to supply these inequalities."
+    },
+    {
+      "source": "assumption:meter-bounds",
+      "relation": "calibrated_by",
+      "targets": [
+        "model:meter"
+      ],
+      "locator": "research/observability/graph.md#when-price-and-error-change-together",
+      "reason": "The synthetic model supplies planning costs and the menu bounds, rather than field validation."
+    },
+    {
+      "source": "model:meter",
+      "relation": "uses",
+      "targets": [
+        "research/observability/observe.py",
+        "research/observability/observation_graph.py",
+        "research/observability/test_observation_costs.py"
+      ],
+      "locator": "research/observability/graph.md#when-price-and-error-change-together",
+      "reason": "Exact finite-state enumeration and independent checks on both sides of the crossing."
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Which bottleneck would cheaper software actually remove?
 
+[Can the smaller line gain more?](expansion.md) A common optional investment can reverse the ranking of gains while the larger line retains its advantage in feasible output. [Studies.Expansion](../../proofs/Studies/Expansion.lean) gives the exact range of prices under equal terms.
+
+[When should we pay for validation?](validation.md) One rule must work for every failure rate in a range. This separates a check that wins at the midpoint from one that works throughout. Run `just verify-capital` and `just verify-proofs` for [Studies.Validation](../../proofs/Studies/Validation.lean).
+
+[Which plant gains more?](capital.md) A two-day example separates a price cut from faster delivery. [Who receives the saving?](income.md) A pricing example separates accounting from optimization. The [trade comparison](../export-entry/breadth.md) tests one proposed measure of manufacturing breadth. Run `just verify-capital` first with cached development packages, then `just verify-proofs` with Lean.
+
 [Copper delays and software review capacity](production.md). Run `just verify-frontiers` with Git inputs. [Studies.Production.review_threshold](../../proofs/Studies/Production.lean) assumes a price of 50 per order and 400 orders demanded. [Numerical checks](test_production.py) verify the strict 200-order boundary.
 
 The [frontier](../../frontier/questions.md) asks whether a fixed research budget can identify the next useful measurement across factories and care delivery. The first exploratory comparison holds production methods fixed. A second, harder question is whether cheaper design, documentation or coordination changes the method itself.

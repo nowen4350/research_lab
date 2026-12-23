@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (42)
+## Ready to investigate (43)
 
 <a id="search-review"></a>
 
@@ -62,6 +62,18 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 **Test**  A second reader should identify the same policy comparison and distinguish a prognostic association from a treatment effect. If no study qualifies, specify the missing evidence.
 
 `cca.policy` · reason · about 45 min for the next step · Needs [cca.reports](#cca-reports), [cca.provenance](#cca-provenance), [logic.bounds](#logic-bounds) · [pmid:15774793](https://pubmed.ncbi.nlm.nih.gov/15774793) · [research/early-warning/README.md](../research/early-warning/README.md)
+
+<a id="worlds-slack"></a>
+
+### Can independently recorded delivery calendars bound the benefit of a cheaper design?
+
+We need a measure of capacity left after prior orders, at the actual acceptance date and quality standard.
+
+Find a single comparable product with dated configurations, offered acceptance slots, compatible stock, opening backlog, contractual charges and prior commitments. Document the unobserved fields before fitting anything.
+
+**Test**  Freeze the target and deadline. Check that independent physical bounds contain accepted output. Use a second period to compare the prefix bound against the annual-total test, recording unused eligible slots and missed constraints.
+
+`worlds.slack` · collect · about 50 min for the next step · Needs [worlds.breadth](#worlds-breadth) · [research/productive-capacity/capital.md](../research/productive-capacity/capital.md)
 
 <a id="capacity-chips"></a>
 
@@ -519,7 +531,7 @@ Build lagged regional material balances under low and high compute demand. Inclu
 
 `capacity.resources` · check · about 60 min for the next step · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
-## Waiting for evidence (4)
+## Waiting for evidence (5)
 
 <a id="capacity-decision"></a>
 
@@ -545,6 +557,18 @@ Freeze the choices, costs, deadlines and comparison policies for a literature re
 
 `lab.challenge` · reason · about 60 min for the next step · Needs [cca.policy](#cca-policy), [supply.external](#supply-external), [agents.cost](#agents-cost)
 
+<a id="worlds-capital"></a>
+
+### Which differences in productive capital change who benefits from cheaper software?
+
+Distinguish feasible output, realized orders and domestic income. Cross-country comparisons require evidence on the same product and time horizon.
+
+Compose the capacity bounds and ownership accounts for a matched pair. Keep changes in cost, speed, quality and investment separate.
+
+**Test**  Compare a fixed-capital scenario against one allowing investment and qualification lags. Freeze the population, observations and forecast before scoring held-out timelines. Report where plausible assumptions reverse the ranking.
+
+`worlds.capital` · reason · about 60 min for the next step · Needs [worlds.slack](#worlds-slack), [worlds.ownership](#worlds-ownership) · [research/export-entry/breadth.md](../research/export-entry/breadth.md)
+
 <a id="worlds-ensemble"></a>
 
 ### Which small models remain useful when composed into a larger economic forecast?
@@ -569,7 +593,7 @@ Find aggregate timing studies separating upload, availability, assignment, read,
 
 `capacity.handoff` · check · about 60 min for the next step · Needs [capacity.care](#capacity-care) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
-## Checks with results (43)
+## Checks with results (49)
 
 <a id="search-stopping"></a>
 
@@ -666,6 +690,14 @@ Seven payoff lines win somewhere. Under a false assumption of shared regimes, th
 The December 17, 2026 PubMed search for all eight IDs returned two protocols and one surgical trial report, matching the three non-background registry references. None answers the surveillance policy question. [Read the check](../research/early-warning/contrasts.md)
 
 `cca.reports` · Needs [cca.registry](#cca-registry) · [research/early-warning/registry-results.json](../research/early-warning/registry-results.json) · [research/evidence-frontier/README.md](../research/evidence-frontier/README.md) · [pmid:42386316](https://pubmed.ncbi.nlm.nih.gov/42386316)
+
+<a id="worlds-design"></a>
+
+### Which plant can finish more units when the design fee disappears?
+
+In the two-day example, waiving the setup fee adds one unit at the plant with 11 early slots and six units at the one with ten late slots. Lean establishes the feasibility criterion and the conditions for a strict gain comparison. [Read the check](../research/productive-capacity/capital.md)
+
+`worlds.design` · Needs [worlds.deadline](#worlds-deadline) · [research/productive-capacity/capital.md](../research/productive-capacity/capital.md)
 
 <a id="worlds-slot"></a>
 
@@ -787,6 +819,38 @@ The simulated tracker lowered loss from 5.090 to 3.575 across 32 reserved settin
 
 `machines.fork` · Needs [machines.hidden](#machines-hidden) · [research/micromachines/measurement.md](../research/micromachines/measurement.md)
 
+<a id="worlds-breadth"></a>
+
+### Can a count of persistent machinery exports rank the gains from cheaper software?
+
+Exploratory. In 2020–24, 460 Chinese and 296 US codes met the $100 million annual test. At 0.1% of national exports in the two chapters the counts were 123 and 152. Lean shows even known commitments allow either ranking without bounds on available capacity. [Read the check](../research/export-entry/breadth.md)
+
+`worlds.breadth` · Needs [worlds.design](#worlds-design) · [research/export-entry/breadth.md](../research/export-entry/breadth.md)
+
+<a id="worlds-deadline"></a>
+
+### Which software release calendars can replace one another without losing downstream output?
+
+Lean proves every dated cut bounds completions and the greedy rule attains the minimum. Cumulative dominance at every date is necessary and sufficient across unrestricted downstream calendars. All 7,381 small arrival and slot pairs agreed with enumeration. [Read the check](../research/productive-capacity/capital.md)
+
+`worlds.deadline` · Needs [worlds.queues](#worlds-queues) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-expansion"></a>
+
+### Can identical expansion opportunities reverse which plant gains more from cheaper software?
+
+Synthetic. The smaller line gains zero versus four by day one and six versus five by day two at project charge 10. Lean proves the two-day reversal occurs exactly at integer charges 1–20 while the larger site always matches the smaller site's maximum. [Read the check](../research/productive-capacity/expansion.md)
+
+`worlds.expansion` · Needs [worlds.design](#worlds-design) · [research/productive-capacity/expansion.md](../research/productive-capacity/expansion.md)
+
+<a id="worlds-validation"></a>
+
+### When is one quality check worth buying across a whole range of failure rates?
+
+Lean proves the two endpoints determine the fee cutoff for a fixed binary rule under the stated cost structure. In the invented example the strict limit is 1.60. Waiving the software fee removes the guarantee of a strict gain even from a free check. [Read the check](../research/productive-capacity/validation.md)
+
+`worlds.validation` · Needs [worlds.design](#worlds-design) · [research/productive-capacity/validation.md](../research/productive-capacity/validation.md)
+
 <a id="funding-review"></a>
 
 ### Which 100 missing project–paper links should a grants office inspect first?
@@ -794,6 +858,14 @@ The simulated tracker lowered loss from 5.090 to 3.575 across 32 reserved settin
 In FY2019, 197 of 827 early gaps persisted through five years. The frozen rule found 19 per 100 reviews against 23.82 expected under random selection and 29 for the largest obligations. It missed both goals and had higher mean squared probability error than pooling. Both counts fell within the random range of 16 to 32. [Read the check](../research/grant-traces/transfer.md)
 
 `funding.review` · [research/grant-traces/README.md](../research/grant-traces/README.md) · [research/grant-traces/protocol.md](../research/grant-traces/protocol.md)
+
+<a id="worlds-ownership"></a>
+
+### Who captures the value of cheaper designs when physical output is unchanged?
+
+Synthetic. With one unit installed, the home share of receipts changes by +15 at a fixed fee and −45 when the outside option binds. Accounting needs no pricing rule. Under continuous quotes, refusing ties can remove the maximizing price. [Read the check](../research/productive-capacity/income.md)
+
+`worlds.ownership` · Needs [worlds.design](#worlds-design) · [research/productive-capacity/capital.md](../research/productive-capacity/capital.md)
 
 <a id="capacity-address"></a>
 

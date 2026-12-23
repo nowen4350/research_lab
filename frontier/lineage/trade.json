@@ -1,0 +1,181 @@
+{
+  "nodes": [
+    {
+      "id": "claim:export-scales",
+      "status": "exploratory",
+      "title": "The 2020–24 export breadth ranking reverses between $100m and 0.1% of national chapter exports.",
+      "test": "Verify all country-year totals and repeat with different cutoffs and grouping."
+    },
+    {
+      "id": "evidence:export-counts",
+      "status": "observed",
+      "title": "Among 762 detailed headings, 460 versus 296 passed the dollar test and 123 versus 152 passed the share test.",
+      "test": "Check the 742 complete code pairs and 20 jointly absent codes."
+    },
+    {
+      "id": "model:breadth",
+      "status": "scenario",
+      "title": "Each HS92 code must meet a specified scale or share in all five years.",
+      "test": "Repeat at every distinct observed cutoff and after aggregation."
+    },
+    {
+      "id": "claim:unidentified",
+      "status": "conditional",
+      "title": "Committed units alone permit either ranking of feasible gains.",
+      "test": "Add independent lower and upper inventory bounds and test feasibility."
+    },
+    {
+      "id": "assumption:slack",
+      "status": "scenario",
+      "title": "Installed capacity can exceed committed units by any nonnegative integer unless separately bounded.",
+      "test": "Collect audited line capacity and compatible commitments for the same deadline."
+    },
+    {
+      "id": "assumption:breadth-transfer",
+      "status": "contested",
+      "title": "A higher export count would imply greater usable capacity across the common funding threshold.",
+      "test": "Check against matched, independently verified kits, spare acceptance slots and commitments."
+    },
+    {
+      "id": "claim:proxy",
+      "status": "contested",
+      "title": "An output ranking inferred from export breadth can change direction with the chosen proxy.",
+      "test": "Compare the two frozen rules on independently measured spare capacity before applying either."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/export-entry/breadth.md",
+      "relation": "reports",
+      "targets": [
+        "claim:export-scales",
+        "claim:unidentified",
+        "claim:proxy"
+      ],
+      "locator": "research/export-entry/breadth.md",
+      "reason": "Record the trade counts, conditional theorem and a contested transfer as separate results."
+    },
+    {
+      "source": "claim:export-scales",
+      "relation": "uses",
+      "targets": [
+        "evidence:export-counts"
+      ],
+      "locator": "research/export-entry/breadth.md#scale-and-composition",
+      "reason": "The two measures use the same periods and the same products."
+    },
+    {
+      "source": "evidence:export-counts",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/breadth.json",
+        "model:breadth"
+      ],
+      "locator": "research/export-entry/breadth.md#scale-and-composition",
+      "reason": "Compare the saved twelve windows with the recomputation."
+    },
+    {
+      "source": "model:breadth",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/breadth.py",
+        "research/export-entry/breadth.sql",
+        "research/export-entry/atlas_data.py"
+      ],
+      "locator": "research/export-entry/breadth.md#sources-and-replay",
+      "reason": "The existing reader verifies the release. SQL selects the two countries and Python checks totals and cutoffs."
+    },
+    {
+      "source": "model:breadth",
+      "relation": "uses",
+      "targets": [
+        "data/collections/atlas-v1.json#/sources/product_hs92",
+        "data/collections/atlas-v1.json#/sources/hs92_country_product_year_6",
+        "data/collections/atlas-v1.json#/sources/hs92_country_product_year_4"
+      ],
+      "locator": "research/export-entry/breadth.md#scale-and-composition",
+      "reason": "Classification v12 and HS92 v18 national six- and four-digit tables. The finer and coarser data are not independent."
+    },
+    {
+      "source": "model:breadth",
+      "relation": "context",
+      "targets": [
+        "data/collections/atlas-v1.json",
+        "data/collections/atlas-files.json"
+      ],
+      "locator": "research/export-entry/breadth.md#scale-and-composition",
+      "reason": "The containing release includes other tables outside this calculation."
+    },
+    {
+      "source": "claim:unidentified",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Trade.gain_range",
+        "lean:Studies.Trade.bounded_gain",
+        "lean:Studies.Trade.either_ranking",
+        "lean:ResearchLab.Capital.robust_gain_iff"
+      ],
+      "locator": "research/export-entry/breadth.md#what-would-identify-the-gain",
+      "reason": "A hypothetical count of commitments leaves all feasible gains when no upper limit on inventory is known."
+    },
+    {
+      "source": "claim:unidentified",
+      "relation": "assumes",
+      "targets": [
+        "assumption:slack",
+        "assumption:common-funding"
+      ],
+      "locator": "research/export-entry/breadth.md#what-would-identify-the-gain",
+      "reason": "Commitments only give a lower bound on the installed count."
+    },
+    {
+      "source": "claim:proxy",
+      "relation": "uses",
+      "targets": [
+        "claim:export-scales",
+        "claim:gain"
+      ],
+      "locator": "research/export-entry/breadth.md#a-deliberately-fragile-application",
+      "reason": "Under the proposed ranking rule the two operationalizations produce opposite rankings."
+    },
+    {
+      "source": "claim:proxy",
+      "relation": "assumes",
+      "targets": [
+        "assumption:breadth-transfer"
+      ],
+      "locator": "research/export-entry/breadth.md#a-deliberately-fragile-application",
+      "reason": "This application is a sensitivity test. Do not promote it to a national forecast."
+    },
+    {
+      "source": "assumption:breadth-transfer",
+      "relation": "uses",
+      "targets": [
+        "evidence:export-counts"
+      ],
+      "locator": "research/export-entry/breadth.md#a-deliberately-fragile-application",
+      "reason": "Only the proposed ranking inputs are observed. The transfer to usable capacity is unmeasured."
+    },
+    {
+      "source": "assumption:breadth-transfer",
+      "relation": "challenged_by",
+      "targets": [
+        "claim:unidentified",
+        "research/production-graph/inputs.md",
+        "research/domestic-output/epd-materials.md"
+      ],
+      "locator": "research/export-entry/breadth.md#a-deliberately-fragile-application",
+      "reason": "Commitments, product links and a plant location do not identify uncommitted qualified capacity."
+    },
+    {
+      "source": "research/export-entry/breadth.md",
+      "relation": "context",
+      "targets": [
+        "arxiv:0909.3890",
+        "arxiv:2302.11451"
+      ],
+      "locator": "research/export-entry/breadth.md#sources-and-replay",
+      "reason": "Conceptual background on diversity and firm versus sector aggregation."
+    }
+  ]
+}

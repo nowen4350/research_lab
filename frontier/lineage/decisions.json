@@ -1,0 +1,648 @@
+{
+  "nodes": [
+    {
+      "id": "model:borrowing",
+      "status": "scenario",
+      "title": "Compare predictive log scores under separate, partially shared and exchangeable group effects.",
+      "test": "Recalculate after omitting each estimate and varying the heterogeneity scale. Check for repeated cohorts."
+    },
+    {
+      "id": "assumption:sharing",
+      "status": "scenario",
+      "title": "The partial-sharing prior gives the two group means a correlation of 0.5 and a standard deviation of 0.7 each.",
+      "test": "Vary the prior correlation and scales separately from changes in the underlying sample."
+    },
+    {
+      "id": "model:literature",
+      "status": "calibrated",
+      "title": "Project a publication rate using a constant level or a recent slope.",
+      "test": "Replay on earlier cutoffs. Change the indexing lag and definition of the denominator."
+    },
+    {
+      "id": "model:reading",
+      "status": "calibrated",
+      "title": "Choose whether to request more context or use the remaining reading slots.",
+      "test": "Check training topics for leakage and vary reading and clarification costs."
+    },
+    {
+      "id": "model:precision",
+      "status": "scenario",
+      "title": "Compute the value of a hypothetical observation from a normal prior and an approximate standard error.",
+      "test": "Recover the interval and direction, then vary the fictional prior and decision threshold."
+    },
+    {
+      "id": "model:portfolio",
+      "status": "calibrated",
+      "title": "Predict broad industry from reporting profiles and earlier patent information.",
+      "test": "Repeat the group folds and examine reporting IDs missing from the joins."
+    },
+    {
+      "id": "model:imaging",
+      "status": "scenario",
+      "title": "Compare compounded utilization paths against state-level rates.",
+      "test": "Check units, time interval and equal state weights before interpreting forecast misses."
+    },
+    {
+      "id": "model:reader-allocation",
+      "status": "calibrated",
+      "title": "Select rereads using predicted changes in misses and extra calls.",
+      "test": "Exclude target readers and films, then vary penalty weights and the option to leave slots empty."
+    },
+    {
+      "id": "model:reader-stream",
+      "status": "calibrated",
+      "title": "Spend a reread now or reserve it for later arrivals.",
+      "test": "Repeat with altered arrival order, time costs and future arrival distributions."
+    },
+    {
+      "id": "assumption:reread-weights",
+      "status": "scenario",
+      "title": "A miss weighs three, an extra positive one, and a review costs 0.05 in the stream comparison.",
+      "test": "Repeat the policy comparison across plausible operating costs and alternative label definitions."
+    },
+    {
+      "id": "model:peer-vote",
+      "status": "scenario",
+      "title": "Compare simulated peer votes with assisted rereading under a common time budget.",
+      "test": "Check common films and reader overlap. Obtain matched unaided repetitions and observed times."
+    },
+    {
+      "id": "model:search",
+      "status": "scenario",
+      "title": "Spend five search slots using variants of a case summary and question terms.",
+      "test": "Repeat on independent topics, retaining unresolved judgments and the original denominator."
+    },
+    {
+      "id": "model:missing-grades",
+      "status": "scenario",
+      "title": "Order questions that can change a comparison between two lists.",
+      "test": "Enumerate unknown grades and vary prior match probabilities and costs."
+    },
+    {
+      "id": "model:review-updates",
+      "status": "scenario",
+      "title": "Select a new grade conditional on earlier judgments in the transfer comparison.",
+      "test": "Change the update rule and verify stopping costs by exact enumeration."
+    },
+    {
+      "id": "model:expansion",
+      "status": "scenario",
+      "title": "Compare fixed reading budgets with slots reserved for references.",
+      "test": "Replay the paired topic rankings and the coverage of ungraded references."
+    },
+    {
+      "id": "model:claims",
+      "status": "scenario",
+      "title": "Rank candidate publication pairs and check for later witnesses.",
+      "test": "Change the calendar boundary and recover direct references missing from the first search."
+    },
+    {
+      "id": "model:escalation",
+      "status": "scenario",
+      "title": "Choose which claims receive a second wording or cohort check.",
+      "test": "Test the rules on unseen sentence forms. Count wrong confident responses as well as abstentions."
+    },
+    {
+      "id": "model:hidden-inputs",
+      "status": "calibrated",
+      "title": "Predict recorded inventory inputs from an output's industry.",
+      "test": "Keep output families separate and compare held-out squared error and fixed-budget recall."
+    },
+    {
+      "id": "model:locality",
+      "status": "calibrated",
+      "title": "Estimate same-state frequencies for new recipient clusters using purchase families.",
+      "test": "Re-evaluate sparse groups in a later award period and check recipient leakage."
+    },
+    {
+      "id": "model:slot-policy",
+      "status": "scenario",
+      "title": "Estimate the future value of an observation slot under stable or changing arrivals.",
+      "test": "Compare the known law, a learned rule and the unlimited-slot control on identical queues."
+    },
+    {
+      "id": "model:peak-growth",
+      "status": "calibrated",
+      "title": "Continue recent data-center peak growth and compare it with the utility projection.",
+      "test": "Check the same customer group, month and peak definition when the new observation arrives."
+    },
+    {
+      "id": "model:grants",
+      "status": "calibrated",
+      "title": "Prioritize checks for persistent publication gaps by institute and award size.",
+      "test": "Test another funding cohort and compare the frozen ranking against uniform selection."
+    },
+    {
+      "id": "model:routes",
+      "status": "calibrated",
+      "title": "Compare the latest and three-year histories for the third candidate supplier country.",
+      "test": "Recheck held-out headings, dates and importer concentration. Confirm identities separately before any firm-level inference."
+    },
+    {
+      "id": "evidence:paired-reads",
+      "status": "observed",
+      "title": "Paired Collab-CXR observations used in several rereading comparisons.",
+      "test": "Check the source hash, exclusions, reader and film identities and which recordings enter each analysis."
+    },
+    {
+      "id": "evidence:effects",
+      "status": "observed",
+      "title": "Six published estimates and interval limits grouped for a borrowing example.",
+      "test": "Check treatment orientation, population definitions and follow-up reuse in the six reports."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "model:borrowing"
+      ],
+      "locator": "research/evidence-frontier/methods.md#how-much-evidence-to-share",
+      "reason": "Leave one observed log hazard ratio out at a time and predict it using the other estimates."
+    },
+    {
+      "source": "model:borrowing",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/borrowing.py",
+        "evidence:effects"
+      ],
+      "locator": "research/evidence-frontier/methods.md#how-much-evidence-to-share",
+      "reason": "Leave one observed log hazard ratio out at a time and predict it using the other estimates."
+    },
+    {
+      "source": "model:borrowing",
+      "relation": "assumes",
+      "targets": [
+        "assumption:sharing"
+      ],
+      "locator": "research/evidence-frontier/methods.md#how-much-evidence-to-share",
+      "reason": "The partial-sharing prior gives the two group means a correlation of 0.5 and a standard deviation of 0.7 each."
+    },
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "model:literature"
+      ],
+      "locator": "research/evidence-frontier/methods.md#what-can-be-projected",
+      "reason": "The projection uses five-year rates per million titled records."
+    },
+    {
+      "source": "model:literature",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/frontier.py"
+      ],
+      "locator": "research/evidence-frontier/methods.md#what-can-be-projected",
+      "reason": "The projection uses five-year rates per million titled records."
+    },
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "model:reading"
+      ],
+      "locator": "research/evidence-frontier/methods.md#read-a-paper-check-the-brief-or-stop",
+      "reason": "The reading paths in training topics supply the options for the context decision."
+    },
+    {
+      "source": "model:reading",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/context_value.py"
+      ],
+      "locator": "research/evidence-frontier/methods.md#read-a-paper-check-the-brief-or-stop",
+      "reason": "The reading paths in training topics supply the options for the context decision."
+    },
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "model:precision"
+      ],
+      "locator": "research/evidence-frontier/methods.md#one-trial-can-change-a-decision-without-supplying-a-universal-score",
+      "reason": "Reported confidence limits set illustrative precision. The decision weights are invented."
+    },
+    {
+      "source": "model:precision",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/decision.py",
+        "pmid:31774954"
+      ],
+      "locator": "research/evidence-frontier/methods.md#one-trial-can-change-a-decision-without-supplying-a-universal-score",
+      "reason": "Reported confidence limits set illustrative precision. The decision weights are invented."
+    },
+    {
+      "source": "research/observability/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:portfolio"
+      ],
+      "locator": "research/observability/README.md#industry-labels-from-two-sources",
+      "reason": "The comparison reuses the earlier labels and adds patent features. It supplies no firm-level production relationship."
+    },
+    {
+      "source": "model:portfolio",
+      "relation": "uses",
+      "targets": [
+        "research/observability/portfolios.py",
+        "research/company-evidence/air.py",
+        "research/company-evidence/air.md",
+        "research/material-paths/history_files.py",
+        "research/material-paths/patent_topics.py"
+      ],
+      "locator": "research/observability/README.md#industry-labels-from-two-sources",
+      "reason": "The comparison reuses the earlier labels and adds patent features. It supplies no firm-level production relationship."
+    },
+    {
+      "source": "research/observability/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:imaging"
+      ],
+      "locator": "research/observability/README.md#imaging-demand-and-service-capacity",
+      "reason": "The recorded prediction digest fixes the scenarios before scoring against the later rates."
+    },
+    {
+      "source": "model:imaging",
+      "relation": "uses",
+      "targets": [
+        "research/observability/imaging.py",
+        "research/observability/imaging.sha256",
+        "data/collections/health-medicare-v1.json"
+      ],
+      "locator": "research/observability/README.md#imaging-demand-and-service-capacity",
+      "reason": "The recorded prediction digest fixes the scenarios before scoring against the later rates."
+    },
+    {
+      "source": "research/second-read/allocation.md",
+      "relation": "uses",
+      "targets": [
+        "model:reader-allocation"
+      ],
+      "locator": "research/second-read/allocation.md",
+      "reason": "A learned policy allocates limited slots among first reads with a fixed panel reference."
+    },
+    {
+      "source": "model:reader-allocation",
+      "relation": "uses",
+      "targets": [
+        "research/second-read/reader_queue.py",
+        "evidence:paired-reads"
+      ],
+      "locator": "research/second-read/allocation.md",
+      "reason": "A learned policy allocates limited slots among first reads with a fixed panel reference."
+    },
+    {
+      "source": "research/second-read/stream.md",
+      "relation": "uses",
+      "targets": [
+        "model:reader-stream"
+      ],
+      "locator": "research/second-read/stream.md",
+      "reason": "The scoring experiment values skipped future opportunities as well as the current one."
+    },
+    {
+      "source": "model:reader-stream",
+      "relation": "uses",
+      "targets": [
+        "research/second-read/stream.py",
+        "research/second-read/reader_queue.py",
+        "evidence:paired-reads"
+      ],
+      "locator": "research/second-read/stream.md",
+      "reason": "The scoring experiment values skipped future opportunities as well as the current one."
+    },
+    {
+      "source": "model:reader-stream",
+      "relation": "assumes",
+      "targets": [
+        "assumption:reread-weights"
+      ],
+      "locator": "research/second-read/stream.md",
+      "reason": "A miss weighs three, an extra positive one, and a review costs 0.05 in the stream comparison."
+    },
+    {
+      "source": "research/second-read/peer-vote.md",
+      "relation": "uses",
+      "targets": [
+        "model:peer-vote"
+      ],
+      "locator": "research/second-read/peer-vote.md",
+      "reason": "The peer comparison reuses the underlying films and observed first reads."
+    },
+    {
+      "source": "model:peer-vote",
+      "relation": "uses",
+      "targets": [
+        "research/second-read/peer_vote.py",
+        "evidence:paired-reads"
+      ],
+      "locator": "research/second-read/peer-vote.md",
+      "reason": "The peer comparison reuses the underlying films and observed first reads."
+    },
+    {
+      "source": "research/question-search/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:search"
+      ],
+      "locator": "research/question-search/README.md#what-worked",
+      "reason": "Each search rule is scored against the same graded pool after the ranking is fixed."
+    },
+    {
+      "source": "model:search",
+      "relation": "uses",
+      "targets": [
+        "research/question-search/rank.py",
+        "research/question-search/score.py",
+        "research/question-search/materials.py",
+        "research/question-search/commitment.py",
+        "research/question-search/commitment.json"
+      ],
+      "locator": "research/question-search/README.md#what-worked",
+      "reason": "Each search rule is scored against the same graded pool after the ranking is fixed."
+    },
+    {
+      "source": "research/question-search/review.md",
+      "relation": "uses",
+      "targets": [
+        "model:missing-grades"
+      ],
+      "locator": "research/question-search/review.md#from-search-to-a-decision",
+      "reason": "Only unresolved judgments that can change the result of a case enter this comparison."
+    },
+    {
+      "source": "model:missing-grades",
+      "relation": "uses",
+      "targets": [
+        "research/question-search/review.py",
+        "research/question-search/comparison.py",
+        "research/question-search/results.json"
+      ],
+      "locator": "research/question-search/review.md#from-search-to-a-decision",
+      "reason": "Only unresolved judgments that can change the result of a case enter this comparison."
+    },
+    {
+      "source": "research/question-search/transfer-review.md",
+      "relation": "uses",
+      "targets": [
+        "model:review-updates"
+      ],
+      "locator": "research/question-search/transfer-review.md#what-updating-does",
+      "reason": "One answer can alter which unresolved paper matters most."
+    },
+    {
+      "source": "model:review-updates",
+      "relation": "uses",
+      "targets": [
+        "research/question-search/transfer_review.py",
+        "research/question-search/transfer-results.json",
+        "research/question-search/review-costs.json"
+      ],
+      "locator": "research/question-search/transfer-review.md#what-updating-does",
+      "reason": "One answer can alter which unresolved paper matters most."
+    },
+    {
+      "source": "research/search-expansion/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:expansion"
+      ],
+      "locator": "research/search-expansion/README.md#what-happened",
+      "reason": "The precommitted rankings define the reference and lexical comparisons."
+    },
+    {
+      "source": "model:expansion",
+      "relation": "uses",
+      "targets": [
+        "research/search-expansion/expand.py",
+        "research/search-expansion/score_expansion.py",
+        "research/search-expansion/commitment.json"
+      ],
+      "locator": "research/search-expansion/README.md#what-happened",
+      "reason": "The precommitted rankings define the reference and lexical comparisons."
+    },
+    {
+      "source": "research/agent-language/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:claims"
+      ],
+      "locator": "research/agent-language/README.md#what-happened-in-pubmed",
+      "reason": "The specified cutoff separates candidate pairing from later witness lookup."
+    },
+    {
+      "source": "model:claims",
+      "relation": "uses",
+      "targets": [
+        "research/agent-language/pairs.py",
+        "research/agent-language/pair_study.py",
+        "research/agent-language/plan.py",
+        "research/agent-language/distinct.py"
+      ],
+      "locator": "research/agent-language/README.md#what-happened-in-pubmed",
+      "reason": "The specified cutoff separates candidate pairing from later witness lookup."
+    },
+    {
+      "source": "research/agent-language/escalation.md",
+      "relation": "uses",
+      "targets": [
+        "model:escalation"
+      ],
+      "locator": "research/agent-language/escalation.md#where-the-work-went",
+      "reason": "The retrospective comparison uses the already graded statements."
+    },
+    {
+      "source": "model:escalation",
+      "relation": "uses",
+      "targets": [
+        "research/agent-language/cohort_challenge.py",
+        "research/agent-language/cohort_claims.py",
+        "research/agent-language/cohort_scores.py",
+        "research/agent-language/escalation.py",
+        "research/agent-language/wording.py"
+      ],
+      "locator": "research/agent-language/escalation.md#where-the-work-went",
+      "reason": "The retrospective comparison uses the already graded statements."
+    },
+    {
+      "source": "research/production-graph/inputs.md",
+      "relation": "uses",
+      "targets": [
+        "model:hidden-inputs"
+      ],
+      "locator": "research/production-graph/inputs.md#results",
+      "reason": "Industry and global frequencies are fitted using the training products only."
+    },
+    {
+      "source": "model:hidden-inputs",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/hidden_inputs.py",
+        "research/production-graph/input-lock.json",
+        "data/collections/uslci-v1.json"
+      ],
+      "locator": "research/production-graph/inputs.md#results",
+      "reason": "Industry and global frequencies are fitted using the training products only."
+    },
+    {
+      "source": "research/procurement-locality/holdout.md",
+      "relation": "uses",
+      "targets": [
+        "model:locality"
+      ],
+      "locator": "research/procurement-locality/holdout.md#primary-result",
+      "reason": "The holdout uses the FY2025 fit and frozen decisions. A separate symbolic argument examines a fixed prior."
+    },
+    {
+      "source": "model:locality",
+      "relation": "uses",
+      "targets": [
+        "research/procurement-locality/holdout.py",
+        "research/procurement-locality/holdout-model.json",
+        "research/procurement-locality/holdout-commitment.json"
+      ],
+      "locator": "research/procurement-locality/holdout.md#primary-result",
+      "reason": "The holdout uses the FY2025 fit and frozen decisions. A separate symbolic argument examines a fixed prior."
+    },
+    {
+      "source": "research/value-of-information/slots.md",
+      "relation": "uses",
+      "targets": [
+        "model:slot-policy"
+      ],
+      "locator": "research/value-of-information/slots.md",
+      "reason": "The simulation compares realized losses under the same arrivals."
+    },
+    {
+      "source": "model:slot-policy",
+      "relation": "uses",
+      "targets": [
+        "research/value-of-information/slots.py",
+        "research/value-of-information/slots-lock.json",
+        "research/value-of-information/score_slots.py"
+      ],
+      "locator": "research/value-of-information/slots.md",
+      "reason": "The simulation compares realized losses under the same arrivals."
+    },
+    {
+      "source": "research/data-centers/meter.md",
+      "relation": "uses",
+      "targets": [
+        "model:peak-growth"
+      ],
+      "locator": "research/data-centers/meter.md",
+      "reason": "The forecast methods use the earlier utility series, distinct from national opening estimates."
+    },
+    {
+      "source": "model:peak-growth",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/meter.py",
+        "research/data-centers/utility-results.json"
+      ],
+      "locator": "research/data-centers/meter.md",
+      "reason": "The forecast methods use the earlier utility series, distinct from national opening estimates."
+    },
+    {
+      "source": "research/grant-traces/transfer.md",
+      "relation": "uses",
+      "targets": [
+        "model:grants"
+      ],
+      "locator": "research/grant-traces/transfer.md#how-did-the-rankings-do",
+      "reason": "The targets and budget define the comparison. Missing links can reflect incomplete reporting."
+    },
+    {
+      "source": "model:grants",
+      "relation": "uses",
+      "targets": [
+        "research/grant-traces/grade_review.py",
+        "research/grant-traces/commitment-v1.json",
+        "research/grant-traces/outcomes.sql"
+      ],
+      "locator": "research/grant-traces/transfer.md#how-did-the-rankings-do",
+      "reason": "The targets and budget define the comparison. Missing links can reflect incomplete reporting."
+    },
+    {
+      "source": "research/export-entry/consumer-results.md",
+      "relation": "uses",
+      "targets": [
+        "model:routes"
+      ],
+      "locator": "research/export-entry/consumer-results.md",
+      "reason": "The third choice is fixed before evaluating later import changes."
+    },
+    {
+      "source": "model:routes",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/consumer.py",
+        "research/export-entry/consumer-lock.json",
+        "research/export-entry/lookback.py"
+      ],
+      "locator": "research/export-entry/consumer-results.md",
+      "reason": "The third choice is fixed before evaluating later import changes."
+    },
+    {
+      "source": "evidence:paired-reads",
+      "relation": "uses",
+      "targets": [
+        "research/second-read/selection.py",
+        "research/second-read/lock.json"
+      ],
+      "locator": "research/second-read/README.md#ten-rereads-per-reader",
+      "reason": "The input check fixes the shared study material. A different decision rule does not create a new patient sample."
+    },
+    {
+      "source": "evidence:effects",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/effects.csv"
+      ],
+      "locator": "research/evidence-frontier/methods.md#how-much-evidence-to-share",
+      "reason": "Each table row supplies the PMID and interval for one selected estimate."
+    },
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/cohort_review.csv",
+        "research/evidence-frontier/cohorts.py"
+      ],
+      "locator": "research/evidence-frontier/methods.md#from-raw-text-to-a-traceable-graph",
+      "reason": "Reviewed pairs and their reasons determine which candidate reports are flagged for possible reuse."
+    },
+    {
+      "source": "research/value-of-information/slots.md",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Information.slot_threshold"
+      ],
+      "locator": "research/value-of-information/slots.md",
+      "reason": "The future cost of consuming the slot enters the threshold. The theorem alone cannot supply the arrival law."
+    },
+    {
+      "source": "research/production-graph/parts_sources.py",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/robot-parts-lock.json"
+      ],
+      "locator": "research/production-graph/components.md#replay",
+      "reason": "The part evidence check verifies the pinned bill, drawings and specifications."
+    },
+    {
+      "source": "q:worlds.transfer",
+      "relation": "uses",
+      "targets": [
+        "model:locality"
+      ],
+      "locator": "research/procurement-locality/holdout.md#primary-result",
+      "reason": "The question concerns the fitted locality comparison on new recipient clusters."
+    }
+  ]
+}

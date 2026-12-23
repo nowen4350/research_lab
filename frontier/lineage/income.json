@@ -1,0 +1,127 @@
+{
+  "nodes": [
+    {
+      "id": "claim:domestic",
+      "status": "conditional",
+      "title": "An unchanged quantity can coincide with opposite income changes for a vendor and the home group.",
+      "test": "Check buyer residence, ownership, payroll and any payments outside the closed example."
+    },
+    {
+      "id": "model:ledger",
+      "status": "scenario",
+      "title": "One-period accounting for a purchasing firm, a vendor and employees.",
+      "test": "Verify both accounts add to zero and compare cases with the same quantity."
+    },
+    {
+      "id": "assumption:closed-ledger",
+      "status": "scenario",
+      "title": "Other receipts, expenses, ownership fractions and final quantity remain fixed.",
+      "test": "Test for new tasks, reemployment, changes of owner, new exports and variable compute charges."
+    },
+    {
+      "id": "claim:optimizing",
+      "status": "conditional",
+      "title": "The buyer's outside cost can be an optimal quote, and rejecting equality can remove every maximizing real quote.",
+      "test": "Vary the tie rule and price grid. Compare the objective over accepted and refused offers."
+    },
+    {
+      "id": "assumption:ceiling",
+      "status": "hypothesis",
+      "title": "A single buyer accepts exactly up to a known outside cost and the vendor can decline without paying the avoidable cost.",
+      "test": "Inspect renewal bids, migration costs, buyer responses at equality and enforceable price increments."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/income.md",
+      "relation": "reports",
+      "targets": [
+        "claim:domestic",
+        "claim:optimizing"
+      ],
+      "locator": "research/productive-capacity/income.md",
+      "reason": "Income accounting and the optional choice of price use different assumptions."
+    },
+    {
+      "source": "claim:domestic",
+      "relation": "uses",
+      "targets": [
+        "claim:design-fee",
+        "model:ledger"
+      ],
+      "locator": "research/productive-capacity/income.md#follow-one-payment",
+      "reason": "A single affordable unit is held fixed across the contract cases."
+    },
+    {
+      "source": "claim:domestic",
+      "relation": "assumes",
+      "targets": [
+        "assumption:closed-ledger"
+      ],
+      "locator": "research/productive-capacity/income.md#follow-one-payment",
+      "reason": "Changes in buyer and vendor profits and pay by residence exhaust the changing flows."
+    },
+    {
+      "source": "claim:domestic",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Income.one_order",
+        "lean:Studies.Income.domestic_change",
+        "lean:ResearchLab.Incidence.balance",
+        "lean:ResearchLab.Incidence.loss_iff"
+      ],
+      "locator": "research/productive-capacity/income.md#follow-one-payment",
+      "reason": "The independent income change and feasibility results require no price optimization."
+    },
+    {
+      "source": "model:ledger",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/test_income.py",
+        "research/productive-capacity/capital.py"
+      ],
+      "locator": "research/productive-capacity/income.md#follow-one-payment",
+      "reason": "One installed unit and an exact split of the fee change."
+    },
+    {
+      "source": "claim:optimizing",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Incidence.ceiling_optimal_iff",
+        "lean:ResearchLab.Incidence.no_best_strict",
+        "lean:Studies.Income.reversal"
+      ],
+      "locator": "research/productive-capacity/income.md#an-optional-price-model",
+      "reason": "Compare the two tie rules, including refusal, and check the stated numerical example."
+    },
+    {
+      "source": "claim:optimizing",
+      "relation": "assumes",
+      "targets": [
+        "assumption:ceiling"
+      ],
+      "locator": "research/productive-capacity/income.md#an-optional-price-model",
+      "reason": "The known alternative caps an accepted quote. Acceptance at equality differs between the two models."
+    },
+    {
+      "source": "q:worlds.ownership",
+      "relation": "uses",
+      "targets": [
+        "claim:domestic",
+        "claim:optimizing"
+      ],
+      "locator": "research/productive-capacity/income.md",
+      "reason": "This closes the accounting example and the conditional repricing comparison only."
+    },
+    {
+      "source": "assumption:ceiling",
+      "relation": "context",
+      "targets": [
+        "https://ideas.repec.org/p/nuf/econwp/0607.html",
+        "doi:10.1086/670401"
+      ],
+      "locator": "research/productive-capacity/income.md#evidence-before-adoption",
+      "reason": "Switching and incidence motivate the test. Neither reference supplies the buyer rule."
+    }
+  ]
+}

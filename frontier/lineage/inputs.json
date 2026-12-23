@@ -1,0 +1,616 @@
+{
+  "nodes": [],
+  "links": [
+    {
+      "source": "research/agent-language/row_scores.py",
+      "relation": "uses",
+      "targets": [
+        "research/agent-language/lookup-lock.json"
+      ],
+      "locator": "research/agent-language/lookup.md",
+      "reason": "Scoring checks the frozen lookup decisions."
+    },
+    {
+      "source": "research/agent-language/cohort_challenge.py",
+      "relation": "uses",
+      "targets": [
+        "research/agent-language/trial_tables.py"
+      ],
+      "locator": "research/agent-language/cohort-results.md",
+      "reason": "The cohort questions rely on the interpreted source rows."
+    },
+    {
+      "source": "research/agent-language/cohort_scores.py",
+      "relation": "uses",
+      "targets": [
+        "research/agent-language/cohort_challenge.py"
+      ],
+      "locator": "research/agent-language/cohort-results.md",
+      "reason": "The challenge generator defines the claims being scored."
+    },
+    {
+      "source": "research/agent-language/direct.py",
+      "relation": "uses",
+      "targets": [
+        "research/agent-language/wider.py",
+        "research/agent-language/pair_study.py"
+      ],
+      "locator": "research/agent-language/coverage.md",
+      "reason": "The direct-reference check starts from the wider study selection."
+    },
+    {
+      "source": "research/agent-language/reproduce.md",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/extract.py"
+      ],
+      "locator": "research/agent-language/reproduce.md",
+      "reason": "The reproduction instructions use the extraction recipe for the shared text cohort."
+    },
+    {
+      "source": "research/cholangiocarcinoma/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/cholangiocarcinoma/cca_methods.sql",
+        "research/cholangiocarcinoma/source_reports.sql",
+        "research/cholangiocarcinoma/timeline.sql"
+      ],
+      "locator": "research/cholangiocarcinoma/README.md",
+      "reason": "The disease-specific method, source and time checks use these queries."
+    },
+    {
+      "source": "research/company-evidence/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/company-evidence/sensitivity.sql"
+      ],
+      "locator": "research/company-evidence/README.md",
+      "reason": "Repeat the applicant screen after a second name normalization."
+    },
+    {
+      "source": "research/company-evidence/air.md",
+      "relation": "uses",
+      "targets": [
+        "research/company-evidence/air.sha256"
+      ],
+      "locator": "research/company-evidence/air.md",
+      "reason": "The hash fixes predictions for the profile experiment."
+    },
+    {
+      "source": "research/data-centers/construction.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction-lock.json"
+      ],
+      "locator": "research/data-centers/README.md#construction-replay",
+      "reason": "Published predictions can be checked against the original commitment."
+    },
+    {
+      "source": "research/data-centers/targets.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/targets-lock.json"
+      ],
+      "locator": "research/data-centers/targets.md",
+      "reason": "Retain the original target estimates for later evaluation."
+    },
+    {
+      "source": "research/data-centers/gpu-power.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/equipment-query.sql"
+      ],
+      "locator": "research/data-centers/gpu-power.md",
+      "reason": "The saved literature search uses the equipment query."
+    },
+    {
+      "source": "research/data-centers/sources.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/turbine-query.sql",
+        "research/data-centers/turbine-reading.json"
+      ],
+      "locator": "research/data-centers/sources.md",
+      "reason": "These are the query and selections for the turbine literature check."
+    },
+    {
+      "source": "research/data-centers/cc_dispatch.py",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/ledger.py"
+      ],
+      "locator": "research/data-centers/power-gate.md",
+      "reason": "Input receipts and comparison of the published output use the same archive helper."
+    },
+    {
+      "source": "research/data-centers/outlook_inputs.py",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/outlook-files.json"
+      ],
+      "locator": "research/data-centers/targets.md",
+      "reason": "The forecast input check reads the archived outlook documents."
+    },
+    {
+      "source": "research/early-warning/policy.md",
+      "relation": "uses",
+      "targets": [
+        "research/early-warning/policy_search.py"
+      ],
+      "locator": "research/early-warning/policy.md",
+      "reason": "The policy screen depends on the declared search frame."
+    },
+    {
+      "source": "research/early-warning/contrasts.md",
+      "relation": "uses",
+      "targets": [
+        "research/early-warning/screen.py"
+      ],
+      "locator": "research/early-warning/contrasts.md",
+      "reason": "The randomized contrast counts use the registry screen."
+    },
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/replay.py",
+        "research/evidence-frontier/retrieval.py",
+        "research/evidence-frontier/questions.json"
+      ],
+      "locator": "research/evidence-frontier/methods.md#read-a-paper-check-the-brief-or-stop",
+      "reason": "Topics and ranking recipes determine which reading paths can be scored."
+    },
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/corpus.py",
+        "research/evidence-frontier/extract.py",
+        "research/evidence-frontier/registry_links.sql"
+      ],
+      "locator": "research/evidence-frontier/methods.md#from-raw-text-to-a-traceable-graph",
+      "reason": "The corpus, trial links and extraction code establish the candidate records."
+    },
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/registry.py",
+        "research/evidence-frontier/trec_source.py",
+        "research/evidence-frontier/recovery.py"
+      ],
+      "locator": "research/evidence-frontier/methods.md#three-evaluation-samples",
+      "reason": "The evaluation sets include registry titles, graded topics and a terminology check."
+    },
+    {
+      "source": "research/evidence-frontier/methods.md",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/full_text.py"
+      ],
+      "locator": "research/evidence-frontier/methods.md#where-to-pay-for-full-text",
+      "reason": "The full-text comparison is based on the matched archive."
+    },
+    {
+      "source": "research/evidence-frontier/atlas.py",
+      "relation": "context",
+      "targets": [
+        "research/evidence-frontier/reader.js"
+      ],
+      "locator": "research/evidence-frontier/README.md",
+      "reason": "The reading interface displays the paper graph. It is not an input to the scores."
+    },
+    {
+      "source": "research/export-entry/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/compare.sql"
+      ],
+      "locator": "research/export-entry/README.md",
+      "reason": "The exploratory comparison compares values from two releases under the selected headings."
+    },
+    {
+      "source": "research/export-entry/leads.md",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/leads-lock.json"
+      ],
+      "locator": "research/export-entry/leads.md",
+      "reason": "The lock records the original ranking lists."
+    },
+    {
+      "source": "research/export-entry/product_leads.py",
+      "relation": "uses",
+      "targets": [
+        "evidence:entry-panel"
+      ],
+      "locator": "research/export-entry/leads.md",
+      "reason": "The ranking exercise reuses the historical national product panel."
+    },
+    {
+      "source": "research/export-entry/threshold.md",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/threshold-lock.json",
+        "research/export-entry/product_leads.py"
+      ],
+      "locator": "research/export-entry/threshold.md",
+      "reason": "The threshold comparison fixes the queues against the original ranking study."
+    },
+    {
+      "source": "research/export-entry/precision.md",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/precision-lock.json",
+        "research/export-entry/threshold.py",
+        "research/export-entry/persistence.py"
+      ],
+      "locator": "research/export-entry/precision.md",
+      "reason": "Precision is evaluated using a separate frozen ordering and the same outcome refresh."
+    },
+    {
+      "source": "research/export-entry/persistence.md",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/threshold-lock.json",
+        "research/export-entry/persistence.py",
+        "research/export-entry/threshold.py"
+      ],
+      "locator": "research/export-entry/persistence.md",
+      "reason": "Later outcomes are evaluated on the previously selected queues."
+    },
+    {
+      "source": "research/export-entry/gap_review.py",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/followup_gaps.py"
+      ],
+      "locator": "research/export-entry/review.md",
+      "reason": "The audit needs the specific gaps in the later observations."
+    },
+    {
+      "source": "research/export-entry/routes.md",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/routes.py",
+        "research/export-entry/routes.sql",
+        "research/export-entry/route-score.sql"
+      ],
+      "locator": "research/export-entry/routes.md",
+      "reason": "Candidate routes and subsequent scores come from separate queries."
+    },
+    {
+      "source": "research/export-entry/lookback.py",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/routes.py"
+      ],
+      "locator": "research/export-entry/lookback.md",
+      "reason": "The lookback comparison uses the route definitions."
+    },
+    {
+      "source": "research/export-entry/consumer.py",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/routes.py"
+      ],
+      "locator": "research/export-entry/consumer-results.md",
+      "reason": "The consumer test reuses the code that constructs the candidate routes."
+    },
+    {
+      "source": "research/grant-traces/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/grant-traces/compare_readers.py",
+        "research/grant-traces/funding_amounts.py",
+        "research/grant-traces/trail.sql"
+      ],
+      "locator": "research/grant-traces/README.md",
+      "reason": "These checks reconcile funding totals, reader versions and links to publications."
+    },
+    {
+      "source": "research/growth-feasibility/aneurysm.py",
+      "relation": "uses",
+      "targets": [
+        "research/growth-feasibility/aneurysm_data.py"
+      ],
+      "locator": "research/growth-feasibility/aneurysm.md",
+      "reason": "The historical replay uses the verified source and its inclusion rules."
+    },
+    {
+      "source": "research/material-paths/production.md",
+      "relation": "uses",
+      "targets": [
+        "research/material-paths/industry.sql",
+        "research/material-paths/mine-summary.sql"
+      ],
+      "locator": "research/material-paths/production.md",
+      "reason": "Industry and mineral summaries bound the interpretation of the production screen."
+    },
+    {
+      "source": "research/micromachines/fork.md",
+      "relation": "uses",
+      "targets": [
+        "research/micromachines/fork.py",
+        "research/micromachines/fork_scores.py"
+      ],
+      "locator": "research/micromachines/fork.md",
+      "reason": "Separate the decision rule from the scoring of the frozen selections."
+    },
+    {
+      "source": "research/micromachines/rare.md",
+      "relation": "uses",
+      "targets": [
+        "research/micromachines/rare-lock.json",
+        "research/micromachines/rare.py"
+      ],
+      "locator": "research/micromachines/rare.md",
+      "reason": "The comparison uses the new fixed choices and shares part of the fork model."
+    },
+    {
+      "source": "research/micromachines/rare.py",
+      "relation": "uses",
+      "targets": [
+        "research/micromachines/fork.py"
+      ],
+      "locator": "research/micromachines/rare.md",
+      "reason": "The alternative scenarios reuse the underlying chain."
+    },
+    {
+      "source": "research/observability/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/observability/metal.py"
+      ],
+      "locator": "research/observability/README.md#aluminum-accounting",
+      "reason": "The balance is computed from the reported flows and stock adjustment."
+    },
+    {
+      "source": "research/observability/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/observability/signals.py"
+      ],
+      "locator": "research/observability/README.md#regional-nighttime-light",
+      "reason": "The two light comparisons depend on the paths and masks used."
+    },
+    {
+      "source": "research/observability/signals.py",
+      "relation": "uses",
+      "targets": [
+        "sha256:916e2a10f3f98dc7b4bc4b9556c4bd1556b64e05afb39b4dd1fe81c8d37b78dd"
+      ],
+      "locator": "research/observability/README.md#regional-nighttime-light",
+      "reason": "The code verifies the exact province-ratio file before comparing paths."
+    },
+    {
+      "source": "research/production-graph/brand_read.py",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/brand-fields.sql",
+        "research/production-graph/brand-mentions.sql",
+        "research/production-graph/brand-scope.sql",
+        "research/production-graph/treasury_inputs.py",
+        "research/production-graph/vintages.py"
+      ],
+      "locator": "research/production-graph/brands.md",
+      "reason": "The brand comparison depends on the common action scope and extraction definitions."
+    },
+    {
+      "source": "research/production-graph/brands.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/description-results.json"
+      ],
+      "locator": "research/production-graph/brands.md",
+      "reason": "The separate comparison examines coverage of descriptions in the selected groups."
+    },
+    {
+      "source": "research/production-graph/description_coverage.py",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/description-coverage.sql",
+        "research/production-graph/brand-fields.sql"
+      ],
+      "locator": "research/production-graph/brands.md",
+      "reason": "The word coverage experiment uses the same fields and its own aggregation."
+    },
+    {
+      "source": "research/production-graph/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/products-results.json",
+        "research/production-graph/robot-parts.json",
+        "research/production-graph/study_replay.py"
+      ],
+      "locator": "research/production-graph/README.md#replay",
+      "reason": "The replay checks the published product links and the separate parts option."
+    },
+    {
+      "source": "research/production-graph/components.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/robot-parts.json"
+      ],
+      "locator": "research/production-graph/components.md",
+      "reason": "The configured design determines the board counts used in the bill."
+    },
+    {
+      "source": "research/production-graph/robotics.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/magnet_choice.py",
+        "research/production-graph/trade_baskets.py"
+      ],
+      "locator": "research/production-graph/robotics.md",
+      "reason": "The outside purchase calculation and the market baskets are distinct exercises."
+    },
+    {
+      "source": "research/production-graph/trade_baskets.py",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/partners.sql"
+      ],
+      "locator": "research/production-graph/robotics.md",
+      "reason": "Partner counts and shares are calculated from the selected product baskets."
+    },
+    {
+      "source": "research/production-graph/purchasing-results.json",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/reports.py",
+        "research/production-graph/years.json"
+      ],
+      "locator": "research/production-graph/procurement.md",
+      "reason": "The procurement comparisons use the archived award vintages recorded by the acquisition-year inventory."
+    },
+    {
+      "source": "research/production-graph/reports.py",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/examples.sql",
+        "research/production-graph/prime-fields.sql",
+        "research/production-graph/sub-fields.sql",
+        "research/production-graph/report-views.sql",
+        "research/production-graph/parent_check.py",
+        "research/production-graph/vintages.py",
+        "research/production-graph/treasury_inputs.py"
+      ],
+      "locator": "research/production-graph/procurement.md",
+      "reason": "The purchased inputs, parent checks and linked reporting examples share the same reporting views."
+    },
+    {
+      "source": "research/production-graph/parent_check.py",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/parents.sql"
+      ],
+      "locator": "research/production-graph/procurement.md",
+      "reason": "The parent check uses the reported parent identifiers."
+    },
+    {
+      "source": "research/production-graph/vintages.py",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/revisions.sql",
+        "research/production-graph/prime-fields.sql"
+      ],
+      "locator": "research/production-graph/brands.md",
+      "reason": "The current and historical extracts are compared on common prime fields."
+    },
+    {
+      "source": "research/production-graph/roomba_lifetimes.py",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/robot-repairs.sql"
+      ],
+      "locator": "research/production-graph/roomba-lifetimes.md",
+      "reason": "The repair sample is selected by the published query."
+    },
+    {
+      "source": "research/question-search/score.py",
+      "relation": "uses",
+      "targets": [
+        "research/question-search/measure.py"
+      ],
+      "locator": "research/question-search/README.md",
+      "reason": "The evaluator obtains the comparison metrics from the same fixed reading orders."
+    },
+    {
+      "source": "research/statistical-checks/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/statistical-checks/confounding.sql",
+        "research/statistical-checks/corrections.sql",
+        "research/statistical-checks/flags_standardized.sql",
+        "research/statistical-checks/interval_counts.sql",
+        "research/statistical-checks/shortlist.sql",
+        "research/statistical-checks/time_bias.sql"
+      ],
+      "locator": "research/statistical-checks/README.md#what-gets-counted",
+      "reason": "The queue checks include denominator coverage, standardization, corrections and textual design flags."
+    },
+    {
+      "source": "research/value-of-information/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/value-of-information/cases/rounding.json"
+      ],
+      "locator": "research/value-of-information/README.md",
+      "reason": "The rounding example uses the paired invoice and export answers."
+    },
+    {
+      "source": "research/second-read/selection.py",
+      "relation": "uses",
+      "targets": [
+        "research/archive_pin.py"
+      ],
+      "locator": "research/second-read/README.md#ten-rereads-per-reader",
+      "reason": "The common archive helper checks the original paired data bytes."
+    },
+    {
+      "source": "research/replication/sites.py",
+      "relation": "uses",
+      "targets": [
+        "research/archive_pin.py"
+      ],
+      "locator": "research/replication/README.md#reproduce",
+      "reason": "The sample converter verifies the source before extracting measurements."
+    },
+    {
+      "source": "research/transit/flights.py",
+      "relation": "uses",
+      "targets": [
+        "research/archive_pin.py"
+      ],
+      "locator": "research/transit/README.md#reproduce-from-scratch",
+      "reason": "Flight preparation verifies the source content before conversion."
+    },
+    {
+      "source": "research/observability/observation_graph.py",
+      "relation": "uses",
+      "targets": [
+        "research/value-of-information/voi.py"
+      ],
+      "locator": "research/observability/graph.md",
+      "reason": "The network compiler evaluates decisions using the finite planner shared with the earlier study."
+    },
+    {
+      "source": "research/early-warning/screen.py",
+      "relation": "uses",
+      "targets": [
+        "research/evidence-frontier/registry.py"
+      ],
+      "locator": "research/early-warning/contrasts.md",
+      "reason": "The screen uses the shared registry query parameters and retrieval functions."
+    },
+    {
+      "source": "research/second-read/reader_queue.py",
+      "relation": "uses",
+      "targets": [
+        "research/second-read/cxr_replay.py",
+        "research/second-read/selection.py"
+      ],
+      "locator": "research/second-read/stream.md",
+      "reason": "The online learner starts from the original recording and scoring definitions."
+    },
+    {
+      "source": "research/agent-language/allocation.md",
+      "relation": "context",
+      "targets": [
+        "research/agent-language/coverage.md"
+      ],
+      "locator": "research/agent-language/allocation.md",
+      "reason": "The earlier direct citation audit motivated which reference lists to inspect in a new sample."
+    },
+    {
+      "source": "research/data-centers/targets.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction.md"
+      ],
+      "locator": "research/data-centers/targets.md",
+      "reason": "The target comparison also quotes the later construction estimate. This dependency concerns that comparison only."
+    }
+  ]
+}

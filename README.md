@@ -6,6 +6,8 @@ A radiologist has time to revisit ten films. A manufacturer can check one suppli
 
 [Research studies](research/) · [Open questions](frontier/questions.md) · [Lean proofs](proofs/) · [Data catalog](data/) · [Paper search](papers/)
 
+[Trace a result](frontier/knowledge.md) from its sources through the model and its assumptions. The [research index](frontier/knowledge-index.md) links the papers to the Lean results they use.
+
 ## Try a decision
 
 A shipment is late. You can check tracking, call the supplier, or act immediately. Which do you do first?
@@ -30,6 +32,8 @@ python3 research/value-of-information supply --trace
 
 A faster step can move work into somebody else's queue. The lab connects small models, proves what follows from their assumptions, then tests predictions against observations. The difference between these kinds of evidence matters.
 
+**Who benefits from cheaper software?** Start with [which plant can finish more units](research/productive-capacity/capital.md). Then [follow the payment](research/productive-capacity/income.md) at unchanged output. [Chinese and US exports](research/export-entry/breadth.md) illustrate how much remains unknown about usable capacity.
+
 | Question | What we learned | Evidence |
 |---|---|---|
 | [Can a data center run on a year’s worth of wind and solar?](research/data-centers/hourly.md) | Even with four hours of storage, a constant load needed 9.4–9.5% of its energy from backup when wind and solar matched annual consumption. | Hourly simulation with three years of US generation data |
@@ -49,6 +53,7 @@ The [research frontier](frontier/questions.md) records open questions, dependenc
 python3 frontier init
 python3 frontier next --goal lab.challenge
 python3 frontier next --goal worlds.ensemble
+python3 frontier next --goal worlds.capital
 python3 frontier show worlds.transfer
 ```
 

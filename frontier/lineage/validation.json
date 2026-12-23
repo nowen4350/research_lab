@@ -1,0 +1,167 @@
+{
+  "nodes": [
+    {
+      "id": "claim:check-fee",
+      "status": "conditional",
+      "title": "In the cost example a common policy strictly improves throughout the interval exactly below 1.60. Making software free removes this guarantee.",
+      "test": "Evaluate all four policies, ties, reversed signals and both interval endpoints."
+    },
+    {
+      "id": "claim:chooser",
+      "status": "conditional",
+      "title": "Holding the chooser's incentives fixed can preserve a private best response even when the joint cost rises.",
+      "test": "Check who pays for rework and whether the chooser's payoff changed at any profile."
+    },
+    {
+      "id": "claim:information",
+      "status": "conditional",
+      "title": "A feasible free signal rule can lie between perfect information and the best fixed action in expected loss.",
+      "test": "Check normalization and the actual menu, including any mandatory responses or delay."
+    },
+    {
+      "id": "model:validation",
+      "status": "scenario",
+      "title": "Two actions and a noisy binary check under a range of rework rates.",
+      "test": "Reconcile conditional rates and downstream costs with a blind audit of both signal groups."
+    },
+    {
+      "id": "assumption:warning",
+      "status": "scenario",
+      "title": "Bad-order probability lies between 20% and 40%. Green occurs for 90% of good and 20% of bad orders at every such rate.",
+      "test": "Measure both conditional rates across periods and test whether the new order mix changes them."
+    },
+    {
+      "id": "assumption:charges",
+      "status": "scenario",
+      "title": "Manual work costs 100. Automation costs 70 plus a per-order software fee and 40 of extra work on bad orders.",
+      "test": "Separate software fees, timing, quality, workload, extra tasks and downstream verification in observed bills."
+    },
+    {
+      "id": "assumption:best-response",
+      "status": "hypothesis",
+      "title": "The choice already maximizes individual payoff against fixed others, with that payoff unchanged at every profile.",
+      "test": "Test whether contracts, timing or the actions of other teams change the chooser's alternatives."
+    },
+    {
+      "id": "assumption:ignore",
+      "status": "scenario",
+      "title": "A free observation leaves every constant action feasible with unchanged costs.",
+      "test": "Inspect queue delays and required action after a warning."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/validation.md",
+      "relation": "reports",
+      "targets": [
+        "claim:check-fee",
+        "claim:chooser",
+        "claim:information"
+      ],
+      "locator": "research/productive-capacity/validation.md",
+      "reason": "Separate the quality decision, incentive argument and cost bounds."
+    },
+    {
+      "source": "claim:check-fee",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Information.Binary.improves_iff",
+        "lean:ResearchLab.Information.Binary.uniform_iff",
+        "lean:Studies.Validation.paid",
+        "lean:Studies.Validation.waived"
+      ],
+      "locator": "research/productive-capacity/validation.md#work-backward-from-the-decision",
+      "reason": "One rule must beat both constant actions at every admissible rate. The proof allows either orientation."
+    },
+    {
+      "source": "claim:check-fee",
+      "relation": "uses",
+      "targets": [
+        "model:validation"
+      ],
+      "locator": "research/productive-capacity/validation.md#follow-the-two-possible-results",
+      "reason": "The cost example supplies the coefficients of the four contributions."
+    },
+    {
+      "source": "model:validation",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/validation.py",
+        "research/productive-capacity/test_validation.py"
+      ],
+      "locator": "research/productive-capacity/validation.md#verification",
+      "reason": "Enumerate complete bills and all four deterministic rules using rational arithmetic."
+    },
+    {
+      "source": "model:validation",
+      "relation": "assumes",
+      "targets": [
+        "assumption:warning",
+        "assumption:charges"
+      ],
+      "locator": "research/productive-capacity/validation.md#follow-the-two-possible-results",
+      "reason": "The branch totals use the signal quality within each state and the two costs relative to the manual method."
+    },
+    {
+      "source": "claim:chooser",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Validation.conflicting_costs",
+        "lean:ResearchLab.preference_reversal",
+        "lean:ResearchLab.no_preferred_switch"
+      ],
+      "locator": "research/productive-capacity/validation.md#who-pays-for-a-bad-order",
+      "reason": "The example separates the chooser's and the organization's costs. Preserving a best response also requires unchanged individual payoff at every profile."
+    },
+    {
+      "source": "claim:chooser",
+      "relation": "assumes",
+      "targets": [
+        "assumption:charges",
+        "assumption:best-response"
+      ],
+      "locator": "research/productive-capacity/validation.md#who-pays-for-a-bad-order",
+      "reason": "The best-response argument is conditional on the incentive structure. The accounting does not establish a response."
+    },
+    {
+      "source": "claim:information",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Information.signal_bounds"
+      ],
+      "locator": "research/productive-capacity/validation.md#which-check-should-the-lab-buy",
+      "reason": "Free information can be ignored. The finite menu of policies must contain all constant actions."
+    },
+    {
+      "source": "claim:information",
+      "relation": "assumes",
+      "targets": [
+        "assumption:ignore"
+      ],
+      "locator": "research/productive-capacity/validation.md#which-check-should-the-lab-buy",
+      "reason": "The expected-loss interpretation needs a feasible constant rule and normalized nonnegative probabilities."
+    },
+    {
+      "source": "claim:check-fee",
+      "relation": "context",
+      "targets": [
+        "arxiv:2612.09562",
+        "https://www.nationalacademies.org/read/12568/chapter/7",
+        "research/replication/README.md",
+        "research/value-of-information/slots.md"
+      ],
+      "locator": "research/productive-capacity/validation.md#what-would-distinguish-the-scenarios",
+      "reason": "Examples distinguish pricing information, ranking uncertain cases and allocating scarce checks. None calibrates this scenario."
+    },
+    {
+      "source": "q:worlds.validation",
+      "relation": "uses",
+      "targets": [
+        "claim:check-fee",
+        "claim:information"
+      ],
+      "locator": "research/productive-capacity/validation.md#work-backward-from-the-decision",
+      "reason": "The decision threshold depends on the probability range and the stated information menu. No strategic adoption assumption is needed."
+    }
+  ]
+}

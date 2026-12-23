@@ -1,0 +1,217 @@
+{
+  "nodes": [
+    {
+      "id": "claim:annual-loading",
+      "status": "exploratory",
+      "title": "The historical dispatch increment clears the annual comparison and only three of ten flat monthly increments.",
+      "test": "Rebuild on held-out years with regional transmission, reserves and peak-hour obligations."
+    },
+    {
+      "id": "assumption:dispatch-repeat",
+      "status": "empirical",
+      "title": "The best historical change in common-site average loading is available again.",
+      "test": "Check disaggregated heat rates, fuel contracts, outages and coincident regional load."
+    },
+    {
+      "id": "assumption:flat-rest",
+      "status": "scenario",
+      "title": "Other load and net imports stay flat in the national balance.",
+      "test": "Substitute independently forecast non-data-center load and imports."
+    },
+    {
+      "id": "evidence:143-sites",
+      "status": "observed",
+      "title": "Same-site January–October dispatch and summer capability for 143 sites.",
+      "test": "Recheck plant eligibility, historical generator keys and monthly generation."
+    },
+    {
+      "id": "model:dispatch",
+      "status": "scenario",
+      "title": "Annual energy residual and flat monthly increment comparison.",
+      "test": "Vary the commissioning and demand timing assumptions jointly."
+    },
+    {
+      "id": "claim:hourly-example",
+      "status": "exploratory",
+      "title": "A portfolio matched on annual energy can still require backup at particular hours.",
+      "test": "Compare the reported backup fraction with held-out regional hourly profiles."
+    },
+    {
+      "id": "model:hourly",
+      "status": "scenario",
+      "title": "Pooled and regional energy dispatch with fixed storage.",
+      "test": "Recompute from the seven pinned half-year files and perturb missing hours."
+    },
+    {
+      "id": "assumption:pooling",
+      "status": "scenario",
+      "title": "For the pooled calculation, energy can move without losses or congestion.",
+      "test": "Impose regional delivery limits and repeat the hour-by-hour calculation."
+    },
+    {
+      "id": "claim:storage",
+      "status": "conditional",
+      "title": "The ideal repeating storage requirement is the full range of cumulative net generation.",
+      "test": "Compare small traces with feasible opening inventory enumeration."
+    },
+    {
+      "id": "assumption:storage",
+      "status": "scenario",
+      "title": "A constant 1 GW load with no curtailment, losses or rate limits and free choice of starting inventory.",
+      "test": "Revisit the model if storage losses, charging limits or curtailment are material."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/data-centers/power-gate.md",
+      "relation": "reports",
+      "targets": [
+        "claim:annual-loading"
+      ],
+      "locator": "research/data-centers/power-gate.md#what-would-have-to-run-harder",
+      "reason": "This adjudicates the historical loading comparison only."
+    },
+    {
+      "source": "claim:annual-loading",
+      "relation": "assumes",
+      "targets": [
+        "assumption:dispatch-repeat",
+        "assumption:flat-rest"
+      ],
+      "locator": "research/data-centers/power-gate.md#what-would-have-to-run-harder",
+      "reason": "Annual surplus requires an assumed extra dispatch and a residual load calculation."
+    },
+    {
+      "source": "claim:annual-loading",
+      "relation": "uses",
+      "targets": [
+        "model:dispatch"
+      ],
+      "locator": "research/data-centers/power-gate.md#what-would-have-to-run-harder",
+      "reason": "Compare annual and monthly increments for the same plants."
+    },
+    {
+      "source": "assumption:dispatch-repeat",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:143-sites"
+      ],
+      "locator": "research/data-centers/power-gate.md#which-plants-count",
+      "reason": "The strongest January–October average was selected after examination."
+    },
+    {
+      "source": "evidence:143-sites",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/dispatch.json",
+        "research/data-centers/cc_dispatch.py"
+      ],
+      "locator": "research/data-centers/power-gate.md#which-plants-count",
+      "reason": "The cohort is restricted to repeatedly observed eligible combined-cycle sites."
+    },
+    {
+      "source": "model:dispatch",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/power_gate.py",
+        "research/data-centers/power-gate.json",
+        "research/data-centers/construction-results.json",
+        "research/data-centers/next-supply-results.json",
+        "research/data-centers/dispatch.json"
+      ],
+      "locator": "research/data-centers/power-gate.md#what-would-have-to-run-harder",
+      "reason": "Substitute the ramp demand, fleet change and common-site dispatch into the annual balance."
+    },
+    {
+      "source": "claim:annual-loading",
+      "relation": "context",
+      "targets": [
+        "research/data-centers/hourly.md"
+      ],
+      "locator": "research/data-centers/power-gate.md#what-would-have-to-run-harder",
+      "reason": "The hourly example poses a different question about timing."
+    },
+    {
+      "source": "research/data-centers/hourly.md",
+      "relation": "reports",
+      "targets": [
+        "claim:hourly-example",
+        "claim:storage"
+      ],
+      "locator": "research/data-centers/hourly.md",
+      "reason": "Separate an empirical profile exercise from an ideal storage theorem."
+    },
+    {
+      "source": "claim:hourly-example",
+      "relation": "uses",
+      "targets": [
+        "model:hourly"
+      ],
+      "locator": "research/data-centers/hourly.md#replay-the-hours",
+      "reason": "Use the normalized annual portfolio for the backup experiment."
+    },
+    {
+      "source": "model:hourly",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/hourly-results.json",
+        "research/data-centers/hours.py",
+        "research/data-centers/hours.sql",
+        "research/data-centers/hourly-files.json",
+        "research/data-centers/prior-hourly-files.json"
+      ],
+      "locator": "research/data-centers/hourly.md#measurement-limits",
+      "reason": "The hour-level aggregates use the two EIA source manifests. The output depends on the coverage rule."
+    },
+    {
+      "source": "model:hourly",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pooling"
+      ],
+      "locator": "research/data-centers/hourly.md#replay-the-hours",
+      "reason": "The pooled result is conditional on the geography of delivery."
+    },
+    {
+      "source": "claim:storage",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DataCenters.hourly_storage_iff"
+      ],
+      "locator": "research/data-centers/hourly.md#a-limit-we-can-prove",
+      "reason": "A full swing of cumulative net inflow characterizes the ideal inventory."
+    },
+    {
+      "source": "claim:storage",
+      "relation": "assumes",
+      "targets": [
+        "assumption:storage"
+      ],
+      "locator": "research/data-centers/hourly.md#a-limit-we-can-prove",
+      "reason": "Apply the mathematical criterion only to an ideal store."
+    },
+    {
+      "source": "research/data-centers/README.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DataCenters.possible_installations",
+        "lean:Studies.DataCenters.november_peak_bound",
+        "lean:Studies.DataCenters.annual_build_floor",
+        "lean:ResearchLab.Economics.cohort_change",
+        "lean:ResearchLab.Economics.constant_entry_change",
+        "lean:ResearchLab.Economics.cohort_growth_floor"
+      ],
+      "locator": "research/data-centers/README.md#proven-statements",
+      "reason": "Bound installations, coincident peaks and the contributions of earlier cohorts separately."
+    },
+    {
+      "source": "research/data-centers/construction.md",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Construction.operating_ceiling"
+      ],
+      "locator": "research/data-centers/construction.md#what-is-mathematically-bounded",
+      "reason": "A weighted mixture can never exceed its largest admissible completion count."
+    }
+  ]
+}

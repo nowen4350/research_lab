@@ -2277,5 +2277,193 @@
         "body": "Six of seven package inventories matched within four grams. Only 516 of 1,467 robot repair visits included an age. None supplied a full cohort for the same model."
       }
     ]
+  },
+  {
+    "id": "worlds.deadline",
+    "track": "worlds",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 35,
+    "question": "Which software release calendars can replace one another without losing downstream output?",
+    "reason": "Equal totals can conceal missed opportunities. The downstream user may have very little choice of review time.",
+    "next_step": "Model same-day service, expiring slots and interchangeable jobs. Allow deliberate idling.",
+    "test": "Prove the achievable deadline bound, the exact test for a gain and dominance across every calendar. Enumerate schedules through four days.",
+    "needs": [
+      "worlds.queues"
+    ],
+    "related": [
+      "capacity.hourly"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/productive-capacity/worlds.md",
+        "body": "Equal totals can conceal missed opportunities. The downstream user may have very little choice of review time."
+      }
+    ]
+  },
+  {
+    "id": "worlds.design",
+    "track": "worlds",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 35,
+    "question": "Which plant can finish more units when the design fee disappears?",
+    "reason": "A price reduction need not change the dates on which qualified work becomes available.",
+    "next_step": "Separate the fee and release-date interventions. Fix a common unit charge, budget, deadline and kit requirement.",
+    "test": "Prove the threshold for a target, the capacity comparison and a two-day reversal. Check the setup and unit charge boundaries.",
+    "needs": [
+      "worlds.deadline"
+    ],
+    "related": [
+      "capacity.software",
+      "capacity.factory"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/productive-capacity/capital.md",
+        "body": "A price reduction need not change the dates on which qualified work becomes available."
+      }
+    ]
+  },
+  {
+    "id": "worlds.breadth",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 35,
+    "question": "Can a count of persistent machinery exports rank the gains from cheaper software?",
+    "reason": "A record of activity may leave the available capacity for a new line unobserved.",
+    "next_step": "Compare China and the US in the same HS92 chapters by annual export value and national chapter share. Test identification even if physical commitments were known.",
+    "test": "Reconcile four- and six-digit totals, examine all positive cutoffs and prove which gain rankings survive known commitments alone.",
+    "needs": [
+      "worlds.design"
+    ],
+    "related": [
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/export-entry/breadth.md",
+        "body": "A record of activity may leave the available capacity for a new line unobserved."
+      }
+    ]
+  },
+  {
+    "id": "worlds.slack",
+    "track": "worlds",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 50,
+    "question": "Can independently recorded delivery calendars bound the benefit of a cheaper design?",
+    "reason": "We need a measure of capacity left after prior orders, at the actual acceptance date and quality standard.",
+    "next_step": "Find a single comparable product with dated configurations, offered acceptance slots, compatible stock, opening backlog, contractual charges and prior commitments. Document the unobserved fields before fitting anything.",
+    "test": "Freeze the target and deadline. Check that independent physical bounds contain accepted output. Use a second period to compare the prefix bound against the annual-total test, recording unused eligible slots and missed constraints.",
+    "needs": [
+      "worlds.breadth"
+    ],
+    "related": [
+      "worlds.ensemble",
+      "capacity.delivery"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/productive-capacity/capital.md",
+        "body": "We need a measure of capacity left after prior orders, at the actual acceptance date and quality standard."
+      }
+    ]
+  },
+  {
+    "id": "worlds.ownership",
+    "track": "worlds",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 50,
+    "question": "Who captures the value of cheaper designs when physical output is unchanged?",
+    "reason": "The same cost change could accrue to customers, suppliers or owners. A feasible quantity alone does not allocate income.",
+    "next_step": "Build a two-firm accounting example with matched quantities and known asset ownership. Keep the buyer, vendor and worker cash flows separate. Compare fixed contracts with a repricing option before choosing any behavioral model.",
+    "test": "Reconcile all receipts and payments. Find opposite changes in domestic income at equal physical output or prove the conditions excluding one ordering. Cite and review any market response assumption.",
+    "needs": [
+      "worlds.design"
+    ],
+    "related": [
+      "worlds.institutions"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/productive-capacity/capital.md",
+        "body": "The same cost change could accrue to customers, suppliers or owners. A feasible quantity alone does not allocate income."
+      }
+    ]
+  },
+  {
+    "id": "worlds.capital",
+    "track": "worlds",
+    "kind": "reason",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Which differences in productive capital change who benefits from cheaper software?",
+    "reason": "Distinguish feasible output, realized orders and domestic income. Cross-country comparisons require evidence on the same product and time horizon.",
+    "next_step": "Compose the capacity bounds and ownership accounts for a matched pair. Keep changes in cost, speed, quality and investment separate.",
+    "test": "Compare a fixed-capital scenario against one allowing investment and qualification lags. Freeze the population, observations and forecast before scoring held-out timelines. Report where plausible assumptions reverse the ranking.",
+    "needs": [
+      "worlds.slack",
+      "worlds.ownership"
+    ],
+    "related": [
+      "worlds.ensemble",
+      "lab.challenge"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/export-entry/breadth.md",
+        "body": "Distinguish feasible output, realized orders and domestic income. Cross-country comparisons require evidence on the same product and time horizon."
+      }
+    ]
+  },
+  {
+    "id": "worlds.validation",
+    "track": "worlds",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 40,
+    "question": "When is one quality check worth buying across a whole range of failure rates?",
+    "reason": "A cheaper automated action can change the value of information even at the same signal quality.",
+    "next_step": "Compare a single binary decision rule with both constant actions without selecting a probability inside the interval.",
+    "test": "Prove an exact fee cutoff for the interval. Include uninformative and reversed signals, and compare it with exhaustive decisions on a finite grid.",
+    "needs": ["worlds.design"],
+    "related": ["worlds.capital", "worlds.ownership"],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/productive-capacity/validation.md",
+        "body": "This scenario compares the cost of rework with the saving from automation and the cost of a check."
+      }
+    ]
+  },
+  {
+    "id": "worlds.expansion",
+    "track": "worlds",
+    "kind": "reason",
+    "priority": 4,
+    "minutes": 40,
+    "question": "Can identical expansion opportunities reverse which plant gains more from cheaper software?",
+    "reason": "The line that can match every feasible order may already have a higher output before the fee cut.",
+    "next_step": "Give both lines one identical project with a known qualification delay. Compare maximal units before and after each change.",
+    "test": "Prove dominance in levels at both horizons. Find a strict reversal in gains or rule it out and solve for every project price in the example.",
+    "needs": ["worlds.design"],
+    "related": ["worlds.slack", "worlds.capital"],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/productive-capacity/expansion.md",
+        "body": "A project can be chosen on the original terms as well as after the software discount."
+      }
+    ]
   }
 ]

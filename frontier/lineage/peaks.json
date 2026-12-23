@@ -1,0 +1,142 @@
+{
+  "nodes": [
+    {
+      "id": "claim:coincident-limit",
+      "status": "conditional",
+      "title": "The approved group’s simultaneous hourly mean cannot exceed 4,833 MW under the coverage and exact-sum assumptions.",
+      "test": "Compare coincident records with site peaks for the identical group and reporting interval."
+    },
+    {
+      "id": "claim:november-energy",
+      "status": "conditional",
+      "title": "For 721 local hours, the conditional energy ceiling is 3,484,593 MWh.",
+      "test": "Verify the hour convention, then derive the ceiling again from the reported peak sum."
+    },
+    {
+      "id": "assumption:reported-sum",
+      "status": "empirical",
+      "title": "Use the published 4,833 MW sum of individual maxima as exact.",
+      "test": "Check revisions and rounding. If needed, replace the equality with a conservative upper bound."
+    },
+    {
+      "id": "assumption:peak-coverage",
+      "status": "hypothesis",
+      "title": "Every included site’s peak bounds its hourly mean in every common reporting hour.",
+      "test": "Check time resolution, coverage, missing records and the set of approved loads."
+    },
+    {
+      "id": "assumption:local-month",
+      "status": "scenario",
+      "title": "Use the 721-hour local November 2026 for the energy comparison.",
+      "test": "Verify meter timestamps. A fixed 30-day window has 720 hours."
+    },
+    {
+      "id": "evidence:november-peaks",
+      "status": "observed",
+      "title": "ERCOT reports a sum of individual peaks of 4,833 MW for the approved group.",
+      "test": "Verify page 9 of the November 2026 operational overview and the noncoincident definition."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/data-centers/texas.md",
+      "relation": "context",
+      "targets": [
+        "research/data-centers/operator-files.json"
+      ],
+      "locator": "research/data-centers/texas.md#what-the-measured-peaks-bound",
+      "reason": "The manifest covers all nine disclosures, including five company files outside the ERCOT comparison."
+    },
+    {
+      "source": "research/data-centers/texas.md",
+      "relation": "reports",
+      "targets": [
+        "claim:coincident-limit",
+        "claim:november-energy"
+      ],
+      "locator": "research/data-centers/texas.md#what-the-measured-peaks-bound",
+      "reason": "A simultaneous power ceiling and a monthly energy ceiling use different information."
+    },
+    {
+      "source": "claim:coincident-limit",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DataCenters.november_peak_bound"
+      ],
+      "locator": "research/data-centers/texas.md#what-the-measured-peaks-bound",
+      "reason": "Use the first conclusion, evaluated at each common hour. The reported sum enters as an equality hypothesis."
+    },
+    {
+      "source": "claim:coincident-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:reported-sum",
+        "assumption:peak-coverage"
+      ],
+      "locator": "research/data-centers/texas.md#what-the-measured-peaks-bound",
+      "reason": "A common-hour sum is bounded by the sum of site maxima if they cover every site and every such hour."
+    },
+    {
+      "source": "assumption:reported-sum",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:november-peaks"
+      ],
+      "locator": "research/data-centers/texas.md#four-distinct-populations",
+      "reason": "Page 9 describes a sum of individual monthly peaks for approved loads. This population is broader than data centers."
+    },
+    {
+      "source": "evidence:november-peaks",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/operator-files.json#/tx-peak.pdf",
+        "research/data-centers/operators.py",
+        "research/data-centers/build_inputs.py",
+        "research/data-centers/ledger.py",
+        "field:research/data-centers/operator-results.json#/ercot/approved_loads_nov_2026/sum_of_peaks_mw"
+      ],
+      "locator": "research/data-centers/texas.md#four-distinct-populations",
+      "reason": "Check the locked file bytes, extract page 9 and compare the reported sum_of_peaks_mw in the approved_loads_nov_2026 record."
+    },
+    {
+      "source": "claim:november-energy",
+      "relation": "uses",
+      "targets": [
+        "claim:coincident-limit",
+        "field:research/data-centers/operator-results.json#/ercot/approved_loads_nov_2026/hours",
+        "field:research/data-centers/operator-results.json#/ercot/approved_loads_nov_2026/energy_ceiling_mwh",
+        "proofs/CheckPeak.lean",
+        "research/data-centers/test_buildout.py"
+      ],
+      "locator": "research/data-centers/texas.md#what-the-measured-peaks-bound",
+      "reason": "The check reads the published MW, hour count and MWh and verifies the numerical application of both bounds. The enumeration varies peak timing."
+    },
+    {
+      "source": "claim:november-energy",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DataCenters.november_peak_bound"
+      ],
+      "locator": "research/data-centers/texas.md#what-the-measured-peaks-bound",
+      "reason": "Use the second conclusion for the local month. A different number of hours changes this ceiling."
+    },
+    {
+      "source": "claim:november-energy",
+      "relation": "assumes",
+      "targets": [
+        "assumption:local-month"
+      ],
+      "locator": "research/data-centers/texas.md#what-the-measured-peaks-bound",
+      "reason": "The chosen 721 one-hour periods include the repeated local hour."
+    },
+    {
+      "source": "assumption:local-month",
+      "relation": "uses",
+      "targets": [
+        "https://www.ercot.com/services/comm/mkt_notices/M-B103026-01"
+      ],
+      "locator": "research/data-centers/texas.md#what-the-measured-peaks-bound",
+      "reason": "The dashboard notice confirms a repeated hour. It does not establish the period used for every meter."
+    }
+  ]
+}

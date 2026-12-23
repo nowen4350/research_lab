@@ -21,6 +21,12 @@ Keep the research reproducible from Git. Keep the underlying collections private
 
 - Follow [the Lean layout](proofs/#where-a-proof-belongs). Use the pinned project in `proofs/` for new work. Put reusable mathematics in `ResearchLab/` and study applications in `Studies/`. Keep published standalone proofs replayable.
 - Import new modules directly from their library entry point. Link each application from the study with its hypotheses, units, theorem name and the check for any numerical inputs. Keep paper-only claims as explicit hypotheses. Run `just verify-proofs` as well as the study replay. Python QA does not run Lean.
+- Give every named result a companion research note. Run `just proof-links` after changing Lean and review the compiled dependency changes. Put assumptions connecting the result to measured inputs on the application. State their scope, evidence and failure test.
+
+## Keep the knowledge graph current
+
+- Follow [the dependency guide](frontier/knowledge.md). For each research note record its primary evidence, models, reused studies and relevant questions in `frontier/lineage/`. Cite the precise source for any borrowed premise. Keep untested choices explicit and seek owner review before using a contested assumption for a real forecast.
+- Before correcting a source run `just knowledge impact ID` and save a private export. Recheck the affected claims, including ones that lose a link. Stage new files, refresh `frontier/knowledge-index.md` with `just knowledge index` redirected there, then run `just knowledge check`. A citation alone does not establish dependence.
 
 ## Record what changed
 

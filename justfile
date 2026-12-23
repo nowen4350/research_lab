@@ -2,8 +2,9 @@
 qa: audit _scratch
     uv sync --locked
     uv run --locked python frontier/check_docs.py
-    uv run --locked ruff format --check data frontier papers research
-    uv run --locked ruff check --no-cache data frontier papers research
+    uv run --locked python frontier/knowledge.py check
+    uv run --locked ruff format --check data frontier papers proofs/dependencies.py research
+    uv run --locked ruff check --no-cache data frontier papers proofs/dependencies.py research
     TMPDIR="${TMPDIR:-$PWD/.local/tmp}" uv run --locked python -m pytest -q -o tmp_path_retention_policy=failed
     bash -n data/pubmed/sql
     shellcheck data/pubmed/sql
@@ -15,6 +16,16 @@ audit:
 # Check the study index and local Markdown files, section links and cross-references.
 docs:
     @uv run --locked python frontier/check_docs.py
+
+# Trace evidence, model assumptions and Lean dependencies from the Git file list.
+[positional-arguments]
+knowledge *args="check":
+    @uv run --locked python frontier/knowledge.py "$@"
+
+# Reconstruct the public graph and exercise breakages, challenges and corrections.
+verify-knowledge:
+    UV_NO_DEV=0 uv run --locked --offline python frontier/knowledge.py check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q frontier/test_knowledge.py
 
 # List private DuckDB inputs and row counts from their public locks.
 marts:
@@ -177,11 +188,38 @@ verify-funding root: (verify-grant-refresh root) (verify-grant-amounts root)
 worlds:
     cd research/productive-capacity && python3 worlds.py && python3 leadtime.py && lean Worlds.lean
 
+# Enumerate idle and busy schedules and replay the published trade comparison on fixtures.
+verify-capital:
+    python3 research/productive-capacity/capital.py
+    python3 research/productive-capacity/validation.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity/test_capital.py research/productive-capacity/test_income.py research/productive-capacity/test_validation.py research/export-entry/test_breadth.py
+
+# Rebuild both levels and both units of the US–China comparison from Atlas v18.
+verify-breadth root=".local/collections":
+    ATLAS_COLLECTIONS={{quote(root)}} uv run --locked --offline python research/export-entry/breadth.py --check
+
 # Check the shared Mathlib library and its declared axiom dependencies.
 verify-proofs:
     cd proofs/vendor && sha256sum --check SHA256SUMS
-    cd proofs && lake build && lake env lean Audit.lean
+    cd proofs && lake build && lake env lean Audit.lean && lake env lean CheckPeak.lean
+    python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
+
+# In a fresh release archive, reuse an existing cache for the pinned packages only.
+verify-cached-proofs packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    just verify-proofs
+
+# Rebuild the reported quantities from the nine archived operator files.
+verify-operators root=".local":
+    uv run --locked --offline python research/data-centers/operators.py {{quote(root)}}
+
+# Regenerate links from Lean proof terms, including the standalone studies.
+proof-links:
+    cd proofs && lake build
+    python3 proofs/dependencies.py
 
 verify-transfer:
     cd research/procurement-locality && lean Pooling.lean

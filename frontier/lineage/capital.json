@@ -1,0 +1,207 @@
+{
+  "nodes": [
+    {
+      "id": "claim:deadline",
+      "status": "conditional",
+      "title": "Every dated cut bounds completions and the greedy schedule attains the minimum.",
+      "test": "Compare dated eligible arrivals and independently recorded offered slots to completions."
+    },
+    {
+      "id": "claim:design-fee",
+      "status": "conditional",
+      "title": "The physical tests and setup fee limit jointly characterize positive targets.",
+      "test": "Verify kit availability and the full bill before treating a fee cut as decisive."
+    },
+    {
+      "id": "claim:gain",
+      "status": "conditional",
+      "title": "With fixed capacity a common funding increase has a larger quantity effect only across the relevant capacity range.",
+      "test": "Measure both affordability limits and bounds on usable capacity at matched quality."
+    },
+    {
+      "id": "claim:timing",
+      "status": "conditional",
+      "title": "Waiving the fee gains one early unit or six late units in the two-day example.",
+      "test": "Replay both price and timing interventions separately."
+    },
+    {
+      "id": "model:design-fee",
+      "status": "scenario",
+      "title": "One design, interchangeable jobs, expiring acceptance slots and compatible kits.",
+      "test": "Enumerate feasible schedules including deliberate idling."
+    },
+    {
+      "id": "assumption:queue",
+      "status": "scenario",
+      "title": "No opening backlog. Eligible configurations can wait and use same-day slots. Unused slots expire.",
+      "test": "Check timestamps, compatibility, opening balances and whether acceptance resources carry forward."
+    },
+    {
+      "id": "assumption:billing",
+      "status": "scenario",
+      "title": "One fee per positive run, fixed unit charge, one compatible kit per acceptance, no later assembly limit.",
+      "test": "Reconcile actual contracts, rework, cash timing, kit availability and final installation."
+    },
+    {
+      "id": "assumption:common-funding",
+      "status": "scenario",
+      "title": "Both lines share the same old and new affordability ceilings.",
+      "test": "Compare ceilings under actual budgets, currency units, licensing and variable charges."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/capital.md",
+      "relation": "reports",
+      "targets": [
+        "claim:deadline",
+        "claim:design-fee",
+        "claim:timing",
+        "claim:gain"
+      ],
+      "locator": "research/productive-capacity/capital.md",
+      "reason": "The example separates a design fee reduction from shifting the arrivals."
+    },
+    {
+      "source": "claim:deadline",
+      "relation": "assumes",
+      "targets": [
+        "assumption:queue"
+      ],
+      "locator": "research/productive-capacity/capital.md#the-deadline-test",
+      "reason": "The proof models jobs that can wait and slots that expire."
+    },
+    {
+      "source": "claim:deadline",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Flow.deadline_iff",
+        "lean:ResearchLab.Flow.optimal",
+        "lean:ResearchLab.Flow.capped_feasible",
+        "lean:ResearchLab.Flow.dominates_iff",
+        "lean:ResearchLab.Flow.gain_iff"
+      ],
+      "locator": "research/productive-capacity/capital.md#the-deadline-test",
+      "reason": "Prefix bounds are attainable. A single service pulse distinguishes any missing prefix."
+    },
+    {
+      "source": "claim:deadline",
+      "relation": "context",
+      "targets": [
+        "arxiv:1506.04657"
+      ],
+      "locator": "research/productive-capacity/capital.md#the-deadline-test",
+      "reason": "Equation 1 gives a service guarantee. Equality is proved independently for these discrete schedules."
+    },
+    {
+      "source": "claim:design-fee",
+      "relation": "uses",
+      "targets": [
+        "claim:deadline"
+      ],
+      "locator": "research/productive-capacity/capital.md#work-backward-from-a-target",
+      "reason": "The deadline is one of three independent feasibility checks."
+    },
+    {
+      "source": "claim:design-fee",
+      "relation": "assumes",
+      "targets": [
+        "assumption:billing"
+      ],
+      "locator": "research/productive-capacity/capital.md#work-backward-from-a-target",
+      "reason": "The bill is charged once per design and then per accepted unit."
+    },
+    {
+      "source": "claim:design-fee",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Capital.setup_limit",
+        "lean:ResearchLab.Capital.attainable_iff"
+      ],
+      "locator": "research/productive-capacity/capital.md#work-backward-from-a-target",
+      "reason": "The largest affordable setup fee follows after checking the positive target and variable bill."
+    },
+    {
+      "source": "claim:gain",
+      "relation": "uses",
+      "targets": [
+        "claim:design-fee"
+      ],
+      "locator": "research/productive-capacity/capital.md#when-more-capital-helps",
+      "reason": "The interpretation of the physical ceiling depends on the feasibility result."
+    },
+    {
+      "source": "claim:gain",
+      "relation": "assumes",
+      "targets": [
+        "assumption:common-funding"
+      ],
+      "locator": "research/productive-capacity/capital.md#when-more-capital-helps",
+      "reason": "Different affordability changes can alter the ordering."
+    },
+    {
+      "source": "claim:gain",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Capital.output_iff",
+        "lean:ResearchLab.Capital.larger_gain_iff",
+        "lean:ResearchLab.Capital.robust_gain_iff"
+      ],
+      "locator": "research/productive-capacity/capital.md#when-more-capital-helps",
+      "reason": "Bill and physical ceilings combine by minimum. The rank comparison holds at the closest adverse endpoints."
+    },
+    {
+      "source": "claim:timing",
+      "relation": "uses",
+      "targets": [
+        "claim:design-fee",
+        "model:design-fee"
+      ],
+      "locator": "research/productive-capacity/capital.md#two-days-and-one-design",
+      "reason": "The two changes are evaluated separately at fixed quality."
+    },
+    {
+      "source": "claim:timing",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Software.design_free",
+        "lean:Studies.Software.timing_reversal",
+        "lean:Studies.Software.faster"
+      ],
+      "locator": "research/productive-capacity/capital.md#two-days-and-one-design",
+      "reason": "The fee change and the accelerated run use the two-day calendars."
+    },
+    {
+      "source": "model:design-fee",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/capital.py",
+        "research/productive-capacity/test_capital.py",
+        "research/productive-capacity/worlds.py"
+      ],
+      "locator": "research/productive-capacity/capital.md#verification",
+      "reason": "The enumeration reuses the earlier queue as an independent implementation."
+    },
+    {
+      "source": "model:design-fee",
+      "relation": "assumes",
+      "targets": [
+        "assumption:queue",
+        "assumption:billing"
+      ],
+      "locator": "research/productive-capacity/capital.md#two-days-and-one-design",
+      "reason": "The computation uses identical jobs and one zero-or-positive bill."
+    },
+    {
+      "source": "research/productive-capacity/capital.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/worlds.md",
+        "arxiv:2302.06590",
+        "arxiv:2507.09089"
+      ],
+      "locator": "research/productive-capacity/capital.md#what-we-borrowed-and-what-is-still-open",
+      "reason": "Earlier results motivate separating time from money. They supply no numerical gain."
+    }
+  ]
+}

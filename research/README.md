@@ -4,6 +4,14 @@
 
 To see the work blocking the main question, run `python3 frontier init` followed by `python3 frontier next --goal lab.challenge`. Read the [working guide](../AGENTS.md) before starting a new test.
 
+## Who gains when software costs fall?
+
+[Paying to expand](productive-capacity/expansion.md) changes the answer. A plant that can always match its competitor's output can still gain fewer units from the discount.
+
+[The price of a quality check](productive-capacity/validation.md) can change when software gets cheaper. The example keeps the failure rate uncertain and works backward from two decisions.
+
+[Deadline and setup cost](productive-capacity/capital.md) · [Income and pricing](productive-capacity/income.md) · [US and Chinese exports](export-entry/breadth.md). Run `just verify-capital` with the locked development packages, `just verify-proofs` with Lean, and `just verify-breadth .local/source-cache` with the verified Atlas v18 cache. [Trace the dependencies](../frontier/knowledge.md) or browse the [paper and proof index](../frontier/knowledge-index.md).
+
 ## When does better evidence change a decision?
 
 - **A better score can leave the same practical choice.** [Sharing trade information](export-entry/transfer.md) improved probability forecasts in four cohorts. At [ten slots per list](export-entry/leads.md), the advantage reversed in one cohort.
@@ -11,6 +19,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 - **Check the cost of doing nothing.** [Always deferring](agent-language/tables.md) beat both lexical readers at the primary price. A [row checker](agent-language/lookup.md) improved on deferral but answered only 3.46% of eligible claims.
 
 ## What needs an independent check?
+
+[Texas site peaks](data-centers/texas.md#what-the-measured-peaks-bound) connect a reported sum of maxima to a conditional Lean bound. Run `just verify-operators .local` with the nine [archived disclosures](data-centers/operator-files.json), then `just verify-proofs` with the pinned Lean environment.
 
 - **Does acting on an earlier warning help?** The [first review](early-warning/policy.md) classified 51 papers. Two independent readers can now use the [same rubric](early-warning/policy-form.md) to look for a direct comparison. Keep earlier detection and better outcomes separate.
 - **Which answers need a second reader?** In a [replay of 480 generated statements](agent-language/escalation.md), a simpler first reader made nine errors that survived a review of every abstention. Test a sample of confident decisions on fresh, independently worded statements.

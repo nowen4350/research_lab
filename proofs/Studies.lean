@@ -6,3 +6,8 @@ import Studies.RobotParts
 import Studies.DataCenters
 import Studies.Construction
 import Studies.Meter
+import Studies.Software
+import Studies.Trade
+import Studies.Income
+import Studies.Validation
+import Studies.Expansion

@@ -1,0 +1,204 @@
+{
+  "nodes": [
+    {
+      "id": "claim:overlap",
+      "status": "conditional",
+      "title": "At most 35 people can overlap with the cited 89-person biomarker cohort under consistent site coding.",
+      "test": "Reconcile site definitions and the population behind the reported 53 before interpreting reuse."
+    },
+    {
+      "id": "evidence:sites",
+      "status": "observed",
+      "title": "Site margins in the final analysis and two possible source reports.",
+      "test": "Compare the source tables with the extraction and check revisions."
+    },
+    {
+      "id": "assumption:site",
+      "status": "hypothesis",
+      "title": "A person has one primary site and the classifications agree across the compared reports.",
+      "test": "Look for multiple primaries, category changes and counts from pooled analyses."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/early-warning/cohorts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:overlap"
+      ],
+      "locator": "research/early-warning/cohorts.md#a-citation-worth-checking",
+      "reason": "An application of a counting bound to reported site margins."
+    },
+    {
+      "source": "claim:overlap",
+      "relation": "uses",
+      "targets": [
+        "evidence:sites"
+      ],
+      "locator": "research/early-warning/cohorts.md#a-citation-worth-checking",
+      "reason": "Compute the four site-specific common counts from the stated populations."
+    },
+    {
+      "source": "claim:overlap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:site"
+      ],
+      "locator": "research/early-warning/cohorts.md#a-citation-worth-checking",
+      "reason": "Each person must have a unique and consistently coded site."
+    },
+    {
+      "source": "claim:overlap",
+      "relation": "applies",
+      "targets": [
+        "lean:Warning.reuse_iff"
+      ],
+      "locator": "research/early-warning/cohorts.md#a-citation-worth-checking",
+      "reason": "The Lean result concerns feasible integer allocations."
+    },
+    {
+      "source": "evidence:sites",
+      "relation": "uses",
+      "targets": [
+        "research/early-warning/cohorts.json",
+        "pmid:42583118",
+        "pmid:39772829",
+        "pmid:39532185"
+      ],
+      "locator": "research/early-warning/cohorts.md#a-citation-worth-checking",
+      "reason": "Table 1 counts from Malla and Yu and the Yoo biomarker cohort, rather than the whole randomized sample."
+    },
+    {
+      "source": "research/early-warning/README.md",
+      "relation": "uses",
+      "targets": [
+        "example:research/early-warning/Warning.lean:42",
+        "example:research/early-warning/Warning.lean:43",
+        "example:research/early-warning/Warning.lean:44"
+      ],
+      "locator": "research/early-warning/README.md",
+      "reason": "The standalone examples test both endpoints and an impossible change."
+    },
+    {
+      "source": "research/early-warning/spillover.md",
+      "relation": "uses",
+      "targets": [
+        "example:research/early-warning/Warning.lean:131"
+      ],
+      "locator": "research/early-warning/spillover.md",
+      "reason": "Concrete vehicle counterexample."
+    },
+    {
+      "source": "research/early-warning/cohorts.md",
+      "relation": "uses",
+      "targets": [
+        "example:research/early-warning/Warning.lean:155",
+        "example:research/early-warning/Warning.lean:158"
+      ],
+      "locator": "research/early-warning/cohorts.md",
+      "reason": "Check the two proposed overlaps directly."
+    },
+    {
+      "source": "research/company-evidence/air.md",
+      "relation": "uses",
+      "targets": [
+        "research/company-evidence/aluminum.sql",
+        "data/collections/minerals-v1.json"
+      ],
+      "locator": "research/company-evidence/air.md#a-real-check-on-the-trade-assumption",
+      "reason": "Reported aluminum exports are compared with primary and secondary production."
+    },
+    {
+      "source": "research/data-centers/equipment-inputs.json",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/equipment_inputs.py",
+        "research/data-centers/sales-files.json"
+      ],
+      "locator": "research/data-centers/README.md#equipment-replay",
+      "reason": "The generator reads the chip quarter records from the sales archive."
+    },
+    {
+      "source": "research/data-centers/dispatch.json",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/cc_dispatch.py",
+        "research/data-centers/ramp_output.py",
+        "research/data-centers/opening_output.py",
+        "research/data-centers/next_supply.py",
+        "research/data-centers/inventory.py",
+        "research/data-centers/power_inputs.py",
+        "research/data-centers/output-files.json#/f923_2022.zip",
+        "research/data-centers/output-files.json#/f923_2023.zip",
+        "research/data-centers/output-files.json#/f923_2024.zip",
+        "research/data-centers/output-files.json#/f923_2025.zip",
+        "research/data-centers/output-files.json#/f923_2026.zip",
+        "research/data-centers/calendar-files.json#/november_generator2022.xlsx",
+        "research/data-centers/grid-files.json#/november_generator2023.xlsx",
+        "research/data-centers/grid-files.json#/november_generator2024.xlsx",
+        "research/data-centers/grid-files.json#/november_generator2025.xlsx",
+        "research/data-centers/grid-files.json#/november_generator2026.xlsx",
+        "research/data-centers/calendar_fleet.py"
+      ],
+      "locator": "research/data-centers/power-gate.md#which-plants-count",
+      "reason": "Common-site dispatch uses 2022–26 monthly generation and November inventories, including planned changes in the final vintage. The combined replay also reads earlier years for its separate opening cohort."
+    },
+    {
+      "source": "research/data-centers/next-supply-results.json",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/next_supply.py"
+      ],
+      "locator": "research/data-centers/README.md#construction-replay",
+      "reason": "The fleet shift is a generated input to the energy balance."
+    },
+    {
+      "source": "research/data-centers/construction-results.json",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction.py",
+        "research/data-centers/construction-files.json"
+      ],
+      "locator": "research/data-centers/README.md#construction-replay",
+      "reason": "The building ramp consumes dated construction inputs."
+    },
+    {
+      "source": "data/marts/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/queries.py"
+      ],
+      "locator": "data/marts/README.md#run-a-study",
+      "reason": "The replay validates query bindings and compares each version with the warehouse."
+    },
+    {
+      "source": "research/production-graph/inputs.md",
+      "relation": "uses",
+      "targets": [
+        "data/collections/uslci-v1.json"
+      ],
+      "locator": "research/production-graph/README.md#replay",
+      "reason": "The masked edge exercise uses this inventory release."
+    },
+    {
+      "source": "research/agent-language/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/agent-language/overlap.plan",
+        "research/agent-language/biliary.plan"
+      ],
+      "locator": "research/agent-language/README.md",
+      "reason": "Both sample programs are supplied inputs."
+    },
+    {
+      "source": "research/data-centers/power-gate.md",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction.md",
+        "research/data-centers/next-supply.md"
+      ],
+      "locator": "research/data-centers/power-gate.md#what-would-have-to-run-harder",
+      "reason": "Both the building ramp and net additions estimate enter the residual."
+    }
+  ]
+}

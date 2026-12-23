@@ -1,7 +1,8 @@
-# Medical goods in the Harvard Atlas
+# Export entry and trade breadth in the Harvard Atlas
 
 **Where to start**
 
+- For the [China and US machinery comparison](breadth.md), run `just verify-capital` with Git inputs, `just verify-breadth .local/source-cache` with the Atlas v18 cache and `just verify-proofs` with Lean.
 - To investigate alternative suppliers, compare [2,964 partner changes](partners.md), [history and oracle limits](lookback.md) and [a consumer goods test](consumer-results.md).
 - To forecast a new export specialization, compare [industry forecasts](forecast.md) with [sharing the distance adjustment](transfer.md).
 - For a decision with a budget, start with [ten product leads](leads.md) and [an untrained baseline](threshold.md). Requiring [sustained exports](persistence.md) changes the ordering. [Exporter size](populations.md) and [precision](precision.md) explain why the choice of comparison matters. [External review](review.md) lists the missing evidence.

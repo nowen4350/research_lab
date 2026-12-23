@@ -1,0 +1,512 @@
+{
+  "nodes": [
+    {
+      "id": "model:openings",
+      "status": "calibrated",
+      "title": "Forecast openings from dated starts and the stock still under construction.",
+      "test": "Compare the implied backlog against a separate snapshot with the same coverage."
+    },
+    {
+      "id": "assumption:constant-delay",
+      "status": "contested",
+      "title": "Successive monthly cohorts have the same distribution of times to operation.",
+      "test": "Reconcile the stock dates, coverage and cancellations before reusing one fixed delay distribution."
+    },
+    {
+      "id": "model:hazards",
+      "status": "calibrated",
+      "title": "Scale age-specific completion hazards using two stocks of unfinished capacity.",
+      "test": "Compare later measured stocks and exits without refitting. Separate cancellation from commissioning."
+    },
+    {
+      "id": "model:load-ramp",
+      "status": "scenario",
+      "title": "Translate opening dates into a change in annual electricity use.",
+      "test": "Check metered load against operations dates and ratings, including prior-year cohorts."
+    },
+    {
+      "id": "assumption:linear-ramp",
+      "status": "scenario",
+      "title": "Openings are uniform within the month. Load grows linearly to 80% of total rating in one year.",
+      "test": "Collect meter readings by age and look for steps, outages, delayed connection and shared capacity."
+    },
+    {
+      "id": "model:supply",
+      "status": "scenario",
+      "title": "Convert proposed fleet changes to annual generation and compare residual demand.",
+      "test": "Vary operating dates and factors. Verify commissioning and deliverability separately."
+    },
+    {
+      "id": "model:replacement",
+      "status": "scenario",
+      "title": "Fleet cohorts with planned retirements, replacement production and material use.",
+      "test": "Vary service life and ramp dates. Compare implied gross builds with observed replacements by age."
+    },
+    {
+      "id": "model:components",
+      "status": "scenario",
+      "title": "Fixed bills and whole units subject to simultaneous component ceilings.",
+      "test": "Check board revisions, overlapping parts categories and delivery deadlines before reusing the budgets."
+    },
+    {
+      "id": "model:entry",
+      "status": "calibrated",
+      "title": "Hierarchical rates for five-year export entry with sector and distance bands.",
+      "test": "Repeat frozen years and country exclusions. Compare ranking against score changes."
+    },
+    {
+      "id": "model:distance-transfer",
+      "status": "calibrated",
+      "title": "Share a distance adjustment across industries and omit the target country's history.",
+      "test": "Compare sector-only predictions on excluded countries with the same scoring units."
+    },
+    {
+      "id": "model:alerts",
+      "status": "calibrated",
+      "title": "Allocate departure observations to revise arrival alerts.",
+      "test": "Replay the choices and losses on a later period with the same route scope."
+    },
+    {
+      "id": "model:switches",
+      "status": "calibrated",
+      "title": "Forecast which new observations should raise or withdraw an alert.",
+      "test": "Check calibration by direction, missing arrival labels and transfer to later Decembers."
+    },
+    {
+      "id": "model:replication",
+      "status": "scenario",
+      "title": "Rank extra sets of estimates by expected reduction in crossing-decision loss.",
+      "test": "Compare predicted and realized savings using disjoint source groups and the original loss."
+    },
+    {
+      "id": "assumption:exchangeable",
+      "status": "hypothesis",
+      "title": "Within each comparison, crossings are conditionally exchangeable Bernoulli draws under a uniform beta prior.",
+      "test": "Check calibration by pilot count. Compare variation across sites and sample sizes against the predictive distribution."
+    },
+    {
+      "id": "model:routing",
+      "status": "scenario",
+      "title": "A two-depot decision with local pilots, a mixture prior and optional information transfer.",
+      "test": "Sweep the chance that the depots share a distribution and recheck the switching values."
+    },
+    {
+      "id": "model:scans",
+      "status": "scenario",
+      "title": "Simulate noisy rates from two log sizes under alternative population tails.",
+      "test": "Compare error against the gap and sensitivity to systematic or correlated measurement noise."
+    },
+    {
+      "id": "model:motion",
+      "status": "scenario",
+      "title": "Distinguish hidden circulation using timed observations of a three-state chain.",
+      "test": "Change timing or pooling of states and check whether distinct chains produce the same observations."
+    },
+    {
+      "id": "evidence:building-stock",
+      "status": "observed",
+      "title": "Published building starts and two stocks of unfinished facility capacity.",
+      "test": "Check dates, inclusion rules, revisions and tracking of exits against the cited charts."
+    },
+    {
+      "id": "evidence:entry-panel",
+      "status": "observed",
+      "title": "Country totals, four-digit product exports, comparative advantage and distance in the Atlas entry panel.",
+      "test": "Review the cohort years, gaps, denominators and country exclusions against the release."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/data-centers/construction.md",
+      "relation": "uses",
+      "targets": [
+        "model:openings"
+      ],
+      "locator": "research/data-centers/construction.md#the-calculation",
+      "reason": "The benchmark applies one delay distribution to successive start cohorts."
+    },
+    {
+      "source": "model:openings",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction.py",
+        "research/data-centers/construction_inputs.py",
+        "evidence:building-stock"
+      ],
+      "locator": "research/data-centers/construction.md#the-calculation",
+      "reason": "The benchmark applies one delay distribution to successive start cohorts."
+    },
+    {
+      "source": "model:openings",
+      "relation": "assumes",
+      "targets": [
+        "assumption:constant-delay"
+      ],
+      "locator": "research/data-centers/construction.md#the-calculation",
+      "reason": "Successive monthly cohorts have the same distribution of times to operation."
+    },
+    {
+      "source": "research/data-centers/construction.md",
+      "relation": "uses",
+      "targets": [
+        "model:hazards"
+      ],
+      "locator": "research/data-centers/construction.md#how-strong-is-the-timing-assumption",
+      "reason": "The alternative uses both snapshots in calibration. Its 2027 multipliers are scenarios."
+    },
+    {
+      "source": "model:hazards",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/completion_rate.py",
+        "research/data-centers/construction_inputs.py",
+        "evidence:building-stock"
+      ],
+      "locator": "research/data-centers/construction.md#how-strong-is-the-timing-assumption",
+      "reason": "The alternative uses both snapshots in calibration. Its 2027 multipliers are scenarios."
+    },
+    {
+      "source": "research/data-centers/construction.md",
+      "relation": "uses",
+      "targets": [
+        "model:load-ramp"
+      ],
+      "locator": "research/data-centers/construction.md#can-the-electricity-system-keep-up",
+      "reason": "The energy breakdown uses the benchmark opening forecast and a ramp after each opening."
+    },
+    {
+      "source": "model:load-ramp",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction.py",
+        "model:openings"
+      ],
+      "locator": "research/data-centers/construction.md#can-the-electricity-system-keep-up",
+      "reason": "The energy breakdown uses the benchmark opening forecast and a ramp after each opening."
+    },
+    {
+      "source": "model:load-ramp",
+      "relation": "assumes",
+      "targets": [
+        "assumption:linear-ramp"
+      ],
+      "locator": "research/data-centers/construction.md#can-the-electricity-system-keep-up",
+      "reason": "Openings are uniform within the month. Load grows linearly to 80% of total rating in one year."
+    },
+    {
+      "source": "research/data-centers/energy.md",
+      "relation": "uses",
+      "targets": [
+        "model:supply"
+      ],
+      "locator": "research/data-centers/energy.md#what-the-listed-projects-could-generate",
+      "reason": "The calculation needs the assumed share of the year and conversion from installed MW to delivered energy."
+    },
+    {
+      "source": "model:supply",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/power-inputs.json",
+        "research/data-centers/supply.py"
+      ],
+      "locator": "research/data-centers/energy.md#what-the-listed-projects-could-generate",
+      "reason": "The calculation needs the assumed share of the year and conversion from installed MW to delivered energy."
+    },
+    {
+      "source": "research/production-graph/robotics.md",
+      "relation": "uses",
+      "targets": [
+        "model:replacement"
+      ],
+      "locator": "research/production-graph/robotics.md",
+      "reason": "The fleet trajectory affects gross builds even at the same final stock."
+    },
+    {
+      "source": "model:replacement",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/robot_demand.py",
+        "research/production-graph/simulation-results.json"
+      ],
+      "locator": "research/production-graph/robotics.md",
+      "reason": "The fleet trajectory affects gross builds even at the same final stock."
+    },
+    {
+      "source": "research/production-graph/components.md",
+      "relation": "uses",
+      "targets": [
+        "model:components"
+      ],
+      "locator": "research/production-graph/components.md#cost-and-throughput",
+      "reason": "Assembly needs the complete bill. A scenario budget cannot establish actual chip availability."
+    },
+    {
+      "source": "model:components",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/parts_model.py",
+        "research/production-graph/parts_sources.py",
+        "lean:Studies.RobotParts.assembly_limit"
+      ],
+      "locator": "research/production-graph/components.md#cost-and-throughput",
+      "reason": "Assembly needs the complete bill. A scenario budget cannot establish actual chip availability."
+    },
+    {
+      "source": "research/export-entry/forecast.md",
+      "relation": "uses",
+      "targets": [
+        "model:entry"
+      ],
+      "locator": "research/export-entry/forecast.md",
+      "reason": "Earlier cohorts supply the training rates for the trade forecasts."
+    },
+    {
+      "source": "model:entry",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/atlas_forecast.py",
+        "research/export-entry/atlas_data.py",
+        "evidence:entry-panel"
+      ],
+      "locator": "research/export-entry/forecast.md",
+      "reason": "Earlier cohorts supply the training rates for the trade forecasts."
+    },
+    {
+      "source": "research/export-entry/transfer.md",
+      "relation": "uses",
+      "targets": [
+        "model:distance-transfer"
+      ],
+      "locator": "research/export-entry/transfer.md",
+      "reason": "The shared Atlas release and the transfer protocol define this comparison."
+    },
+    {
+      "source": "model:distance-transfer",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/transfer_distance.py",
+        "research/export-entry/transfer-protocol.md",
+        "research/export-entry/atlas_forecast.py",
+        "evidence:entry-panel"
+      ],
+      "locator": "research/export-entry/transfer.md",
+      "reason": "The shared Atlas release and the transfer protocol define this comparison."
+    },
+    {
+      "source": "research/transit/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:alerts"
+      ],
+      "locator": "research/transit/README.md#what-the-model-predicted",
+      "reason": "Schedule and training data determine the choices before scoring."
+    },
+    {
+      "source": "model:alerts",
+      "relation": "uses",
+      "targets": [
+        "research/transit/flights.py",
+        "research/transit/dispatch.py",
+        "research/transit/commitment.json"
+      ],
+      "locator": "research/transit/README.md#what-the-model-predicted",
+      "reason": "Schedule and training data determine the choices before scoring."
+    },
+    {
+      "source": "research/transit/switches.md",
+      "relation": "uses",
+      "targets": [
+        "model:switches"
+      ],
+      "locator": "research/transit/switches.md",
+      "reason": "The replay separates the direction of change from whether the alert was correct."
+    },
+    {
+      "source": "model:switches",
+      "relation": "uses",
+      "targets": [
+        "research/transit/switches.py",
+        "research/transit/switch-lock.json"
+      ],
+      "locator": "research/transit/switches.md",
+      "reason": "The replay separates the direction of change from whether the alert was correct."
+    },
+    {
+      "source": "research/replication/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:replication"
+      ],
+      "locator": "research/replication/README.md#what-did-the-reviewer-have-to-predict",
+      "reason": "Pilot results and the fixed decision loss determine the expected value of each additional set."
+    },
+    {
+      "source": "model:replication",
+      "relation": "uses",
+      "targets": [
+        "research/replication/forecast.py",
+        "research/replication/packets.py",
+        "research/replication/sites.py",
+        "research/replication/protocol.md"
+      ],
+      "locator": "research/replication/README.md#what-did-the-reviewer-have-to-predict",
+      "reason": "Pilot results and the fixed decision loss determine the expected value of each additional set."
+    },
+    {
+      "source": "model:replication",
+      "relation": "assumes",
+      "targets": [
+        "assumption:exchangeable"
+      ],
+      "locator": "research/replication/README.md#what-did-the-reviewer-have-to-predict",
+      "reason": "Within each comparison, crossings are conditionally exchangeable Bernoulli draws under a uniform beta prior."
+    },
+    {
+      "source": "research/early-warning/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:routing"
+      ],
+      "locator": "research/early-warning/README.md#what-would-we-pay-to-learn-next",
+      "reason": "The shipping exercise supplies invented priors, costs and response rates."
+    },
+    {
+      "source": "model:routing",
+      "relation": "uses",
+      "targets": [
+        "research/early-warning/routing.py",
+        "research/early-warning/transfer.py"
+      ],
+      "locator": "research/early-warning/README.md#what-would-we-pay-to-learn-next",
+      "reason": "The shipping exercise supplies invented priors, costs and response rates."
+    },
+    {
+      "source": "research/growth-feasibility/README.md",
+      "relation": "uses",
+      "targets": [
+        "model:scans"
+      ],
+      "locator": "research/growth-feasibility/README.md#the-model",
+      "reason": "Independent errors on the two sizes enter the difference used for the estimated rate."
+    },
+    {
+      "source": "model:scans",
+      "relation": "uses",
+      "targets": [
+        "research/growth-feasibility/two_scan.py"
+      ],
+      "locator": "research/growth-feasibility/README.md#the-model",
+      "reason": "Independent errors on the two sizes enter the difference used for the estimated rate."
+    },
+    {
+      "source": "research/micromachines/measurement.md",
+      "relation": "uses",
+      "targets": [
+        "model:motion"
+      ],
+      "locator": "research/micromachines/measurement.md",
+      "reason": "The calculations use exact probabilities. Sensor error requires separate analysis."
+    },
+    {
+      "source": "model:motion",
+      "relation": "uses",
+      "targets": [
+        "research/micromachines/motion.py",
+        "research/micromachines/signs.py",
+        "research/micromachines/timed.py"
+      ],
+      "locator": "research/micromachines/measurement.md",
+      "reason": "The calculations use exact probabilities. Sensor error requires separate analysis."
+    },
+    {
+      "source": "evidence:building-stock",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/construction-files.json",
+        "research/data-centers/outlook-files.json#/cleanview-q3.html"
+      ],
+      "locator": "research/data-centers/construction.md#what-the-stock-of-unfinished-buildings-tells-us",
+      "reason": "The reconstruction uses archived charts. Check the alignment of the later November chart to October."
+    },
+    {
+      "source": "assumption:constant-delay",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:building-stock"
+      ],
+      "locator": "research/data-centers/construction.md#how-strong-is-the-timing-assumption",
+      "reason": "The fit to the earlier stock leaves 54.46 GW unfinished versus 58 GW reported later. Coverage differences remain possible."
+    },
+    {
+      "source": "research/data-centers/construction-results.json",
+      "relation": "uses",
+      "targets": [
+        "model:openings",
+        "model:load-ramp"
+      ],
+      "locator": "research/data-centers/construction.md#can-the-electricity-system-keep-up",
+      "reason": "The result contains the simple commissioning and energy calculation."
+    },
+    {
+      "source": "research/data-centers/power-inputs.json",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/power_inputs.py",
+        "research/data-centers/supply-files.json",
+        "research/data-centers/grid-files.json"
+      ],
+      "locator": "research/data-centers/energy.md#scope-and-replay",
+      "reason": "The assumptions and fleet are extracted from the archived material."
+    },
+    {
+      "source": "research/data-centers/build-inputs.json",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/build_inputs.py",
+        "research/data-centers/project-files.json",
+        "research/data-centers/sales-files.json"
+      ],
+      "locator": "research/data-centers/projects.md",
+      "reason": "The installation timeline and project observations use different raw files."
+    },
+    {
+      "source": "research/data-centers/equipment-inputs.json",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/equipment-files.json",
+        "research/data-centers/outlook-files.json#/ge-dec03.pdf"
+      ],
+      "locator": "research/data-centers/power-gate.md",
+      "reason": "Equipment extracts rely on archived manufacturer reports and conference remarks."
+    },
+    {
+      "source": "assumption:exchangeable",
+      "relation": "challenged_by",
+      "targets": [
+        "research/replication/results.json"
+      ],
+      "locator": "research/replication/README.md#results-on-separate-sources",
+      "reason": "The expected saving of 0.480 became an extra 0.150 in the seven-check comparison. This challenges the decision model without identifying the cause."
+    },
+    {
+      "source": "research/productive-capacity/distance.py",
+      "relation": "uses",
+      "targets": [
+        "data/collections/us-v1.json"
+      ],
+      "locator": "research/productive-capacity/worlds.md#can-we-avoid-comparing-every-pair",
+      "reason": "The spatial comparison uses the ZCTA points in the US collection."
+    },
+    {
+      "source": "evidence:entry-panel",
+      "relation": "uses",
+      "targets": [
+        "research/export-entry/panel.sql",
+        "data/collections/atlas-v1.json#/sources/hs92_country_product_year_4",
+        "data/collections/atlas-v1.json#/sources/hs92_country_year"
+      ],
+      "locator": "research/export-entry/forecast.md",
+      "reason": "The historical panel takes the national total from one table and detailed rows from another. Six-digit data do not enter these predictions."
+    }
+  ]
+}

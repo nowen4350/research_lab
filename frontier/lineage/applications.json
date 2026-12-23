@@ -1,0 +1,134 @@
+{
+  "nodes": [],
+  "links": [
+    {
+      "source": "q:worlds.queues",
+      "relation": "applies",
+      "targets": [
+        "lean:Worlds.balance",
+        "lean:Worlds.connect",
+        "lean:Worlds.saturated"
+      ],
+      "locator": "research/productive-capacity/worlds.md#what-lean-proves",
+      "reason": "Only the conservation and saturation results apply to the shared reviewers."
+    },
+    {
+      "source": "q:worlds.queues",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/worlds.py"
+      ],
+      "locator": "research/productive-capacity/worlds.md#team--organization--installation",
+      "reason": "The installation counts are outputs of the two-team simulation."
+    },
+    {
+      "source": "q:worlds.feedback",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/leadtime.py"
+      ],
+      "locator": "research/productive-capacity/worlds.md#location--delay--rework",
+      "reason": "The transport comparison uses the rejection and feedback calculations."
+    },
+    {
+      "source": "q:worlds.feedback",
+      "relation": "applies",
+      "targets": [
+        "lean:Worlds.distance_switch"
+      ],
+      "locator": "research/productive-capacity/worlds.md#what-lean-proves",
+      "reason": "Only the common-rate comparison is formalized."
+    },
+    {
+      "source": "q:worlds.tail",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/worlds.py"
+      ],
+      "locator": "research/productive-capacity/worlds.md#when-does-a-tail-matter",
+      "reason": "Signal accuracy changes the value of information at fixed marginal failure probability."
+    },
+    {
+      "source": "q:logic.bounds",
+      "relation": "applies",
+      "targets": [
+        "lean:Warning.sharp",
+        "lean:Warning.known_overlap"
+      ],
+      "locator": "research/early-warning/README.md#what-can-we-prove-without-guessing-a-probability",
+      "reason": "Integer population bounds depend on the alert and overlap assumptions."
+    },
+    {
+      "source": "q:logic.bounds",
+      "relation": "uses",
+      "targets": [
+        "research/early-warning/check.py",
+        "research/early-warning/warning.pl"
+      ],
+      "locator": "research/early-warning/README.md#reproduce-the-checks",
+      "reason": "The small enumeration claim also depends on both executable comparisons."
+    },
+    {
+      "source": "q:cca.reuse",
+      "relation": "uses",
+      "targets": [
+        "claim:overlap"
+      ],
+      "locator": "research/early-warning/cohorts.md#a-citation-worth-checking",
+      "reason": "Apply the site-specific overlap calculation to the two candidate sources."
+    },
+    {
+      "source": "q:cca.population",
+      "relation": "uses",
+      "targets": [
+        "research/early-warning/cohorts.json",
+        "pmid:39772829",
+        "pmid:43053293"
+      ],
+      "locator": "research/early-warning/cohorts.md#what-does-an-earlier-warning-mean",
+      "reason": "The time definitions and populations in the two reports are separate from the overlap proof."
+    },
+    {
+      "source": "q:supply.transfer",
+      "relation": "uses",
+      "targets": [
+        "research/early-warning/routing.py",
+        "research/early-warning/transfer.py"
+      ],
+      "locator": "research/early-warning/README.md",
+      "reason": "The sensitivity result uses the synthetic environment and payoff comparison."
+    },
+    {
+      "source": "q:reads.routing",
+      "relation": "uses",
+      "targets": [
+        "research/second-read/protocol.md",
+        "research/second-read/lock.json",
+        "research/second-read/cxr_replay.py",
+        "research/second-read/results.json"
+      ],
+      "locator": "research/second-read/README.md",
+      "reason": "The measured error reduction is an empirical replay. The later-slot theorem addresses a different comparison."
+    },
+    {
+      "source": "q:worlds.copper",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/production.py"
+      ],
+      "locator": "research/productive-capacity/production.md#how-long-can-copper-stock-cover-a-delay",
+      "reason": "The copper delay result is from the order and stock simulation."
+    },
+    {
+      "source": "q:worlds.transfer",
+      "relation": "uses",
+      "targets": [
+        "research/procurement-locality/holdout-results.json",
+        "research/procurement-locality/holdout.py",
+        "research/procurement-locality/holdout-protocol.md"
+      ],
+      "locator": "research/procurement-locality/holdout.md",
+      "reason": "The numerical transfer comparison is a held-out score."
+    }
+  ]
+}

@@ -185,6 +185,8 @@ def replay(root, name, check, external=None):
         for key in ("VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT", "PYTHONPATH", "PYTHONHOME"):
             env.pop(key, None)
         env.update(UV_OFFLINE="1", UV_NO_DEV="1", PYTHONNOUSERSITE="1")
+        # A Git archive has no index. Reproduce its public file list from the same revision.
+        env["RESEARCH_LAB_REPLAY_COMMIT"] = commit
         if inputs or external:
             subprocess.run(
                 ["uv", "sync", "--locked", "--offline", "--no-dev"], cwd=work, env=env, check=True
