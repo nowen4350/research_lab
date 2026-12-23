@@ -4,6 +4,8 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay producers-v1 producers` | [Three product reviews](producers-v1.json) and [the unresolved count](../research/domestic-output/producers.md) from Git. |
+| `just replay producers-v1 producers-data` | Six archived files covering company disclosures, an industry interview and a federal rule. Verifies identity of the cited copies. |
 | `just replay robot-magnets-v1 robot-magnets` | [Civilian robot comparison](robot-magnets-v1.json) and arithmetic from Git, including [what a service hour requires](../research/production-graph/magnet-hours.md). |
 | `just replay robot-magnets-v1 robot-magnets-data` | Six pinned documents on robot components and lifetime assumptions. Checks 32 passages and eight term counts. |
 | `just replay repeat-control-v1 repeat-control` | [Nine reviewed designs](repeat-control-v1.json) and tests for the [unaided repeat comparison](../research/second-read/registry.md) with Git inputs. |
