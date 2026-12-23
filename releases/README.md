@@ -4,6 +4,7 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay knowledge-v1 knowledge` | [Corrected evidence links](knowledge-v1.json) with Git and cached development packages. [Review the change](../frontier/knowledge.md#correct-a-source-or-retire-an-assumption) from the first graph in capital-v1. |
 | `just replay capital-v1 knowledge` | [Rebuild the dependency graph](capital-v1.json) and check changes to evidence, claims and proofs. Git and cached development packages. |
 | `just replay capital-v1 capital` | [Cheaper software](../research/productive-capacity/), validation, price and expansion examples, and the trade fixtures. Git and cached development packages. |
 | `just replay capital-v1 breadth .local/source-cache` | [Twelve export comparisons](../research/export-entry/breadth.md) from the read-only [Atlas v1 collection](../data/collections/atlas-v1.json), HS92 release 18 and classification 12. |

@@ -22,6 +22,8 @@ The [capital-v1 release](../releases/capital-v1.json) freezes the research, depe
 
 ## What needs an independent check?
 
+Run `just replay knowledge-v1 knowledge` from Git with the locked development packages cached to reproduce the [evidence review](../frontier/knowledge.md#correct-a-source-or-retire-an-assumption). Run `just knowledge changes @knowledge-v1 --kind paper --explain` for changes since that review.
+
 [Texas site peaks](data-centers/texas.md#what-the-measured-peaks-bound) connect a reported sum of maxima to a conditional Lean bound. Run `just verify-operators .local` with the nine [archived disclosures](data-centers/operator-files.json), then `just verify-proofs` with the pinned Lean environment.
 
 - **Does acting on an earlier warning help?** The [first review](early-warning/policy.md) classified 51 papers. Two independent readers can now use the [same rubric](early-warning/policy-form.md) to look for a direct comparison. Keep earlier detection and better outcomes separate.
