@@ -330,6 +330,23 @@ verify-construction-data root=".local":
     uv run --locked --offline python research/data-centers/next_supply.py {{quote(root)}}
     uv run --locked --offline --with pillow==13.0.0 python research/data-centers/construction.py {{quote(root)}}
 
+# Reconcile GPU sales scenarios, factory calendars and generator loading from Git.
+verify-equipment:
+    uv run --locked --offline python research/data-centers/gpu_power.py
+    uv run --locked --offline python research/data-centers/ramp_output.py
+    uv run --locked --offline python research/data-centers/power_gate.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/data-centers/test_equipment.py research/data-centers/test_ramp_output.py
+
+# Read the generator and monthly fuel files once for both plant cohorts.
+verify-equipment-data root=".local":
+    uv run --locked --offline python research/data-centers/equipment_inputs.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/cc_dispatch.py {{quote(root)}}
+    uv run --locked --offline python research/data-centers/gpu_power.py
+    uv run --locked --offline python research/data-centers/power_gate.py
+
+verify-equipment-papers root:
+    uv run --locked --offline python research/data-centers/paper_check.py {{quote(root)}} --equipment
+
 # The public stress test uses only the committed scenarios. The inventory replay is offline.
 verify-robot-scenarios:
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py

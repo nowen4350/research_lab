@@ -1,0 +1,58 @@
+{
+  "sources_reviewed_through": "2026-12-22",
+  "nvidia": {
+    "period": ["2026-01-26", "2026-04-26"],
+    "compute_usd_bn": 60.4,
+    "network_usd_bn": 14.8,
+    "data_center_usd_bn": 75.2,
+    "locator": "Q1 FY27 CFO commentary, Data Center, previous sub-markets. Quarter endpoints from Form 10-Q.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/q1fy27cfocommentary.htm",
+    "dates_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm"
+  },
+  "spacex": {
+    "as_filed": "2026-06-01",
+    "locator": "S-1/A, Business, COLOSSUS build sequence. Processor counts and compute ratings are approximate.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026039276/spaceexplorationtechnologi.htm",
+    "online": [
+      {"cluster": "Colossus 1", "processor": "H100", "units": 100000, "compute_mw": 130, "days": 122},
+      {"cluster": "Colossus II first", "processor": "GB200", "units": 110000, "compute_mw": 210, "days": 91},
+      {"cluster": "Colossus II second", "processor": "GB300", "units": 110000, "compute_mw": 220, "days": 64}
+    ],
+    "future_gb300_minimum_excluded": 220000
+  },
+  "chronoscale": {
+    "as_of": "2026-08-31",
+    "deployed_h100": 6144,
+    "locator": "10-Q, MD&A, Cloud Business, three third-party locations",
+    "url": "https://www.sec.gov/Archives/edgar/data/1549084/000162828026065876/chrn-20260831.htm"
+  },
+  "core_scientific": {
+    "as_of": "2026-09-30",
+    "locator": "10-Q, MD&A, data center capacity and power metrics in MW",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+    "leased_mw": 1120,
+    "billable_mw": 485,
+    "june_leased_mw": 590,
+    "june_billable_mw": 395
+  },
+  "cluster_paper": {
+    "locator": "Abstract and Table 4. Whole allocation for the deployed cluster.",
+    "url": "https://arxiv.org/pdf/2605.24461",
+    "gb200": 83000,
+    "mw": 150
+  },
+  "rack": {
+    "locator": "GB300 NVL72, Figure 1 and following bullets",
+    "url": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory-with-gb300-nvl72-dual-plane-networking-architecture.pdf#page=8",
+    "gb300": 72,
+    "max_kw": 142
+  },
+  "ge": {
+    "locator": "Form 10-K 2025 and Form 10-Q September 2026, Power, orders and sales in units, gas turbines",
+    "url_2025": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm",
+    "url_2026": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm",
+    "fy25": {"orders_gw": 29.8, "sales_gw": 15.3, "sold": 81},
+    "9m26": {"orders_gw": 36.7, "sales_gw": 12.8, "sold": 86, "aeroderivatives_sold": 39},
+    "q3_26": {"orders_gw": 16.6, "sales_gw": 5.3, "sold": 32}
+  }
+}

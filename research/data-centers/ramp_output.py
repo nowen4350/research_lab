@@ -289,13 +289,17 @@ def analyze(sites):
     return out
 
 
-def collect(root):
+def panel(root):
     with ProcessPoolExecutor(max_workers=6) as pool:
         span = range(YEARS[0] - 1, 2027)
         made = pool.map(partial(production, root), span)
         lists = pool.map(partial(operating, root), span)
         output = dict(zip(span, made, strict=True))
         inventory = dict(zip(span, lists, strict=True))
+    return inventory, output
+
+
+def openings(inventory, output):
     sites = []
     for year in YEARS:
         pairs = list(screen(year, inventory, output))
@@ -321,4 +325,4 @@ if __name__ == "__main__":
     p.add_argument("--show", action="store_true")
     args = p.parse_args()
     name = "ramp-output.json"
-    report(collect(args.root) if args.root else rescore(read(name)), name, args.show)
+    report(openings(*panel(args.root)) if args.root else rescore(read(name)), name, args.show)

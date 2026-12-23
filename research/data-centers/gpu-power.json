@@ -1,0 +1,93 @@
+{
+  "calendar_2026_twh_at_85pct": {
+    "0": 16.503,
+    "180": 6.383,
+    "365": 0.0,
+    "90": 11.443
+  },
+  "fiscal_interpolation": {
+    "by_model": {
+      "B200": 314825,
+      "B300": 1098517,
+      "H100/H200": 5532
+    },
+    "chip_design_gw": 1.9196,
+    "cluster_proxy_compute_gw": 2.8053,
+    "compute_kw_per_gpu": 1.9771,
+    "days": 91,
+    "mean_price_usd": 41598.52,
+    "modeled_usd_bn": 59.023,
+    "units": 1418873
+  },
+  "reported": {
+    "chronoscale_deployed_h100": 6144,
+    "colossus_approx_compute_mw": 560,
+    "colossus_approx_units": 320000,
+    "colossus_compute_kw_per_gpu": {
+      "GB200": 1.9091,
+      "GB300": 2.0,
+      "H100": 1.3
+    },
+    "core_billable_change_mw": 90,
+    "core_leased_change_mw": 530,
+    "core_leased_less_billable_mw": 635,
+    "paper_allocated_kw_per_gb200": 1.8072,
+    "rack_max_kw_per_gb300": 1.9722
+  },
+  "revenue_scenarios": {
+    "100%_price_x0.8": {
+      "annual_twh": 30.1768,
+      "compute_gw": 3.5884,
+      "facility_gw": 4.306,
+      "units": 1814968
+    },
+    "100%_price_x1": {
+      "annual_twh": 24.1414,
+      "compute_gw": 2.8707,
+      "facility_gw": 3.4448,
+      "units": 1451975
+    },
+    "100%_price_x1.2": {
+      "annual_twh": 20.1179,
+      "compute_gw": 2.3922,
+      "facility_gw": 2.8707,
+      "units": 1209979
+    },
+    "70%_price_x0.8": {
+      "annual_twh": 21.1237,
+      "compute_gw": 2.5119,
+      "facility_gw": 3.0142,
+      "units": 1270478
+    },
+    "70%_price_x1": {
+      "annual_twh": 16.899,
+      "compute_gw": 2.0095,
+      "facility_gw": 2.4114,
+      "units": 1016382
+    },
+    "70%_price_x1.2": {
+      "annual_twh": 14.0825,
+      "compute_gw": 1.6746,
+      "facility_gw": 2.0095,
+      "units": 846985
+    },
+    "85%_price_x0.8": {
+      "annual_twh": 25.6503,
+      "compute_gw": 3.0501,
+      "facility_gw": 3.6601,
+      "units": 1542723
+    },
+    "85%_price_x1": {
+      "annual_twh": 20.5202,
+      "compute_gw": 2.4401,
+      "facility_gw": 2.9281,
+      "units": 1234178
+    },
+    "85%_price_x1.2": {
+      "annual_twh": 17.1002,
+      "compute_gw": 2.0334,
+      "facility_gw": 2.4401,
+      "units": 1028482
+    }
+  }
+}

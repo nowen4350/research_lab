@@ -8,6 +8,9 @@ Research as of December 22, 2026. We use US generation data, worldwide company d
 
 | Question | What we found |
 |---|---|
+| [What has actually gone live?](gpu-power.md) | SpaceX reports about 320,000 processors across three clusters. A worldwide quarterly sales scenario yields 1.23 million GPU equivalents. There is no order-level link between those counts. |
+| [Which plants could supply the power?](power-gate.md) | A new H-class order misses 2027 in the manufacturer's example. Across 143 existing combined-cycle sites, a historical output increase clears the annual comparison but only three of ten monthly checks. |
+| [How quickly did new plants produce electricity?](ramp-output.md) | First full quarter loadings averaged 65% for combined cycle and 16% for simple cycle. The comparison includes only sites that opened. |
 | [Can starts predict openings?](construction.md) | The 23.5 GW estimate mostly comes from existing construction. A fixed distribution of build times misses the second snapshot. |
 | [What can the fleet supply?](next-supply.md) | Adjusting scheduled additions and retirements improved estimates of fleet changes. It did worse at predicting actual generation in five annual checks. |
 | [Could we forecast a utility peak ourselves?](meter.md) | Three-year compound growth gave the smallest error on three past Julys. Leaving one year out can change the winner. |
@@ -65,6 +68,14 @@ The [construction-v1 release](../../releases/construction-v1.json) pins both che
 Run `just verify-construction` from Git. It repeats the [utility](meter.md) and [fleet](next-supply.md) calculations from aggregates, tests both construction models on synthetic histories and verifies the [forecast lock](construction-lock.json). For the national estimate from source, run `just verify-construction-data .local`. In addition to the locked environment, this offline recipe needs Pillow 13.0.0 in the uv cache. The optional command `uv run --locked --with pillow==13.0.0 python -c "import PIL"` prepares it.
 
 The 27 archived files total 103,854,570 bytes under `.local/datacenters/raw/`. The [five additions](construction-files.json) are three construction charts, a data dictionary and a duration paper. The other inputs are the [Cleanview Q3 article](outlook-files.json), [nine utility reports](utility-files.json), the nine November inventories for 2018–26 from the [past](past-files.json), [grid](grid-files.json) and [calendar](calendar-files.json) manifests, and three [EIA files](supply-files.json) named `capA.html`, `capB.html` and `us_gen.csv`. Replay checks the bytes before reading the sources. [Timing and coverage notes](sources.md#construction-and-operating-dates) explain where judgment enters.
+
+## Equipment replay
+
+Run `just verify-equipment` from Git. This checks [GPU equivalents](gpu-power.json), [plant loading](ramp-output.json), the [factory and energy calculations](power-gate.json) and 21 tests. The [manually reviewed observations](equipment-evidence.json) have source links and locators. Rechecking the transcription requires those sources.
+
+Run `just verify-equipment-data .local` to rebuild [quarterly mix and schedules](equipment-inputs.json), the opening study and the [same-plant comparison](dispatch.json) before repeating the energy calculations. It uses 23 archived files in `.local/datacenters/raw/`. Use nine November 2018–26 inventories from the [calendar](calendar-files.json), [earlier](past-files.json) and [grid](grid-files.json) manifests, [nine EIA-923 archives](output-files.json), the [chip series](sales-files.json), the [December GE transcript](outlook-files.json) and [three GE publications](equipment-files.json). The prior construction and fleet results remain separate inputs from the [construction replay](#construction-replay).
+
+Run `just verify-equipment-papers "$MARKDOWN_ROOT"` against the [arXiv collection](sources.md#literature-first) to check retrieval and the selected full text. All three recipes run offline.
 
 ## Proven statements
 

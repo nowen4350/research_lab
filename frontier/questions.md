@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (38)
+## Ready to investigate (39)
 
 <a id="search-review"></a>
 
@@ -230,6 +230,18 @@ Look for dated public records identifying seller, destination and model. Check s
 **Test**  Require a completed transaction with corroborated parties. Keep resale, offer and unknown distinct.
 
 `capacity.channel` · collect · about 60 min for the next step · Needs [capacity.address](#capacity-address) · [research/company-evidence/correspondence.md](../research/company-evidence/correspondence.md)
+
+<a id="capacity-delivery"></a>
+
+### Can dated turbine deliveries and existing plant dispatch support incremental data center load in the same region and month?
+
+The historical increase at a fixed group of US combined-cycle sites could cover a modeled annual difference, but clears a flat increase in only three of ten comparable months. Individual turbine delivery records predate service by many months.
+
+Choose one balancing area with dated utility load increments. Match unit orders, deliveries, commissioning and reported generation. Track fuel, firm imports, other load and peak-hour reserves. Keep unmatched plants and delayed phases.
+
+**Test**  Freeze the plant list and monthly comparisons before each new release. Compare a schedule using physical milestones against announced months alone on delivered energy error. Count an increment as covered only when the same area's hourly resource balance including reserves permits it. Leave unavailable evidence unknown.
+
+`capacity.delivery` · collect · about 60 min for the next step · [research/data-centers/power-gate.md](../research/data-centers/power-gate.md)
 
 <a id="capacity-graph"></a>
 

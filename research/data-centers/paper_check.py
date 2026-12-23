@@ -8,12 +8,14 @@ import duckdb
 from ledger import HERE, read
 
 
-def check(root, *, turbines=False):
+def check(root, *, turbines=False, equipment=False):
     query, reading, count = (
         ("turbine-query.sql", "turbine-reading.json", 17)
         if turbines
         else ("paper-query.sql", "reading.json", 893)
     )
+    if equipment:
+        query, reading, count = "equipment-query.sql", "equipment-reading.json", 11
     paths = sorted(map(str, (root / "papers").glob("*/*/*.parquet")))
     if len(paths) != 869:
         raise ValueError("Expected 869 Markdown shards")
@@ -40,6 +42,8 @@ def check(root, *, turbines=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("--turbines", action="store_true")
+    scope = p.add_mutually_exclusive_group()
+    scope.add_argument("--turbines", action="store_true")
+    scope.add_argument("--equipment", action="store_true")
     args = p.parse_args()
-    check(args.root, turbines=args.turbines)
+    check(args.root, turbines=args.turbines, equipment=args.equipment)

@@ -2183,5 +2183,29 @@
         "body": "Forecasts frozen before 2027. Construction status, annual generation and one utility peak answer separate questions."
       }
     ]
+  },
+  {
+    "id": "capacity.delivery",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Can dated turbine deliveries and existing plant dispatch support incremental data center load in the same region and month?",
+    "reason": "The historical increase at a fixed group of US combined-cycle sites could cover a modeled annual difference, but clears a flat increase in only three of ten comparable months. Individual turbine delivery records predate service by many months.",
+    "next_step": "Choose one balancing area with dated utility load increments. Match unit orders, deliveries, commissioning and reported generation. Track fuel, firm imports, other load and peak-hour reserves. Keep unmatched plants and delayed phases.",
+    "test": "Freeze the plant list and monthly comparisons before each new release. Compare a schedule using physical milestones against announced months alone on delivered energy error. Count an increment as covered only when the same area's hourly resource balance including reserves permits it. Leave unavailable evidence unknown.",
+    "needs": [],
+    "related": [
+      "capacity.openings",
+      "capacity.ramps",
+      "capacity.commissioning"
+    ],
+    "sources": [
+      {
+        "kind": "supports",
+        "ref": "repo:research/data-centers/power-gate.md",
+        "body": "The national test compares 143 unchanged sites, a separate opening cohort and conditional factory timelines. Local dispatch remains unresolved."
+      }
+    ]
   }
 ]
