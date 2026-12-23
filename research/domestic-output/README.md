@@ -6,6 +6,8 @@ This is an exploratory pilot. Thresholds were chosen after looking at counts, an
 
 The [product declaration pilot](epd-materials.md) tracks the materials in finished goods. Two of nine declarations tied quantities to a single US plant without a flagged conflict, yielding five material links. Run `just verify-epd-materials` with Git inputs.
 
+[China and the US in physical units](physical.md) separates production tonnage, domestic exports and re-exports. Start with `just verify-physical`.
+
 ## Products whose trade reversed
 
 [The screen](trade.sql) uses Harvard Atlas HS92 v18 at six digits, chapters 28–96. These cover most manufactured goods and leave out food, fuels and ores. The measure is imports divided by imports plus exports. A reversal needs a share of at most 50% in each of 1995, 1996 and 1997, at least 90% in each of 2022, 2023 and 2024, and average recent imports of $100 million in current dollars.

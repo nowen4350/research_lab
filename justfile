@@ -412,6 +412,12 @@ verify-gpu-market-data root=".local":
     uv run --locked --offline python research/data-centers/rental_prices.py {{quote(root)}}
     uv run --locked --offline python research/data-centers/rental_prices.py {{quote(root)}} --matched
 
+verify-physical:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/domestic-output/test_physical.py
+
+verify-physical-data root=".local":
+    uv run --locked --offline python research/domestic-output/physical.py {{quote(root)}}
+
 verify-producers:
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/domestic-output/test_producers.py
 

@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stage-tonnes",
+      "status": "observed",
+      "title": "China’s 2024 refinery tonnage relative to the US far exceeded the corresponding mining ratio for copper.",
+      "test": "Check country, stage and units separately in the five USGS world series."
+    },
+    {
+      "id": "evidence:reexport-counts",
+      "status": "observed",
+      "title": "Re-exports account for 3,666 of the 4,152 additional US exports in 842952 from 2020 to 2024.",
+      "test": "Reconcile all three US item flows. Exclude estimated quantities and review classification changes."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/domestic-output/physical.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:stage-tonnes"
+      ],
+      "locator": "research/domestic-output/physical.md#production-by-stage",
+      "reason": "Compare physical production at named stages."
+    },
+    {
+      "source": "evidence:stage-tonnes",
+      "relation": "uses",
+      "targets": [
+        "data/collections/minerals-v1.json",
+        "research/domestic-output/domestic_output.py",
+        "research/domestic-output/minerals.sql",
+        "research/domestic-output/physical.py",
+        "research/domestic-output/physical.json"
+      ],
+      "locator": "research/domestic-output/physical.md#production-by-stage",
+      "reason": "Open the locked USGS collection and normalize the world production rows to tonnes."
+    },
+    {
+      "source": "research/domestic-output/physical.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:reexport-counts"
+      ],
+      "locator": "research/domestic-output/physical.md#how-much-passed-through",
+      "reason": "Separate the domestic and foreign components of gross flows."
+    },
+    {
+      "source": "evidence:reexport-counts",
+      "relation": "uses",
+      "targets": [
+        "research/domestic-output/physical-files.json",
+        "research/domestic-output/physical.py",
+        "research/domestic-output/physical.json",
+        "research/domestic-output/test_physical.py",
+        "https://www.census.gov/foreign-trade/reference/definitions/index.html",
+        "https://comtradeplus.un.org/en/reference-tables?table=flow"
+      ],
+      "locator": "research/domestic-output/physical.md#comparing-like-flows",
+      "reason": "Inspect the estimate flags and check the count identity in each US product-year."
+    },
+    {
+      "source": "research/domestic-output/physical.md",
+      "relation": "context",
+      "targets": [
+        "research/export-entry/breadth.md",
+        "q:worlds.breadth"
+      ],
+      "locator": "research/domestic-output/physical.md#comparing-like-flows",
+      "reason": "Revisit the interpretation of trade values without changing the earlier question."
+    }
+  ]
+}
