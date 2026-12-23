@@ -71,6 +71,8 @@ The 27 archived files total 103,854,570 bytes under `.local/datacenters/raw/`. T
 
 ## Equipment replay
 
+The [equipment release](../../releases/equipment-v1.json) pins these three checks to the tested code. Run `just replay equipment-v1 equipment` to use that version.
+
 Run `just verify-equipment` from Git. This checks [GPU equivalents](gpu-power.json), [plant loading](ramp-output.json), the [factory and energy calculations](power-gate.json) and 21 tests. The [manually reviewed observations](equipment-evidence.json) have source links and locators. Rechecking the transcription requires those sources.
 
 Run `just verify-equipment-data .local` to rebuild [quarterly mix and schedules](equipment-inputs.json), the opening study and the [same-plant comparison](dispatch.json) before repeating the energy calculations. It uses 23 archived files in `.local/datacenters/raw/`. Use nine November 2018–26 inventories from the [calendar](calendar-files.json), [earlier](past-files.json) and [grid](grid-files.json) manifests, [nine EIA-923 archives](output-files.json), the [chip series](sales-files.json), the [December GE transcript](outlook-files.json) and [three GE publications](equipment-files.json). The prior construction and fleet results remain separate inputs from the [construction replay](#construction-replay).

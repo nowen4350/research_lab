@@ -4,6 +4,9 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay equipment-v1 equipment` | [GPU, turbine and plant comparisons](equipment-v1.json) from Git, including the reviewed company figures and 21 tests. |
+| `just replay equipment-v1 equipment-data .local` | [Equipment and dispatch](../research/data-centers/#equipment-replay) from 23 archived files under `datacenters/raw`. Rebuild the monthly plant panels, schedules and GPU mix. |
+| `just replay equipment-v1 equipment-papers "$MARKDOWN_ROOT"` | [Cluster power search](../research/data-centers/gpu-power.md#power-cross-checks) in 869 arXiv shards, including a check of the selected paper. |
 | `just replay construction-v1 construction` | [2027 openings, utility and generation forecasts](construction-v1.json). Recalculate the utility and fleet comparisons from aggregates and run 43 tests, including the new forecast lock. |
 | `just replay construction-v1 construction-data .local` | [National model and inputs](../research/data-centers/#construction-replay). Rebuild from 27 archived files under `datacenters/raw`. Also needs Pillow 13.0.0 cached in uv. |
 | `just replay capacity-2027-v1 capacity-2027` | [2027 buildout and commissioning](capacity-2027-v1.json). Recompute four comparisons from Git, check the forecast lock and run 25 focused tests. |
