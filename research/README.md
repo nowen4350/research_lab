@@ -6,6 +6,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 ## Who gains when software costs fall?
 
+The [capital-v1 release](../releases/capital-v1.json) freezes the research, dependency records and proof checks. Run `just replay capital-v1 knowledge` or `just replay capital-v1 capital` with the cached development packages. The [replay guide](../releases/) lists the three checks that also need external inputs.
+
 [Paying to expand](productive-capacity/expansion.md) changes the answer. A plant that can always match its competitor's output can still gain fewer units from the discount.
 
 [The price of a quality check](productive-capacity/validation.md) can change when software gets cheaper. The example keeps the failure rate uncertain and works backward from two decisions.

@@ -4,6 +4,11 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay capital-v1 knowledge` | [Rebuild the dependency graph](capital-v1.json) and check changes to evidence, claims and proofs. Git and cached development packages. |
+| `just replay capital-v1 capital` | [Cheaper software](../research/productive-capacity/), validation, price and expansion examples, and the trade fixtures. Git and cached development packages. |
+| `just replay capital-v1 breadth .local/source-cache` | [Twelve export comparisons](../research/export-entry/breadth.md) from the read-only [Atlas v1 collection](../data/collections/atlas-v1.json), HS92 release 18 and classification 12. |
+| `just replay capital-v1 operators .local` | [Nine archived files](../research/data-centers/operator-files.json) for the operator table, including the [Texas peak sum](../research/data-centers/texas.md#what-the-measured-peaks-bound). |
+| `just replay capital-v1 cached-proofs proofs/.lake/packages` | [Lean 4.33.1 and a matching package cache](../proofs/). Rebuilds the lab modules, checks the numerical peak bound and compares the compiled proof dependencies. |
 | `just replay peer-vote-v1 peer-vote` | [Peer vote checks](peer-vote-v1.json) with invented reads and [published aggregates](../research/second-read/peer-vote.md). Git inputs only. |
 | `just replay peer-vote-v1 peer-vote-data` | One pinned Collab-CXR file. Reproduce the equal-time comparison on 1,738 first reads with 1,000 resamples. |
 | `just replay epd-materials-v1 epd-materials` | [Reviewed product declarations](epd-materials-v1.json) from Git. Check revisions, units, conflicts and [five plant-specific quantities](../research/domestic-output/epd-materials.md). |
