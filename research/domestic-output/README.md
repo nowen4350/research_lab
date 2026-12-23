@@ -1,6 +1,6 @@
 # Which goods might the US no longer manufacture?
 
-**Trade data can shortlist candidates. It cannot show that production stopped.** Fourteen products changed from balanced or net-export trade in 1995–97 to at least 90% imports in 2022–24. For one of them, magnesium metal, USGS dates the halt in primary production to 2022. Recycled output continues. A manufacturer documents continued US refrigerator-freezer production. Twelve other products remain unresolved.
+**Trade data can shortlist candidates. It cannot show that production stopped.** Fourteen products changed from balanced or net-export trade in 1995–97 to at least 90% imports in 2022–24. For one of them, magnesium metal, USGS dates the halt in primary production to 2022. Recycled output continues. Producer documents show continued US output of refrigerator-freezers, porcelain sanitary fixtures and steel-core aluminum cable. Ten other products remain unresolved.
 
 This is an exploratory pilot. Thresholds were chosen after looking at counts, and there is no held-out test. The offline screen is in [result.json](result.json). The linked report checks below are separate manual follow-ups.
 
@@ -66,6 +66,10 @@ In the latest year 94 series were positive, 17 zero, 16 withheld and five unknow
 
 For HS 841810 the 97.2% figure is imports divided by imports plus exports over 2022–24. The [manufacturer’s 2024 Alabama report](https://geappliancesco.com/content/2024_Economic_Impact_Report_Alabama.pdf) describes the Decatur top-freezer refrigerator operation and new equipment for making case interiors. This is positive evidence of domestic production in that category during the window. It gives neither a domestic market share nor an audited customs classification. It also illustrates why company ownership and manufacturing location need separate fields.
 
+## Three more products checked
+
+Dated records support [US production in two more product families](producers.md). TOTO reported sanitary-ware production equipment in Georgia, and Prysmian reported steel-core aluminum cable production in Pennsylvania. We inferred the product codes from their descriptions. For liquid-filled transformers above 650 and through 10,000 kVA, we still lack a record tying that rating to a US plant.
+
 ## What stays unknown
 
 - Exports can include re-exports, so an export does not prove US production. Imports say nothing about products made and sold at home.
@@ -73,7 +77,7 @@ For HS 841810 the 97.2% figure is imports divided by imports plus exports over 2
 - BEA stops at 2017 here. Output uses basic prices, while exports can include margins. The import share of supply avoids exports for that reason.
 - The magnesium link compares a customs product with a production stage by name. The USGS narrative dates the halt to 2022 even though the table withholds that year’s value. The series alone cannot date the last shipment.
 
-**Next check:** take the 12 unresolved products to a product-level source of domestic shipments, or a dated producer list, for the same years. One confirmed domestic producer rejects "no longer made". A missing record leaves the question open.
+**Next check:** take the 10 unresolved products to a product-level source of domestic shipments, or a dated producer list, for the same years. One confirmed domestic producer rejects "no longer made". A missing record leaves the question open.
 
 ## Replay
 

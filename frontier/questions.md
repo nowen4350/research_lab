@@ -297,7 +297,7 @@ Look for dated building transitions and revisions. Compare with the fixed nation
 
 Classification changes can mimic lost capacity.
 
-A 2024 manufacturer report documents US top-freezer refrigerator production despite the 97.2% import share of two-way trade. Check the other twelve unresolved products against dated production records. [Continue here](../research/domestic-output/README.md)
+US producer records also support steel-core aluminum cable and sanitary ware, leaving ten trade reversals unresolved. Seek a 2022–24 factory record tying liquid-filled transformers over 650 through 10,000 kVA to a US plant. [Continue here](../research/domestic-output/producers.md)
 
 **Test**  One verified producer refutes absence for that product and year. Keep suppression and missing reports unknown.
 

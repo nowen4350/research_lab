@@ -1,0 +1,91 @@
+{
+  "reviewed_through": "2026-12-22",
+  "window": [2022, 2024],
+  "sample": "Fixed exploratory sample of three, chosen before searching",
+  "products": [
+    {
+      "hs92": "691010",
+      "status": "confirmed",
+      "years": [2023, 2024],
+      "producer": "TOTO U.S.A., Inc.",
+      "place": "Morrow, Georgia",
+      "supports": "Annual securities reports list the site as sanitary-ware production equipment and say no major facility was idle",
+      "inference": "TOTO's toilets count as porcelain or china. CBP put vitreous china toilets in 6910.10, but the filings do not state a customs code.",
+      "missing": "Units made, share of US sales, model numbers",
+      "evidence": [
+        {
+          "kind": "securities filing",
+          "dated": "2023-06-27",
+          "as_of": "2023-03-31",
+          "locator": "PDF p. 34, overseas subsidiaries, TOTO U.S.A. row and note 3",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100R4UY.pdf",
+          "sha256": "c46d2d2816090c00670d6ab3246f4148f4daa1714ca7a31ba58dfbe317672cb3"
+        },
+        {
+          "kind": "securities filing",
+          "dated": "2024-06-25",
+          "as_of": "2024-03-31",
+          "locator": "PDF p. 40, overseas subsidiaries, TOTO U.S.A. row and note 3. Business description on p. 9",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100TRCX.pdf",
+          "sha256": "255ae3aafda4b4b4a66655b4a851061eeda7fc682a27da8821898e904cafbc91"
+        }
+      ]
+    },
+    {
+      "hs92": "761410",
+      "status": "confirmed",
+      "years": [2023],
+      "producer": "Prysmian",
+      "place": "Williamsport, Pennsylvania",
+      "supports": "Two third-party verified declarations for bare ACSR with primary manufacturing data for calendar 2023",
+      "inference": "Page 1 names Williamsport for the bare overhead portfolio. Page 10 says one plant, unnamed there, makes the whole category and draws and strands on site. We read these as the same plant.",
+      "missing": "Tonnage, share of US sales, origin of the aluminum and steel",
+      "evidence": [
+        {
+          "kind": "verified producer declaration",
+          "dated": "2024-11-20",
+          "as_of": "2023-12-31",
+          "locator": "PDF p. 1 plant, p. 2 data year and verifier, p. 4 product, p. 9 period under review, p. 10 single plant and process",
+          "url": "https://na.prysmian.com/sites/na.prysmian.com/files/2025-08/EPD-Prysmian-TransPowr-ASCR-Bare-Overhead-Conductor.pdf",
+          "sha256": "88c4315cbef0117cc4b536bbb5818e53ceaf6b9d3fef7f9e7c9d380e40d5a05d"
+        },
+        {
+          "kind": "verified producer declaration",
+          "dated": "2024-11-18",
+          "as_of": "2023-12-31",
+          "locator": "PDF p. 1 plant, p. 2 data year, p. 3 steel core, p. 8 period under review, p. 10 single plant and process",
+          "url": "https://na.prysmian.com/sites/na.prysmian.com/files/2025-08/EPD-Prysmian-TransPowr-ASCR-TW-Bare-Overhead-Conductor-and-TransPowr-ACSR-SD-Bare-Overhead-Conductor.pdf",
+          "sha256": "16c0e0d5f28d4d57606d9d085687511e47b1356a186ca9676f8d184e6fff78d3"
+        }
+      ]
+    },
+    {
+      "hs92": "850422",
+      "status": "unresolved",
+      "years": [],
+      "producer": null,
+      "place": null,
+      "supports": "Howard told DOE it makes a few 3,000, 3,750 and 5,000 kVA units a year. Its chief executive separately described transformer production in Laurel, Mississippi.",
+      "inference": "Joining the two makes US production likely. Neither source places a unit of qualifying size in a US plant.",
+      "missing": "One dated record with rating, liquid filling and US plant together",
+      "evidence": [
+        {
+          "kind": "federal rule quoting a producer",
+          "dated": "2024-04-22",
+          "as_of": null,
+          "locator": "89 FR 29877, Howard, No. 116 at pp. 9, 10 and 19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/html/2024-07480.htm",
+          "sha256": "a00a3bbc387517a83a99f119337be7ef9c42bb76d0b87a22cf0d5f774e261708"
+        },
+        {
+          "kind": "news interview",
+          "dated": "2023-11-03",
+          "as_of": "2023-11-03",
+          "locator": "Paragraph on amorphous steel as a share of Laurel production",
+          "url": "https://meridianstar.com/2023/11/03/howard-industries-cuts-ribbon-on-quitman-plant/",
+          "sha256": "e097e601c87457fa4fbf0234f9332a9debbd7a9b30e801020ded74d6f202343d"
+        }
+      ]
+    }
+  ]
+}

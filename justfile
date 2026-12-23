@@ -357,6 +357,12 @@ verify-equipment-data root=".local":
 verify-equipment-papers root:
     uv run --locked --offline python research/data-centers/paper_check.py {{quote(root)}} --equipment
 
+verify-producers:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/domestic-output/test_producers.py
+
+verify-producers-data root=".local/domestic-output/producers":
+    python3 research/domestic-output/producers.py {{quote(root)}}
+
 # The public stress test uses only the committed scenarios. The inventory replay is offline.
 verify-robot-scenarios:
     PYTHONPATH=. uv run --locked --offline python research/production-graph/study_replay.py
