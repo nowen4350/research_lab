@@ -12,3 +12,4 @@ import Studies.Trade
 import Studies.Income
 import Studies.Validation
 import Studies.Expansion
+import Studies.Assembly

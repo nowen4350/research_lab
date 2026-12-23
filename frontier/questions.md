@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (44)
+## Ready to investigate (46)
 
 <a id="search-review"></a>
 
@@ -51,6 +51,18 @@ Independent row checks saved 22 loss units at the stated price but answered only
 
 `agents.cost` · reason · about 35 min for the next step · Needs [agents.language](#agents-language), [links.audit](#links-audit) · [arxiv:2601.06407](https://arxiv.org/abs/2601.06407) · [research/agent-language/allocation.md](../research/agent-language/allocation.md)
 
+<a id="capacity-variants"></a>
+
+### How many assembled vehicles can we link to a dated component origin by variant?
+
+A model year listing can outlive a plant run. A base vehicle and its hybrid can use different engines and transmissions.
+
+Find monthly Alabama build counts separating Santa Fe and Santa Fe Hybrid. Reconcile model year, plant and powertrain against independent engine and transmission records. Retain unmatched production.
+
+**Test**  Freeze one period and the build denominator before matching. Reconcile distinct builds with plant totals, audit conflicts independently, and report lower and upper origin counts allowing all unmatched units either origin. Exclude sales and registrations as substitutes for builds.
+
+`capacity.variants` · collect · about 45 min for the next step · [research/domestic-output/assembly.md](../research/domestic-output/assembly.md)
+
 <a id="cca-policy"></a>
 
 ### What comparison would distinguish extra warning time from longer or better life after resection?
@@ -74,6 +86,18 @@ The two Yates Unit 9 disclosures give a delivery announcement and a projected se
 **Test**  Freeze the target and deadline. Check that independent physical bounds contain accepted output. Use a second period to compare the prefix bound against the annual-total test, recording unused eligible slots and missed constraints.
 
 `worlds.slack` · collect · about 50 min for the next step · Needs [worlds.breadth](#worlds-breadth) · [research/productive-capacity/capital.md](../research/productive-capacity/capital.md)
+
+<a id="capacity-backup"></a>
+
+### Do two production lines count the same backup supply twice?
+
+A part installed to meet an earlier deadline cannot be allocated again after a dedicated shipment arrives.
+
+Obtain two order books for one compatible civilian part with dated receipts, irreversible allocations, approval tests and committed stock. Identify shared lots before scoring.
+
+**Test**  Freeze coverage and allocation rules on one period. On a later period compare the cumulative rule with final and current shortages. Flag every accepted plan the rule excludes. Verify shortages against allocation records and leave unexplained delays unresolved.
+
+`capacity.backup` · collect · about 60 min for the next step · [research/domestic-output/assembly.md](../research/domestic-output/assembly.md)
 
 <a id="capacity-chips"></a>
 

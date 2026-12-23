@@ -1,0 +1,274 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:assembly-rows",
+      "status": "observed",
+      "title": "Three of eight US final assembly entries for Hyundai Motor Company in the MY2026 filing list a Korean engine or motor.",
+      "test": "Compare full rows, multiplicities and location fields in both orders. Check revised tables and separate actual builds."
+    },
+    {
+      "id": "evidence:plant-window",
+      "status": "observed",
+      "title": "The October 2025 Alabama fact sheet dates the end of Electrified GV70 production there to May 2025.",
+      "test": "Seek dated build records and successor sites before inferring which model years the documented run covers."
+    },
+    {
+      "id": "evidence:shipment-mix",
+      "status": "observed",
+      "title": "Novelis North America reported 4 kt more total shipments and 11 kt fewer rolled product shipments for the six months to September 2026 versus 2025.",
+      "test": "Check the North America column, sales units and product subtotals for both six-month periods. Identify any revisions."
+    },
+    {
+      "id": "evidence:oswego",
+      "status": "observed",
+      "title": "Novelis reported a June 2026 mill restart. Ford reported partial recovery of lost production beginning in the third quarter.",
+      "test": "Cross-check event dates, replacement supplies and actual acceptance records. Preserve different milestones."
+    },
+    {
+      "id": "claim:backup",
+      "status": "conditional",
+      "title": "Two lines can cover each deadline exactly when cumulative shared supply covers the sum of their running maximum gaps at every date.",
+      "test": "Enumerate irreversible inventory use. Check the cases with one vs two backup units and the date of eligibility."
+    },
+    {
+      "id": "model:reserves",
+      "status": "scenario",
+      "title": "Two lines draw on a single store of approved interchangeable parts, with dedicated arrivals by line.",
+      "test": "Compare the exact test with spending individual parts in every two-date calendar of counts zero to two."
+    },
+    {
+      "id": "assumption:shared-stock",
+      "status": "scenario",
+      "title": "One part per order. Dedicated stock stays on one line. Common stock is storable, compatible and irrevocably allocated.",
+      "test": "Review expiry, qualification, transfers, rejection, competing customers and timing before applying this to a real shipment."
+    },
+    {
+      "id": "evidence:cluster-population",
+      "status": "observed",
+      "title": "Hyundai identifies 5,704 Alabama-built Santa Fe vehicles in the two recall groups and lists one instrument cluster number for both.",
+      "test": "Check model years, production windows, plant, overlapping groups, the 41,651 total, component revision and remedy. Obtain the separate build denominator."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/domestic-output/assembly.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:assembly-rows",
+        "evidence:plant-window",
+        "research/domestic-output/physical.md",
+        "https://www.census.gov/foreign-trade/reference/definitions/index.html"
+      ],
+      "locator": "research/domestic-output/assembly.md#from-the-border-to-the-factory",
+      "reason": "Separate the border definition, declared component origins and calendar time at a plant."
+    },
+    {
+      "source": "evidence:assembly-rows",
+      "relation": "uses",
+      "targets": [
+        "research/domestic-output/assembly-files.json#/alpha.txt",
+        "research/domestic-output/assembly-files.json#/percent.txt",
+        "https://www.nhtsa.gov/part-583-american-automobile-labeling-act-reports",
+        "research/domestic-output/vehicle_assembly.py",
+        "research/domestic-output/assembly.json",
+        "research/domestic-output/test_vehicle_assembly.py"
+      ],
+      "locator": "research/domestic-output/assembly.md#from-the-border-to-the-factory",
+      "reason": "Reconcile a single manufacturer's entries in both orderings. NHTSA defines the value and origin fields."
+    },
+    {
+      "source": "evidence:plant-window",
+      "relation": "uses",
+      "targets": [
+        "https://www.hmmausa.com/hyundai-motor-manufacturing-alabama-celebrates-20-year-production-anniversary/",
+        "https://www.hmmausa.com/wp-content/uploads/2025/10/Fact-Sheet-October-2025.pdf"
+      ],
+      "locator": "research/domestic-output/assembly.md#from-the-border-to-the-factory",
+      "reason": "Read the dated May announcement alongside the October production history."
+    },
+    {
+      "source": "research/domestic-output/assembly.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:shipment-mix",
+        "evidence:oswego"
+      ],
+      "locator": "research/domestic-output/assembly.md#even-tonnes-can-change-the-answer",
+      "reason": "Keep the change in shipped mix separate from the customer account of recovery."
+    },
+    {
+      "source": "evidence:shipment-mix",
+      "relation": "uses",
+      "targets": [
+        "research/domestic-output/assembly-files.json#/segment.txt",
+        "research/domestic-output/vehicle_assembly.py",
+        "research/domestic-output/assembly.json",
+        "research/domestic-output/test_vehicle_assembly.py"
+      ],
+      "locator": "research/domestic-output/assembly.md#even-tonnes-can-change-the-answer",
+      "reason": "Recover North America quantities from the six-month segment tables on page 53 under the filing's tonne convention."
+    },
+    {
+      "source": "evidence:oswego",
+      "relation": "uses",
+      "targets": [
+        "https://www.sec.gov/Archives/edgar/data/1304280/000130428026000042/nvl-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/37996/000003799626000191/f-20260930.htm"
+      ],
+      "locator": "research/domestic-output/assembly.md#even-tonnes-can-change-the-answer",
+      "reason": "Use Novelis Note 13 and Ford's account of the two fires, alternatives and recovery. The archived table lacks these passages."
+    },
+    {
+      "source": "research/domestic-output/assembly.md",
+      "relation": "reports",
+      "targets": [
+        "claim:backup"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-backup-part-can-be-used-only-once",
+      "reason": "Compare the least joint reservation against checks that can reuse yesterday's parts."
+    },
+    {
+      "source": "claim:backup",
+      "relation": "uses",
+      "targets": [
+        "model:reserves"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-backup-part-can-be-used-only-once",
+      "reason": "Interpret the two cumulative lower bounds as dedicated part shortfalls."
+    },
+    {
+      "source": "model:reserves",
+      "relation": "assumes",
+      "targets": [
+        "assumption:shared-stock"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-backup-part-can-be-used-only-once",
+      "reason": "The example allows storage and counts each common unit only once."
+    },
+    {
+      "source": "model:reserves",
+      "relation": "uses",
+      "targets": [
+        "research/domestic-output/vehicle_assembly.py",
+        "research/domestic-output/test_vehicle_assembly.py"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-backup-part-can-be-used-only-once",
+      "reason": "Enumerate inventory use independently from the running maximum rule."
+    },
+    {
+      "source": "claim:backup",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Reserves.fits_iff",
+        "lean:Studies.Assembly.late_part",
+        "lean:Studies.Assembly.early_part"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-backup-part-can-be-used-only-once",
+      "reason": "Use irreversible allocations for both lines and vary the first date at which the dedicated part can be used."
+    },
+    {
+      "source": "model:reserves",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/capital.md"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-backup-part-can-be-used-only-once",
+      "reason": "Expiring slots require a separate test."
+    },
+    {
+      "source": "research/domestic-output/assembly.md",
+      "relation": "context",
+      "targets": [
+        "arxiv:2606.06874",
+        "arxiv:2410.05595"
+      ],
+      "locator": "research/domestic-output/assembly.md#replay",
+      "reason": "These are local title leads only. No substitution parameters are taken from them."
+    },
+    {
+      "source": "q:capacity.variants",
+      "relation": "uses",
+      "targets": [
+        "evidence:assembly-rows",
+        "evidence:plant-window"
+      ],
+      "locator": "research/domestic-output/assembly.md#from-the-border-to-the-factory",
+      "reason": "Test the coverage of actual dated production behind a variant filing."
+    },
+    {
+      "source": "q:capacity.backup",
+      "relation": "uses",
+      "targets": [
+        "claim:backup"
+      ],
+      "locator": "research/domestic-output/assembly.md#what-would-change-the-decision",
+      "reason": "Verify shared lot commitments and actual eligibility before using this condition."
+    },
+    {
+      "source": "q:worlds.slack",
+      "relation": "context",
+      "targets": [
+        "claim:backup"
+      ],
+      "locator": "research/domestic-output/assembly.md#what-would-change-the-decision",
+      "reason": "Shared allocations are one reason to check the commitment calendar."
+    },
+    {
+      "source": "research/domestic-output/assembly.md",
+      "relation": "uses",
+      "targets": [
+        "research/domestic-output/assembly-files.json"
+      ],
+      "locator": "research/domestic-output/assembly.md#replay",
+      "reason": "The complete replay verifies the text digests of two NHTSA label extracts, a recall report and the Novelis segment table."
+    },
+    {
+      "source": "research/domestic-output/README.md",
+      "relation": "context",
+      "targets": [
+        "research/domestic-output/assembly.md"
+      ],
+      "locator": "research/domestic-output/README.md",
+      "reason": "The overview points to a separate inquiry. Its older findings about trade reversals do not depend on the new vehicle records."
+    },
+    {
+      "source": "research/domestic-output/assembly.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:cluster-population"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-common-component-behind-different-powertrains",
+      "reason": "Trace the date and physical part across two variants while keeping the affected subset separate from all production."
+    },
+    {
+      "source": "evidence:cluster-population",
+      "relation": "uses",
+      "targets": [
+        "research/domestic-output/assembly-files.json#/recall.txt",
+        "research/domestic-output/vehicle_assembly.py",
+        "research/domestic-output/assembly.json",
+        "research/domestic-output/test_vehicle_assembly.py"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-common-component-behind-different-powertrains",
+      "reason": "Reconcile the twelve groups with pages 1–5. Manually read component 3 and the remedy on pages 6–8 in Hyundai's February filing."
+    },
+    {
+      "source": "q:capacity.variants",
+      "relation": "uses",
+      "targets": [
+        "evidence:cluster-population"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-common-component-behind-different-powertrains",
+      "reason": "Dated manufacturing records document a selected population that cannot supply total production."
+    },
+    {
+      "source": "q:capacity.backup",
+      "relation": "context",
+      "targets": [
+        "evidence:cluster-population"
+      ],
+      "locator": "research/domestic-output/assembly.md#a-common-component-behind-different-powertrains",
+      "reason": "A common cluster number suggests a part to investigate. It does not document shared stock or availability."
+    }
+  ]
+}

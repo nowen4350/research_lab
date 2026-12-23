@@ -8,6 +8,8 @@ The [product declaration pilot](epd-materials.md) tracks the materials in finish
 
 [China and the US in physical units](physical.md) separates production tonnage, domestic exports and re-exports. Start with `just verify-physical`.
 
+[Assembly and backup supply](assembly.md) compares component origins and aluminum shipments. Run `just verify-assembly` from Git, then `just verify-assembly-data .local` with four text extracts. [Studies.Assembly.late_part and early_part](../../proofs/Studies/Assembly.lean#L10) give the backup parts needed across two deadlines with storable, interchangeable stock and irreversible use. See the [assumptions and numerical check](assembly.md#a-backup-part-can-be-used-only-once) and run `just verify-proofs`.
+
 ## Products whose trade reversed
 
 [The screen](trade.sql) uses Harvard Atlas HS92 v18 at six digits, chapters 28–96. These cover most manufactured goods and leave out food, fuels and ores. The measure is imports divided by imports plus exports. A reversal needs a share of at most 50% in each of 1995, 1996 and 1997, at least 90% in each of 2022, 2023 and 2024, and average recent imports of $100 million in current dollars.

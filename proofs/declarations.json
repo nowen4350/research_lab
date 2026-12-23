@@ -558,6 +558,56 @@
         "ResearchLab.fee_threshold"
       ]
     },
+    "ResearchLab.Reserves.Covers": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/Reserves.lean",
+      "uses": []
+    },
+    "ResearchLab.Reserves.Fits": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/Reserves.lean",
+      "uses": [
+        "ResearchLab.Reserves.Covers"
+      ]
+    },
+    "ResearchLab.Reserves.covers_required": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/Reserves.lean",
+      "uses": [
+        "ResearchLab.Reserves.Covers",
+        "ResearchLab.Reserves.required"
+      ]
+    },
+    "ResearchLab.Reserves.fits_iff": {
+      "kind": "theorem",
+      "line": 41,
+      "path": "proofs/ResearchLab/Economics/Reserves.lean",
+      "uses": [
+        "ResearchLab.Reserves.Covers",
+        "ResearchLab.Reserves.Fits",
+        "ResearchLab.Reserves.covers_required",
+        "ResearchLab.Reserves.least",
+        "ResearchLab.Reserves.required"
+      ]
+    },
+    "ResearchLab.Reserves.least": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/ResearchLab/Economics/Reserves.lean",
+      "uses": [
+        "ResearchLab.Reserves.Covers",
+        "ResearchLab.Reserves.required"
+      ]
+    },
+    "ResearchLab.Reserves.required": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/Reserves.lean",
+      "uses": []
+    },
     "ResearchLab.automation_gap": {
       "kind": "theorem",
       "line": 26,
@@ -631,6 +681,26 @@
       "line": 11,
       "path": "proofs/ResearchLab/Information.lean",
       "uses": []
+    },
+    "Studies.Assembly.early_part": {
+      "kind": "theorem",
+      "line": 27,
+      "path": "proofs/Studies/Assembly.lean",
+      "uses": [
+        "ResearchLab.Reserves.Fits",
+        "ResearchLab.Reserves.fits_iff",
+        "ResearchLab.Reserves.required"
+      ]
+    },
+    "Studies.Assembly.late_part": {
+      "kind": "theorem",
+      "line": 10,
+      "path": "proofs/Studies/Assembly.lean",
+      "uses": [
+        "ResearchLab.Reserves.Fits",
+        "ResearchLab.Reserves.fits_iff",
+        "ResearchLab.Reserves.required"
+      ]
     },
     "Studies.Construction.operating_ceiling": {
       "kind": "theorem",
@@ -1179,6 +1249,7 @@
     "proofs/ResearchLab/Economics/Flow.lean": "acb03931076185d52c720f5a03e8d7bedf97883624d482f5ce1d7d375d626573",
     "proofs/ResearchLab/Economics/Incidence.lean": "6b1f25d36d3980c70213c257682ea5c773f405bd39595ea24dab4314ed250ffe",
     "proofs/ResearchLab/Economics/Mixtures.lean": "b55182be8e2a24de83202592ca0fe85e560607afc6fe6d35b0d4ab1a489384e7",
+    "proofs/ResearchLab/Economics/Reserves.lean": "60f65e909218132db95f37fb1db1f6586217afd221a3baf83f1e92a1a50d044e",
     "proofs/ResearchLab/Economics/Stocks.lean": "f37a37ab8312465fa9a6e1dff3feb30bd55312c571b04182a5c02a728c7fea2b",
     "proofs/ResearchLab/Incentives.lean": "51c7242b43597d8faae9012cf46f2e0fe9d8731d72f13f9f06c105cee20299cf",
     "proofs/ResearchLab/Information.lean": "cf02f07ef3c12db17a94961f7fbbbc858a5d22024de1cfdbdad1146a378a9cf7",
@@ -1186,6 +1257,7 @@
     "proofs/ResearchLab/Information/Measurement.lean": "aa44d9b6e9edf34fd9af60963b48c20b3d4437ab348a03a12a52224a6427a8a3",
     "proofs/ResearchLab/Information/OpportunityCost.lean": "ad041a9f97b05ecc98768b041e33ce6f53edc4feb471cd5a5ab2fbc315cc2229",
     "proofs/ResearchLab/Projection.lean": "d9c7302d6eff727afcd0aa87ac3b6645a3ac53c3b7fd2e9912a2fd320e9fa6bc",
+    "proofs/Studies/Assembly.lean": "3cbb56a1e257f8906de3ed390721df2ea2fbc8eaa2614980e5fe4c4479a74e5f",
     "proofs/Studies/Construction.lean": "9f8294774205ab5e287bc0fe55ab0e3737ff224e027fc3a79d7c40e35820e7cc",
     "proofs/Studies/DataCenters.lean": "c0853964c2b94ebc6d796fbe2e3a50a8b937c5a9789d03db4d725402998a7651",
     "proofs/Studies/Expansion.lean": "0f0adeb2d675d649f28f5e3ce3337e611e1c04338f7e2307f29161c09e952cdf",

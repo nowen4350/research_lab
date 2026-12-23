@@ -2485,5 +2485,45 @@
         "body": "The broker snapshot and 28 matched pricing days motivate a check using quantities and compatible capacity."
       }
     ]
+  },
+  {
+    "id": "capacity.variants",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 45,
+    "question": "How many assembled vehicles can we link to a dated component origin by variant?",
+    "reason": "A model year listing can outlive a plant run. A base vehicle and its hybrid can use different engines and transmissions.",
+    "next_step": "Find monthly Alabama build counts separating Santa Fe and Santa Fe Hybrid. Reconcile model year, plant and powertrain against independent engine and transmission records. Retain unmatched production.",
+    "test": "Freeze one period and the build denominator before matching. Reconcile distinct builds with plant totals, audit conflicts independently, and report lower and upper origin counts allowing all unmatched units either origin. Exclude sales and registrations as substitutes for builds.",
+    "needs": [],
+    "related": ["capacity.output", "capacity.graph", "worlds.slack"],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/domestic-output/assembly.md",
+        "body": "The assembly filings supply a candidate pair. The manufacturer's production dates limit how the filings can be used."
+      }
+    ]
+  },
+  {
+    "id": "capacity.backup",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Do two production lines count the same backup supply twice?",
+    "reason": "A part installed to meet an earlier deadline cannot be allocated again after a dedicated shipment arrives.",
+    "next_step": "Obtain two order books for one compatible civilian part with dated receipts, irreversible allocations, approval tests and committed stock. Identify shared lots before scoring.",
+    "test": "Freeze coverage and allocation rules on one period. On a later period compare the cumulative rule with final and current shortages. Flag every accepted plan the rule excludes. Verify shortages against allocation records and leave unexplained delays unresolved.",
+    "needs": [],
+    "related": ["capacity.variants", "worlds.slack", "capacity.delivery", "worlds.ensemble"],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/domestic-output/assembly.md",
+        "body": "The shared-stock proof gives an exact test under restricted assumptions. The two public cases lack the allocation records needed to apply it."
+      }
+    ]
   }
 ]

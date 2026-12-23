@@ -38,6 +38,16 @@ def test_companion_coverage_and_reading_copy(lab):
     assert "lean:ResearchLab.Information.Binary.uniform_iff" in checked
 
 
+def test_vehicle_filing_cannot_change_the_inventory_proof_or_prior_trade_result(lab):
+    recall = "research/domestic-output/assembly-files.json#/recall.txt"
+    affected = lab.walk(recall, reverse=True)
+    assert {"evidence:cluster-population", "q:capacity.variants"} <= affected.keys()
+    assert not {"claim:backup", "q:capacity.reversal", "evidence:shipment-mix"} & affected.keys()
+    rule = lab.walk("q:capacity.backup")
+    assert {"assumption:shared-stock", "lean:ResearchLab.Reserves.fits_iff"} <= rule.keys()
+    assert recall not in rule
+
+
 def test_extraction_routes_in_actual_terms(lab):
     assert "lean:ResearchLab.Information.Menu.exact_line" in lab.walk("claim:meter")
     assert "lean:ResearchLab.Economics.buffer_iff" in lab.walk("claim:storage")
