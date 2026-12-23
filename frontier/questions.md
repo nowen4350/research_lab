@@ -141,7 +141,7 @@ Collect independently authored statements and intended meanings from new report 
 
 The paired film study always gave AI access on the second pass. Recall, practice and fatigue can also change a judgment.
 
-A broader screen prioritized five of 103 abstracts and identified no confirmed unaided repeat arm among the five. Search registry arm descriptions and adjudicate delayed assistance versus two unaided decisions on the same images. [Continue here](../research/second-read/sources.md)
+The AID-CXR paper planned five readers with two unaided passes, absent from the registry description. Verify completion, assignment and timing before comparing corrections and reversals. The randomized ECG protocol uses different images and tasks. [Continue here](../research/second-read/registry.md)
 
 **Test**  For one finding and a fixed time budget, separate corrections, reversals, shared errors, delays and changes in action. Require a separate group with no suggestion on either pass before attributing an effect to AI.
 

@@ -1,0 +1,224 @@
+{
+  "searched": "2026-12-22",
+  "registry_timestamp": "2026-12-22T10:00:05",
+  "screen": {
+    "queries": {
+      "unaided": 268,
+      "repeat": 74,
+      "reader": 135,
+      "chest film": 133,
+      "again": 98,
+      "revise": 72,
+      "sham": 135
+    },
+    "distinct": 812,
+    "distinct_sha256": "dc9de0634867fc35fff002f0da9269ddc3c87252cb8ea887001b3733b52a2f9b",
+    "flagged": 29,
+    "flagged_ids": [
+      "NCT01663155",
+      "NCT03706534",
+      "NCT04016844",
+      "NCT04912037",
+      "NCT05117320",
+      "NCT05481762",
+      "NCT05817279",
+      "NCT06275997",
+      "NCT06514248",
+      "NCT06971471",
+      "NCT07023471",
+      "NCT07208864",
+      "NCT07250516",
+      "NCT07401979",
+      "NCT07417540",
+      "NCT07454967",
+      "NCT07556900",
+      "NCT07574788",
+      "NCT07651644",
+      "NCT07684976",
+      "NCT07712159",
+      "NCT07738484",
+      "NCT07744555",
+      "NCT07768085",
+      "NCT07801209",
+      "NCT07829640",
+      "NCT07873411",
+      "NCT07946276",
+      "NCT08003398"
+    ]
+  },
+  "flagged_review": {
+    "randomized same-reader repeat": [
+      "NCT07946276"
+    ],
+    "unaided repeat by a different reader": [
+      "NCT07023471"
+    ],
+    "comparison adds another tool before the second answer": [
+      "NCT07250516"
+    ],
+    "all groups receive AI after the first answer": [
+      "NCT07401979"
+    ],
+    "no unaided repeat required in the comparison": [
+      "NCT07768085",
+      "NCT07801209"
+    ],
+    "one unaided and one aided pass": [
+      "NCT01663155",
+      "NCT03706534",
+      "NCT05117320",
+      "NCT05481762",
+      "NCT05817279",
+      "NCT06275997",
+      "NCT06514248",
+      "NCT06971471",
+      "NCT07208864",
+      "NCT07417540",
+      "NCT07454967",
+      "NCT07651644",
+      "NCT07738484",
+      "NCT07744555",
+      "NCT07829640",
+      "NCT07873411",
+      "NCT08003398"
+    ],
+    "repeat schedule unclear": [
+      "NCT07556900"
+    ],
+    "different question": [
+      "NCT04016844",
+      "NCT04912037",
+      "NCT07574788",
+      "NCT07684976",
+      "NCT07712159"
+    ]
+  },
+  "designs": [
+    {
+      "id": "AID-CXR",
+      "modality": "chest film",
+      "groups_randomized": null,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": true,
+      "same_reader": true,
+      "same_image": true,
+      "label": "repeat control, allocation not stated",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11667380/",
+      "locator": "Reader selection; reader study description",
+      "note": "PMID 39806695. Same trial as NCT06075836, whose record omits the control readers."
+    },
+    {
+      "id": "NCT07946276",
+      "modality": "ECG image",
+      "groups_randomized": true,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": true,
+      "same_reader": true,
+      "same_image": true,
+      "label": "randomized repeat control",
+      "source": "https://clinicaltrials.gov/study/NCT07946276",
+      "locator": "armsInterventionsModule.armGroups (No AI Assistance)",
+      "note": "Both answers locked in one session."
+    },
+    {
+      "id": "NCT07023471",
+      "modality": "colonoscopy",
+      "groups_randomized": true,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": true,
+      "same_reader": false,
+      "same_image": false,
+      "label": "no matching repeat control",
+      "source": "https://clinicaltrials.gov/study/NCT07023471",
+      "locator": "armsInterventionsModule.armGroups (Groups A and C)",
+      "note": "Trainee first, expert second. Same patient, new withdrawal."
+    },
+    {
+      "id": "NCT07250516",
+      "modality": "text vignette",
+      "groups_randomized": true,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": false,
+      "same_reader": true,
+      "same_image": null,
+      "label": "no matching repeat control",
+      "source": "https://clinicaltrials.gov/study/NCT07250516",
+      "locator": "armsInterventionsModule.armGroups",
+      "note": "Comparison group uses a search engine before the second answer."
+    },
+    {
+      "id": "NCT07970287",
+      "modality": "ED assessment",
+      "groups_randomized": true,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": false,
+      "same_reader": true,
+      "same_image": null,
+      "label": "no matching repeat control",
+      "source": "https://clinicaltrials.gov/study/NCT07970287",
+      "locator": "armsInterventionsModule.armGroups",
+      "note": "Immediate versus delayed AI. Neither arm repeats without AI."
+    },
+    {
+      "id": "NCT07768085",
+      "modality": "liver CT",
+      "groups_randomized": true,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": false,
+      "same_reader": true,
+      "same_image": true,
+      "label": "no matching repeat control",
+      "source": "https://clinicaltrials.gov/study/NCT07768085",
+      "locator": "armsInterventionsModule.armGroups; detailedDescription",
+      "note": "Control workflow has no required second first-line read."
+    },
+    {
+      "id": "NCT07675694",
+      "modality": "chest film",
+      "groups_randomized": true,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": false,
+      "same_reader": true,
+      "same_image": true,
+      "label": "no matching repeat control",
+      "source": "https://clinicaltrials.gov/study/NCT07675694",
+      "locator": "detailedDescription",
+      "note": "AI appears in both sessions. See sources.md."
+    },
+    {
+      "id": "NCT05117320",
+      "modality": "chest film",
+      "groups_randomized": true,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": false,
+      "same_reader": true,
+      "same_image": true,
+      "label": "no matching repeat control",
+      "source": "https://clinicaltrials.gov/study/NCT05117320",
+      "locator": "designModule.interventionModelDescription; armsInterventionsModule.interventions",
+      "note": "Order randomized. One unaided and one aided read per film."
+    },
+    {
+      "id": "NCT07744555",
+      "modality": "chest film",
+      "groups_randomized": true,
+      "ai_group_first_unaided": true,
+      "ai_group_second_with_ai": true,
+      "no_ai_group_unaided_twice": false,
+      "same_reader": true,
+      "same_image": true,
+      "label": "no matching repeat control",
+      "source": "https://clinicaltrials.gov/study/NCT07744555",
+      "locator": "designModule.interventionModelDescription",
+      "note": "Order randomized. One unaided and one aided read per film."
+    }
+  ]
+}

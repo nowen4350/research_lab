@@ -4,7 +4,7 @@
 
 **If ten of fifty films can be revisited, what should trigger a review?** In a replay of 35 readers, selecting the largest differences between reader and AI gave the best probability estimates of the three practical rules. Selecting the least certain first readings gave the fewest binary errors at a 50% cutoff. The two rules selected only 72 of the same 350 reads.
 
-[Protocol](protocol.md) · [Frozen choices](https://github.com/nowen4350/research_lab/commit/60ac85c4a01232efc7c86ea0fc0df43377c286cc) · [Costs and routing](decisions.md) · [Learning when to stop](allocation.md) · [Reader count audit](units.md) · [Prior studies](sources.md) · [Replay](#replay)
+[Protocol](protocol.md) · [Frozen choices](https://github.com/nowen4350/research_lab/commit/60ac85c4a01232efc7c86ea0fc0df43377c286cc) · [Costs and routing](decisions.md) · [Learning when to stop](allocation.md) · [Reader count audit](units.md) · [Prior studies](sources.md) · [Who looked twice without AI?](registry.md) · [Replay](#replay)
 
 [Queue proof](../../proofs/Studies/SecondRead.lean). `Studies.SecondRead.displaced_review` assumes a strictly helpful review in isolation. It compares its net gain with the future loss from spending the slot, in the same units. This is a symbolic result. The observed rereads do not estimate the future loss. Check with `just verify-proofs`.
 

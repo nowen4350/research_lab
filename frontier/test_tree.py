@@ -23,6 +23,8 @@ def test_index_gate(tmp_path):
         "research/study/review.json",
         "research/study/review-answers.json",
         "research/study/policy-input.json",
+        "research/second-read/registry-raw.json",
+        "research/second-read/registry-flagged.json",
         "research/study/ManyLabs2.rds",
         "research/study/flights.rda",
         "research/study/flights.Rda",

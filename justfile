@@ -64,6 +64,13 @@ verify-reads run=".local/second-read":
     uv run --locked python research/second-read/reader_units.py {{quote(run)}} --check
     python3 research/second-read/capacity.py
 
+verify-repeat-control:
+    python3 research/second-read/repeat_control.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/second-read/test_repeat_control.py
+
+verify-repeat-control-data root=".local/second-read-control/v1":
+    python3 research/second-read/repeat_control.py --replay {{quote(root)}}
+
 # Replay both clinical searches and verify their nine- and 27-pair review plans offline.
 verify-search run=".local/question-search":
     python3 research/question-search/score.py {{quote(run)}}/inputs {{quote(run)}}/predictions.json {{quote(run)}}/grades --check --budget
