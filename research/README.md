@@ -8,6 +8,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 [Assembly and backup supply](domestic-output/assembly.md) connects component origins, shipment mix and two lines competing for the same stock. Run `just verify-assembly` with Git inputs, `just verify-assembly-data .local` with the [four private text extracts](domestic-output/assembly.md#replay) and `just verify-proofs` with Lean. See the [industrial research plan](../frontier/industrial.md).
 
+Use the [pinned release](../releases/assembly-v1.json) with `just replay assembly-v1 assembly` from Git or `just replay assembly-v1 assembly-data` with the four archived inputs. The [release guide](../releases/) lists the proof and evidence checks.
+
 The [capital-v1 release](../releases/capital-v1.json) freezes the research, dependency records and proof checks. Run `just replay capital-v1 knowledge` or `just replay capital-v1 capital` with the cached development packages. The [replay guide](../releases/) lists the three checks that also need external inputs.
 
 [Paying to expand](productive-capacity/expansion.md) changes the answer. A plant that can always match its competitor's output can still gain fewer units from the discount.

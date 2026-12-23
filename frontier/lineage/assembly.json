@@ -269,6 +269,15 @@
       ],
       "locator": "research/domestic-output/assembly.md#a-common-component-behind-different-powertrains",
       "reason": "A common cluster number suggests a part to investigate. It does not document shared stock or availability."
+    },
+    {
+      "source": "research/domestic-output/assembly.md",
+      "relation": "uses",
+      "targets": [
+        "releases/assembly-v1.json"
+      ],
+      "locator": "research/domestic-output/assembly.md#replay",
+      "reason": "The full replay uses the four saved extractions from one revision. Each individual observation links to its specific file and source."
     }
   ]
 }

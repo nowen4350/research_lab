@@ -4,6 +4,10 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay assembly-v1 assembly` | [Assembly and inventory checks](assembly-v1.json) with Git inputs and cached development packages. Six tests include 7,776 allocation cases. |
+| `just replay assembly-v1 assembly-data` | Rebuild the [vehicle and shipment counts](../research/domestic-output/assembly.md#replay) from four saved text extracts, including the 12 recall groups. |
+| `just replay assembly-v1 knowledge` | Check the evidence graph, including separation of the inventory proof from the recall. Git inputs and cached development packages. |
+| `just replay assembly-v1 cached-proofs proofs/.lake/packages` | Check [shared inventory](../proofs/ResearchLab/Economics/Reserves.lean) and both [assembly examples](../proofs/Studies/Assembly.lean) in the full Lean library with a matching package cache. |
 | `just replay physical-v1 physical` | [Physical trade checks](physical-v1.json) from Git, including quantity flags and the domestic export split. |
 | `just replay physical-v1 physical-data .local` | [Six UN Comtrade responses and the minerals-v1 cache](../research/domestic-output/physical.md#replay). Rebuild the 50 product-years and ten production figures. |
 | `just replay gpu-market-v1 gpu-market` | [GPU offers and price comparisons](gpu-market-v1.json) from Git. Ten tests of counts, dates, price changes and feasible sales. |
