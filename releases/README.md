@@ -4,6 +4,12 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay peer-vote-v1 peer-vote` | [Peer vote checks](peer-vote-v1.json) with invented reads and [published aggregates](../research/second-read/peer-vote.md). Git inputs only. |
+| `just replay peer-vote-v1 peer-vote-data` | One pinned Collab-CXR file. Reproduce the equal-time comparison on 1,738 first reads with 1,000 resamples. |
+| `just replay epd-materials-v1 epd-materials` | [Reviewed product declarations](epd-materials-v1.json) from Git. Check revisions, units, conflicts and [five plant-specific quantities](../research/domestic-output/epd-materials.md). |
+| `just replay epd-materials-v1 epd-materials-data` | Check ten PDFs, including two revisions of one declaration, against 104 page references. |
+| `just replay robot-lifetimes-v1 robot-lifetimes` | [Package ledgers and service life](robot-lifetimes-v1.json) from Git. Test mass balance and [what incomplete follow-up can establish](../research/production-graph/roomba-lifetimes.md). |
+| `just replay robot-lifetimes-v1 robot-lifetimes-data` | Ten PDFs and the July 2026 Open Repair CSV. Match 172 part masses and reproduce the repair aggregates. |
 | `just replay producers-v1 producers` | [Three product reviews](producers-v1.json) and [the unresolved count](../research/domestic-output/producers.md) from Git. |
 | `just replay producers-v1 producers-data` | Six archived files covering company disclosures, an industry interview and a federal rule. Verifies identity of the cited copies. |
 | `just replay robot-magnets-v1 robot-magnets` | [Civilian robot comparison](robot-magnets-v1.json) and arithmetic from Git, including [what a service hour requires](../research/production-graph/magnet-hours.md). |
@@ -30,6 +36,7 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 | `just replay production-graph-v1 production-graph .local` | [All six checks](../research/production-graph/#replay) with the original collection cache, annual exports, private paper mirror and manufacturer documents. |
 | `just replay observation-graph-v1 observation-graph` | [Twelve decisions](observation-graph-v1.json) from [three finite graphs](../research/observability/graph.md) using Git inputs. |
 | `just replay observation-costs-v1 observation-costs` | [Five exact checks](observation-costs-v1.json) on [measurement error and price](../research/observability/graph.md#how-accurate-must-the-meter-be) using Git inputs. |
+| `just replay observation-costs-v2 observation-costs` | [Eleven checks](observation-costs-v2.json) including the [joint price and error cutoff](../research/observability/graph.md#when-price-and-error-change-together) and the fallback in all 270 states. Git inputs only. Run `just verify-proofs` separately for Lean. |
 | `just replay observability-v1 observability .local` | [Observability](observability-v1.json) with [regional lights, patent, TRI, mineral and CMS inputs](../research/observability/#replay). |
 | `just replay air-v1 air .local` | [Industry classification](air-v1.json) using the verified 2024 TRI file in [registries](../data/registries/). |
 | `just replay registries-v1 registries .local` | [Environmental registries](registries-v1.json) using [five verified inputs](../data/registries/) and the [company network caches](../research/company-evidence/network.md#replay). Replays both the registry links and voting comparison. |
@@ -80,6 +87,8 @@ For saved files the runner first looks in `.local/releases/sha256/`. If the obje
 External checks use the data directory you supply. They must validate their own source release and open the collection read-only. This avoids copying a warehouse into each release.
 
 Saved and external checks use `uv` offline with the original locked runtime packages. If the cache is empty, run `uv sync --locked --no-dev` in a checkout of that commit first. Python, `uv`, `just` and the OS are supplied by the host. These checks compare the results specified by each study. They do not preserve a complete operating system, recreate a remote service or guarantee compatibility with future interpreters.
+
+The PDF checks in `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These two checks use the same interpreter and package cache as the replay.
 
 ## Publish a new version
 
