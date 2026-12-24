@@ -26,6 +26,8 @@ The [open questions](../../frontier/questions.md) track separate next tests. The
 
 ## Replay
 
+Use the [pinned version](../../releases/delivery-frontier-v1.json) for these results. Run `just replay delivery-frontier-v1 delivery-frontier` from Git, `just replay delivery-frontier-v1 delivery-frontier-data` with the saved inputs and `just replay delivery-frontier-v1 delivery-grid INPUT_DIR` for the raw comparison. The [release guide](../../releases/) also lists the Lean and knowledge checks.
+
 From the repository root with the [locked environment](../../README.md), run `just verify-delivery-frontier`. It repeats the public calculations and tests. Run `just verify-proofs` for both Lean modules and their study applications. The dates and measurements come from the study scripts and remain empirical.
 
 | Additional check | Inputs |

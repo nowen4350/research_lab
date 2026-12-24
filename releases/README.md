@@ -4,6 +4,11 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay delivery-frontier-v1 delivery-frontier` | Check [engineering deadlines, equipment and energy](../research/delivery-frontier/) from Git, with 88 tests and cached packages. |
+| `just replay delivery-frontier-v1 delivery-frontier-data` | Recompute the studies from [98 archived inputs](delivery-frontier-v1.json), including the six turbines’ hourly and daily records. |
+| `just replay delivery-frontier-v1 delivery-grid INPUT_DIR` | Rebuild all seven extracts from the 38 [original grid files](../research/delivery-frontier/grid-files.json) and repeat the 1 GW calculation in SQL. |
+| `just replay delivery-frontier-v1 knowledge` | Rebuild the dependency graph and check which estimates rely on disputed test energy. |
+| `just replay delivery-frontier-v1 cached-proofs proofs/.lake/packages` | Rebuild the [timing](../research/delivery-frontier/timing.md) and [cyclic storage](../research/delivery-frontier/storage.md) proofs with the pinned Lean environment. |
 | `just replay mandate-comparison-v1 mandate-comparison` | Check [two Chinese five-year plans, the annual review and two US lists](../research/mandate-comparison/) with Git and cached development packages. |
 | `just replay mandate-comparison-v1 mandate-comparison-data` | Recheck the original plans, 20 midterm classifications, annual releases and US evidence with [60 saved inputs](mandate-comparison-v1.json). |
 | `just replay mandate-comparison-v1 knowledge` | Test the dependency graph with Git and cached development packages. |
@@ -117,7 +122,7 @@ External checks use the data directory you supply. They must validate their own 
 
 Saved and external checks use `uv` offline with the original locked runtime packages. If the cache is empty, run `uv sync --locked --no-dev` in a checkout of that commit first. Python, `uv`, `just` and the OS are supplied by the host. These checks compare the results specified by each study. They do not preserve a complete operating system, recreate a remote service or guarantee compatibility with future interpreters.
 
-The PDF checks in `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These two checks use the same interpreter and package cache as the replay.
+The PDF checks in `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
 
 ## Publish a new version
 

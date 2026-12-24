@@ -8,6 +8,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 [When does cheaper software change what ships?](delivery-frontier/) The same lost output can call for earlier engineering or leave it powerless. The [decision test](delivery-frontier/timing.md#choosing-before-the-interruption-is-known) separates a fixed deadline from the buyer’s choice of objective.
 
+The [delivery study release](../releases/delivery-frontier-v1.json) runs with `just replay delivery-frontier-v1 delivery-frontier` from Git, `just replay delivery-frontier-v1 delivery-frontier-data` with 98 saved inputs or `just replay delivery-frontier-v1 delivery-grid INPUT_DIR` with 38 originals. [Graph and Lean commands](../releases/).
+
 [What can governments tell us about AI?](policy-signals/) compares Chinese industrial policy and US instructions with [party proposals and delivery records](policy-signals/comparison.md). [Two models of communication](policy-signals/game.md) separate a clear order from a reliable forecast.
 
 Use the [policy-signals-v1 release](../releases/policy-signals-v1.json) with `just replay policy-signals-v1 policy-signals` for Git inputs, `just replay policy-signals-v1 policy-signals-data` for 58 saved files, or `just replay policy-signals-v1 policy-translations` for twelve of those files and six saved translation batches. The [graph and Lean checks](../releases/) use cached development packages and pinned Lean dependencies respectively.
