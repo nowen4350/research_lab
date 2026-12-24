@@ -427,6 +427,12 @@ verify-project-2025:
 verify-project-2025-data root=".local":
     uv run --locked --offline python research/project-2025/project_2025.py --check {{quote(root)}}/project-2025/v1
 
+verify-mandate-comparison:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/mandate-comparison/test_mandates.py
+
+verify-mandate-comparison-data root=".local":
+    uv run --locked --offline python research/mandate-comparison/mandates.py --check {{quote(root)}}
+
 verify-assembly:
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/domestic-output/test_vehicle_assembly.py
 

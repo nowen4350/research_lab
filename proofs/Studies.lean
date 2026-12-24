@@ -15,3 +15,4 @@ import Studies.Expansion
 import Studies.Assembly
 import Studies.PolicySignals
 import Studies.Project2025
+import Studies.MandateComparison

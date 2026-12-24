@@ -1,12 +1,9 @@
 """Offline evidence audit. Feed the saved documents, never a live replacement."""
 
 import argparse
-import hashlib
-import json
 import re
-import unicodedata
+import sys
 from datetime import date
-from html.parser import HTMLParser
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -14,7 +11,12 @@ from scorecard import CHAPTERS, ROUTES, adverse_flips, recount, require
 
 HERE = Path(__file__).parent
 CUTOFF = date(2026, 12, 23)
-FORMATS = {"html": "html", "source": "html", "excerpt": "txt", "pdf": "pdf", "json": "json"}
+sys.path.insert(0, str(HERE.resolve().parents[1]))
+try:
+    from data.evidence import FORMATS, anchors, archived, read
+finally:
+    sys.path.pop(0)
+
 # Printed first pages in the contents, then the closing essay.
 STARTS = (
     23,
@@ -51,15 +53,6 @@ STARTS = (
 )
 
 
-def read(path):
-    def unique(pairs):
-        result = dict(pairs)
-        require(len(result) == len(pairs), f"Duplicate JSON key in {path.name}")
-        return result
-
-    return json.loads(path.read_bytes(), object_pairs_hook=unique)
-
-
 def evidence():
     records = read(HERE / "evidence.json")
     require(
@@ -68,7 +61,7 @@ def evidence():
     )
     for key, r in records.items():
         require(
-            re.fullmatch("[a-z][a-zA-Z0-9]*", key) and r["format"] in FORMATS,
+            re.fullmatch("[a-z][a-zA-Z0-9]*", key) and r["format"] in FORMATS.keys() - {"jpg"},
             f"Invalid source {key}",
         )
         require(r["url"].startswith("https://") and r["title"] and r["location"], key)
@@ -82,57 +75,6 @@ def evidence():
             if r["format"] == "pdf":
                 require(anchor["page"] >= 1, key)
     return records
-
-
-class Text(HTMLParser):
-    """Exclude invisible source from issuer-page checks."""
-
-    def __init__(self):
-        super().__init__()
-        self.parts = []
-        self.hidden = 0
-
-    def handle_starttag(self, tag, attrs):
-        if tag in {"style", "script", "noscript", "svg"}:
-            self.hidden += 1
-
-    def handle_endtag(self, tag):
-        if tag in {"style", "script", "noscript", "svg"}:
-            self.hidden = max(0, self.hidden - 1)
-
-    def handle_data(self, data):
-        if not self.hidden:
-            self.parts.append(data)
-
-
-def normalized(s):
-    return " ".join(unicodedata.normalize("NFKC", s).casefold().split())
-
-
-def archived(root, key, r):
-    path = root / f"{key}.{FORMATS[r['format']]}"
-    with path.open("rb") as f:
-        require(
-            path.stat().st_size == r["bytes"]
-            and hashlib.file_digest(f, "sha256").hexdigest() == r["sha256"],
-            f"Changed input {path.name}",
-        )
-    return path
-
-
-def anchors(path, r):
-    if r["format"] == "pdf":
-        pages = PdfReader(path).pages
-    else:
-        raw = path.read_text(encoding="utf-8")
-        if r["format"] == "html":
-            parser = Text()
-            parser.feed(raw)
-            parser.close()
-            raw = " ".join(parser.parts)
-    for marker in r["checks"]:
-        value = pages[marker["page"] - 1].extract_text() if r["format"] == "pdf" else raw
-        require(normalized(marker["text"]) in normalized(value), f"Check {path.name} at {marker}")
 
 
 def compare_books(first, second):

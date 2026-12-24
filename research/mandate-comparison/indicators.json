@@ -1,0 +1,527 @@
+{
+  "plan": {
+    "period": [
+      2021,
+      2025
+    ],
+    "review": 20
+  },
+  "annual": {
+    "year": 2025,
+    "total": 61,
+    "met": 55,
+    "binding": 15,
+    "binding_met": 15,
+    "misses": [
+      "Basic research share of R&D",
+      "Electricity generation growth",
+      "Prices",
+      "Retail sales growth",
+      "Foreign direct investment",
+      "Health institution beds per resident"
+    ],
+    "generation_growth_pct": 4.8
+  },
+  "vintage": {
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "unemployment_pct": [
+      5.1,
+      5.6,
+      5.2,
+      5.1,
+      5.2
+    ],
+    "carbon_intensity_decline_pct": [
+      3.8,
+      0.8,
+      0,
+      3.4,
+      5
+    ],
+    "sources": ["un21", "un22", "un23", "un24", "nbs"]
+  },
+  "sensitivity": {
+    "energy_growth_pct": 24.2,
+    "half_step_pp": 0.05,
+    "air_after_dust_pct": 89.3,
+    "grain_capacity_trillion_jin": 1.39,
+    "energy_capacity_hundred_million_tce": 51.3
+  },
+  "industry": {
+    "robots": {
+      "year": 2025,
+      "china": 354226,
+      "us": 38428,
+      "china_local_brand_target_pct": 70,
+      "china_local_supplier_pct": 55,
+      "china_local_supplier_prior_pct": 57
+    },
+    "vehicles": {
+      "year": 2025,
+      "china_target_pct": 20,
+      "china_manufacturer_sales_pct": 47.9,
+      "china_domestic_pct": 50.8,
+      "china_domestic_millions": 13.875,
+      "iea_car_share_approx_pct": {
+        "china": 55,
+        "us": 10
+      }
+    }
+  },
+  "energy_balance": {
+    "yearbook_2026": {
+      "unit": "10,000 tonnes of standard coal equivalent",
+      "production": {
+        "2020": 402671,
+        "2024": 494976,
+        "2025": 513000
+      },
+      "consumption": {
+        "2020": 496514,
+        "2024": 596175,
+        "2025": 617000
+      },
+      "last_full_balance": {
+        "year": 2024,
+        "imports": 148960,
+        "exports": 13170,
+        "opening_less_closing_stocks": -12815,
+        "balance_difference": 21776
+      },
+      "gdp_previous_year_100": [
+        108.6,
+        103.1,
+        105.4,
+        105,
+        105
+      ]
+    },
+    "planning_2021": {
+      "in_billion_tce": {
+        "demand_low": 5.45,
+        "demand_high": 5.5,
+        "possible_output": 4.7
+      },
+      "assumed_share_pct": 84
+    },
+    "fuels": {
+      "raw_coal": {
+        "unit": "billion tonnes",
+        "projection": 4.2,
+        "reported": 4.85
+      },
+      "crude_oil": {
+        "unit": "million tonnes",
+        "projection": 200,
+        "reported": 216
+      },
+      "natural_gas": {
+        "unit": "billion cubic metres",
+        "projection": 230,
+        "reported": 262.1
+      }
+    }
+  },
+  "previous": {
+    "period": [
+      2016,
+      2020
+    ],
+    "sources": ["p13", "prevplan"],
+    "official_on_time": 25,
+    "official_early": 13,
+    "gdp": {
+      "first_four_annual_pct": 6.6,
+      "last_year_pct": 2.3,
+      "doubling_completion_pct": 96.8
+    },
+    "rows": {
+      "1": {
+        "indicator": "Real GDP growth, annual, %",
+        "force": "indicative",
+        "rule": [">"],
+        "target": [6.5],
+        "reported": [null]
+      },
+      "2": {
+        "indicator": "Output per worker, 10,000 yuan at 2015 prices",
+        "force": "indicative",
+        "rule": [">"],
+        "target": [12],
+        "reported": [11.8],
+        "estimate": true
+      },
+      "3": {
+        "indicator": "Urban share, resident and registered, %",
+        "force": "indicative",
+        "rule": [">=", ">="],
+        "target": [60, 45],
+        "reported": [null, null]
+      },
+      "4": {
+        "indicator": "Services share of GDP, %",
+        "force": "indicative",
+        "rule": [">="],
+        "target": [56],
+        "reported": [54.5]
+      },
+      "5": {
+        "indicator": "R&D share of GDP, %",
+        "force": "indicative",
+        "rule": [">="],
+        "target": [2.5],
+        "reported": [2.4]
+      },
+      "6": {
+        "indicator": "Invention patents per 10,000 people",
+        "force": "indicative",
+        "rule": [">="],
+        "target": [12],
+        "reported": [15.8],
+        "estimate": true
+      },
+      "7": {
+        "indicator": "Contribution of science and technology to growth, %",
+        "force": "indicative",
+        "rule": [">="],
+        "target": [60],
+        "reported": [60]
+      },
+      "8": {
+        "indicator": "Household fixed and mobile user broadband coverage, %",
+        "force": "indicative",
+        "rule": [">=", ">="],
+        "target": [70, 85],
+        "reported": [96, 108]
+      },
+      "9": {
+        "indicator": "Real disposable income per person, annual growth, %",
+        "force": "indicative",
+        "rule": [">"],
+        "target": [6.5],
+        "reported": [5.6]
+      },
+      "10": {
+        "indicator": "Schooling of working-age people, years",
+        "force": "binding",
+        "rule": [">="],
+        "target": [10.8],
+        "reported": [10.8],
+        "estimate": true
+      },
+      "11": {
+        "indicator": "New urban employment, millions",
+        "force": "indicative",
+        "rule": [">"],
+        "target": [50],
+        "reported": [65.64]
+      },
+      "12": {
+        "indicator": "Rural people leaving poverty under the national line, millions",
+        "force": "binding",
+        "rule": [">="],
+        "target": [55.75],
+        "reported": [55.75]
+      },
+      "13": {
+        "indicator": "Basic pension participation, %",
+        "force": "indicative",
+        "rule": [">="],
+        "target": [90],
+        "reported": [91]
+      },
+      "14": {
+        "indicator": "Housing units renovated, millions",
+        "force": "binding",
+        "rule": [">="],
+        "target": [20],
+        "reported": [23]
+      },
+      "15": {
+        "indicator": "Life expectancy gain, years",
+        "force": "indicative",
+        "rule": [">="],
+        "target": [1],
+        "reported": [null]
+      },
+      "16": {
+        "indicator": "Cultivated land, billion mu",
+        "force": "binding",
+        "rule": [">="],
+        "target": [1.865],
+        "reported": [1.865]
+      },
+      "17": {
+        "indicator": "Additional land for construction, million mu",
+        "force": "binding",
+        "rule": ["<"],
+        "target": [32.56],
+        "reported": [null]
+      },
+      "18": {
+        "indicator": "Water use per real GDP, decline, %",
+        "force": "binding",
+        "rule": [">="],
+        "target": [23],
+        "reported": [25]
+      },
+      "19": {
+        "indicator": "Energy per real GDP, decline, %",
+        "force": "binding",
+        "rule": [">="],
+        "target": [15],
+        "reported": [13.2]
+      },
+      "20": {
+        "indicator": "Non-fossil share of primary energy, %",
+        "force": "binding",
+        "rule": [">="],
+        "target": [15],
+        "reported": [15.9]
+      },
+      "21": {
+        "indicator": "CO₂ per real GDP, decline, %",
+        "force": "binding",
+        "rule": [">="],
+        "target": [18],
+        "reported": [18.8]
+      },
+      "22": {
+        "indicator": "Forest cover, % and timber stock, billion m³",
+        "force": "binding",
+        "rule": [">=", ">="],
+        "target": [23.04, 16.5],
+        "reported": [null, null]
+      },
+      "23": {
+        "indicator": "Good air days, % and PM2.5 decline in cities above the limit, %",
+        "force": "binding",
+        "rule": [">", ">="],
+        "target": [80, 18],
+        "reported": [87, 28.8]
+      },
+      "24": {
+        "indicator": "Surface water grades I–III and below grade V, %",
+        "force": "binding",
+        "rule": [">", "<"],
+        "target": [70, 5],
+        "reported": [83.4, 0.6]
+      },
+      "25": {
+        "indicator": "Pollutant reductions, % for chemical oxygen demand, ammonia nitrogen, SO₂, NOₓ",
+        "force": "binding",
+        "rule": [">=", ">=", ">=", ">="],
+        "target": [10, 10, 15, 15],
+        "reported": [13.8, 15, 25.5, 19.7]
+      }
+    }
+  },
+  "indicators": {
+    "1": {
+      "indicator": "GDP growth",
+      "force": "indicative",
+      "mid": "on pace",
+      "rule": "annual",
+      "target": null,
+      "reported": 5.4,
+      "unit": "annual growth, %",
+      "sources": ["final", "targets"]
+    },
+    "2": {
+      "indicator": "Output per worker",
+      "force": "indicative",
+      "mid": "on pace",
+      "rule": ">",
+      "target": 5.4,
+      "reported": 6,
+      "unit": "annual growth, %",
+      "sources": ["overview", "final"]
+    },
+    "3": {
+      "indicator": "Urban population",
+      "force": "indicative",
+      "mid": "early",
+      "rule": ">=",
+      "target": 65,
+      "reported": 67.89,
+      "unit": "% of residents",
+      "sources": ["nbs"]
+    },
+    "4": {
+      "indicator": "Research spending",
+      "force": "indicative",
+      "mid": "ahead",
+      "rule": ">",
+      "target": 7,
+      "reported": 10,
+      "unit": "annual spending growth, %",
+      "sources": ["rrd", "rdmethod"]
+    },
+    "5": {
+      "indicator": "High-value invention patents",
+      "force": "indicative",
+      "mid": "ahead",
+      "rule": ">=",
+      "target": 12,
+      "reported": 16,
+      "unit": "per 10,000 people",
+      "sources": ["final"]
+    },
+    "6": {
+      "indicator": "Core digital industries",
+      "force": "indicative",
+      "mid": "ahead",
+      "rule": ">=",
+      "target": 10,
+      "reported": 10.5,
+      "unit": "% of GDP, reported lower bound",
+      "sources": ["ndadata"]
+    },
+    "7": {
+      "indicator": "Real disposable income per person",
+      "force": "indicative",
+      "mid": "on pace",
+      "rule": "aligned",
+      "target": 5.4,
+      "reported": 5.4,
+      "unit": "annual growth, %",
+      "sources": ["overview", "final"]
+    },
+    "8": {
+      "indicator": "Urban unemployment",
+      "force": "indicative",
+      "mid": "on pace",
+      "rule": "<",
+      "target": 5.5,
+      "reported": null,
+      "unit": "% survey rate, five annual means",
+      "sources": ["un21", "un22", "un23", "un24", "nbs", "targets"]
+    },
+    "9": {
+      "indicator": "Working-age schooling",
+      "force": "binding",
+      "mid": "on pace",
+      "rule": ">=",
+      "target": 11.3,
+      "reported": 11.3,
+      "unit": "years at ages 16 to 59",
+      "sources": ["nbs", "newtable"]
+    },
+    "10": {
+      "indicator": "Licensed doctors including assistants",
+      "force": "indicative",
+      "mid": "ahead",
+      "rule": ">=",
+      "target": 3.2,
+      "reported": 3.77,
+      "unit": "per 1,000 people",
+      "sources": ["outcome"]
+    },
+    "11": {
+      "indicator": "Basic pension participation",
+      "force": "indicative",
+      "mid": "early",
+      "rule": ">=",
+      "target": 95,
+      "reported": 95,
+      "unit": "% covered, reported above this bound",
+      "sources": ["overview"]
+    },
+    "12": {
+      "indicator": "Under-three childcare places",
+      "force": "indicative",
+      "mid": "behind",
+      "rule": ">=",
+      "target": 4.5,
+      "reported": 4.73,
+      "unit": "per 1,000 people",
+      "sources": ["outcome", "social"]
+    },
+    "13": {
+      "indicator": "Life expectancy",
+      "force": "indicative",
+      "mid": "on pace",
+      "rule": ">=",
+      "target": 1,
+      "reported": 1,
+      "unit": "years gained since 2020, above this bound",
+      "sources": ["outcome", "overview"]
+    },
+    "14": {
+      "indicator": "Energy per real GDP",
+      "force": "binding",
+      "mid": "behind",
+      "rule": ">=",
+      "target": 13.5,
+      "reported": 16.1,
+      "unit": "cumulative decline, % after exclusions",
+      "sources": ["targets", "energy", "greenrule", "old"]
+    },
+    "15": {
+      "indicator": "CO₂ per real GDP",
+      "force": "binding",
+      "mid": "behind",
+      "rule": ">=",
+      "target": 18,
+      "reported": 17.7,
+      "unit": "cumulative decline, %",
+      "sources": ["targets", "outcome", "newtable"]
+    },
+    "16": {
+      "indicator": "Good or excellent air days",
+      "force": "binding",
+      "mid": "behind",
+      "rule": ">=",
+      "target": 87.5,
+      "reported": 88.1,
+      "unit": "% across 339 cities before dust adjustment",
+      "sources": ["air"]
+    },
+    "17": {
+      "indicator": "Surface water grades I–III",
+      "force": "binding",
+      "mid": "early",
+      "rule": ">=",
+      "target": 85,
+      "reported": 91.4,
+      "unit": "% of monitored sections",
+      "sources": ["nbs"]
+    },
+    "18": {
+      "indicator": "Forest cover",
+      "force": "binding",
+      "mid": "ahead",
+      "rule": ">=",
+      "target": 24.1,
+      "reported": 25.09,
+      "unit": "% of land",
+      "sources": ["forest"]
+    },
+    "19": {
+      "indicator": "Grain capacity",
+      "force": "binding",
+      "mid": "on pace",
+      "rule": ">=",
+      "target": 650,
+      "reported": 695,
+      "unit": "million tonnes",
+      "sources": ["targets", "capacity", "newtable"]
+    },
+    "20": {
+      "indicator": "Primary energy capacity",
+      "force": "binding",
+      "mid": "early",
+      "rule": ">=",
+      "target": 4.6,
+      "reported": 5.13,
+      "unit": "billion tonnes of standard coal equivalent",
+      "sources": ["targets", "capacity", "newtable"]
+    }
+  }
+}

@@ -39,4 +39,22 @@ theorem erase_iff {a n b m k : Nat} (ha : a ≤ n) (hb : b ≤ m) :
       · refine ⟨a, 0, by omega, by omega, by omega, ?_⟩
         simp
 
+/-- In groups of n and m items there are a and b known successes, and
+u and v unclassified items. Allow every binary resolution for free.
+An erasure using at most k additional adverse recodings is possible
+exactly when it is possible under the least favorable resolution. -/
+theorem possible_erase_iff {a n b m u v k : Nat} (ha : a + u ≤ n) (hb : b + v ≤ m) :
+    (∃ x y : Nat, x ≤ u ∧ y ≤ v ∧ CanErase (a + x) n (b + y) m k) ↔
+      a * m ≤ (b + v) * n + k * max n m := by
+  constructor
+  · rintro ⟨x, y, hx, hy, h⟩
+    rw [erase_iff (by omega) (by omega)] at h
+    have hm := Nat.mul_le_mul_right m (Nat.le_add_right a x)
+    have hn := Nat.mul_le_mul_right n (Nat.add_le_add_left hy b)
+    omega
+  · intro h
+    refine ⟨0, v, Nat.zero_le _, Nat.le_refl v, ?_⟩
+    rw [Nat.add_zero, erase_iff (by omega) hb]
+    exact h
+
 end ResearchLab.RateAudit
