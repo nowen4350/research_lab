@@ -10,6 +10,15 @@
   "links": [
     {
       "source": "research/constraint-tests/README.md",
+      "relation": "uses",
+      "targets": [
+        "releases/constraint-tests-v1.json"
+      ],
+      "locator": "research/constraint-tests/README.md#reproduction",
+      "reason": "Replaying the results from a clean tree requires the named commit, recipes and input digests."
+    },
+    {
+      "source": "research/constraint-tests/README.md",
       "relation": "reports",
       "targets": [
         "claim:constraint-synthesis"

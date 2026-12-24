@@ -43,7 +43,7 @@ The tables give checks for the current checkout. The [release guide](../releases
 
 ### Software and power
 
-[Replay commands](../releases/#software-and-power) · Input manifests for [delivery](../releases/delivery-frontier-v1.json) and [capital](../releases/capital-v1.json)
+[Replay commands](../releases/#software-and-power) · Input manifests for [production and income](../releases/constraint-tests-v1.json), [delivery](../releases/delivery-frontier-v1.json) and [capital](../releases/capital-v1.json)
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |

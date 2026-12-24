@@ -29,7 +29,7 @@ External checks use the data directory you supply. They must validate their own 
 
 Saved and external checks use `uv` offline with the original locked runtime packages. If the cache is empty, run `uv sync --locked --no-dev` in a checkout of that commit first. Python, `uv`, `just` and the OS are supplied by the host. These checks compare the results specified by each study. They do not preserve a complete operating system, recreate a remote service or guarantee compatibility with future interpreters.
 
-The PDF checks in `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
+The PDF checks in `constraint-tests-v1`, `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
 
 ## Replay by topic
 
@@ -37,6 +37,11 @@ The PDF checks in `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetime
 
 | Check | Inputs |
 | --- | --- |
+| `just replay constraint-tests-v1 constraint-tests` | Check [production, income and workload](../research/constraint-tests/) from Git with 28 tests and cached packages. |
+| `just replay constraint-tests-v1 constraint-tests-data` | Recompute the seven studies from [83 saved inputs](constraint-tests-v1.json) including two extracts used in the chronological holdout. |
+| `just replay constraint-tests-v1 constraint-originals .local` | Reproduce both daily extracts from a workload archive and four power files. Check the hourly comparison against a further three files. [Input layout](../research/constraint-tests/#reproduction). |
+| `just replay constraint-tests-v1 knowledge` | Check how corrections to price, filings or the job trace affect the conclusions. |
+| `just replay constraint-tests-v1 cached-proofs proofs/.lake/packages` | Rebuild the seven [Lean applications](../proofs/Studies/) and their dependencies. |
 | `just replay delivery-frontier-v1 delivery-frontier` | Check [engineering deadlines, equipment and energy](../research/delivery-frontier/) from Git, with 88 tests and cached packages. |
 | `just replay delivery-frontier-v1 delivery-frontier-data` | Recompute the studies from [98 archived inputs](delivery-frontier-v1.json), including the six turbines’ hourly and daily records. |
 | `just replay delivery-frontier-v1 delivery-grid INPUT_DIR` | Rebuild all seven extracts from the 38 [original grid files](../research/delivery-frontier/grid-files.json) and repeat the 1 GW calculation in SQL. |

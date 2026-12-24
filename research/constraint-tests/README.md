@@ -38,6 +38,8 @@ The [knowledge graph](../../frontier/knowledge.md) tracks the inputs, reviewed a
 
 ## Reproduction
 
+The [pinned version](../../releases/constraint-tests-v1.json) replays with `just replay constraint-tests-v1 constraint-tests` from Git, `just replay constraint-tests-v1 constraint-tests-data` with saved inputs and `just replay constraint-tests-v1 constraint-originals .local` with eight original files. The [release guide](../../releases/#software-and-power) includes the Lean and graph checks.
+
 Run from the repository root with the [locked environment](../../README.md). No check downloads evidence.
 
 | Check | Required inputs |
