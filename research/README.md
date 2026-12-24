@@ -50,6 +50,8 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 ## Reading and checking evidence
 
+The [US and China comparison](../releases/mandate-comparison-v1.json) uses `just replay mandate-comparison-v1 mandate-comparison` with Git and cached development packages, or `just replay mandate-comparison-v1 mandate-comparison-data` with 60 saved inputs.
+
 The [Project 2025 release](../releases/project-2025-v1.json) uses `just replay project-2025-v1 project-2025` for public checks and `just replay project-2025-v1 project-2025-data` for 53 saved files. The [release guide](../releases/) includes the graph and Lean commands.
 
 | Study | What to inspect | Replay |

@@ -4,6 +4,10 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay mandate-comparison-v1 mandate-comparison` | Check [two Chinese five-year plans, the annual review and two US lists](../research/mandate-comparison/) with Git and cached development packages. |
+| `just replay mandate-comparison-v1 mandate-comparison-data` | Recheck the original plans, 20 midterm classifications, annual releases and US evidence with [60 saved inputs](mandate-comparison-v1.json). |
+| `just replay mandate-comparison-v1 knowledge` | Test the dependency graph with Git and cached development packages. |
+| `just replay mandate-comparison-v1 cached-proofs proofs/.lake/packages` | Rebuild the [bounds on recoding, intensity and energy supply](../research/mandate-comparison/#what-the-proofs-cover) with the matching Lean package cache. |
 | `just replay project-2025-v1 project-2025` | [Public checks](project-2025-v1.json) for 39 chapter cases, 627 tracker entries in aggregate and 1,968 comparisons. Git with cached development packages. |
 | `just replay project-2025-v1 project-2025-data` | Recount two inventories, compare 922 pairs of pages and locate 90 markers in [53 private inputs](../research/project-2025/#replay), including two excerpts. |
 | `just replay project-2025-v1 knowledge` | Check source relationships and the route comparison with Git and cached development packages. |
