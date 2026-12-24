@@ -6,6 +6,8 @@ The [assembly study](../research/domestic-output/assembly.md) found two ways to 
 
 A [dated correction across six recalls](../research/constraint-tests/pumps.md) connects two brands to a shared assembly operation without establishing which replacement lots can serve both. The [cross-border software case](../research/constraint-tests/ownership.md) follows a license into equity, and the [launch comparison](../research/constraint-tests/launch.md) tests the physical denominator. For the next matched order, keep the licensing, production and acceptance records separate until their dates and units agree.
 
+A [six-pair timing test](../research/remedy-time/) separates the share complete by a deadline from work done since filing. A [second visit](../research/remedy-time/field.md#counting-the-same-vehicle-twice) can make one vehicle appear in two lists. Ask for an aggregate count of the overlap and verify the installed version on each hardware variant.
+
 ## Which evidence to buy first
 
 1. **Verify the denominator.** Start with the [two Santa Fe versions](questions.md#capacity-variants). Use [the common cluster in recall 26V047](../research/domestic-output/assembly.md#a-common-component-behind-different-powertrains) as a starting point. Obtain dated plant build totals and a distinct count by engine and transmission. If 80 of 100 hypothetical builds match, of which 30 have a specified origin, the answer is between 30 and 50. Assign every unknown against the proposed ranking. If it reverses, target the unresolved high-volume variants.

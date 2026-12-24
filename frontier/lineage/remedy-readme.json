@@ -1,0 +1,416 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:remedy-frame",
+      "title": "The December 24 file gives 24 campaigns in 15 pairs from 5,438 vehicle filings in 2020–25.",
+      "status": "observed",
+      "test": "Recheck receipt, populations, the manual action codes, exact printed product labels and the frozen pair digest."
+    },
+    {
+      "id": "evidence:remedy-tesla",
+      "title": "Three Cybertruck series include a single early camera observation and later wiper and trim observations.",
+      "status": "observed",
+      "test": "Check all dated tables and the printed definition, including the two wiper and two trim vintages."
+    },
+    {
+      "id": "evidence:remedy-fisker",
+      "title": "The Ocean OS series bounds day 180 at 3,503 through 7,549. The handle and pump records supply different comparators.",
+      "status": "observed",
+      "test": "Check the repeated handle record and both physical denominators against the frame."
+    },
+    {
+      "id": "evidence:remedy-rivian",
+      "title": "Two remote Rivian tables were located. Neither required physical quarterly series was recovered.",
+      "status": "observed",
+      "test": "Check the selected remote tables and seek 25V085 and 25V387 completions from the same official archive."
+    },
+    {
+      "id": "assumption:remedy-measure",
+      "title": "For a single fixed cohort, cumulative reported remedies do not fall. The reporting window is quarter end or the bracket with submission.",
+      "status": "hypothesis",
+      "test": "Reject a decreasing series, out-of-range count, incompatible cohort change or contrary reporting definition. Inspect early submissions."
+    },
+    {
+      "id": "assumption:remedy-combine",
+      "title": "Combine feasible count histories across distinct campaigns freely. Use the same history on repeated appearances.",
+      "status": "scenario",
+      "test": "Seek an observation tying counts across campaigns. A joint constraint could narrow reported extremes."
+    },
+    {
+      "id": "assumption:remedy-rule",
+      "title": "Apply the frozen route labels, ten-point hurdle, receipt clock and full uncertainty on missing campaigns.",
+      "status": "scenario",
+      "test": "Audit the original protocol and repeat on notice time. Distinguish new evidence about rollout from the written eligibility rule."
+    },
+    {
+      "id": "model:remedy-history",
+      "title": "Each admissible history has integer days and counts. Opposite endpoints bracket the difference of shares.",
+      "status": "scenario",
+      "test": "Test all small ordered windows. Check the ordering hypothesis, nonempty intervals and positive populations for each application."
+    },
+    {
+      "id": "claim:remedy-main",
+      "title": "Three of six primary pairs definitely exceed a ten-point lead at day 180. None definitely fails and the universal prediction stays open.",
+      "status": "conditional",
+      "test": "Retrieve the missing physical quarters, test the Fisker threshold and compare alternate clocks. Keep the original six fixed."
+    },
+    {
+      "id": "claim:remedy-growth",
+      "title": "No primary comparison guarantees ten points for new reported work since receipt. The OS versus pump gap still exceeds five.",
+      "status": "exploratory",
+      "test": "Measure the baseline in each campaign. Recalculate increments and rerun the trajectory enumeration."
+    },
+    {
+      "id": "claim:remedy-average",
+      "title": "The six-pair mean floor exceeds 18.66 points on receipt time and falls below ten on notice time or without Tesla.",
+      "status": "exploratory",
+      "test": "Check shared campaigns and all eight choices of one comparison per maker. Recalculate after each issuer exclusion."
+    },
+    {
+      "id": "claim:remedy-counts",
+      "title": "One dated headlamp total decides its pair. The Ocean and turn signal comparisons can require two counts.",
+      "status": "exploratory",
+      "test": "Obtain the specified dated totals. Compare at the strict cutoffs and test adjacent integers."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:remedy-frame",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/frame-files.json#/files/FLAT_RCL_POST_2010.zip",
+        "research/remedy-time/frame-files.json#/files/RCL.txt",
+        "research/remedy-time/frame.py",
+        "research/remedy-time/frame.json",
+        "research/remedy-time/pairs-lock.json"
+      ],
+      "locator": "research/remedy-time/README.md#the-test-we-committed-to",
+      "reason": "Field order, summary hashes, population checks and frozen eligibility determine the comparisons."
+    },
+    {
+      "source": "assumption:remedy-rule",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-frame",
+        "research/remedy-time/protocol.md"
+      ],
+      "locator": "research/remedy-time/README.md#the-test-we-committed-to",
+      "reason": "The forecast and selection digest preceded scoring. Another eligibility rule requires another test."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "context",
+      "targets": [
+        "research/constraint-tests/pumps.md"
+      ],
+      "locator": "research/remedy-time/README.md#the-test-we-committed-to",
+      "reason": "Different recall series motivated a common elapsed time and careful handling of revised populations."
+    },
+    {
+      "source": "assumption:remedy-measure",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/frame-files.json#/files/rule.html"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "The reporting rule motivates the measurement. It cannot guarantee fixed membership or accurate reports."
+    },
+    {
+      "source": "evidence:remedy-tesla",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/quarter_tables.py",
+        "research/remedy-time/reports.json",
+        "research/remedy-time/reports-files.json#/documents/24v456-q6459",
+        "research/remedy-time/reports-files.json#/documents/24v456-q8243",
+        "research/remedy-time/reports-files.json#/documents/24v457-q1548",
+        "research/remedy-time/reports-files.json#/documents/24v457-q7787",
+        "research/remedy-time/reports-files.json#/documents/24v718-q1671"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Select by update date, compare earlier vintages and read cumulative totals."
+    },
+    {
+      "source": "evidence:remedy-fisker",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/quarter_tables.py",
+        "research/remedy-time/reports.json",
+        "research/remedy-time/reports-files.json#/documents/24v466-q0905",
+        "research/remedy-time/reports-files.json#/documents/24v466-q9495",
+        "research/remedy-time/reports-files.json#/documents/24v499-q0601",
+        "research/remedy-time/reports-files.json#/documents/24v623-q1218"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Reconstruct the three Ocean series before comparison."
+    },
+    {
+      "source": "evidence:remedy-rivian",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/quarter_tables.py",
+        "research/remedy-time/reports.json",
+        "research/remedy-time/reports-files.json#/documents/24v827-q4142",
+        "research/remedy-time/reports-files.json#/documents/25v585-q8261"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "These two remote tables supply the left endpoints. Missing physical series are unrestricted."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/reports-files.json",
+        "research/remedy-time/frame-files.json",
+        "research/remedy-time/routes-files.json",
+        "research/remedy-time/search.json"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Reproduction checks the full manifest, repeated tables, route text and local search history."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "context",
+      "targets": [
+        "arxiv:1802.10490",
+        "arxiv:2210.13863"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Search leads about interval observations. Neither supplies counts or a theorem used in the study."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-main"
+      ],
+      "locator": "research/remedy-time/README.md#six-results-on-the-receipt-clock",
+      "reason": "The frozen prediction is universal. The decision remains open with three unresolved pairs."
+    },
+    {
+      "source": "model:remedy-history",
+      "relation": "assumes",
+      "targets": [
+        "assumption:remedy-measure",
+        "assumption:remedy-combine"
+      ],
+      "locator": "research/remedy-time/README.md#six-results-on-the-receipt-clock",
+      "reason": "Individual windows bound a single series. The joint corners require compatible histories across the two records."
+    },
+    {
+      "source": "model:remedy-history",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/bounds.py",
+        "research/remedy-time/test_bounds.py",
+        "research/remedy-time/test_remedy_time.py"
+      ],
+      "locator": "research/remedy-time/README.md#six-results-on-the-receipt-clock",
+      "reason": "Exact fractions, timing conventions, error allowances and exhaustive trajectory checks implement the bounds."
+    },
+    {
+      "source": "claim:remedy-main",
+      "relation": "assumes",
+      "targets": [
+        "assumption:remedy-rule"
+      ],
+      "locator": "research/remedy-time/README.md#six-results-on-the-receipt-clock",
+      "reason": "The primary grouping, clocks and handling of missing data are specified in advance."
+    },
+    {
+      "source": "claim:remedy-main",
+      "relation": "uses",
+      "targets": [
+        "model:remedy-history",
+        "evidence:remedy-tesla",
+        "evidence:remedy-fisker",
+        "evidence:remedy-rivian",
+        "research/remedy-time/remedy_score.py",
+        "research/remedy-time/results.json",
+        "field:research/remedy-time/results.json#/summary/receipt/clears",
+        "field:research/remedy-time/results.json#/summary/receipt/open"
+      ],
+      "locator": "research/remedy-time/README.md#six-results-on-the-receipt-clock",
+      "reason": "Evaluate all six comparisons with shared inputs, the control and the alternate clocks."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-growth"
+      ],
+      "locator": "research/remedy-time/README.md#how-much-changed-after-filing",
+      "reason": "The baseline is unknown. This separate diagnostic measures increments on the same frame."
+    },
+    {
+      "source": "claim:remedy-growth",
+      "relation": "uses",
+      "targets": [
+        "claim:remedy-main",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/diagnostics.json",
+        "field:research/remedy-time/diagnostics.json#/after_receipt/growth/24V623~124V499/low"
+      ],
+      "locator": "research/remedy-time/README.md#how-much-changed-after-filing",
+      "reason": "Keep the same dated rows and let every initial count compatible with each series enter."
+    },
+    {
+      "source": "claim:remedy-growth",
+      "relation": "context",
+      "targets": [
+        "research/remedy-time/routes-files.json#/documents/r1",
+        "research/remedy-time/routes-files.json#/documents/camera"
+      ],
+      "locator": "research/remedy-time/README.md#how-much-changed-after-filing",
+      "reason": "These accounts motivate allowing earlier completions. No day-zero value from a narrative enters the table calculation."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-average"
+      ],
+      "locator": "research/remedy-time/README.md#what-averaging-hides",
+      "reason": "The mean and its weighting sensitivities were added after scoring."
+    },
+    {
+      "source": "claim:remedy-average",
+      "relation": "uses",
+      "targets": [
+        "claim:remedy-main",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/diagnostics.json",
+        "field:research/remedy-time/diagnostics.json#/means/receipt/mean_low",
+        "field:research/remedy-time/diagnostics.json#/means/notice/mean_low"
+      ],
+      "locator": "research/remedy-time/README.md#what-averaging-hides",
+      "reason": "Check every extreme choice with duplicate software series entering on the same side."
+    },
+    {
+      "source": "claim:remedy-average",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/routes-files.json#/documents/r1"
+      ],
+      "locator": "research/remedy-time/README.md#what-averaging-hides",
+      "reason": "The separate exclusion of 24V827 is motivated by a dated account of a prefiling remedy."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-counts"
+      ],
+      "locator": "research/remedy-time/README.md#which-missing-count-would-settle-a-comparison",
+      "reason": "The current intervals imply a concrete target for each remaining observation."
+    },
+    {
+      "source": "claim:remedy-counts",
+      "relation": "uses",
+      "targets": [
+        "claim:remedy-main",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/diagnostics.json",
+        "field:research/remedy-time/diagnostics.json#/requests/24V827~125V085/right_highest_clear"
+      ],
+      "locator": "research/remedy-time/README.md#which-missing-count-would-settle-a-comparison",
+      "reason": "A single additional observation must beat the adverse bound from the other campaign."
+    },
+    {
+      "source": "model:remedy-history",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Completion.necessary",
+        "lean:ResearchLab.Completion.attain",
+        "lean:ResearchLab.Completion.feasible_iff",
+        "lean:ResearchLab.Completion.sharp",
+        "lean:ResearchLab.Completion.every",
+        "lean:ResearchLab.Completion.possible",
+        "lean:ResearchLab.Completion.error_budget"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "Valid ordered windows give exact endpoints. Free combinations and positive populations give the two comparisons. Fixed denominators give count tolerances."
+    },
+    {
+      "source": "claim:remedy-main",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.camera",
+        "lean:Studies.RemedyTime.against_wipers",
+        "lean:Studies.RemedyTime.wiper_errors"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "The dated camera report and bounded wiper count imply the stated lead and first error allowance."
+    },
+    {
+      "source": "claim:remedy-growth",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Completion.growth_iff",
+        "lean:ResearchLab.Completion.growth_sharp"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "All primary observations occur strictly after receipt and each selected denominator is fixed."
+    },
+    {
+      "source": "claim:remedy-growth",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.camera_growth",
+        "lean:Studies.RemedyTime.ocean_growth"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "Zero new camera completions are feasible. The two Ocean OS rows still force 1,800 new entries."
+    },
+    {
+      "source": "claim:remedy-average",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.mean_floor",
+        "lean:Studies.RemedyTime.notice_floor"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "Check the arithmetic on the six lower differences and adverse maker choices without a sampling claim."
+    },
+    {
+      "source": "claim:remedy-counts",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.doors",
+        "lean:Studies.RemedyTime.lamps"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "Whole-number thresholds follow from the two opposite endpoints for each uncertain pair."
+    },
+    {
+      "source": "q:capacity.remedies",
+      "relation": "uses",
+      "targets": [
+        "claim:remedy-main",
+        "claim:remedy-growth",
+        "claim:remedy-counts"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "The new test would verify installations and their starting level against recorded closures."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "context",
+      "targets": [
+        "claim:remedy-growth"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "Elapsed time on installed vehicles motivates a delivery metric. No country result depends on these pairs."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-prior-r1",
+        "claim:remedy-prior-ocean"
+      ],
+      "locator": "research/remedy-time/README.md#how-much-changed-after-filing",
+      "reason": "Separate caps from the manufacturer account and the earlier Ocean table illustrate a definite failure on increments."
+    }
+  ]
+}

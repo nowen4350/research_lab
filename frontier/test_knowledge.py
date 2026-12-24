@@ -265,6 +265,23 @@ def test_documents_and_conditional_implications(lab):
     assert "lean:Studies.JointVenture.margin" not in lab.walk("claim:venture-growth")
 
 
+def test_remedy_comparisons_separate_windows_and_filing_evidence(lab):
+    root = "research/remedy-time/"
+    revisit = lab.affected([root + "routes-files.json#/documents/revisit"])
+    assert {"claim:remedy-ford", "claim:remedy-rework", "q:capacity.remedies"} <= revisit
+    assert {"claim:remedy-trim", "claim:remedy-main", "claim:remedy-growth"}.isdisjoint(revisit)
+    camera = lab.affected([root + "reports-files.json#/documents/24v718-q1671"])
+    assert {"claim:remedy-main", "claim:remedy-average", "claim:remedy-growth"} <= camera
+    assert {"claim:remedy-rework", "claim:remedy-ford"}.isdisjoint(camera)
+    narrative = lab.affected(["assumption:remedy-prefiled"])
+    assert "claim:remedy-prior-r1" in narrative
+    assert {"claim:remedy-main", "claim:remedy-growth", "claim:remedy-prior-ocean"}.isdisjoint(
+        narrative
+    )
+    assert "lean:ResearchLab.Completion.growth_sharp" in lab.walk("claim:remedy-growth")
+    assert "lean:ResearchLab.Rework.range" in lab.walk("claim:remedy-rework")
+
+
 def test_graph_change_includes_removed_support():
     before, after = Knowledge(), Knowledge()
     for db in [before, after]:

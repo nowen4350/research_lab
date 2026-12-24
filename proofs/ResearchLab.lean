@@ -30,3 +30,5 @@ import ResearchLab.Economics.Renewals
 import ResearchLab.Economics.VerifiedSignal
 import ResearchLab.Economics.Bilateral
 import ResearchLab.Economics.Geography
+import ResearchLab.Economics.Completion
+import ResearchLab.Economics.Rework

@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (48)
+## Ready to investigate (49)
 
 <a id="search-review"></a>
 
@@ -122,6 +122,18 @@ Screening and cycle times give partial evidence. Measure review, escapes and rew
 **Test**  Compare total unit costs at equal quality and volume. Require replicated improvements and include null results and slower cases.
 
 `capacity.factory` · check · about 60 min for the next step · Needs [capacity.software](#capacity-software) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+<a id="capacity-remedies"></a>
+
+### Does a remote remedy reach an installed machine faster after accounting for prior work and rechecks?
+
+Dated service records can predate a filing or mark a vehicle complete without installing the intended version. The installed cohort can differ from the eligible fleet.
+
+Obtain an anonymized aggregate from one completed campaign. Request eligible counts by hardware version, verified installations at receipt and day 180, and the overlap of original completions with the recheck list at both dates. Obtain the same fields for a physical comparison.
+
+**Test**  Freeze the eligible cohorts, receipt dates and a prediction on another matched pair before obtaining its day 180 counts. Compare new verified installations per eligible machine against physical service on the same clock. Record any ten-point lead supported by closures but lost on verified counts. Retain all unknown baselines as intervals.
+
+`capacity.remedies` · collect · about 60 min for the next step · [research/remedy-time/field.md](../research/remedy-time/field.md)
 
 <a id="worlds-blueprint"></a>
 

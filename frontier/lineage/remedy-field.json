@@ -1,0 +1,519 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:remedy-ford",
+      "title": "The four Bronco campaigns report separate populations for camera software, latch work, rechecks and sensors.",
+      "status": "observed",
+      "test": "Review all vintages for revisions, event dates, comparable notice and the meaning of an inspection."
+    },
+    {
+      "id": "evidence:remedy-revisit",
+      "title": "Ford describes 1,651 dealer closures without the intended update and different releases for different screens.",
+      "status": "observed",
+      "test": "Verify the screen, U.S. scope, exceptions and dates against supplements, notices and the follow-up defect report."
+    },
+    {
+      "id": "assumption:remedy-overlap",
+      "title": "Each original closure outside the recheck group is effective. Within the group only successful rechecks count. Both lists belong to the same fixed fleet.",
+      "status": "hypothesis",
+      "test": "Obtain the overlap and verify installation histories. Reject if records refer to different fleets or checks can be ineffective."
+    },
+    {
+      "id": "model:remedy-rework",
+      "title": "Subtract the intersection of the original closures with the affected list and add successful rechecks. Enumerate feasible margins.",
+      "status": "scenario",
+      "test": "Verify each set relation, split the affected cells and check all small assignments."
+    },
+    {
+      "id": "assumption:remedy-prefiled",
+      "title": "The October 18 feature disablement counts as a completed remedy for all 5,128 previously updated vehicles.",
+      "status": "hypothesis",
+      "test": "Distinguish the switch-off from the later software release. Seek counts of confirmed completion before filing."
+    },
+    {
+      "id": "claim:remedy-ford",
+      "title": "Both mixed-route Bronco comparisons trail physical campaigns by over twenty points on the receipt clock.",
+      "status": "conditional",
+      "test": "Check the maximum change from substituting the smaller populations and shift the clock to owner notice."
+    },
+    {
+      "id": "claim:remedy-rework",
+      "title": "At March 2024 quarter end the two Bronco margins permit 9,923 through 11,574 distinct effective completions under the stated recheck rule.",
+      "status": "exploratory",
+      "test": "Measure the missing intersection and the successful installations. Never substitute dealer records for the federal totals."
+    },
+    {
+      "id": "claim:remedy-secondary",
+      "title": "Both other mixed-route comparisons are open. Two secondary Ocean comparisons clear for cumulative counts.",
+      "status": "conditional",
+      "test": "Retrieve the Kia seat table, recheck the notification exception for 24V865 and preserve the two shared comparisons."
+    },
+    {
+      "id": "claim:remedy-trim",
+      "title": "Tesla added 767 to the trim population. Even assigning all 7,170 completions to the original group leaves over 33 points for the camera.",
+      "status": "exploratory",
+      "test": "Obtain cohort-level counts, reconcile the two ending dates and verify the original population before using a common denominator."
+    },
+    {
+      "id": "claim:remedy-prior-ocean",
+      "title": "With quarter-end dating, no more than 564 of 7,745 could be new in the early Ocean campaign. Both ten-point increment comparisons fail.",
+      "status": "exploratory",
+      "test": "Re-date all early rows through their common later submission. Obtain dated prefiling counts to distinguish the readings."
+    },
+    {
+      "id": "claim:remedy-prior-r1",
+      "title": "Crediting the reported disablement leaves zero new Rivian remedies. Even no new work on the headlamps suffices to rule out ten points.",
+      "status": "exploratory",
+      "test": "Check a dated installation and mitigation audit on the exact 5,128 vehicles defined by prior uptake."
+    },
+    {
+      "id": "claim:remedy-clock",
+      "title": "The written eligibility rule admits campaigns where a remote release, stop-sale instruction or disablement precedes the recorded receipt date.",
+      "status": "observed",
+      "test": "Obtain dated release and installation logs by eligible hardware type. Check the offset between deployment, notice and receipt."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/remedy-time/field.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-ford",
+        "claim:remedy-secondary"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "Report the six fixed secondary comparisons separately from the primary conjunction."
+    },
+    {
+      "source": "evidence:remedy-ford",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/quarter_tables.py",
+        "research/remedy-time/reports.json",
+        "research/remedy-time/reports-files.json#/documents/22v411-q0100",
+        "research/remedy-time/reports-files.json#/documents/22v411-q3003",
+        "research/remedy-time/reports-files.json#/documents/22v411-q8619",
+        "research/remedy-time/reports-files.json#/documents/22v825-q3202",
+        "research/remedy-time/reports-files.json#/documents/22v825-q9966",
+        "research/remedy-time/reports-files.json#/documents/22v928-q1498",
+        "research/remedy-time/reports-files.json#/documents/23v165-q2490",
+        "research/remedy-time/reports-files.json#/documents/23v165-q6303"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "The dated original, revisit and physical tables supply separate counts and population cross-checks."
+    },
+    {
+      "source": "claim:remedy-ford",
+      "relation": "uses",
+      "targets": [
+        "model:remedy-history",
+        "evidence:remedy-ford",
+        "evidence:remedy-revisit",
+        "research/remedy-time/remedy_score.py",
+        "research/remedy-time/results.json",
+        "research/remedy-time/remedy_checks.py",
+        "field:research/remedy-time/diagnostics.json#/bronco_upper/44009"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "The receipt contrast uses cumulative levels. The separate variation holds the numerator constant at the most adverse population."
+    },
+    {
+      "source": "claim:remedy-ford",
+      "relation": "assumes",
+      "targets": [
+        "assumption:remedy-rule"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "Group membership and timing use the alternative-route definition."
+    },
+    {
+      "source": "claim:remedy-ford",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/routes-files.json#/documents/lock",
+        "research/remedy-time/routes-files.json#/documents/impact"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "The physical comparisons permit inspection. Part replacement need not follow an inspection."
+    },
+    {
+      "source": "claim:remedy-secondary",
+      "relation": "assumes",
+      "targets": [
+        "assumption:remedy-rule"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "The two groups preserve the original action and timing exceptions."
+    },
+    {
+      "source": "claim:remedy-secondary",
+      "relation": "uses",
+      "targets": [
+        "model:remedy-history",
+        "research/remedy-time/remedy_score.py",
+        "research/remedy-time/results.json"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "The other four comparisons use the same timing and missing-series rule."
+    },
+    {
+      "source": "claim:remedy-secondary",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/quarter_tables.py",
+        "research/remedy-time/reports.json",
+        "research/remedy-time/reports-files.json#/documents/23v418-q4230",
+        "research/remedy-time/reports-files.json#/documents/23v418-q5701",
+        "research/remedy-time/reports-files.json#/documents/23v801-q8198",
+        "research/remedy-time/reports-files.json#/documents/24v466-q0905",
+        "research/remedy-time/reports-files.json#/documents/24v466-q9495",
+        "research/remedy-time/reports-files.json#/documents/24v499-q0601",
+        "research/remedy-time/reports-files.json#/documents/24v757-q3833",
+        "research/remedy-time/reports-files.json#/documents/24v757-q5541",
+        "research/remedy-time/reports-files.json#/documents/24v757-q7284",
+        "research/remedy-time/reports-files.json#/documents/24v865-q9147",
+        "research/remedy-time/reports-files.json#/documents/24v865-q9908"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "Check the truck, EV9 cluster and Ocean records and their earlier versions. Missing Kia seat data retain the full interval."
+    },
+    {
+      "source": "claim:remedy-secondary",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/routes-files.json#/documents/lightbar",
+        "research/remedy-time/routes-files.json#/documents/truck",
+        "research/remedy-time/routes-files.json#/documents/cluster",
+        "research/remedy-time/routes-files.json#/documents/seat",
+        "research/remedy-time/routes-files.json#/documents/ocean-early",
+        "research/remedy-time/routes-files.json#/documents/handles",
+        "research/remedy-time/routes-files.json#/documents/pump"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "These filings establish the repair routes and the special timing of OS 2.0."
+    },
+    {
+      "source": "evidence:remedy-revisit",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/routes-files.json#/documents/ford-main",
+        "research/remedy-time/routes-files.json#/documents/bronco-letter",
+        "research/remedy-time/routes-files.json#/documents/bronco-alert",
+        "research/remedy-time/routes-files.json#/documents/bronco-s2",
+        "research/remedy-time/routes-files.json#/documents/bronco-s4",
+        "research/remedy-time/routes-files.json#/documents/revisit",
+        "research/remedy-time/routes-files.json#/documents/revisit-wait",
+        "research/remedy-time/routes-files.json#/documents/revisit-go",
+        "research/remedy-time/routes-files.json#/documents/revisit-note"
+      ],
+      "locator": "research/remedy-time/field.md#the-bronco-timeline",
+      "reason": "Check initial eligibility, promised dates, closure errors and two different releases. No administrative overlap is inferred."
+    },
+    {
+      "source": "research/remedy-time/field.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-rework"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "The overlap is unknown. Report identification ranges conditional on effective outside completions and successful rechecks."
+    },
+    {
+      "source": "assumption:remedy-overlap",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-revisit"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "The second filing identifies a recheck group. The additional assumptions about record quality and inclusion remain unverified."
+    },
+    {
+      "source": "model:remedy-rework",
+      "relation": "assumes",
+      "targets": [
+        "assumption:remedy-overlap"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "Only the effective union of two specified sets counts."
+    },
+    {
+      "source": "model:remedy-rework",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Rework.recover",
+        "lean:ResearchLab.Rework.range",
+        "lean:ResearchLab.Rework.bounds",
+        "lean:ResearchLab.Rework.contained"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "The set identity, admissible margins and special case of full inclusion give testable limits."
+    },
+    {
+      "source": "claim:remedy-rework",
+      "relation": "uses",
+      "targets": [
+        "model:remedy-rework",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/test_remedy_time.py",
+        "field:research/remedy-time/diagnostics.json#/rework/2024-03-31/units/0",
+        "field:research/remedy-time/diagnostics.json#/rework/2024-03-31/units/1"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "Use only original and second-check completions in the same quarter. The ranges are cross-sectional."
+    },
+    {
+      "source": "claim:remedy-rework",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/quarter_tables.py",
+        "research/remedy-time/reports.json",
+        "research/remedy-time/reports-files.json#/documents/22v825-q3202",
+        "research/remedy-time/reports-files.json#/documents/22v825-q9966",
+        "research/remedy-time/reports-files.json#/documents/23v165-q2490",
+        "research/remedy-time/reports-files.json#/documents/23v165-q6303"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "The quarter-end margins use two dated campaign series, without using either physical comparison."
+    },
+    {
+      "source": "claim:remedy-rework",
+      "relation": "assumes",
+      "targets": [
+        "assumption:remedy-measure"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "Accept the cumulative reports for the indicated quarter end with fixed populations."
+    },
+    {
+      "source": "claim:remedy-rework",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.overlap"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "Apply the two tables to the stated original and second-check populations."
+    },
+    {
+      "source": "claim:remedy-ford",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.bronco"
+      ],
+      "locator": "research/remedy-time/field.md#counting-the-same-vehicle-twice",
+      "reason": "The smallest listed denominator still leaves over twenty points for the physical comparison."
+    },
+    {
+      "source": "research/remedy-time/field.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-trim"
+      ],
+      "locator": "research/remedy-time/field.md#a-changed-production-boundary",
+      "reason": "Revisions to the trim population permit an adverse reassignment of the published numerator."
+    },
+    {
+      "source": "claim:remedy-trim",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/routes-files.json#/documents/trim-first",
+        "research/remedy-time/routes-files.json#/documents/trim-later",
+        "research/remedy-time/routes-files.json#/documents/wiper-first",
+        "research/remedy-time/routes-files.json#/documents/wiper-later"
+      ],
+      "locator": "research/remedy-time/field.md#a-changed-production-boundary",
+      "reason": "Check the 767 addition, discordant May dates and stable population in the other physical campaign."
+    },
+    {
+      "source": "claim:remedy-trim",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-tesla",
+        "model:remedy-history",
+        "research/remedy-time/remedy_checks.py",
+        "field:research/remedy-time/diagnostics.json#/trim_lower/11383"
+      ],
+      "locator": "research/remedy-time/field.md#a-changed-production-boundary",
+      "reason": "The adverse reassignment keeps every completion while shrinking the eligible population."
+    },
+    {
+      "source": "claim:remedy-trim",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.trim"
+      ],
+      "locator": "research/remedy-time/field.md#a-changed-production-boundary",
+      "reason": "The bound applies to the old and new denominators."
+    },
+    {
+      "source": "research/remedy-time/field.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-clock",
+        "claim:remedy-prior-r1",
+        "claim:remedy-prior-ocean"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "Separate actual dates in the narrative, conditional prefiling completion and quarterly counts."
+    },
+    {
+      "source": "claim:remedy-clock",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/routes-files.json#/documents/camera",
+        "research/remedy-time/routes-files.json#/documents/ocean-stop",
+        "research/remedy-time/routes-files.json#/documents/ocean",
+        "research/remedy-time/routes-files.json#/documents/r1",
+        "research/remedy-time/routes-files.json#/documents/headlamp",
+        "research/remedy-time/routes-files.json#/documents/headlamp-wait",
+        "research/remedy-time/routes-files.json#/documents/highway",
+        "research/remedy-time/routes-files.json#/documents/signals"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "Each document defines a separate offer, instruction, release or affected population. Early action need not mean installation."
+    },
+    {
+      "source": "claim:remedy-clock",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-frame",
+        "evidence:remedy-rivian"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "Match the dated records to the receipt and notification fields."
+    },
+    {
+      "source": "assumption:remedy-prefiled",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/routes-files.json#/documents/r1"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "Only the Part 573 statement supports treating all affected vehicles as remedied by receipt."
+    },
+    {
+      "source": "claim:remedy-prior-r1",
+      "relation": "assumes",
+      "targets": [
+        "assumption:remedy-prefiled",
+        "assumption:remedy-measure"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "With that baseline and the same cohort, there is no room to increase the completion count."
+    },
+    {
+      "source": "claim:remedy-prior-r1",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-frame",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/test_remedy_time.py",
+        "field:research/remedy-time/diagnostics.json#/prior_caps/r1_account/remaining"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "Apply the cap to just the pair that contains 24V827."
+    },
+    {
+      "source": "claim:remedy-prior-ocean",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/quarter_tables.py",
+        "research/remedy-time/reports.json",
+        "research/remedy-time/reports-files.json#/documents/24v865-q9147",
+        "research/remedy-time/reports-files.json#/documents/24v865-q9908"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "The first three reported quarters precede receipt. They share a later submission date."
+    },
+    {
+      "source": "claim:remedy-prior-ocean",
+      "relation": "assumes",
+      "targets": [
+        "assumption:remedy-measure"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "The cap depends on the quarter-end dating. It disappears when submission is allowed as the observation day."
+    },
+    {
+      "source": "claim:remedy-prior-ocean",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-frame",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/test_remedy_time.py",
+        "field:research/remedy-time/diagnostics.json#/prior_caps/end/remaining",
+        "field:research/remedy-time/diagnostics.json#/prior_caps/late/prior"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "The frozen receipt date and observed quarter ends determine the known prior count."
+    },
+    {
+      "source": "claim:remedy-prior-ocean",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Completion.prior_limit"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "The prior count limits the remaining share even at zero comparator gain."
+    },
+    {
+      "source": "claim:remedy-prior-ocean",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.prior_caps"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "The application checks both cap calculations from distinct premises."
+    },
+    {
+      "source": "claim:remedy-prior-r1",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Completion.prior_limit"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "The prior count limits the remaining share even at zero comparator gain."
+    },
+    {
+      "source": "claim:remedy-prior-r1",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.prior_caps"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "The application checks both cap calculations from distinct premises."
+    },
+    {
+      "source": "q:capacity.remedies",
+      "relation": "uses",
+      "targets": [
+        "claim:remedy-prior-r1",
+        "claim:remedy-prior-ocean",
+        "claim:remedy-rework",
+        "claim:remedy-ford"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "Baseline corrections, rollout by variant and repeated records require a distinct verified-installation comparison."
+    },
+    {
+      "source": "q:capacity.variants",
+      "relation": "context",
+      "targets": [
+        "claim:remedy-clock",
+        "claim:remedy-trim"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "Version and cohort checks are relevant to a separate vehicle study without supplying its build data."
+    },
+    {
+      "source": "research/remedy-time/field.md",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/routes-files.json",
+        "research/remedy-time/reports-files.json",
+        "research/remedy-time/diagnostics.json"
+      ],
+      "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
+      "reason": "The complete source and diagnostics registers allow the companion to be reproduced."
+    }
+  ]
+}

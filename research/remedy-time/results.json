@@ -1,0 +1,603 @@
+{
+  "audit": {
+    "chosen": {
+      "22V411": "22v411-q8619",
+      "22V825": "22v825-q3202",
+      "22V928": "22v928-q1498",
+      "23V165": "23v165-q6303",
+      "23V418": "23v418-q4230",
+      "23V801": "23v801-q8198",
+      "24V456": "24v456-q6459",
+      "24V457": "24v457-q7787",
+      "24V466": "24v466-q9495",
+      "24V499": "24v499-q0601",
+      "24V623": "24v623-q1218",
+      "24V718": "24v718-q1671",
+      "24V757": "24v757-q5541",
+      "24V827": "24v827-q4142",
+      "24V865": "24v865-q9908",
+      "25V585": "25v585-q8261"
+    },
+    "missing": [
+      "24V962",
+      "25V085",
+      "25V387"
+    ],
+    "repeated": 31,
+    "changes": [],
+    "notice_mismatch": [],
+    "population_mismatch": [],
+    "selected_rows": 59,
+    "n_records": 90
+  },
+  "summary": {
+    "receipt": {
+      "result": "open",
+      "clears": 3,
+      "fails": 0,
+      "open": 3
+    },
+    "90": {
+      "result": "open",
+      "clears": 1,
+      "fails": 0,
+      "open": 5
+    },
+    "365": {
+      "result": "open",
+      "clears": 1,
+      "fails": 0,
+      "open": 5
+    },
+    "notice": {
+      "result": "open",
+      "clears": 2,
+      "fails": 0,
+      "open": 4
+    },
+    "late": {
+      "result": "open",
+      "clears": 3,
+      "fails": 0,
+      "open": 3
+    },
+    "frame": {
+      "result": "open",
+      "clears": 3,
+      "fails": 0,
+      "open": 3
+    }
+  },
+  "control": {
+    "receipt": {
+      "low": -59.0123,
+      "high": 37.996,
+      "flag": false
+    },
+    "90": {
+      "low": -20.1235,
+      "high": 58.1194,
+      "flag": false
+    },
+    "365": {
+      "low": -25.0428,
+      "high": 40.9877,
+      "flag": false
+    },
+    "notice": {
+      "low": -41.8806,
+      "high": 15.9449,
+      "flag": false
+    },
+    "late": {
+      "low": -59.0123,
+      "high": 37.996,
+      "flag": false
+    },
+    "frame": {
+      "low": -59.0123,
+      "high": 37.996,
+      "flag": false
+    }
+  },
+  "intervals": {
+    "22V411": {
+      "low": "15679/53103",
+      "high": "23428/53103",
+      "support": "both"
+    },
+    "22V825": {
+      "low": "610/7841",
+      "high": "1928/23523",
+      "support": "both"
+    },
+    "22V928": {
+      "low": "397/1226",
+      "high": "591/1226",
+      "support": "both"
+    },
+    "23V165": {
+      "low": "0",
+      "high": "1/1651",
+      "support": "late"
+    },
+    "23V418": {
+      "low": "0",
+      "high": "8159/16375",
+      "support": "late"
+    },
+    "23V801": {
+      "low": "132/853",
+      "high": "1",
+      "support": "early"
+    },
+    "24V456": {
+      "low": "0",
+      "high": "6793/11688",
+      "support": "late"
+    },
+    "24V457": {
+      "low": "163/810",
+      "high": "239/405",
+      "support": "both"
+    },
+    "24V466": {
+      "low": "2979/8204",
+      "high": "1537/4102",
+      "support": "both"
+    },
+    "24V499": {
+      "low": "46/503",
+      "high": "1313/7545",
+      "support": "both"
+    },
+    "24V623": {
+      "low": "3503/7745",
+      "high": "7549/7745",
+      "support": "both"
+    },
+    "24V718": {
+      "low": "5273/5437",
+      "high": "1",
+      "support": "early"
+    },
+    "24V757": {
+      "low": "4212/4721",
+      "high": "4435/4721",
+      "support": "both"
+    },
+    "24V827": {
+      "low": "1",
+      "high": "1",
+      "support": "early"
+    },
+    "24V865": {
+      "low": "7283/7745",
+      "high": "1",
+      "support": "early"
+    },
+    "24V962": {
+      "low": "0",
+      "high": "1",
+      "support": "missing"
+    },
+    "25V085": {
+      "low": "0",
+      "high": "1",
+      "support": "missing"
+    },
+    "25V387": {
+      "low": "0",
+      "high": "1",
+      "support": "missing"
+    },
+    "25V585": {
+      "low": "24107/24214",
+      "high": "24149/24214",
+      "support": "both"
+    }
+  },
+  "pairs": {
+    "22V825/22V411": {
+      "group": "choice",
+      "receipt": {
+        "low": -36.3384,
+        "high": -21.3294,
+        "decision": "fails"
+      },
+      "90": {
+        "low": -25.3276,
+        "high": -0.1088,
+        "decision": "fails"
+      },
+      "365": {
+        "low": -50.8079,
+        "high": -32.3845,
+        "decision": "fails"
+      },
+      "notice": {
+        "low": -36.3384,
+        "high": -21.3294,
+        "decision": "fails"
+      },
+      "late": {
+        "low": -36.3384,
+        "high": -21.3294,
+        "decision": "fails"
+      },
+      "frame": {
+        "low": -36.3384,
+        "high": -21.3294,
+        "decision": "fails"
+      }
+    },
+    "23V165/22V928": {
+      "group": "choice",
+      "receipt": {
+        "low": -48.2055,
+        "high": -32.3212,
+        "decision": "fails"
+      },
+      "90": {
+        "low": -32.3817,
+        "high": 0.0606,
+        "decision": "fails"
+      },
+      "365": {
+        "low": -65.3554,
+        "high": -55.2049,
+        "decision": "fails"
+      },
+      "notice": {
+        "low": -55.2049,
+        "high": 51.7945,
+        "decision": "open"
+      },
+      "late": {
+        "low": -48.2055,
+        "high": -32.3212,
+        "decision": "fails"
+      },
+      "frame": {
+        "low": -48.2055,
+        "high": -32.3212,
+        "decision": "fails"
+      }
+    },
+    "23V801/23V418": {
+      "group": "choice",
+      "receipt": {
+        "low": -34.3512,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "90": {
+        "low": -34.3512,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "365": {
+        "low": -60.0305,
+        "high": 33.2397,
+        "decision": "open"
+      },
+      "notice": {
+        "low": -60.0305,
+        "high": 33.2397,
+        "decision": "open"
+      },
+      "late": {
+        "low": -34.3512,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "frame": {
+        "low": -34.3512,
+        "high": 100.0,
+        "decision": "open"
+      }
+    },
+    "24V623/24V466": {
+      "group": "primary",
+      "receipt": {
+        "low": 7.7597,
+        "high": 61.1578,
+        "decision": "open"
+      },
+      "90": {
+        "low": -14.3232,
+        "high": 45.2292,
+        "decision": "open"
+      },
+      "365": {
+        "low": -2.5307,
+        "high": 62.5305,
+        "decision": "open"
+      },
+      "notice": {
+        "low": 7.7597,
+        "high": 59.9998,
+        "decision": "open"
+      },
+      "late": {
+        "low": 7.7597,
+        "high": 61.1578,
+        "decision": "open"
+      },
+      "frame": {
+        "low": 7.7597,
+        "high": 61.1578,
+        "decision": "open"
+      }
+    },
+    "24V623/24V499": {
+      "group": "primary",
+      "receipt": {
+        "low": 27.8269,
+        "high": 88.3242,
+        "decision": "clears"
+      },
+      "90": {
+        "low": 12.8433,
+        "high": 36.0841,
+        "decision": "clears"
+      },
+      "365": {
+        "low": 51.863,
+        "high": 67.7535,
+        "decision": "clears"
+      },
+      "notice": {
+        "low": 25.1762,
+        "high": 80.0671,
+        "decision": "clears"
+      },
+      "late": {
+        "low": 27.8269,
+        "high": 88.3242,
+        "decision": "clears"
+      },
+      "frame": {
+        "low": 27.8269,
+        "high": 88.3242,
+        "decision": "clears",
+        "first_error": 682
+      }
+    },
+    "24V718/24V456": {
+      "group": "primary",
+      "receipt": {
+        "low": 38.8642,
+        "high": 100.0,
+        "decision": "clears"
+      },
+      "90": {
+        "low": -58.1194,
+        "high": 96.9836,
+        "decision": "open"
+      },
+      "365": {
+        "low": -3.0164,
+        "high": 25.0428,
+        "decision": "open"
+      },
+      "notice": {
+        "low": 22.0264,
+        "high": 41.8806,
+        "decision": "clears"
+      },
+      "late": {
+        "low": 38.8642,
+        "high": 100.0,
+        "decision": "clears"
+      },
+      "frame": {
+        "low": 38.8642,
+        "high": 100.0,
+        "decision": "clears",
+        "first_error": 2360
+      }
+    },
+    "24V718/24V457": {
+      "group": "primary",
+      "receipt": {
+        "low": 37.9713,
+        "high": 79.8765,
+        "decision": "clears"
+      },
+      "90": {
+        "low": -20.1235,
+        "high": 96.9836,
+        "decision": "open"
+      },
+      "365": {
+        "low": -3.0164,
+        "high": 40.9877,
+        "decision": "open"
+      },
+      "notice": {
+        "low": -3.0164,
+        "high": 40.9877,
+        "decision": "open"
+      },
+      "late": {
+        "low": 37.9713,
+        "high": 79.8765,
+        "decision": "clears"
+      },
+      "frame": {
+        "low": 37.9713,
+        "high": 79.8765,
+        "decision": "clears",
+        "first_error": 2349
+      }
+    },
+    "24V757/24V962": {
+      "group": "choice",
+      "receipt": {
+        "low": -10.7816,
+        "high": 93.942,
+        "decision": "open"
+      },
+      "90": {
+        "low": -58.0739,
+        "high": 89.2184,
+        "decision": "open"
+      },
+      "365": {
+        "low": -6.058,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "notice": {
+        "low": -10.7816,
+        "high": 93.942,
+        "decision": "open"
+      },
+      "late": {
+        "low": -58.0739,
+        "high": 93.942,
+        "decision": "open"
+      },
+      "frame": {
+        "low": -10.7816,
+        "high": 93.942,
+        "decision": "open"
+      }
+    },
+    "24V827/25V085": {
+      "group": "primary",
+      "receipt": {
+        "low": 0.0,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "90": {
+        "low": 0.0,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "365": {
+        "low": 0.0,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "notice": {
+        "low": 0.0,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "late": {
+        "low": 0.0,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "frame": {
+        "low": 0.0,
+        "high": 100.0,
+        "decision": "open"
+      }
+    },
+    "24V865/24V466": {
+      "group": "before",
+      "receipt": {
+        "low": 56.5653,
+        "high": 63.6884,
+        "decision": "clears"
+      },
+      "90": {
+        "low": 57.7233,
+        "high": 100.0,
+        "decision": "clears"
+      },
+      "365": {
+        "low": -5.9651,
+        "high": 62.5305,
+        "decision": "open"
+      },
+      "notice": {
+        "low": 55.2484,
+        "high": 55.2484,
+        "decision": "clears"
+      },
+      "late": {
+        "low": 56.5653,
+        "high": 63.6884,
+        "decision": "clears"
+      },
+      "frame": {
+        "low": 56.5653,
+        "high": 63.6884,
+        "decision": "clears",
+        "first_error": 1856
+      }
+    },
+    "24V865/24V499": {
+      "group": "before",
+      "receipt": {
+        "low": 76.6326,
+        "high": 90.8549,
+        "decision": "clears"
+      },
+      "90": {
+        "low": 84.8897,
+        "high": 90.8549,
+        "decision": "clears"
+      },
+      "365": {
+        "low": 48.4285,
+        "high": 67.7535,
+        "decision": "clears"
+      },
+      "notice": {
+        "low": 72.6649,
+        "high": 75.3156,
+        "decision": "clears"
+      },
+      "late": {
+        "low": 76.6326,
+        "high": 90.8549,
+        "decision": "clears"
+      },
+      "frame": {
+        "low": 76.6326,
+        "high": 90.8549,
+        "decision": "clears",
+        "first_error": 2547
+      }
+    },
+    "25V585/25V387": {
+      "group": "primary",
+      "receipt": {
+        "low": -0.4419,
+        "high": 99.7316,
+        "decision": "open"
+      },
+      "90": {
+        "low": -100.0,
+        "high": 99.5581,
+        "decision": "open"
+      },
+      "365": {
+        "low": -0.2643,
+        "high": 100.0,
+        "decision": "open"
+      },
+      "notice": {
+        "low": -0.2684,
+        "high": 99.7357,
+        "decision": "open"
+      },
+      "late": {
+        "low": -0.4419,
+        "high": 99.7316,
+        "decision": "open"
+      },
+      "frame": {
+        "low": -0.4419,
+        "high": 99.7316,
+        "decision": "open"
+      }
+    }
+  }
+}

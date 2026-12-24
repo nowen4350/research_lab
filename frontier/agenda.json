@@ -2565,5 +2565,25 @@
         "body": "The shared-stock proof gives an exact test under restricted assumptions. The two public cases lack the allocation records needed to apply it."
       }
     ]
+  },
+  {
+    "id": "capacity.remedies",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Does a remote remedy reach an installed machine faster after accounting for prior work and rechecks?",
+    "reason": "Dated service records can predate a filing or mark a vehicle complete without installing the intended version. The installed cohort can differ from the eligible fleet.",
+    "next_step": "Obtain an anonymized aggregate from one completed campaign. Request eligible counts by hardware version, verified installations at receipt and day 180, and the overlap of original completions with the recheck list at both dates. Obtain the same fields for a physical comparison.",
+    "test": "Freeze the eligible cohorts, receipt dates and a prediction on another matched pair before obtaining its day 180 counts. Compare new verified installations per eligible machine against physical service on the same clock. Record any ten-point lead supported by closures but lost on verified counts. Retain all unknown baselines as intervals.",
+    "needs": [],
+    "related": ["capacity.variants", "capacity.delivery", "worlds.slack", "worlds.capital"],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/remedy-time/field.md",
+        "body": "The Bronco follow-up establishes a problem with dealer closures and supplies a test for double counting. It omits the overlap with the federal completion totals."
+      }
+    ]
   }
 ]
