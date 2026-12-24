@@ -103,19 +103,55 @@ def preflight(root, lock):
                 raise ValueError("Replay with private inputs needs a uv.lock")
 
 
-def inventory(root):
+def manifests(root):
     paths = sorted((root / "releases").glob("*.json"))
     if not paths:
         raise ValueError("No named releases found")
     for path in paths:
-        lock = validate(json.loads(path_for(root, path.stem).read_bytes()))
+        yield path.stem, validate(json.loads(path_for(root, path.stem).read_bytes()))
+
+
+def inventory(root):
+    for version, lock in manifests(root):
         preflight(root, lock)
-        print(f"{path.stem} · {lock['commit'][:12]} · {len(lock['files'])} pinned files")
+        print(f"{version} · {lock['commit'][:12]} · {len(lock['files'])} pinned files")
         for name, inputs in lock["checks"].items():
             needed = " INPUT_DIR" if inputs == "external" else ""
             if inputs and not needed:
                 needed = f"  # {len(selected(lock['files'], inputs))} saved files"
-            print(f"  just replay {path.stem} {name}{needed}")
+            print(f"  just replay {version} {name}{needed}")
+
+
+def verify_archive(root, store):
+    """Check one store in isolation, even if replay could use a working copy."""
+    owners = {}
+    releases = external = 0
+    for version, lock in manifests(root):
+        releases += 1
+        external += sum(inputs == "external" for inputs in lock["checks"].values())
+        for name, digest in lock["files"].items():
+            owners.setdefault(digest, []).append(f"{version}/{name}")
+    if not owners:
+        raise ValueError("No saved inputs in the release manifests")
+    if store.is_symlink() or not store.is_dir():
+        raise ValueError(f"Expected a directory of saved inputs at {store} without a symlink")
+
+    failed = 0
+    for digest, references in sorted(owners.items()):
+        path = store / digest
+        if path.is_symlink() or not path.is_file():
+            problem = "Missing or not a regular file"
+        elif sha256(path) != digest:
+            problem = "Wrong digest"
+        else:
+            continue
+        failed += 1
+        print(f"{problem} · {digest} · {', '.join(references)}")
+    verified = len(owners) - failed
+    print(f"{verified}/{len(owners)} distinct inputs verified across {releases} releases")
+    print(f"No replays run. Inputs for {external} external checks were excluded.")
+    if failed:
+        raise ValueError(f"Archive has {failed} missing or damaged objects")
 
 
 def pin(root, name, spec, commit="HEAD"):
@@ -202,6 +238,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("list", help="Check release commands without opening any private data")
+    archive = actions.add_parser("verify-archive", help="Hash the saved inputs in one directory")
+    archive.add_argument("store", type=Path)
     record = actions.add_parser("pin")
     record.add_argument("name")
     record.add_argument("spec", type=Path)
@@ -213,6 +251,8 @@ def main():
     args = parser.parse_args()
     if args.action == "list":
         inventory(ROOT)
+    elif args.action == "verify-archive":
+        verify_archive(ROOT, args.store)
     elif args.action == "pin":
         lock = pin(ROOT, args.name, json.loads(args.spec.read_bytes()), args.commit)
         print(f"Pinned {len(lock['checks'])} checks and {len(lock['files'])} saved files.")

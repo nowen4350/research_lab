@@ -4,9 +4,16 @@
 
 A radiologist has time to revisit ten films. A manufacturer can check one supplier before committing to a schedule. An agent has a budget to read five papers. In each case we want to predict, before seeing the answer, which check will change what happens next.
 
-[Research studies](research/) · [Open questions](frontier/questions.md) · [Lean proofs](proofs/) · [Data catalog](data/) · [Paper search](papers/)
+[Research studies](research/) · [Open questions](frontier/questions.md) · [Papers and proofs](frontier/knowledge-index.md) · [Lean library](proofs/) · [Data catalog](data/) · [Paper search](papers/)
 
-[Trace a result](frontier/knowledge.md) from its sources through the model and its assumptions. The [research index](frontier/knowledge-index.md) links the papers to the Lean results they use.
+## Pick up an investigation
+
+| Goal | Where to start |
+| --- | --- |
+| Decide what to test next | See the [industrial research plan](frontier/industrial.md) or [results awaiting independent checks](research/#what-needs-an-independent-check). |
+| Trace a number | Follow the [six-turbine shortfall](research/delivery-frontier/hours.md) to its assumptions with `just knowledge why claim:delivery-hours-shortfall --kind assumption`. |
+| Revisit a premise | Run `just knowledge impact assumption:delivery-hours-limits --kind claim` to find the estimates that rely on simultaneous turbine output. [How to review the results](frontier/knowledge.md) |
+| Recover the lab | [Rebuild the graph and check the saved evidence](releases/#check-a-restored-archive). [Private notebook history](frontier/#keep-personal-work-separate) needs its own backup. |
 
 ## Try a decision
 
@@ -71,7 +78,9 @@ Follow the [working guide](AGENTS.md) to add a study. For a held-out test, recor
 |---|---|---|
 | `just verify-public` | Public questions, paper links, simulations and published counts | Python and just, no downloads |
 | `just verify-proofs` | Shared Lean results and their study applications | [Lean, Lake and Mathlib setup](proofs/#run-the-checks) |
-| `just releases` | Which versions can be replayed and what inputs they need | Full Git clone and just |
+| `just verify-knowledge` | Rebuild the public graph and test dependency tracking | Git checkout and packages cached by `uv sync --locked` |
+| `just releases` | Check the commands and list inputs for every release | Full Git clone and just |
+| `just verify-archive` | Hash each distinct saved input in one [archive](releases/#check-a-restored-archive) | Private copies of the files named by the release manifests |
 | `just qa` | Documentation, formatting, lint, Python tests and the SQL launcher | [uv](https://docs.astral.sh/uv/), just, ShellCheck and 5 GiB free for the warehouse checks |
 
 See [named releases](releases/) to reproduce an older result. The full warehouse stays private. Public checks use synthetic inputs or published summaries.

@@ -1,6 +1,39 @@
 # Replay a published result
 
-Run `just releases` in a full, trusted clone to list the commands and their input requirements. This checks each archived recipe with `just --dry-run`. It does not open private files or check study results. To run a check, start with `just replay lab-v1`. The [first release](lab-v1.json) points to [the code before the funding study](https://github.com/nowen4350/research_lab/tree/36897e6fce73793ec3ad878ba46cf1b5f8f0b726).
+Start with the [study index](../research/#reading-and-checking-evidence) for the current code. To check an earlier result, choose a command by topic or run `just releases` in a full, trusted clone. It checks the archived commands with `just --dry-run` and lists their inputs. It never opens the saved files.
+
+[Software and power](#software-and-power) · [Government decisions](#government-decisions) · [Factories and suppliers](#factories-and-suppliers) · [Evidence and decisions](#evidence-and-decisions) · [Warehouses and funding](#warehouses-and-funding) · [Publish a version](#publish-a-new-version)
+
+## Check a restored archive
+
+Git keeps the study, the reviewed [dependency graph](../frontier/knowledge.md) and the expected input hashes. To test recovery, start from a clean checkout of the revision that contains the release manifests. Run `uv sync --locked` to prepare the development packages if needed.
+
+| What you have | Check | What success means |
+| --- | --- | --- |
+| Git and the locked environment | `just verify-knowledge` | The public graph rebuilds and its tests pass without a private notebook. |
+| One restored directory of files named by SHA-256 | `just verify-archive` | Each distinct input listed in the manifests matches its digest in `.local/releases/sha256/`. |
+| The restored files in that location and the cached packages | `just replay lab-v1 reads` | One study ran against its original saved input and code. |
+| A separate collection or Lean package cache | Choose a command below with a directory argument | That check used the directory you supplied. |
+
+Pass the directory itself to `just verify-archive /path/to/sha256` to check a different copy. This reads one store, rejects symlinked entries and reports every release that needs a missing or damaged file. It ignores unrelated files and never fills gaps from a working copy. The argument applies only to this check. Replay uses the paths [below](#what-is-fixed).
+
+Check each backup separately. Two paths can share a disk or point to the same underlying files. This test cannot establish that a backup would survive losing a host. Back up [notebook history](../frontier/#keep-personal-work-separate) and external collections separately.
+
+## What is fixed
+
+The Git commit selects the complete study, shared helpers, SQL, reference results, `justfile` and `uv.lock`. The [runner](../research/release.py) extracts that tree into a fresh directory under `.local/tmp/`. Uncommitted edits stay in the working tree. No checkout or reset is needed.
+
+For saved files the runner first looks in `.local/releases/sha256/`. If the object is absent it tries the named path under `.local/`. Each check sees only its declared copies. A digest mismatch stops the replay before the study runs. Keep the private copies backed up separately. A hash cannot restore a missing input.
+
+External checks use the data directory you supply. They must validate their own source release and open the collection read-only. This avoids copying a warehouse into each release.
+
+Saved and external checks use `uv` offline with the original locked runtime packages. If the cache is empty, run `uv sync --locked --no-dev` in a checkout of that commit first. Python, `uv`, `just` and the OS are supplied by the host. These checks compare the results specified by each study. They do not preserve a complete operating system, recreate a remote service or guarantee compatibility with future interpreters.
+
+The PDF checks in `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
+
+## Replay by topic
+
+### Software and power
 
 | Check | Inputs |
 | --- | --- |
@@ -9,6 +42,33 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 | `just replay delivery-frontier-v1 delivery-grid INPUT_DIR` | Rebuild all seven extracts from the 38 [original grid files](../research/delivery-frontier/grid-files.json) and repeat the 1 GW calculation in SQL. |
 | `just replay delivery-frontier-v1 knowledge` | Rebuild the dependency graph and check which estimates rely on disputed test energy. |
 | `just replay delivery-frontier-v1 cached-proofs proofs/.lake/packages` | Rebuild the [timing](../research/delivery-frontier/timing.md) and [cyclic storage](../research/delivery-frontier/storage.md) proofs with the pinned Lean environment. |
+| `just replay capital-v1 knowledge` | [Rebuild the dependency graph](capital-v1.json) and check changes to evidence, claims and proofs. Git and cached development packages. |
+| `just replay capital-v1 capital` | [Cheaper software](../research/productive-capacity/), validation, price and expansion examples, and the trade fixtures. Git and cached development packages. |
+| `just replay capital-v1 breadth .local/source-cache` | [Twelve export comparisons](../research/export-entry/breadth.md) from the read-only [Atlas v1 collection](../data/collections/atlas-v1.json), HS92 release 18 and classification 12. |
+| `just replay capital-v1 operators .local` | [Nine archived files](../research/data-centers/operator-files.json) for the operator table, including the [Texas peak sum](../research/data-centers/texas.md#what-the-measured-peaks-bound). |
+| `just replay capital-v1 cached-proofs proofs/.lake/packages` | [Lean 4.33.1 and a matching package cache](../proofs/). Rebuilds the lab modules, checks the numerical peak bound and compares the compiled proof dependencies. |
+| `just replay worlds-v1 worlds` | [Linked models](../research/productive-capacity/worlds.md), five Lean theorems and 23 offline tests. Needs Lean 4.33.1, unzip and the locked development packages in the uv cache. |
+| `just replay worlds-v1 worlds-data .local/collections` | Census radius audit and freight and copper tables from us-v1, freight-v1 and production-v1. The [real award replay](../research/procurement-locality/#replay) uses a separately supplied ZIP. |
+| `just replay gpu-market-v1 gpu-market` | [GPU offers and price comparisons](gpu-market-v1.json) from Git. Ten tests of counts, dates, price changes and feasible sales. |
+| `just replay gpu-market-v1 gpu-market-data` | Rebuild [three result tables](../research/data-centers/#gpu-market-replay) from 83 saved inputs. |
+| `just replay gpu-market-v1 knowledge` | Rebuild the evidence graph and test how revisions affect its conclusions. Git and cached Python packages. |
+| `just replay gpu-market-v1 cached-proofs proofs/.lake/packages` | Check the B300 receipts ceiling and the full [Lean library](../proofs/) with the pinned toolchain and package cache. |
+| `just replay equipment-v1 equipment` | [GPU, turbine and plant comparisons](equipment-v1.json) from Git, including the reviewed company figures and 21 tests. |
+| `just replay equipment-v1 equipment-data .local` | [Equipment and dispatch](../research/data-centers/#equipment-replay) from 23 archived files under `datacenters/raw`. Rebuild the monthly plant panels, schedules and GPU mix. |
+| `just replay equipment-v1 equipment-papers "$MARKDOWN_ROOT"` | [Cluster power search](../research/data-centers/gpu-power.md#power-cross-checks) in 869 arXiv shards, including a check of the selected paper. |
+| `just replay construction-v1 construction` | [2027 openings, utility and generation forecasts](construction-v1.json). Recalculate the utility and fleet comparisons from aggregates and run 43 tests, including the new forecast lock. |
+| `just replay construction-v1 construction-data .local` | [National model and inputs](../research/data-centers/#construction-replay). Rebuild from 27 archived files under `datacenters/raw`. Also needs Pillow 13.0.0 cached in uv. |
+| `just replay capacity-2027-v1 capacity-2027` | [2027 buildout and commissioning](capacity-2027-v1.json). Recompute four comparisons from Git, check the forecast lock and run 25 focused tests. |
+| `just replay capacity-2027-v1 capacity-2027-data .local` | [Power schedules, generation, demand and utility forecasts](../research/data-centers/#2027-replay) from 59 exact files under `datacenters/raw`. Checks seven aggregate files. |
+| `just replay capacity-2027-v1 capacity-2027-papers "$MARKDOWN_ROOT"` | [Turbine search](../research/data-centers/sources.md#gas-turbines-and-project-timing) in 869 arXiv Parquet files. Checks 17 matches and three full-text digests. |
+| `just replay data-centers-v1 datacenter-model` | [Buildout model](data-centers-v1.json), 36 study tests and two scenario files from Git. Needs the locked Python development packages in the uv cache. |
+| `just replay data-centers-v1 data-centers .local` | [Generation, power use, GPU milestones and material quantities](../research/data-centers/#replay) from 49 verified files under `datacenters/raw` within the given root. Compares nine aggregate files. |
+| `just replay data-centers-v1 datacenter-papers "$MARKDOWN_ROOT"` | [Literature check](../research/data-centers/sources.md) against 869 arXiv Parquet files. Checks query coverage and four text digests. |
+
+### Government decisions
+
+| Check | Inputs |
+| --- | --- |
 | `just replay mandate-comparison-v1 mandate-comparison` | Check [two Chinese five-year plans, the annual review and two US lists](../research/mandate-comparison/) with Git and cached development packages. |
 | `just replay mandate-comparison-v1 mandate-comparison-data` | Recheck the original plans, 20 midterm classifications, annual releases and US evidence with [60 saved inputs](mandate-comparison-v1.json). |
 | `just replay mandate-comparison-v1 knowledge` | Test the dependency graph with Git and cached development packages. |
@@ -22,24 +82,17 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 | `just replay policy-signals-v1 policy-translations` | [Twelve Chinese and French passages](../research/policy-signals/translation.md#replay-and-local-use) and six saved batches. No GPU or model weights needed for replay. |
 | `just replay policy-signals-v1 knowledge` | Check the source, model, proof and question links with Git and cached development packages. |
 | `just replay policy-signals-v1 cached-proofs proofs/.lake/packages` | Check the [communication models](../research/policy-signals/game.md) and [city occupancy bound](../research/policy-signals/fujian.md#the-sharp-limit) in the full Lean library with the matching package cache. |
+
+### Factories and suppliers
+
+| Check | Inputs |
+| --- | --- |
 | `just replay assembly-v1 assembly` | [Assembly and inventory checks](assembly-v1.json) with Git inputs and cached development packages. Six tests include 7,776 allocation cases. |
 | `just replay assembly-v1 assembly-data` | Rebuild the [vehicle and shipment counts](../research/domestic-output/assembly.md#replay) from four saved text extracts, including the 12 recall groups. |
 | `just replay assembly-v1 knowledge` | Check the evidence graph, including separation of the inventory proof from the recall. Git inputs and cached development packages. |
 | `just replay assembly-v1 cached-proofs proofs/.lake/packages` | Check [shared inventory](../proofs/ResearchLab/Economics/Reserves.lean) and both [assembly examples](../proofs/Studies/Assembly.lean) in the full Lean library with a matching package cache. |
 | `just replay physical-v1 physical` | [Physical trade checks](physical-v1.json) from Git, including quantity flags and the domestic export split. |
 | `just replay physical-v1 physical-data .local` | [Six UN Comtrade responses and the minerals-v1 cache](../research/domestic-output/physical.md#replay). Rebuild the 50 product-years and ten production figures. |
-| `just replay gpu-market-v1 gpu-market` | [GPU offers and price comparisons](gpu-market-v1.json) from Git. Ten tests of counts, dates, price changes and feasible sales. |
-| `just replay gpu-market-v1 gpu-market-data` | Rebuild [three result tables](../research/data-centers/#gpu-market-replay) from 83 saved inputs. |
-| `just replay gpu-market-v1 knowledge` | Rebuild the evidence graph and test how revisions affect its conclusions. Git and cached Python packages. |
-| `just replay gpu-market-v1 cached-proofs proofs/.lake/packages` | Check the B300 receipts ceiling and the full [Lean library](../proofs/) with the pinned toolchain and package cache. |
-| `just replay knowledge-v1 knowledge` | [Corrected evidence links](knowledge-v1.json) with Git and cached development packages. [Review the change](../frontier/knowledge.md#correct-a-source-or-retire-an-assumption) from the first graph in capital-v1. |
-| `just replay capital-v1 knowledge` | [Rebuild the dependency graph](capital-v1.json) and check changes to evidence, claims and proofs. Git and cached development packages. |
-| `just replay capital-v1 capital` | [Cheaper software](../research/productive-capacity/), validation, price and expansion examples, and the trade fixtures. Git and cached development packages. |
-| `just replay capital-v1 breadth .local/source-cache` | [Twelve export comparisons](../research/export-entry/breadth.md) from the read-only [Atlas v1 collection](../data/collections/atlas-v1.json), HS92 release 18 and classification 12. |
-| `just replay capital-v1 operators .local` | [Nine archived files](../research/data-centers/operator-files.json) for the operator table, including the [Texas peak sum](../research/data-centers/texas.md#what-the-measured-peaks-bound). |
-| `just replay capital-v1 cached-proofs proofs/.lake/packages` | [Lean 4.33.1 and a matching package cache](../proofs/). Rebuilds the lab modules, checks the numerical peak bound and compares the compiled proof dependencies. |
-| `just replay peer-vote-v1 peer-vote` | [Peer vote checks](peer-vote-v1.json) with invented reads and [published aggregates](../research/second-read/peer-vote.md). Git inputs only. |
-| `just replay peer-vote-v1 peer-vote-data` | One pinned Collab-CXR file. Reproduce the equal-time comparison on 1,738 first reads with 1,000 resamples. |
 | `just replay epd-materials-v1 epd-materials` | [Reviewed product declarations](epd-materials-v1.json) from Git. Check revisions, units, conflicts and [five plant-specific quantities](../research/domestic-output/epd-materials.md). |
 | `just replay epd-materials-v1 epd-materials-data` | Check ten PDFs, including two revisions of one declaration, against 104 page references. |
 | `just replay robot-lifetimes-v1 robot-lifetimes` | [Package ledgers and service life](robot-lifetimes-v1.json) from Git. Test mass balance and [what incomplete follow-up can establish](../research/production-graph/roomba-lifetimes.md). |
@@ -48,19 +101,6 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 | `just replay producers-v1 producers-data` | Six archived files covering company disclosures, an industry interview and a federal rule. Verifies identity of the cited copies. |
 | `just replay robot-magnets-v1 robot-magnets` | [Civilian robot comparison](robot-magnets-v1.json) and arithmetic from Git, including [what a service hour requires](../research/production-graph/magnet-hours.md). |
 | `just replay robot-magnets-v1 robot-magnets-data` | Six pinned documents on robot components and lifetime assumptions. Checks 32 passages and eight term counts. |
-| `just replay repeat-control-v1 repeat-control` | [Nine reviewed designs](repeat-control-v1.json) and tests for the [unaided repeat comparison](../research/second-read/registry.md) with Git inputs. |
-| `just replay repeat-control-v1 repeat-control-data` | Rescreen the seven queries from the private ClinicalTrials.gov response, checking 812 distinct studies and 29 flagged identifiers. |
-| `just replay equipment-v1 equipment` | [GPU, turbine and plant comparisons](equipment-v1.json) from Git, including the reviewed company figures and 21 tests. |
-| `just replay equipment-v1 equipment-data .local` | [Equipment and dispatch](../research/data-centers/#equipment-replay) from 23 archived files under `datacenters/raw`. Rebuild the monthly plant panels, schedules and GPU mix. |
-| `just replay equipment-v1 equipment-papers "$MARKDOWN_ROOT"` | [Cluster power search](../research/data-centers/gpu-power.md#power-cross-checks) in 869 arXiv shards, including a check of the selected paper. |
-| `just replay construction-v1 construction` | [2027 openings, utility and generation forecasts](construction-v1.json). Recalculate the utility and fleet comparisons from aggregates and run 43 tests, including the new forecast lock. |
-| `just replay construction-v1 construction-data .local` | [National model and inputs](../research/data-centers/#construction-replay). Rebuild from 27 archived files under `datacenters/raw`. Also needs Pillow 13.0.0 cached in uv. |
-| `just replay capacity-2027-v1 capacity-2027` | [2027 buildout and commissioning](capacity-2027-v1.json). Recompute four comparisons from Git, check the forecast lock and run 25 focused tests. |
-| `just replay capacity-2027-v1 capacity-2027-data .local` | [Power schedules, generation, demand and utility forecasts](../research/data-centers/#2027-replay) from 59 exact files under `datacenters/raw`. Checks seven aggregate files. |
-| `just replay capacity-2027-v1 capacity-2027-papers "$MARKDOWN_ROOT"` | [Turbine search](../research/data-centers/sources.md#gas-turbines-and-project-timing) in 869 arXiv Parquet files. Checks 17 matches and three full-text digests. |
-| `just replay data-centers-v1 datacenter-model` | [Buildout model](data-centers-v1.json), 36 study tests and two scenario files from Git. Needs the locked Python development packages in the uv cache. |
-| `just replay data-centers-v1 data-centers .local` | [Generation, power use, GPU milestones and material quantities](../research/data-centers/#replay) from 49 verified files under `datacenters/raw` within the given root. Compares nine aggregate files. |
-| `just replay data-centers-v1 datacenter-papers "$MARKDOWN_ROOT"` | [Literature check](../research/data-centers/sources.md) against 869 arXiv Parquet files. Checks query coverage and four text digests. |
 | `just replay brand-mentions-v1 brand-rules` | [Search rules and aggregate checks](brand-mentions-v1.json) using Git inputs. |
 | `just replay brand-mentions-v1 brand-mentions .local` | [Two equal windows of award actions](../research/production-graph/brands.md#replay) using two Treasury ZIPs from August 2026. |
 | `just replay brand-mentions-v1 description-coverage .local` | [Repeated wording and text coverage](../research/production-graph/brands.md#how-much-do-the-component-descriptions-tell-us) using the same ZIPs. |
@@ -68,23 +108,38 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 | `just replay robot-parts-v1 robot-parts .local` | [Check the design and parts list](../research/production-graph/components.md#replay) against seven private source files and one arXiv shard. |
 | `just replay production-graph-v1 robot-scenarios` | [Robot fleet and material scenarios](production-graph-v1.json) using Git inputs. |
 | `just replay production-graph-v1 production-graph .local` | [All six checks](../research/production-graph/#replay) with the original collection cache, annual exports, private paper mirror and manufacturer documents. |
-| `just replay observation-graph-v1 observation-graph` | [Twelve decisions](observation-graph-v1.json) from [three finite graphs](../research/observability/graph.md) using Git inputs. |
-| `just replay observation-costs-v1 observation-costs` | [Five exact checks](observation-costs-v1.json) on [measurement error and price](../research/observability/graph.md#how-accurate-must-the-meter-be) using Git inputs. |
-| `just replay observation-costs-v2 observation-costs` | [Eleven checks](observation-costs-v2.json) including the [joint price and error cutoff](../research/observability/graph.md#when-price-and-error-change-together) and the fallback in all 270 states. Git inputs only. Run `just verify-proofs` separately for Lean. |
-| `just replay observability-v1 observability .local` | [Observability](observability-v1.json) with [regional lights, patent, TRI, mineral and CMS inputs](../research/observability/#replay). |
 | `just replay air-v1 air .local` | [Industry classification](air-v1.json) using the verified 2024 TRI file in [registries](../data/registries/). |
 | `just replay registries-v1 registries .local` | [Environmental registries](registries-v1.json) using [five verified inputs](../data/registries/) and the [company network caches](../research/company-evidence/network.md#replay). Replays both the registry links and voting comparison. |
 | `just replay footprint-v1 footprint .local` | [Historical patents and address roles](footprint-v1.json) using [earlier patent shards](../research/material-paths/history.md#replay) and [cached archives](../research/company-evidence/places.md#replay) under the same private root. |
 | `just replay capabilities-v1 capabilities .local/source-cache` | [Company capabilities](capabilities-v1.json) using [patents-v1 and sourced operations](../research/material-paths/capabilities.md#replay). |
 | `just replay company-network-v1 company-network .local/source-cache` | [Company network](company-network-v1.json) using the [three databases and subaward ZIP](../research/company-evidence/network.md#replay). Compares address ranking, identifier links and both removal scenarios. |
-| `just replay frontiers-v1 frontiers` | [Five studies](frontiers-v1.json) with locked Python packages cached. Recomputes synthetic queue scores and runs 24 checks. The [study index](../research/) links the separate archive replays and Lean checks. |
 | `just replay transfer-v1 transfer` | Four Lean pooling theorems and seven offline tests. Requires Lean 4.33.1, unzip and cached development packages. The [separate empirical replay](../research/procurement-locality/transfer.md) requires the FY2025 archive. |
-| `just replay worlds-v1 worlds` | [Linked models](../research/productive-capacity/worlds.md), five Lean theorems and 23 offline tests. Needs Lean 4.33.1, unzip and the locked development packages in the uv cache. |
-| `just replay worlds-v1 worlds-data .local/collections` | Census radius audit and freight and copper tables from us-v1, freight-v1 and production-v1. The [real award replay](../research/procurement-locality/#replay) uses a separately supplied ZIP. |
+
+### Evidence and decisions
+
+| Check | Inputs |
+| --- | --- |
+| `just replay knowledge-v1 knowledge` | [Corrected evidence links](knowledge-v1.json) with Git and cached development packages. [Review the change](../frontier/knowledge.md#correct-a-source-or-retire-an-assumption) from the first graph in capital-v1. |
+| `just replay peer-vote-v1 peer-vote` | [Peer vote checks](peer-vote-v1.json) with invented reads and [published aggregates](../research/second-read/peer-vote.md). Git inputs only. |
+| `just replay peer-vote-v1 peer-vote-data` | One pinned Collab-CXR file. Reproduce the equal-time comparison on 1,738 first reads with 1,000 resamples. |
+| `just replay repeat-control-v1 repeat-control` | [Nine reviewed designs](repeat-control-v1.json) and tests for the [unaided repeat comparison](../research/second-read/registry.md) with Git inputs. |
+| `just replay repeat-control-v1 repeat-control-data` | Rescreen the seven queries from the private ClinicalTrials.gov response, checking 812 distinct studies and 29 flagged identifiers. |
+| `just replay observation-graph-v1 observation-graph` | [Twelve decisions](observation-graph-v1.json) from [three finite graphs](../research/observability/graph.md) using Git inputs. |
+| `just replay observation-costs-v1 observation-costs` | [Five exact checks](observation-costs-v1.json) on [measurement error and price](../research/observability/graph.md#how-accurate-must-the-meter-be) using Git inputs. |
+| `just replay observation-costs-v2 observation-costs` | [Eleven checks](observation-costs-v2.json) including the [joint price and error cutoff](../research/observability/graph.md#when-price-and-error-change-together) and the fallback in all 270 states. Git inputs only. Run `just verify-proofs` separately for Lean. |
+| `just replay observability-v1 observability .local` | [Observability](observability-v1.json) with [regional lights, patent, TRI, mineral and CMS inputs](../research/observability/#replay). |
+| `just replay frontiers-v1 frontiers` | [Five studies](frontiers-v1.json) with locked Python packages cached. Recomputes synthetic queue scores and runs 24 checks. The [study index](../research/) links the separate archive replays and Lean checks. |
 | `just replay lab-v1` | Git alone. Use `motion` or `numbers` as the last argument for a smaller check. |
 | `just replay lab-v1 reads` | One private Collab-CXR extract. Use `search`, `replication`, `transit`, `trials`, `policy`, `agents`, `cohorts` or `evidence` to replay another [study](../research/). |
 | `just replay lab-v1 saved` | All nine saved checks. The 47 files total 198,521,727 bytes. |
 | `just replay lab-v1 warehouse "$PUBMED_ROOT"` | The existing read-only native databases. The [checker](../data/pubmed/summary_tables.py) compares the snapshots, screen, interval parser and eight SQL tables. |
+
+The [first release](lab-v1.json) points to [the code before the funding study](https://github.com/nowen4350/research_lab/tree/36897e6fce73793ec3ad878ba46cf1b5f8f0b726).
+
+### Warehouses and funding
+
+| Check | Inputs |
+| --- | --- |
 | `just replay grants-v1 grants "$FUNDING"` | The [FY2016 grant study](../research/grant-traces/) and its [three source releases](../data/funding/). The original query also checks the hash of a private 976 KB file of publication years. |
 | `just replay grants-v2 grant-review "$FUNDING"` | The [two-cohort review test](../research/grant-traces/transfer.md), five manifests and both year extracts. Use `grant-plan` for the selections alone. The 2016 check remains available under both versions. |
 | `just replay grants-v3 funding "$FUNDING"` | The [expanded reader](../data/funding/#how-to-check-a-change-to-the-reader), 45 current Parquet files, receipts and both year extracts. Use `grant-refresh` for study compatibility or `grant-amounts` for the [ledger comparison](../research/grant-traces/differences.md). |
@@ -111,18 +166,6 @@ just --justfile "$work/justfile" study-sql research/statistical-checks/interval_
 ### A change that needed a new version
 
 USAspending introduced two codes that also occur in older extracts. The original reader missed 248,564 actions. [The newer version](grants-v3.json) adds those codes and checks the raw distribution. It keeps the original review choices fixed. [The previous release](grants-v2.json) still reproduces the study under the old definition. To check a future loader, compare both the rows that should change and a study that should stay fixed. An unchanged headline alone would have missed this error.
-
-## What is fixed
-
-The Git commit selects the complete study, shared helpers, SQL, reference results, `justfile` and `uv.lock`. The [runner](../research/release.py) extracts that tree into a fresh directory under `.local/tmp/`. Uncommitted edits stay in the working tree. No checkout or reset is needed.
-
-For saved files the runner first looks in `.local/releases/sha256/`. If the object is absent it tries the named path under `.local/`. Each check sees only its declared copies. A digest mismatch stops the replay before the study runs. Keep the private copies backed up separately. A hash cannot restore a missing input.
-
-External checks use the data directory you supply. They must validate their own source release and open the collection read-only. This avoids copying a warehouse into each release.
-
-Saved and external checks use `uv` offline with the original locked runtime packages. If the cache is empty, run `uv sync --locked --no-dev` in a checkout of that commit first. Python, `uv`, `just` and the OS are supplied by the host. These checks compare the results specified by each study. They do not preserve a complete operating system, recreate a remote service or guarantee compatibility with future interpreters.
-
-The PDF checks in `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
 
 ## Publish a new version
 

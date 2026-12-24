@@ -1,30 +1,18 @@
 # Research
 
-**What should we measure next, and would the answer change a decision?** [Open questions and results](../frontier/questions.md) · [Decision model](../concepts/frontier.md) · [Search local papers](../papers/)
+**What should we measure next, and would the answer change a decision?**
+
+[Open questions and results](../frontier/questions.md) · [Decision model](../concepts/frontier.md) · [Search local papers](../papers/)
+
+[Software and power](#software-and-power) · [Government decisions](#government-decisions) · [Factories and suppliers](#factories-and-suppliers) · [Evidence and decisions](#evidence-and-decisions) · [Warehouses and funding](#warehouses-and-funding) · [Held-out tests](#evidence-from-held-out-comparisons) · [Offline examples](#experiments-that-need-no-downloads)
 
 To see the work blocking the main question, run `python3 frontier init` followed by `python3 frontier next --goal lab.challenge`. Read the [working guide](../AGENTS.md) before starting a new test.
 
 ## Who gains when software costs fall?
 
-[When does cheaper software change what ships?](delivery-frontier/) The same lost output can call for earlier engineering or leave it powerless. The [decision test](delivery-frontier/timing.md#choosing-before-the-interruption-is-known) separates a fixed deadline from the buyer’s choice of objective.
-
-The [delivery study release](../releases/delivery-frontier-v1.json) runs with `just replay delivery-frontier-v1 delivery-frontier` from Git, `just replay delivery-frontier-v1 delivery-frontier-data` with 98 saved inputs or `just replay delivery-frontier-v1 delivery-grid INPUT_DIR` with 38 originals. [Graph and Lean commands](../releases/).
-
-[What can governments tell us about AI?](policy-signals/) compares Chinese industrial policy and US instructions with [party proposals and delivery records](policy-signals/comparison.md). [Two models of communication](policy-signals/game.md) separate a clear order from a reliable forecast.
-
-Use the [policy-signals-v1 release](../releases/policy-signals-v1.json) with `just replay policy-signals-v1 policy-signals` for Git inputs, `just replay policy-signals-v1 policy-signals-data` for 58 saved files, or `just replay policy-signals-v1 policy-translations` for twelve of those files and six saved translation batches. The [graph and Lean checks](../releases/) use cached development packages and pinned Lean dependencies respectively.
-
-[Assembly and backup supply](domestic-output/assembly.md) connects component origins, shipment mix and two lines competing for the same stock. Run `just verify-assembly` with Git inputs, `just verify-assembly-data .local` with the [four private text extracts](domestic-output/assembly.md#replay) and `just verify-proofs` with Lean. See the [industrial research plan](../frontier/industrial.md).
-
-Use the [pinned release](../releases/assembly-v1.json) with `just replay assembly-v1 assembly` from Git or `just replay assembly-v1 assembly-data` with the four archived inputs. The [release guide](../releases/) lists the proof and evidence checks.
-
-The [capital-v1 release](../releases/capital-v1.json) freezes the research, dependency records and proof checks. Run `just replay capital-v1 knowledge` or `just replay capital-v1 capital` with the cached development packages. The [replay guide](../releases/) lists the three checks that also need external inputs.
-
-[Paying to expand](productive-capacity/expansion.md) changes the answer. A plant that can always match its competitor's output can still gain fewer units from the discount.
-
-[The price of a quality check](productive-capacity/validation.md) can change when software gets cheaper. The example keeps the failure rate uncertain and works backward from two decisions.
-
-[Deadline and setup cost](productive-capacity/capital.md) · [Income and pricing](productive-capacity/income.md) · [US and Chinese exports](export-entry/breadth.md). Run `just verify-capital` with the locked development packages, `just verify-proofs` with Lean, and `just verify-breadth .local/source-cache` with the verified Atlas v18 cache. [Trace the dependencies](../frontier/knowledge.md) or browse the [paper and proof index](../frontier/knowledge-index.md).
+- **[When does cheaper software change what ships?](delivery-frontier/)** In the model, releasing a design a week earlier recovers three units when an acceptance window closes and none when a part arrives late. The [decision test](delivery-frontier/timing.md#choosing-before-the-interruption-is-known) separates the deadline from the buyer’s objective.
+- **[Which producers gain more?](productive-capacity/expansion.md)** A plant that can match its competitor's output can still gain fewer units from a discount. Compare [quality checks](productive-capacity/validation.md), [backup supply](domestic-output/assembly.md) and the [industrial research plan](../frontier/industrial.md).
+- **[What can governments tell us about AI?](policy-signals/)** Compare [proposals and delivery records](policy-signals/comparison.md) and [two models of communication](policy-signals/game.md). A clear order can still be a poor forecast.
 
 ## When does better evidence change a decision?
 
@@ -33,10 +21,6 @@ The [capital-v1 release](../releases/capital-v1.json) freezes the research, depe
 - **Check the cost of doing nothing.** [Always deferring](agent-language/tables.md) beat both lexical readers at the primary price. A [row checker](agent-language/lookup.md) improved on deferral but answered only 3.46% of eligible claims.
 
 ## What needs an independent check?
-
-Run `just replay knowledge-v1 knowledge` from Git with the locked development packages cached to reproduce the [evidence review](../frontier/knowledge.md#correct-a-source-or-retire-an-assumption). Run `just knowledge changes @knowledge-v1 --kind paper --explain` for changes since that review.
-
-[Texas site peaks](data-centers/texas.md#what-the-measured-peaks-bound) connect a reported sum of maxima to a conditional Lean bound. Run `just verify-operators .local` with the nine [archived disclosures](data-centers/operator-files.json), then `just verify-proofs` with the pinned Lean environment.
 
 - **Does acting on an earlier warning help?** The [first review](early-warning/policy.md) classified 51 papers. Two independent readers can now use the [same rubric](early-warning/policy-form.md) to look for a direct comparison. Keep earlier detection and better outcomes separate.
 - **Which answers need a second reader?** In a [replay of 480 generated statements](agent-language/escalation.md), a simpler first reader made nine errors that survived a review of every abstention. Test a sample of confident decisions on fresh, independently worded statements.
@@ -54,34 +38,69 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 ## Reading and checking evidence
 
-The [US and China comparison](../releases/mandate-comparison-v1.json) uses `just replay mandate-comparison-v1 mandate-comparison` with Git and cached development packages, or `just replay mandate-comparison-v1 mandate-comparison-data` with 60 saved inputs.
+The tables give checks for the current checkout. The [release guide](../releases/) gives the exact commands for earlier versions. [Trace a claim](../frontier/knowledge.md) or browse the [paper and proof index](../frontier/knowledge-index.md).
 
-The [Project 2025 release](../releases/project-2025-v1.json) uses `just replay project-2025-v1 project-2025` for public checks and `just replay project-2025-v1 project-2025-data` for 53 saved files. The [release guide](../releases/) includes the graph and Lean commands.
+### Software and power
+
+[Replay commands](../releases/#software-and-power) · Input manifests for [delivery](../releases/delivery-frontier-v1.json) and [capital](../releases/capital-v1.json)
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
-| [Delivery and deadlines](delivery-frontier/) | [Earlier engineering](delivery-frontier/timing.md), [factory output](delivery-frontier/factory.md), [transformer bids](delivery-frontier/bids.md), [Chinese approvals](delivery-frontier/china.md), [TVA turbines](delivery-frontier/grid.md) and [hourly storage](delivery-frontier/hours.md). | [Replay](delivery-frontier/#replay) with `just verify-delivery-frontier` from Git, `just verify-delivery-frontier-data .local` with 98 saved files, `just verify-delivery-grid INPUT_DIR` with 38 originals and `just verify-proofs` with Lean. |
+| [Delivery and deadlines](delivery-frontier/) | [Earlier engineering](delivery-frontier/timing.md), [factory output](delivery-frontier/factory.md), [transformer bids](delivery-frontier/bids.md), [Chinese approvals](delivery-frontier/china.md), [TVA turbines](delivery-frontier/grid.md) and [hourly shortfalls](delivery-frontier/hours.md). | [Replay](delivery-frontier/#replay) with `just verify-delivery-frontier` from Git, `just verify-delivery-frontier-data .local` with 98 saved files, `just verify-delivery-grid INPUT_DIR` with 38 originals and `just verify-proofs` with Lean. |
+| [Design costs](productive-capacity/capital.md) | [Income and pricing](productive-capacity/income.md), [expansion](productive-capacity/expansion.md) and [validation costs](productive-capacity/validation.md). | `just verify-capital` with locked development packages and `just verify-proofs` with Lean. |
+| [Productive capacity](productive-capacity/) | [Copper delays and software review capacity](productive-capacity/production.md). Compare software costs across industries and [simulate linked queues](productive-capacity/worlds.md) with `just worlds` (Python and Lean, synthetic inputs). | `just collections sql --collection production-v1 < research/productive-capacity/cost.sql` with the BEA cache. |
+| [Data centers](data-centers/) | [GPU offers and rental prices](data-centers/gpu-market.md), [GPU deployments](data-centers/gpu-power.md), [turbine orders and existing plants](data-centers/power-gate.md) and [monthly loading](data-centers/ramp-output.md). | `just verify-gpu-market` from Git or `just verify-gpu-market-data .local` with [83 archived inputs](data-centers/#gpu-market-replay). |
+| [Equipment](data-centers/projects.md) | Trace [materials](data-centers/materials.md), [newly operating US capacity](data-centers/construction.md) and [fleet changes](data-centers/next-supply.md). | `just verify-equipment` from Git, `just verify-equipment-data .local` or `just verify-equipment-papers "$MARKDOWN_ROOT"` with the [equipment inputs](data-centers/#equipment-replay). `just verify-construction` from Git or `just verify-construction-data .local` with [27 sources](data-centers/#construction-replay). |
+| [2027 target](data-centers/targets.md) | Compare [turbines](data-centers/turbines.md), [plant output](data-centers/output.md), [hourly supply](data-centers/hourly.md) and [utility forecasts](data-centers/utilities.md). | `just verify-capacity-2027` or `just verify-datacenter-model` from Git. `just verify-capacity-2027-data .local` with [59 sources](data-centers/#2027-replay) or `just verify-data-centers .local` with the [original 49](data-centers/#replay). Optional `just verify-capacity-2027-papers "$MARKDOWN_ROOT"` and `just verify-datacenter-papers "$MARKDOWN_ROOT"` with the [arXiv snapshot](data-centers/sources.md). |
+| [Texas site peaks](data-centers/texas.md#what-the-measured-peaks-bound) | Compare a sum of site maxima with the conditional Lean bound. | `just verify-operators .local` with the nine [archived disclosures](data-centers/operator-files.json), then `just verify-proofs` with the pinned Lean environment. |
+
+### Government decisions
+
+[Replay commands](../releases/#government-decisions) · Input manifests for [the comparison](../releases/mandate-comparison-v1.json), [Project 2025](../releases/project-2025-v1.json) and [policy signals](../releases/policy-signals-v1.json)
+
+| Study | What to inspect | Replay |
+| --- | --- | --- |
 | [Project 2025 and Chinese plans](mandate-comparison/) | [The previous 25 indicators](mandate-comparison/#the-previous-plan) and [all 20 for 2021–25](mandate-comparison/#the-five-year-record), the separate annual review, [supply and demand](mandate-comparison/#a-capacity-target-and-a-demand-forecast), [energy and carbon accounting](mandate-comparison/#how-the-energy-result-changes) | [Replay](mandate-comparison/#replay) with `just verify-mandate-comparison` from Git, `just verify-mandate-comparison-data .local` with 60 archived files, and `just verify-proofs` with Lean. |
 | [Project 2025](project-2025/) | [39 checks across all 30 chapters](project-2025/audit.md), competing definitions of implementation and [sensitivity to recoding](project-2025/#how-many-classifications-would-change-the-result) | [Replay](project-2025/#replay) with `just verify-project-2025` from Git, `just verify-project-2025-data .local` with 53 archived inputs, and `just verify-proofs` with Lean. |
 | [Policy signals](policy-signals/) | [What was said and what was delivered](policy-signals/comparison.md) and [the assumptions behind cheap talk](policy-signals/game.md). | `just verify-policy-signals` with Git. `just verify-policy-signals-data .local` with [the private source editions](policy-signals/#replay). `just verify-policy-translations .local` with [saved batches](policy-signals/translation.md#replay-and-local-use). `just verify-proofs` with the pinned Lean environment. |
-| [Observability](observability/) | [Choose the next measurement](observability/graph.md) with `just verify-observation-graph` and [test meter error and price](observability/graph.md#how-accurate-must-the-meter-be) with `just verify-observation-costs`. Both use Git inputs. [The joint cutoff](observability/graph.md#when-price-and-error-change-together) also has a Lean proof via `just verify-proofs`. | `just verify-observability` with TRI, patents, Medicare, minerals and the regional night-light CSV. |
-| [Reference expansion](search-expansion/) | Can twenty citation slots recover papers missed by keywords? | [Replay](search-expansion/#replay) with private rankings and NIST judgments using `python research/search-expansion/score_expansion.py .local/expansion-study`. |
-| [Medical exports and imports](export-entry/) | Does related trade predict export entry? [Replay ten-slot lists](export-entry/leads.md#replay) with atlas-v1. Does [earlier trade](export-entry/consumer-results.md) identify better alternative partners? | `just replay atlas-v1 atlas-studies .local/collections` with the core and bilateral caches. Use `just verify-atlas-studies` for current code. [Other queries](export-entry/#replay) also use atlas-bilateral-v1 or medical-imports-v1. |
-| [Data centers](data-centers/) | Compare [GPU offers and rental prices](data-centers/gpu-market.md). Check [GPU deployments](data-centers/gpu-power.md), [turbine orders and existing plants](data-centers/power-gate.md) and [monthly loading](data-centers/ramp-output.md). Estimate [newly operating US capacity](data-centers/construction.md) and [fleet changes](data-centers/next-supply.md). Test the [2027 target](data-centers/targets.md) against [turbines](data-centers/turbines.md), [plant output](data-centers/output.md) and [utility forecasts](data-centers/utilities.md). Trace [GPUs](data-centers/projects.md), [materials](data-centers/materials.md) and [hourly supply](data-centers/hourly.md). | `just verify-gpu-market` from Git or `just verify-gpu-market-data .local` with [83 archived inputs](data-centers/#gpu-market-replay). `just verify-equipment` from Git, `just verify-equipment-data .local` or `just verify-equipment-papers "$MARKDOWN_ROOT"` with the [equipment inputs](data-centers/#equipment-replay). `just verify-construction` from Git or `just verify-construction-data .local` with [27 sources](data-centers/#construction-replay). `just verify-capacity-2027` or `just verify-datacenter-model` from Git. `just verify-capacity-2027-data .local` with [59 sources](data-centers/#2027-replay) or `just verify-data-centers .local` with the [original 49](data-centers/#replay). Optional `just verify-capacity-2027-papers "$MARKDOWN_ROOT"` and `just verify-datacenter-papers "$MARKDOWN_ROOT"` with the [arXiv snapshot](data-centers/sources.md). |
+
+### Factories and suppliers
+
+[Replay commands](../releases/#factories-and-suppliers) · [Assembly input manifest](../releases/assembly-v1.json)
+
+| Study | What to inspect | Replay |
+| --- | --- | --- |
+| [Domestic output](domestic-output/) | [Physical output and re-exports](domestic-output/physical.md) with `just verify-physical` or `just verify-physical-data .local` using [the six trade extracts and USGS cache](domestic-output/physical.md#replay). Compare trade reversals with [dated production evidence](domestic-output/producers.md). Test [declarations](domestic-output/epd-materials.md) with `just verify-epd-materials` from Git or `just verify-epd-materials-data` with ten PDFs. | `just verify-producers` uses Git, `just verify-producers-data` needs six documents. `uv run --locked python research/domestic-output/domestic_output.py .local/collections --check` with Atlas, minerals and the production archive. |
+| [Assembly and backup supply](domestic-output/assembly.md) | Check component origins, shipment mix and two lines competing for the same stock. | `just verify-assembly` with Git, `just verify-assembly-data .local` with [four private extracts](domestic-output/assembly.md#replay) and `just verify-proofs` with Lean. |
+| [Medical exports and imports](export-entry/) | Test [US and Chinese exports](export-entry/breadth.md) with `just verify-breadth .local/source-cache` and the verified Atlas v18 cache. Does related trade predict export entry? [Replay ten-slot lists](export-entry/leads.md#replay) with atlas-v1. Does [earlier trade](export-entry/consumer-results.md) identify better alternative partners? | `just replay atlas-v1 atlas-studies .local/collections` with the core and bilateral caches. Use `just verify-atlas-studies` for current code. [Other queries](export-entry/#replay) also use atlas-bilateral-v1 or medical-imports-v1. |
 | [Production graph](production-graph/) | Trace [historical ownership](production-graph/distribution.md) and [electronics purchases](production-graph/procurement.md), test [hidden inputs](production-graph/inputs.md) and model [robot materials](production-graph/robotics.md). [Brand search](production-graph/brands.md#replay) uses `just verify-brand-rules` with Git inputs or `just verify-brand-mentions .local` and `just verify-description-coverage .local` with two August ZIPs. [Board and parts checks](production-graph/components.md#replay) use `just verify-robot-parts .local` with seven manufacturer and market files plus one paper shard. | [Service life](production-graph/roomba-lifetimes.md) with `just verify-robot-lifetimes` from Git or `just verify-robot-lifetimes-data` with ten PDFs and the Open Repair CSV. [Magnet use](production-graph/magnet-hours.md) with `just verify-robot-magnets` from Git and `just verify-robot-magnets-data` with six private PDFs. `just verify-robot-scenarios` with Git inputs or `just verify-production-graph .local` with the [private collection cache and industry files](production-graph/#replay). |
 | [Material dependencies](material-paths/) | [Five-year patent screen](material-paths/history.md) with the 245 earlier shards and patents-v1. [Company capabilities](material-paths/capabilities.md) with `just verify-capabilities` and patents-v1. Trace possible paths from helium and rare earths to vehicles. | Check [USLCI coverage](material-paths/recipes.md#inventory-coverage) with uslci-v1, replay [a pipe recipe](material-paths/recipes.md) with two USLCI records, [check USGS codes](material-paths/enduses.md) with enduses-v1 and production-v1, [check production models](material-paths/production.md#replay) or [replay four queries](material-paths/#replay) using minerals, SEC, GLEIF and trademarks. |
 | [Procurement locality](procurement-locality/) | [FY2026 transfer test](procurement-locality/holdout.md). Compare locations with a matched shuffle and test [transfer to new recipients](procurement-locality/transfer.md). Run `just verify-transfer` with Lean and the locked environment. | `python research/procurement-locality/locality.py` uses synthetic cases. The [full replay](procurement-locality/#replay) needs a Defense archive and Census points. |
-| [Growth feasibility](growth-feasibility/) | [Held-out aneurysm forecasts](growth-feasibility/aneurysm.md). Compare two noisy measurements under different population assumptions. | `python research/growth-feasibility/two_scan.py` uses synthetic data only. |
-| [Productive capacity](productive-capacity/) | [Copper delays and software review capacity](productive-capacity/production.md). Compare software costs across industries and [simulate linked queues](productive-capacity/worlds.md) with `just worlds` (Python and Lean, synthetic inputs). | `just collections sql --collection production-v1 < research/productive-capacity/cost.sql` with the BEA cache. |
-| [Domestic output](domestic-output/) | [Physical output and re-exports](domestic-output/physical.md) with `just verify-physical` or `just verify-physical-data .local` using [the six trade extracts and USGS cache](domestic-output/physical.md#replay). Compare trade reversals with [dated production evidence](domestic-output/producers.md). Test [declarations](domestic-output/epd-materials.md) with `just verify-epd-materials` from Git or `just verify-epd-materials-data` with ten PDFs. | `just verify-producers` uses Git, `just verify-producers-data` needs six documents. `uv run --locked python research/domestic-output/domestic_output.py .local/collections --check` with Atlas, minerals and the production archive. |
 | [Company evidence](company-evidence/) | [Air releases](company-evidence/air.md) with `just verify-air` and the private TRI 2024 file. [Registry links](company-evidence/registries.md) and [shared errors](company-evidence/votes.md) with `just verify-registries` using the private registry and collection caches. [Address roles](company-evidence/places.md) with the original procurement, GLEIF and trademark archives. [Remove reported suppliers](company-evidence/network.md) with `just verify-company-network` using three databases and the subaward ZIP. Check [shared correspondence](company-evidence/correspondence.md) and compare trademark applicants, legal entities and reported Defense country fields. | Follow the [offline checks](company-evidence/#replay) with four collections. |
-| [Grant follow-up](grant-traces/) | [Trace one paper](grant-traces/#follow-one-paper), [test 100 reviews](grant-traces/transfer.md) and [compare ledgers](grant-traces/differences.md). | `just verify-funding "$FUNDING"` with [local funding tables](../data/funding/) and two PMID-year extracts. |
+
+### Evidence and decisions
+
+[Pinned versions and inputs](../releases/#evidence-and-decisions)
+
+| Study | What to inspect | Replay |
+| --- | --- | --- |
+| [Observability](observability/) | [Choose the next measurement](observability/graph.md) with `just verify-observation-graph` and [test meter error and price](observability/graph.md#how-accurate-must-the-meter-be) with `just verify-observation-costs`. Both use Git inputs. [The joint cutoff](observability/graph.md#when-price-and-error-change-together) also has a Lean proof via `just verify-proofs`. | `just verify-observability` with TRI, patents, Medicare, minerals and the regional night-light CSV. |
+| [Reference expansion](search-expansion/) | Can twenty citation slots recover papers missed by keywords? | [Replay](search-expansion/#replay) with private rankings and NIST judgments using `python research/search-expansion/score_expansion.py .local/expansion-study`. |
+| [Growth feasibility](growth-feasibility/) | [Held-out aneurysm forecasts](growth-feasibility/aneurysm.md). Compare two noisy measurements under different population assumptions. | `python research/growth-feasibility/two_scan.py` uses synthetic data only. |
 | [Second reads](second-read/) | [Sequential review](second-read/stream.md), [when to stop](second-read/allocation.md#replay), [a two-stage queue](second-read/decisions.md), [readers vs sessions](second-read/units.md), [unaided repeat controls](second-read/registry.md) and [equal-time peer votes](second-read/peer-vote.md). | `just verify-reads` and `just verify-peer-vote-data` with [Collab-CXR](second-read/#replay). `just verify-peer-vote` needs Git only. `python3 research/second-read/capacity.py` and `just verify-repeat-control` with Git alone. `just verify-repeat-control-data` needs the registry snapshot. |
 | [Early warning](early-warning/) | [Compare the paper and registry searches](early-warning/policy.md) and inspect the [cohort counts](early-warning/cohorts.md). | `just verify-trials` for the registry. `just verify-policy` uses both registry snapshots and private paper extracts. `just logic` for proofs. |
 | [A language for research agents](agent-language/) | [Replay 12,386 table claims](agent-language/tables.md#replay) with TabFact and `python research/agent-language/table_scores.py`. [Check 6,123 more](agent-language/lookup.md#replay) with the same archive. Test [480 controlled statements](agent-language/cohort-results.md) and audit links between papers. | `just verify-cohorts` for saved baseline tables and decisions. `just verify-agents` with the recorded searches and two Crossref snapshots. |
 | [Evidence frontier](evidence-frontier/) | Compare search policies, trial relationships, Bayesian borrowing and forecasts using four sources. | `just verify-evidence` with the [saved extracts](evidence-frontier/#build-the-full-study). |
 | [Statistical checks](statistical-checks/) | Inspect estimates, intervals and p-values. [Trace nine large percentage gaps](statistical-checks/percentages.md) back to the articles. | `just verify-numbers` with Git alone. `just verify-warehouse "$PUBMED_ROOT"` with the native databases. |
 | [Cholangiocarcinoma](cholangiocarcinoma/) | [Check follow-up](cholangiocarcinoma/lag.md#replay) using `python research/cholangiocarcinoma/lag.py` with Git alone. Compare search definitions and [trace one shared estimate](cholangiocarcinoma/shared-data.md) through five reports. | `python3 research/cholangiocarcinoma/cell_check.py` with Git alone. The warehouse command above also checks this study's SQL. |
+
+### Warehouses and funding
+
+[Pinned versions and inputs](../releases/#warehouses-and-funding)
+
+| Study | What to inspect | Replay |
+| --- | --- | --- |
+| [Grant follow-up](grant-traces/) | [Trace one paper](grant-traces/#follow-one-paper), [test 100 reviews](grant-traces/transfer.md) and [compare ledgers](grant-traces/differences.md). | `just verify-funding "$FUNDING"` with [local funding tables](../data/funding/) and two PMID-year extracts. |
 
 ## Experiments that need no downloads
 
@@ -92,6 +111,8 @@ The [Project 2025 release](../releases/project-2025-v1.json) uses `just replay p
 | [Shared vehicle](early-warning/spillover.md) in Early warning | Check when saving one long delivery can delay three others. | `python3 research/early-warning/spillover.py` |
 
 ## Reuse and extend
+
+Run `just replay knowledge-v1 knowledge` from Git with the locked development packages cached to reproduce the [evidence review](../frontier/knowledge.md#correct-a-source-or-retire-an-assumption). Run `just knowledge changes @knowledge-v1 --kind paper --explain` for changes since that review.
 
 Run `just replay lab-v1` for the first [frozen release](../releases/). Use `just replay lab-v1 reads` to check a single saved study or `just replay lab-v1 saved` for all nine. The commands below use the current checkout.
 

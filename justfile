@@ -64,6 +64,10 @@ replay version check="public" external="":
 releases:
     @python3 research/release.py list
 
+# Verify the private copies named by all releases in a single SHA-256 directory.
+verify-archive store=".local/releases/sha256":
+    @python3 research/release.py verify-archive {{quote(store)}}
+
 # With the local paper library installed, verify graph IDs and recorded citation directions.
 verify-citations:
     uv run --locked python frontier/check_papers.py

@@ -111,3 +111,53 @@ def test_catalog_is_well_formed():
     for path in files:
         assert path == release.path_for(release.ROOT, path.stem)
         release.validate(json.loads(path.read_bytes()))
+
+
+def test_archive_checks_one_store_and_reports_every_affected_release(tmp_path, capsys):
+    store = tmp_path / "restored inputs"
+    store.mkdir()
+    (tmp_path / "releases").mkdir()
+    saved = tmp_path / ".local/study"
+    saved.mkdir(parents=True)
+    files = {}
+    for name in ("a", "b", "c"):
+        (saved / name).write_text(name)
+        files[f"study/{name}"] = release.sha256(saved / name)
+    for version in ("demo-v1", "demo-v2"):
+        lock = {
+            "format": 1,
+            "commit": "0" * 40,
+            "checks": {"study": ["study"], "warehouse": "external"},
+            "files": files,
+        }
+        release.path_for(tmp_path, version).write_text(json.dumps(lock))
+
+    # The working inputs are intact. None should rescue a damaged independent copy.
+    (store / files["study/a"]).write_text("changed")
+    (store / files["study/b"]).symlink_to(saved / "b")
+    with pytest.raises(ValueError, match="3 missing or damaged"):
+        release.verify_archive(tmp_path, store)
+    out = capsys.readouterr().out
+    assert "Wrong digest" in out
+    for name, digest in files.items():
+        assert out.count(digest) == 1
+        assert f"demo-v1/{name}" in out and f"demo-v2/{name}" in out
+    assert not (store / files["study/c"]).exists()
+    assert (store / files["study/a"]).read_text() == "changed"
+    (store / files["study/b"]).unlink()
+    for name, digest in files.items():
+        (store / digest).write_bytes((tmp_path / ".local" / name).read_bytes())
+    release.verify_archive(tmp_path, store)
+    out = capsys.readouterr().out
+    assert "3/3 distinct inputs verified across 2 releases" in out
+    assert "2 external checks" in out
+
+
+def test_archive_requires_saved_inputs(tmp_path):
+    (tmp_path / "releases").mkdir()
+    with pytest.raises(ValueError, match="No named releases"):
+        release.verify_archive(tmp_path, tmp_path)
+    lock = {"format": 1, "commit": "0" * 40, "checks": {"one": []}, "files": {}}
+    release.path_for(tmp_path, "demo-v1").write_text(json.dumps(lock))
+    with pytest.raises(ValueError, match="No saved inputs"):
+        release.verify_archive(tmp_path, tmp_path)

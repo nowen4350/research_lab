@@ -6,7 +6,7 @@ The [industrial research plan](industrial.md) connects physical output, substitu
 
 The [knowledge graph](knowledge.md) connects research papers, implementations, assumptions, versioned evidence and Lean declarations. Start with [the reading copy](knowledge-index.md) or run `just knowledge why q:worlds.design`. This uses the repository alone and never opens a private notebook.
 
-The notebook records the next observation worth getting, how to check it and which decisions depend on it. SQLite holds the questions and notes. DuckDB reads the literature only when asked. No model, service or cloud account is required to work on the questions.
+Git holds the reviewed questions, findings and links. Each checkout can import those records into its own SQLite notebook. Private notes, claims on work and local questions stay in that notebook. DuckDB reads the literature only when asked.
 
 ## Start a session
 
@@ -163,7 +163,36 @@ To search inside the papers themselves, use the [offline Markdown search](../dat
 
 ## Keep personal work separate
 
-The [schema](schema.sql) uses a local write-ahead log. Keep the database and its journal files on the same local filesystem. Use SQLite's backup facility for an active notebook. The files are ignored by Git and contain plain text. Do not enter secrets or identifiable clinical information.
+Each worktree can have a different `.local/questions.sqlite3`. Rebuilding from Git restores reviewed entries. It cannot restore local history or merge another investigator’s notes. Give each notebook a separate backup location. The [schema](schema.sql) uses a local write-ahead log. Keep the live database and its journal files on the same local filesystem. Keep secrets and identifiable clinical information out of the notebook.
+
+Use [SQLite’s online backup](https://sqlite.org/backup.html) while the notebook is in use. From the repository root, this example takes a private snapshot, checks a restored copy and leaves the live database in place.
+
+```sh
+python3 - <<'PY'
+import gzip, sqlite3, tempfile
+from contextlib import closing
+from pathlib import Path
+
+folder = Path(tempfile.mkdtemp(dir=".local", prefix="notebook-"))
+archive = folder / "questions.sqlite3.gz"
+with tempfile.TemporaryDirectory(dir=folder) as work:
+    db = Path(work) / "copy.sqlite3"
+    with closing(sqlite3.connect("file:.local/questions.sqlite3?mode=ro", uri=True)) as live:
+        with closing(sqlite3.connect(db)) as copy:
+            live.backup(copy)
+    archive.write_bytes(gzip.compress(db.read_bytes()))
+    restored = Path(work) / "restored.sqlite3"
+    restored.write_bytes(gzip.decompress(archive.read_bytes()))
+    with closing(sqlite3.connect(restored)) as check:
+        assert check.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+        assert check.execute("PRAGMA foreign_key_check").fetchall() == []
+print(archive)
+PY
+```
+
+The archive contains private text. Compression provides no encryption. Keep a protected copy on separate storage. The [release archive check](../releases/#check-a-restored-archive) covers saved study inputs only.
+
+### Publish a reviewed finding
 
 For a new public question, add a fresh ID to `agenda.json`, then run `python3 frontier/render.py > frontier/questions.md` and the tests. The page generator reads the public JSON in a disposable database. It never opens the local notebook. If an existing definition changes, `init` stops before importing anything. Review that difference in a new notebook or give the new question its own ID instead of overwriting an investigation.
 
