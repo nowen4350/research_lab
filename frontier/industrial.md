@@ -4,6 +4,8 @@
 
 The [assembly study](../research/domestic-output/assembly.md) found two ways to get the direction wrong. Different versions of the same car have different major component origins. Aggregate aluminum shipments rose while rolled shipments fell. For China and the US, compare the same operation at the same stage. Keep domestic manufacture, foreign sourcing, ownership of income and ability to replace a supplier as separate questions.
 
+A [dated correction across six recalls](../research/constraint-tests/pumps.md) connects two brands to a shared assembly operation without establishing which replacement lots can serve both. The [cross-border software case](../research/constraint-tests/ownership.md) follows a license into equity, and the [launch comparison](../research/constraint-tests/launch.md) tests the physical denominator. For the next matched order, keep the licensing, production and acceptance records separate until their dates and units agree.
+
 ## Which evidence to buy first
 
 1. **Verify the denominator.** Start with the [two Santa Fe versions](questions.md#capacity-variants). Use [the common cluster in recall 26V047](../research/domestic-output/assembly.md#a-common-component-behind-different-powertrains) as a starting point. Obtain dated plant build totals and a distinct count by engine and transmission. If 80 of 100 hypothetical builds match, of which 30 have a specified origin, the answer is between 30 and 50. Assign every unknown against the proposed ranking. If it reverses, target the unresolved high-volume variants.

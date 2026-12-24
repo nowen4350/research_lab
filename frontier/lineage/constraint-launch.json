@@ -1,0 +1,255 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:ramp-us",
+      "title": "Nine Model 3 quarterly world production counts cover the Fremont launch and a full year of start-date shifts.",
+      "status": "observed",
+      "test": "Check overlap in Q3 2018, factory status before Q4 2019, and all four one-quarter shifts."
+    },
+    {
+      "id": "evidence:ramp-cn",
+      "title": "The regulator distinguishes imported and domestic Model 3s by production date. Shanghai industrial bulletins give broader annual counts.",
+      "status": "observed",
+      "test": "Verify the Chinese terms, date range, domestic-only denominator, city coverage and whether trial builds count."
+    },
+    {
+      "id": "assumption:ramp-match",
+      "title": "The domestic recall covers distinct Shanghai builds. City coverage contains the relevant output. Later US production is attributed to Fremont subject to an explicit error budget.",
+      "status": "hypothesis",
+      "test": "Reconcile assembly codes with plant totals, trial production, exclusions and the statistical reporting population."
+    },
+    {
+      "id": "assumption:ramp-calendar",
+      "title": "Releasing a design pulls the ramp forward only as far as qualification permits, with slots and kit arrivals indexed to that start.",
+      "status": "scenario",
+      "test": "Measure fixed-date deliveries and lapsed reservations. A supplier calendar that does not move with release invalidates this shift."
+    },
+    {
+      "id": "model:ramp-limit",
+      "title": "For a fixed release and line, timely equipped units and affordable units bound positive output.",
+      "status": "scenario",
+      "test": "Verify physical compatibility, unit costs and slots at that release. Measure later assembly and idle project costs separately."
+    },
+    {
+      "id": "model:ramp-choice",
+      "title": "Timely equipped units and affordable units jointly bound a fixed line. A buyer may instead choose among lines.",
+      "status": "scenario",
+      "test": "Test the deadline and budget separately, allow noninterchangeable parts, and check whether different lines win under the two changes."
+    },
+    {
+      "id": "claim:ramp-window",
+      "title": "At launch 144,208 exceeds 94,268. Shifting the US start one quarter removes that strict ordering and four quarters reverses the conditional bound.",
+      "status": "conditional",
+      "test": "Break the earlier comparison with 49,940 units of error or the later one with 8,176. Audit complete production rather than domestic sales."
+    },
+    {
+      "id": "claim:ramp-response",
+      "title": "Earlier approval and a lower fee complement one another on a fixed line. A change of selected line can reverse the interaction.",
+      "status": "conditional",
+      "test": "Hold baseline deliveries fixed, vary unobserved slots and compare all four scenarios before assigning either country a gain."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/constraint-tests/launch.md",
+      "relation": "reports",
+      "targets": [
+        "claim:ramp-window",
+        "claim:ramp-response"
+      ],
+      "locator": "research/constraint-tests/launch.md",
+      "reason": "Distinguish evidence on ramp levels from what the model can identify about a change in costs."
+    },
+    {
+      "source": "evidence:ramp-us",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/launch-files.json#/documents/us-17k",
+        "research/constraint-tests/launch-files.json#/documents/us-17q3",
+        "research/constraint-tests/launch-files.json#/documents/us-17q4",
+        "research/constraint-tests/launch-files.json#/documents/us-18q1",
+        "research/constraint-tests/launch-files.json#/documents/us-18q2",
+        "research/constraint-tests/launch-files.json#/documents/us-18q3",
+        "research/constraint-tests/launch-files.json#/documents/us-19q3",
+        "research/constraint-tests/launch.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/launch.md#construct-bounds-from-different-records",
+      "reason": "Read worldwide builds, date the launch and reject contradictory overlap quarters."
+    },
+    {
+      "source": "evidence:ramp-cn",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/launch-files.json#/documents/sh-19k",
+        "research/constraint-tests/launch-files.json#/documents/us-19q3",
+        "research/constraint-tests/launch-files.json#/documents/recall",
+        "research/constraint-tests/launch-files.json#/documents/sh-2019",
+        "research/constraint-tests/launch-files.json#/documents/sh-2020",
+        "research/constraint-tests/launch-files.json#/documents/sh-check",
+        "research/constraint-tests/launch.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/launch.md#construct-bounds-from-different-records",
+      "reason": "The recall is a potential subset. The broad manufacturing population supplies the conditional ceiling."
+    },
+    {
+      "source": "claim:ramp-window",
+      "relation": "uses",
+      "targets": [
+        "evidence:ramp-us",
+        "evidence:ramp-cn",
+        "research/constraint-tests/launch.json",
+        "research/constraint-tests/test_launch.py",
+        "field:research/constraint-tests/launch.json#/five_quarter_totals/0",
+        "field:research/constraint-tests/launch.json#/shanghai/recall/domestic"
+      ],
+      "locator": "research/constraint-tests/launch.md#change-just-the-comparison-date",
+      "reason": "Compare overlapping quarters with a nested population and record the first loss of strict ordering."
+    },
+    {
+      "source": "claim:ramp-window",
+      "relation": "assumes",
+      "targets": [
+        "assumption:ramp-match"
+      ],
+      "locator": "research/constraint-tests/launch.md#change-just-the-comparison-date",
+      "reason": "The country labels require an assignment of observed counts to factories."
+    },
+    {
+      "source": "claim:ramp-window",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.FactoryRamp.ordering",
+        "lean:Studies.FactoryRamp.ties"
+      ],
+      "locator": "research/constraint-tests/launch.md#change-just-the-comparison-date",
+      "reason": "With the count bounds as hypotheses the ordering has explicit error thresholds."
+    },
+    {
+      "source": "model:ramp-limit",
+      "relation": "uses",
+      "targets": [
+        "claim:design-fee"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "Use the dated acceptance and common-unit billing rules at one fixed release."
+    },
+    {
+      "source": "model:ramp-limit",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Launch.schedule_iff"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "The exact minimum characterizes feasible output at a single design and fee."
+    },
+    {
+      "source": "model:ramp-choice",
+      "relation": "uses",
+      "targets": [
+        "model:ramp-limit",
+        "research/constraint-tests/test_launch.py"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "Compare release dates and project choices holding the per-line accounting rule fixed."
+    },
+    {
+      "source": "research/constraint-tests/launch.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/expansion.md"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "Existing investment examples motivate a project menu. No assumptions about their added slots enter the fixed-line test."
+    },
+    {
+      "source": "model:ramp-choice",
+      "relation": "assumes",
+      "targets": [
+        "assumption:ramp-calendar"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "Timely supply changes under a translated ramp. Fixed shipping calendars require a different model."
+    },
+    {
+      "source": "model:ramp-choice",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Launch.blocked",
+        "lean:ResearchLab.Launch.common_winner"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "A qualification bottleneck can prevent any gain. A common winner in the single changes preserves complementarity."
+    },
+    {
+      "source": "claim:ramp-response",
+      "relation": "uses",
+      "targets": [
+        "model:ramp-choice"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "Accounting for skipped ranks and the chosen project establishes the scope of the gain."
+    },
+    {
+      "source": "claim:ramp-response",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Launch.response_iff",
+        "lean:ResearchLab.Launch.overlap"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "The range of effects at fixed baseline cannot be narrowed from that observation alone."
+    },
+    {
+      "source": "claim:ramp-response",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.FactoryRamp.complementary",
+        "lean:Studies.FactoryRamp.switch"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "Explicit two-period lines realize both signs of the interaction."
+    },
+    {
+      "source": "research/constraint-tests/launch.md",
+      "relation": "context",
+      "targets": [
+        "research/constraint-tests/launch-files.json#/documents/sh-launch",
+        "research/constraint-tests/launch-files.json#/documents/sh-20q3",
+        "pmid:39285190",
+        "research/delivery-frontier/timing.md"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "Reported production rates, labor evidence and fixed shipping windows caution against transferring this scenario to a factory."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "uses",
+      "targets": [
+        "claim:ramp-window",
+        "claim:ramp-response"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "The launch comparison constrains observed output while the model identifies missing response data."
+    },
+    {
+      "source": "q:worlds.slack",
+      "relation": "uses",
+      "targets": [
+        "claim:ramp-response"
+      ],
+      "locator": "research/constraint-tests/launch.md#when-does-cheaper-software-help",
+      "reason": "Recover unused slots and approval timing as independent measurements before using baseline production."
+    },
+    {
+      "source": "research/constraint-tests/launch.md",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/launch-files.json"
+      ],
+      "locator": "research/constraint-tests/launch.md",
+      "reason": "The full input register is needed for reproducing the paper. Claim links select the specific records that underlie each result."
+    }
+  ]
+}

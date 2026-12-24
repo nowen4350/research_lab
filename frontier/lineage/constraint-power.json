@@ -1,0 +1,172 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:queue-service",
+      "title": "Each hour one GWh of divisible work arrives. Consume at a fixed rate per unit, serve oldest first and allow an instantaneous lossless store.",
+      "status": "scenario",
+      "test": "Measure idle draw, utilization, head-of-line blocking and charge rates. Check whether the deadlines mean a bound on every job."
+    },
+    {
+      "id": "model:queue-cycle",
+      "title": "A repeating queue and battery track pending work and pending work plus empty space. Two warm-ups suffice for the cycle test.",
+      "status": "scenario",
+      "test": "Compare the recursion against finite exhaustive schedules, including growing debt with small observed queues."
+    },
+    {
+      "id": "claim:queue-rate",
+      "title": "With the original 1,397 MW ceiling and no store, 1,133,893 kW is the first integer processing rate with nonnegative annual balance.",
+      "status": "conditional",
+      "test": "Clip before summing, subtract one kW and independently check the backlog at the threshold."
+    },
+    {
+      "id": "claim:queue-week",
+      "title": "With a week of waiting, 1 GW still requires 193.06701 GWh while 1.25 GW needs 25.06701 GWh under the individual envelope.",
+      "status": "conditional",
+      "test": "Test each vertex and each supporting inequality in both envelopes. Repeat with site availability, fuel and cooling."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/constraint-tests/power.md",
+      "relation": "reports",
+      "targets": [
+        "claim:queue-rate",
+        "claim:queue-week"
+      ],
+      "locator": "research/constraint-tests/power.md",
+      "reason": "Only an operationally feasible schedule can exchange extra processing for storage."
+    },
+    {
+      "source": "model:queue-cycle",
+      "relation": "assumes",
+      "targets": [
+        "assumption:queue-service"
+      ],
+      "locator": "research/constraint-tests/power.md#why-the-bounds-hold",
+      "reason": "Terminal energy and available work are measured in the same units. Divisibility is essential for interpolation."
+    },
+    {
+      "source": "model:queue-cycle",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/job_queue.py",
+        "research/constraint-tests/test_job_queue.py",
+        "claim:delivery-storage-test"
+      ],
+      "locator": "research/constraint-tests/power.md#why-the-bounds-hold",
+      "reason": "The new recurrence generalizes the conditional storage test. Exhaustive small schedules check its implementation."
+    },
+    {
+      "source": "model:queue-cycle",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.JobQueue.balance",
+        "lean:ResearchLab.JobQueue.cycle_iff",
+        "lean:ResearchLab.JobQueue.flat_iff",
+        "lean:ResearchLab.JobQueue.more",
+        "lean:ResearchLab.JobQueue.mix",
+        "lean:ResearchLab.JobQueue.window_bound",
+        "lean:ResearchLab.JobQueue.loop_bound"
+      ],
+      "locator": "research/constraint-tests/power.md#why-the-bounds-hold",
+      "reason": "Balance, feasible closure, interpolation and necessary window and loop sums justify the solver."
+    },
+    {
+      "source": "model:queue-cycle",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Shiftable.queue_iff",
+        "lean:ResearchLab.Shiftable.capped_iff"
+      ],
+      "locator": "research/constraint-tests/power.md#why-the-bounds-hold",
+      "reason": "Uniform-arrival special cases separately test nonbinding processing and an empty battery."
+    },
+    {
+      "source": "model:queue-cycle",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.WorkPower.pulse_iff",
+        "lean:Studies.WorkPower.delay_iff"
+      ],
+      "locator": "research/constraint-tests/power.md#why-the-bounds-hold",
+      "reason": "The four-hour construction separates charge and backlog. At uniform arrivals a deadline is a bound on cumulative service."
+    },
+    {
+      "source": "research/constraint-tests/power.md",
+      "relation": "context",
+      "targets": [
+        "arxiv:2404.19387"
+      ],
+      "locator": "research/constraint-tests/power.md#why-the-bounds-hold",
+      "reason": "Online purchasing motivates a comparison to batteries. No fitted parameter transfers."
+    },
+    {
+      "source": "claim:queue-rate",
+      "relation": "uses",
+      "targets": [
+        "model:queue-cycle",
+        "evidence:delivery-hours-readings",
+        "research/constraint-tests/queue_power.py",
+        "research/constraint-tests/queue-results.json",
+        "field:research/constraint-tests/queue-results.json#/limits/individual/threshold/rate_kw"
+      ],
+      "locator": "research/constraint-tests/power.md#spend-flexibility-once",
+      "reason": "The physical trace and integer replay give the first balancing processor cap and still require waiting."
+    },
+    {
+      "source": "claim:queue-rate",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-hours-limits",
+        "assumption:delivery-hours-repeat"
+      ],
+      "locator": "research/constraint-tests/power.md#spend-flexibility-once",
+      "reason": "The earlier ceiling is optimistic and the hourly series is treated as repeating."
+    },
+    {
+      "source": "claim:queue-rate",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.WorkPower.winter_floor"
+      ],
+      "locator": "research/constraint-tests/power.md#spend-flexibility-once",
+      "reason": "The winter interval sum is checked numerically for this trace. One day of work can cover only 24 GWh."
+    },
+    {
+      "source": "claim:queue-week",
+      "relation": "uses",
+      "targets": [
+        "model:queue-cycle",
+        "claim:delivery-hours-store",
+        "evidence:delivery-hours-readings",
+        "research/constraint-tests/queue_curve.py",
+        "research/constraint-tests/queue_bounds.py",
+        "research/constraint-tests/queue_power.py",
+        "research/constraint-tests/queue-results.json",
+        "research/constraint-tests/week.json"
+      ],
+      "locator": "research/constraint-tests/power.md#how-much-is-another-megawatt-worth",
+      "reason": "The previous zero-wait result is the baseline. The segment endpoints and lower bounds are checked against the hourly input."
+    },
+    {
+      "source": "claim:queue-week",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-hours-limits",
+        "assumption:delivery-hours-repeat"
+      ],
+      "locator": "research/constraint-tests/power.md#how-much-is-another-megawatt-worth",
+      "reason": "Changing the assumed envelope or allowing a one-time battery draw changes the estimates."
+    },
+    {
+      "source": "q:capacity.delivery",
+      "relation": "uses",
+      "targets": [
+        "claim:queue-rate",
+        "claim:queue-week"
+      ],
+      "locator": "research/constraint-tests/power.md#what-was-checked",
+      "reason": "These are conditional scheduling limits. They leave commissioning forecasts and reserved delivered energy open."
+    }
+  ]
+}

@@ -425,6 +425,22 @@ verify-policy-signals-data root=".local":
 verify-policy-translations root=".local":
     uv run --locked --offline python research/policy-signals/translation_check.py {{quote(root)}}
 
+# Read the published summaries and exercise the small counterexamples.
+verify-constraint-tests:
+    @for name in queue_power queue_curve daily_score daily_diagnostics launch pumps renewals policy ownership; do uv run --locked --offline python "research/constraint-tests/$name.py" || exit 1; done
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/constraint-tests
+
+# Recompute using the 78 new inputs and five files shared with the hourly study.
+verify-constraint-tests-data root=".local":
+    @for name in queue_power queue_curve; do uv run --locked --offline python "research/constraint-tests/$name.py" --check {{quote(root)}}/delivery-frontier/v1 || exit 1; done
+    @for name in daily_score daily_diagnostics; do uv run --locked --offline python "research/constraint-tests/$name.py" --check {{quote(root)}}/constraint-tests/v1/composition || exit 1; done
+    @for name in launch pumps renewals policy ownership; do uv run --locked --offline --with cryptography==51.0.1 python "research/constraint-tests/$name.py" --check {{quote(root)}}/constraint-tests/v1 || exit 1; done
+
+# External archives are supplied explicitly. The daily experiment needs the full job archive.
+verify-constraint-originals root=".local":
+    uv run --locked --offline python research/constraint-tests/daily_score.py --originals {{quote(root)}}/constraint-tests/originals/v1 {{quote(root)}}/delivery-frontier/originals/v1
+    uv run --locked --offline python research/delivery-frontier/dd_hours.py --verify-sources {{quote(root)}}/delivery-frontier/originals/v1
+
 # Delivery, acceptance and system load. Every public calculation runs without downloads.
 verify-delivery-frontier:
     @for chapter in timing bids factory china grid hours; do uv run --locked --offline python "research/delivery-frontier/dd_${chapter}.py" || exit 1; done

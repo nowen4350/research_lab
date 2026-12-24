@@ -1,0 +1,307 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:pump-amendments",
+      "title": "Six supplier totals and dated vehicle campaigns refer to overlapping equipment and revisions.",
+      "status": "observed",
+      "test": "Validate the populations, submission dates, Honda overlap letter and Subaru amendment. Limit every comparison to campaigns included by the supplier."
+    },
+    {
+      "id": "evidence:pump-quarter",
+      "title": "Six quarterly series supply cumulative reported remedies and report numbers.",
+      "status": "observed",
+      "test": "Reconcile all six campaign denominators. Check the first report and 2022 Q3 against revisions before interpreting speed."
+    },
+    {
+      "id": "assumption:pump-count",
+      "title": "Within each filing scope, use the last located dated version of each vehicle report. The result counts entries.",
+      "status": "hypothesis",
+      "test": "Check for other amendments and serial overlap. A correction can change the reporting sum without altering any physical unit."
+    },
+    {
+      "id": "claim:pump-delta",
+      "title": "The Honda removal accounts for 3,572 entries. The supplier series briefly falls 7,370 below the updated sum during the Subaru change.",
+      "status": "conditional",
+      "test": "Rebuild each date using only available campaign versions. Compare the date of receipt if it becomes known."
+    },
+    {
+      "id": "claim:pump-route",
+      "title": "Reports trace 31,536 entries to a Mexican assembler across two brands.",
+      "status": "observed",
+      "test": "Reconcile individual builds, manufacturers and component origin fields with actual plant receipts."
+    },
+    {
+      "id": "claim:pump-rights",
+      "title": "The later Aisan transfer and a fuel-pump patent assignment are distinct corporate and intellectual-property events.",
+      "status": "observed",
+      "test": "Check effective and recording dates against the original assignment instrument, and establish whether any affected part used this patent."
+    },
+    {
+      "id": "claim:pump-labels",
+      "title": "The purchaser and campaign lists overlap only partly. The five structured forms share no exact part label.",
+      "status": "observed",
+      "test": "Resolve legal entities and match actual component revisions, including alternate numbering systems."
+    },
+    {
+      "id": "claim:pump-remedy",
+      "title": "Reported remedies covered 2,039,106 of 2,480,229 entries by 2022 Q3. The Honda and Mazda ordering changes with the clock.",
+      "status": "observed",
+      "test": "Check whether eligibility, inspections and time at risk explain any ranking before inferring throughput."
+    },
+    {
+      "id": "assumption:part-routing",
+      "title": "Compatible individual units can be reassigned after losses. Each job needs one unit by a common deadline.",
+      "status": "scenario",
+      "test": "Obtain signed qualifications and reservations. Test a revealed substitution under actual shared tooling and transit limits."
+    },
+    {
+      "id": "model:part-routing",
+      "title": "For a known group loss, every nonempty set of jobs must have its own size plus k distinct remaining compatible units to survive k further losses.",
+      "status": "scenario",
+      "test": "Check all subsets and allocations in the tiny examples. Challenge simultaneous admissibility of the verified and possible graphs."
+    },
+    {
+      "id": "claim:pump-resilience",
+      "title": "Equal option counts for two jobs can conceal a common point of failure. Even a single-loss guarantee can fail under a group loss.",
+      "status": "conditional",
+      "test": "Distinguish a verified compatible lot from a group of similar purchasing or patent records."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/constraint-tests/pumps.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pump-delta",
+        "claim:pump-route",
+        "claim:pump-labels",
+        "claim:pump-rights",
+        "claim:pump-remedy",
+        "claim:pump-resilience"
+      ],
+      "locator": "research/constraint-tests/pumps.md",
+      "reason": "Amendments, role attribution, observed remedies and the conditional resilience test answer different questions."
+    },
+    {
+      "source": "evidence:pump-amendments",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/pumps-files.json#/documents/denso-mid",
+        "research/constraint-tests/pumps-files.json#/documents/denso-first-honda",
+        "research/constraint-tests/pumps-files.json#/documents/denso-aug",
+        "research/constraint-tests/pumps-files.json#/documents/denso-yaris",
+        "research/constraint-tests/pumps-files.json#/documents/denso-rev",
+        "research/constraint-tests/pumps-files.json#/documents/denso-final",
+        "research/constraint-tests/pumps-files.json#/documents/toy-old",
+        "research/constraint-tests/pumps-files.json#/documents/toy-amend",
+        "research/constraint-tests/pumps-files.json#/documents/honda-orig",
+        "research/constraint-tests/pumps-files.json#/documents/honda",
+        "research/constraint-tests/pumps-files.json#/documents/honda-let",
+        "research/constraint-tests/pumps-files.json#/documents/subaru-1",
+        "research/constraint-tests/pumps-files.json#/documents/subaru-2",
+        "research/constraint-tests/pumps-files.json#/documents/yaris",
+        "research/constraint-tests/pumps-files.json#/documents/mazda-one",
+        "research/constraint-tests/pumps-files.json#/documents/mazda-two",
+        "research/constraint-tests/pumps-files.json#/documents/fca",
+        "research/constraint-tests/pumps.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/pumps.md#reconcile-the-parent-and-its-inputs",
+      "reason": "Read amendment dates, named campaigns and issuer counts together. The Honda letter explicitly states the duplicated population."
+    },
+    {
+      "source": "claim:pump-delta",
+      "relation": "uses",
+      "targets": [
+        "evidence:pump-amendments",
+        "research/constraint-tests/pumps.json",
+        "research/constraint-tests/test_pumps.py",
+        "field:research/constraint-tests/pumps.json#/series/3/delta",
+        "field:research/constraint-tests/pumps.json#/series/5/delta"
+      ],
+      "locator": "research/constraint-tests/pumps.md#reconcile-the-parent-and-its-inputs",
+      "reason": "Recompute signed differences under the dated convention and the earlier Honda count."
+    },
+    {
+      "source": "claim:pump-delta",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pump-count"
+      ],
+      "locator": "research/constraint-tests/pumps.md#reconcile-the-parent-and-its-inputs",
+      "reason": "The reconciliation describes the located reports. A corrected denominator is a choice about scope."
+    },
+    {
+      "source": "claim:pump-delta",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Recall.revise_once",
+        "lean:Studies.Recall.six_campaigns"
+      ],
+      "locator": "research/constraint-tests/pumps.md#reconcile-the-parent-and-its-inputs",
+      "reason": "Apply the reported Honda revision once to the final supplier total."
+    },
+    {
+      "source": "claim:pump-route",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/pumps-files.json#/documents/yaris",
+        "research/constraint-tests/pumps-files.json#/documents/yaris-letter",
+        "research/constraint-tests/pumps-files.json#/documents/mazda-two",
+        "research/constraint-tests/pumps.py",
+        "research/constraint-tests/ct_sources.py",
+        "research/constraint-tests/pumps.json",
+        "field:research/constraint-tests/pumps.json#/mazda_report/Mazda de Mexico Vehicle Operation"
+      ],
+      "locator": "research/constraint-tests/pumps.md#separate-purchases-manufacturing-and-intellectual-property",
+      "reason": "The Yaris and Mazda filings assign campaign entries to a shared assembler. A supplier address gives no quantity split."
+    },
+    {
+      "source": "claim:pump-labels",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/pumps-files.json#/documents/denso-six",
+        "research/constraint-tests/pumps-files.json#/documents/denso-final",
+        "research/constraint-tests/pumps-files.json#/documents/honda",
+        "research/constraint-tests/pumps-files.json#/documents/subaru-2",
+        "research/constraint-tests/pumps-files.json#/documents/yaris",
+        "research/constraint-tests/pumps-files.json#/documents/mazda-one",
+        "research/constraint-tests/pumps-files.json#/documents/mazda-two",
+        "research/constraint-tests/pumps-files.json#/documents/fca",
+        "research/constraint-tests/pumps.py",
+        "research/constraint-tests/ct_sources.py",
+        "research/constraint-tests/pumps.json"
+      ],
+      "locator": "research/constraint-tests/pumps.md#separate-purchases-manufacturing-and-intellectual-property",
+      "reason": "Purchaser names and exact label sets each answer a narrower question than qualification."
+    },
+    {
+      "source": "claim:pump-rights",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/pumps-files.json#/documents/aisan-jp",
+        "research/constraint-tests/pumps-files.json#/documents/aisan-history",
+        "research/constraint-tests/pumps-files.json#/documents/aisan-location",
+        "research/constraint-tests/pumps-files.json#/documents/aisan-patent",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/pumps.md#separate-purchases-manufacturing-and-intellectual-property",
+      "reason": "The transaction, company history and one assignment postdate the counts. No supplier edge follows automatically."
+    },
+    {
+      "source": "evidence:pump-quarter",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/pumps-files.json#/documents/toy-qr",
+        "research/constraint-tests/pumps-files.json#/documents/honda-qr",
+        "research/constraint-tests/pumps-files.json#/documents/subaru-qr",
+        "research/constraint-tests/pumps-files.json#/documents/yaris-qr",
+        "research/constraint-tests/pumps-files.json#/documents/mazda-qr",
+        "research/constraint-tests/pumps-files.json#/documents/fca-qr",
+        "research/constraint-tests/pumps.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/pumps.md#compare-the-same-clock",
+      "reason": "Read all remedied entries and campaign counts at both reporting clocks."
+    },
+    {
+      "source": "claim:pump-remedy",
+      "relation": "uses",
+      "targets": [
+        "evidence:pump-quarter",
+        "research/constraint-tests/pumps.json"
+      ],
+      "locator": "research/constraint-tests/pumps.md#compare-the-same-clock",
+      "reason": "The common-quarter comparison uses cumulative counts, with different report numbers."
+    },
+    {
+      "source": "claim:pump-remedy",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Recall.ranking_switch"
+      ],
+      "locator": "research/constraint-tests/pumps.md#compare-the-same-clock",
+      "reason": "Compare two pairs of fractions by exact cross multiplication."
+    },
+    {
+      "source": "model:part-routing",
+      "relation": "assumes",
+      "targets": [
+        "assumption:part-routing"
+      ],
+      "locator": "research/constraint-tests/pumps.md#what-would-establish-resilience",
+      "reason": "The matching criterion needs individual physical units after removing all members of a specified group."
+    },
+    {
+      "source": "model:part-routing",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Qualification.covers_iff",
+        "lean:ResearchLab.Qualification.survives_iff",
+        "lean:ResearchLab.Qualification.identified",
+        "lean:ResearchLab.Qualification.possible_iff"
+      ],
+      "locator": "research/constraint-tests/pumps.md#what-would-establish-resilience",
+      "reason": "Hall matching gives sharp resilience and monotonicity gives the conditional identified range."
+    },
+    {
+      "source": "claim:pump-resilience",
+      "relation": "uses",
+      "targets": [
+        "model:part-routing",
+        "research/constraint-tests/test_pumps.py"
+      ],
+      "locator": "research/constraint-tests/pumps.md#what-would-establish-resilience",
+      "reason": "Enumerated feasible assignments and deletions independently test the conditional criterion."
+    },
+    {
+      "source": "claim:pump-resilience",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Recall.same_counts",
+        "lean:Studies.Recall.common_failure"
+      ],
+      "locator": "research/constraint-tests/pumps.md#what-would-establish-resilience",
+      "reason": "Equal degrees allow different compatibility unions. The example exercises a separate common loss."
+    },
+    {
+      "source": "q:capacity.backup",
+      "relation": "uses",
+      "targets": [
+        "claim:pump-route",
+        "claim:pump-labels",
+        "claim:pump-resilience"
+      ],
+      "locator": "research/constraint-tests/pumps.md#what-would-establish-resilience",
+      "reason": "Collect qualifying lots and actual shared claims before a held-out comparison of shortages."
+    },
+    {
+      "source": "q:capacity.variants",
+      "relation": "uses",
+      "targets": [
+        "claim:pump-delta",
+        "claim:pump-route"
+      ],
+      "locator": "research/constraint-tests/pumps.md#what-would-establish-resilience",
+      "reason": "Revisions and differing roles show which joins need a vehicle-level check."
+    },
+    {
+      "source": "q:capacity.portfolios",
+      "relation": "context",
+      "targets": [
+        "claim:pump-rights"
+      ],
+      "locator": "research/constraint-tests/pumps.md#what-would-establish-resilience",
+      "reason": "A dated rights record motivates verification of a production lead. It supplies no plant observation."
+    },
+    {
+      "source": "research/constraint-tests/pumps.md",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/pumps-files.json"
+      ],
+      "locator": "research/constraint-tests/pumps.md",
+      "reason": "The full input register is needed for reproducing the paper. Claim links select the specific records that underlie each result."
+    }
+  ]
+}

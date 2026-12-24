@@ -18,3 +18,10 @@ import Studies.PolicySignals
 import Studies.Project2025
 import Studies.MandateComparison
 import Studies.CurtailedStorage
+import Studies.WorkPower
+import Studies.DailyQueue
+import Studies.FactoryRamp
+import Studies.Recall
+import Studies.Renewal
+import Studies.DatedSignals
+import Studies.JointVenture

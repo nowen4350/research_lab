@@ -1,0 +1,297 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:pa-stages",
+      "title": "A US recommendation, pause order, appropriations and PennDOT records date different stages of federal charging support.",
+      "status": "observed",
+      "test": "Identify the authority, unobligated funds, project agreement, disbursement and physical opening separately."
+    },
+    {
+      "id": "evidence:sh-production",
+      "title": "The Shanghai order and municipal production bulletins report a local annual threshold and five values for large industrial enterprises.",
+      "status": "observed",
+      "test": "Check original Chinese terms, units and time scope. Independently transcribe the 2025 Table 7 image and compare revisions."
+    },
+    {
+      "id": "assumption:sh-clock",
+      "title": "Score both crossing at any annual release through the deadline and the target-year level. Use a half-display-unit error bound for the sensitivity.",
+      "status": "scenario",
+      "test": "Check the official scoring rule and retrieve revised all-producer totals before extrapolating outside this perimeter."
+    },
+    {
+      "id": "claim:pa-lag",
+      "title": "Pennsylvania reported 49,378 sessions through the third quarter and subsequently announced another charging round. The new round cannot explain earlier use.",
+      "status": "observed",
+      "test": "Join award, agreement, commissioning and transaction dates by stable ID and verify how much legacy capacity was eligible."
+    },
+    {
+      "id": "claim:pa-mismatch",
+      "title": "Matched October entries give 489 ports, the headline gives 515 and the December rows give 523. Four county-recipient groups account for the change of list totals.",
+      "status": "observed",
+      "test": "Recount without a currency filter. Obtain unique site IDs, revisions and signed agreements to resolve repeated addresses."
+    },
+    {
+      "id": "claim:sh-clock",
+      "title": "Shanghai's reported NEV production exceeded 1.2 million in 2023 and 2024. The 2025 figure leaves a gap of 38,900 on this reporting perimeter.",
+      "status": "conditional",
+      "test": "Check the target-year definition and whether omitted or revised units could exceed 38,850 after rounding."
+    },
+    {
+      "id": "claim:sh-awards",
+      "title": "Shanghai charging support has 1,574 allocation lines and 618 whitespace-normalized printed names. The later approval concerns an earlier year.",
+      "status": "observed",
+      "test": "Check name collisions, allocations versus cash, unit precision, matching periods and delivery records."
+    },
+    {
+      "id": "assumption:signal-types",
+      "title": "In a two-type game a receiver benefits from matching the type. Evidence costs are type dependent and old units can count for free.",
+      "status": "hypothesis",
+      "test": "Estimate benefit, verification costs, beliefs and opportunity to reuse observations independently. Do not infer them from the speech."
+    },
+    {
+      "id": "model:signal-effort",
+      "title": "Compare the least cost of satisfying the public target to each sender type's gain from approval.",
+      "status": "scenario",
+      "test": "Enumerate both pure plans, off-path decisions and alternative stock limits. Change whether unused projects can be claimed."
+    },
+    {
+      "id": "claim:signal-window",
+      "title": "In the ten-unit illustration, older output of six through eight permits separation. Silence remains possible throughout.",
+      "status": "conditional",
+      "test": "Use weak incentives at endpoints and test all pure strategy pairs under three positive prior settings."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/constraint-tests/policy.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pa-lag",
+        "claim:pa-mismatch",
+        "claim:sh-clock",
+        "claim:sh-awards",
+        "claim:signal-window"
+      ],
+      "locator": "research/constraint-tests/policy.md",
+      "reason": "Track document dates and recipients separately from a stylized communication model."
+    },
+    {
+      "source": "evidence:pa-stages",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/policy-files.json#/documents/manifesto",
+        "research/constraint-tests/policy-files.json#/documents/iija",
+        "research/constraint-tests/policy-files.json#/documents/order",
+        "research/constraint-tests/policy-files.json#/documents/budget",
+        "research/constraint-tests/policy-files.json#/documents/open",
+        "research/constraint-tests/policy-files.json#/documents/aggregate",
+        "research/constraint-tests/policy-files.json#/documents/awards",
+        "research/constraint-tests/policy.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/policy.md#from-a-us-policy-proposal-to-electricity-delivered",
+      "reason": "Trace the US sequence, distinguishing the blueprint from the actual federal instruments and later state activity."
+    },
+    {
+      "source": "claim:pa-lag",
+      "relation": "uses",
+      "targets": [
+        "evidence:pa-stages",
+        "research/constraint-tests/policy.json",
+        "field:research/constraint-tests/policy.json#/usage/7~11~126/sessions"
+      ],
+      "locator": "research/constraint-tests/policy.md#from-a-us-policy-proposal-to-electricity-delivered",
+      "reason": "The measurement window ends before the announcement. No commissioning date is assigned to a particular payment."
+    },
+    {
+      "source": "research/constraint-tests/policy.md",
+      "relation": "context",
+      "targets": [
+        "research/mandate-comparison/README.md",
+        "https://www.gao.gov/products/b-337137",
+        "https://highways.fhwa.dot.gov/laws-regulations/directives/notices/n-4510913"
+      ],
+      "locator": "research/constraint-tests/policy.md#from-a-us-policy-proposal-to-electricity-delivered",
+      "reason": "A prior study and federal commentary clarify instruments and obligation timing. The empirical dates come directly from the linked state records."
+    },
+    {
+      "source": "claim:pa-mismatch",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/policy-files.json#/documents/awards",
+        "research/constraint-tests/policy-files.json#/documents/projects",
+        "research/constraint-tests/policy.py",
+        "research/constraint-tests/test_policy.py",
+        "research/constraint-tests/ct_sources.py",
+        "research/constraint-tests/policy.json",
+        "field:research/constraint-tests/policy.json#/ports/headline",
+        "field:research/constraint-tests/policy.json#/ports/december/ports"
+      ],
+      "locator": "research/constraint-tests/policy.md#three-port-counts-in-two-state-records",
+      "reason": "Match all five counties by applicant and retain every printed port count, including a missing currency symbol."
+    },
+    {
+      "source": "claim:pa-mismatch",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DatedSignals.bridge"
+      ],
+      "locator": "research/constraint-tests/policy.md#three-port-counts-in-two-state-records",
+      "reason": "The arithmetic equality is compatible with distinct counting conventions."
+    },
+    {
+      "source": "evidence:sh-production",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/policy-files.json#/documents/sh-order",
+        "research/constraint-tests/policy-files.json#/documents/sh-signed",
+        "research/constraint-tests/policy-files.json#/documents/sh-21",
+        "research/constraint-tests/policy-files.json#/documents/sh-22",
+        "research/constraint-tests/policy-files.json#/documents/sh-23",
+        "research/constraint-tests/policy-files.json#/documents/sh-24",
+        "research/constraint-tests/policy-files.json#/documents/sh-25",
+        "research/constraint-tests/policy-files.json#/table_image",
+        "research/constraint-tests/policy.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/policy.md#shanghai-early-crossing-or-target-year",
+      "reason": "The annual series is multiplied by 10,000. The last value is a manually read, digest-checked image."
+    },
+    {
+      "source": "claim:sh-clock",
+      "relation": "uses",
+      "targets": [
+        "evidence:sh-production",
+        "research/constraint-tests/policy.json",
+        "field:research/constraint-tests/policy.json#/production/series/2025"
+      ],
+      "locator": "research/constraint-tests/policy.md#shanghai-early-crossing-or-target-year",
+      "reason": "Check each annual level directly because published growth rates may have revised bases."
+    },
+    {
+      "source": "claim:sh-clock",
+      "relation": "assumes",
+      "targets": [
+        "assumption:sh-clock"
+      ],
+      "locator": "research/constraint-tests/policy.md#shanghai-early-crossing-or-target-year",
+      "reason": "Keep the two deadline readings and the statistical coverage limit visible."
+    },
+    {
+      "source": "claim:sh-clock",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DatedSignals.goal"
+      ],
+      "locator": "research/constraint-tests/policy.md#shanghai-early-crossing-or-target-year",
+      "reason": "With the stated rounding bound a strict threshold needs at least 38,851 additional vehicles."
+    },
+    {
+      "source": "claim:sh-awards",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/policy-files.json#/documents/sh-grants",
+        "research/constraint-tests/policy-files.json#/documents/sh-allocation",
+        "research/constraint-tests/policy-files.json#/documents/sh-notice",
+        "research/constraint-tests/policy.py",
+        "research/constraint-tests/ct_sources.py",
+        "research/constraint-tests/policy.json",
+        "field:research/constraint-tests/policy.json#/grants/printed_names"
+      ],
+      "locator": "research/constraint-tests/policy.md#look-for-administrative-action-on-charging-as-well",
+      "reason": "Compare the numbered rows and administrative stages without aggregating potentially overlapping support."
+    },
+    {
+      "source": "model:signal-effort",
+      "relation": "assumes",
+      "targets": [
+        "assumption:signal-types"
+      ],
+      "locator": "research/constraint-tests/policy.md#when-would-public-evidence-be-informative",
+      "reason": "Only a binary pure game with the specified costs is modeled."
+    },
+    {
+      "source": "model:signal-effort",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.VerifiedSignal.free",
+        "lean:ResearchLab.VerifiedSignal.literal",
+        "lean:ResearchLab.VerifiedSignal.unique_informative",
+        "lean:ResearchLab.VerifiedSignal.possible",
+        "lean:ResearchLab.VerifiedSignal.silent",
+        "lean:ResearchLab.VerifiedSignal.minimum_cost"
+      ],
+      "locator": "research/constraint-tests/policy.md#when-would-public-evidence-be-informative",
+      "reason": "Recover the cheap-talk special case and characterize possible informative play in the costly game."
+    },
+    {
+      "source": "claim:pa-lag",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DatedSignals.use_limit"
+      ],
+      "locator": "research/constraint-tests/policy.md#when-would-public-evidence-be-informative",
+      "reason": "The aggregate use count alone gives no positive lower bound for new contributions absent a cap on older sites."
+    },
+    {
+      "source": "claim:signal-window",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DatedSignals.least",
+        "lean:Studies.DatedSignals.window",
+        "lean:Studies.DatedSignals.also_silent"
+      ],
+      "locator": "research/constraint-tests/policy.md#when-would-public-evidence-be-informative",
+      "reason": "The illustrative threshold and cost assumptions lead to multiple equilibria even with positive prior weights."
+    },
+    {
+      "source": "claim:signal-window",
+      "relation": "uses",
+      "targets": [
+        "model:signal-effort",
+        "research/constraint-tests/test_policy.py"
+      ],
+      "locator": "research/constraint-tests/policy.md#when-would-public-evidence-be-informative",
+      "reason": "Synthetic equilibrium enumeration checks the stated game. No state or individual payoff has been fitted."
+    },
+    {
+      "source": "research/constraint-tests/policy.md",
+      "relation": "context",
+      "targets": [
+        "research/policy-signals/README.md"
+      ],
+      "locator": "research/constraint-tests/policy.md#when-would-public-evidence-be-informative",
+      "reason": "Earlier cheap-talk models motivate separating instructions and evidence."
+    },
+    {
+      "source": "q:worlds.blueprint",
+      "relation": "uses",
+      "targets": [
+        "claim:pa-lag",
+        "claim:pa-mismatch",
+        "claim:sh-clock",
+        "claim:sh-awards"
+      ],
+      "locator": "research/constraint-tests/policy.md#when-would-public-evidence-be-informative",
+      "reason": "Future forecasts must specify what authority, dated event and evidence unit constitute an outcome."
+    },
+    {
+      "source": "q:worlds.signals",
+      "relation": "context",
+      "targets": [
+        "claim:signal-window"
+      ],
+      "locator": "research/constraint-tests/policy.md#when-would-public-evidence-be-informative",
+      "reason": "Paid demonstrations could carry information under incentives. This example gives no data-center effect."
+    },
+    {
+      "source": "research/constraint-tests/policy.md",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/policy-files.json"
+      ],
+      "locator": "research/constraint-tests/policy.md",
+      "reason": "The full input register is needed for reproducing the paper. Claim links select the specific records that underlie each result."
+    }
+  ]
+}

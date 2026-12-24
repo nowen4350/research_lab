@@ -57,7 +57,7 @@ Independent row checks saved 22 loss units at the stated price but answered only
 
 A model year listing can outlive a plant run. A base vehicle and its hybrid can use different engines and transmissions.
 
-Find monthly Alabama build counts separating Santa Fe and Santa Fe Hybrid. Reconcile model year, plant and powertrain against independent engine and transmission records. Retain unmatched production.
+The 3,572-entry Honda correction and a later Subaru change show why distinct builds and version dates matter. For Alabama, freeze the Santa Fe and Hybrid build period before reconciling plant totals, engine and transmission origins. Report every unmatched build. [Continue here](../research/constraint-tests/pumps.md)
 
 **Test**  Freeze one period and the build denominator before matching. Reconcile distinct builds with plant totals, audit conflicts independently, and report lower and upper origin counts allowing all unmatched units either origin. Exclude sales and registrations as substitutes for builds.
 
@@ -81,7 +81,7 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 
 We need a measure of capacity left after prior orders, at the actual acceptance date and quality standard.
 
-Fayetteville and Jacksonville supply dated alternatives for matched items. Recover the effective release, existing commitments, compatible stock, charges and actual inspection and acceptance records. Test daily bounds on a second period before inferring the value of cheaper engineering. [Continue here](../research/delivery-frontier/bids.md)
+Baseline production alone permits every gain from zero to the unit-equivalent saving in a one-period model. Recover the actual release, commitments, unused compatible slots, charges and acceptance records behind the earlier Fayetteville or Jacksonville bids. Compare dated and annual bounds out of period. [Continue here](../research/constraint-tests/launch.md)
 
 **Test**  Freeze the target and deadline. Check that independent physical bounds contain accepted output. Use a second period to compare the prefix bound against the annual-total test, recording unused eligible slots and missed constraints.
 
@@ -93,7 +93,7 @@ Fayetteville and Jacksonville supply dated alternatives for matched items. Recov
 
 A part installed to meet an earlier deadline cannot be allocated again after a dedicated shipment arrives.
 
-Obtain two order books for one compatible civilian part with dated receipts, irreversible allocations, approval tests and committed stock. Identify shared lots before scoring.
+Six recalls connect buyers and assemblers without identifying interchangeable lots. Recover two order books, receipt and test dates, approvals and irreversible commitments for one common part. Check later accepted substitutions against both the verified and possible allocation graphs. [Continue here](../research/constraint-tests/pumps.md)
 
 **Test**  Freeze coverage and allocation rules on one period. On a later period compare the cumulative rule with final and current shortages. Flag every accepted plan the rule excludes. Verify shortages against allocation records and leave unexplained delays unresolved.
 
@@ -129,7 +129,7 @@ Screening and cycle times give partial evidence. Measure review, escapes and rew
 
 Executive actions and legislation face different decisions. Broad tracker labels can reward an order before the promised outcome or overlook a reversal.
 
-Have reviewers classify authority and a measurable endpoint from the book alone. Freeze unresolved cases, deadlines and an existing-policy comparison before observing the next decisions.
+An order to pause disbursement preceded later state project announcements. The US charging counts depend on the evidence stage and the Shanghai production result depends on the date rule. Freeze authority, decision dates, endpoint and scoring rules before later outcomes, grouping linked actions. [Continue here](../research/constraint-tests/policy.md)
 
 **Test**  Score forecasts with and without the authority classification on later dated decisions. Group proposals sharing an instrument, check within chapters and report partial outcomes, reversals, disagreement and missing follow-up.
 
@@ -309,7 +309,7 @@ Freeze a dated list from a declaration operator covering US gypsum board and cab
 
 The historical increase at a fixed group of US combined-cycle sites could cover a modeled annual difference, but clears a flat increase in only three of ten comparable months. Individual turbine delivery records predate service by many months.
 
-TVA operating dates and measured gross output now cover the same area as hourly demand. Obtain actual incremental customer load, fuel, available capacity, transfers and reserve commitments. Freeze the next commissioning comparison before later releases. Gross generation alone cannot establish added service. [Continue here](../research/delivery-frontier/hours.md)
+Under the hourly ceiling, a one-week queue saves no storage at full processing utilization. Test actual release times, net site power, processor limits, fuel, station use, transfers and reserve commitments. Freeze commissioning predictions before subsequent monthly turbine releases. [Continue here](../research/constraint-tests/power.md)
 
 **Test**  Freeze the plant list and monthly comparisons before each new release. Compare a schedule using physical milestones against announced months alone on delivered energy error. Count an increment as covered only when the same area's hourly resource balance including reserves permits it. Leave unavailable evidence unknown.
 

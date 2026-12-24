@@ -1,0 +1,274 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:venture-contracts",
+      "title": "GitLab described exchanging a license for equity and retaining consolidation after financing. JiHu describes local operation and a perpetual exclusive license.",
+      "status": "observed",
+      "test": "Read executed agreements, later territory amendments and voting terms. Compare the Chinese wording and issuer disclosures."
+    },
+    {
+      "id": "evidence:venture-ledger",
+      "title": "Five annual filing vintages distinguish JiHu after eliminations from group results and the regional billing series.",
+      "status": "observed",
+      "test": "Repeat row extraction and cross-vintage overlap tests, especially the scanned FY2025 pages."
+    },
+    {
+      "id": "claim:venture-control",
+      "title": "The reported 72.25% initial stake fell to about 54% with continuing accounting control. Local operation is a different attribute.",
+      "status": "observed",
+      "test": "Check legal and beneficial rights on the actual decision and payment dates, distinguishing the investment term from the software license."
+    },
+    {
+      "id": "claim:venture-allocation",
+      "title": "The FY2026 venture loss of 5,671 includes a 2,608 outside allocation. A formation-related revision raised FY2024 consolidated losses by 1,503 in thousands of dollars.",
+      "status": "observed",
+      "test": "Verify original and revised statements separately. Test that the venture income lines and noncontrolling allocation agree across the correction."
+    },
+    {
+      "id": "assumption:venture-shift",
+      "title": "Permit any regional reassignment up to a period-specific absolute bound, with enough revenue on both sides. Rounding sensitivity uses half a displayed unit.",
+      "status": "scenario",
+      "test": "Measure contracting entity versus customer location at invoice level. Check restrictions on the direction and size of admissible transfers."
+    },
+    {
+      "id": "claim:venture-growth",
+      "title": "On printed FY2026 contracting-entity totals, moving 578 thousand from the US to Asia Pacific would reverse the growth comparison with FY2025 held fixed.",
+      "status": "conditional",
+      "test": "Check earlier years, allow opposite baseline errors and relax display precision. Do not infer that the allocation occurred."
+    },
+    {
+      "id": "assumption:venture-project",
+      "title": "Keep the projects active at the feasible maximum on a fixed calendar, sell all accepted units and retain a constant margin net of outside costs.",
+      "status": "scenario",
+      "test": "Check realized sales, project choice, changes in qualification and marginal input bills. Match both ends of license payments."
+    },
+    {
+      "id": "assumption:venture-shares",
+      "title": "Each buyer is local. The initial example locates all software owners and workers in one market. Its relaxation allows common shares across the two markets.",
+      "status": "scenario",
+      "test": "Establish residence and claim shares from primary data. A percentage holding in one entity cannot supply the common share."
+    },
+    {
+      "id": "model:venture-incidence",
+      "title": "Compose fee-limited production with the lab's residual and payroll account. Transfers cancel between complementary groups.",
+      "status": "scenario",
+      "test": "Check every transfer on both sides. Replace maximum output with observed orders and preserve costs when a plant is idle."
+    },
+    {
+      "id": "claim:venture-switch",
+      "title": "Four extra units versus one can still give the other region more income. With common margins and concentrated vendor ownership the ranking switches at margin 8/3.",
+      "status": "conditional",
+      "test": "Change the fee and margin separately, move vendor claims and vary unused slots while preserving baseline output."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/constraint-tests/ownership.md",
+      "relation": "reports",
+      "targets": [
+        "claim:venture-control",
+        "claim:venture-allocation",
+        "claim:venture-growth",
+        "claim:venture-switch"
+      ],
+      "locator": "research/constraint-tests/ownership.md",
+      "reason": "Separate which rights were conveyed, which losses were attributed, measurement sensitivity and a synthetic incidence result."
+    },
+    {
+      "source": "evidence:venture-contracts",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/ownership-files.json#/documents/terms",
+        "research/constraint-tests/ownership-files.json#/documents/local",
+        "research/constraint-tests/ownership-files.json#/documents/fy22",
+        "research/constraint-tests/ownership-files.json#/documents/fy23",
+        "research/constraint-tests/renewals-files.json#/documents/gitlab-before",
+        "research/constraint-tests/renewals-files.json#/documents/gitlab",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/ownership.md#follow-a-license-from-the-us-to-china",
+      "reason": "Formation disclosures identify license and ownership. Read the Chinese and English accounts for separate operational roles."
+    },
+    {
+      "source": "claim:venture-control",
+      "relation": "uses",
+      "targets": [
+        "evidence:venture-contracts"
+      ],
+      "locator": "research/constraint-tests/ownership.md#follow-a-license-from-the-us-to-china",
+      "reason": "The observed claim is restricted to what each source describes. It does not identify a cash flow."
+    },
+    {
+      "source": "evidence:venture-ledger",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/ownership-files.json#/documents/fy22",
+        "research/constraint-tests/ownership-files.json#/documents/fy23",
+        "research/constraint-tests/ownership-files.json#/documents/fy25",
+        "research/constraint-tests/renewals-files.json#/documents/gitlab-before",
+        "research/constraint-tests/renewals-files.json#/documents/gitlab",
+        "research/constraint-tests/ownership.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/ownership.md#follow-the-loss-as-well-as-the-revenue",
+      "reason": "The FY2025 scanned note records revisions. Overlap years are checked across all releases."
+    },
+    {
+      "source": "claim:venture-allocation",
+      "relation": "uses",
+      "targets": [
+        "evidence:venture-ledger",
+        "research/constraint-tests/ownership.json",
+        "field:research/constraint-tests/ownership.json#/jihu/2026/net",
+        "field:research/constraint-tests/ownership.json#/revisions/2024/1"
+      ],
+      "locator": "research/constraint-tests/ownership.md#follow-the-loss-as-well-as-the-revenue",
+      "reason": "Separate the observed group change from venture income and the portion attributed to other investors."
+    },
+    {
+      "source": "claim:venture-allocation",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.JointVenture.allocation"
+      ],
+      "locator": "research/constraint-tests/ownership.md#follow-the-loss-as-well-as-the-revenue",
+      "reason": "Check loss identities in thousands of dollars using magnitudes."
+    },
+    {
+      "source": "claim:venture-growth",
+      "relation": "uses",
+      "targets": [
+        "evidence:venture-ledger",
+        "research/constraint-tests/ownership.json",
+        "research/constraint-tests/renewals.json",
+        "research/constraint-tests/test_ownership.py",
+        "field:research/constraint-tests/ownership.json#/growth/2026/determinant"
+      ],
+      "locator": "research/constraint-tests/ownership.md#how-fragile-is-a-geographic-ranking",
+      "reason": "Compare all adjacent periods and reconcile the latest issuer totals against the renewal study."
+    },
+    {
+      "source": "claim:venture-growth",
+      "relation": "assumes",
+      "targets": [
+        "assumption:venture-shift"
+      ],
+      "locator": "research/constraint-tests/ownership.md#how-fragile-is-a-geographic-ranking",
+      "reason": "The derived value is a scenario bound. Actual errors remain unmeasured."
+    },
+    {
+      "source": "claim:venture-growth",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Geography.robust"
+      ],
+      "locator": "research/constraint-tests/ownership.md#how-fragile-is-a-geographic-ranking",
+      "reason": "The boundary is exact for the modeled continuous assignment set with positive denominators."
+    },
+    {
+      "source": "claim:venture-growth",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.JointVenture.regional",
+        "lean:Studies.JointVenture.endpoints"
+      ],
+      "locator": "research/constraint-tests/ownership.md#how-fragile-is-a-geographic-ranking",
+      "reason": "Verify both integer brackets and adverse movements at the first reversal on displayed amounts."
+    },
+    {
+      "source": "model:venture-incidence",
+      "relation": "uses",
+      "targets": [
+        "model:ramp-limit",
+        "model:ledger",
+        "research/constraint-tests/test_ownership.py"
+      ],
+      "locator": "research/constraint-tests/ownership.md#join-a-deadline-to-the-distribution-of-gains",
+      "reason": "Take the fixed-calendar comparison and include both sides of every fee without treating payments as extra production."
+    },
+    {
+      "source": "model:venture-incidence",
+      "relation": "assumes",
+      "targets": [
+        "assumption:venture-project"
+      ],
+      "locator": "research/constraint-tests/ownership.md#join-a-deadline-to-the-distribution-of-gains",
+      "reason": "The fixed-project clearing and margin conditions are hypotheses."
+    },
+    {
+      "source": "model:venture-incidence",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Bilateral.physical",
+        "lean:ResearchLab.Bilateral.gained",
+        "lean:ResearchLab.Bilateral.split",
+        "lean:ResearchLab.Bilateral.conserve",
+        "lean:ResearchLab.Bilateral.receipts_iff",
+        "lean:ResearchLab.Bilateral.shares"
+      ],
+      "locator": "research/constraint-tests/ownership.md#join-a-deadline-to-the-distribution-of-gains",
+      "reason": "The production minimum and incidence identity compose. The two markets are complementary within this account."
+    },
+    {
+      "source": "claim:venture-switch",
+      "relation": "uses",
+      "targets": [
+        "model:venture-incidence"
+      ],
+      "locator": "research/constraint-tests/ownership.md#join-a-deadline-to-the-distribution-of-gains",
+      "reason": "The numerical example tests what would be needed to convert a gain in output into a gain in receipts."
+    },
+    {
+      "source": "claim:venture-switch",
+      "relation": "assumes",
+      "targets": [
+        "assumption:venture-shares"
+      ],
+      "locator": "research/constraint-tests/ownership.md#join-a-deadline-to-the-distribution-of-gains",
+      "reason": "The location of financial claims moves the threshold."
+    },
+    {
+      "source": "claim:venture-switch",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.JointVenture.volumes",
+        "lean:Studies.JointVenture.margin",
+        "lean:Studies.JointVenture.fall",
+        "lean:Studies.JointVenture.distribution"
+      ],
+      "locator": "research/constraint-tests/ownership.md#join-a-deadline-to-the-distribution-of-gains",
+      "reason": "Verify the change from ten each, the margin switch, the threshold for a loss and the 7/8 claim-share threshold."
+    },
+    {
+      "source": "research/constraint-tests/ownership.md",
+      "relation": "context",
+      "targets": [
+        "claim:renewal-example",
+        "research/productive-capacity/income.md"
+      ],
+      "locator": "research/constraint-tests/ownership.md#join-a-deadline-to-the-distribution-of-gains",
+      "reason": "The quote example cautions against an unconditional forecast of cheaper licenses."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "uses",
+      "targets": [
+        "claim:venture-growth",
+        "claim:venture-control",
+        "claim:venture-allocation",
+        "claim:venture-switch"
+      ],
+      "locator": "research/constraint-tests/ownership.md#join-a-deadline-to-the-distribution-of-gains",
+      "reason": "Measuring the country response requires locations of production, service and beneficial claims as well as timely capacity."
+    },
+    {
+      "source": "research/constraint-tests/ownership.md",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/ownership-files.json"
+      ],
+      "locator": "research/constraint-tests/ownership.md#audit-and-next-observation",
+      "reason": "Replay the full set of new registrations and the additional locators for two shared reports."
+    }
+  ]
+}

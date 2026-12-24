@@ -1,0 +1,282 @@
+{
+  "jobs": {
+    "train": {
+      "counts": {
+        "invalid_time": 1,
+        "late": 37,
+        "missing_time": 13,
+        "missing_units": 1,
+        "no_attempt": 43,
+        "not_passed": 15350,
+        "used": 52336
+      },
+      "seconds": 1632791263
+    },
+    "test": {
+      "counts": {
+        "late": 14,
+        "missing_time": 2,
+        "no_attempt": 1,
+        "not_passed": 10855,
+        "used": 19731
+      },
+      "seconds": 836487646
+    }
+  },
+  "grid": {
+    "train": {
+      "CISO_solar_negative": 647
+    },
+    "test": {
+      "CISO_solar_negative": 307
+    }
+  },
+  "sensitivity": {
+    "rotate1": {
+      "averaged": {
+        "mse": 499.376855
+      },
+      "replayed": {
+        "mse": 400.621907
+      },
+      "constant": {
+        "mse": 362.510163
+      }
+    },
+    "rotate2": {
+      "averaged": {
+        "mse": 549.543094
+      },
+      "replayed": {
+        "mse": 446.96312
+      },
+      "constant": {
+        "mse": 410.895332
+      }
+    },
+    "rotate3": {
+      "averaged": {
+        "mse": 479.178797
+      },
+      "replayed": {
+        "mse": 383.430942
+      },
+      "constant": {
+        "mse": 347.751961
+      }
+    },
+    "work50": {
+      "averaged": {
+        "mse": 62.748518
+      },
+      "replayed": {
+        "mse": 179.750989
+      },
+      "constant": {
+        "mse": 137.604597
+      }
+    },
+    "work150": {
+      "averaged": {
+        "mse": 1628.458701
+      },
+      "replayed": {
+        "mse": 1235.317691
+      },
+      "constant": {
+        "mse": 1206.724931
+      }
+    },
+    "supply75": {
+      "averaged": {
+        "mse": 535.066804
+      },
+      "replayed": {
+        "mse": 407.578655
+      },
+      "constant": {
+        "mse": 372.553575
+      }
+    },
+    "supply125": {
+      "averaged": {
+        "mse": 463.077471
+      },
+      "replayed": {
+        "mse": 379.503268
+      },
+      "constant": {
+        "mse": 340.003775
+      }
+    }
+  },
+  "primary": {
+    "days": 140,
+    "work": 33.81215,
+    "supply": 40.04223,
+    "actual": 14.393364,
+    "peak": 17.443028,
+    "no_miss": 31,
+    "oracle": [
+      55,
+      19,
+      18,
+      48
+    ],
+    "oracle_ties": 1,
+    "loss": {
+      "averaged": {
+        "mse": 490.336681,
+        "bias": -11.486388,
+        "average_prediction": 2.906976,
+        "p90_loss": 11.672765,
+        "regret": 2.077589,
+        "choices": [
+          112,
+          20,
+          8,
+          0
+        ],
+        "ties": 0,
+        "optimal": 55
+      },
+      "replayed": {
+        "mse": 390.502334,
+        "bias": -1.883449,
+        "average_prediction": 12.509915,
+        "p90_loss": 4.667562,
+        "regret": 2.321312,
+        "choices": [
+          136,
+          0,
+          4,
+          0
+        ],
+        "ties": 0,
+        "optimal": 57
+      },
+      "constant": {
+        "mse": 352.558029,
+        "bias": -1.883449,
+        "average_prediction": 12.509915,
+        "p90_loss": 4.689541,
+        "regret": 2.398672,
+        "choices": [
+          140,
+          0,
+          0,
+          0
+        ],
+        "ties": 0,
+        "optimal": 55
+      }
+    }
+  },
+  "areas": {
+    "CISO": {
+      "averaged": {
+        "mse": 493.450261
+      },
+      "replayed": {
+        "mse": 399.347611
+      },
+      "constant": {
+        "mse": 362.67608
+      }
+    },
+    "ERCO": {
+      "averaged": {
+        "mse": 423.0883
+      },
+      "replayed": {
+        "mse": 361.852691
+      },
+      "constant": {
+        "mse": 321.234988
+      }
+    },
+    "MISO": {
+      "averaged": {
+        "mse": 461.633029
+      },
+      "replayed": {
+        "mse": 376.936454
+      },
+      "constant": {
+        "mse": 341.636527
+      }
+    },
+    "PJM": {
+      "averaged": {
+        "mse": 508.763799
+      },
+      "replayed": {
+        "mse": 413.056234
+      },
+      "constant": {
+        "mse": 370.925428
+      }
+    },
+    "SWPP": {
+      "averaged": {
+        "mse": 564.748016
+      },
+      "replayed": {
+        "mse": 401.318681
+      },
+      "constant": {
+        "mse": 366.317121
+      }
+    }
+  },
+  "weeks": [
+    {
+      "averaged": {
+        "mse": 277.387147
+      },
+      "replayed": {
+        "mse": 146.4142
+      },
+      "constant": {
+        "mse": 101.528791
+      }
+    },
+    {
+      "averaged": {
+        "mse": 23.577181
+      },
+      "replayed": {
+        "mse": 91.517352
+      },
+      "constant": {
+        "mse": 96.422168
+      }
+    },
+    {
+      "averaged": {
+        "mse": 1369.972923
+      },
+      "replayed": {
+        "mse": 1124.852691
+      },
+      "constant": {
+        "mse": 947.517807
+      }
+    },
+    {
+      "averaged": {
+        "mse": 290.409474
+      },
+      "replayed": {
+        "mse": 199.225094
+      },
+      "constant": {
+        "mse": 264.763348
+      }
+    }
+  ],
+  "paired": {
+    "replayed": 74,
+    "averaged": 66
+  }
+}

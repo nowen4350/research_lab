@@ -1,0 +1,83 @@
+{
+  "nodes": [
+    {
+      "id": "claim:constraint-synthesis",
+      "title": "A factory output ranking and a software billing location fail to identify who receives the gains from cheaper software.",
+      "status": "exploratory",
+      "test": "Collect time-matched unused slots, eligible contracts, customer locations, feasible substitutes and residence of the claimants. Lock a field prediction before later acceptances."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/constraint-tests/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:constraint-synthesis"
+      ],
+      "locator": "research/constraint-tests/README.md",
+      "reason": "The comparison combines bounds, commercial terms and two-sided receipts while leaving the country ordering open."
+    },
+    {
+      "source": "claim:constraint-synthesis",
+      "relation": "uses",
+      "targets": [
+        "claim:ramp-window",
+        "claim:ramp-response",
+        "claim:renewal-example",
+        "claim:venture-switch",
+        "claim:venture-control",
+        "claim:venture-growth"
+      ],
+      "locator": "research/constraint-tests/README.md#china-and-the-united-states",
+      "reason": "A manufacturing level lacks the unused capacity and ownership information required for incidence. A contract location can differ from the customer's."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "uses",
+      "targets": [
+        "claim:constraint-synthesis"
+      ],
+      "locator": "research/constraint-tests/README.md#china-and-the-united-states",
+      "reason": "A joint plant and contract sample would distinguish the mechanisms."
+    },
+    {
+      "source": "research/constraint-tests/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:pump-delta",
+        "claim:pump-route",
+        "claim:pump-resilience",
+        "claim:queue-week",
+        "claim:daily-failure",
+        "claim:daily-regret",
+        "claim:pa-mismatch",
+        "claim:sh-clock",
+        "claim:renewal-accounts"
+      ],
+      "locator": "research/constraint-tests/README.md#findings-worth-testing-again",
+      "reason": "The comparison table uses separate observations for revisions, physical bounds, forecast loss, policy and issuer accounting."
+    },
+    {
+      "source": "research/constraint-tests/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/search.json"
+      ],
+      "locator": "research/constraint-tests/README.md#evidence-and-review",
+      "reason": "The local search register documents coverage. Relevance and empirical support are judged separately."
+    },
+    {
+      "source": "research/constraint-tests/README.md",
+      "relation": "context",
+      "targets": [
+        "arxiv:1901.05758",
+        "pmid:42386786",
+        "pmid:39870614",
+        "arxiv:2601.10861",
+        "pmid:39290838"
+      ],
+      "locator": "research/constraint-tests/README.md#evidence-and-review",
+      "reason": "These literature leads cover training traces, policy, measurement and charging. Numeric evidence comes from the separate dated source records."
+    }
+  ]
+}

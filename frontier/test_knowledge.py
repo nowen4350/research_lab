@@ -223,6 +223,48 @@ def test_readers_of_a_dated_disclosure(lab):
     )
 
 
+def test_penalty_and_forecast_are_different_claims(lab):
+    prices = lab.affected(["assumption:daily-cost"])
+    assert {"claim:daily-regret", "claim:daily-explain"} <= prices
+    assert {"claim:daily-failure", "claim:daily-limits"}.isdisjoint(prices)
+    assert "lean:Studies.DailyQueue.interaction" in lab.walk("claim:daily-limits")
+    jobs = lab.affected(["research/constraint-tests/daily-files.json#/workload"])
+    assert {"claim:daily-failure", "claim:daily-regret", "claim:daily-limits"} <= jobs
+    assert "claim:queue-week" not in jobs
+    assert "lean:ResearchLab.JobQueue.average_le" in lab.walk("claim:daily-failure")
+    assert "assumption:delivery-hours-limits" in lab.walk("claim:queue-week")
+
+
+def test_documents_and_conditional_implications(lab):
+    root = "research/constraint-tests/"
+    pump = root + "pumps-files.json#/documents/"
+    amended = lab.affected([pump + "honda-let"])
+    assert "claim:pump-delta" in amended
+    assert "claim:pump-rights" not in amended
+    patent = lab.affected([pump + "aisan-patent"])
+    assert "claim:pump-rights" in patent
+    assert {"claim:pump-route", "claim:pump-labels", "claim:pump-resilience"}.isdisjoint(patent)
+    corrected = lab.affected([root + "ownership-files.json#/documents/fy25"])
+    assert "claim:venture-allocation" in corrected
+    assert "claim:venture-switch" not in corrected
+    alternative = lab.walk("claim:venture-switch")
+    assert {
+        "lean:ResearchLab.Incidence.difference",
+        "lean:ResearchLab.Launch.cheaper",
+        "assumption:venture-shares",
+    } <= alternative.keys()
+    assert {"assumption:queue", "assumption:billing"} <= alternative.keys()
+    assert {
+        "claim:ramp-window",
+        "assumption:optional",
+        "assumption:matching",
+        "assumption:ramp-calendar",
+        "assumption:closed-ledger",
+        "assumption:ceiling",
+    }.isdisjoint(alternative)
+    assert "lean:Studies.JointVenture.margin" not in lab.walk("claim:venture-growth")
+
+
 def test_graph_change_includes_removed_support():
     before, after = Knowledge(), Knowledge()
     for db in [before, after]:

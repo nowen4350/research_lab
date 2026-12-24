@@ -1,0 +1,28 @@
+{
+  "prediction_commit": "c744b456069628d206bbb67dfb8b6dc988be0f1e",
+  "retrieved": "2026-12-24",
+  "workload": {
+    "url": "https://media.githubusercontent.com/media/msr-fiddle/philly-traces/29a1b87fa2d9ed80b83c9e3a37f3a88d382b031d/trace-data.tar.gz",
+    "sha256": "2037ccf63a725a02be718b0e1aeee6142c90b7f62d0d849295120e9f6ba13d2c",
+    "bytes": 1055988361
+  },
+  "schema": "https://github.com/msr-fiddle/philly-traces/blob/29a1b87fa2d9ed80b83c9e3a37f3a88d382b031d/README.md",
+  "member": "trace-data/cluster_job_log",
+  "supply_register": "../delivery-frontier/grid-files.json",
+  "supply_keys": [
+    "EIA930_BALANCE_2023_Jan_Jun.csv",
+    "EIA930_BALANCE_2024_Jan_Jun.csv",
+    "EIA930_BALANCE_2025_Jan_Jun.csv",
+    "EIA930_BALANCE_2026_Jan_Jun.csv"
+  ],
+  "extracts": {
+    "test": {
+      "bytes": 41812,
+      "sha256": "46bee8c45ce7c60c4f516b783f05618f33a65c48d13a883b792ad39ac815fde0"
+    },
+    "train": {
+      "bytes": 118842,
+      "sha256": "0a981487ec0dc0a495f380cff4207cb877bfbe3810d330a5b9c27940133d3966"
+    }
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "physical": {
+    "sufficient": 84,
+    "sufficient_with_miss": 53,
+    "short": 7.405417,
+    "unlimited_rate": 9.068098,
+    "unlimited_store": 13.613069,
+    "interaction": {
+      "joint": 6.987947,
+      "separate": 6.105561,
+      "difference": 0.882385,
+      "positive": 38,
+      "zero": 65,
+      "negative": 37
+    }
+  },
+  "training": {
+    "mean_gap": 10.150555,
+    "mean_regret": 0.098463
+  },
+  "total": {
+    "variation": 29.203899,
+    "alignment": -8.740406,
+    "excess_loss": 37.944306
+  },
+  "weeks": [
+    {
+      "variation": 29.203899,
+      "alignment": -15.681509,
+      "excess_loss": 44.885408
+    },
+    {
+      "variation": 29.203899,
+      "alignment": 34.108715,
+      "excess_loss": -4.904816
+    },
+    {
+      "variation": 29.203899,
+      "alignment": -148.130984,
+      "excess_loss": 177.334883
+    },
+    {
+      "variation": 29.203899,
+      "alignment": 94.742153,
+      "excess_loss": -65.538254
+    }
+  ],
+  "decisions": {
+    "0": {
+      "averaged": {
+        "terminal": 13.491707,
+        "cost": 0.0,
+        "regret": 2.412153
+      },
+      "replayed": {
+        "terminal": 11.079555,
+        "cost": 0.0,
+        "regret": 0.0
+      },
+      "constant": {
+        "terminal": 11.079555,
+        "cost": 0.0,
+        "regret": 0.0
+      }
+    },
+    "3": {
+      "averaged": {
+        "terminal": 15.462763,
+        "cost": 0.3,
+        "regret": 3.033516
+      },
+      "replayed": {
+        "terminal": 14.501107,
+        "cost": 0.621429,
+        "regret": 2.393289
+      },
+      "constant": {
+        "terminal": 14.393364,
+        "cost": 0.75,
+        "regret": 2.414117
+      }
+    },
+    "6": {
+      "averaged": {
+        "terminal": 15.809312,
+        "cost": 0.385714,
+        "regret": 2.077589
+      },
+      "replayed": {
+        "terminal": 16.353035,
+        "cost": 0.085714,
+        "regret": 2.321312
+      },
+      "constant": {
+        "terminal": 16.516109,
+        "cost": 0.0,
+        "regret": 2.398672
+      }
+    },
+    "12": {
+      "averaged": {
+        "terminal": 16.118716,
+        "cost": 0.428571,
+        "regret": 0.539343
+      },
+      "replayed": {
+        "terminal": 16.516109,
+        "cost": 0.0,
+        "regret": 0.508165
+      },
+      "constant": {
+        "terminal": 16.516109,
+        "cost": 0.0,
+        "regret": 0.508165
+      }
+    },
+    "24": {
+      "averaged": {
+        "terminal": 16.516109,
+        "cost": 0.0,
+        "regret": 0.0
+      },
+      "replayed": {
+        "terminal": 16.516109,
+        "cost": 0.0,
+        "regret": 0.0
+      },
+      "constant": {
+        "terminal": 16.516109,
+        "cost": 0.0,
+        "regret": 0.0
+      }
+    }
+  },
+  "omit_week": [
+    {
+      "averaged": {
+        "terminal": 15.284692,
+        "cost": 0.385714,
+        "regret": 2.189152
+      },
+      "replayed": {
+        "terminal": 15.861987,
+        "cost": 0.085714,
+        "regret": 2.466447
+      },
+      "constant": {
+        "terminal": 16.008599,
+        "cost": 0.0,
+        "regret": 2.527345
+      }
+    },
+    {
+      "averaged": {
+        "terminal": 19.455369,
+        "cost": 0.385714,
+        "regret": 2.671199
+      },
+      "replayed": {
+        "terminal": 20.071943,
+        "cost": 0.085714,
+        "regret": 2.987773
+      },
+      "constant": {
+        "terminal": 20.242524,
+        "cost": 0.0,
+        "regret": 3.07264
+      }
+    },
+    {
+      "averaged": {
+        "terminal": 12.083476,
+        "cost": 0.385714,
+        "regret": 1.682304
+      },
+      "replayed": {
+        "terminal": 12.561436,
+        "cost": 0.085714,
+        "regret": 1.860264
+      },
+      "constant": {
+        "terminal": 12.731249,
+        "cost": 0.0,
+        "regret": 1.944362
+      }
+    },
+    {
+      "averaged": {
+        "terminal": 16.413711,
+        "cost": 0.385714,
+        "regret": 1.767703
+      },
+      "replayed": {
+        "terminal": 16.916774,
+        "cost": 0.085714,
+        "regret": 1.970766
+      },
+      "constant": {
+        "terminal": 17.082064,
+        "cost": 0.0,
+        "regret": 2.050341
+      }
+    }
+  ],
+  "prices": {
+    "choice_intervals": 158,
+    "bands": [
+      {
+        "lo": "0",
+        "hi": "4708499/13200000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "replayed",
+          "constant"
+        ]
+      },
+      {
+        "lo": "4708499/13200000",
+        "hi": "1232581/3300000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "replayed"
+        ]
+      },
+      {
+        "lo": "1232581/3300000",
+        "hi": "14625469/18480000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "constant"
+        ]
+      },
+      {
+        "lo": "14625469/18480000",
+        "hi": "425413/528000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "replayed"
+        ]
+      },
+      {
+        "lo": "425413/528000",
+        "hi": "135880109/154000000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "constant"
+        ]
+      },
+      {
+        "lo": "135880109/154000000",
+        "hi": "1889741/660000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "replayed"
+        ]
+      },
+      {
+        "lo": "1889741/660000",
+        "hi": "669533017/231000000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "constant"
+        ]
+      },
+      {
+        "lo": "669533017/231000000",
+        "hi": "50389751/16500000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "replayed"
+        ]
+      },
+      {
+        "lo": "50389751/16500000",
+        "hi": "245340143/77000000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "constant"
+        ]
+      },
+      {
+        "lo": "245340143/77000000",
+        "hi": "1646379/343750",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "replayed"
+        ]
+      },
+      {
+        "lo": "1646379/343750",
+        "hi": "55635027/5000000",
+        "closed_lo": true,
+        "closed_hi": false,
+        "best": [
+          "averaged"
+        ]
+      },
+      {
+        "lo": "55635027/5000000",
+        "hi": "55635027/5000000",
+        "closed_lo": true,
+        "closed_hi": true,
+        "best": [
+          "averaged",
+          "replayed",
+          "constant"
+        ]
+      },
+      {
+        "lo": "55635027/5000000",
+        "hi": "18",
+        "closed_lo": false,
+        "closed_hi": false,
+        "best": [
+          "replayed",
+          "constant"
+        ]
+      },
+      {
+        "lo": "18",
+        "hi": "24",
+        "closed_lo": true,
+        "closed_hi": true,
+        "best": [
+          "averaged",
+          "replayed",
+          "constant"
+        ]
+      }
+    ]
+  }
+}

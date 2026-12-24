@@ -1,0 +1,237 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:daily-jobs",
+      "title": "The submitted-work proxy uses the final attempts of 52,336 passing training jobs and 19,731 test jobs in one public job log.",
+      "status": "observed",
+      "test": "Check the log hash, timestamp cutoffs, excluded attempts, GPU counts and total seconds by window."
+    },
+    {
+      "id": "evidence:daily-supply",
+      "title": "Four adjusted March wind and solar slices cover five balancing areas on the fixed clock.",
+      "status": "observed",
+      "test": "Check missing hours and negative solar values. Repeat under another convention for the hour ending."
+    },
+    {
+      "id": "assumption:daily-pairing",
+      "title": "Cross training days by weekday, pair holdout days in order and map work and supply into artificial work units.",
+      "status": "scenario",
+      "test": "Replace the pairing with a concurrent metered series, record retries, use actual deadlines and test co-location."
+    },
+    {
+      "id": "assumption:daily-cost",
+      "title": "Pay six work units per unit of incremental speed, with four candidate rates and ties toward the slower.",
+      "status": "scenario",
+      "test": "Price processing using accepted work and measured incremental cost. Re-evaluate every rate at that cost."
+    },
+    {
+      "id": "model:daily-rules",
+      "title": "Keep three rules and a historical cutoff fixed in advance. Empty the queue and store at midnight.",
+      "status": "scenario",
+      "test": "Recompute the committed forecast digest before scoring. Compare independent service and spill accounting with the queue recurrence."
+    },
+    {
+      "id": "claim:daily-failure",
+      "title": "The pooled constant wins terminal MSE against both weekday rules in all five areas of the historical pairing.",
+      "status": "conditional",
+      "test": "Repeat on a second trace. Inspect each test week and rotate supply without changing the predictions."
+    },
+    {
+      "id": "claim:daily-regret",
+      "title": "At the frozen penalty the mean-input rule has the smallest average decision regret.",
+      "status": "conditional",
+      "test": "Reproduce the four-rate choices and oracle ties. Score the same measures with an externally set cost."
+    },
+    {
+      "id": "claim:daily-explain",
+      "title": "The importance of the weekday effect changes across weeks and decision rankings vary with the penalty.",
+      "status": "exploratory",
+      "test": "Rebuild all cost intervals including ties. Check resource limits one at a time and remove each calendar week."
+    },
+    {
+      "id": "claim:daily-limits",
+      "title": "Across 140 paired area-days the gain from relaxing both limits exceeds the sum of separate gains on 38 and falls short on 37.",
+      "status": "exploratory",
+      "test": "Rebuild the four schedules at fixed release times and service cutoff. Compare the signs before rounding."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/constraint-tests/composition.md",
+      "relation": "reports",
+      "targets": [
+        "claim:daily-failure",
+        "claim:daily-regret",
+        "claim:daily-explain",
+        "claim:daily-limits"
+      ],
+      "locator": "research/constraint-tests/composition.md",
+      "reason": "Primary and secondary endpoints were locked. The subsequent search for explanations remains separate."
+    },
+    {
+      "source": "evidence:daily-jobs",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/daily-files.json#/workload",
+        "research/constraint-tests/daily_inputs.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/composition.md#what-was-held-out",
+      "reason": "The job proxy uses only the final attempt and exact hours. Re-extraction checks both parts against the original log."
+    },
+    {
+      "source": "evidence:daily-supply",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/daily_inputs.py",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2023_Jan_Jun.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2024_Jan_Jun.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2025_Jan_Jun.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2026_Jan_Jun.csv"
+      ],
+      "locator": "research/constraint-tests/composition.md#what-was-held-out",
+      "reason": "Each source is rescaled using only training weeks. The same March weeks recur across methods."
+    },
+    {
+      "source": "model:daily-rules",
+      "relation": "uses",
+      "targets": [
+        "evidence:daily-jobs",
+        "evidence:daily-supply",
+        "research/constraint-tests/daily-protocol.md",
+        "research/constraint-tests/daily-files.json",
+        "research/constraint-tests/daily-lock.json",
+        "research/constraint-tests/daily_predict.py",
+        "research/constraint-tests/test_daily_predict.py",
+        "research/constraint-tests/job_queue.py"
+      ],
+      "locator": "research/constraint-tests/composition.md#what-was-held-out",
+      "reason": "The protocol, scales, physical recurrence and locked predictions are required for the out-of-period comparisons."
+    },
+    {
+      "source": "model:daily-rules",
+      "relation": "assumes",
+      "targets": [
+        "assumption:daily-pairing"
+      ],
+      "locator": "research/constraint-tests/composition.md#what-was-held-out",
+      "reason": "Only the constructed population, with a common terminal deadline, is covered."
+    },
+    {
+      "source": "claim:daily-failure",
+      "relation": "uses",
+      "targets": [
+        "model:daily-rules",
+        "research/constraint-tests/daily_score.py",
+        "research/constraint-tests/daily-results.json",
+        "field:research/constraint-tests/daily-results.json#/primary/loss/constant/mse",
+        "field:research/constraint-tests/daily-results.json#/primary/loss/replayed/mse"
+      ],
+      "locator": "research/constraint-tests/composition.md#scores-under-the-protocol",
+      "reason": "Match every terminal backlog and pooled loss. No estimate of commercial service is implied."
+    },
+    {
+      "source": "claim:daily-regret",
+      "relation": "uses",
+      "targets": [
+        "model:daily-rules",
+        "research/constraint-tests/daily_score.py",
+        "research/constraint-tests/daily-results.json",
+        "field:research/constraint-tests/daily-results.json#/primary/loss/averaged/regret"
+      ],
+      "locator": "research/constraint-tests/composition.md#scores-under-the-protocol",
+      "reason": "Average daily excess over a day-specific oracle. This loss evaluates a choice."
+    },
+    {
+      "source": "claim:daily-regret",
+      "relation": "assumes",
+      "targets": [
+        "assumption:daily-cost"
+      ],
+      "locator": "research/constraint-tests/composition.md#scores-under-the-protocol",
+      "reason": "The primary MSE ranking can be scored separately from this cost."
+    },
+    {
+      "source": "claim:daily-explain",
+      "relation": "uses",
+      "targets": [
+        "claim:daily-failure",
+        "claim:daily-regret",
+        "research/constraint-tests/daily_diagnostics.py",
+        "research/constraint-tests/daily-diagnostics.json",
+        "research/constraint-tests/test_daily_diagnostics.py"
+      ],
+      "locator": "research/constraint-tests/composition.md#explanations-added-after-scoring",
+      "reason": "Condition on both scored losses and hold the forecasts fixed for the exploratory sweep."
+    },
+    {
+      "source": "model:daily-rules",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.JobQueue.optimal",
+        "lean:ResearchLab.JobQueue.average_le"
+      ],
+      "locator": "research/constraint-tests/composition.md#mathematical-scope",
+      "reason": "The paired mean dominates the backlog of the averaged path only for the same population and rate."
+    },
+    {
+      "source": "claim:daily-explain",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.QueueDecision.added_loss",
+        "lean:ResearchLab.QueueDecision.price_order",
+        "lean:ResearchLab.QueueDecision.switch_iff"
+      ],
+      "locator": "research/constraint-tests/composition.md#mathematical-scope",
+      "reason": "Feature loss, monotone choices and differences in costs isolate independent sources of reversal."
+    },
+    {
+      "source": "claim:daily-explain",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DailyQueue.full_day",
+        "lean:Studies.DailyQueue.reversal",
+        "lean:Studies.DailyQueue.six"
+      ],
+      "locator": "research/constraint-tests/composition.md#mathematical-scope",
+      "reason": "The daily rate bound, counterexample, training-only regret bound and aggregate energy benchmark do not guarantee test performance."
+    },
+    {
+      "source": "q:worlds.ensemble",
+      "relation": "uses",
+      "targets": [
+        "claim:daily-failure",
+        "claim:daily-regret",
+        "claim:daily-explain"
+      ],
+      "locator": "research/constraint-tests/composition.md#mathematical-scope",
+      "reason": "One time holdout scores physical composition against a constant. Separate firm and delivery tests remain open."
+    },
+    {
+      "source": "claim:daily-limits",
+      "relation": "uses",
+      "targets": [
+        "model:daily-rules",
+        "research/constraint-tests/daily_score.py",
+        "research/constraint-tests/daily_diagnostics.py",
+        "research/constraint-tests/test_daily_diagnostics.py",
+        "field:research/constraint-tests/daily-diagnostics.json#/physical/interaction/positive",
+        "field:research/constraint-tests/daily-diagnostics.json#/physical/interaction/negative",
+        "field:research/constraint-tests/daily-diagnostics.json#/physical/interaction/difference",
+        "field:research/constraint-tests/daily-diagnostics.json#/physical/sufficient_with_miss"
+      ],
+      "locator": "research/constraint-tests/composition.md#explanations-added-after-scoring",
+      "reason": "The missed deadlines and the interaction of the two relaxations depend on workloads and hourly supply. The cost penalty plays no role."
+    },
+    {
+      "source": "claim:daily-limits",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DailyQueue.interaction",
+        "lean:Studies.DailyQueue.totals"
+      ],
+      "locator": "research/constraint-tests/composition.md#mathematical-scope",
+      "reason": "The fully relaxed deficit and the possibility of either sign are conditional results. Counts of signs come from the numerical replay."
+    }
+  ]
+}

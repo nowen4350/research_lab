@@ -1,0 +1,185 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:renewal-reports",
+      "title": "Four issuers report revenues, costs and R&D on different annual and cohort definitions.",
+      "status": "observed",
+      "test": "Repeat the financial statement extraction, gross margin identity and issuer-specific cohort definitions. Reject substituted subrows."
+    },
+    {
+      "id": "claim:renewal-price",
+      "title": "GitLab raised the Premium list price in 2023, offered a transition and later included AI features at no incremental subscription charge.",
+      "status": "observed",
+      "test": "Obtain net invoices, usage and product entitlements on the same renewal cohort."
+    },
+    {
+      "id": "claim:renewal-accounts",
+      "title": "Dropbox operating income improved while gross profit fell. Chegg operating loss widened after removing impairment expense in both years.",
+      "status": "observed",
+      "test": "Reconcile charges separately from operating results. Check the Dropbox change in average users and rate under displayed precision."
+    },
+    {
+      "id": "assumption:renewal-demand",
+      "title": "Each account buys fixed volume up to a private ceiling with ties renewing. One common quote, one avoidable unit cost, one period.",
+      "status": "hypothesis",
+      "test": "Reject with negotiated prices, quantity response within the period, or verified rejections below measured ceilings."
+    },
+    {
+      "id": "model:renewal-quote",
+      "title": "Maximize contribution over all common quotes, allowing zero margin. Bound a change using the range of net ceiling changes.",
+      "status": "scenario",
+      "test": "Vary costs, ceilings, adjacent moves, unprofitable quotes and zero quantities. Test multiple products and migration budgets separately."
+    },
+    {
+      "id": "claim:renewal-example",
+      "title": "Two customers can face a higher optimal quote after production cost falls, while one leaves. Fixed development savings can reverse the profit sign.",
+      "status": "conditional",
+      "test": "Change the avoided bill across the two-unit threshold. Observe qualified replacement offers before fitting any actual renewal."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/constraint-tests/renewals.md",
+      "relation": "reports",
+      "targets": [
+        "claim:renewal-price",
+        "claim:renewal-accounts",
+        "claim:renewal-example"
+      ],
+      "locator": "research/constraint-tests/renewals.md",
+      "reason": "Separate price and account evidence from the counterexample and its behavioral premise."
+    },
+    {
+      "source": "claim:renewal-price",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/renewals-files.json#/documents/gitlab-price",
+        "research/constraint-tests/renewals-files.json#/documents/gitlab-faq",
+        "research/constraint-tests/renewals-files.json#/documents/gitlab-before",
+        "research/constraint-tests/renewals-files.json#/documents/gitlab-duo",
+        "research/constraint-tests/ct_sources.py",
+        "research/constraint-tests/renewals.py"
+      ],
+      "locator": "research/constraint-tests/renewals.md#the-same-list-price-can-cover-different-products",
+      "reason": "The announcement, FAQ, annual report and later bundle have distinct effective dates and eligible customers."
+    },
+    {
+      "source": "evidence:renewal-reports",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/renewals-files.json#/documents/gitlab",
+        "research/constraint-tests/renewals-files.json#/documents/box",
+        "research/constraint-tests/renewals-files.json#/documents/dbx",
+        "research/constraint-tests/renewals-files.json#/documents/dbx-prev",
+        "research/constraint-tests/renewals-files.json#/documents/chegg",
+        "research/constraint-tests/renewals.py",
+        "research/constraint-tests/ct_sources.py"
+      ],
+      "locator": "research/constraint-tests/renewals.md#four-issuer-checks",
+      "reason": "The prior Dropbox filing supplies the first stock needed to reconstruct the annual average."
+    },
+    {
+      "source": "claim:renewal-accounts",
+      "relation": "uses",
+      "targets": [
+        "evidence:renewal-reports",
+        "research/constraint-tests/renewals.json",
+        "research/constraint-tests/test_renewals.py",
+        "field:research/constraint-tests/renewals.json#/chegg/impairment/0",
+        "field:research/constraint-tests/renewals.json#/dbx/operating/1"
+      ],
+      "locator": "research/constraint-tests/renewals.md#four-issuer-checks",
+      "reason": "Use nominal changes only for within-issuer accounting. No physical output or causal coefficient is imputed."
+    },
+    {
+      "source": "claim:renewal-accounts",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Renewal.net_only",
+        "lean:Studies.Renewal.user_bridge",
+        "lean:Studies.Renewal.volume_range"
+      ],
+      "locator": "research/constraint-tests/renewals.md#four-issuer-checks",
+      "reason": "Exact denominators and rounding bounds explain why net retention or a final stock does not resolve gross losses."
+    },
+    {
+      "source": "model:renewal-quote",
+      "relation": "assumes",
+      "targets": [
+        "assumption:renewal-demand"
+      ],
+      "locator": "research/constraint-tests/renewals.md#a-solvable-market-with-one-common-quote",
+      "reason": "The outside option must already incorporate switching and validation, and a seller may decline."
+    },
+    {
+      "source": "model:renewal-quote",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Renewals.together",
+        "lean:ResearchLab.Renewals.optimum",
+        "lean:ResearchLab.Renewals.sandwich"
+      ],
+      "locator": "research/constraint-tests/renewals.md#a-solvable-market-with-one-common-quote",
+      "reason": "Aggregate participation, find an optimum at cost or at a ceiling, and compare profits at shifted quotes."
+    },
+    {
+      "source": "claim:renewal-example",
+      "relation": "uses",
+      "targets": [
+        "model:renewal-quote",
+        "research/constraint-tests/test_renewals.py"
+      ],
+      "locator": "research/constraint-tests/renewals.md#a-solvable-market-with-one-common-quote",
+      "reason": "The two-buyer case is a logical possibility. Synthetic checks include changing costs and zero weights."
+    },
+    {
+      "source": "claim:renewal-example",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Renewal.higher_quote",
+        "lean:Studies.Renewal.fixed_bill"
+      ],
+      "locator": "research/constraint-tests/renewals.md#a-solvable-market-with-one-common-quote",
+      "reason": "A two-unit fall in contribution can coexist with an increase in profit if fixed savings exceed it."
+    },
+    {
+      "source": "research/constraint-tests/renewals.md",
+      "relation": "context",
+      "targets": [
+        "arxiv:2410.12944",
+        "arxiv:2507.09089",
+        "research/productive-capacity/income.md"
+      ],
+      "locator": "research/constraint-tests/renewals.md#discriminating-evidence",
+      "reason": "Task time and national receipts are different outcomes. Neither trial estimates a price or renewal elasticity."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "uses",
+      "targets": [
+        "claim:renewal-accounts",
+        "claim:renewal-example"
+      ],
+      "locator": "research/constraint-tests/renewals.md#discriminating-evidence",
+      "reason": "Incumbent pricing and a separate development bill can move differently from physical production."
+    },
+    {
+      "source": "q:worlds.ownership",
+      "relation": "context",
+      "targets": [
+        "claim:renewal-example"
+      ],
+      "locator": "research/constraint-tests/renewals.md#discriminating-evidence",
+      "reason": "The existing ownership result uses reconciled transfers. This pricing example raises an additional market-response question."
+    },
+    {
+      "source": "research/constraint-tests/renewals.md",
+      "relation": "uses",
+      "targets": [
+        "research/constraint-tests/renewals-files.json"
+      ],
+      "locator": "research/constraint-tests/renewals.md",
+      "reason": "The full input register is needed for reproducing the paper. Claim links select the specific records that underlie each result."
+    }
+  ]
+}
