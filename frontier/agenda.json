@@ -2487,6 +2487,26 @@
     ]
   },
   {
+    "id": "worlds.blueprint",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Does knowing who can act help predict which public policy proposals become operative?",
+    "reason": "Executive actions and legislation face different decisions. Broad tracker labels can reward an order before the promised outcome or overlook a reversal.",
+    "next_step": "Have reviewers classify authority and a measurable endpoint from the book alone. Freeze unresolved cases, deadlines and an existing-policy comparison before observing the next decisions.",
+    "test": "Score forecasts with and without the authority classification on later dated decisions. Group proposals sharing an instrument, check within chapters and report partial outcomes, reversals, disagreement and missing follow-up.",
+    "needs": [],
+    "related": ["worlds.signals", "worlds.institutions"],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/project-2025/README.md",
+        "body": "A tracker labels 70 of 263 executive-only proposals and 5 of 102 requiring Congress as implemented or completed. Retrospective coding and differences among proposals leave predictive value open."
+      }
+    ]
+  },
+  {
     "id": "capacity.rentals",
     "track": "capacity",
     "kind": "collect",

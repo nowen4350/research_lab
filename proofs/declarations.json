@@ -615,6 +615,20 @@
         "ResearchLab.fee_threshold"
       ]
     },
+    "ResearchLab.RateAudit.CanErase": {
+      "kind": "def",
+      "line": 8,
+      "path": "proofs/ResearchLab/Information/RateAudit.lean",
+      "uses": []
+    },
+    "ResearchLab.RateAudit.erase_iff": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/ResearchLab/Information/RateAudit.lean",
+      "uses": [
+        "ResearchLab.RateAudit.CanErase"
+      ]
+    },
     "ResearchLab.Reserves.Covers": {
       "kind": "def",
       "line": 13,
@@ -999,6 +1013,33 @@
         "ResearchLab.Economics.spending_rebound"
       ]
     },
+    "Studies.Project2025.completion_threshold": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/Project2025.lean",
+      "uses": [
+        "ResearchLab.RateAudit.CanErase",
+        "ResearchLab.RateAudit.erase_iff"
+      ]
+    },
+    "Studies.Project2025.direct_threshold": {
+      "kind": "theorem",
+      "line": 16,
+      "path": "proofs/Studies/Project2025.lean",
+      "uses": [
+        "ResearchLab.RateAudit.CanErase",
+        "ResearchLab.RateAudit.erase_iff"
+      ]
+    },
+    "Studies.Project2025.operative_threshold": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/Project2025.lean",
+      "uses": [
+        "ResearchLab.RateAudit.CanErase",
+        "ResearchLab.RateAudit.erase_iff"
+      ]
+    },
     "Studies.RobotParts.Part": {
       "kind": "inductive",
       "line": 5,
@@ -1365,6 +1406,7 @@
     "proofs/ResearchLab/Information/Binary.lean": "55da34e12f3cc8fb3e0d40c94be1febcff5549ea8e105d7f27b462909a4fdc36",
     "proofs/ResearchLab/Information/Measurement.lean": "aa44d9b6e9edf34fd9af60963b48c20b3d4437ab348a03a12a52224a6427a8a3",
     "proofs/ResearchLab/Information/OpportunityCost.lean": "ad041a9f97b05ecc98768b041e33ce6f53edc4feb471cd5a5ab2fbc315cc2229",
+    "proofs/ResearchLab/Information/RateAudit.lean": "1640ccaf2eae8a75e392a7082025a9c0a5bc80944f291b0e5b6d86872c29430c",
     "proofs/ResearchLab/Projection.lean": "d9c7302d6eff727afcd0aa87ac3b6645a3ac53c3b7fd2e9912a2fd320e9fa6bc",
     "proofs/Studies/Assembly.lean": "3cbb56a1e257f8906de3ed390721df2ea2fbc8eaa2614980e5fe4c4479a74e5f",
     "proofs/Studies/Construction.lean": "9f8294774205ab5e287bc0fe55ab0e3737ff224e027fc3a79d7c40e35820e7cc",
@@ -1375,6 +1417,7 @@
     "proofs/Studies/Meter.lean": "da5422eba40678a52bbfe07d3813cbfea51885c8b540f6c16a96ae01bab50126",
     "proofs/Studies/PolicySignals.lean": "c62c60646e427ad37c44729418e5bea1f956a547e7059fbda03c5204bbda487a",
     "proofs/Studies/Production.lean": "a289285ddb15096d642914f159c4429cbf6c03d7201dbd0132a63e76f973cb9c",
+    "proofs/Studies/Project2025.lean": "2627c80eab4e7c3be93105a73f8ad5878150a3511890eaef9d1ee32e1f35d258",
     "proofs/Studies/RobotParts.lean": "5a304f1fbaf8802fe80922682a07651b0c418eaf8b9fd9cbd7d2ddaa7385a219",
     "proofs/Studies/Robotics.lean": "5a9d447eb31a33a5e5ad4fb55eb262e25a0a80f64529e23aa3d7ee277234585f",
     "proofs/Studies/SecondRead.lean": "dab1434cfae4bb7d4e6ce58c84f043a6eef9c3c62d80ecd7981e823932505966",

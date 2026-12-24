@@ -421,6 +421,12 @@ verify-policy-signals-data root=".local":
 verify-policy-translations root=".local":
     uv run --locked --offline python research/policy-signals/translation_check.py {{quote(root)}}
 
+verify-project-2025:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/project-2025/test_project_2025.py
+
+verify-project-2025-data root=".local":
+    uv run --locked --offline python research/project-2025/project_2025.py --check {{quote(root)}}/project-2025/v1
+
 verify-assembly:
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/domestic-output/test_vehicle_assembly.py
 

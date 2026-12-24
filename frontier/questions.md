@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (47)
+## Ready to investigate (48)
 
 <a id="search-review"></a>
 
@@ -122,6 +122,18 @@ Screening and cycle times give partial evidence. Measure review, escapes and rew
 **Test**  Compare total unit costs at equal quality and volume. Require replicated improvements and include null results and slower cases.
 
 `capacity.factory` · check · about 60 min for the next step · Needs [capacity.software](#capacity-software) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
+
+<a id="worlds-blueprint"></a>
+
+### Does knowing who can act help predict which public policy proposals become operative?
+
+Executive actions and legislation face different decisions. Broad tracker labels can reward an order before the promised outcome or overlook a reversal.
+
+Have reviewers classify authority and a measurable endpoint from the book alone. Freeze unresolved cases, deadlines and an existing-policy comparison before observing the next decisions.
+
+**Test**  Score forecasts with and without the authority classification on later dated decisions. Group proposals sharing an instrument, check within chapters and report partial outcomes, reversals, disagreement and missing follow-up.
+
+`worlds.blueprint` · check · about 60 min for the next step · [research/project-2025/README.md](../research/project-2025/README.md)
 
 <a id="worlds-geography"></a>
 

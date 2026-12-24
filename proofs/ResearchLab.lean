@@ -4,6 +4,7 @@ import ResearchLab.Incentives
 import ResearchLab.Information.OpportunityCost
 import ResearchLab.Information.Measurement
 import ResearchLab.Information.Binary
+import ResearchLab.Information.RateAudit
 import ResearchLab.Economics.Capacity
 import ResearchLab.Economics.Stocks
 import ResearchLab.Economics.Components
