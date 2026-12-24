@@ -6,6 +6,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 ## Who gains when software costs fall?
 
+[What can governments tell us about AI?](policy-signals/) compares Chinese industrial policy and US instructions with [party proposals and delivery records](policy-signals/comparison.md). [Two models of communication](policy-signals/game.md) separate a clear order from a reliable forecast.
+
 [Assembly and backup supply](domestic-output/assembly.md) connects component origins, shipment mix and two lines competing for the same stock. Run `just verify-assembly` with Git inputs, `just verify-assembly-data .local` with the [four private text extracts](domestic-output/assembly.md#replay) and `just verify-proofs` with Lean. See the [industrial research plan](../frontier/industrial.md).
 
 Use the [pinned release](../releases/assembly-v1.json) with `just replay assembly-v1 assembly` from Git or `just replay assembly-v1 assembly-data` with the four archived inputs. The [release guide](../releases/) lists the proof and evidence checks.
@@ -48,6 +50,7 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
+| [Policy signals](policy-signals/) | [What was said and what was delivered](policy-signals/comparison.md) and [the assumptions behind cheap talk](policy-signals/game.md). | `just verify-policy-signals` with Git. `just verify-policy-signals-data .local` with [the private source editions](policy-signals/#replay). `just verify-policy-translations .local` with [saved batches](policy-signals/translation.md#replay-and-local-use). `just verify-proofs` with the pinned Lean environment. |
 | [Observability](observability/) | [Choose the next measurement](observability/graph.md) with `just verify-observation-graph` and [test meter error and price](observability/graph.md#how-accurate-must-the-meter-be) with `just verify-observation-costs`. Both use Git inputs. [The joint cutoff](observability/graph.md#when-price-and-error-change-together) also has a Lean proof via `just verify-proofs`. | `just verify-observability` with TRI, patents, Medicare, minerals and the regional night-light CSV. |
 | [Reference expansion](search-expansion/) | Can twenty citation slots recover papers missed by keywords? | [Replay](search-expansion/#replay) with private rankings and NIST judgments using `python research/search-expansion/score_expansion.py .local/expansion-study`. |
 | [Medical exports and imports](export-entry/) | Does related trade predict export entry? [Replay ten-slot lists](export-entry/leads.md#replay) with atlas-v1. Does [earlier trade](export-entry/consumer-results.md) identify better alternative partners? | `just replay atlas-v1 atlas-studies .local/collections` with the core and bilateral caches. Use `just verify-atlas-studies` for current code. [Other queries](export-entry/#replay) also use atlas-bilateral-v1 or medical-imports-v1. |

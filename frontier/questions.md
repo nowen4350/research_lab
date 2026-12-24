@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (46)
+## Ready to investigate (47)
 
 <a id="search-review"></a>
 
@@ -146,6 +146,18 @@ Randomize source hints and coding assistance within familiarity blocks. Use inde
 **Test**  Report time to verified result, unresolved errors, repeat effort and later maintenance by task. Count timeouts.
 
 `worlds.search` · check · about 60 min for the next step · Needs [worlds.queues](#worlds-queues) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-signals"></a>
+
+### Do public instructions improve forecasts of data-center planning decisions beyond project records and speeches?
+
+Agencies can obey clear priorities while the underlying projects remain infeasible. Repeated accounts of one plan can overstate the evidence.
+
+Look for dated applications, including unsuccessful proposals, citywide rack occupancy and explicit exceptions. Establish whether decisions and reporting windows can be matched before forecasting.
+
+**Test**  Pin eligibility, forecasts and source groups before scoring later decisions. Compare paired probability errors with project information alone, with speeches and with operative rules. Report missing outcomes and whether the contrasts can be identified.
+
+`worlds.signals` · check · about 60 min for the next step · [research/policy-signals/README.md](../research/policy-signals/README.md)
 
 <a id="evidence-context"></a>
 

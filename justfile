@@ -412,6 +412,15 @@ verify-gpu-market-data root=".local":
     uv run --locked --offline python research/data-centers/rental_prices.py {{quote(root)}}
     uv run --locked --offline python research/data-centers/rental_prices.py {{quote(root)}} --matched
 
+verify-policy-signals:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/policy-signals/test_policy_records.py
+
+verify-policy-signals-data root=".local":
+    uv run --locked --offline python research/policy-signals/policy_records.py --check {{quote(root)}}/policy-signals/v1
+
+verify-policy-translations root=".local":
+    uv run --locked --offline python research/policy-signals/translation_check.py {{quote(root)}}
+
 verify-assembly:
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/domestic-output/test_vehicle_assembly.py
 

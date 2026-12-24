@@ -200,6 +200,63 @@
         "ResearchLab.Flow.total"
       ]
     },
+    "ResearchLab.CheapTalk.Equilibrium": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/CheapTalk.lean",
+      "uses": [
+        "ResearchLab.CheapTalk.pay",
+        "ResearchLab.CheapTalk.score"
+      ]
+    },
+    "ResearchLab.CheapTalk.constant_action": {
+      "kind": "theorem",
+      "line": 48,
+      "path": "proofs/ResearchLab/Economics/CheapTalk.lean",
+      "uses": [
+        "ResearchLab.CheapTalk.Equilibrium",
+        "ResearchLab.CheapTalk.pay",
+        "ResearchLab.CheapTalk.score"
+      ]
+    },
+    "ResearchLab.CheapTalk.exact_instruction": {
+      "kind": "theorem",
+      "line": 61,
+      "path": "proofs/ResearchLab/Economics/CheapTalk.lean",
+      "uses": []
+    },
+    "ResearchLab.CheapTalk.literal_iff": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/CheapTalk.lean",
+      "uses": [
+        "ResearchLab.CheapTalk.Equilibrium",
+        "ResearchLab.CheapTalk.pay",
+        "ResearchLab.CheapTalk.score"
+      ]
+    },
+    "ResearchLab.CheapTalk.pay": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/CheapTalk.lean",
+      "uses": []
+    },
+    "ResearchLab.CheapTalk.pooling": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/CheapTalk.lean",
+      "uses": [
+        "ResearchLab.CheapTalk.Equilibrium",
+        "ResearchLab.CheapTalk.pay",
+        "ResearchLab.CheapTalk.score"
+      ]
+    },
+    "ResearchLab.CheapTalk.score": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/CheapTalk.lean",
+      "uses": []
+    },
     "ResearchLab.Economics.buffer_iff": {
       "kind": "theorem",
       "line": 9,
@@ -883,6 +940,57 @@
         "Studies.Meter.advantage"
       ]
     },
+    "Studies.PolicySignals.aligned_threshold": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/Studies/PolicySignals.lean",
+      "uses": [
+        "ResearchLab.CheapTalk.Equilibrium",
+        "ResearchLab.CheapTalk.literal_iff",
+        "Studies.PolicySignals.sponsor"
+      ]
+    },
+    "Studies.PolicySignals.always_wants_build": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/Studies/PolicySignals.lean",
+      "uses": [
+        "ResearchLab.CheapTalk.Equilibrium",
+        "ResearchLab.CheapTalk.constant_action",
+        "Studies.PolicySignals.sponsor"
+      ]
+    },
+    "Studies.PolicySignals.feasibility_not_identified": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/Studies/PolicySignals.lean",
+      "uses": [
+        "ResearchLab.CheapTalk.exact_instruction"
+      ]
+    },
+    "Studies.PolicySignals.opposite_occupancy": {
+      "kind": "theorem",
+      "line": 54,
+      "path": "proofs/Studies/PolicySignals.lean",
+      "uses": []
+    },
+    "Studies.PolicySignals.sponsor": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/PolicySignals.lean",
+      "uses": []
+    },
+    "Studies.PolicySignals.two_outcomes": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/Studies/PolicySignals.lean",
+      "uses": [
+        "ResearchLab.CheapTalk.Equilibrium",
+        "ResearchLab.CheapTalk.pooling",
+        "Studies.PolicySignals.aligned_threshold",
+        "Studies.PolicySignals.sponsor"
+      ]
+    },
     "Studies.Production.review_threshold": {
       "kind": "theorem",
       "line": 8,
@@ -1243,6 +1351,7 @@
     "proofs/ResearchLab/Economics/Buffer.lean": "12edc2ca6b6ad5015986817da57a8c11b7ba204c5b6f2b512ea1130d6005ed41",
     "proofs/ResearchLab/Economics/Capacity.lean": "737e2ea70ae2ab562fe36ce31f04d85ce476ec83ffb573977a75ed676b84300e",
     "proofs/ResearchLab/Economics/Capital.lean": "5c6bbcf04fd93826e73f2a7a79df335f5e6d5e89659e4438a83f7719ebf7c8dd",
+    "proofs/ResearchLab/Economics/CheapTalk.lean": "4575da7e74603069f367a14c4a39edc5604fa46a27dca9bc08c2b9e723930463",
     "proofs/ResearchLab/Economics/Cohorts.lean": "e4c0a3ab64efb841d85744fffe7338a0f7be16bff4ec9e32457b9ee5ceecc9ed",
     "proofs/ResearchLab/Economics/Components.lean": "33c5e40591f3839dcbf9cffd208b6b85361d23c45b46b36bf60ffbe294fd0b36",
     "proofs/ResearchLab/Economics/Expansion.lean": "a653cbcdfb74c9aa94d658e467325208917383c7db47a149aec8b2a4664f5bfe",
@@ -1264,6 +1373,7 @@
     "proofs/Studies/GpuRentals.lean": "44206098736cb0b726fce305a35f223a8435f001574d3a40312b77f90acc473e",
     "proofs/Studies/Income.lean": "d8b8371f2d9be0dc4234cf7fc350c2f70487867013f590ace92112ed6452a6db",
     "proofs/Studies/Meter.lean": "da5422eba40678a52bbfe07d3813cbfea51885c8b540f6c16a96ae01bab50126",
+    "proofs/Studies/PolicySignals.lean": "c62c60646e427ad37c44729418e5bea1f956a547e7059fbda03c5204bbda487a",
     "proofs/Studies/Production.lean": "a289285ddb15096d642914f159c4429cbf6c03d7201dbd0132a63e76f973cb9c",
     "proofs/Studies/RobotParts.lean": "5a304f1fbaf8802fe80922682a07651b0c418eaf8b9fd9cbd7d2ddaa7385a219",
     "proofs/Studies/Robotics.lean": "5a9d447eb31a33a5e5ad4fb55eb262e25a0a80f64529e23aa3d7ee277234585f",
