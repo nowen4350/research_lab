@@ -4,6 +4,11 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay policy-signals-v1 policy-signals` | [Public register and model checks](policy-signals-v1.json), including withdrawal dates, 3,456 strategy profiles, 5,500 rack scenarios and translation warnings. Git with cached development packages. |
+| `just replay policy-signals-v1 policy-signals-data` | Check all [58 saved source files](../research/policy-signals/#replay) for 51 records, including the page fingerprint of one scan. |
+| `just replay policy-signals-v1 policy-translations` | [Twelve Chinese and French passages](../research/policy-signals/translation.md#replay-and-local-use) and six saved batches. No GPU or model weights needed for replay. |
+| `just replay policy-signals-v1 knowledge` | Check the source, model, proof and question links with Git and cached development packages. |
+| `just replay policy-signals-v1 cached-proofs proofs/.lake/packages` | Check the [communication models](../research/policy-signals/game.md) and [city occupancy bound](../research/policy-signals/fujian.md#the-sharp-limit) in the full Lean library with the matching package cache. |
 | `just replay assembly-v1 assembly` | [Assembly and inventory checks](assembly-v1.json) with Git inputs and cached development packages. Six tests include 7,776 allocation cases. |
 | `just replay assembly-v1 assembly-data` | Rebuild the [vehicle and shipment counts](../research/domestic-output/assembly.md#replay) from four saved text extracts, including the 12 recall groups. |
 | `just replay assembly-v1 knowledge` | Check the evidence graph, including separation of the inventory proof from the recall. Git inputs and cached development packages. |

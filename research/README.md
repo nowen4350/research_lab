@@ -8,6 +8,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 [What can governments tell us about AI?](policy-signals/) compares Chinese industrial policy and US instructions with [party proposals and delivery records](policy-signals/comparison.md). [Two models of communication](policy-signals/game.md) separate a clear order from a reliable forecast.
 
+Use the [policy-signals-v1 release](../releases/policy-signals-v1.json) with `just replay policy-signals-v1 policy-signals` for Git inputs, `just replay policy-signals-v1 policy-signals-data` for 58 saved files, or `just replay policy-signals-v1 policy-translations` for twelve of those files and six saved translation batches. The [graph and Lean checks](../releases/) use cached development packages and pinned Lean dependencies respectively.
+
 [Assembly and backup supply](domestic-output/assembly.md) connects component origins, shipment mix and two lines competing for the same stock. Run `just verify-assembly` with Git inputs, `just verify-assembly-data .local` with the [four private text extracts](domestic-output/assembly.md#replay) and `just verify-proofs` with Lean. See the [industrial research plan](../frontier/industrial.md).
 
 Use the [pinned release](../releases/assembly-v1.json) with `just replay assembly-v1 assembly` from Git or `just replay assembly-v1 assembly-data` with the four archived inputs. The [release guide](../releases/) lists the proof and evidence checks.
