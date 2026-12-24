@@ -12,6 +12,7 @@ A radiologist has time to revisit ten films. A manufacturer can check one suppli
 | --- | --- |
 | Decide what to test next | See the [industrial research plan](frontier/industrial.md) or [results awaiting independent checks](research/#what-needs-an-independent-check). |
 | Compare two economies | Separate [production, payments and ownership](research/constraint-tests/) and check where a change of calendar or reporting boundary reverses the result. |
+| Test whether software reached users | Compare [five clear leads in reported completions](research/remedy-time/) with [what could have been done after filing](research/remedy-time/#how-much-changed-after-filing). Recheck the [six comparisons in Lean](proofs/CheckRemedy.lean). |
 | Trace a number | Follow the [six-turbine shortfall](research/delivery-frontier/hours.md) to its assumptions with `just knowledge why claim:delivery-hours-shortfall --kind assumption`. |
 | Revisit a premise | Run `just knowledge impact assumption:delivery-hours-limits --kind claim` to find the estimates that rely on simultaneous turbine output. [How to review the results](frontier/knowledge.md) |
 | Recover the lab | [Rebuild the graph and check the saved evidence](releases/#check-a-restored-archive). [Private notebook history](frontier/#keep-personal-work-separate) needs its own backup. |

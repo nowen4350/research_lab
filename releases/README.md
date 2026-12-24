@@ -29,7 +29,7 @@ External checks use the data directory you supply. They must validate their own 
 
 Saved and external checks use `uv` offline with the original locked runtime packages. If the cache is empty, run `uv sync --locked --no-dev` in a checkout of that commit first. Python, `uv`, `just` and the OS are supplied by the host. These checks compare the results specified by each study. They do not preserve a complete operating system, recreate a remote service or guarantee compatibility with future interpreters.
 
-The PDF checks in `remedy-pdfs-v1`, `constraint-tests-v1`, `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
+The PDF checks in `remedy-time-v1`, `remedy-pdfs-v1`, `constraint-tests-v1`, `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
 
 ## Replay by topic
 
@@ -92,6 +92,10 @@ The PDF checks in `remedy-pdfs-v1`, `constraint-tests-v1`, `delivery-frontier-v1
 
 | Check | Inputs |
 | --- | --- |
+| `just replay remedy-time-v1 remedy-time` | [Six primary pairs and six secondary pairs](../research/remedy-time/) from Git and 16 tests. The full record changes the primary result to five clearances, one open. |
+| `just replay remedy-time-v1 remedy-time-data` | [65 inputs](remedy-time-v1.json) including the quarterly archive, field definitions, a service bulletin and two reviewed court extracts. Recompute 143 rows for 19 campaigns. |
+| `just replay remedy-time-v1 knowledge` | Check the graph and the effects of changing one filed count or one disputed narrative. |
+| `just replay remedy-time-v1 cached-proofs proofs/.lake/packages` | Rebuild the [time and rework bounds](../research/remedy-time/#what-lean-proves). Recheck the six decisions and six interval applications from integer inputs. |
 | `just replay remedy-pdfs-v1 remedy-time` | [Earlier coverage](../research/remedy-time/#what-the-records-support) with 27 PDFs, 16 observed campaigns and 12 tests. This version preserves the initial search. |
 | `just replay remedy-pdfs-v1 remedy-time-data` | Rebuild the initial [60 files of recorded inputs](remedy-pdfs-v1.json). Three scored campaign series were still missing at this stage. |
 | `just replay remedy-pdfs-v1 knowledge` | Check the dependency links for the earlier three-clearance result. |

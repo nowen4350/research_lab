@@ -104,6 +104,8 @@ Take the largest count definitely on or before the deadline and the smallest def
 
 ## Reproduction
 
+Replay the [full release](../../releases/remedy-time-v1.json) with `just replay remedy-time-v1 remedy-time` using Git alone, or `just replay remedy-time-v1 remedy-time-data` with saved data. For the [earlier PDF-only calculation](../../releases/remedy-pdfs-v1.json), use `just replay remedy-pdfs-v1 remedy-time`. The [release guide](../../releases/#factories-and-suppliers) includes the corresponding Lean and graph commands.
+
 From the repository root use the [locked environment](../../README.md). None of these checks downloads evidence.
 
 | Check | What runs |

@@ -11,6 +11,7 @@ To see the work blocking the main question, run `python3 frontier init` followed
 ## Who gains when software costs fall?
 
 - **[Does more production mean more income at home?](constraint-tests/)** A software license brought equity in a Chinese venture. The [ownership calculation](constraint-tests/ownership.md) separates extra units from the direction of payments. A [Model 3 launch comparison](constraint-tests/launch.md) changes with the starting date.
+- **[How quickly does a released update reach installed equipment?](remedy-time/)** In five of six comparisons the remote remedy led by over ten points on reported completions at day 180. [Ford’s second visits and Fisker’s disputed count](remedy-time/field.md) show why verified installations need their own records.
 - **[When does cheaper software change what ships?](delivery-frontier/)** In the model, releasing a design a week earlier recovers three units when an acceptance window closes and none when a part arrives late. The [decision test](delivery-frontier/timing.md#choosing-before-the-interruption-is-known) separates the deadline from the buyer’s objective.
 - **[Which producers gain more?](productive-capacity/expansion.md)** A plant that can match its competitor's output can still gain fewer units from a discount. Compare [quality checks](productive-capacity/validation.md), [backup supply](domestic-output/assembly.md) and the [industrial research plan](../frontier/industrial.md).
 - **[What can governments tell us about AI?](policy-signals/)** Compare [proposals and delivery records](policy-signals/comparison.md) and [two models of communication](policy-signals/game.md). A clear order can still be a poor forecast.
@@ -69,7 +70,7 @@ The tables give checks for the current checkout. The [release guide](../releases
 
 ### Factories and suppliers
 
-[Replay commands](../releases/#factories-and-suppliers) · [Assembly input manifest](../releases/assembly-v1.json)
+[Replay commands](../releases/#factories-and-suppliers) · [Assembly input manifest](../releases/assembly-v1.json) · [Remedy inputs](../releases/remedy-time-v1.json) · [PDF-only inputs](../releases/remedy-pdfs-v1.json)
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
