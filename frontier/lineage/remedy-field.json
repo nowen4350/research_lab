@@ -44,9 +44,9 @@
     },
     {
       "id": "claim:remedy-secondary",
-      "title": "Both other mixed-route comparisons are open. Two secondary Ocean comparisons clear for cumulative counts.",
+      "title": "The EV9 comparison clears and the Lightning comparison remains open. Two secondary Ocean comparisons clear for cumulative counts.",
       "status": "conditional",
-      "test": "Retrieve the Kia seat table, recheck the notification exception for 24V865 and preserve the two shared comparisons."
+      "test": "Check the Kia seat table, recheck the notification exception for 24V865 and preserve the two shared comparisons."
     },
     {
       "id": "claim:remedy-trim",
@@ -71,6 +71,36 @@
       "title": "The written eligibility rule admits campaigns where a remote release, stop-sale instruction or disablement precedes the recorded receipt date.",
       "status": "observed",
       "test": "Obtain dated release and installation logs by eligible hardware type. Check the offset between deployment, notice and receipt."
+    },
+    {
+      "id": "evidence:ocean-scope",
+      "title": "The service bulletin names the US population and one remote labor unit. The transfer agreement covers infrastructure and rollout.",
+      "status": "observed",
+      "test": "Read TSB-10062408 pp. 1–2 and 1047-1 pp. 2–3. Seek hours actually worked, cloud service costs and confirmed installs."
+    },
+    {
+      "id": "evidence:ocean-estimate",
+      "title": "The June status report repeats an estimate of about 86 percent across two named software versions. The owners association disputes it.",
+      "status": "observed",
+      "test": "Review 1047 paragraph 21 and the separate 1048 response against any subsequent certification. Distinguish population and version."
+    },
+    {
+      "id": "assumption:ocean-definition",
+      "title": "Test a common denominator of 7,745, inclusion of March completions in June successes and an illustrative 50 basis point tolerance above 86 percent.",
+      "status": "scenario",
+      "test": "Obtain both definitions, cohort membership and an exact count. Relax each matching restriction separately."
+    },
+    {
+      "id": "claim:ocean-terms",
+      "title": "Fisker recorded a remote labor allowance. The service handoff also identified connectivity, cloud operations and maintenance responsibilities.",
+      "status": "observed",
+      "test": "Measure verified completions, labor, service availability and costs at actual volume. Do not substitute a billing unit for time worked."
+    },
+    {
+      "id": "claim:ocean-reconcile",
+      "title": "Under the scenario rate cap at least 850 March entries would lie outside the later success count for the same fleet.",
+      "status": "exploratory",
+      "test": "Verify the two denominators and whether the versions measure the same success. Change the rate tolerance and inspect the minimum feasible later denominator."
     }
   ],
   "links": [
@@ -175,7 +205,7 @@
         "research/remedy-time/reports-files.json#/documents/24v865-q9908"
       ],
       "locator": "research/remedy-time/field.md#six-secondary-comparisons",
-      "reason": "Check the truck, EV9 cluster and Ocean records and their earlier versions. Missing Kia seat data retain the full interval."
+      "reason": "Check the truck, EV9 cluster and Ocean records and their earlier versions. The initial score left the missing Kia seat series unrestricted."
     },
     {
       "source": "claim:remedy-secondary",
@@ -514,6 +544,153 @@
       ],
       "locator": "research/remedy-time/field.md#work-before-the-clock-starts",
       "reason": "The complete source and diagnostics registers allow the companion to be reproduced."
+    },
+    {
+      "source": "evidence:remedy-ford",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-archive"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "New rows extend three Bronco series. They change the notice-clock comparison and leave the day 180 receipt counts intact."
+    },
+    {
+      "source": "claim:remedy-secondary",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-archive",
+        "field:research/remedy-time/agency.json#/tables/24v962-agency/rows/1/done"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "The agency data fill the Kia seat series and extend the Ocean and Lightning series."
+    },
+    {
+      "source": "claim:remedy-prior-ocean",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-archive"
+      ],
+      "locator": "research/remedy-time/field.md#six-secondary-comparisons",
+      "reason": "The earlier Ocean quarters remain unchanged in the longer series."
+    },
+    {
+      "source": "research/remedy-time/field.md",
+      "relation": "reports",
+      "targets": [
+        "claim:ocean-terms",
+        "claim:ocean-reconcile"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "Keep contractual scope and the definition test separate from the day 180 score."
+    },
+    {
+      "source": "research/remedy-time/field.md",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/review-files.json"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "The register distinguishes the original bulletin and two reviewed extracts."
+    },
+    {
+      "source": "evidence:ocean-scope",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/review-files.json#/documents/service",
+        "research/remedy-time/review-files.json#/documents/trustee"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "The two-page technical record and the agreement identify the included work."
+    },
+    {
+      "source": "evidence:ocean-estimate",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/review-files.json#/documents/trustee",
+        "research/remedy-time/review-files.json#/documents/owners"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "The first text records an attributed estimate. The other provides a specific objection. Extracts require verification against the filings."
+    },
+    {
+      "source": "claim:ocean-terms",
+      "relation": "uses",
+      "targets": [
+        "evidence:ocean-scope",
+        "research/remedy-time/remedy_checks.py"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "The service code records an allowance and the agreement names separate operating inputs."
+    },
+    {
+      "source": "claim:ocean-reconcile",
+      "relation": "assumes",
+      "targets": [
+        "assumption:ocean-definition"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "Comparable cohorts, nesting and the illustrative rounding tolerance jointly fail the consistency check."
+    },
+    {
+      "source": "claim:ocean-reconcile",
+      "relation": "uses",
+      "targets": [
+        "evidence:ocean-estimate",
+        "evidence:remedy-fisker",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/test_remedy_time.py",
+        "field:research/remedy-time/agency.json#/tables/24v623-agency/rows/2/done",
+        "field:research/remedy-time/diagnostics.json#/ocean/min_absent"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "The March count is compared with an illustrative upper bound derived from the reported estimate."
+    },
+    {
+      "source": "claim:ocean-reconcile",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Rework.absent"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "The early list splits into members inside and outside a later list whose size is capped."
+    },
+    {
+      "source": "claim:ocean-reconcile",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.ocean_missing",
+        "lean:Studies.RemedyTime.ocean_nested"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "Check the numerical bound, the minimum alternative population and the tolerance with fixed denominator."
+    },
+    {
+      "source": "assumption:ocean-definition",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:ocean-estimate"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "The later source names two versions and the association disputes what counted. This challenges an interpretation of completion."
+    },
+    {
+      "source": "q:capacity.remedies",
+      "relation": "uses",
+      "targets": [
+        "claim:ocean-reconcile",
+        "claim:ocean-terms"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "The next comparison needs version-level counts and actual service inputs."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "context",
+      "targets": [
+        "claim:ocean-terms"
+      ],
+      "locator": "research/remedy-time/field.md#did-the-same-ocean-vehicles-receive-the-whole-update",
+      "reason": "An operating agreement identifies complements to replication. It supplies no estimate of national incidence."
     }
   ]
 }

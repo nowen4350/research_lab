@@ -8,7 +8,7 @@
     },
     {
       "id": "evidence:remedy-tesla",
-      "title": "Three Cybertruck series include a single early camera observation and later wiper and trim observations.",
+      "title": "The camera campaign has two reports bracketing the deadline. The two physical campaigns supply different bounds.",
       "status": "observed",
       "test": "Check all dated tables and the printed definition, including the two wiper and two trim vintages."
     },
@@ -20,9 +20,9 @@
     },
     {
       "id": "evidence:remedy-rivian",
-      "title": "Two remote Rivian tables were located. Neither required physical quarterly series was recovered.",
+      "title": "The agency data add both physical Rivian series to the initial two software ones.",
       "status": "observed",
-      "test": "Check the selected remote tables and seek 25V085 and 25V387 completions from the same official archive."
+      "test": "Recheck the complete agency numbers, the headlamp notice after day 180 and the turn signal record at 2025 Q4."
     },
     {
       "id": "assumption:remedy-measure",
@@ -50,9 +50,9 @@
     },
     {
       "id": "claim:remedy-main",
-      "title": "Three of six primary pairs definitely exceed a ten-point lead at day 180. None definitely fails and the universal prediction stays open.",
+      "title": "Five of six primary pairs definitely exceed a ten-point lead at day 180. None definitely fails and the universal prediction stays open.",
       "status": "conditional",
-      "test": "Retrieve the missing physical quarters, test the Fisker threshold and compare alternate clocks. Keep the original six fixed."
+      "test": "Obtain the day 180 Fisker OS completion count, test the threshold and compare alternate clocks. Keep the original six fixed."
     },
     {
       "id": "claim:remedy-growth",
@@ -62,15 +62,33 @@
     },
     {
       "id": "claim:remedy-average",
-      "title": "The six-pair mean floor exceeds 18.66 points on receipt time and falls below ten on notice time or without Tesla.",
+      "title": "The six-pair mean floor exceeds 42.89 points on receipt time and 24 points on notice time.",
       "status": "exploratory",
       "test": "Check shared campaigns and all eight choices of one comparison per maker. Recalculate after each issuer exclusion."
     },
     {
       "id": "claim:remedy-counts",
-      "title": "One dated headlamp total decides its pair. The Ocean and turn signal comparisons can require two counts.",
+      "title": "The recovered headlamp and turn signal counts decide both pairs. The Ocean versus handle result still needs a finer observation.",
       "status": "exploratory",
       "test": "Obtain the specified dated totals. Compare at the strict cutoffs and test adjacent integers."
+    },
+    {
+      "id": "evidence:remedy-archive",
+      "title": "The dated NHTSA tabular archive covers all 19 scored campaigns in 143 rows.",
+      "status": "observed",
+      "test": "Parse all thirteen fields and reproduce the 77,455-row selection with all three trailing zeros in the identifiers."
+    },
+    {
+      "id": "claim:remedy-coverage",
+      "title": "Ninety rows in 27 PDFs agree with matching agency records. The expanded file adds 84 distinct quarters. The count of clear primary pairs rises from three to five.",
+      "status": "observed",
+      "test": "Replay the initial result separately and compare the two complete versions. Check for changes in printed notice dates or suppression of earlier quarters."
+    },
+    {
+      "id": "claim:remedy-window",
+      "title": "The six-pair rule fails on days 102 through 133 and clears on days 223 through 476 under quarter-end dating.",
+      "status": "exploratory",
+      "test": "Check every integer deadline, both clocks, filing windows and direct corner comparisons. Confirm all six applications against the integer inputs in Lean."
     }
   ],
   "links": [
@@ -154,7 +172,7 @@
         "research/remedy-time/reports-files.json#/documents/25v585-q8261"
       ],
       "locator": "research/remedy-time/README.md#what-the-records-support",
-      "reason": "These two remote tables supply the left endpoints. Missing physical series are unrestricted."
+      "reason": "The remote tables supply early counts. Earlier coverage left both physical series unrestricted."
     },
     {
       "source": "research/remedy-time/README.md",
@@ -185,7 +203,7 @@
         "claim:remedy-main"
       ],
       "locator": "research/remedy-time/README.md#six-results-on-the-receipt-clock",
-      "reason": "The frozen prediction is universal. The decision remains open with three unresolved pairs."
+      "reason": "The frozen prediction is universal. The decision remains open with one unresolved pair."
     },
     {
       "source": "model:remedy-history",
@@ -302,7 +320,7 @@
         "claim:remedy-counts"
       ],
       "locator": "research/remedy-time/README.md#which-missing-count-would-settle-a-comparison",
-      "reason": "The current intervals imply a concrete target for each remaining observation."
+      "reason": "The remaining count thresholds follow from the current intervals. The earlier requests can be checked against the recovered data."
     },
     {
       "source": "claim:remedy-counts",
@@ -311,7 +329,7 @@
         "claim:remedy-main",
         "research/remedy-time/remedy_checks.py",
         "research/remedy-time/diagnostics.json",
-        "field:research/remedy-time/diagnostics.json#/requests/24V827~125V085/right_highest_clear"
+        "field:research/remedy-time/diagnostics.json#/requests/24V623~124V466/left_lowest_clear"
       ],
       "locator": "research/remedy-time/README.md#which-missing-count-would-settle-a-comparison",
       "reason": "A single additional observation must beat the adverse bound from the other campaign."
@@ -366,8 +384,8 @@
       "source": "claim:remedy-average",
       "relation": "applies",
       "targets": [
-        "lean:Studies.RemedyTime.mean_floor",
-        "lean:Studies.RemedyTime.notice_floor"
+        "lean:Studies.RemedyTime.archive_mean",
+        "lean:Studies.RemedyTime.archive_notice"
       ],
       "locator": "research/remedy-time/README.md#what-lean-proves",
       "reason": "Check the arithmetic on the six lower differences and adverse maker choices without a sampling claim."
@@ -411,6 +429,167 @@
       ],
       "locator": "research/remedy-time/README.md#how-much-changed-after-filing",
       "reason": "Separate caps from the manufacturer account and the earlier Ocean table illustrate a definite failure on increments."
+    },
+    {
+      "source": "evidence:remedy-archive",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/agency-files.json#/files/RCL_Qtrly_Rpts.txt",
+        "research/remedy-time/agency-files.json#/files/FLAT_RCL_Qrtly_Rpts.zip",
+        "research/remedy-time/quarter_tables.py",
+        "research/remedy-time/agency.json",
+        "field:research/remedy-time/agency.json#/rows_scanned"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Read the archived quarter table and its contemporaneous field dictionary. The snapshot date is distinct from the latest submission."
+    },
+    {
+      "source": "evidence:remedy-rivian",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-archive",
+        "field:research/remedy-time/agency.json#/tables/25v085-agency/rows/0/done",
+        "field:research/remedy-time/agency.json#/tables/25v387-agency/rows/1/done"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "The two physical upper counts come from the agency series alone."
+    },
+    {
+      "source": "evidence:remedy-fisker",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-archive",
+        "field:research/remedy-time/agency.json#/tables/24v623-agency/rows/1/done",
+        "field:research/remedy-time/agency.json#/tables/24v466-agency/rows/1/done"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Check 3,503 and 3,074 against the extended series, including later reporting for the one-year contrast."
+    },
+    {
+      "source": "evidence:remedy-tesla",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-archive",
+        "field:research/remedy-time/agency.json#/tables/24v718-agency/rows/1/done"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "The next quarterly report caps the camera count at 26,742."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-coverage"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Keep the earlier score visible and explain which missing tables changed the result."
+    },
+    {
+      "source": "claim:remedy-coverage",
+      "relation": "uses",
+      "targets": [
+        "evidence:remedy-archive",
+        "research/remedy-time/reports-files.json",
+        "research/remedy-time/reports.json",
+        "research/remedy-time/pdf-results.json",
+        "research/remedy-time/test_remedy_time.py",
+        "claim:remedy-main",
+        "field:research/remedy-time/pdf-results.json#/summary/receipt/clears"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Holding predictions fixed, compare selected PDF versions, repeated fields, and the full agency file."
+    },
+    {
+      "source": "claim:remedy-coverage",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.mean_floor",
+        "lean:Studies.RemedyTime.notice_floor"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "The older arithmetic applies only to PDF coverage. It illustrates how retrieving additional tables changes the mean."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "context",
+      "targets": [
+        "https://eletric-vehicles.com/rivian/rivian-says-it-remedied-1842-more-r1s-in-turn-signal-recall-in-third-quarter/"
+      ],
+      "locator": "research/remedy-time/README.md#what-the-records-support",
+      "reason": "Secondary reporting prompted a search. Scores use the dated NHTSA filings only."
+    },
+    {
+      "source": "claim:remedy-counts",
+      "relation": "uses",
+      "targets": [
+        "claim:remedy-coverage"
+      ],
+      "locator": "research/remedy-time/README.md#which-missing-count-would-settle-a-comparison",
+      "reason": "The two formerly missing physical series make it possible to test the earlier proposed cutoffs."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:remedy-window"
+      ],
+      "locator": "research/remedy-time/README.md#a-deadline-can-change-the-answer-twice",
+      "reason": "Sweep all 731 deadlines, labeling the unregistered analysis separately."
+    },
+    {
+      "source": "claim:remedy-window",
+      "relation": "uses",
+      "targets": [
+        "claim:remedy-main",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/test_remedy_time.py",
+        "proofs/CheckRemedy.lean",
+        "field:research/remedy-time/diagnostics.json#/deadlines/receipt/clears/0/0",
+        "field:research/remedy-time/diagnostics.json#/deadlines/receipt/clears/0/1"
+      ],
+      "locator": "research/remedy-time/README.md#a-deadline-can-change-the-answer-twice",
+      "reason": "The exact upper and lower counts use the same fixed populations. The two independent verifications check every deadline and two uniform bounds."
+    },
+    {
+      "source": "claim:remedy-window",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Completion.during",
+        "lean:ResearchLab.Completion.nowhere"
+      ],
+      "locator": "research/remedy-time/README.md#a-deadline-can-change-the-answer-twice",
+      "reason": "Monotone paths allow dated bounds to establish a strict comparison or its failure over a whole interval."
+    },
+    {
+      "source": "claim:remedy-window",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RemedyTime.early_failure",
+        "lean:Studies.RemedyTime.all_six"
+      ],
+      "locator": "research/remedy-time/README.md#a-deadline-can-change-the-answer-twice",
+      "reason": "The Ocean comparison fails for every early date in the identified interval. All six pairs later clear at every date in the common interval."
+    },
+    {
+      "source": "claim:remedy-main",
+      "relation": "uses",
+      "targets": [
+        "proofs/CheckRemedy.lean",
+        "research/remedy-time/remedy_checks.py",
+        "research/remedy-time/diagnostics.json"
+      ],
+      "locator": "research/remedy-time/README.md#what-lean-proves",
+      "reason": "Check the active count intervals in lock order and use the kernel to verify the arithmetic of all six day 180 decisions."
+    },
+    {
+      "source": "research/remedy-time/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/remedy-time/agency-files.json",
+        "releases/remedy-pdfs-v1.json"
+      ],
+      "locator": "research/remedy-time/README.md#reproduction",
+      "reason": "The two-source study preserves the PDF-only score in its own replayable release."
     }
   ]
 }

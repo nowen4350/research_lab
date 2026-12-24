@@ -66,4 +66,17 @@ theorem bounds {α : Type*} [DecidableEq α] (population initial affected fixed 
   have small := Finset.card_le_card (Finset.inter_subset_right (s₁ := initial) (s₂ := affected))
   omega
 
+/-- If a later list is subject to a rate cap, how many earlier units
+must be missing from it? No nesting or shared denominator is assumed. -/
+theorem absent {α : Type*} [DecidableEq α] (early late : Finset α)
+    (scale rate n : Nat) (cap : scale * late.card ≤ rate * n) :
+    scale * early.card ≤ scale * (early \ late).card + rate * n := by
+  have sub := Finset.card_le_card (Finset.inter_subset_right (s₁ := early) (s₂ := late))
+  calc
+    _ = scale * ((early \ late).card + (early ∩ late).card) := by
+      rw [Finset.card_sdiff_add_card_inter]
+    _ ≤ _ := by
+      rw [Nat.mul_add]
+      exact Nat.add_le_add_left ((Nat.mul_le_mul_left scale sub).trans cap) _
+
 end ResearchLab.Rework

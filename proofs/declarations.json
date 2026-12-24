@@ -506,6 +506,15 @@
         "ResearchLab.Completion.stamp"
       ]
     },
+    "ResearchLab.Completion.during": {
+      "kind": "theorem",
+      "line": 284,
+      "path": "proofs/ResearchLab/Economics/Completion.lean",
+      "uses": [
+        "ResearchLab.Completion.Leads",
+        "ResearchLab.Completion.easier"
+      ]
+    },
     "ResearchLab.Completion.easier": {
       "kind": "theorem",
       "line": 154,
@@ -614,6 +623,15 @@
         "ResearchLab.Completion.Between",
         "ResearchLab.Completion.Fits",
         "ResearchLab.Completion.Record"
+      ]
+    },
+    "ResearchLab.Completion.nowhere": {
+      "kind": "theorem",
+      "line": 292,
+      "path": "proofs/ResearchLab/Economics/Completion.lean",
+      "uses": [
+        "ResearchLab.Completion.Leads",
+        "ResearchLab.Completion.easier"
       ]
     },
     "ResearchLab.Completion.pending": {
@@ -2164,6 +2182,12 @@
       "path": "proofs/ResearchLab/Economics/Rework.lean",
       "uses": []
     },
+    "ResearchLab.Rework.absent": {
+      "kind": "theorem",
+      "line": 71,
+      "path": "proofs/ResearchLab/Economics/Rework.lean",
+      "uses": []
+    },
     "ResearchLab.Rework.bounds": {
       "kind": "theorem",
       "line": 57,
@@ -3198,6 +3222,28 @@
         "Studies.RemedyTime.cameraRow"
       ]
     },
+    "Studies.RemedyTime.all_six": {
+      "kind": "theorem",
+      "line": 129,
+      "path": "proofs/Studies/RemedyTime.lean",
+      "uses": [
+        "ResearchLab.Completion.Leads",
+        "ResearchLab.Completion.during",
+        "Studies.RemedyTime.limits"
+      ]
+    },
+    "Studies.RemedyTime.archive_mean": {
+      "kind": "theorem",
+      "line": 140,
+      "path": "proofs/Studies/RemedyTime.lean",
+      "uses": []
+    },
+    "Studies.RemedyTime.archive_notice": {
+      "kind": "theorem",
+      "line": 154,
+      "path": "proofs/Studies/RemedyTime.lean",
+      "uses": []
+    },
     "Studies.RemedyTime.bronco": {
       "kind": "theorem",
       "line": 52,
@@ -3247,6 +3293,15 @@
         "ResearchLab.Completion.Leads"
       ]
     },
+    "Studies.RemedyTime.early_failure": {
+      "kind": "theorem",
+      "line": 116,
+      "path": "proofs/Studies/RemedyTime.lean",
+      "uses": [
+        "ResearchLab.Completion.Leads",
+        "ResearchLab.Completion.nowhere"
+      ]
+    },
     "Studies.RemedyTime.lamps": {
       "kind": "theorem",
       "line": 43,
@@ -3254,6 +3309,12 @@
       "uses": [
         "ResearchLab.Completion.Leads"
       ]
+    },
+    "Studies.RemedyTime.limits": {
+      "kind": "def",
+      "line": 124,
+      "path": "proofs/Studies/RemedyTime.lean",
+      "uses": []
     },
     "Studies.RemedyTime.mean_floor": {
       "kind": "theorem",
@@ -3275,6 +3336,20 @@
         "ResearchLab.Completion.Leads",
         "ResearchLab.Completion.easier"
       ]
+    },
+    "Studies.RemedyTime.ocean_missing": {
+      "kind": "theorem",
+      "line": 162,
+      "path": "proofs/Studies/RemedyTime.lean",
+      "uses": [
+        "ResearchLab.Rework.absent"
+      ]
+    },
+    "Studies.RemedyTime.ocean_nested": {
+      "kind": "theorem",
+      "line": 170,
+      "path": "proofs/Studies/RemedyTime.lean",
+      "uses": []
     },
     "Studies.RemedyTime.overlap": {
       "kind": "theorem",
@@ -3776,7 +3851,7 @@
     "proofs/ResearchLab/Economics/Capital.lean": "5c6bbcf04fd93826e73f2a7a79df335f5e6d5e89659e4438a83f7719ebf7c8dd",
     "proofs/ResearchLab/Economics/CheapTalk.lean": "4575da7e74603069f367a14c4a39edc5604fa46a27dca9bc08c2b9e723930463",
     "proofs/ResearchLab/Economics/Cohorts.lean": "e4c0a3ab64efb841d85744fffe7338a0f7be16bff4ec9e32457b9ee5ceecc9ed",
-    "proofs/ResearchLab/Economics/Completion.lean": "7766297d05957c9e70162fa2e69d81e50eba616b48e976c29ccb33abcf12875c",
+    "proofs/ResearchLab/Economics/Completion.lean": "1b365278c0ec5e05fe0efb992e6d12f4eaffbf89383c604c828e8e23905f6b94",
     "proofs/ResearchLab/Economics/Components.lean": "33c5e40591f3839dcbf9cffd208b6b85361d23c45b46b36bf60ffbe294fd0b36",
     "proofs/ResearchLab/Economics/CurtailedStorage.lean": "cefb3db98ec43b306183cd7e6c8b9eb4554d9ca45435c18521faac362a95e5e8",
     "proofs/ResearchLab/Economics/DeliveryWindow.lean": "ebd0c8aaca36554a73a0c850f4f2d90eb1fb9bdb754df55946ccd6b901f4b4b5",
@@ -3793,7 +3868,7 @@
     "proofs/ResearchLab/Economics/QueueDecision.lean": "7b25b9d885f4e2358cdc0cb0ed478565865e06679346a930240f5821288b4224",
     "proofs/ResearchLab/Economics/Renewals.lean": "241f4205eeff04454e83b1260e2b76b46d7faf3a5a24eb90f917da8edfd6c47e",
     "proofs/ResearchLab/Economics/Reserves.lean": "60f65e909218132db95f37fb1db1f6586217afd221a3baf83f1e92a1a50d044e",
-    "proofs/ResearchLab/Economics/Rework.lean": "fe8ff70d3fa32f6902123520130d67c6b0c7fd3151f1977246ac1bdc0b598158",
+    "proofs/ResearchLab/Economics/Rework.lean": "a1927e6f7b7645248b1ae529b63d3179819800d83fcb3dec7cfd17e1cff4c86a",
     "proofs/ResearchLab/Economics/Shiftable.lean": "0ebedc5498030a3ebe32251c6f2573d752e63e3ef9f79a7e22a6b5d3d660abce",
     "proofs/ResearchLab/Economics/Stocks.lean": "f37a37ab8312465fa9a6e1dff3feb30bd55312c571b04182a5c02a728c7fea2b",
     "proofs/ResearchLab/Economics/VerifiedSignal.lean": "b8aa8d11f7dd57e17249005d017765757c47e176ea184113ea532f65325d0477",
@@ -3822,7 +3897,7 @@
     "proofs/Studies/Production.lean": "a289285ddb15096d642914f159c4429cbf6c03d7201dbd0132a63e76f973cb9c",
     "proofs/Studies/Project2025.lean": "2627c80eab4e7c3be93105a73f8ad5878150a3511890eaef9d1ee32e1f35d258",
     "proofs/Studies/Recall.lean": "f84872c0a42d7bed4ec9a46f79cbca1bbf379430e45eb2187c6a53f40a48c41c",
-    "proofs/Studies/RemedyTime.lean": "1b70cb0fe9c0646998017f349703d4194819409adb29663783c6f86b54608787",
+    "proofs/Studies/RemedyTime.lean": "53b72036a214d333649df74a79221a1f33d6e1f88281892f12d6bf4cdb9ce3ad",
     "proofs/Studies/Renewal.lean": "aef08d42957c864dca05cbc3da9a9ef81893cf8659ec660b99effb48aad8691b",
     "proofs/Studies/RobotParts.lean": "5a304f1fbaf8802fe80922682a07651b0c418eaf8b9fd9cbd7d2ddaa7385a219",
     "proofs/Studies/Robotics.lean": "5a9d447eb31a33a5e5ad4fb55eb262e25a0a80f64529e23aa3d7ee277234585f",

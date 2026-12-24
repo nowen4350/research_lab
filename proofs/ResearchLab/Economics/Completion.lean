@@ -278,4 +278,21 @@ theorem prior_limit (a b n m prior k y : Nat)
   unfold Leads
   omega
 
+/-- Certify any deadline in a window at once. A lower bound from
+the start and an upper bound from the end suffice on two monotone paths.
+Neither the gap nor the outcome of the pointwise test need be monotone. -/
+theorem during (a b n m l r x y : Nat) (f g : Nat → Nat) (inc : Monotone f) (up : Monotone g)
+    (lo : x ≤ f l) (hi : g r ≤ y) (gap : Leads a b n m x y) :
+    ∀ d, l ≤ d → d ≤ r → Leads a b n m (f d) (g d) := by
+  intro d left right
+  exact easier _ _ _ _ _ _ _ _ (lo.trans (inc left)) ((up right).trans hi) gap
+
+/-- A favorable corner that misses the hurdle rules out every deadline
+in that window, even if the two series advance on different days. -/
+theorem nowhere (a b n m l r x y : Nat) (f g : Nat → Nat) (inc : Monotone f) (up : Monotone g)
+    (hi : f r ≤ x) (lo : y ≤ g l) (gap : ¬ Leads a b n m x y) :
+    ∀ d, l ≤ d → d ≤ r → ¬ Leads a b n m (f d) (g d) := by
+  intro d left right wins
+  exact gap (easier _ _ _ _ _ _ _ _ ((inc right).trans hi) (lo.trans (up left)) wins)
+
 end ResearchLab.Completion

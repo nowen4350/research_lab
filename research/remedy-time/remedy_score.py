@@ -6,7 +6,7 @@ from pathlib import Path
 
 from bounds import THRESHOLD, all_pairs, break_count, difference, verdict, window
 from frame import HERE, load, read, require, screen
-from quarter_tables import pull, select
+from quarter_tables import agency, pull, select
 
 SCENARIOS = {
     "receipt": dict(),
@@ -31,12 +31,14 @@ def compare(a, b):
     return dict(low=percent(gap[0]), high=percent(gap[1]), decision=verdict(gap))
 
 
-def run(sample, locked, archive):
+def run(sample, locked, archive, official=None):
     campaigns = sample["campaigns"]
     active = [p for p in locked["pairs"] if p["group"] != "ineligible"]
     require(locked["primary_day"] == 180 and F(locked["minimum_lead"]) == THRESHOLD, "frozen rule")
     codes = {p[k] for p in active for k in ("left", "right")}
-    audits = select(archive, codes)
+    audits = select(archive, codes, official)
+    if official is not None:
+        archive = archive | official["tables"]
     chosen = audits["chosen"]
     selected = {k: archive[v] for k, v in chosen.items()}
     audits["notice_mismatch"] = [
@@ -94,14 +96,22 @@ def run(sample, locked, archive):
 def audit(root=None):
     sample, locked = load()
     archive = read(HERE / "reports.json")
+    official = read(HERE / "agency.json")
+    old = run(sample, locked, archive)
+    require(old == read(HERE / "pdf-results.json"), "initial PDF score")
     if root is not None:
         require(screen(root) == sample, "sampling frame")
         require(pull(root) == archive, "quarter rows changed")
-    report = run(sample, locked, archive)
+        checked = agency(root.parent / "quarterly-v1", set(old["intervals"]))
+        require(checked == official, "agency rows changed")
+    report = run(sample, locked, archive, official)
+    require(not report["audit"]["changes"], "reconcile campaign conflicts")
     require(report == read(HERE / "results.json"), "score differs")
     print(
         len(archive),
-        "documents,",
+        "PDFs plus",
+        official["rows_scanned"],
+        "agency rows scanned,",
         report["audit"]["n_records"],
         "rows,",
         len(report["audit"]["chosen"]),

@@ -207,6 +207,7 @@ verify-proofs:
     cd proofs/vendor && sha256sum --check SHA256SUMS
     cd proofs && lake build && lake env lean Audit.lean && lake env lean CheckPeak.lean
     cd proofs && lake env lean CheckRentals.lean
+    cd proofs && lake env lean CheckRemedy.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 

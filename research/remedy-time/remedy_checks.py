@@ -8,7 +8,7 @@ from math import ceil, floor
 from pathlib import Path
 from statistics import mean
 
-from bounds import THRESHOLD, difference, window
+from bounds import THRESHOLD, all_pairs, difference, verdict, window
 from frame import HERE, load, read, require
 from pypdf import PdfReader
 from quarter_tables import anchors, archived
@@ -203,10 +203,108 @@ def rework(n, c, s, f):
     return [max(0, c - s) + f, min(c, n - s) + f]
 
 
+def runs(days):
+    spans = []
+    for d in days:
+        if not spans or d > spans[-1][1] + 1:
+            spans.append([d, d])
+        else:
+            spans[-1][1] = d
+    return spans
+
+
+def deadlines(selected, frame, pairs, **params):
+    """Explore each integer deadline in the first two years. Changes are
+    possible only at dates that can tighten or relax a one-sided bound.
+    """
+    codes = {k for pair in pairs for k in pair}
+    days = {"clears": [], "open": [], "fails": []}
+    for day in range(731):
+        values = {k: window(frame[k], selected[k], day=day, **params)[0] for k in codes}
+        label = all_pairs([verdict(difference(values[a], values[b])) for a, b in pairs])
+        days[label].append(day)
+    return {label: runs(ds) for label, ds in days.items()}
+
+
+def baseline_at_year(selected, frame, pairs):
+    codes = {k for pair in pairs for k in pair}
+    year = limits(selected, frame, codes, day=365)
+    return after_receipt(pairs, frame, selected, year)["growth"]
+
+
+def proof_rows(selected, frame, pairs, spans):
+    """Export integer bounds in lock order for the Lean application check."""
+    codes = {k for pair in pairs for k in pair}
+    start = limits(selected, frame, codes, day=223)
+    end = limits(selected, frame, codes, day=476)
+    data = []
+    for a, b in pairs:
+        n, m = frame[a]["population"], frame[b]["population"]
+        keyed = [
+            spans[a][0] * n,
+            spans[a][1] * n,
+            spans[b][0] * m,
+            spans[b][1] * m,
+            start[a][0] * n,
+            end[b][1] * m,
+        ]
+        require(all(k.denominator == 1 for k in keyed), "integer certificate counts")
+        data.append(
+            dict(
+                pair=a + "/" + b,
+                n=n,
+                m=m,
+                receipt=[int(k) for k in keyed[:4]],
+                window=[int(k) for k in keyed[4:]],
+                decision=verdict(difference(spans[a], spans[b])),
+            )
+        )
+    return data
+
+
+def reconcile(previous, population, rate, tolerance):
+    """Whole units and basis points. These are alternative ways of
+    reconciling reports, not simultaneous estimates or error counts.
+    """
+    require(
+        0 < previous <= population and 0 < rate <= rate + tolerance <= 10000, "coverage margins"
+    )
+    cap = rate + tolerance
+    maximum = population * cap // 10000
+    return dict(
+        earlier=previous,
+        population=population,
+        rate_bp=rate,
+        tolerance_bp=tolerance,
+        max_count=maximum,
+        min_absent=max(0, previous - maximum),
+        min_population=ceil(F(10000 * previous, cap)),
+        min_tolerance_bp=max(0, ceil(F(10000 * previous, population)) - rate),
+    )
+
+
+def ocean_records(root, selected):
+    docs = read(HERE / "review-files.json")["documents"]
+    require(set(docs) == {"owners", "trustee", "service"}, "review file set")
+    require(docs["trustee"]["format"] == docs["owners"]["format"] == "excerpt", "text captures")
+    require(docs["service"]["format"] == "pdf", "service bulletin")
+    if root:
+        for k, d in docs.items():
+            path = archived(root.parent / "review-v1", k, d)
+            anchors(path, d)
+    quoted = next(v["text"] for v in docs["trustee"]["checks"] if "%" in v["text"])
+    require(quoted == "approximately 86%", "trustee estimate")
+    rate = int(quoted.split()[1].removesuffix("%")) * 100
+    row = next(r for r in selected["24V623"] if r["end"] == "2025-03-31")
+    return reconcile(row["done"], row["population"], rate, 50)
+
+
 def analyze(root=None):
     sample, lock = load()
     archive = read(HERE / "reports.json")
-    first = run(sample, lock, archive)
+    official = read(HERE / "agency.json")
+    first = run(sample, lock, archive, official)
+    archive = archive | official["tables"]
     require(first == read(HERE / "results.json"), "changed primary results")
     selected = {k: archive[v]["rows"] for k, v in first["audit"]["chosen"].items()}
     frame = sample["campaigns"]
@@ -226,7 +324,7 @@ def analyze(root=None):
                 right_at=date_at(frame, b),
                 **need(spans[a], spans[b], frame[a]["population"], frame[b]["population"]),
             )
-    require(len(requests) == 3, "primary unresolved pairs")
+    require(len(requests) == 1, "primary unresolved pairs")
 
     def count(code, side):
         units = spans[code][side] * frame[code]["population"]
@@ -248,11 +346,17 @@ def analyze(root=None):
         waves[day] = dict(
             original=c, second=f, units=rework(INPUTS["ford-main"], c, INPUTS["revisit"], f)
         )
-    c = selected["22V825"]
-    require(c[-1]["end"] == "2024-06-30", "June report")
-    jump = c[-1]["done"] - c[-2]["done"]
+    q_end = {v["end"]: v["done"] for v in selected["22V825"]}
+    jump = q_end["2024-06-30"] - q_end["2024-03-31"]
     return dict(
         means=means,
+        ocean=ocean_records(root, selected),
+        proof_rows=proof_rows(selected, frame, pairs, spans),
+        deadlines={
+            k: deadlines(selected, frame, pairs, **SCENARIOS[k])
+            for k in ["receipt", "notice", "late"]
+        },
+        one_year_growth=baseline_at_year(selected, frame, pairs),
         requests=requests,
         bronco_upper=ford,
         trim_lower=trim,
@@ -268,4 +372,4 @@ if __name__ == "__main__":
     parser.add_argument("--check", type=Path)
     args = parser.parse_args()
     require(analyze(args.check) == read(HERE / "diagnostics.json"), "sensitivity")
-    print("Six specifications and denominator checks, three open pairs, two measures of rework")
+    print("Six specifications, one open pair, two recheck margins, three Ocean records")

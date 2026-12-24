@@ -9,7 +9,7 @@ import pytest
 from bounds import ALL, window
 from frame import HERE, load, read
 from quarter_tables import table
-from remedy_checks import analyze, incremental, need, rework
+from remedy_checks import analyze, incremental, need, reconcile, rework
 from remedy_score import run
 
 HEAD = """Recall Quarterly Report 24V-001
@@ -113,7 +113,7 @@ def test_selection_with_revision_and_no_imputation():
     sample, lock = load()
     archive = read(HERE / "reports.json")
     result = run(sample, lock, archive)
-    assert result == read(HERE / "results.json")
+    assert result == read(HERE / "pdf-results.json")
     assert result["summary"]["receipt"] == dict(result="open", clears=3, open=3, fails=0)
     for key in result["audit"]["missing"]:
         r = result["intervals"][key]
@@ -133,7 +133,7 @@ def test_repeated_pairs_and_rework():
     details = analyze()
     assert details == read(HERE / "diagnostics.json")
     assert details["means"]["receipt"]["one_per_maker_low"] > 15
-    assert details["means"]["notice"]["mean_low"] < 10
+    assert details["means"]["notice"]["mean_low"] > 10
     assert details["rework"]["2024-03-31"]["units"] == [9923, 11574]
 
 
@@ -167,7 +167,7 @@ def test_new_completions_do_not_require_a_zero_baseline():
 
 def test_levels_and_growth_have_different_answers():
     changes = analyze()["after_receipt"]
-    assert changes["exclude_prefiled_clear"] == 3
+    assert changes["exclude_prefiled_clear"] == 4
     gaps = changes["growth"]
     assert len(gaps) == 6 and all(v["decision"] == "open" for v in gaps.values())
     assert gaps["24V718/24V456"]["low"] == round(-100 * 6793 / 11688, 4)
@@ -186,3 +186,118 @@ def test_prior_activity_can_disprove_an_increment_claim():
     assert caps["late"]["prior"] == 0 and not caps["late"]["rules_out_ten"]
     assert caps["r1_account"]["pairs"] == ["24V827/25V085"]
     assert caps["r1_account"]["max_lead_pp"] == 0 and caps["r1_account"]["rules_out_ten"]
+
+
+def test_agency_rows_expand_the_same_scored_campaigns():
+    sample, lock = load()
+    archive = read(HERE / "reports.json")
+    official = read(HERE / "agency.json")
+    result = run(sample, lock, archive, official)
+    assert result == read(HERE / "results.json")
+    audit = result["audit"]
+    assert (audit["selected_rows"], audit["n_records"], audit["repeated"]) == (143, 233, 90)
+    assert not (
+        audit["missing"]
+        or audit["changes"]
+        or audit["population_mismatch"]
+        or audit["notice_mismatch"]
+    )
+    assert {k for k, v in audit["chosen"].items() if not v.endswith("-agency")} == {
+        "22V411",
+        "24V827",
+    }
+    assert result["summary"]["receipt"] == dict(result="open", clears=5, open=1, fails=0)
+    assert result["summary"]["365"]["clears"] == 6
+    repeated = 0
+    for doc in archive.values():
+        bulk = official["tables"][doc["campaign"].lower() + "-agency"]
+        assert doc["notice"] == bulk["notice"]
+        entries = {row["number"]: row for row in bulk["rows"]}
+        for row in doc["rows"]:
+            assert dict(row, updated=None) == entries[row["number"]]
+            repeated += 1
+    assert repeated == 90
+
+
+def test_coverage_changes_and_conflicts_are_visible():
+    sample, lock = load()
+    pdf = read(HERE / "reports.json")
+    agency = read(HERE / "agency.json")
+    incomplete = deepcopy(agency)
+    del incomplete["tables"]["25v387-agency"]
+    with pytest.raises(ValueError, match="scored agency coverage"):
+        run(sample, lock, pdf, incomplete)
+    broken = deepcopy(agency)
+    broken["tables"]["24v718-agency"]["rows"][0]["number"] = 2
+    with pytest.raises(ValueError, match="agency numbering"):
+        run(sample, lock, pdf, broken)
+    revised = deepcopy(agency)
+    revised["tables"]["24v718-agency"]["rows"][0]["done"] -= 1
+    changes = run(sample, lock, pdf, revised)["audit"]["changes"]
+    assert changes == [["24V718", "2024-12-31", "24v718-q1671", "24v718-agency", ["done"]]]
+
+
+def test_every_deadline_against_direct_integer_inequalities():
+    # Use the agency rows alone. Two winning PDF versions contain identical series.
+    sample, lock = load()
+    frame = sample["campaigns"]
+    data = read(HERE / "agency.json")["tables"]
+    pairs = [(p["left"], p["right"]) for p in lock["pairs"] if p["group"] == "primary"]
+    dates = read(HERE / "diagnostics.json")["deadlines"]
+    assert dates["receipt"]["clears"] == [[223, 476]]
+    assert dates["receipt"]["fails"] == [[102, 133]]
+    assert dates["late"]["clears"] == [[252, 476]]
+    trials = 0
+    for variant in ("receipt", "notice", "late"):
+        windows = {}
+        for k in {k for pair in pairs for k in pair}:
+            origin = date.fromisoformat(frame[k]["notice" if variant == "notice" else "received"])
+            windows[k] = []
+            for row in data[k.lower() + "-agency"]["rows"]:
+                end = (date.fromisoformat(row["end"]) - origin).days
+                filed = (date.fromisoformat(row["filed"]) - origin).days
+                windows[k].append(
+                    (min(end, filed), max(end, filed) if variant == "late" else end, row["done"])
+                )
+        for d in range(731):
+            status = []
+            for left, right in pairs:
+                n = frame[left]["population"]
+                m = frame[right]["population"]
+                x = max([v for _, t, v in windows[left] if t <= d], default=0)
+                y = min([v for t, _, v in windows[left] if t >= d], default=n)
+                p = max([v for _, t, v in windows[right] if t <= d], default=0)
+                q = min([v for t, _, v in windows[right] if t >= d], default=m)
+                if 10 * (x * m - q * n) > n * m:
+                    status.append("clears")
+                elif 10 * (y * m - p * n) <= n * m:
+                    status.append("fails")
+                else:
+                    status.append("open")
+                trials += 1
+            expected = "fails" if "fails" in status else "open" if "open" in status else "clears"
+            actual = [k for k, spans in dates[variant].items() for a, b in spans if a <= d <= b]
+            assert actual == [expected]
+    assert trials == 13158
+
+
+def test_nested_reconciliation_and_identification():
+    result = analyze()["ocean"]
+    assert result["min_absent"] == 850 and result["max_count"] == 6699
+    assert result["min_population"] == 8728 and result["min_tolerance_bp"] == 1147
+    count = 0
+    for n in range(1, 11):
+        for c, rate, tol in product(range(1, n + 1), [2000, 5000, 8600], [0, 50, 1000]):
+            v = reconcile(c, n, rate, tol)
+            maximum = max(j for j in range(n + 1) if 10000 * j <= (rate + tol) * n)
+            assert n == v["population"]
+            assert v["min_absent"] == max(0, c - maximum)
+            d = v["min_population"]
+            assert (d - 1) * (rate + tol) < c * 10000 <= d * (rate + tol)
+            t = v["min_tolerance_bp"]
+            assert 10000 * c <= (rate + t) * n
+            assert t == 0 or 10000 * c > (rate + t - 1) * n
+            count += 1
+    assert count == 495
+    with pytest.raises(ValueError):
+        reconcile(3, 2, 8600, 50)

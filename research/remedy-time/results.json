@@ -2,70 +2,69 @@
   "audit": {
     "chosen": {
       "22V411": "22v411-q8619",
-      "22V825": "22v825-q3202",
-      "22V928": "22v928-q1498",
-      "23V165": "23v165-q6303",
-      "23V418": "23v418-q4230",
-      "23V801": "23v801-q8198",
-      "24V456": "24v456-q6459",
-      "24V457": "24v457-q7787",
-      "24V466": "24v466-q9495",
-      "24V499": "24v499-q0601",
-      "24V623": "24v623-q1218",
-      "24V718": "24v718-q1671",
-      "24V757": "24v757-q5541",
+      "22V825": "22v825-agency",
+      "22V928": "22v928-agency",
+      "23V165": "23v165-agency",
+      "23V418": "23v418-agency",
+      "23V801": "23v801-agency",
+      "24V456": "24v456-agency",
+      "24V457": "24v457-agency",
+      "24V466": "24v466-agency",
+      "24V499": "24v499-agency",
+      "24V623": "24v623-agency",
+      "24V718": "24v718-agency",
+      "24V757": "24v757-agency",
       "24V827": "24v827-q4142",
-      "24V865": "24v865-q9908",
-      "25V585": "25v585-q8261"
+      "24V865": "24v865-agency",
+      "24V962": "24v962-agency",
+      "25V085": "25v085-agency",
+      "25V387": "25v387-agency",
+      "25V585": "25v585-agency"
     },
-    "missing": [
-      "24V962",
-      "25V085",
-      "25V387"
-    ],
-    "repeated": 31,
+    "missing": [],
+    "repeated": 90,
     "changes": [],
     "notice_mismatch": [],
     "population_mismatch": [],
-    "selected_rows": 59,
-    "n_records": 90
+    "selected_rows": 143,
+    "n_records": 233
   },
   "summary": {
     "receipt": {
       "result": "open",
-      "clears": 3,
+      "clears": 5,
       "fails": 0,
-      "open": 3
+      "open": 1
     },
     "90": {
-      "result": "open",
-      "clears": 1,
-      "fails": 0,
-      "open": 5
-    },
-    "365": {
-      "result": "open",
-      "clears": 1,
-      "fails": 0,
-      "open": 5
-    },
-    "notice": {
       "result": "open",
       "clears": 2,
       "fails": 0,
       "open": 4
     },
+    "365": {
+      "result": "clears",
+      "clears": 6,
+      "fails": 0,
+      "open": 0
+    },
+    "notice": {
+      "result": "open",
+      "clears": 5,
+      "fails": 0,
+      "open": 1
+    },
     "late": {
       "result": "open",
-      "clears": 3,
+      "clears": 5,
       "fails": 0,
-      "open": 3
+      "open": 1
     },
     "frame": {
       "result": "open",
-      "clears": 3,
+      "clears": 5,
       "fails": 0,
-      "open": 3
+      "open": 1
     }
   },
   "control": {
@@ -80,12 +79,12 @@
       "flag": false
     },
     "365": {
-      "low": -25.0428,
-      "high": 40.9877,
+      "low": -6.4996,
+      "high": 8.303,
       "flag": false
     },
     "notice": {
-      "low": -41.8806,
+      "low": -16.004,
       "high": 15.9449,
       "flag": false
     },
@@ -127,9 +126,9 @@
       "support": "late"
     },
     "23V801": {
-      "low": "132/853",
-      "high": "1",
-      "support": "early"
+      "low": "2177/5118",
+      "high": "2917/5118",
+      "support": "both"
     },
     "24V456": {
       "low": "0",
@@ -158,8 +157,8 @@
     },
     "24V718": {
       "low": "5273/5437",
-      "high": "1",
-      "support": "early"
+      "high": "26742/27185",
+      "support": "both"
     },
     "24V757": {
       "low": "4212/4721",
@@ -172,24 +171,24 @@
       "support": "early"
     },
     "24V865": {
-      "low": "7283/7745",
-      "high": "1",
-      "support": "early"
+      "low": "7503/7745",
+      "high": "7564/7745",
+      "support": "both"
     },
     "24V962": {
-      "low": "0",
-      "high": "1",
-      "support": "missing"
+      "low": "12109/22883",
+      "high": "16216/22883",
+      "support": "both"
     },
     "25V085": {
       "low": "0",
-      "high": "1",
-      "support": "missing"
+      "high": "787/17260",
+      "support": "late"
     },
     "25V387": {
-      "low": "0",
-      "high": "1",
-      "support": "missing"
+      "low": "799/27882",
+      "high": "13951/27882",
+      "support": "both"
     },
     "25V585": {
       "low": "24107/24214",
@@ -250,8 +249,8 @@
       },
       "notice": {
         "low": -55.2049,
-        "high": 51.7945,
-        "decision": "open"
+        "high": -26.0977,
+        "decision": "fails"
       },
       "late": {
         "low": -48.2055,
@@ -267,33 +266,33 @@
     "23V801/23V418": {
       "group": "choice",
       "receipt": {
-        "low": -34.3512,
-        "high": 100.0,
+        "low": -7.2898,
+        "high": 56.9949,
         "decision": "open"
       },
       "90": {
         "low": -34.3512,
-        "high": 100.0,
+        "high": 42.5361,
         "decision": "open"
       },
       "365": {
-        "low": -60.0305,
-        "high": 33.2397,
+        "low": -7.0411,
+        "high": 33.1029,
         "decision": "open"
       },
       "notice": {
-        "low": -60.0305,
-        "high": 33.2397,
-        "decision": "open"
+        "low": -32.9692,
+        "high": -9.7654,
+        "decision": "fails"
       },
       "late": {
-        "low": -34.3512,
-        "high": 100.0,
+        "low": -7.2898,
+        "high": 56.9949,
         "decision": "open"
       },
       "frame": {
-        "low": -34.3512,
-        "high": 100.0,
+        "low": -7.2898,
+        "high": 56.9949,
         "decision": "open"
       }
     },
@@ -310,9 +309,9 @@
         "decision": "open"
       },
       "365": {
-        "low": -2.5307,
-        "high": 62.5305,
-        "decision": "open"
+        "low": 56.2141,
+        "high": 61.7429,
+        "decision": "clears"
       },
       "notice": {
         "low": 7.7597,
@@ -343,8 +342,8 @@
         "decision": "clears"
       },
       "365": {
-        "low": 51.863,
-        "high": 67.7535,
+        "low": 52.1729,
+        "high": 66.9659,
         "decision": "clears"
       },
       "notice": {
@@ -368,7 +367,7 @@
       "group": "primary",
       "receipt": {
         "low": 38.8642,
-        "high": 100.0,
+        "high": 98.3704,
         "decision": "clears"
       },
       "90": {
@@ -377,23 +376,23 @@
         "decision": "open"
       },
       "365": {
-        "low": -3.0164,
-        "high": 25.0428,
-        "decision": "open"
+        "low": 16.6871,
+        "high": 24.5499,
+        "decision": "clears"
       },
       "notice": {
-        "low": 22.0264,
-        "high": 41.8806,
+        "low": 23.4132,
+        "high": 40.994,
         "decision": "clears"
       },
       "late": {
         "low": 38.8642,
-        "high": 100.0,
+        "high": 98.3704,
         "decision": "clears"
       },
       "frame": {
         "low": 38.8642,
-        "high": 100.0,
+        "high": 98.3704,
         "decision": "clears",
         "first_error": 2360
       }
@@ -402,7 +401,7 @@
       "group": "primary",
       "receipt": {
         "low": 37.9713,
-        "high": 79.8765,
+        "high": 78.247,
         "decision": "clears"
       },
       "90": {
@@ -411,23 +410,23 @@
         "decision": "open"
       },
       "365": {
-        "low": -3.0164,
-        "high": 40.9877,
-        "decision": "open"
+        "low": 17.6567,
+        "high": 25.3836,
+        "decision": "clears"
       },
       "notice": {
-        "low": -3.0164,
-        "high": 40.9877,
-        "decision": "open"
+        "low": 24.247,
+        "high": 40.1011,
+        "decision": "clears"
       },
       "late": {
         "low": 37.9713,
-        "high": 79.8765,
+        "high": 78.247,
         "decision": "clears"
       },
       "frame": {
         "low": 37.9713,
-        "high": 79.8765,
+        "high": 78.247,
         "decision": "clears",
         "first_error": 2349
       }
@@ -435,85 +434,87 @@
     "24V757/24V962": {
       "group": "choice",
       "receipt": {
-        "low": -10.7816,
-        "high": 93.942,
-        "decision": "open"
+        "low": 18.3536,
+        "high": 41.0249,
+        "decision": "clears"
       },
       "90": {
-        "low": -58.0739,
+        "low": -10.9909,
         "high": 89.2184,
         "decision": "open"
       },
       "365": {
-        "low": -6.058,
-        "high": 100.0,
-        "decision": "open"
+        "low": 11.5876,
+        "high": 16.7353,
+        "decision": "clears"
       },
       "notice": {
-        "low": -10.7816,
-        "high": 93.942,
+        "low": 9.7664,
+        "high": 23.0771,
         "decision": "open"
       },
       "late": {
-        "low": -58.0739,
-        "high": 93.942,
+        "low": -28.9387,
+        "high": 41.0249,
         "decision": "open"
       },
       "frame": {
-        "low": -10.7816,
-        "high": 93.942,
-        "decision": "open"
+        "low": 18.3536,
+        "high": 41.0249,
+        "decision": "clears",
+        "first_error": 731
       }
     },
     "24V827/25V085": {
       "group": "primary",
       "receipt": {
-        "low": 0.0,
+        "low": 95.4403,
         "high": 100.0,
-        "decision": "open"
+        "decision": "clears"
       },
       "90": {
-        "low": 0.0,
+        "low": 95.4403,
         "high": 100.0,
-        "decision": "open"
+        "decision": "clears"
       },
       "365": {
-        "low": 0.0,
-        "high": 100.0,
-        "decision": "open"
+        "low": 35.2723,
+        "high": 44.3453,
+        "decision": "clears"
       },
       "notice": {
-        "low": 0.0,
-        "high": 100.0,
-        "decision": "open"
+        "low": 35.2723,
+        "high": 44.3453,
+        "decision": "clears"
       },
       "late": {
-        "low": 0.0,
+        "low": 95.4403,
         "high": 100.0,
-        "decision": "open"
+        "decision": "clears"
       },
       "frame": {
-        "low": 0.0,
+        "low": 95.4403,
         "high": 100.0,
-        "decision": "open"
+        "decision": "clears",
+        "first_error": 3378
       }
     },
     "24V865/24V466": {
       "group": "before",
       "receipt": {
-        "low": 56.5653,
-        "high": 63.6884,
+        "low": 59.4059,
+        "high": 61.3515,
         "decision": "clears"
       },
       "90": {
         "low": 57.7233,
-        "high": 100.0,
+        "high": 96.8754,
         "decision": "clears"
       },
       "365": {
-        "low": -5.9651,
+        "low": 56.7435,
         "high": 62.5305,
-        "decision": "open"
+        "decision": "clears"
       },
       "notice": {
         "low": 55.2484,
@@ -521,31 +522,31 @@
         "decision": "clears"
       },
       "late": {
-        "low": 56.5653,
-        "high": 63.6884,
+        "low": 59.4059,
+        "high": 61.3515,
         "decision": "clears"
       },
       "frame": {
-        "low": 56.5653,
-        "high": 63.6884,
+        "low": 59.4059,
+        "high": 61.3515,
         "decision": "clears",
-        "first_error": 1856
+        "first_error": 1969
       }
     },
     "24V865/24V499": {
       "group": "before",
       "receipt": {
-        "low": 76.6326,
-        "high": 90.8549,
+        "low": 79.4732,
+        "high": 88.5179,
         "decision": "clears"
       },
       "90": {
         "low": 84.8897,
-        "high": 90.8549,
+        "high": 87.7303,
         "decision": "clears"
       },
       "365": {
-        "low": 48.4285,
+        "low": 52.7022,
         "high": 67.7535,
         "decision": "clears"
       },
@@ -555,48 +556,49 @@
         "decision": "clears"
       },
       "late": {
-        "low": 76.6326,
-        "high": 90.8549,
+        "low": 79.4732,
+        "high": 88.5179,
         "decision": "clears"
       },
       "frame": {
-        "low": 76.6326,
-        "high": 90.8549,
+        "low": 79.4732,
+        "high": 88.5179,
         "decision": "clears",
-        "first_error": 2547
+        "first_error": 2656
       }
     },
     "25V585/25V387": {
       "group": "primary",
       "receipt": {
-        "low": -0.4419,
-        "high": 99.7316,
-        "decision": "open"
+        "low": 49.5222,
+        "high": 96.8659,
+        "decision": "clears"
       },
       "90": {
-        "low": -100.0,
+        "low": -2.8656,
         "high": 99.5581,
         "decision": "open"
       },
       "365": {
-        "low": -0.2643,
-        "high": 100.0,
-        "decision": "open"
+        "low": 19.9566,
+        "high": 28.9937,
+        "decision": "clears"
       },
       "notice": {
-        "low": -0.2684,
-        "high": 99.7357,
-        "decision": "open"
+        "low": 28.9153,
+        "high": 49.6998,
+        "decision": "clears"
       },
       "late": {
-        "low": -0.4419,
-        "high": 99.7316,
-        "decision": "open"
+        "low": 49.5222,
+        "high": 96.8659,
+        "decision": "clears"
       },
       "frame": {
-        "low": -0.4419,
-        "high": 99.7316,
-        "decision": "open"
+        "low": 49.5222,
+        "high": 96.8659,
+        "decision": "clears",
+        "first_error": 5122
       }
     }
   }

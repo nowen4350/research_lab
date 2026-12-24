@@ -5,8 +5,9 @@ import re
 import sys
 from collections import defaultdict
 from datetime import date, datetime
+from zipfile import ZipFile
 
-from frame import HERE, read, require
+from frame import HERE, digest, read, require
 from pypdf import PdfReader
 
 sys.path.insert(0, str(HERE.parents[1]))
@@ -88,13 +89,94 @@ def pull(root):
     return out
 
 
+# The flat file is a table of individual reports. Agency publication time
+# is not the date of a campaign update. The latest submission is the
+# comparable date when the table has no printed document update field.
+def agency(root, codes):
+    inputs = read(HERE / "agency-files.json")["files"]
+    dictionary, filename = "RCL_Qtrly_Rpts.txt", "FLAT_RCL_Qrtly_Rpts.zip"
+    require(set(inputs) == {dictionary, filename}, "authority files")
+    for k, v in inputs.items():
+        raw = (root / k).read_bytes()
+        require(len(raw) == v["bytes"] and digest(raw) == v["sha256"], k)
+    schema = (root / dictionary).read_text()
+    for i, field in enumerate(
+        [
+            "MFGTXT",
+            "CAMPNO",
+            "MFGCAMPNO",
+            "RCLSUBJ",
+            "ODATE",
+            "ODATEEND",
+            "RPTNO",
+            "RPTQTR",
+            "INVOLVED",
+            "TTLREMEDIED",
+            "TTLUNREACH",
+            "TTLREMOVED",
+            "SUBMDATE",
+        ],
+        1,
+    ):
+        require(re.search(rf"^{i}\s+{field}\b", schema, re.M), field)
+    with ZipFile(root / filename) as z:
+        require(z.namelist() == ["FLAT_RCL_Qrtly_Rpts.txt"], "quarterly archive")
+        lines = z.read(z.namelist()[0]).decode("latin1").splitlines()
+    ids = {k + "000": k for k in codes}
+    out = {}
+    for line in lines:
+        row = line.split("\t")
+        require(len(row) == 13, "agency column count")
+        if row[1] not in ids:
+            continue
+        code = ids[row[1]]
+        require(re.fullmatch(r"\d{4}-[1-4]", row[7]), "agency report quarter")
+        year, q = map(int, row[7].split("-"))
+        end = date(year, q * 3, calendar.monthrange(year, q * 3)[1])
+        notice = date.fromisoformat(row[4]).isoformat()
+        filed = date.fromisoformat(row[12]).isoformat()
+        k = code.lower() + "-agency"
+        doc = out.setdefault(k, dict(campaign=code, notice=notice, updated=filed, rows=[]))
+        require(doc["notice"] == notice, "agency notices")
+        doc["updated"] = max(doc["updated"], filed)
+        data = dict(number=int(row[6]), end=end.isoformat(), filed=filed, updated=None)
+        for field, v in zip(COLUMNS, row[8:12], strict=True):
+            require(re.fullmatch(r"[0-9]+", v), field)
+            data[field] = int(v)
+        doc["rows"].append(data)
+    for doc in out.values():
+        doc["rows"].sort(key=lambda x: x["number"])
+    return dict(rows_scanned=len(lines), tables=dict(sorted(out.items())))
+
+
+def validate_agency(official, codes):
+    docs = official["tables"]
+    require(official["rows_scanned"] == 77455, "agency snapshot size")
+    require(set(docs) == {k.lower() + "-agency" for k in codes}, "scored agency coverage")
+    for k, doc in docs.items():
+        rows = doc["rows"]
+        require(rows and doc["campaign"] == k[:6].upper(), "agency campaign")
+        require(
+            [row["number"] for row in rows] == list(range(1, len(rows) + 1)), "agency numbering"
+        )
+        require(doc["updated"] == max(row["filed"] for row in rows), "agency submission date")
+        require(len({r["end"] for r in rows}) == len(rows), "duplicate quarter")
+    return docs
+
+
 def version(d):
     return d["updated"], max(r["filed"] for r in d["rows"]), len(d["rows"])
 
 
-def select(reports, codes):
+def select(reports, codes, official=None):
     docs = read(HERE / "reports-files.json")["documents"]
     require(reports and set(reports) == set(docs), "report archive")
+    if official is not None:
+        extra = validate_agency(official, codes)
+        bulk = read(HERE / "agency-files.json")["files"]["FLAT_RCL_Qrtly_Rpts.zip"]
+        require(set(extra).isdisjoint(reports), "document keys")
+        reports = reports | extra
+        docs = docs | {k: bulk for k in extra}
     groups = defaultdict(list)
     for k, d in reports.items():
         require(d["campaign"] in codes and d["campaign"] == k[:6].upper(), "campaign")
@@ -114,7 +196,9 @@ def select(reports, codes):
                 if q in seen:
                     prior += 1
                     prev, old = seen[q]
-                    changes = [c for c in COLUMNS if r[c] != old[c]]
+                    changes = [c for c in (*COLUMNS, "filed", "number") if r[c] != old[c]]
+                    if reports[prev]["notice"] != reports[k]["notice"]:
+                        changes.append("notice")
                     if changes:
                         conflict.append([code, q, prev, k, changes])
                 seen[q] = (k, r)

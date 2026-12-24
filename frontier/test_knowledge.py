@@ -282,6 +282,24 @@ def test_remedy_comparisons_separate_windows_and_filing_evidence(lab):
     assert "lean:ResearchLab.Rework.range" in lab.walk("claim:remedy-rework")
 
 
+def test_quarterly_coverage_is_separate_from_a_makers_story(lab):
+    root = "research/remedy-time/"
+    counts = "field:" + root + "agency.json#/tables/"
+    kia = lab.affected([counts + "24v962-agency/rows/1/done"])
+    assert "claim:remedy-secondary" in kia
+    assert {"claim:remedy-main", "claim:remedy-window"}.isdisjoint(kia)
+    lamps = lab.affected([counts + "25v085-agency/rows/0/done"])
+    assert {"claim:remedy-main", "claim:remedy-window", "claim:remedy-counts"} <= lamps
+    assert {"claim:remedy-rework", "claim:remedy-prior-r1"}.isdisjoint(lamps)
+    assert "lean:ResearchLab.Completion.during" in lab.walk("claim:remedy-window")
+    assert "proofs/CheckRemedy.lean" in lab.walk("claim:remedy-main")
+    assert "claim:remedy-main" not in lab.affected([root + "pdf-results.json"])
+    challenge = lab.affected([root + "review-files.json#/documents/owners"])
+    assert "claim:ocean-reconcile" in challenge
+    assert {"claim:ocean-terms", "claim:remedy-main", "claim:remedy-growth"}.isdisjoint(challenge)
+    assert "lean:ResearchLab.Rework.absent" in lab.walk("claim:ocean-reconcile")
+
+
 def test_graph_change_includes_removed_support():
     before, after = Knowledge(), Knowledge()
     for db in [before, after]:
