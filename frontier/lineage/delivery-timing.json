@@ -1,0 +1,334 @@
+{
+  "nodes": [
+    {
+      "id": "claim:delivery-timing-same-loss",
+      "status": "conditional",
+      "title": "Two interruptions with the same on-time loss can give opposite answers on earlier release.",
+      "test": "Recompute the four plans for each interruption and compare the release gain."
+    },
+    {
+      "id": "claim:delivery-timing-signs",
+      "status": "conditional",
+      "title": "The dates of an interruption fix the sign of its effect on the gain from earlier release. No interruption raises the gain from a fee cut.",
+      "test": "Search for a calendar that violates a rule and confirm that slots lost at other dates can move the release gain either way."
+    },
+    {
+      "id": "claim:delivery-timing-counts",
+      "status": "conditional",
+      "title": "Four counts decide exactly when an interruption makes earlier release of one batch more valuable.",
+      "test": "Compare the endpoint rule with every count in each interval."
+    },
+    {
+      "id": "claim:delivery-timing-ready",
+      "status": "conditional",
+      "title": "Interval dates give sharp bounds on how much sooner a job is ready.",
+      "test": "Enumerate every pair of dates and check that both ends are attained."
+    },
+    {
+      "id": "claim:delivery-timing-storey",
+      "status": "conditional",
+      "title": "For Borden-Storey a 90-day earlier design gives zero days if materials do not wait for it and 1 to 90 days if they do. The permit caps the second case at 183 days.",
+      "test": "Obtain the material purchase order, the drawing revision it cites and the permit application date."
+    },
+    {
+      "id": "model:delivery-timing-line",
+      "status": "scenario",
+      "title": "One line needs a design, one other input and an expiring slot for each unit under a common cap.",
+      "test": "Check for rework, substitution, extra paid slots and shared crews."
+    },
+    {
+      "id": "assumption:delivery-timing-example",
+      "status": "scenario",
+      "title": "Fourteen units, seven weekly slots, budget 140, fee 40 and unit cost 10.",
+      "test": "Replace the invented calendars and prices with one matched order."
+    },
+    {
+      "id": "assumption:delivery-timing-fixed",
+      "status": "hypothesis",
+      "title": "Inputs named as independent keep their dates when the design is released earlier.",
+      "test": "Compare purchase and permit dates with the design revision each one cites."
+    },
+    {
+      "id": "assumption:delivery-timing-order",
+      "status": "hypothesis",
+      "title": "In the second Borden-Storey reading material delivery moves day for day with design release while the permit date holds.",
+      "test": "Read the purchase order date and the supplier's lead time. Reconcile the design study delay with the statement that no studies remain."
+    },
+    {
+      "id": "evidence:delivery-timing-forum",
+      "status": "observed",
+      "title": "PG&E published forecast engineering, input, construction and service dates for two projects in July 2026.",
+      "test": "Compare each date with the next forum release and with the actual event."
+    },
+    {
+      "id": "claim:delivery-timing-choice",
+      "status": "conditional",
+      "title": "At equal price, earlier release is never worse than fee relief under any interruption if the uninterrupted old plan has dates for no more units than its cap. One listed state at or below the cap is enough for its worst case to be at least as good.",
+      "test": "Compute the old plan's date limit and the cap in each state. Look for a state where the rule and the full set of schedules disagree."
+    },
+    {
+      "id": "assumption:delivery-timing-offers",
+      "status": "scenario",
+      "title": "The buyer takes one of two offers at one price before the state is known and cannot switch. The aim is units on time.",
+      "test": "Check the actual offers, prices, switching rights and any design errors caused by an earlier release."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/delivery-frontier/timing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-timing-same-loss",
+        "claim:delivery-timing-signs",
+        "claim:delivery-timing-counts",
+        "claim:delivery-timing-ready",
+        "claim:delivery-timing-storey",
+        "claim:delivery-timing-choice"
+      ],
+      "locator": "research/delivery-frontier/timing.md",
+      "reason": "Separate the invented example, the general rules and the application to forecast dates."
+    },
+    {
+      "source": "model:delivery-timing-line",
+      "relation": "uses",
+      "targets": [
+        "claim:deadline",
+        "research/delivery-frontier/dd_timing.py",
+        "research/delivery-frontier/test_dd_timing.py"
+      ],
+      "locator": "research/delivery-frontier/timing.md#four-rules",
+      "reason": "The deadline formula is applied to each input calendar. The tests compare it with every schedule."
+    },
+    {
+      "source": "model:delivery-timing-line",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DeliveryWindow.accepted_iff"
+      ],
+      "locator": "research/delivery-frontier/timing.md#verification",
+      "reason": "A schedule meets both calendars exactly up to the smaller of the two maxima and the cap."
+    },
+    {
+      "source": "claim:delivery-timing-same-loss",
+      "relation": "uses",
+      "targets": [
+        "model:delivery-timing-line",
+        "research/delivery-frontier/timing-results.json"
+      ],
+      "locator": "research/delivery-frontier/timing.md#same-loss-opposite-remedy",
+      "reason": "Four plans are computed in each of four states."
+    },
+    {
+      "source": "claim:delivery-timing-same-loss",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-timing-example"
+      ],
+      "locator": "research/delivery-frontier/timing.md#same-loss-opposite-remedy",
+      "reason": "All counts and prices are invented."
+    },
+    {
+      "source": "claim:delivery-timing-same-loss",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.DeliveryWindow.funded",
+        "lean:Studies.DeliveryWindow.normal",
+        "lean:Studies.DeliveryWindow.same_loss",
+        "lean:Studies.DeliveryWindow.window_lost"
+      ],
+      "locator": "research/delivery-frontier/timing.md#same-loss-opposite-remedy",
+      "reason": "The example table is evaluated from the stated calendars."
+    },
+    {
+      "source": "claim:delivery-timing-signs",
+      "relation": "uses",
+      "targets": [
+        "model:delivery-timing-line"
+      ],
+      "locator": "research/delivery-frontier/timing.md#four-rules",
+      "reason": "Gains are changes in the maximum of the same line."
+    },
+    {
+      "source": "claim:delivery-timing-signs",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DeliveryWindow.one_binds",
+        "lean:ResearchLab.DeliveryWindow.joint_gain",
+        "lean:ResearchLab.DeliveryWindow.fee_gain_falls",
+        "lean:ResearchLab.DeliveryWindow.input_delay",
+        "lean:ResearchLab.DeliveryWindow.early_loss",
+        "lean:ResearchLab.DeliveryWindow.late_loss",
+        "lean:ResearchLab.DeliveryWindow.total_mono",
+        "lean:ResearchLab.DeliveryWindow.greedy_mono",
+        "lean:ResearchLab.DeliveryWindow.after_last",
+        "lean:ResearchLab.DeliveryWindow.same_prefix",
+        "lean:ResearchLab.DeliveryWindow.tail_form",
+        "lean:ResearchLab.DeliveryWindow.tail_gain"
+      ],
+      "locator": "research/delivery-frontier/timing.md#four-rules",
+      "reason": "The calendars are whole numbers. The late rule needs equal design totals and all inputs in place by the first lost slot."
+    },
+    {
+      "source": "claim:delivery-timing-counts",
+      "relation": "uses",
+      "targets": [
+        "model:delivery-timing-line"
+      ],
+      "locator": "research/delivery-frontier/timing.md#a-test-with-four-counts",
+      "reason": "The counts are slots after each release for one batch."
+    },
+    {
+      "source": "claim:delivery-timing-counts",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DeliveryWindow.batch",
+        "lean:ResearchLab.DeliveryWindow.amplifies_iff",
+        "lean:ResearchLab.DeliveryWindow.robust_iff"
+      ],
+      "locator": "research/delivery-frontier/timing.md#a-test-with-four-counts",
+      "reason": "The interruption can only remove slots. The interval rule needs ordered endpoints."
+    },
+    {
+      "source": "claim:delivery-timing-ready",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DeliveryWindow.ready_shift",
+        "lean:ResearchLab.DeliveryWindow.ready_bounds"
+      ],
+      "locator": "research/delivery-frontier/timing.md#what-two-real-projects-identify",
+      "reason": "Dates are whole days and the advance does not precede day zero."
+    },
+    {
+      "source": "claim:delivery-timing-ready",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/dd_timing.py",
+        "research/delivery-frontier/test_dd_timing.py"
+      ],
+      "locator": "research/delivery-frontier/timing.md#what-two-real-projects-identify",
+      "reason": "The code uses calendar dates and the test enumerates every pair."
+    },
+    {
+      "source": "claim:delivery-timing-storey",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-timing-ready",
+        "evidence:delivery-timing-forum",
+        "research/delivery-frontier/timing-results.json"
+      ],
+      "locator": "research/delivery-frontier/timing.md#what-two-real-projects-identify",
+      "reason": "The month and quarter ranges enter the sharp bound."
+    },
+    {
+      "source": "claim:delivery-timing-storey",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-timing-fixed",
+        "assumption:delivery-timing-order"
+      ],
+      "locator": "research/delivery-frontier/timing.md#what-two-real-projects-identify",
+      "reason": "The zero needs the first premise. The positive bound needs the second."
+    },
+    {
+      "source": "evidence:delivery-timing-forum",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/timing.json",
+        "research/delivery-frontier/timing.json#/sources/matrix",
+        "research/delivery-frontier/timing.json#/sources/pge-jul"
+      ],
+      "locator": "research/delivery-frontier/timing.md#what-two-real-projects-identify",
+      "reason": "Pages 6 and 7 of the answers and pages 13 and 16 of the slides give the dates."
+    },
+    {
+      "source": "research/delivery-frontier/timing.md",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DeliveryWindow.input_ceiling"
+      ],
+      "locator": "research/delivery-frontier/timing.md#what-two-real-projects-identify",
+      "reason": "No unit is finished before a required input arrives when its date does not depend on the design."
+    },
+    {
+      "source": "research/delivery-frontier/timing.md",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/timing.json#/sources/matrix"
+      ],
+      "locator": "research/delivery-frontier/timing.md#what-two-real-projects-identify",
+      "reason": "Page 21 gives the Serrano equipment date and the dependence on one vendor."
+    },
+    {
+      "source": "research/delivery-frontier/timing.md",
+      "relation": "context",
+      "targets": [
+        "research/delivery-frontier/timing.json#/sources/pge-jan",
+        "arxiv:2404.10514",
+        "evidence:yates-9"
+      ],
+      "locator": "research/delivery-frontier/timing.md#relation-to-other-work",
+      "reason": "The January slides hold the previous dates. The paper states the standard problem of shortening a project."
+    },
+    {
+      "source": "q:worlds.slack",
+      "relation": "context",
+      "targets": [
+        "claim:delivery-timing-storey",
+        "claim:delivery-timing-counts"
+      ],
+      "locator": "research/delivery-frontier/timing.md#what-to-record-in-every-case",
+      "reason": "The offered slots remain unobserved. The note names the fields that would settle the bound."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-timing-same-loss",
+        "claim:delivery-timing-signs"
+      ],
+      "locator": "research/delivery-frontier/timing.md#four-rules",
+      "reason": "The ranking of a fee cut and an earlier release depends on interruption dates."
+    },
+    {
+      "source": "claim:delivery-timing-choice",
+      "relation": "uses",
+      "targets": [
+        "model:delivery-timing-line",
+        "claim:delivery-timing-signs",
+        "research/delivery-frontier/timing-results.json"
+      ],
+      "locator": "research/delivery-frontier/timing.md#choosing-before-the-interruption-is-known",
+      "reason": "The regret result uses the rule that no interruption raises the gain from a fee cut. The table scores the example states."
+    },
+    {
+      "source": "claim:delivery-timing-choice",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-timing-offers",
+        "assumption:delivery-timing-example"
+      ],
+      "locator": "research/delivery-frontier/timing.md#choosing-before-the-interruption-is-known",
+      "reason": "The general test needs the two offers. The table also needs the invented counts."
+    },
+    {
+      "source": "claim:delivery-timing-choice",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DeliveryWindow.choice_iff",
+        "lean:ResearchLab.DeliveryWindow.every_interruption_iff",
+        "lean:ResearchLab.DeliveryWindow.guarantee_iff"
+      ],
+      "locator": "research/delivery-frontier/timing.md#choosing-before-the-interruption-is-known",
+      "reason": "Fee relief strictly raises the cap, the early design is never later and the state list is not empty."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-timing-choice"
+      ],
+      "locator": "research/delivery-frontier/timing.md#choosing-before-the-interruption-is-known",
+      "reason": "The choice between the two offers can be bounded before the interruption is known."
+    }
+  ]
+}

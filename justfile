@@ -421,6 +421,21 @@ verify-policy-signals-data root=".local":
 verify-policy-translations root=".local":
     uv run --locked --offline python research/policy-signals/translation_check.py {{quote(root)}}
 
+# Delivery, acceptance and system load. Every public calculation runs without downloads.
+verify-delivery-frontier:
+    @for chapter in timing bids factory china grid hours; do uv run --locked --offline python "research/delivery-frontier/dd_${chapter}.py" || exit 1; done
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/delivery-frontier
+
+# The PDF reader needs its optional provider for the utility bid documents.
+verify-delivery-frontier-data root=".local":
+    @for chapter in timing factory china grid; do uv run --locked --offline python "research/delivery-frontier/dd_${chapter}.py" --check {{quote(root)}}/delivery-frontier/v1/"$chapter" || exit 1; done
+    uv run --locked --offline --with cryptography==51.0.1 python research/delivery-frontier/dd_bids.py --check {{quote(root)}}/delivery-frontier/v1/bids
+    uv run --locked --offline python research/delivery-frontier/dd_hours.py --check {{quote(root)}}/delivery-frontier/v1
+
+verify-delivery-grid originals:
+    uv run --locked --offline python research/delivery-frontier/dd_grid.py --verify-sources {{quote(originals)}}
+    uv run --locked --offline python research/delivery-frontier/dd_hours.py --verify-sources {{quote(originals)}}
+
 verify-project-2025:
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/project-2025/test_project_2025.py
 

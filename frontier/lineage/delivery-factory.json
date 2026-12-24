@@ -1,0 +1,284 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:delivery-factory-plates",
+      "status": "observed",
+      "title": "Two 2022 nameplates put 2,600 kVA liquid-filled units in Jefferson City.",
+      "test": "Compare each engraved field with the factory test report for the same serial."
+    },
+    {
+      "id": "evidence:delivery-factory-plant",
+      "status": "observed",
+      "title": "The plant's owners describe liquid-filled pad-mount production in Jefferson City.",
+      "test": "Check the plant's product range and output for 2022 against company or state records."
+    },
+    {
+      "id": "evidence:delivery-factory-leads",
+      "status": "observed",
+      "title": "Six other leads each lack at least one required fact.",
+      "test": "Reopen each source for a unit, rating, liquid, build date and plant."
+    },
+    {
+      "id": "assumption:delivery-factory-authentic",
+      "status": "empirical",
+      "title": "The dealers' photographs show genuine, unaltered plates.",
+      "test": "Obtain original photographs or factory records for the four serials."
+    },
+    {
+      "id": "assumption:delivery-factory-tariff",
+      "status": "empirical",
+      "title": "These units belong in subheading 8504.22 by liquid filling and rated capacity.",
+      "test": "Look for a customs ruling or an export filing for the same style."
+    },
+    {
+      "id": "claim:delivery-factory-built",
+      "status": "observed",
+      "title": "A US factory built at least two qualifying transformers in 2022 and two in 2023.",
+      "test": "Reject all four plates, or show the units were built elsewhere."
+    },
+    {
+      "id": "claim:delivery-factory-count",
+      "status": "observed",
+      "title": "Nine of the fourteen reversed products remain unresolved.",
+      "test": "Recount after any change to a producer decision or the trade screen."
+    },
+    {
+      "id": "evidence:delivery-factory-dealers",
+      "status": "observed",
+      "title": "Two dealers list matching 2,600 kVA Eaton units and overlapping serials.",
+      "test": "Match each listed serial to an original photograph and find out who first supplied the records."
+    },
+    {
+      "id": "evidence:delivery-factory-schedule",
+      "status": "observed",
+      "title": "The 2022 export schedule sets the liquid type and size limits for 8504.22.",
+      "test": "Compare the wording with the legal tariff text in force on the build dates."
+    },
+    {
+      "id": "evidence:delivery-factory-plates-2023",
+      "status": "observed",
+      "title": "Two July 2023 nameplates put liquid-filled units rated up to 2,576 kVA in Jefferson City.",
+      "test": "Have a second reader transcribe both plates, then compare them with factory test reports."
+    },
+    {
+      "id": "evidence:delivery-factory-lot-2023",
+      "status": "observed",
+      "title": "Three sellers list units from one 2023 ABB lot.",
+      "test": "Match every listed serial and remove repeats before counting more units."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/delivery-frontier/factory.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-factory-built",
+        "claim:delivery-factory-count"
+      ],
+      "locator": "research/delivery-frontier/factory.md",
+      "reason": "The note reports one existence result and the revised count."
+    },
+    {
+      "source": "claim:delivery-factory-built",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-factory-plates",
+        "evidence:delivery-factory-plates-2023",
+        "evidence:delivery-factory-plant",
+        "field:research/delivery-frontier/factory-result.json#/minimum_units_by_year/2022",
+        "field:research/delivery-frontier/factory-result.json#/minimum_units_by_year/2023",
+        "research/delivery-frontier/dd_factory.py"
+      ],
+      "locator": "research/delivery-frontier/factory.md#why-we-believe-the-plates",
+      "reason": "The plates carry the result. The plant records corroborate the location."
+    },
+    {
+      "source": "claim:delivery-factory-built",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-factory-authentic",
+        "assumption:delivery-factory-tariff"
+      ],
+      "locator": "research/delivery-frontier/factory.md#what-could-still-be-wrong",
+      "reason": "The photos come from dealers and the tariff match is our reading."
+    },
+    {
+      "source": "evidence:delivery-factory-plates",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory.json#/sources/plate-087",
+        "research/delivery-frontier/factory.json#/sources/tag-087",
+        "research/delivery-frontier/factory.json#/sources/plate-068",
+        "research/delivery-frontier/factory.json"
+      ],
+      "locator": "research/delivery-frontier/factory.md",
+      "reason": "Rating, liquid, month and plant come from the engraved plates."
+    },
+    {
+      "source": "evidence:delivery-factory-plant",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory.json#/sources/plant-2022",
+        "research/delivery-frontier/factory.json#/sources/plant-2024",
+        "research/delivery-frontier/factory.json#/sources/plant-abb",
+        "research/delivery-frontier/factory.json#/sources/booklet",
+        "research/delivery-frontier/factory.json#/sources/brochure"
+      ],
+      "locator": "research/delivery-frontier/factory.md#why-we-believe-the-plates",
+      "reason": "Company descriptions and the cited manual point to the same plant."
+    },
+    {
+      "source": "evidence:delivery-factory-leads",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory.json#/sources/howard",
+        "research/delivery-frontier/factory.json#/sources/network-flyer",
+        "research/delivery-frontier/factory.json#/sources/network-may",
+        "research/delivery-frontier/factory.json#/sources/network-nov",
+        "research/delivery-frontier/factory.json#/sources/weg-2023",
+        "research/delivery-frontier/factory.json#/sources/roanoke",
+        "research/delivery-frontier/factory.json#/sources/mexico-march",
+        "research/delivery-frontier/factory.json#/sources/mexico-may",
+        "research/delivery-frontier/dd_factory.py"
+      ],
+      "locator": "research/delivery-frontier/factory.md#leads-that-did-not-pass",
+      "reason": "The same six tests are applied to each lead."
+    },
+    {
+      "source": "research/delivery-frontier/factory.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-factory-leads"
+      ],
+      "locator": "research/delivery-frontier/factory.md#leads-that-did-not-pass",
+      "reason": "The note keeps the failed leads and the Mexican-built units."
+    },
+    {
+      "source": "evidence:delivery-factory-dealers",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory.json#/sources/arc",
+        "research/delivery-frontier/factory.json#/sources/unit-087",
+        "research/delivery-frontier/factory.json#/sources/unit-068",
+        "research/delivery-frontier/factory.json#/sources/lot-13",
+        "research/delivery-frontier/factory.json#/sources/lot-2",
+        "research/delivery-frontier/factory.json#/sources/spec-068"
+      ],
+      "locator": "research/delivery-frontier/factory.md#what-could-still-be-wrong",
+      "reason": "The listings repeat the rating, year and serials. Both dealers may share one source."
+    },
+    {
+      "source": "assumption:delivery-factory-authentic",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:delivery-factory-plates",
+        "evidence:delivery-factory-dealers",
+        "evidence:delivery-factory-plates-2023",
+        "evidence:delivery-factory-lot-2023"
+      ],
+      "locator": "research/delivery-frontier/factory.md#what-could-still-be-wrong",
+      "reason": "Plate arithmetic and matching listings support the photos without proving them."
+    },
+    {
+      "source": "evidence:delivery-factory-schedule",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory.json#/sources/schedule-b"
+      ],
+      "locator": "research/delivery-frontier/factory.md",
+      "reason": "The 2022 schedule defines the size limits and liquid type."
+    },
+    {
+      "source": "assumption:delivery-factory-tariff",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:delivery-factory-schedule",
+        "evidence:delivery-factory-plates",
+        "evidence:delivery-factory-plates-2023"
+      ],
+      "locator": "research/delivery-frontier/factory.md",
+      "reason": "The 2022 schedule defines the size limits and liquid type."
+    },
+    {
+      "source": "claim:delivery-factory-count",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-factory-built",
+        "research/domestic-output/producers.json",
+        "research/domestic-output/result.json",
+        "field:research/delivery-frontier/factory-result.json#/unresolved_reversals/before",
+        "field:research/delivery-frontier/factory-result.json#/unresolved_reversals/after"
+      ],
+      "locator": "research/delivery-frontier/factory.md#how-the-count-changes",
+      "reason": "One product moves from unresolved to confirmed."
+    },
+    {
+      "source": "q:capacity.output",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-factory-built",
+        "claim:delivery-factory-count"
+      ],
+      "locator": "research/delivery-frontier/factory.md#how-the-count-changes",
+      "reason": "The transformer part is answered. Nine products remain open."
+    },
+    {
+      "source": "research/delivery-frontier/factory.md",
+      "relation": "context",
+      "targets": [
+        "research/delivery-frontier/factory.json#/sources/eaton",
+        "research/domestic-output/producers.md"
+      ],
+      "locator": "research/delivery-frontier/factory.md#brand-and-plant",
+      "reason": "Eaton's stated plants show why the brand cannot identify the factory."
+    },
+    {
+      "source": "research/delivery-frontier/factory-result.json",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory.json",
+        "research/delivery-frontier/dd_factory.py",
+        "research/domestic-output/producers.json",
+        "research/domestic-output/result.json"
+      ],
+      "locator": "research/delivery-frontier/factory.md#search-and-checks",
+      "reason": "The script recomputes the screen and count from these files."
+    },
+    {
+      "source": "research/delivery-frontier/factory.md",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory-result.json"
+      ],
+      "locator": "research/delivery-frontier/factory.md#how-the-count-changes",
+      "reason": "The table reports the computed minimum and count."
+    },
+    {
+      "source": "evidence:delivery-factory-plates-2023",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory.json#/sources/plate-2023-001",
+        "research/delivery-frontier/factory.json#/sources/tag-2023-001",
+        "research/delivery-frontier/factory.json#/sources/plate-2023-011",
+        "research/delivery-frontier/factory.json#/sources/tag-2023-011",
+        "research/delivery-frontier/factory.json"
+      ],
+      "locator": "research/delivery-frontier/factory.md",
+      "reason": "Rating, liquid, month and plant come from the engraved plates."
+    },
+    {
+      "source": "evidence:delivery-factory-lot-2023",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/factory.json#/sources/dealer-001",
+        "research/delivery-frontier/factory.json#/sources/dealer-011",
+        "research/delivery-frontier/factory.json#/sources/resale-001",
+        "research/delivery-frontier/factory.json#/sources/resale-011",
+        "research/delivery-frontier/factory.json#/sources/abb-lot",
+        "research/delivery-frontier/factory.json#/sources/abb-sheet"
+      ],
+      "locator": "research/delivery-frontier/factory.md#what-could-still-be-wrong",
+      "reason": "Shared serial runs and ratings show one lot, so repeat listings add no units."
+    }
+  ]
+}

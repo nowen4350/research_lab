@@ -1,0 +1,417 @@
+{
+  "nodes": [
+    {
+      "id": "claim:delivery-grid-lag",
+      "status": "exploratory",
+      "title": "Sixteen TVA turbines took 20 to 269 days from an EPA proxy for first grid power to commercial service. Eight more were unfinished on December 24, 2026.",
+      "test": "Add projects from other utilities, including delayed and cancelled ones, and keep open cases censored."
+    },
+    {
+      "id": "claim:delivery-grid-dates-insufficient",
+      "status": "exploratory",
+      "title": "With actual commercial dates and a borrowed output rate, modeled Johnsonville energy fell 211 GWh below EPA gross output. The gap is 305 GWh if TVA's printed test energy unit is wrong.",
+      "test": "Repeat on other new plants with metered net output and a stated unit for test energy."
+    },
+    {
+      "id": "claim:delivery-grid-peak",
+      "status": "exploratory",
+      "title": "Recorded gross output averaged 66% to 87% of summer capability in the highest-load hours with data. Coverage is incomplete for Paradise in 2024 and Johnsonville in 2024 and 2025.",
+      "test": "Add outages, fuel limits and reserve schedules for the same hours."
+    },
+    {
+      "id": "claim:delivery-grid-load",
+      "status": "exploratory",
+      "title": "Load rose 3.12 TWh in the year to June 2026 while Colbert and Paradise produced 1.35 TWh less.",
+      "test": "Adjust load for weather and model nuclear outages, gas prices and trade together."
+    },
+    {
+      "id": "evidence:delivery-grid-dates",
+      "status": "observed",
+      "title": "EPA dates and operating status for 24 turbines at five TVA projects, with TVA commercial dates for 16.",
+      "test": "Compare each EPA date with a plant synchronization log."
+    },
+    {
+      "id": "evidence:delivery-grid-output",
+      "status": "observed",
+      "title": "EPA daily and hourly gross load for 16 units, with blank reports kept unknown.",
+      "test": "Compare with plant meter data and later EPA revisions."
+    },
+    {
+      "id": "evidence:delivery-grid-area",
+      "status": "observed",
+      "title": "EIA hourly load, interchange and gas output for the TVA area from 2023 through June 2026.",
+      "test": "Recompute after EIA revises hourly values."
+    },
+    {
+      "id": "evidence:delivery-grid-supply",
+      "status": "observed",
+      "title": "TVA power supply by source for fiscal 2024 through 2026.",
+      "test": "Check restated values in later annual reports."
+    },
+    {
+      "id": "evidence:delivery-grid-promises",
+      "status": "observed",
+      "title": "Three dated statements of the expected Johnsonville start and EIA's 2034 entry for Cumberland.",
+      "test": "Look for earlier project approvals and revised lists."
+    },
+    {
+      "id": "evidence:delivery-grid-test-energy",
+      "status": "observed",
+      "title": "The EIA plant total rose 95 to 117 GWh above its usual gap to EPA unit output during Johnsonville testing.",
+      "test": "Seek unit net output for the test months."
+    },
+    {
+      "id": "assumption:delivery-grid-epa-date",
+      "status": "empirical",
+      "title": "For units marked as operating, EPA's commercial operation date is a proxy for first power to the grid, including tests.",
+      "test": "Seek a unit log that disagrees. Six Allen units already show that the date can pass while a unit is still marked Future."
+    },
+    {
+      "id": "assumption:delivery-grid-million-kwh",
+      "status": "empirical",
+      "title": "TVA's test energy printed in thousand kWh is in million kWh.",
+      "test": "Ask TVA or find a corrected filing. EPA output for Unit 26 already exceeds the literal total 50 times over."
+    },
+    {
+      "id": "assumption:delivery-grid-peer-rate",
+      "status": "empirical",
+      "title": "A new simple-cycle unit runs at 11.75% of summer capability in its first year.",
+      "test": "Compare with system-specific dispatch. This study already finds higher loading at all three TVA projects."
+    },
+    {
+      "id": "assumption:delivery-grid-borrowed-lag",
+      "status": "empirical",
+      "title": "Johnsonville follows the 40-day median lag from Colbert and Paradise.",
+      "test": "Compare each unit's actual lag. All ten exceeded 40 days."
+    },
+    {
+      "id": "model:delivery-grid-calendar",
+      "status": "scenario",
+      "title": "Convert ten start dates to energy at one constant output rate.",
+      "test": "Replace the constant rate with monthly dispatch from held-out plants."
+    },
+    {
+      "id": "evidence:delivery-grid-peer-sites",
+      "status": "observed",
+      "title": "Nine new simple-cycle sites averaged 11.75% of summer capability in months 1 to 12.",
+      "test": "Rebuild the earlier panel from EIA-923 and compare its leave-one-site-out range."
+    },
+    {
+      "id": "evidence:delivery-grid-peak-net",
+      "status": "observed",
+      "title": "EIA net output was 98.2% of EPA gross output at the new Paradise units over 30 months.",
+      "test": "Measure the ratio at Colbert and Johnsonville."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/delivery-frontier/grid.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-grid-lag",
+        "claim:delivery-grid-dates-insufficient",
+        "claim:delivery-grid-peak",
+        "claim:delivery-grid-load"
+      ],
+      "locator": "research/delivery-frontier/grid.md#what-this-can-support",
+      "reason": "Each result has a different population and period."
+    },
+    {
+      "source": "claim:delivery-grid-lag",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-grid-dates",
+        "research/delivery-frontier/grid.json"
+      ],
+      "locator": "research/delivery-frontier/grid.md#from-delivery-to-service",
+      "reason": "Subtract each unit's grid date from its commercial date and leave Cumberland and Allen open."
+    },
+    {
+      "source": "claim:delivery-grid-lag",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-grid-epa-date"
+      ],
+      "locator": "research/delivery-frontier/grid.md#from-delivery-to-service",
+      "reason": "The lag starts at the EPA date."
+    },
+    {
+      "source": "assumption:delivery-grid-epa-date",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:delivery-grid-dates"
+      ],
+      "locator": "research/delivery-frontier/grid.md#from-delivery-to-service",
+      "reason": "EPA's rule counts test power. Dates are consistent with other reports for 15 of 18 operating units, and Colbert is unchecked."
+    },
+    {
+      "source": "evidence:delivery-grid-dates",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/dd_grid.py",
+        "research/delivery-frontier/grid-inputs.json",
+        "research/delivery-frontier/grid-filings.json",
+        "research/delivery-frontier/grid-files.json#/upstream/facility-2023.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/facility-2024.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/facility-2025.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/facility-2026.csv",
+        "research/delivery-frontier/grid-files.json#/documents/colbert",
+        "research/delivery-frontier/grid-files.json#/documents/paradise",
+        "research/delivery-frontier/grid-files.json#/documents/fy25",
+        "research/delivery-frontier/grid-files.json#/documents/q1fy25",
+        "research/delivery-frontier/grid-files.json#/documents/fy26",
+        "research/delivery-frontier/grid-files.json#/documents/velox",
+        "research/delivery-frontier/grid-files.json#/documents/circular",
+        "research/delivery-frontier/grid-files.json#/documents/barge",
+        "research/delivery-frontier/grid-files.json#/documents/tour",
+        "research/delivery-frontier/grid-files.json#/documents/cfr"
+      ],
+      "locator": "research/delivery-frontier/grid.md#from-delivery-to-service",
+      "reason": "EPA supplies unit dates. Filings and reports supply equipment and commercial milestones."
+    },
+    {
+      "source": "claim:delivery-grid-dates-insufficient",
+      "relation": "uses",
+      "targets": [
+        "model:delivery-grid-calendar",
+        "evidence:delivery-grid-output",
+        "evidence:delivery-grid-promises",
+        "research/delivery-frontier/grid.json"
+      ],
+      "locator": "research/delivery-frontier/grid.md#promise-against-outcome",
+      "reason": "Compare five calendars with metered output plus reported test energy."
+    },
+    {
+      "source": "claim:delivery-grid-dates-insufficient",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-grid-peer-rate",
+        "assumption:delivery-grid-million-kwh",
+        "assumption:delivery-grid-borrowed-lag"
+      ],
+      "locator": "research/delivery-frontier/grid.md#promise-against-outcome",
+      "reason": "The rate sets modeled energy. The unit reading affects only the 648 GWh estimate and the 305 GWh gap. The lag affects one calendar."
+    },
+    {
+      "source": "model:delivery-grid-calendar",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/dd_grid.py",
+        "research/delivery-frontier/grid-inputs.json",
+        "research/delivery-frontier/grid-filings.json",
+        "research/data-centers/ramp-output.json"
+      ],
+      "locator": "research/delivery-frontier/grid.md#promise-against-outcome",
+      "reason": "The code spreads energy from each start day to the end of the window."
+    },
+    {
+      "source": "assumption:delivery-grid-peer-rate",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:delivery-grid-peer-sites"
+      ],
+      "locator": "research/delivery-frontier/grid.md#promise-against-outcome",
+      "reason": "Months 1 to 12 at nine simple-cycle sites outside this study."
+    },
+    {
+      "source": "assumption:delivery-grid-borrowed-lag",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:delivery-grid-dates"
+      ],
+      "locator": "research/delivery-frontier/grid.md#promise-against-outcome",
+      "reason": "The median of six unit lags at Colbert and Paradise."
+    },
+    {
+      "source": "assumption:delivery-grid-million-kwh",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:delivery-grid-output",
+        "evidence:delivery-grid-test-energy"
+      ],
+      "locator": "research/delivery-frontier/grid.md#where-the-648-gwh-comes-from",
+      "reason": "Capitalized revenue and the EIA plant total both support the larger unit."
+    },
+    {
+      "source": "evidence:delivery-grid-test-energy",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/dd_grid.py",
+        "research/delivery-frontier/grid-inputs.json",
+        "research/delivery-frontier/grid-filings.json",
+        "research/delivery-frontier/grid-files.json#/documents/fy25",
+        "research/delivery-frontier/grid-files.json#/documents/fy26",
+        "research/delivery-frontier/grid-files.json#/documents/q1fy25",
+        "research/delivery-frontier/grid-files.json#/upstream/f923_2024.zip",
+        "research/delivery-frontier/grid-files.json#/upstream/f923_2025.zip",
+        "research/delivery-frontier/grid-files.json#/upstream/f923_2026.zip",
+        "research/delivery-frontier/grid-files.json#/documents/q3fy25",
+        "research/delivery-frontier/grid-files.json#/documents/q3fy26"
+      ],
+      "locator": "research/delivery-frontier/grid.md#where-the-648-gwh-comes-from",
+      "reason": "Compare TVA's quarterly test energy with EPA output for Unit 26 and the EIA plant total."
+    },
+    {
+      "source": "evidence:delivery-grid-promises",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/grid-files.json#/documents/court",
+        "research/delivery-frontier/grid-files.json#/documents/circular",
+        "research/delivery-frontier/grid-files.json#/documents/fy26",
+        "research/delivery-frontier/grid-files.json#/documents/doe",
+        "research/delivery-frontier/grid-files.json#/upstream/november_generator2024.xlsx",
+        "research/delivery-frontier/grid-files.json#/upstream/november_generator2025.xlsx",
+        "research/delivery-frontier/grid-files.json#/upstream/november_generator2026.xlsx"
+      ],
+      "locator": "research/delivery-frontier/grid.md#promise-against-outcome",
+      "reason": "Keep the dated wording of each source."
+    },
+    {
+      "source": "claim:delivery-grid-peak",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-grid-output",
+        "evidence:delivery-grid-area",
+        "research/delivery-frontier/grid.json"
+      ],
+      "locator": "research/delivery-frontier/grid.md#was-the-power-there-at-peak",
+      "reason": "Select the 100 highest-load hours and read unit output in the same hours."
+    },
+    {
+      "source": "evidence:delivery-grid-output",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/dd_grid.py",
+        "research/delivery-frontier/grid-inputs.json",
+        "research/delivery-frontier/grid-filings.json",
+        "research/delivery-frontier/test_dd_grid.py",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2023-q4.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2024-q1.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2024-q2.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2024-q3.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2024-q4.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2025-q1.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2025-q2.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2025-q3.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2025-q4.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2026-q1.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2026-q2.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2026-q3.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2023-al.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2024-al.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2024-ky.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2025-al.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2025-ky.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2025-tn.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2026-q1.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2026-q2.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/f923_2023.zip",
+        "research/delivery-frontier/grid-files.json#/upstream/f923_2024.zip"
+      ],
+      "locator": "research/delivery-frontier/grid.md#was-the-power-there-at-peak",
+      "reason": "Filter the EPA files to the named units and keep blanks separate from zeros. The EIA plant files check Paradise."
+    },
+    {
+      "source": "evidence:delivery-grid-area",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/dd_grid.py",
+        "research/delivery-frontier/grid-inputs.json",
+        "research/delivery-frontier/grid-filings.json",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2023_Jan_Jun.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2023_Jul_Dec.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2024_Jan_Jun.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2024_Jul_Dec.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2025_Jan_Jun.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2025_Jul_Dec.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2026_Jan_Jun.csv"
+      ],
+      "locator": "research/delivery-frontier/grid.md#did-the-new-units-serve-the-new-load",
+      "reason": "Use EIA's adjusted hourly values for the TVA area."
+    },
+    {
+      "source": "claim:delivery-grid-load",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-grid-output",
+        "evidence:delivery-grid-area",
+        "evidence:delivery-grid-supply",
+        "research/delivery-frontier/grid.json"
+      ],
+      "locator": "research/delivery-frontier/grid.md#did-the-new-units-serve-the-new-load",
+      "reason": "Compare matched 12-month periods and leave incomplete projects unknown."
+    },
+    {
+      "source": "evidence:delivery-grid-supply",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/grid-filings.json",
+        "research/delivery-frontier/grid-files.json#/documents/fy25",
+        "research/delivery-frontier/grid-files.json#/documents/fy26"
+      ],
+      "locator": "research/delivery-frontier/grid.md#did-the-new-units-serve-the-new-load",
+      "reason": "Read the power supply table in each annual report."
+    },
+    {
+      "source": "research/delivery-frontier/grid.md",
+      "relation": "context",
+      "targets": [
+        "research/data-centers/power-gate.md",
+        "research/data-centers/turbines.md",
+        "research/data-centers/targets-protocol.md"
+      ],
+      "locator": "research/delivery-frontier/grid.md#what-this-can-support",
+      "reason": "The national studies frame the question. Their forecasts are unchanged."
+    },
+    {
+      "source": "q:capacity.delivery",
+      "relation": "context",
+      "targets": [
+        "claim:delivery-grid-lag",
+        "claim:delivery-grid-dates-insufficient",
+        "claim:delivery-grid-peak",
+        "claim:delivery-grid-load"
+      ],
+      "locator": "research/delivery-frontier/grid.md#what-this-can-support",
+      "reason": "This is a partial retrospective answer for one area. Reserves, fuel and data center load remain unknown."
+    },
+    {
+      "source": "evidence:delivery-grid-peer-sites",
+      "relation": "uses",
+      "targets": [
+        "research/data-centers/ramp-output.md",
+        "research/data-centers/ramp-output.json"
+      ],
+      "locator": "research/delivery-frontier/grid.md#promise-against-outcome",
+      "reason": "The earlier panel excludes sites with prior gas records, so it does not overlap the three TVA plants."
+    },
+    {
+      "source": "research/delivery-frontier/grid.md",
+      "relation": "context",
+      "targets": [
+        "research/delivery-frontier/grid-files.json"
+      ],
+      "locator": "research/delivery-frontier/grid.md#rebuild-and-replay",
+      "reason": "The register pins documents and private extracts. Each evidence entry selects the upstream files it used."
+    },
+    {
+      "source": "claim:delivery-grid-peak",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-grid-peak-net"
+      ],
+      "locator": "research/delivery-frontier/grid.md#was-the-power-there-at-peak",
+      "reason": "Scale gross output by the Paradise ratio as a sensitivity."
+    },
+    {
+      "source": "evidence:delivery-grid-peak-net",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/grid.json",
+        "evidence:delivery-grid-output"
+      ],
+      "locator": "research/delivery-frontier/grid.md#was-the-power-there-at-peak",
+      "reason": "Divide EIA net by EPA gross for the same units and months."
+    }
+  ]
+}

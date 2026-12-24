@@ -48,6 +48,24 @@ def test_vehicle_filing_cannot_change_the_inventory_proof_or_prior_trade_result(
     assert recall not in rule
 
 
+def test_hourly_supply_does_not_inherit_the_johnsonville_unit_dispute(lab):
+    dispute = lab.walk("assumption:delivery-grid-million-kwh", reverse=True)
+    shortfall = "claim:delivery-hours-shortfall"
+    capacity = "claim:delivery-hours-store"
+    assert "claim:delivery-grid-dates-insufficient" in dispute
+    assert not {shortfall, capacity} & dispute.keys()
+    assert {shortfall, capacity} <= lab.walk(
+        "assumption:delivery-hours-limits", reverse=True
+    ).keys()
+
+    sources = "research/delivery-frontier/grid-files.json#/upstream/"
+    hours = lab.walk(sources + "emissions-hourly-2025-ky.csv", reverse=True)
+    assert {shortfall, capacity} <= hours.keys()
+    demand = lab.walk(sources + "EIA930_BALANCE_2025_Jan_Jun.csv", reverse=True)
+    assert shortfall in demand and capacity not in demand
+    assert "lean:Studies.CurtailedStorage.firm_load_iff" in lab.walk(capacity)
+
+
 def test_extraction_routes_in_actual_terms(lab):
     assert "lean:ResearchLab.Information.Menu.exact_line" in lab.walk("claim:meter")
     assert "lean:ResearchLab.Economics.buffer_iff" in lab.walk("claim:storage")

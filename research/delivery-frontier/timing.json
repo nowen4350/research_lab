@@ -1,0 +1,145 @@
+{
+  "as_of": "2026-07-29",
+  "scope": "Forecast dates published by the utility for the July 2026 CAISO Transmission Development Forum. No date here is an observed completion.",
+  "days_earlier": [
+    30,
+    90,
+    365
+  ],
+  "cases": {
+    "borden-storey": {
+      "title": "Borden-Storey 230 kV reconductoring, C14P2-NFT04",
+      "design": [
+        "2026-12-01",
+        "2026-12-31"
+      ],
+      "inputs": {
+        "materials": [
+          "2027-10-01",
+          "2027-12-31"
+        ],
+        "permit": [
+          "2027-07-01",
+          "2027-09-30"
+        ]
+      },
+      "may_wait_for_design": [
+        "materials"
+      ],
+      "planned_start": "2029-09-05",
+      "planned_service": "2030-05-01",
+      "source": "matrix",
+      "page": 7
+    },
+    "wilson": {
+      "title": "Wilson 115 kV Area Reinforcement, C14P2-NFT03",
+      "design": [
+        "2028-01-01",
+        "2028-12-31"
+      ],
+      "inputs": {
+        "breakers and transformers": [
+          "2028-01-01",
+          "2028-12-31"
+        ]
+      },
+      "may_wait_for_design": [],
+      "planned_start": "2028-07-26",
+      "planned_service": "2031-02-26",
+      "source": "matrix",
+      "page": 6
+    }
+  },
+  "sources": {
+    "matrix": {
+      "title": "ISO and transmission owner responses to comments, July 29, 2026 forum",
+      "url": "https://www.caiso.com/documents/iso-response-to-comments-matrix-transmission-development-forum-jul-29-2026.pdf",
+      "format": "pdf",
+      "retrieved": "2026-12-24",
+      "bytes": 650938,
+      "sha256": "d83089e522d36d32ddc95b4f9754f18b1ea7ed5490e52001d87893abc41faeb5",
+      "checks": [
+        {
+          "page": 2,
+          "text": "delivery expected May 2027"
+        },
+        {
+          "page": 4,
+          "text": "long-lead material procurement remains the project's critical path"
+        },
+        {
+          "page": 6,
+          "text": "Breakers and transformers have been ordered, with current delivery forecasts indicating receipt in 2028."
+        },
+        {
+          "page": 6,
+          "text": "The current target for engineering completion is 2028."
+        },
+        {
+          "page": 6,
+          "text": "detailed construction sequence based on required outage and clearance windows"
+        },
+        {
+          "page": 7,
+          "text": "No, all long-lead materials have not yet been procured. Current estimates plan for delivery of the required materials in Q4 2027."
+        },
+        {
+          "page": 7,
+          "text": "Issued for Construction (IFC) in December 2026"
+        },
+        {
+          "page": 7,
+          "text": "Notice of Construction (NOC) approval is Q3 2027"
+        },
+        {
+          "page": 21,
+          "text": "current estimated delivery date for 500 kV GIS major material is July 2030"
+        },
+        {
+          "page": 21,
+          "text": "SCE is dependent on this vendor"
+        }
+      ]
+    },
+    "pge-jul": {
+      "title": "PG&E project status slides, July 29, 2026 forum",
+      "url": "https://www.caiso.com/documents/presentation-pg-e-transmission-development-forum-jul-29-2026.pdf",
+      "format": "pdf",
+      "retrieved": "2026-12-24",
+      "bytes": 288225,
+      "sha256": "03bf12aa05dd1a16e3d11d51ac0bac8c4ac6459293c3e423bcaa27de335de885",
+      "checks": [
+        {
+          "page": 13,
+          "text": "07/26/28 05/31/30 02/26/31"
+        },
+        {
+          "page": 16,
+          "text": "09/05/29 01/14/30 05/01/30"
+        },
+        {
+          "page": 16,
+          "text": "driven by conductor and cable design studies needed to support material selection and engineering decisions"
+        }
+      ]
+    },
+    "pge-jan": {
+      "title": "PG&E project status slides, January 28, 2026 forum",
+      "url": "https://www.caiso.com/documents/presentation-pg-e-transmission-development-forum-jan-28-2026.pdf",
+      "format": "pdf",
+      "retrieved": "2026-12-24",
+      "bytes": 412058,
+      "sha256": "0584159598672555acb09d2114afe242309f07bb2bba1cd6784a5ffe13ada785",
+      "checks": [
+        {
+          "page": 14,
+          "text": "12/17/27 12/21/29 05/31/30"
+        },
+        {
+          "page": 18,
+          "text": "05/09/29 05/08/29 01/14/30"
+        }
+      ]
+    }
+  }
+}

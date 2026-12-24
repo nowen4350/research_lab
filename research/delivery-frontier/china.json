@@ -1,0 +1,1453 @@
+{
+ "captured": "2026-12-24",
+ "archives": {
+  "gd-register.zip": {
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/api/all/3602?page=1&sid=257",
+   "date": "2026-12-24",
+   "contents": "listing pages 1-10",
+   "bytes": 94977,
+   "sha256": "4e5087e4e8b647c50d70028cac3b59cdad0991b3d7d1f6cc83de935abc89f174"
+  },
+  "fj-register.zip": {
+   "url": "https://fgw.fujian.gov.cn/was5/web/search?channelid=229105&classsql=chnlid%3D9640*modal%3D1&sortfield=-docreltime&prepage=200&page=1&templet=docs.jsp",
+   "date": "2026-12-24",
+   "contents": "listing pages 1-10",
+   "bytes": 428367,
+   "sha256": "e62169e011209fe5ddd6a0e75f3de32aaaa85bc4d180b592ef0c5c076aff0b9c"
+  },
+  "gd-pages.zip": {
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/api/all/3602?page=1&sid=257",
+   "date": "2026-12-24",
+   "contents": "939 decision pages at the listed addresses",
+   "bytes": 9690319,
+   "sha256": "a037e0f9726d8308fa4a1e6e5592629b9e91b74df054b0901c40ea338db1f2f8"
+  },
+  "fj-all.zip": {
+   "url": "https://fgw.fujian.gov.cn/was5/web/search?channelid=229105&classsql=parentid%3D9636*modal%3D1&sortfield=-docreltime&prepage=200&page=1&templet=docs.jsp",
+   "date": "2026-12-24",
+   "contents": "first three listing pages, all columns",
+   "bytes": 155106,
+   "sha256": "91663ab22154f0626fe9ac373f915caa058a268342e44a5d527eae907b5d6124"
+  },
+  "gd-notices.zip": {
+   "url": "https://drc.gd.gov.cn/snyj/tzgg/index.html",
+   "date": "2026-12-24",
+   "contents": "notice board pages 1-50",
+   "bytes": 429473,
+   "sha256": "7a1137830ac45377b0a4a5b621e987922805a5b12b97b7f465100de57dde0377"
+  },
+  "fj-pages.zip": {
+   "url": "https://fgw.fujian.gov.cn/was5/web/search?channelid=229105&classsql=chnlid%3D9640*modal%3D1&sortfield=-docreltime&prepage=200&page=1&templet=docs.jsp",
+   "date": "2026-12-24",
+   "contents": "162 energy review pages since 2019",
+   "bytes": 2645612,
+   "sha256": "ede7d4d5d7793e28fdf24b1c5eb7c24c1d89a2fa8ba74935f36a162b79ea885f"
+  },
+  "gd-counters.zip": {
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/api/all/3600?page=1&sid=257",
+   "date": "2026-12-24",
+   "contents": "first page of categories 3600 and 3869",
+   "bytes": 21092,
+   "sha256": "0a3757e9a3f63bf3aa25f12f785e6d4cea8e5c30debb6c00147cb6276d85e555"
+  }
+ },
+ "registers": {
+  "guangdong": {
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/index#3602",
+   "api": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/api/all/3602?page=1&sid=257",
+   "scope": "Provincial energy review results"
+  },
+  "fujian": {
+   "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/xzxk/",
+   "api": "https://fgw.fujian.gov.cn/was5/web/search?channelid=229105&classsql=chnlid%3D9640*modal%3D1&sortfield=-docreltime&prepage=200&page=1&templet=docs.jsp",
+   "scope": "Provincial development commission licences"
+  }
+ },
+ "screen": "数据中心|标准机[架柜]|智算|算力|IDC机房|超算",
+ "excluded": {
+  "4841512": "circuit board factory",
+  "4841515": "circuit board factory"
+ },
+ "sources": {
+  "rule-fujian": {
+   "title": "Measures for orderly computing infrastructure",
+   "publisher": "Fujian Data Administration and three agencies",
+   "date": "2025-11-21",
+   "url": "https://fgw.fj.gov.cn/ztzl/szfjzt/xzgfxwj/202603/t20260331_7117537.htm",
+   "locator": "item 2",
+   "format": "html",
+   "bytes": 71907,
+   "sha256": "3d9a0120a273eba13f63f6923b0f27dc9135efdca68e25cdaaae78ea482aac9e",
+   "checks": [
+    {
+     "text": "整体上架率低于60%的，原则上不再规划建设新的数据中心项目"
+    },
+    {
+     "text": "国家枢纽节点外原则上不得新建各类大型及超大型数据中心"
+    }
+   ]
+  },
+  "rule-pause": {
+   "title": "Notice on energy supply for data centers",
+   "publisher": "Guangdong Energy Bureau",
+   "date": "2021-04-25",
+   "url": "https://drc.gd.gov.cn/ywtz/content/post_3271730.html",
+   "locator": "new cabinets and energy reviews paragraphs",
+   "format": "html",
+   "bytes": 49276,
+   "sha256": "1acf5dbf7bc758c43fc9367dda09f04ddc8382e16d05e8afda040306caa8aa6a",
+   "checks": [
+    {
+     "text": "2021-2022年除支持对现有资源进行整合"
+    },
+    {
+     "text": "原则上全省不再新增数据中心机柜"
+    },
+    {
+     "text": "上架率达到70%以上"
+    },
+    {
+     "text": "对获批两年后仍未能开工建设的项目，一律不予办理节能审查意见续期手续"
+    },
+    {
+     "text": "高达150万个"
+    }
+   ]
+  },
+  "reply-2021": {
+   "title": "Reply to proposal 1027",
+   "publisher": "Guangdong Department of Industry and Information Technology",
+   "date": "2021-06-11",
+   "url": "http://gdii.gd.gov.cn/rdjyhzxtabljg/content/post_3318015.html",
+   "locator": "section 1 and later passage on April 25",
+   "format": "html",
+   "bytes": 37923,
+   "sha256": "d868e53a4f3bc70cb9e27c7766bf1ffb14c3127087b6bf20c86c34c8474e3372",
+   "checks": [
+    {
+     "text": "全省平均上架率约70.8%"
+    },
+    {
+     "text": "截至2020年底"
+    },
+    {
+     "text": "4月25日，省能源局印发"
+    }
+   ]
+  },
+  "rule-cluster": {
+   "title": "Opinions on data center layout",
+   "publisher": "Guangdong DRC and Department of Industry",
+   "date": "2022-12-02",
+   "url": "https://drc.gd.gov.cn/gkmlpt/content/4/4077/mmpost_4077314.html",
+   "locator": "sections 3 and 4(1)",
+   "format": "html",
+   "bytes": 202844,
+   "sha256": "97663e7df4a9f3c7badfd879aa040591c02ef59ad024c3e469dade9578484a8d",
+   "checks": [
+    {
+     "text": "省内其他地区原则上不再新建大型、超大型数据中心"
+    },
+    {
+     "text": "折合为2.5kW标准机架计算"
+    },
+    {
+     "text": "粤发改高技〔2022〕436号"
+    },
+    {
+     "text": "文件状态：现行有效"
+    },
+    {
+     "text": "推进省内其他地区已建成并通过节能审查的数据中心"
+    },
+    {
+     "text": "规模不少于3000机架"
+    },
+    {
+     "text": "全省数据中心平均上架率力争达到80%"
+    },
+    {
+     "text": "到2025年"
+    }
+   ]
+  },
+  "hub-reply": {
+   "title": "Reply approving the Greater Bay Area hub",
+   "publisher": "NDRC and three agencies",
+   "date": "2022-02-17",
+   "url": "https://www.gov.cn/zhengce/zhengceku/2022-02/17/content_5674349.htm",
+   "locator": "items 3-5",
+   "format": "html",
+   "bytes": 31134,
+   "sha256": "b3a8194063bdfa5201754ca976094eb1b3167d8cb348964946715af4eb47f289",
+   "checks": [
+    {
+     "text": "规划设立韶关数据中心集群"
+    },
+    {
+     "text": "数据中心平均上架率不低于65%"
+    }
+   ]
+  },
+  "rule-national": {
+   "title": "Special action plan for green data centers",
+   "publisher": "NDRC and other agencies",
+   "date": "2024-07-23",
+   "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202407/P020240723625616053849.pdf",
+   "locator": "PDF p. 2",
+   "format": "pdf",
+   "bytes": 277173,
+   "sha256": "30d310ed765d51abce62ecdaea1dc79d26fc3e1e3966432ce2c50e541480f39e",
+   "checks": [
+    {
+     "page": 2,
+     "text": "整体上架率低于50%的，原则上不再规划建设新的数据中心集群及大型和超大型数据中心项目"
+    }
+   ]
+  },
+  "city-table": {
+   "title": "5G and data center layout plan 2021-2025",
+   "publisher": "Guangdong Department of Industry and Information Technology",
+   "date": "2019-12-31",
+   "url": "https://gdii.gd.gov.cn/attachment/0/395/395643/3026281.pdf",
+   "locator": "PDF pp. 9-10, table 2 and note 8",
+   "format": "pdf",
+   "bytes": 572944,
+   "sha256": "fcb06aad11c7709abecaa17be00ba8e7a3923fa20beda84da01407a6c2bb097d",
+   "checks": [
+    {
+     "page": 9,
+     "text": "截至2019年底"
+    },
+    {
+     "page": 9,
+     "text": "上架率=在用的标准机架数/已投产的标准机架数"
+    },
+    {
+     "page": 10,
+     "text": "湛江8110547.02%"
+    },
+    {
+     "page": 10,
+     "text": "汕头4333746.85%"
+    },
+    {
+     "page": 35,
+     "text": "单个数据中心项目上架率达到60%，方可申请扩容和新建项目"
+    }
+   ]
+  },
+  "review-levels": {
+   "title": "Notice adjusting review authority",
+   "publisher": "Guangdong Energy Bureau",
+   "date": "2023-06-28",
+   "url": "https://drc.gd.gov.cn/snyj/tzgg/content/post_4210293.html",
+   "locator": "section 1",
+   "format": "html",
+   "bytes": 37271,
+   "sha256": "ea450167beb37bce1916720b4022b450a78bb446cf5e7aa633f2d0d8dc8f38c1",
+   "checks": [
+    {
+     "text": "10000吨标准煤及以上的固定资产投资项目"
+    },
+    {
+     "text": "自2023年7月1日起执行"
+    }
+   ]
+  },
+  "case-telecom": {
+   "title": "Enforcement notice, China Telecom hub",
+   "publisher": "Guangdong Energy Bureau",
+   "date": "2023-05-09",
+   "url": "https://drc.gd.gov.cn/snyj/tzgg/content/post_4181265.html",
+   "locator": "items 2 and 4",
+   "format": "html",
+   "bytes": 36424,
+   "sha256": "b70ebd79132b3dbebd31e29bef8eb8d142a412dfe6f12f8c5dc4020afd9cbc74",
+   "checks": [
+    {
+     "text": "折合2.5kW标准机柜6614个"
+    },
+    {
+     "text": "未按规定办理节能审查擅自开工建设项目"
+    },
+    {
+     "text": "原则上不予提供电力支持"
+    }
+   ]
+  },
+  "case-huizhou": {
+   "title": "Enforcement notice, three Huizhou projects",
+   "publisher": "Guangdong Energy Bureau",
+   "date": "2023-05-15",
+   "url": "https://drc.gd.gov.cn/ywtz/content/post_4181277.html",
+   "locator": "sections 1-3",
+   "format": "html",
+   "bytes": 51824,
+   "sha256": "592c633c291341f36724ed165f1ca0f897f506d0abedbb7c933b5435566d5e47",
+   "checks": [
+    {
+     "text": "折合2.5kW标准机柜1000个"
+    },
+    {
+     "text": "标准机柜2.3万个"
+    },
+    {
+     "text": "责令项目建设单位停止违法违规建设行为并限期整改"
+    },
+    {
+     "text": "无法办理节能审查，已转为建设产业园区工业厂房"
+    },
+    {
+     "text": "不存在违法违规“批小建大”"
+    }
+   ]
+  },
+  "case-tencent": {
+   "title": "Enforcement notice, two Tencent projects",
+   "publisher": "Guangdong Energy Bureau",
+   "date": "2023-07-17",
+   "url": "https://drc.gd.gov.cn/snyj/tzgg/content/post_4219792.html",
+   "locator": "sections 1(1) and 2(1)",
+   "format": "html",
+   "bytes": 39640,
+   "sha256": "be299272b2deaab9807c56f399c763b19f3a534fcdb67883e936651693fa8343",
+   "checks": [
+    {
+     "text": "折合24048个2.5kW标准机柜已投入运行"
+    },
+    {
+     "text": "折合22377个2.5kW标准机柜已投入运行"
+    },
+    {
+     "text": "折合1728个2.5kW标准机柜"
+    },
+    {
+     "text": "上架7950个7.2kW和480个6kW的机柜"
+    },
+    {
+     "text": "上架7320个7.2kW和540个6kW的机柜"
+    }
+   ]
+  },
+  "case-shenzhen": {
+   "title": "Enforcement notice, Shenyu center in Pingshan",
+   "publisher": "Guangdong Energy Bureau",
+   "date": "2023-12-26",
+   "url": "http://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4307/post_4307076.html",
+   "locator": "item 1",
+   "format": "html",
+   "bytes": 37308,
+   "sha256": "695d03b38a85c4462c3916659d557d07df57e11e6904b3ec7386b1a27a0cf7d1",
+   "checks": [
+    {
+     "text": "已投入运行并上架2345个7kW机柜"
+    },
+    {
+     "text": "未按规定办理节能审查"
+    },
+    {
+     "text": "2022年电力消耗量为15583万千瓦时"
+    },
+    {
+     "text": "2023年12月11日"
+    }
+   ]
+  },
+  "cleared-huizhou": {
+   "title": "Reply on rectification, China Mobile Huizhou",
+   "publisher": "Guangdong Energy Bureau",
+   "date": "2023-11-06",
+   "url": "https://drc.gd.gov.cn/snyj/tzgg/content/post_4282032.html",
+   "locator": "full reply",
+   "format": "html",
+   "bytes": 34534,
+   "sha256": "1571cee779dba30930763275aa316033aa767a3b617bec0c5f7aa202648507d7",
+   "checks": [
+    {
+     "text": "立即停止项目建设进行整改，已将备案证中原建筑使用功能调整为生产用房"
+    },
+    {
+     "text": "目前该项目已无违反节能法律法规问题"
+    }
+   ]
+  },
+  "operation-mobile": {
+   "title": "China Mobile Shaoguan center enters operation",
+   "publisher": "State-owned Assets Commission, from China Mobile",
+   "date": "2025-06-19",
+   "url": "http://www.sasac.gov.cn/n2588025/n2588124/c33774149/content.html",
+   "locator": "body",
+   "format": "html",
+   "bytes": 22018,
+   "sha256": "ebc5ef9bec391c94a981712ed30ce2dae3730259158b7a0ff8f3f8c6f5ea49c1",
+   "checks": [
+    {
+     "text": "一期已建成投产1.6万标准机柜"
+    }
+   ]
+  },
+  "upgrade-fujian": {
+   "title": "Approval of the government cloud center upgrade",
+   "publisher": "Fujian Development and Reform Commission",
+   "date": "2026-06-15",
+   "url": "https://fgw.fj.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202606/t20260616_7163640.htm",
+   "locator": "items 4, 6 and 7",
+   "format": "html",
+   "bytes": 98431,
+   "sha256": "82cd0a84b942dd80672c993a3602cd1d34b8be5a99ba3df6778736640aa2653a",
+   "checks": [
+    {
+     "text": "闽发改网审数据〔2026〕79号"
+    },
+    {
+     "text": "原则同意数字福建云计算中心（政务云）基础设施升级改造"
+    },
+    {
+     "text": "该项目不单独进行节能审查"
+    },
+    {
+     "text": "项目总投资概算1084.32万元"
+    }
+   ]
+  },
+  "rule-zones": {
+   "title": "Computing infrastructure action plan 2024-2025, 粤通联〔2024〕3号",
+   "publisher": "Guangdong Communications Administration and eight agencies",
+   "date": "2024-03-22",
+   "url": "https://gdca.miit.gov.cn/zwgk/zcwj/wjfb/art/2024/art_8d6908d847994bc4a2f0c9eb3517e780.html",
+   "locator": "part 2, item 1",
+   "format": "html",
+   "bytes": 54813,
+   "sha256": "ce6b1d330b63d8f6587dce14f0d5177b8a02710f6a0eb81c6f806d0df514e849",
+   "checks": [
+    {
+     "text": "粤通联〔2024〕3号"
+    },
+    {
+     "text": "以韶关数据中心集群为核心，形成广州、深圳两个低时延智能算力应用区"
+    },
+    {
+     "text": "确需在本地建设的城市数据中心和边缘计算中心（规模3000标准机架以下）"
+    },
+    {
+     "text": "引导大型、超大型算力中心向数据中心集群集聚"
+    }
+   ]
+  },
+  "plan-2030": {
+   "title": "Computing development plan for 2026-2030",
+   "publisher": "Guangdong Data Administration and DRC",
+   "date": "2026-11-06",
+   "url": "http://www.gd.gov.cn/gdywdt/zwzt/rgznjqr/zcwj/content/post_4985489.html",
+   "locator": "part 2, sections 1-3 and boxes 1-4",
+   "format": "html",
+   "bytes": 100460,
+   "sha256": "97c97dcaf23f3189f0aa4e83e9cd45038e40caab2c155da3f0f4ade4420dd06d",
+   "checks": [
+    {
+     "text": "2026年11月6日"
+    },
+    {
+     "text": "鼓励新建大型、超大型数据中心优先布局韶关"
+    },
+    {
+     "text": "加快推进中国移动粤港澳（广州）通信机楼、中国联通互联网应用创新基地"
+    },
+    {
+     "text": "润泽（佛山）国际信息港等项目"
+    },
+    {
+     "text": "同乐算力大厦等项目"
+    }
+   ]
+  },
+  "filing-foshan": {
+   "title": "Supplementary legal opinion 1",
+   "publisher": "Zhong Lun Law Firm for Runze",
+   "date": "2026-06-26",
+   "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-06-26/7cfd7c0d-7e1c-4c46-807b-f85c62758b33.PDF",
+   "locator": "PDF pp. 34-37",
+   "format": "pdf",
+   "bytes": 511751,
+   "sha256": "581bff6dc9fc30b0c70f7499363ff7e950b4fe9b4976febeb1565ee6f6a0c3ed",
+   "checks": [
+    {
+     "page": 34,
+     "text": "其平均上架率由61.82%提升至86.61%"
+    },
+    {
+     "page": 34,
+     "text": "A-2数据中心2026年1-5月的平均上架率为60.45%"
+    },
+    {
+     "page": 36,
+     "text": "2021年3月5日"
+    },
+    {
+     "page": 36,
+     "text": "未取得节能审查批准即先期动工土建"
+    }
+   ]
+  },
+  "press-2023": {
+   "title": "Report on compute supply",
+   "publisher": "Sina Finance, citing regulator and operator",
+   "date": "2023-06-13",
+   "url": "https://finance.sina.com.cn/tech/roll/2023-06-13/doc-imyxeezz8616884.shtml",
+   "locator": "paragraphs on Guangdong and on operators",
+   "format": "html",
+   "bytes": 119531,
+   "sha256": "3d9a6db12d74531818aa790b67e5fee8ec3f975c1e2648dbd89dae185dd04083",
+   "checks": [
+    {
+     "text": "广东省大中型数据中心机架规模已达62.5万个标准机架，平均上架率超过65%"
+    },
+    {
+     "text": "汕头、湛江的上架率就在40%-50%左右"
+    }
+   ]
+  }
+ },
+ "decisions": [
+  {
+   "id": 3135046,
+   "date": "2020-11-24",
+   "document": "粤能新能函〔2020〕596号",
+   "name": "Runze Huidong phase 1",
+   "title": "广东省能源局关于润泽（惠东）国际信息港（一期）项目节能报告的审查意见",
+   "city": "Huizhou",
+   "city_from": "title",
+   "kind": "new",
+   "racks": null,
+   "racks_text": null,
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/3/3135/post_3135046.html"
+  },
+  {
+   "id": 3138509,
+   "date": "2020-11-30",
+   "document": "粤能新能函〔2020〕604号",
+   "name": "Huashao Data Valley phase 1",
+   "title": "广东省能源局关于华韶数据谷（韶关大数据智能产业创新谷）项目一期节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "title",
+   "kind": "new",
+   "racks": null,
+   "racks_text": null,
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/3/3138/post_3138509.html"
+  },
+  {
+   "id": 3936492,
+   "date": "2022-05-24",
+   "document": "粤能许可〔2022〕102号",
+   "name": "Pengcheng Cloud Brain",
+   "title": "广东省能源局关于鹏城国家实验室“鹏城云脑”网络智能重大科技基础设施项目节能报告的审查意见",
+   "city": "Shenzhen",
+   "city_from": "applicant",
+   "kind": "new",
+   "racks": 14370,
+   "racks_text": "折标准机架14370个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/3/3936/post_3936492.html"
+  },
+  {
+   "id": 4005061,
+   "date": "2022-08-30",
+   "document": "粤能许可〔2022〕195号",
+   "name": "Shenzhen supercomputing center",
+   "title": "广东省能源局关于国家超级计算深圳中心（深圳云计算中心）升级换代工程项目节能报告的审查意见",
+   "city": "Shenzhen",
+   "city_from": "title",
+   "kind": "upgrade",
+   "racks": 29072,
+   "racks_text": "折合标准机架29072个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4005/post_4005061.html"
+  },
+  {
+   "id": 4067434,
+   "date": "2022-12-09",
+   "document": "粤能许可〔2022〕288号",
+   "name": "South China Digital Valley phase 1",
+   "title": "广东省能源局关于华南数谷（一期）节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "2025 revision names a Shaoguan applicant",
+   "kind": "new",
+   "racks": 19881,
+   "racks_text": "折合标准机架19881个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4067/post_4067434.html"
+  },
+  {
+   "id": 4067448,
+   "date": "2022-12-12",
+   "document": "粤能许可〔2022〕294号",
+   "name": "Telecom Songgang",
+   "title": "广东省能源局关于深圳电信松岗云数据中心迁建项目节能报告的审查意见",
+   "city": "Shenzhen",
+   "city_from": "title",
+   "kind": "relocation",
+   "racks": 5000,
+   "racks_text": "折合标准机柜5000个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4067/post_4067448.html"
+  },
+  {
+   "id": 4073522,
+   "date": "2022-12-30",
+   "document": "粤能许可〔2022〕305号",
+   "name": "GDS Shaoguan",
+   "title": "广东省能源局关于全国一体化算力网络粤港澳大湾区国家枢纽节点韶关•万国数据算力集群项目节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "title",
+   "kind": "new",
+   "racks": 19200,
+   "racks_text": "折合标准机架19200个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4073/post_4073522.html"
+  },
+  {
+   "id": 4131583,
+   "date": "2023-03-10",
+   "document": "粤能许可〔2023〕37号",
+   "name": "Lianrong phase 1",
+   "title": "广东省能源局关于联融粤港澳大湾区算力基础设施建设项目（一期）节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 8000,
+   "racks_text": "折合标准机架8000个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4131/post_4131583.html"
+  },
+  {
+   "id": 4139410,
+   "date": "2023-03-22",
+   "document": "粤能许可〔2023〕45号",
+   "name": "Telecom Shaoguan",
+   "title": "广东省能源局关于中国电信粤港澳大湾区一体化数据中心项目节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 17830,
+   "racks_text": "折合标准机架17830个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4139/post_4139410.html"
+  },
+  {
+   "id": 4139406,
+   "date": "2023-03-22",
+   "document": "粤能许可〔2023〕44号",
+   "name": "Yunxia phase 1",
+   "title": "广东省能源局关于云下科技韶关大数据信息港（一期）项目节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 11000,
+   "racks_text": "折合标准机柜11000个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4139/post_4139406.html"
+  },
+  {
+   "id": 4148157,
+   "date": "2023-03-28",
+   "document": "粤能许可〔2023〕50号",
+   "name": "Zhonglian phase 1",
+   "title": "广东省能源局关于中联数据华南总部暨华南算力中心项目（一期）节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 15946,
+   "racks_text": "折合标准机柜15946个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4148/post_4148157.html"
+  },
+  {
+   "id": 4171535,
+   "date": "2023-04-20",
+   "document": "粤能许可〔2023〕78号",
+   "name": "Unicom Shaoguan",
+   "title": "广东省能源局关于中国联通粤港澳大湾区枢纽数据中心集群项目节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 14298,
+   "racks_text": "折合标准机柜14298个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4171/post_4171535.html"
+  },
+  {
+   "id": 4223106,
+   "date": "2023-07-17",
+   "document": "粤能许可〔2023〕141号",
+   "name": "Mobile Shaoguan phase 1",
+   "title": "广东省能源局关于中国移动粤港澳（韶关）数据中心项目节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 15863,
+   "racks_text": "折合标准机柜15863个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4223/post_4223106.html"
+  },
+  {
+   "id": 4260388,
+   "date": "2023-09-27",
+   "document": "粤能许可〔2023〕165号",
+   "name": "Shaoguan fintech",
+   "title": "广东省能源局关于韶关新型金融科技算力中心项目节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 14362,
+   "racks_text": "折合标准机柜14362个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4260/post_4260388.html"
+  },
+  {
+   "id": 4271618,
+   "date": "2023-10-20",
+   "document": "粤能许可〔2023〕170号",
+   "name": "Guangdong culture",
+   "title": "广东省能源局关于广东省文化大数据中心项目节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 9997,
+   "racks_text": "折合标准机柜9997个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4271/post_4271618.html"
+  },
+  {
+   "id": 4414753,
+   "date": "2024-04-25",
+   "document": "粤能许可〔2024〕21号",
+   "name": "Guangzhou smart city phase 1",
+   "title": "广东省能源局关于广州智慧城市基础设施建设项目（一期）节能报告的审查意见",
+   "city": "Guangzhou",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 2990,
+   "racks_text": "折合标准机柜共2990个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4414/post_4414753.html",
+   "cabinets": [
+    [
+     125,
+     "25"
+    ],
+    [
+     725,
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": 4519995,
+   "date": "2024-11-06",
+   "document": "粤能许可〔2024〕82号",
+   "name": "Mobile Shaoguan phase 2",
+   "title": "广东省能源局关于中国移动粤港澳（韶关）数据中心二期项目节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "expansion",
+   "racks": 16132,
+   "racks_text": "折合16132个标准机架",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4519/post_4519995.html"
+  },
+  {
+   "id": 4519993,
+   "date": "2024-11-06",
+   "document": "粤能许可〔2024〕81号",
+   "name": "Tencent Zhenjiang",
+   "title": "广东省能源局关于腾讯韶关浈江算力中心节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 29998,
+   "racks_text": "折合29998个标准机架",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4519/post_4519993.html"
+  },
+  {
+   "id": 4519990,
+   "date": "2024-11-06",
+   "document": "粤能许可〔2024〕80号",
+   "name": "Huashao Data Valley phase 2",
+   "title": "广东省能源局关于华韶数据谷（韶关大数据智能产业创新谷）二期节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "expansion",
+   "racks": 19992,
+   "racks_text": "折合19992个标准机架",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4519/post_4519990.html"
+  },
+  {
+   "id": 4526572,
+   "date": "2024-11-11",
+   "document": "粤能许可〔2024〕84号",
+   "name": "Runze Huizhou phase 1",
+   "title": "广东省能源局关于润泽（惠州）国际信息港（一期）升级改造项目节能报告的审查意见",
+   "city": "Huizhou",
+   "city_from": "text",
+   "kind": "upgrade",
+   "racks": 72206,
+   "racks_text": "折合72206个标准机柜",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4526/post_4526572.html"
+  },
+  {
+   "id": 4636931,
+   "date": "2024-12-17",
+   "document": "粤能许可〔2024〕98号",
+   "name": "Keyun amendment",
+   "title": "广东省能源局关于变更广州科云数据中心项目节能审查意见的复函",
+   "city": "Guangzhou",
+   "city_from": "title",
+   "kind": "amendment",
+   "racks": 9679,
+   "racks_text": "折合9679个标准机柜规模相当",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4636/post_4636931.html"
+  },
+  {
+   "id": 4636929,
+   "date": "2024-12-17",
+   "document": "粤能许可〔2024〕97号",
+   "name": "Yungu phase 2 amendment",
+   "title": "广东省能源局关于变更广州云谷二期数据中心节能审查意见的复函",
+   "city": "Guangzhou",
+   "city_from": "title",
+   "kind": "amendment",
+   "racks": 15650,
+   "racks_text": "折合15650个标准机柜规模相当",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4636/post_4636929.html"
+  },
+  {
+   "id": 4656259,
+   "date": "2025-01-15",
+   "document": "粤能许可〔2025〕8号",
+   "name": "South China Digital Valley phase 1 (II)",
+   "title": "广东省能源局关于华南数谷（一期）（II）节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "revision",
+   "racks": 12497,
+   "racks_text": "折合标准机架12497个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4656/post_4656259.html"
+  },
+  {
+   "id": 4661481,
+   "date": "2025-01-24",
+   "document": "粤能许可〔2025〕11号",
+   "name": "Telecom Shaoguan (II)",
+   "title": "广东省能源局关于中国电信粤港澳大湾区一体化数据中心项目（II）节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "revision",
+   "racks": 58253,
+   "racks_text": "折合标准机架58253个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4661/post_4661481.html"
+  },
+  {
+   "id": 4661483,
+   "date": "2025-01-26",
+   "document": "粤能许可〔2025〕12号",
+   "name": "Unicom Shaoguan (II)",
+   "title": "广东省能源局关于中国联通粤港澳大湾区枢纽数据中心集群项目（II）节能报告的审查意见",
+   "city": "Shaoguan",
+   "city_from": "text",
+   "kind": "revision",
+   "racks": 33694,
+   "racks_text": "折合标准机柜33694个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4661/post_4661483.html"
+  },
+  {
+   "id": 4886061,
+   "date": "2026-04-16",
+   "document": "粤能许可〔2026〕32号",
+   "name": "Runze Foshan phase 2",
+   "title": "广东省能源局关于润泽（佛山）国际信息港二期项目节能报告的审查意见",
+   "city": "Foshan",
+   "city_from": "text",
+   "kind": "expansion",
+   "racks": 115000,
+   "racks_text": "折合标准机柜11.5万个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4886/post_4886061.html",
+   "cabinets": [
+    [
+     5000,
+     "45"
+    ],
+    [
+     6250,
+     "10"
+    ]
+   ],
+   "building": "partly",
+   "building_text": "其中A-3此前已完成土建",
+   "plan_2030_text": "润泽（佛山）国际信息港"
+  },
+  {
+   "id": 4916277,
+   "date": "2026-06-24",
+   "document": "粤能许可〔2026〕52号",
+   "name": "Mobile Huizhou phase 1",
+   "title": "广东省能源局关于中国移动粤港澳大湾区（惠州）数据中心一期建设项目节能报告的审查意见",
+   "city": "Huizhou",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 16576,
+   "racks_text": "折合标准机架16576个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4916/post_4916277.html",
+   "cabinets": [
+    [
+     272,
+     "42"
+    ],
+    [
+     52,
+     "15"
+    ],
+    [
+     3748,
+     "7"
+    ],
+    [
+     500,
+     "6"
+    ]
+   ],
+   "building": "existing",
+   "building_text": "依托四栋已有建筑建设"
+  },
+  {
+   "id": 4916267,
+   "date": "2026-06-24",
+   "document": "粤能许可〔2026〕51号",
+   "name": "Mobile Guangzhou phase 2",
+   "title": "广东省能源局关于中国移动粤港澳（广州）通信机楼二期工程项目节能报告的审查意见",
+   "city": "Guangzhou",
+   "city_from": "text",
+   "kind": "expansion",
+   "racks": 30954,
+   "racks_text": "折合标准机架30954个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4916/post_4916267.html",
+   "cabinets": [
+    [
+     6014,
+     "8"
+    ],
+    [
+     240,
+     "10"
+    ],
+    [
+     716,
+     "10.5"
+    ],
+    [
+     240,
+     "39.4"
+    ],
+    [
+     180,
+     "55"
+    ]
+   ],
+   "building": "not stated",
+   "building_text": "包括3栋数据中心机楼",
+   "plan_2030_text": "中国移动粤港澳（广州）通信机楼"
+  },
+  {
+   "id": 4925286,
+   "date": "2026-07-10",
+   "document": "粤能许可〔2026〕57号",
+   "name": "Unicom Tongle",
+   "title": "广东省能源局关于中国联通深圳同乐算力大厦基础设施新建工程节能报告的审查意见",
+   "city": "Shenzhen",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 6335,
+   "racks_text": "折合标准机架6335个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4925/post_4925286.html",
+   "cabinets": [
+    [
+     391,
+     "14.7"
+    ],
+    [
+     220,
+     "36.9"
+    ],
+    [
+     493,
+     "4"
+    ]
+   ],
+   "building": "existing",
+   "building_text": "利用1栋已完成土建的机楼",
+   "plan_2030_text": "同乐算力大厦"
+  },
+  {
+   "id": 4925284,
+   "date": "2026-07-10",
+   "document": "粤能许可〔2026〕56号",
+   "name": "Unicom Guangzhou phase 2",
+   "title": "广东省能源局关于中国联通互联网应用创新基地二期工程节能报告的审查意见",
+   "city": "Guangzhou",
+   "city_from": "text",
+   "kind": "expansion",
+   "racks": 10240,
+   "racks_text": "折合标准机柜10240架",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4925/post_4925284.html",
+   "cabinets": [
+    [
+     2222,
+     "8"
+    ],
+    [
+     122,
+     "12"
+    ],
+    [
+     15,
+     "28"
+    ],
+    [
+     132,
+     "45"
+    ]
+   ],
+   "building": "existing",
+   "building_text": "依托现有机房楼布局建设",
+   "plan_2030_text": "中国联通互联网应用创新基地"
+  },
+  {
+   "id": 4925282,
+   "date": "2026-07-10",
+   "document": "粤能许可〔2026〕55号",
+   "name": "Mobile Shantou phase 2",
+   "title": "广东省能源局关于中国移动（广东汕头）数据中心二期项目节能报告的审查意见",
+   "city": "Shantou",
+   "city_from": "text",
+   "kind": "expansion",
+   "racks": 18160,
+   "racks_text": "折合标准机架18160个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4925/post_4925282.html",
+   "cabinets": [
+    [
+     4562,
+     "7"
+    ],
+    [
+     204,
+     "54"
+    ],
+    [
+     136,
+     "18"
+    ]
+   ],
+   "building": "existing",
+   "building_text": "利用已建成的第三通信机楼、第四通信机楼及油机楼"
+  },
+  {
+   "id": 4925280,
+   "date": "2026-07-10",
+   "document": "粤能许可〔2026〕54号",
+   "name": "Mobile Zhanjiang phase 2",
+   "title": "广东省能源局关于中国移动（广东湛江）数据中心二期工程节能报告的审查意见",
+   "city": "Zhanjiang",
+   "city_from": "text",
+   "kind": "expansion",
+   "racks": 19458.8,
+   "racks_text": "折合标准机架19458.8个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4925/post_4925280.html",
+   "cabinets": [
+    [
+     434,
+     "5"
+    ],
+    [
+     126,
+     "12"
+    ],
+    [
+     16,
+     "16"
+    ],
+    [
+     3987,
+     "7"
+    ],
+    [
+     336,
+     "50"
+    ]
+   ],
+   "building": "not stated",
+   "building_text": "2栋通信机楼（2号、4号）"
+  },
+  {
+   "id": 4967641,
+   "date": "2026-10-15",
+   "document": "粤能许可〔2026〕85号",
+   "name": "Telecom Guangzhou incubation park",
+   "title": "广东省能源局关于中国电信创新孵化(南方)基地园区智算中心算力基础设施项目节能报告的审查意见",
+   "city": "Guangzhou",
+   "city_from": "text",
+   "kind": "new",
+   "racks": 28452.8,
+   "racks_text": "折合标准机架28452.8个",
+   "url": "https://drc.gd.gov.cn/gdsnyj/gkmlpt/content/4/4967/post_4967641.html",
+   "cabinets": [
+    [
+     858,
+     "7"
+    ],
+    [
+     13,
+     "8"
+    ],
+    [
+     59,
+     "10"
+    ],
+    [
+     114,
+     "20"
+    ],
+    [
+     316,
+     "25"
+    ],
+    [
+     548,
+     "18"
+    ],
+    [
+     822,
+     "54"
+    ]
+   ],
+   "building": "existing",
+   "building_text": "利用园区已建成的A1栋、A3栋、A4栋共3栋建筑"
+  }
+ ],
+ "cities_2019": [
+  {
+   "city": "Guangzhou",
+   "chinese": "广州",
+   "racks": 34676,
+   "occupancy_percent": "63.21"
+  },
+  {
+   "city": "Shenzhen",
+   "chinese": "深圳",
+   "racks": 25213,
+   "occupancy_percent": "69.01"
+  },
+  {
+   "city": "Dongguan",
+   "chinese": "东莞",
+   "racks": 17618,
+   "occupancy_percent": "59.73"
+  },
+  {
+   "city": "Foshan",
+   "chinese": "佛山",
+   "racks": 10414,
+   "occupancy_percent": "75.16"
+  },
+  {
+   "city": "Zhanjiang",
+   "chinese": "湛江",
+   "racks": 8110,
+   "occupancy_percent": "47.02"
+  },
+  {
+   "city": "Zhongshan",
+   "chinese": "中山",
+   "racks": 5971,
+   "occupancy_percent": "29.56"
+  },
+  {
+   "city": "Shantou",
+   "chinese": "汕头",
+   "racks": 4333,
+   "occupancy_percent": "46.85"
+  },
+  {
+   "city": "Shanwei",
+   "chinese": "汕尾",
+   "racks": 4271,
+   "occupancy_percent": "89.67"
+  },
+  {
+   "city": "Chaozhou",
+   "chinese": "潮州",
+   "racks": 1339,
+   "occupancy_percent": "9.93"
+  },
+  {
+   "city": "Zhuhai",
+   "chinese": "珠海",
+   "racks": 819,
+   "occupancy_percent": "74.94"
+  },
+  {
+   "city": "Huizhou",
+   "chinese": "惠州",
+   "racks": 803,
+   "occupancy_percent": "55.92"
+  },
+  {
+   "city": "Zhaoqing",
+   "chinese": "肇庆",
+   "racks": 428,
+   "occupancy_percent": "74.07"
+  },
+  {
+   "city": "Maoming",
+   "chinese": "茂名",
+   "racks": 391,
+   "occupancy_percent": "96.68"
+  },
+  {
+   "city": "Yunfu",
+   "chinese": "云浮",
+   "racks": 376,
+   "occupancy_percent": "60.11"
+  },
+  {
+   "city": "Jiangmen",
+   "chinese": "江门",
+   "racks": 367,
+   "occupancy_percent": "60.05"
+  },
+  {
+   "city": "Meizhou",
+   "chinese": "梅州",
+   "racks": 349,
+   "occupancy_percent": "37.82"
+  },
+  {
+   "city": "Qingyuan",
+   "chinese": "清远",
+   "racks": 271,
+   "occupancy_percent": "33.58"
+  },
+  {
+   "city": "Jieyang",
+   "chinese": "揭阳",
+   "racks": 228,
+   "occupancy_percent": "38.16"
+  },
+  {
+   "city": "Shaoguan",
+   "chinese": "韶关",
+   "racks": 135,
+   "occupancy_percent": "56.30"
+  },
+  {
+   "city": "Heyuan",
+   "chinese": "河源",
+   "racks": 110,
+   "occupancy_percent": "62.73"
+  },
+  {
+   "city": "Yangjiang",
+   "chinese": "阳江",
+   "racks": 107,
+   "occupancy_percent": "53.27"
+  }
+ ],
+ "enforcement": [
+  {
+   "project": "Runze Huizhou phase 1",
+   "city": "Huizhou",
+   "source": "case-huizhou",
+   "finding": "no_violation",
+   "approved": 9984,
+   "observed": null,
+   "observed_kind": "extra building without equipment",
+   "action": "none"
+  },
+  {
+   "project": "China Mobile Huizhou phase 1",
+   "city": "Huizhou",
+   "source": "case-huizhou",
+   "finding": "violation",
+   "approved": 1000,
+   "observed": 23000,
+   "observed_kind": "planned, no equipment installed",
+   "action": "stop and rectify",
+   "later_decision": 4916277
+  },
+  {
+   "project": "GDS Huizhou park",
+   "city": "Huizhou",
+   "source": "case-huizhou",
+   "finding": "no_violation",
+   "approved": null,
+   "observed": null,
+   "observed_kind": "converted to factory space after layout rules blocked review",
+   "action": "none"
+  },
+  {
+   "project": "China Telecom 5G hub phase 1",
+   "city": "Guangzhou",
+   "source": "case-telecom",
+   "finding": "violation",
+   "approved": 0,
+   "observed": 6614,
+   "observed_kind": "planned, construction started",
+   "action": "stop and rectify"
+  },
+  {
+   "project": "Tencent Qingxin",
+   "city": "Qingyuan",
+   "source": "case-tencent",
+   "finding": "violation",
+   "approved": 1728,
+   "observed": 24048,
+   "observed_kind": "operating",
+   "action": "rectify",
+   "cabinets": [
+    [
+     7950,
+     "7.2"
+    ],
+    [
+     480,
+     "6"
+    ]
+   ]
+  },
+  {
+   "project": "Tencent Qingcheng",
+   "city": "Qingyuan",
+   "source": "case-tencent",
+   "finding": "violation",
+   "approved": 1728,
+   "observed": 22377,
+   "observed_kind": "operating",
+   "action": "rectify",
+   "cabinets": [
+    [
+     7320,
+     "7.2"
+    ],
+    [
+     540,
+     "6"
+    ]
+   ]
+  },
+  {
+   "project": "Shenyu Pingshan",
+   "city": "Shenzhen",
+   "source": "case-shenzhen",
+   "finding": "violation",
+   "approved": 0,
+   "observed": 6566,
+   "observed_kind": "operating",
+   "action": "rectify",
+   "cabinets": [
+    [
+     2345,
+     "7"
+    ]
+   ],
+   "inspection_date": "2023-12-11",
+   "electricity_year": 2022,
+   "electricity_10000_kwh": 15583
+  }
+ ],
+ "watch": [
+  {
+   "decision": 4886061,
+   "expected": "2026-12",
+   "part": "building A-3",
+   "text": "A-3栋智算中心预计2026年12月建成投产"
+  },
+  {
+   "decision": 4925284,
+   "expected": "2027-02",
+   "text": "2027年2月投产"
+  },
+  {
+   "decision": 4925282,
+   "expected": "2027-06",
+   "text": "2027年6月投产"
+  },
+  {
+   "decision": 4916267,
+   "expected": "2027-12",
+   "text": "2027年12月投产"
+  },
+  {
+   "decision": 4925286,
+   "expected": "2027-12",
+   "text": "2027年12月投产"
+  },
+  {
+   "decision": 4925280,
+   "expected": "2027-12",
+   "text": "2027年12月投产"
+  },
+  {
+   "decision": 4967641,
+   "expected": "2028-06",
+   "text": "2028年6月投产"
+  },
+  {
+   "decision": 4916277,
+   "expected": "2030-12",
+   "text": "2030年12月投产"
+  }
+ ],
+ "fujian_decisions": [
+  {
+   "id": 5861769,
+   "date": "2022-03-16",
+   "document": "闽发改网审生态函〔2022〕60号",
+   "name": "Douxun cloud center",
+   "city": "Putian",
+   "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/xzxk/202203/t20220317_5861769.htm"
+  },
+  {
+   "id": 6195654,
+   "date": "2023-06-29",
+   "document": "闽发改网审生态函〔2023〕74号",
+   "name": "China Unicom Fujian park",
+   "city": "Fuzhou",
+   "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/xzxk/202306/t20230630_6195654.htm"
+  }
+ ],
+ "wide_screen": "PUE|机柜|机架|IDC|云计算|信息港|通信机楼|枢纽楼|数据机房|UPS不间断",
+ "wide_excluded": {
+  "3887475": "广东省能源局关于惠州宇新新材料有限公司年产10万吨丁酮联产13万吨乙酸乙酯项目节能报告的审查意见",
+  "4087511": "广东省能源局关于广州分公司MTBE装置技术改造项目节能报告的审查意见",
+  "4269258": "广东省能源局关于茂名石化南海精细化工有限公司5万吨/年乙烯四聚制1-辛烯装置项目节能报告的审查意见",
+  "4615740": "广东省能源局关于鹤山市华美金属制品有限公司智能高精度连轧生产线技术改造项目节能报告的审查意见",
+  "4758195": "广东省能源局关于中科（广东）炼化有限公司2#芳烃抽提装置及配套工程节能报告的审查意见",
+  "4842803": "广东省能源局关于广东众和高新科技股份公司8万/吨年丁苯树脂柔性化装置节能报告的审查意见",
+  "4846809": "广东省能源局关于景旺电子科技（珠海）有限公司AI服务器和高端智能汽车HDI项目节能报告的审查意见",
+  "4894310": "广东省能源局关于广东金晟兰冶金科技有限公司年产800万吨优特钢项目二期三区（1780mm热连轧生产线）项目节能报告的审查意见"
+ },
+ "paper_search": {
+  "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+  "arxiv": "reading-04566c8439fd6f69",
+  "queries": [
+   "\"data center\" \"energy conservation review\"",
+   "\"data center\" \"China\" \"utilization\" \"policy\"",
+   "\"East Data West Computing\"",
+   "\"data center\" \"Fujian\"",
+   "\"rack\" \"occupancy\" \"China\""
+  ],
+  "hits": 0,
+  "field": "title"
+ },
+ "foshan_occupancy": [
+  {
+   "building": "A-1",
+   "period": "2025 second half",
+   "percent": "61.82"
+  },
+  {
+   "building": "A-1",
+   "period": "January to May 2026",
+   "percent": "86.61"
+  },
+  {
+   "building": "A-2",
+   "period": "January to May 2026",
+   "percent": "60.45"
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:delivery-bids-mix",
+      "title": "The 13 three-phase codes specify 42 units. The JST quote identifies a plant in China and a US bidder address.",
+      "status": "observed",
+      "test": "Join the quantity-bearing order form to the revised ratings, 65 lines, five lot totals and the explicit plant field."
+    },
+    {
+      "id": "claim:delivery-bids-ranking",
+      "title": "On the ten larger units JST quoted $179,122 less than WEG. Across all 42 it quoted $7,976 more.",
+      "status": "exploratory",
+      "test": "Change the mix, check both sums at fixed quantities and test whether line prices survive a split award."
+    },
+    {
+      "id": "evidence:delivery-bids-award",
+      "title": "PWC records approval of the matching recommendation on February 13, 2023. Two suppliers disclaimed their offers after opening.",
+      "status": "observed",
+      "test": "Recover the council file, effective order, withdrawal dates and any amendments. Separate the 2024 proposal."
+    },
+    {
+      "id": "assumption:delivery-bids-clock",
+      "title": "The full lot starts on approval and contract delivery follows the quoted ranges, including transport.",
+      "status": "scenario",
+      "test": "Check order and approval clocks for each supplier, split deliveries, freight and changes of terms. Measure acceptance separately."
+    },
+    {
+      "id": "claim:delivery-bids-deadline",
+      "title": "At the common start one of three offers without a recorded withdrawal fits the 321 days left.",
+      "status": "conditional",
+      "test": "Change the start by supplier and compare the last required line to the original end date. Eight days change the WESCO result."
+    },
+    {
+      "id": "evidence:delivery-bids-repeat",
+      "title": "The next PWC proposal cites incomplete coverage and factory risk. Approval was reported and a separate cycle rejected all July offers.",
+      "status": "observed",
+      "test": "Check the three invitation numbers, actual allocations and the later readvertisement before attributing units."
+    },
+    {
+      "id": "evidence:delivery-bids-jax",
+      "title": "JEA deferred and then approved a cheaper, faster bid for two units. The posted appendix and proposed end date differ.",
+      "status": "observed",
+      "test": "Compare the opening sheet to the pair price and read decisions by item number. Recover effective addenda and order receipt."
+    },
+    {
+      "id": "assumption:delivery-bids-jax-start",
+      "title": "Treat the JEA projected start as order receipt and compare both printed deadlines separately.",
+      "status": "scenario",
+      "test": "Check the operative amendment and actual contract clock before declaring timeliness."
+    },
+    {
+      "id": "claim:delivery-bids-jax-range",
+      "title": "From April 3 the selected quote crosses November 21 and misses September 15 by 59–73 days.",
+      "status": "conditional",
+      "test": "Match the order receipt to the quotes and project dates and test amendments and early orders."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/delivery-frontier/bids.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-bids-ranking",
+        "claim:delivery-bids-deadline",
+        "claim:delivery-bids-jax-range"
+      ],
+      "locator": "research/delivery-frontier/bids.md#what-could-change-the-answer",
+      "reason": "The dated cases separate totals, the delivery clock and acceptance."
+    },
+    {
+      "source": "research/delivery-frontier/bids.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-bids-repeat",
+        "research/delivery-frontier/test_dd_bids.py"
+      ],
+      "locator": "research/delivery-frontier/bids.md#search-and-replay",
+      "reason": "Related decisions and boundary tests limit interpretation of the main comparison."
+    },
+    {
+      "source": "research/delivery-frontier/bids.md",
+      "relation": "context",
+      "targets": [
+        "research/delivery-frontier/factory.md",
+        "research/delivery-frontier/timing.md"
+      ],
+      "locator": "research/delivery-frontier/bids.md#what-could-change-the-answer",
+      "reason": "Independent records of manufacture and modelled acceptance supply two distinct comparisons."
+    },
+    {
+      "source": "evidence:delivery-bids-mix",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/bids-files.json#/form",
+        "research/delivery-frontier/bids-files.json#/terms",
+        "research/delivery-frontier/bids-files.json#/revision",
+        "research/delivery-frontier/bids-files.json#/quotes",
+        "research/delivery-frontier/bids-files.json#/staff"
+      ],
+      "locator": "research/delivery-frontier/bids.md#compare-the-same-equipment",
+      "reason": "Use amended 12 and 24 kV specifications, quoted quantities and the separate bidder and plant columns."
+    },
+    {
+      "source": "claim:delivery-bids-ranking",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-bids-mix",
+        "research/delivery-frontier/dd_bids.py",
+        "research/delivery-frontier/bids.json",
+        "research/domestic-output/producers.md"
+      ],
+      "locator": "research/delivery-frontier/bids.md#compare-the-same-equipment",
+      "reason": "The earlier product screen supplies the size range. Recompute integer cents by rating band at common quantities."
+    },
+    {
+      "source": "evidence:delivery-bids-award",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/bids-files.json#/staff",
+        "research/delivery-frontier/bids-files.json#/referral",
+        "research/delivery-frontier/bids-files.json#/council",
+        "research/delivery-frontier/bids-files.json#/quotes"
+      ],
+      "locator": "research/delivery-frontier/bids.md#put-the-clock-on-the-last-line",
+      "reason": "Match the title and timing across the referral, reported council action and tabulation footnote."
+    },
+    {
+      "source": "claim:delivery-bids-deadline",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-bids-mix",
+        "evidence:delivery-bids-award",
+        "research/delivery-frontier/dd_bids.py",
+        "research/delivery-frontier/bids.json"
+      ],
+      "locator": "research/delivery-frontier/bids.md#put-the-clock-on-the-last-line",
+      "reason": "Count days from the matched decision and take the last line of each quote."
+    },
+    {
+      "source": "claim:delivery-bids-deadline",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-bids-clock"
+      ],
+      "locator": "research/delivery-frontier/bids.md#put-the-clock-on-the-last-line",
+      "reason": "A common clock lets us compare eligibility without asserting delivery."
+    },
+    {
+      "source": "evidence:delivery-bids-repeat",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/bids-files.json#/council",
+        "research/delivery-frontier/bids-files.json#/second",
+        "research/delivery-frontier/bids-files.json#/rejection"
+      ],
+      "locator": "research/delivery-frontier/bids.md#check-the-next-decisions",
+      "reason": "Read the rationale, approval of the next contract and rejection of the separate July round."
+    },
+    {
+      "source": "evidence:delivery-bids-jax",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/bids-files.json#/qualification",
+        "research/delivery-frontier/bids-files.json#/opening",
+        "research/delivery-frontier/bids-files.json#/decision"
+      ],
+      "locator": "research/delivery-frontier/bids.md#check-the-next-decisions",
+      "reason": "Compare two units on the same bid number across the bid form, opening, deferral and approval."
+    },
+    {
+      "source": "claim:delivery-bids-jax-range",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-bids-jax",
+        "research/delivery-frontier/dd_bids.py",
+        "research/delivery-frontier/bids.json"
+      ],
+      "locator": "research/delivery-frontier/bids.md#check-the-next-decisions",
+      "reason": "Use the earliest and latest delivery implied by the selected interval and both candidate dates."
+    },
+    {
+      "source": "claim:delivery-bids-jax-range",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-bids-jax-start"
+      ],
+      "locator": "research/delivery-frontier/bids.md#check-the-next-decisions",
+      "reason": "Receipt is unobserved. The two comparisons cannot identify a breach."
+    },
+    {
+      "source": "q:worlds.slack",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-bids-deadline",
+        "claim:delivery-bids-jax-range"
+      ],
+      "locator": "research/delivery-frontier/bids.md#what-could-change-the-answer",
+      "reason": "Dated alternatives narrow the unknowns to releases, existing commitments, charges and accepted output."
+    },
+    {
+      "source": "research/delivery-frontier/bids.md",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/bids-files.json"
+      ],
+      "locator": "research/delivery-frontier/bids.md#search-and-replay",
+      "reason": "The complete register supplies file digests, source dates and the text checks used in the offline replay."
+    }
+  ]
+}

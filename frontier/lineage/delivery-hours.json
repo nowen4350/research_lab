@@ -1,0 +1,187 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:delivery-hours-readings",
+      "title": "Six TVA turbines have 52,560 recorded unit-hours in 2025. Daily and hourly gross totals agree.",
+      "status": "observed",
+      "test": "Compare every unit-day after applying operating fractions and check timestamps against fixed Central Standard Time."
+    },
+    {
+      "id": "evidence:delivery-hours-peaks",
+      "title": "EIA adjusted demand ranks the TVA area hours for 2025.",
+      "status": "observed",
+      "test": "Repeat the UTC conversion and ranking, including a shift by one hour each way."
+    },
+    {
+      "id": "assumption:delivery-hours-limits",
+      "title": "Allow each historical maximum simultaneously in every hour, or use the highest joint output. Preserve recorded uses.",
+      "status": "scenario",
+      "test": "Get unit capability, start constraints, fuel, station use, reserves and coincident delivery rights. The maxima are scenario values."
+    },
+    {
+      "id": "assumption:delivery-hours-repeat",
+      "title": "The 2025 supply pattern repeats under a constant extra load with no external supply.",
+      "status": "scenario",
+      "test": "Change the horizon, load profile or supply portfolio. Use observed delivery and charging limits to test transfer."
+    },
+    {
+      "id": "claim:delivery-hours-shortfall",
+      "title": "The 1 GW addition misses 2,162 hours and 97 of the top 100 despite a positive annual balance.",
+      "status": "conditional",
+      "test": "Repeat under both gross envelopes and check the 500 MW case at the single peak versus the highest 100 hours."
+    },
+    {
+      "id": "claim:delivery-hours-store",
+      "title": "At 1 GW the ideal repeating store needs 193.06701 GWh under the individual maxima.",
+      "status": "conditional",
+      "test": "Join the two winter deficits and check all cyclic intervals. Verify dispatch at capacity and with one kWh less."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/delivery-frontier/hours.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-hours-shortfall",
+        "claim:delivery-hours-store"
+      ],
+      "locator": "research/delivery-frontier/hours.md#count-every-hour",
+      "reason": "The annual balance and the cyclic shortfall give different answers for the same six plants."
+    },
+    {
+      "source": "research/delivery-frontier/hours.md",
+      "relation": "context",
+      "targets": [
+        "research/delivery-frontier/bids.md",
+        "research/data-centers/hourly.md",
+        "research/delivery-frontier/grid.md"
+      ],
+      "locator": "research/delivery-frontier/hours.md#measurement-and-replay",
+      "reason": "The companion study supplies context on the fleet. Its Johnsonville estimates play no role in the hourly test. The other papers give the library snapshots and the comparison without spill."
+    },
+    {
+      "source": "evidence:delivery-hours-readings",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/hours-files.json#/epa",
+        "research/delivery-frontier/dd_hours.py",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2025-al.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-hourly-2025-ky.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2025-q1.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2025-q2.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2025-q3.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/emissions-daily-2025-q4.csv"
+      ],
+      "locator": "research/delivery-frontier/hours.md#measurement-and-replay",
+      "reason": "Read hours and matching day totals from the two states, retaining the EPA time and rate units."
+    },
+    {
+      "source": "evidence:delivery-hours-peaks",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/hours-files.json#/eia",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2025_Jan_Jun.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2025_Jul_Dec.csv",
+        "research/delivery-frontier/grid-files.json#/upstream/EIA930_BALANCE_2026_Jan_Jun.csv"
+      ],
+      "locator": "research/delivery-frontier/hours.md#measurement-and-replay",
+      "reason": "Area load is required only for the ranking comparison. The UTC conversion can cross a year boundary."
+    },
+    {
+      "source": "evidence:delivery-hours-readings",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/dd_grid.py",
+        "sha256:9b00cec5bc18055f174503902a6e9c53e793cd7a490d540d5757de3f016f1142",
+        "sha256:5ef755c89f6d0d88c07994f16fc0fc47ea509ffeeb286ef804219f0dec33ffb4"
+      ],
+      "locator": "research/delivery-frontier/hours.md#keep-existing-production",
+      "reason": "Use only the Colbert and Paradise records from the two named extracts and the code constructing them."
+    },
+    {
+      "source": "evidence:delivery-hours-peaks",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/dd_grid.py",
+        "sha256:571bba4a53ddc767f1675ea3d97742ebbf2d17fadb5ac2f3812734168e816f67"
+      ],
+      "locator": "research/delivery-frontier/hours.md#keep-existing-production",
+      "reason": "The same extract builder converts hour-ending stamps and selects TVA."
+    },
+    {
+      "source": "claim:delivery-hours-shortfall",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-hours-readings",
+        "evidence:delivery-hours-peaks",
+        "field:research/delivery-frontier/hours.json#/scenarios/individual/mw/1000/short_hours",
+        "field:research/delivery-frontier/hours.json#/scenarios/individual/mw/1000/peak_short_hours",
+        "research/delivery-frontier/hours.json"
+      ],
+      "locator": "research/delivery-frontier/hours.md#count-every-hour",
+      "reason": "Compare extra supply to a flat load at every hour and at the ranked peak hours."
+    },
+    {
+      "source": "claim:delivery-hours-shortfall",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-hours-limits"
+      ],
+      "locator": "research/delivery-frontier/hours.md#keep-existing-production",
+      "reason": "All observations are committed. Additional production is hypothetical."
+    },
+    {
+      "source": "claim:delivery-hours-store",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-hours-readings",
+        "claim:delivery-storage-test",
+        "field:research/delivery-frontier/hours.json#/scenarios/individual/mw/1000/required_kwh",
+        "research/delivery-frontier/dd_hours.py",
+        "research/delivery-frontier/hours.sql",
+        "research/delivery-frontier/test_dd_hours.py"
+      ],
+      "locator": "research/delivery-frontier/hours.md#reproduce-the-storage-bound",
+      "reason": "Monthly interval sums and an exact replay check the arithmetic separately from the proof."
+    },
+    {
+      "source": "claim:delivery-hours-store",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-hours-limits",
+        "assumption:delivery-hours-repeat",
+        "assumption:delivery-storage-ideal"
+      ],
+      "locator": "research/delivery-frontier/hours.md#reproduce-the-storage-bound",
+      "reason": "Sustaining the load using these resources requires an energy and timing test under the ideal assumptions."
+    },
+    {
+      "source": "claim:delivery-hours-store",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CurtailedStorage.firm_load_iff"
+      ],
+      "locator": "research/delivery-frontier/hours.md#reproduce-the-storage-bound",
+      "reason": "Each hour is one step and each kWh balance is a real number. Surplus can be discarded."
+    },
+    {
+      "source": "q:capacity.delivery",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-hours-shortfall",
+        "claim:delivery-hours-store"
+      ],
+      "locator": "research/delivery-frontier/hours.md#count-every-hour",
+      "reason": "The hourly test is a conditional benchmark pending reserve, availability and customer data."
+    },
+    {
+      "source": "research/delivery-frontier/hours.md",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/hours-files.json"
+      ],
+      "locator": "research/delivery-frontier/hours.md#measurement-and-replay",
+      "reason": "The complete register supplies file digests, source dates and the text checks used in the offline replay."
+    }
+  ]
+}

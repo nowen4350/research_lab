@@ -81,7 +81,7 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 
 We need a measure of capacity left after prior orders, at the actual acceptance date and quality standard.
 
-The two Yates Unit 9 disclosures give a delivery announcement and a projected service quarter. Neither identifies an available acceptance slot. Seek a dated offer and rejected alternatives for the same revision, with compatible stock, opening backlog, prior commitments and itemized charges. Keep the actual service record separate. [Continue here](../research/data-centers/power-gate.md)
+Fayetteville and Jacksonville supply dated alternatives for matched items. Recover the effective release, existing commitments, compatible stock, charges and actual inspection and acceptance records. Test daily bounds on a second period before inferring the value of cheaper engineering. [Continue here](../research/delivery-frontier/bids.md)
 
 **Test**  Freeze the target and deadline. Check that independent physical bounds contain accepted output. Use a second period to compare the prefix bound against the annual-total test, recording unused eligible slots and missed constraints.
 
@@ -165,7 +165,7 @@ Randomize source hints and coding assistance within familiarity blocks. Use inde
 
 Agencies can obey clear priorities while the underlying projects remain infeasible. Repeated accounts of one plan can overstate the evidence.
 
-Look for dated applications, including unsuccessful proposals, citywide rack occupancy and explicit exceptions. Establish whether decisions and reporting windows can be matched before forecasting.
+Guangdong lists 33 energy approvals and separate enforcement actions. Match city and province occupancy on the decision date, identify applications and refusals and separate new construction from equipment added to existing sites. Freeze forecasts before new decisions. [Continue here](../research/delivery-frontier/china.md)
 
 **Test**  Pin eligibility, forecasts and source groups before scoring later decisions. Compare paired probability errors with project information alone, with speeches and with operative rules. Report missing outcomes and whether the contrasts can be identified.
 
@@ -309,7 +309,7 @@ Freeze a dated list from a declaration operator covering US gypsum board and cab
 
 The historical increase at a fixed group of US combined-cycle sites could cover a modeled annual difference, but clears a flat increase in only three of ten comparable months. Individual turbine delivery records predate service by many months.
 
-Choose one balancing area with dated utility load increments. Match unit orders, deliveries, commissioning and reported generation. Track fuel, firm imports, other load and peak-hour reserves. Keep unmatched plants and delayed phases.
+TVA operating dates and measured gross output now cover the same area as hourly demand. Obtain actual incremental customer load, fuel, available capacity, transfers and reserve commitments. Freeze the next commissioning comparison before later releases. Gross generation alone cannot establish added service. [Continue here](../research/delivery-frontier/hours.md)
 
 **Test**  Freeze the plant list and monthly comparisons before each new release. Compare a schedule using physical milestones against announced months alone on delivered energy error. Count an increment as covered only when the same area's hourly resource balance including reserves permits it. Leave unavailable evidence unknown.
 
@@ -381,7 +381,7 @@ Look for dated building transitions and revisions. Compare with the fixed nation
 
 Classification changes can mimic lost capacity.
 
-US producer records also support steel-core aluminum cable and sanitary ware, leaving ten trade reversals unresolved. Seek a 2022–24 factory record tying liquid-filled transformers over 650 through 10,000 kVA to a US plant. [Continue here](../research/domestic-output/producers.md)
+Two Jefferson City nameplates from 2022 and two from 2023 add liquid-filled transformers to the US producer list. Nine reversals remain unresolved. Check the 2024 lot and seek dated plant evidence for the remaining codes. Keep parts origin and market share separate. [Continue here](../research/delivery-frontier/factory.md)
 
 **Test**  One verified producer refutes absence for that product and year. Keep suppression and missing reports unknown.
 

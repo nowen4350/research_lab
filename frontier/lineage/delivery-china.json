@@ -1,0 +1,459 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:delivery-china-register",
+      "title": "A Guangdong register of 939 entries holds 33 data-center energy approvals and no refusal.",
+      "status": "observed",
+      "test": "Download the listing again, rerun the full-text screen and look for approvals or refusals missing from it. Explain the site counter of 949."
+    },
+    {
+      "id": "evidence:delivery-china-rules",
+      "title": "Guangdong set a pause, a location rule and a 70% occupancy condition. A national plan sets 50% for cities.",
+      "status": "observed",
+      "test": "Read scope, exceptions, size units and dates in each original. Confirm the 2022 opinions still apply after their 2025 goals."
+    },
+    {
+      "id": "evidence:delivery-china-cities",
+      "title": "A provincial plan gives occupancy for 21 cities at the end of 2019.",
+      "status": "observed",
+      "test": "Recompute the averages from the table and obtain a later series on the same definition. Explain the 55.1% printed for the outer cities."
+    },
+    {
+      "id": "evidence:delivery-china-enforcement",
+      "title": "Four 2023 notices name seven projects and find violations at five.",
+      "status": "observed",
+      "test": "Search city notices and later approvals under other project names. Recompute standard racks from cabinet power."
+    },
+    {
+      "id": "evidence:delivery-china-fujian",
+      "title": "One data-center decision after Fujian’s rule was found among 461 posted titles. It upgrades an existing site.",
+      "status": "observed",
+      "test": "Search full texts and city records for new planning decisions, including withdrawals, since November 21, 2025."
+    },
+    {
+      "id": "evidence:delivery-china-operation",
+      "title": "China Mobile reports 16,000 racks in service at Shaoguan after approval for 15,863.",
+      "status": "observed",
+      "test": "Obtain commissioning, metering and occupancy records from a source other than the operator."
+    },
+    {
+      "id": "evidence:delivery-china-changes",
+      "title": "A March 2024 plan adds Guangzhou and Shenzhen as low-latency zones. A November 2026 plan only encourages large centers to choose Shaoguan.",
+      "status": "observed",
+      "test": "Look for a dated repeal, replacement or exception covering Foshan, Huizhou, Shantou or Zhanjiang before their approvals."
+    },
+    {
+      "id": "evidence:delivery-china-foshan",
+      "title": "A filing gives occupancy of 61.82% for one Foshan building before the 2026 approval and 60.45% for another afterward.",
+      "status": "observed",
+      "test": "Obtain monthly occupied and installed racks for the whole site before April 16, 2026."
+    },
+    {
+      "id": "claim:delivery-china-new-sites",
+      "title": "None of the eight 2026 approvals is an amendment. Five use existing buildings and four lie outside every zone named in 2024.",
+      "status": "exploratory",
+      "test": "Check building completion records and earlier reviews for the two approvals that do not state building status."
+    },
+    {
+      "id": "claim:delivery-china-rack-units",
+      "title": "By physical cabinets three of the eight fall below 3,000. By rated power all eight exceed it. The Guangzhou project is 25 kW short.",
+      "status": "exploratory",
+      "test": "Recompute every total from the cabinet list and check whether the rule means installed or rated power."
+    },
+    {
+      "id": "assumption:delivery-china-fresh",
+      "title": "A city or provincial occupancy figure can score a decision only if it covers the same population and precedes it by at most 366 days.",
+      "status": "scenario",
+      "test": "Vary the limit. The first provincial match needs a reading 799 days old and the first city match one 1,772 days old."
+    },
+    {
+      "id": "assumption:delivery-china-types",
+      "title": "Our labels for new, expansion, upgrade, relocation, revision and amendment describe each approval.",
+      "status": "hypothesis",
+      "test": "Have a second reader label all 33 texts without seeing these labels, including the two inferred locations."
+    },
+    {
+      "id": "claim:delivery-china-location",
+      "title": "Fourteen of 18 approvals in 2023–2025 were in Shaoguan. All eight in 2026 were elsewhere.",
+      "status": "exploratory",
+      "test": "Find applications by city, including unsuccessful ones, and any rule that changed the policy after 2025."
+    },
+    {
+      "id": "claim:delivery-china-pause",
+      "title": "No data-center approval was found in the first 394 days of the pause. Five followed before it ended.",
+      "status": "exploratory",
+      "test": "Obtain complete records before 2021 and municipal approvals during the pause to establish a baseline."
+    },
+    {
+      "id": "claim:delivery-china-occupancy",
+      "title": "None of the 18 provincial or 17 city comparisons has a matching occupancy figure from the preceding year.",
+      "status": "exploratory",
+      "test": "Produce one official same-area reading dated within a year before a listed decision."
+    },
+    {
+      "id": "claim:delivery-china-operation",
+      "title": "Two Tencent sites operated about 13 times their approved racks, so approvals did not measure operation.",
+      "status": "exploratory",
+      "test": "Check the cabinet inventory, approved scope and any earlier permits for both sites."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:delivery-china-register",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/china.json#/archives/gd-register.zip",
+        "research/delivery-frontier/china.json#/archives/gd-pages.zip",
+        "research/delivery-frontier/china.json#/archives/gd-notices.zip",
+        "research/delivery-frontier/dd_china.py",
+        "field:research/delivery-frontier/china-results.json#/registers/guangdong_entries",
+        "field:research/delivery-frontier/china-results.json#/results/decisions",
+        "field:research/delivery-frontier/china-results.json#/registers/guangdong_refusals",
+        "field:research/delivery-frontier/china-results.json#/registers/notice_board_only"
+      ],
+      "locator": "research/delivery-frontier/china.md#two-registers",
+      "reason": "Screen every page and compare the listing with the bureau’s notice board."
+    },
+    {
+      "source": "evidence:delivery-china-rules",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/china.json#/sources/rule-pause",
+        "research/delivery-frontier/china.json#/sources/rule-cluster",
+        "research/delivery-frontier/china.json#/sources/rule-national",
+        "research/delivery-frontier/china.json#/sources/hub-reply"
+      ],
+      "locator": "research/delivery-frontier/china.md#three-rules-against-the-register",
+      "reason": "Read the scope, thresholds and exceptions in the original texts."
+    },
+    {
+      "source": "evidence:delivery-china-cities",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/china.json#/sources/city-table",
+        "research/delivery-frontier/dd_china.py",
+        "field:research/delivery-frontier/china-results.json#/results/city_table/racks"
+      ],
+      "locator": "research/delivery-frontier/china.md#why-the-occupancy-figures-do-not-settle-it",
+      "reason": "Transcribe table 2 and check it against the averages in the text."
+    },
+    {
+      "source": "evidence:delivery-china-enforcement",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/china.json#/sources/case-huizhou",
+        "research/delivery-frontier/china.json#/sources/case-telecom",
+        "research/delivery-frontier/china.json#/sources/case-tencent",
+        "research/delivery-frontier/china.json#/sources/case-shenzhen",
+        "research/delivery-frontier/china.json#/sources/cleared-huizhou",
+        "field:research/delivery-frontier/china-results.json#/results/enforcement/shenyu_2022_kwh",
+        "field:research/delivery-frontier/china-results.json#/results/enforcement/shenyu_2023_rated_kw",
+        "field:research/delivery-frontier/china-results.json#/results/enforcement/projects",
+        "field:research/delivery-frontier/china-results.json#/results/enforcement/violations"
+      ],
+      "locator": "research/delivery-frontier/china.md#approval-and-operation-came-apart",
+      "reason": "The notices give approved and observed racks, orders and a 2022 consumption figure with a separate 2023 inventory."
+    },
+    {
+      "source": "evidence:delivery-china-fujian",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/china.json#/sources/rule-fujian",
+        "research/delivery-frontier/china.json#/sources/upgrade-fujian",
+        "research/delivery-frontier/china.json#/archives/fj-register.zip",
+        "research/delivery-frontier/china.json#/archives/fj-pages.zip",
+        "research/delivery-frontier/china.json#/archives/fj-all.zip",
+        "field:research/delivery-frontier/china-results.json#/registers/fujian_all_columns_after_rule",
+        "field:research/delivery-frontier/china-results.json#/registers/fujian_all_columns_data_centers"
+      ],
+      "locator": "research/delivery-frontier/china.md#two-registers",
+      "reason": "Count what was posted after the rule before reading an absence as an effect."
+    },
+    {
+      "source": "evidence:delivery-china-fujian",
+      "relation": "uses",
+      "targets": [
+        "evidence:fujian-rule"
+      ],
+      "locator": "research/delivery-frontier/china.md#two-registers",
+      "reason": "The earlier study established the rule’s scope and exceptions."
+    },
+    {
+      "source": "evidence:delivery-china-operation",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/china.json#/sources/operation-mobile",
+        "research/delivery-frontier/china.json#/archives/gd-pages.zip"
+      ],
+      "locator": "research/delivery-frontier/china.md#approval-and-operation-came-apart",
+      "reason": "Compare the approval with a later operator statement."
+    },
+    {
+      "source": "claim:delivery-china-location",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-china-register",
+        "evidence:delivery-china-rules",
+        "research/delivery-frontier/dd_china.py",
+        "field:research/delivery-frontier/china-results.json#/results/cluster_rule/2023-2025/all",
+        "field:research/delivery-frontier/china-results.json#/results/cluster_rule/2023-2025/in_shaoguan",
+        "field:research/delivery-frontier/china-results.json#/results/cluster_rule/2026/all",
+        "field:research/delivery-frontier/china-results.json#/results/cluster_rule/2026/in_shaoguan"
+      ],
+      "locator": "research/delivery-frontier/china.md#three-rules-against-the-register",
+      "reason": "Count decisions by city, year and size from the date the opinions were posted."
+    },
+    {
+      "source": "claim:delivery-china-location",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-china-types"
+      ],
+      "locator": "research/delivery-frontier/china.md#three-rules-against-the-register",
+      "reason": "The upgrade and amendments are separated from new projects by our labels."
+    },
+    {
+      "source": "claim:delivery-china-pause",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-china-register",
+        "evidence:delivery-china-rules",
+        "research/delivery-frontier/china.json#/sources/reply-2021",
+        "research/delivery-frontier/dd_china.py",
+        "field:research/delivery-frontier/china-results.json#/results/pause/days_to_first",
+        "field:research/delivery-frontier/china-results.json#/results/pause/all"
+      ],
+      "locator": "research/delivery-frontier/china.md#three-rules-against-the-register",
+      "reason": "The later reply dates the notice to April 25, 2021."
+    },
+    {
+      "source": "claim:delivery-china-pause",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-china-types"
+      ],
+      "locator": "research/delivery-frontier/china.md#three-rules-against-the-register",
+      "reason": "Exempt consolidation has to be told apart from new racks."
+    },
+    {
+      "source": "claim:delivery-china-occupancy",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-china-register",
+        "evidence:delivery-china-rules",
+        "evidence:delivery-china-cities",
+        "research/delivery-frontier/china.json#/sources/reply-2021",
+        "research/delivery-frontier/dd_china.py",
+        "field:research/delivery-frontier/china-results.json#/results/province_70_percent/matched",
+        "field:research/delivery-frontier/china-results.json#/results/province_70_percent/decisions_2023_2025",
+        "field:research/delivery-frontier/china-results.json#/results/city_50_percent/matched",
+        "field:research/delivery-frontier/china-results.json#/results/city_50_percent/large_decisions"
+      ],
+      "locator": "research/delivery-frontier/china.md#why-the-occupancy-figures-do-not-settle-it",
+      "reason": "Compare each decision date with the latest official reading for the same area."
+    },
+    {
+      "source": "claim:delivery-china-occupancy",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-china-fresh"
+      ],
+      "locator": "research/delivery-frontier/china.md#why-the-occupancy-figures-do-not-settle-it",
+      "reason": "The one-year limit is our choice and appears in no rule."
+    },
+    {
+      "source": "claim:delivery-china-occupancy",
+      "relation": "context",
+      "targets": [
+        "research/delivery-frontier/china.json#/sources/press-2023"
+      ],
+      "locator": "research/delivery-frontier/china.md#why-the-occupancy-figures-do-not-settle-it",
+      "reason": "A press account covers a different population and one operator’s remark."
+    },
+    {
+      "source": "claim:delivery-china-operation",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-china-enforcement",
+        "evidence:delivery-china-operation",
+        "research/delivery-frontier/dd_china.py",
+        "field:research/delivery-frontier/china-results.json#/results/enforcement/operating_to_approved/Tencent Qingxin",
+        "field:research/delivery-frontier/china-results.json#/results/enforcement/operating_to_approved/Tencent Qingcheng"
+      ],
+      "locator": "research/delivery-frontier/china.md#approval-and-operation-came-apart",
+      "reason": "Divide racks found operating by racks approved."
+    },
+    {
+      "source": "evidence:delivery-china-changes",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/china.json#/sources/rule-zones",
+        "research/delivery-frontier/china.json#/sources/plan-2030",
+        "research/delivery-frontier/china.json#/sources/rule-cluster"
+      ],
+      "locator": "research/delivery-frontier/china.md#did-the-policy-change-before-2026",
+      "reason": "Compare the qualifying phrases and dates with the last approval of October 15, 2026."
+    },
+    {
+      "source": "evidence:delivery-china-foshan",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/china.json#/sources/filing-foshan",
+        "research/delivery-frontier/china.json#/sources/city-table"
+      ],
+      "locator": "research/delivery-frontier/china.md#why-the-occupancy-figures-do-not-settle-it",
+      "reason": "The filing gives building averages. The provincial plan gives the 60% project threshold."
+    },
+    {
+      "source": "claim:delivery-china-new-sites",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-china-register",
+        "evidence:delivery-china-rules",
+        "evidence:delivery-china-changes",
+        "research/delivery-frontier/china.json#/sources/filing-foshan",
+        "research/delivery-frontier/dd_china.py",
+        "field:research/delivery-frontier/china-results.json#/results/projects_2026/amendments",
+        "field:research/delivery-frontier/china-results.json#/results/projects_2026/buildings/existing",
+        "field:research/delivery-frontier/china-results.json#/results/projects_2026/in_2024_zones",
+        "field:research/delivery-frontier/china-results.json#/results/projects_2026/named_in_november_plan"
+      ],
+      "locator": "research/delivery-frontier/china.md#are-the-eight-projects-new",
+      "reason": "Read building status in each approval and compare each city with the zones named earlier."
+    },
+    {
+      "source": "claim:delivery-china-rack-units",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-china-register",
+        "research/delivery-frontier/china.json#/sources/rule-cluster",
+        "research/delivery-frontier/dd_china.py",
+        "field:research/delivery-frontier/china-results.json#/results/size_limit/short_kw",
+        "field:research/delivery-frontier/china-results.json#/results/size_limit/limit_kw",
+        "field:research/delivery-frontier/china-results.json#/results/projects_2026/smallest_standard_racks"
+      ],
+      "locator": "research/delivery-frontier/china.md#what-a-rack-means-at-the-3000-line",
+      "reason": "Convert listed cabinet power at 2.5 kW per standard rack."
+    },
+    {
+      "source": "claim:delivery-china-location",
+      "relation": "uses",
+      "targets": [
+        "evidence:delivery-china-changes"
+      ],
+      "locator": "research/delivery-frontier/china.md#did-the-policy-change-before-2026",
+      "reason": "A later plan names two more cities, so a mismatch is not by itself a breach or a reversal."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "reports",
+      "targets": [
+        "evidence:delivery-china-changes"
+      ],
+      "locator": "research/delivery-frontier/china.md#did-the-policy-change-before-2026",
+      "reason": "The section states these counts with their limits."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-china-new-sites"
+      ],
+      "locator": "research/delivery-frontier/china.md#are-the-eight-projects-new",
+      "reason": "The section states these counts with their limits."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-china-rack-units"
+      ],
+      "locator": "research/delivery-frontier/china.md#what-a-rack-means-at-the-3000-line",
+      "reason": "The section states these counts with their limits."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "reports",
+      "targets": [
+        "evidence:delivery-china-foshan"
+      ],
+      "locator": "research/delivery-frontier/china.md#why-the-occupancy-figures-do-not-settle-it",
+      "reason": "The section states these counts with their limits."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "reports",
+      "targets": [
+        "evidence:delivery-china-register",
+        "evidence:delivery-china-fujian"
+      ],
+      "locator": "research/delivery-frontier/china.md#two-registers",
+      "reason": "The section states these counts with their limits."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-china-location",
+        "claim:delivery-china-pause"
+      ],
+      "locator": "research/delivery-frontier/china.md#three-rules-against-the-register",
+      "reason": "The section states these counts with their limits."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-china-occupancy",
+        "evidence:delivery-china-cities"
+      ],
+      "locator": "research/delivery-frontier/china.md#why-the-occupancy-figures-do-not-settle-it",
+      "reason": "The section states these counts with their limits."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-china-operation",
+        "evidence:delivery-china-enforcement",
+        "evidence:delivery-china-operation"
+      ],
+      "locator": "research/delivery-frontier/china.md#approval-and-operation-came-apart",
+      "reason": "The section states these counts with their limits."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/test_dd_china.py",
+        "research/delivery-frontier/dd_china.py",
+        "research/delivery-frontier/china.json",
+        "research/delivery-frontier/china-results.json"
+      ],
+      "locator": "research/delivery-frontier/china.md#replay",
+      "reason": "Replay the counts and the archive guards."
+    },
+    {
+      "source": "research/delivery-frontier/china.md",
+      "relation": "context",
+      "targets": [
+        "research/policy-signals/fujian.md",
+        "research/mandate-comparison/README.md",
+        "research/delivery-frontier/china.json#/sources/review-levels"
+      ],
+      "locator": "research/delivery-frontier/china.md#what-this-cannot-show",
+      "reason": "Earlier notes set the question. The authority notice explains which reviews reach the province."
+    },
+    {
+      "source": "q:worlds.signals",
+      "relation": "context",
+      "targets": [
+        "claim:delivery-china-location",
+        "claim:delivery-china-occupancy",
+        "evidence:delivery-china-enforcement"
+      ],
+      "locator": "research/delivery-frontier/china.md#a-test-that-can-fail",
+      "reason": "The register supplies dated decisions. Occupancy, unsuccessful applications and frozen forecasts are still missing."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {
+      "id": "claim:delivery-storage-test",
+      "status": "conditional",
+      "title": "With free curtailment, an ideal store serves a constant load over a repeating cycle exactly when total supply is enough and no run of hours, including one across the boundary, is short by more than its capacity.",
+      "test": "Compare the largest shortfall with a direct search over starting levels on short cycles."
+    },
+    {
+      "id": "claim:delivery-storage-overnight",
+      "status": "conditional",
+      "title": "In the four-hour example the store needs exactly 2 MWh, although no run inside the listed hours is short by more than 1 MWh.",
+      "test": "Join the last hour to the first and recompute the level at 1.9 and 2 MWh."
+    },
+    {
+      "id": "assumption:delivery-storage-ideal",
+      "status": "scenario",
+      "title": "The store is lossless with unlimited rates, a chosen starting level and free curtailment. The same known hours repeat and nothing else serves the load.",
+      "test": "Add measured losses, power limits and outages, and check whether the last hours really lead into the first."
+    },
+    {
+      "id": "assumption:delivery-storage-hours",
+      "status": "scenario",
+      "title": "Four invented hours supply 0, 3, 2 and 0 MWh against a constant load of 1 MWh.",
+      "test": "Replace the invented hours with a measured series."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/delivery-frontier/storage.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-storage-test",
+        "claim:delivery-storage-overnight"
+      ],
+      "locator": "research/delivery-frontier/storage.md",
+      "reason": "Separate the general test from the invented example."
+    },
+    {
+      "source": "claim:delivery-storage-test",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-storage-ideal"
+      ],
+      "locator": "research/delivery-frontier/storage.md#when-it-applies",
+      "reason": "Every condition is needed for the test to be exact."
+    },
+    {
+      "source": "claim:delivery-storage-test",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CurtailedStorage.net_succ",
+        "lean:ResearchLab.CurtailedStorage.net_run",
+        "lean:ResearchLab.CurtailedStorage.drift",
+        "lean:ResearchLab.CurtailedStorage.necessary",
+        "lean:ResearchLab.CurtailedStorage.fill_start",
+        "lean:ResearchLab.CurtailedStorage.fill_bound",
+        "lean:ResearchLab.CurtailedStorage.automatic",
+        "lean:ResearchLab.CurtailedStorage.repeats_iff",
+        "lean:Studies.CurtailedStorage.firm_load_iff"
+      ],
+      "locator": "research/delivery-frontier/storage.md#why-it-is-exact",
+      "reason": "The net step is hourly supply less a constant load. The next level may be any amount below the level plus the net step."
+    },
+    {
+      "source": "claim:delivery-storage-overnight",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delivery-storage-ideal",
+        "assumption:delivery-storage-hours"
+      ],
+      "locator": "research/delivery-frontier/storage.md#four-hours",
+      "reason": "The numbers are invented and the four hours repeat."
+    },
+    {
+      "source": "claim:delivery-storage-overnight",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CurtailedStorage.inside_day",
+        "lean:Studies.CurtailedStorage.overnight"
+      ],
+      "locator": "research/delivery-frontier/storage.md#four-hours",
+      "reason": "One theorem bounds runs inside the day and the other gives the exact capacity."
+    },
+    {
+      "source": "research/delivery-frontier/storage.md",
+      "relation": "context",
+      "targets": [
+        "claim:storage"
+      ],
+      "locator": "research/delivery-frontier/storage.md#when-it-applies",
+      "reason": "The earlier result allows no curtailment and needs supply to equal load over the cycle."
+    }
+  ]
+}

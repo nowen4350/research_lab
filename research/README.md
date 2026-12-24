@@ -6,6 +6,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 ## Who gains when software costs fall?
 
+[When does cheaper software change what ships?](delivery-frontier/) The same lost output can call for earlier engineering or leave it powerless. The [decision test](delivery-frontier/timing.md#choosing-before-the-interruption-is-known) separates a fixed deadline from the buyer’s choice of objective.
+
 [What can governments tell us about AI?](policy-signals/) compares Chinese industrial policy and US instructions with [party proposals and delivery records](policy-signals/comparison.md). [Two models of communication](policy-signals/game.md) separate a clear order from a reliable forecast.
 
 Use the [policy-signals-v1 release](../releases/policy-signals-v1.json) with `just replay policy-signals-v1 policy-signals` for Git inputs, `just replay policy-signals-v1 policy-signals-data` for 58 saved files, or `just replay policy-signals-v1 policy-translations` for twelve of those files and six saved translation batches. The [graph and Lean checks](../releases/) use cached development packages and pinned Lean dependencies respectively.
@@ -56,6 +58,7 @@ The [Project 2025 release](../releases/project-2025-v1.json) uses `just replay p
 
 | Study | What to inspect | Replay |
 | --- | --- | --- |
+| [Delivery and deadlines](delivery-frontier/) | [Earlier engineering](delivery-frontier/timing.md), [factory output](delivery-frontier/factory.md), [transformer bids](delivery-frontier/bids.md), [Chinese approvals](delivery-frontier/china.md), [TVA turbines](delivery-frontier/grid.md) and [hourly storage](delivery-frontier/hours.md). | [Replay](delivery-frontier/#replay) with `just verify-delivery-frontier` from Git, `just verify-delivery-frontier-data .local` with 98 saved files, `just verify-delivery-grid INPUT_DIR` with 38 originals and `just verify-proofs` with Lean. |
 | [Project 2025 and Chinese plans](mandate-comparison/) | [The previous 25 indicators](mandate-comparison/#the-previous-plan) and [all 20 for 2021–25](mandate-comparison/#the-five-year-record), the separate annual review, [supply and demand](mandate-comparison/#a-capacity-target-and-a-demand-forecast), [energy and carbon accounting](mandate-comparison/#how-the-energy-result-changes) | [Replay](mandate-comparison/#replay) with `just verify-mandate-comparison` from Git, `just verify-mandate-comparison-data .local` with 60 archived files, and `just verify-proofs` with Lean. |
 | [Project 2025](project-2025/) | [39 checks across all 30 chapters](project-2025/audit.md), competing definitions of implementation and [sensitivity to recoding](project-2025/#how-many-classifications-would-change-the-result) | [Replay](project-2025/#replay) with `just verify-project-2025` from Git, `just verify-project-2025-data .local` with 53 archived inputs, and `just verify-proofs` with Lean. |
 | [Policy signals](policy-signals/) | [What was said and what was delivered](policy-signals/comparison.md) and [the assumptions behind cheap talk](policy-signals/game.md). | `just verify-policy-signals` with Git. `just verify-policy-signals-data .local` with [the private source editions](policy-signals/#replay). `just verify-policy-translations .local` with [saved batches](policy-signals/translation.md#replay-and-local-use). `just verify-proofs` with the pinned Lean environment. |

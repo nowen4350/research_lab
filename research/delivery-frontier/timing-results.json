@@ -1,0 +1,245 @@
+{
+  "example": {
+    "normal": {
+      "old": 10,
+      "fee": 14,
+      "release": 10,
+      "both": 14
+    },
+    "last week of slots lost": {
+      "old": 7,
+      "fee": 7,
+      "release": 10,
+      "both": 14
+    },
+    "other input two weeks late": {
+      "old": 7,
+      "fee": 7,
+      "release": 7,
+      "both": 7
+    },
+    "week opened by early release lost": {
+      "old": 10,
+      "fee": 14,
+      "release": 10,
+      "both": 14
+    }
+  },
+  "choices": {
+    "normal or early loss": {
+      "fee": {
+        "missed": 0,
+        "regret": 0,
+        "never_worse": true
+      },
+      "release": {
+        "missed": 4,
+        "regret": 4,
+        "never_worse": false
+      }
+    },
+    "normal or late loss": {
+      "fee": {
+        "missed": 7,
+        "regret": 3,
+        "never_worse": false
+      },
+      "release": {
+        "missed": 4,
+        "regret": 4,
+        "never_worse": false
+      }
+    },
+    "all four": {
+      "fee": {
+        "missed": 7,
+        "regret": 3,
+        "never_worse": false
+      },
+      "release": {
+        "missed": 7,
+        "regret": 4,
+        "never_worse": false
+      }
+    },
+    "late loss or late part": {
+      "fee": {
+        "missed": 7,
+        "regret": 3,
+        "never_worse": false
+      },
+      "release": {
+        "missed": 7,
+        "regret": 0,
+        "never_worse": true
+      }
+    },
+    "normal or late loss, fee 30": {
+      "fee": {
+        "missed": 7,
+        "regret": 4,
+        "never_worse": false
+      },
+      "release": {
+        "missed": 3,
+        "regret": 3,
+        "never_worse": false
+      }
+    }
+  },
+  "laws": {
+    "fee": {
+      "cases": 181440,
+      "raised": 0,
+      "lowered": 37215
+    },
+    "input": {
+      "cases": 76545,
+      "raised": 0,
+      "lowered": 15431
+    },
+    "before": {
+      "cases": 48600,
+      "raised": 0,
+      "lowered": 10895
+    },
+    "after": {
+      "cases": 4536,
+      "raised": 776,
+      "lowered": 0
+    },
+    "mixed": {
+      "cases": 69336,
+      "raised": 4786,
+      "lowered": 6320
+    }
+  },
+  "witness": {
+    "raised": {
+      "old": [
+        0,
+        0,
+        1
+      ],
+      "early": [
+        0,
+        1,
+        0
+      ],
+      "part": [
+        0,
+        1,
+        0
+      ],
+      "slots": [
+        0,
+        2,
+        1
+      ],
+      "left": [
+        0,
+        1,
+        0
+      ],
+      "cap": 1
+    },
+    "lowered": {
+      "old": [
+        0,
+        0,
+        1
+      ],
+      "early": [
+        0,
+        1,
+        1
+      ],
+      "part": [
+        0,
+        1,
+        1
+      ],
+      "slots": [
+        0,
+        0,
+        2
+      ],
+      "left": [
+        0,
+        0,
+        0
+      ],
+      "cap": 2
+    }
+  },
+  "cases": {
+    "borden-storey": {
+      "30": {
+        "free": [
+          0,
+          0
+        ],
+        "bound": [
+          1,
+          30
+        ]
+      },
+      "90": {
+        "free": [
+          0,
+          0
+        ],
+        "bound": [
+          1,
+          90
+        ]
+      },
+      "365": {
+        "free": [
+          0,
+          0
+        ],
+        "bound": [
+          1,
+          183
+        ]
+      }
+    },
+    "wilson": {
+      "30": {
+        "free": [
+          0,
+          30
+        ],
+        "bound": [
+          0,
+          30
+        ]
+      },
+      "90": {
+        "free": [
+          0,
+          90
+        ],
+        "bound": [
+          0,
+          90
+        ]
+      },
+      "365": {
+        "free": [
+          0,
+          365
+        ],
+        "bound": [
+          0,
+          365
+        ]
+      }
+    }
+  },
+  "storey_wait_days": [
+    614,
+    705
+  ]
+}

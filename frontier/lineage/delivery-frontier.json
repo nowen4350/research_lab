@@ -1,0 +1,48 @@
+{
+  "nodes": [],
+  "links": [
+    {
+      "source": "research/delivery-frontier/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-timing-same-loss",
+        "claim:delivery-timing-signs",
+        "claim:delivery-bids-ranking",
+        "claim:delivery-bids-deadline",
+        "claim:delivery-china-operation",
+        "claim:delivery-china-location",
+        "claim:delivery-hours-shortfall",
+        "claim:delivery-hours-store",
+        "claim:delivery-grid-lag",
+        "claim:delivery-grid-dates-insufficient"
+      ],
+      "locator": "research/delivery-frontier/README.md#three-comparisons",
+      "reason": "The comparisons combine the decision test, two order calendars, a dispatch scenario and a separate enforcement screen."
+    },
+    {
+      "source": "research/delivery-frontier/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:delivery-factory-built",
+        "evidence:delivery-bids-mix"
+      ],
+      "locator": "research/delivery-frontier/README.md#what-does-this-say-about-the-us-and-china",
+      "reason": "The nameplates establish manufacture in particular years. An unrelated offer identifies one quoted supplier location."
+    },
+    {
+      "source": "research/delivery-frontier/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/delivery-frontier/timing.md",
+        "research/delivery-frontier/storage.md",
+        "research/delivery-frontier/bids.md",
+        "research/delivery-frontier/factory.md",
+        "research/delivery-frontier/china.md",
+        "research/delivery-frontier/grid.md",
+        "research/delivery-frontier/hours.md"
+      ],
+      "locator": "research/delivery-frontier/README.md#replay",
+      "reason": "Each study supplies the corresponding scope, source versions, application checks and limits."
+    }
+  ]
+}
