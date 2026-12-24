@@ -4,6 +4,10 @@ Run `just releases` in a full, trusted clone to list the commands and their inpu
 
 | Check | Inputs |
 | --- | --- |
+| `just replay project-2025-v1 project-2025` | [Public checks](project-2025-v1.json) for 39 chapter cases, 627 tracker entries in aggregate and 1,968 comparisons. Git with cached development packages. |
+| `just replay project-2025-v1 project-2025-data` | Recount two inventories, compare 922 pairs of pages and locate 90 markers in [53 private inputs](../research/project-2025/#replay), including two excerpts. |
+| `just replay project-2025-v1 knowledge` | Check source relationships and the route comparison with Git and cached development packages. |
+| `just replay project-2025-v1 cached-proofs proofs/.lake/packages` | Rebuild the [recoding thresholds](../research/project-2025/#how-many-classifications-would-change-the-result) and the full library with cached Lean packages. |
 | `just replay policy-signals-v1 policy-signals` | [Public register and model checks](policy-signals-v1.json), including withdrawal dates, 3,456 strategy profiles, 5,500 rack scenarios and translation warnings. Git with cached development packages. |
 | `just replay policy-signals-v1 policy-signals-data` | Check all [58 saved source files](../research/policy-signals/#replay) for 51 records, including the page fingerprint of one scan. |
 | `just replay policy-signals-v1 policy-translations` | [Twelve Chinese and French passages](../research/policy-signals/translation.md#replay-and-local-use) and six saved batches. No GPU or model weights needed for replay. |

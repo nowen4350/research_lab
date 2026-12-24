@@ -50,6 +50,8 @@ The costs in these studies are illustrative. A search hit measures retrieval. A 
 
 ## Reading and checking evidence
 
+The [Project 2025 release](../releases/project-2025-v1.json) uses `just replay project-2025-v1 project-2025` for public checks and `just replay project-2025-v1 project-2025-data` for 53 saved files. The [release guide](../releases/) includes the graph and Lean commands.
+
 | Study | What to inspect | Replay |
 | --- | --- | --- |
 | [Project 2025](project-2025/) | [39 checks across all 30 chapters](project-2025/audit.md), competing definitions of implementation and [sensitivity to recoding](project-2025/#how-many-classifications-would-change-the-result) | [Replay](project-2025/#replay) with `just verify-project-2025` from Git, `just verify-project-2025-data .local` with 53 archived inputs, and `just verify-proofs` with Lean. |

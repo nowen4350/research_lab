@@ -107,6 +107,8 @@ The initial local searches covered titles and abstracts in PubMed `full-pubmed26
 
 ## Replay
 
+Use the [pinned release](../../releases/project-2025-v1.json) with `just replay project-2025-v1 project-2025` for the public checks. Substitute `project-2025-data` for the 53 archived sources, `knowledge` for the graph or `cached-proofs proofs/.lake/packages` for the Lean checks.
+
 Run `just verify-project-2025` with the locked Python development environment. To inspect the aggregate counts using only public files run `uv run --locked --offline python research/project-2025/project_2025.py`. [The counter](scorecard.py) separates inventories and retains the route breakdown for every chapter. [The audit program](project_2025.py) checks archived bytes, passages and totals. Run `just verify-proofs` with the pinned Lean project.
 
 `just verify-project-2025-data .local` requires 53 private files under `.local/project-2025/v1/`. Each [register](evidence.json) key gives the filename stem. The extension equals the format, except `source` uses `.html` and `excerpt` uses `.txt`. CBO and GAO blocked direct file retrieval, so the two excerpt digests cover short extracts from the official web records only. Other digests cover full retrieved files. Dates identify publication, action, export or period end as specified. Null means the page was undated. For a new vintage, save fresh versions separately and rerun the classifications. Text markers locate passages after Unicode and whitespace normalization. They cannot establish legal validity or causal effect.
