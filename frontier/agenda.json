@@ -2862,5 +2862,100 @@
         "body": "The resident-session price advantage assumes full utilization and comparable service. Compilation can also remove the work counted as an inference saving."
       }
     ]
+  },
+  {
+    "id": "capacity.redirect",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Which existing buyers can accept a diverted input before the next batch?",
+    "reason": "Keeping the same national recipe but changing buyer acceptance cuts the illustrative US ceiling by ten points. A cheaper part can be unusable without a complement.",
+    "next_step": "Find a dated panel of civilian orders, acceptance tests, buyer-specific stock and outcomes on rejected as well as approved substitutes. Identify when orders were allowed to change.",
+    "test": "Hold out the next interruption. Compare absolute errors for next-batch deliveries and missed deadlines under proportional orders, priority, measured qualification and free reassignment. Report incomplete inputs, abstentions and sensitivity to product aggregation.",
+    "needs": [],
+    "related": [
+      "capacity.backup",
+      "capacity.cooling",
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/trade-stop/economy.md",
+        "body": "Keeping the same national recipe but changing buyer acceptance cuts the illustrative US ceiling by ten points. A cheaper part can be unusable without a complement."
+      }
+    ]
+  },
+  {
+    "id": "capacity.diversion",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 60,
+    "question": "How much of the rise in alternative imports comes from new production?",
+    "reason": "Thai exports and US arrivals can be reconciled by shipment lags even with the wrong year of factory sales. Matching totals alone does not identify new production.",
+    "next_step": "Pair monthly output, domestic deliveries, opening and closing stocks and shipments by destination for two equipment classes at the same plants. Require a matched physical unit and retain the reported origin of components.",
+    "test": "Lock baseline and lag bounds before two later quarters. Separate faster production, inventory draw and diversion from other customers. Report incremental purchases from the interrupted economy and coverage of missing plants. Compare with wrong-year and wrong-product controls.",
+    "needs": [],
+    "related": [
+      "capacity.mirrors",
+      "capacity.redirect",
+      "capacity.origins"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/trade-stop/factories.md",
+        "body": "Thai exports and US arrivals can be reconciled by shipment lags even with the wrong year of factory sales. Matching totals alone does not identify new production."
+      }
+    ]
+  },
+  {
+    "id": "capacity.retention",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Does a documented export limit predict who loses physical deliveries in a supply shortage?",
+    "reason": "Most of seven reporting economies favored local deliveries in a relative comparison, but pooling barrels reversed the second quarter of that comparison.",
+    "next_step": "Record dated implementation, exceptions, maintenance, inventories and product-level domestic and export volumes before opening revised and later fuel balances.",
+    "test": "Compare forecasts using enacted eligibility and historical allocations with flat retention, on new months and on untreated products. Keep country and quantity weighting separate. Flag reporting breaks against measured runs before scoring.",
+    "needs": [],
+    "related": [
+      "capacity.diversion",
+      "capacity.mirrors"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/trade-stop/refiners.md",
+        "body": "Most of seven reporting economies favored local deliveries in a relative comparison, but pooling barrels reversed the second quarter of that comparison."
+      }
+    ]
+  },
+  {
+    "id": "worlds.reservation",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Does a purchase commitment add qualified output when shortage prices disappear?",
+    "reason": "A backstop can pay for a deterrent alternative even when the supplier cannot earn a premium after entry. A firm offtake agreement and a memorandum have different evidence requirements.",
+    "next_step": "Find a dated purchase floor and a comparable unprotected line. Record the commissioning plan, pre-existing production, contracted volumes and qualified sales before looking at post-contract low-price quarters.",
+    "test": "Compare incremental qualified deliveries per committed unit in low- and high-price periods against the locked plans and controls. Measure floor payments separately. Test for pretrends and keep selection into the contract explicit.",
+    "needs": [],
+    "related": [
+      "capacity.diversion",
+      "capacity.acceptance",
+      "worlds.capital"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/trade-stop/game.md",
+        "body": "A backstop can pay for a deterrent alternative even when the supplier cannot earn a premium after entry. A firm offtake agreement and a memorandum have different evidence requirements."
+      }
+    ]
   }
 ]

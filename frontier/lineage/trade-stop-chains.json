@@ -1,0 +1,178 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:stop-edges",
+      "title": "Only dated documentary links of the right role and scope allow a positive path",
+      "status": "scenario",
+      "test": "Re-adjudicate links using dated filings, variant specifications and seller identities. Audit unknowns against independent subsequent records."
+    },
+    {
+      "id": "model:stop-paths",
+      "title": "Traverse recorded production, component alternatives and consolidation with temporal cutoffs",
+      "status": "scenario",
+      "test": "Run on another country with date filters and mixed variants. Check shared counsel, minority stakes and similar names cannot turn into a confirmed path."
+    },
+    {
+      "id": "evidence:stop-rulings",
+      "title": "Eight selected US rulings with product, assembly and disclosed component alternatives",
+      "status": "observed",
+      "test": "Recheck the meaning of origin and ruling date, later modifications and the entire set of variants. Avoid extrapolating prevalence from the selected records."
+    },
+    {
+      "id": "claim:stop-compressor",
+      "title": "Five of seven selected rulings with non-China origin name a Chinese compressor in every documented variant",
+      "status": "observed",
+      "test": "Match an independent plant and receipt cohort. Include unidentified and alternate component sources."
+    },
+    {
+      "id": "evidence:stop-jaya",
+      "title": "Indonesian factory announcements, corporate guarantee disclosures and specifications",
+      "status": "observed",
+      "test": "Verify dates, consolidation scope and a direct exporter-to-plant record. Cross-check packed and unpacked mass and require a part number."
+    },
+    {
+      "id": "claim:stop-group",
+      "title": "A dated parent path for an exporter leaves its shipment components unresolved",
+      "status": "exploratory",
+      "test": "Require the bill of materials or a dated declaration matching the product before classifying its compressor."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:stop-paths",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/chains.py",
+        "research/trade-stop/routes.json",
+        "research/trade-stop/processes.json",
+        "research/trade-stop/chains.json"
+      ],
+      "locator": "research/trade-stop/chains.md#how-the-search-works",
+      "reason": "The reader distinguishes an explicit corporate path, a component in all or some variants and a search lead."
+    },
+    {
+      "source": "model:stop-paths",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-edges"
+      ],
+      "locator": "research/trade-stop/chains.md#how-the-search-works",
+      "reason": "Evidence age and role determine which links may be followed. Absence of a path remains unknown."
+    },
+    {
+      "source": "research/trade-stop/chains.md",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-roles"
+      ],
+      "locator": "research/trade-stop/chains.md#how-the-search-works",
+      "reason": "The recall comparison reports false positives from a separate statistical classifier."
+    },
+    {
+      "source": "evidence:stop-rulings",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/H320036.html",
+        "research/trade-stop/files.json#/documents/H320037.html",
+        "research/trade-stop/files.json#/documents/H321787.html",
+        "research/trade-stop/files.json#/documents/N316844.html",
+        "research/trade-stop/files.json#/documents/N322266.html",
+        "research/trade-stop/files.json#/documents/N348913.html",
+        "research/trade-stop/files.json#/documents/N350773.html",
+        "research/trade-stop/files.json#/documents/N352739.html",
+        "research/trade-stop/processes.json"
+      ],
+      "locator": "research/trade-stop/chains.md#tests-on-customs-rulings",
+      "reason": "The ruling scope applies to the stated product and legal question. Seven name an origin outside China."
+    },
+    {
+      "source": "research/trade-stop/chains.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-compressor"
+      ],
+      "locator": "research/trade-stop/chains.md#tests-on-customs-rulings",
+      "reason": "The numerator counts explicit compressor facts, not corporate affiliation or the installed stock."
+    },
+    {
+      "source": "claim:stop-compressor",
+      "relation": "uses",
+      "targets": [
+        "model:stop-paths",
+        "evidence:stop-rulings",
+        "field:research/trade-stop/chains.json#/outside_china/cases",
+        "field:research/trade-stop/chains.json#/outside_china/compressor_every_variant"
+      ],
+      "locator": "research/trade-stop/chains.md#tests-on-customs-rulings",
+      "reason": "The numerator counts explicit compressor facts, not corporate affiliation or the installed stock."
+    },
+    {
+      "source": "evidence:stop-jaya",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/daikin.html",
+        "research/trade-stop/files.json#/documents/durastar.pdf",
+        "research/trade-stop/files.json#/documents/guarantees.pdf",
+        "research/trade-stop/files.json#/documents/jaya-audit.html",
+        "research/trade-stop/files.json#/documents/midea-id-en.html",
+        "research/trade-stop/files.json#/documents/midea-id.html",
+        "research/trade-stop/files.json#/documents/midea-plan.html",
+        "https://www.tradeint.com/search/united-states/import-data/hs-code/841510/"
+      ],
+      "locator": "research/trade-stop/chains.md#from-an-indonesian-export-lead-to-a-corporate-report",
+      "reason": "The commercial preview is a reading lead with hidden buyers. Independent group disclosures support only the named corporate links."
+    },
+    {
+      "source": "research/trade-stop/chains.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-group"
+      ],
+      "locator": "research/trade-stop/chains.md#from-an-indonesian-export-lead-to-a-corporate-report",
+      "reason": "The exporter lead and component records have different dates and scopes. Mass can exclude a match but cannot confirm one."
+    },
+    {
+      "source": "claim:stop-group",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-jaya",
+        "evidence:stop-months",
+        "model:stop-paths"
+      ],
+      "locator": "research/trade-stop/chains.md#from-an-indonesian-export-lead-to-a-corporate-report",
+      "reason": "The exporter lead and component records have different dates and scopes. Mass can exclude a match but cannot confirm one."
+    },
+    {
+      "source": "research/trade-stop/chains.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/companies.json",
+        "research/leverage/companies.md",
+        "research/leverage/relationships.json",
+        "research/leverage/cooling.md"
+      ],
+      "locator": "research/trade-stop/chains.md#controls-from-the-existing-graph",
+      "reason": "Prior company controls and trade-name links test the separate roles of counsel, parent, group and manufacturer."
+    },
+    {
+      "source": "research/trade-stop/chains.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/capacity.md"
+      ],
+      "locator": "research/trade-stop/chains.md#controls-from-the-existing-graph",
+      "reason": "An aggregate share can limit total supply without attributing any particular purchase."
+    },
+    {
+      "source": "q:capacity.graph",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-compressor",
+        "claim:stop-group",
+        "claim:stop-roles"
+      ],
+      "locator": "research/trade-stop/chains.md#controls-from-the-existing-graph",
+      "reason": "The next constraint test requires independent product disclosures on positives and negatives."
+    }
+  ]
+}

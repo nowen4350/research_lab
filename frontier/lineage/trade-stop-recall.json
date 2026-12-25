@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-disclosure",
+      "title": "US consumer recall disclosures and the reporting rules for manufacturing country",
+      "status": "observed",
+      "test": "Replay the locked digest against the dated file, blank country fields and check the parsing exclusions. Reject later revisions silently mixed into training."
+    },
+    {
+      "id": "claim:stop-roles",
+      "title": "Manufacturer evidence raises balanced accuracy by 0.033 but the model still misclassifies 146 negative notices",
+      "status": "observed",
+      "test": "Freeze the rule and test on separately sourced, later labels. Report calibration and errors on new firms, mixed origins and notices without the manufacturer role."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-disclosure",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/recall-16cfr1115-27.xml",
+        "research/trade-stop/files.json#/documents/recall-cpsc-all.json",
+        "research/trade-stop/recall_protocol.md",
+        "research/trade-stop/recall_lock.json",
+        "research/trade-stop/recall_parameters.json",
+        "research/trade-stop/recall_benchmark.py",
+        "research/trade-stop/recall_results.json",
+        "research/trade-stop/test_recall_benchmark.py"
+      ],
+      "locator": "research/trade-stop/recall.md#what-was-tested",
+      "reason": "The manufacturer field and answer are published together. The lock protects from later scoring changes but cannot simulate an earlier disclosure."
+    },
+    {
+      "source": "research/trade-stop/recall.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-roles"
+      ],
+      "locator": "research/trade-stop/recall.md#what-the-comparison-shows",
+      "reason": "The paired ablation uses 1,295 scoreable later disclosures, clusters by firm and compares with the version without manufacturer evidence."
+    },
+    {
+      "source": "claim:stop-roles",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-disclosure",
+        "field:research/trade-stop/recall_results.json#/primary/manufacturer evidence, balanced accuracy/difference"
+      ],
+      "locator": "research/trade-stop/recall.md#what-the-comparison-shows",
+      "reason": "The paired ablation uses 1,295 scoreable later disclosures, clusters by firm and compares with the version without manufacturer evidence."
+    },
+    {
+      "source": "q:capacity.origins",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-roles"
+      ],
+      "locator": "research/trade-stop/recall.md#failures-and-next-check",
+      "reason": "The errors motivate keeping purchased product, origin and direct receipt as independent adjudications in a new sample."
+    }
+  ]
+}

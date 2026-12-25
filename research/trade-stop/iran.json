@@ -287,6 +287,43 @@
       "closure": 0.0
     }
   },
+  "named_outside": {
+    "country_deltas": {
+      "papr_aj": 0.004,
+      "papr_ao": -0.023,
+      "papr_ar": 0.05,
+      "papr_br": 0.489,
+      "papr_bx": -0.001,
+      "papr_ca": 0.081,
+      "papr_ch": 0.005,
+      "papr_co": -0.003,
+      "papr_eg": 0.013,
+      "papr_gy": 0.002,
+      "papr_id": -0.029,
+      "papr_in": -0.058,
+      "papr_kz": -0.055,
+      "papr_mu": 0.066,
+      "papr_mx": 0.069,
+      "papr_my": -0.06,
+      "papr_no": -0.046,
+      "papr_od": -0.01,
+      "papr_rs": -0.43,
+      "papr_su": 0.0,
+      "papr_uk": -0.069,
+      "papr_us": 0.607
+    },
+    "net": 0.602,
+    "above": 1.386,
+    "below": -0.785,
+    "unallocated": 0.761,
+    "missing_group_forecasts": [
+      "papr_ir",
+      "papr_iz",
+      "papr_ku",
+      "papr_sa",
+      "papr_tc"
+    ]
+  },
   "restoration": {
     "prewar_gulf_output": 30.807,
     "trough_month": "2026-05",
@@ -330,27 +367,40 @@
     "2026-04": {
       "eia_implied_draw": 285.354,
       "iea_observed_draw": 246.0,
-      "difference": 39.354
+      "difference": 39.354,
+      "provisional_50mb": "pass"
     },
     "2026-08": {
       "eia_implied_draw": 544.292,
       "iea_observed_draw": 507.0,
-      "difference": 37.292
+      "difference": 37.292,
+      "provisional_50mb": "pass"
     },
     "2026-09": {
       "eia_implied_draw": 569.669,
       "iea_observed_draw": 509.0,
-      "difference": 60.669
+      "difference": 60.669,
+      "provisional_50mb": "fail"
     },
     "2026-10": {
       "eia_implied_draw": 482.817,
       "iea_observed_draw": 462.0,
-      "difference": 20.817
+      "difference": 20.817,
+      "provisional_50mb": "pass"
     },
     "2026-11": {
       "eia_implied_draw": 461.617,
       "iea_observed_draw": 500.0,
-      "difference": -38.383
+      "difference": -38.383,
+      "provisional_50mb": "pass"
+    }
+  },
+  "draw_sensitivity": {
+    "half_use_cutoff_mb": 495.839,
+    "missing_use_with_iea_mb": 1084.99,
+    "lower_use_share_pct": {
+      "implied": 51.571,
+      "stitched": 49.809
     }
   },
   "demand_from_observed_stocks": {

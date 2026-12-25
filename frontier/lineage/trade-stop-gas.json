@@ -1,0 +1,156 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-gas",
+      "title": "EU and member monthly import, export, storage and delivery records in gross energy units",
+      "status": "observed",
+      "test": "Check reported units, monthly flags, missing values and member sums against aggregate rows. Do not add LNG and total gas."
+    },
+    {
+      "id": "claim:stop-lng",
+      "title": "In Q2 2026 LNG from non-Qatari suppliers also declined, while EU inland gas deliveries rose",
+      "status": "observed",
+      "test": "Check monthly changes against revisions and isolate the contribution of slower injections. Do not interpret storage as extra production."
+    },
+    {
+      "id": "evidence:stop-spanish",
+      "title": "Spanish physical reports and the member-level audit of suspicious zeroes",
+      "status": "observed",
+      "test": "Recheck August against the revised Spanish return. Resolve the missing Bulgarian trade split for the comparison year."
+    },
+    {
+      "id": "assumption:stop-spanish-fix",
+      "title": "Treat the Spanish bulletin as up to 64,951,200 GJ of omitted LNG with a nonnegative prior-year correction",
+      "status": "scenario",
+      "test": "Require matching definitions, volume conversion, monthly timing and gross basis. Replace both years with revised official returns."
+    },
+    {
+      "id": "claim:stop-recovery",
+      "title": "The Spanish correction can reverse the direction of late recovery but cannot reach the 95% target alone",
+      "status": "conditional",
+      "test": "Recompute both denominators and bound any new discrepancies. Keep the locked test separate from the repaired scenario."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-gas",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/gas-cb.tsv.gz",
+        "research/trade-stop/files.json#/documents/gas-manual.pdf",
+        "research/trade-stop/files.json#/documents/gas-stk.tsv.gz",
+        "research/trade-stop/files.json#/documents/gas-te.tsv.gz",
+        "research/trade-stop/files.json#/documents/gas-ti.tsv.gz",
+        "research/trade-stop/windows-protocol.md",
+        "research/trade-stop/windows-lock.json",
+        "research/trade-stop/predictions.py",
+        "research/trade-stop/disruption.py",
+        "research/trade-stop/disruption.json"
+      ],
+      "locator": "research/trade-stop/gas.md#competing-uses-for-the-same-gas",
+      "reason": "The comparison is Qatar versus other suppliers. All-gas domestic delivery and storage are measured separately."
+    },
+    {
+      "source": "research/trade-stop/gas.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-lng"
+      ],
+      "locator": "research/trade-stop/gas.md#competing-uses-for-the-same-gas",
+      "reason": "One quarter compares a gross LNG subset to a broader domestic balance. Both LNG predictions fail."
+    },
+    {
+      "source": "claim:stop-lng",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-gas",
+        "field:research/trade-stop/disruption.json#/gas/windows/early/lost",
+        "field:research/trade-stop/disruption.json#/gas/windows/early/other_change",
+        "field:research/trade-stop/disruption.json#/gas/windows/late/after"
+      ],
+      "locator": "research/trade-stop/gas.md#competing-uses-for-the-same-gas",
+      "reason": "One quarter compares a gross LNG subset to a broader domestic balance. Both LNG predictions fail."
+    },
+    {
+      "source": "evidence:stop-spanish",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/es-aug-system.pdf",
+        "research/trade-stop/files.json#/documents/es-aug.pdf",
+        "research/trade-stop/files.json#/documents/es-aug25.pdf",
+        "research/trade-stop/files.json#/documents/es-sep.pdf",
+        "research/trade-stop/gas_quality.py",
+        "research/trade-stop/gas_quality.json",
+        "evidence:stop-gas"
+      ],
+      "locator": "research/trade-stop/gas.md#a-zero-passing-the-usual-checks",
+      "reason": "Member sums can reconcile even with a missing member observation recorded as zero."
+    },
+    {
+      "source": "research/trade-stop/gas.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-recovery"
+      ],
+      "locator": "research/trade-stop/gas.md#a-zero-passing-the-usual-checks",
+      "reason": "The two counterfactual corrections affect different years. These inequalities use exact GJ."
+    },
+    {
+      "source": "claim:stop-recovery",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-spanish",
+        "field:research/trade-stop/gas_quality.json#/lagged_reporting_gj/minimum_added_to_reach_95",
+        "field:research/trade-stop/gas_quality.json#/lagged_reporting_gj/maximum_unreported_2025_lng_for_improvement_with_es"
+      ],
+      "locator": "research/trade-stop/gas.md#a-zero-passing-the-usual-checks",
+      "reason": "The two counterfactual corrections affect different years. These inequalities use exact GJ."
+    },
+    {
+      "source": "claim:stop-recovery",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-spanish-fix"
+      ],
+      "locator": "research/trade-stop/gas.md#a-zero-passing-the-usual-checks",
+      "reason": "Other omitted observations outside this correction could change the threshold."
+    },
+    {
+      "source": "claim:stop-recovery",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.EnergyChanges.correction",
+        "lean:Studies.EnergyChanges.reversal_limit",
+        "lean:Studies.EnergyChanges.unchanged"
+      ],
+      "locator": "research/trade-stop/gas.md#a-zero-passing-the-usual-checks",
+      "reason": "The ratio tests use positive prior deliveries and additive integer corrections with the first window fixed."
+    },
+    {
+      "source": "claim:stop-recovery",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.EnergyChanges.improves",
+        "lean:Studies.EnergyChanges.recovers"
+      ],
+      "locator": "research/trade-stop/gas.md#a-zero-passing-the-usual-checks",
+      "reason": "The ratio tests use positive prior deliveries and additive integer corrections with the first window fixed."
+    },
+    {
+      "source": "research/trade-stop/gas.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/climate.html",
+        "research/trade-stop/files.json#/documents/fed.html",
+        "research/trade-stop/files.json#/documents/gecf.pdf",
+        "research/trade-stop/files.json#/documents/oxford.pdf",
+        "research/trade-stop/files.json#/documents/temp.csv",
+        "research/trade-stop/files.json#/documents/weather.tsv.gz",
+        "research/trade-stop/temperature.py",
+        "research/trade-stop/temperature.json"
+      ],
+      "locator": "research/trade-stop/gas.md#weather-can-explain-part-of-the-movement",
+      "reason": "Separate monthly sensitivity fits and physical context check temperature as a competing explanation. Residuals have no causal interpretation."
+    }
+  ]
+}

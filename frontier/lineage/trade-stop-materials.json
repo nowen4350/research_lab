@@ -1,0 +1,325 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-bill",
+      "title": "Two cooling designs, embedded wire and initial charges in a life-cycle comparison",
+      "status": "observed",
+      "test": "Check component totals and whether the electronics line already includes the wire. Obtain model-specific bills before transferring to current products."
+    },
+    {
+      "id": "assumption:stop-wire",
+      "title": "Two reference designs provide the stipulated service and compete for the given steel and copper budgets",
+      "status": "scenario",
+      "test": "Check actual output specifications, qualified designs, internal wire purchases and supplier contracts. Test independent and shared budgets."
+    },
+    {
+      "id": "model:stop-blend-plan",
+      "title": "Integer feasibility of a two-design order under common material budgets",
+      "status": "scenario",
+      "test": "Compare interval bounds to exhaustive small cases and perturb budgets or include the wiring line in copper."
+    },
+    {
+      "id": "claim:stop-mix",
+      "title": "The best illustrative order falls from 998,700 to 888,911 if the same copper cap covers all embedded wire",
+      "status": "conditional",
+      "test": "Require a feasible witness and rule out the next unit. Recheck with supplier invoices and actual wire composition."
+    },
+    {
+      "id": "assumption:stop-matching",
+      "title": "The hypothetical window and rooftop orders draw from the same two compatible compressor pools",
+      "status": "scenario",
+      "test": "Verify manufacturer approvals and one-for-one substitutions. Reject the example as a physical allocation unless the models share compatible parts."
+    },
+    {
+      "id": "model:stop-compressors",
+      "title": "Two compressor variants consume common available quantities at most once",
+      "status": "scenario",
+      "test": "Confirm the subset constraints, especially when one pool is removed or orders double. Recheck using actual compatible counts."
+    },
+    {
+      "id": "evidence:stop-chemistry",
+      "title": "Reference reactions, atomic weights and primary metal input accounting",
+      "status": "observed",
+      "test": "Check atom counts, mass resolution, source route and the role of recycled supply. Compare theoretical net feeds with observed process yields."
+    },
+    {
+      "id": "assumption:stop-alumina",
+      "title": "All required aluminium is primary through the specified oxide route with complete recovery",
+      "status": "scenario",
+      "test": "Measure feedstock purity, scrap share and recovery before applying the theoretical requirement to plant purchases."
+    },
+    {
+      "id": "claim:stop-oxide",
+      "title": "A million A designs would require at least about 6,235 tonnes of pure alumina on the ideal primary route",
+      "status": "conditional",
+      "test": "Recompute with the measured primary share and actual yield. Report theoretical mass and external purchases separately."
+    },
+    {
+      "id": "evidence:stop-refrigerant",
+      "title": "NIST formulas, EPA composition and 2025 neat, blended, reclaimed and stocked quantities",
+      "status": "observed",
+      "test": "Recheck balances and destination eligibility by grade. Separate blend exporter, chemical manufacturer and location of usable stock."
+    },
+    {
+      "id": "claim:stop-contained",
+      "title": "The Chinese exporter share is much larger for all contained R32 than for the standalone line",
+      "status": "conditional",
+      "test": "Verify nominal blend fractions and residual assignments. Check whether counted stocks are available in the required package."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-bill",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/blue.pdf",
+        "research/trade-stop/files.json#/documents/reference.pdf",
+        "research/trade-stop/molecules.py",
+        "research/trade-stop/molecules.json"
+      ],
+      "locator": "research/trade-stop/materials.md#the-bills-and-their-boundaries",
+      "reason": "Use one source for the design lines. The second combines metals and cannot allocate them to separate purchasing limits."
+    },
+    {
+      "source": "model:stop-blend-plan",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-bill",
+        "field:research/trade-stop/molecules.json#/mix/limit_g/copper",
+        "field:research/trade-stop/molecules.json#/mix/limit_g/steel",
+        "field:research/trade-stop/molecules.json#/mix/new_order"
+      ],
+      "locator": "research/trade-stop/materials.md#feasibility-of-the-additional-order",
+      "reason": "Each count consumes its own recipe in grams. Electronics wire is charged to common copper only in the indicated alternatives."
+    },
+    {
+      "source": "model:stop-blend-plan",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-wire"
+      ],
+      "locator": "research/trade-stop/materials.md#feasibility-of-the-additional-order",
+      "reason": "The budgets and equivalence are illustrative. Accounting for embedded material changes feasibility."
+    },
+    {
+      "source": "research/trade-stop/materials.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-mix"
+      ],
+      "locator": "research/trade-stop/materials.md#feasibility-of-the-additional-order",
+      "reason": "The integer upper bounds and witness counts apply only to these two designs and this budget."
+    },
+    {
+      "source": "claim:stop-mix",
+      "relation": "uses",
+      "targets": [
+        "model:stop-blend-plan",
+        "field:research/trade-stop/molecules.json#/mix/joint/units",
+        "field:research/trade-stop/molecules.json#/mix/same_copper_budget/share_pct/100/units"
+      ],
+      "locator": "research/trade-stop/materials.md#feasibility-of-the-additional-order",
+      "reason": "The integer upper bounds and witness counts apply only to these two designs and this budget."
+    },
+    {
+      "source": "claim:stop-mix",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.single",
+        "lean:Studies.CoolingMix.best",
+        "lean:Studies.CoolingMix.attainable",
+        "lean:Studies.CoolingMix.extra_copper",
+        "lean:Studies.CoolingMix.extra_steel",
+        "lean:Studies.CoolingMix.common_budget",
+        "lean:Studies.CoolingMix.wire_witness"
+      ],
+      "locator": "research/trade-stop/materials.md#feasibility-of-the-additional-order",
+      "reason": "The two bills are positive per-appliance gram quantities. The total is bounded by the two input constraints and witnessed by a feasible mix."
+    },
+    {
+      "source": "claim:stop-mix",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.CoolingMix.Fits",
+        "lean:Studies.CoolingMix.copper",
+        "lean:Studies.CoolingMix.steel",
+        "lean:Studies.CoolingMix.wired"
+      ],
+      "locator": "research/trade-stop/materials.md#feasibility-of-the-additional-order",
+      "reason": "The two bills are positive per-appliance gram quantities. The total is bounded by the two input constraints and witnessed by a feasible mix."
+    },
+    {
+      "source": "model:stop-compressors",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-rulings"
+      ],
+      "locator": "research/trade-stop/materials.md#a-different-shared-pool",
+      "reason": "Two reviewed variant descriptions motivate the integer requirements."
+    },
+    {
+      "source": "model:stop-compressors",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-matching"
+      ],
+      "locator": "research/trade-stop/materials.md#a-different-shared-pool",
+      "reason": "Interchangeability across the products is a scenario."
+    },
+    {
+      "source": "research/trade-stop/materials.md",
+      "relation": "uses",
+      "targets": [
+        "model:stop-compressors"
+      ],
+      "locator": "research/trade-stop/materials.md#a-different-shared-pool",
+      "reason": "This thought experiment is separate from the reference bills and shares no weight inference with them."
+    },
+    {
+      "source": "model:stop-compressors",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Combinations.double",
+        "lean:ResearchLab.Combinations.necessary",
+        "lean:ResearchLab.Combinations.possible",
+        "lean:Studies.CoolingMix.required",
+        "lean:Studies.CoolingMix.stopped",
+        "lean:Studies.CoolingMix.doubled"
+      ],
+      "locator": "research/trade-stop/materials.md#a-different-shared-pool",
+      "reason": "Each candidate arrangement consumes specified whole compressor counts, with no credit for a compressor in more than one product."
+    },
+    {
+      "source": "model:stop-compressors",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Combinations.CanBuild"
+      ],
+      "locator": "research/trade-stop/materials.md#a-different-shared-pool",
+      "reason": "Each candidate arrangement consumes specified whole compressor counts, with no credit for a compressor in more than one product."
+    },
+    {
+      "source": "evidence:stop-chemistry",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/atoms.html",
+        "research/trade-stop/files.json#/documents/bayer.pdf",
+        "research/trade-stop/files.json#/documents/ghg.pdf",
+        "research/trade-stop/files.json#/documents/al-study.pdf"
+      ],
+      "locator": "research/trade-stop/materials.md#from-molecules-to-upstream-inputs",
+      "reason": "The ideal equations constrain mass. Industry-level information is a comparison only."
+    },
+    {
+      "source": "research/trade-stop/materials.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-oxide"
+      ],
+      "locator": "research/trade-stop/materials.md#from-molecules-to-upstream-inputs",
+      "reason": "Use the fixed atomic masses, the aluminium line in design A and the ideal oxide balance."
+    },
+    {
+      "source": "claim:stop-oxide",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-chemistry",
+        "evidence:stop-bill",
+        "field:research/trade-stop/molecules.json#/factories/A/1000000/aluminium_all_primary/alumina_t"
+      ],
+      "locator": "research/trade-stop/materials.md#from-molecules-to-upstream-inputs",
+      "reason": "Use the fixed atomic masses, the aluminium line in design A and the ideal oxide balance."
+    },
+    {
+      "source": "claim:stop-oxide",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-alumina"
+      ],
+      "locator": "research/trade-stop/materials.md#from-molecules-to-upstream-inputs",
+      "reason": "If the metal arrives as recycled material the oxide route may be bypassed."
+    },
+    {
+      "source": "claim:stop-oxide",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.MaterialBalance.add",
+        "lean:ResearchLab.MaterialBalance.cancel",
+        "lean:ResearchLab.MaterialBalance.run",
+        "lean:Studies.CoolingMix.calcination",
+        "lean:Studies.CoolingMix.electrolysis",
+        "lean:Studies.CoolingMix.combined",
+        "lean:Studies.CoolingMix.feed"
+      ],
+      "locator": "research/trade-stop/materials.md#from-molecules-to-upstream-inputs",
+      "reason": "Each element is conserved in the idealized reactions. The mass calculation uses the stated resolution and avoids double-counting an intermediate."
+    },
+    {
+      "source": "claim:stop-oxide",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.MaterialBalance.Balanced",
+        "lean:ResearchLab.MaterialBalance.Conversion",
+        "lean:ResearchLab.MaterialBalance.Stock",
+        "lean:ResearchLab.MaterialBalance.batch",
+        "lean:ResearchLab.MaterialBalance.combine",
+        "lean:Studies.CoolingMix.Element",
+        "lean:Studies.CoolingMix.calcine",
+        "lean:Studies.CoolingMix.hydrate",
+        "lean:Studies.CoolingMix.water",
+        "lean:Studies.CoolingMix.oxide",
+        "lean:Studies.CoolingMix.reduce",
+        "lean:Studies.CoolingMix.exhaust",
+        "lean:Studies.CoolingMix.net"
+      ],
+      "locator": "research/trade-stop/materials.md#from-molecules-to-upstream-inputs",
+      "reason": "Each element is conserved in the idealized reactions. The mass calculation uses the stated resolution and avoids double-counting an intermediate."
+    },
+    {
+      "source": "evidence:stop-refrigerant",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/composition.pdf",
+        "research/trade-stop/files.json#/documents/epa25.xlsx",
+        "research/trade-stop/files.json#/documents/f1234.html",
+        "research/trade-stop/files.json#/documents/f125.html",
+        "research/trade-stop/files.json#/documents/f32.html",
+        "research/trade-stop/files.json#/documents/hub.html",
+        "research/trade-stop/files.json#/documents/propane.html",
+        "research/trade-stop/files.json#/documents/reclaim.xlsx",
+        "research/trade-stop/refrigerants.py",
+        "research/trade-stop/refrigerants.json",
+        "research/leverage/cooling.md"
+      ],
+      "locator": "research/trade-stop/materials.md#what-the-blend-conceals",
+      "reason": "Mass fractions and mole fractions serve different purposes. The prior component calculation is replayed on these files."
+    },
+    {
+      "source": "research/trade-stop/materials.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-contained"
+      ],
+      "locator": "research/trade-stop/materials.md#what-the-blend-conceals",
+      "reason": "The chemical balance constrains contained material, without identifying its original synthesis location."
+    },
+    {
+      "source": "claim:stop-contained",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-refrigerant"
+      ],
+      "locator": "research/trade-stop/materials.md#what-the-blend-conceals",
+      "reason": "The chemical balance constrains contained material, without identifying its original synthesis location."
+    },
+    {
+      "source": "q:capacity.cooling",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-contained"
+      ],
+      "locator": "research/trade-stop/materials.md#what-the-blend-conceals",
+      "reason": "A service cohort could test whether the blend-aware count predicts delay."
+    }
+  ]
+}

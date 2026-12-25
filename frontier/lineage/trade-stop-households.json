@@ -1,0 +1,82 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-afford",
+      "title": "US residential energy survey responses, replicate weights and repair affordability",
+      "status": "observed",
+      "test": "Check household weights, imputation, overlapping reasons and uncertainty. Confirm consistent income and cooling definitions by year."
+    },
+    {
+      "id": "claim:stop-days",
+      "title": "The preliminary 2024 survey estimates 6.88 million households lost cooling after an unaffordable breakdown",
+      "status": "observed",
+      "test": "Recompute on final data and separate households naming only one cause, with and without imputed responses."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-afford",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/recs20.csv",
+        "research/trade-stop/files.json#/documents/recs20.html",
+        "research/trade-stop/files.json#/documents/recs20.pdf",
+        "research/trade-stop/files.json#/documents/recs20.xlsx",
+        "research/trade-stop/files.json#/documents/recs24.csv",
+        "research/trade-stop/files.json#/documents/recs24.html",
+        "research/trade-stop/files.json#/documents/recs24.pdf",
+        "research/trade-stop/files.json#/documents/recs24.xlsx",
+        "research/trade-stop/survey.py",
+        "research/trade-stop/survey.json",
+        "research/trade-stop/service_rules.py",
+        "research/trade-stop/service-lock.json",
+        "research/trade-stop/service-protocol.md"
+      ],
+      "locator": "research/trade-stop/households.md#what-we-tested",
+      "reason": "Replicate every cell including the standard population. The duration question does not identify the reason for each day."
+    },
+    {
+      "source": "research/trade-stop/households.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-days"
+      ],
+      "locator": "research/trade-stop/households.md#what-we-tested",
+      "reason": "The lost-service estimate applies to households. No attribution to a trade interruption is supported."
+    },
+    {
+      "source": "claim:stop-days",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-afford",
+        "field:research/trade-stop/survey.json#/2024_preliminary/weighted/b_million/estimate",
+        "field:research/trade-stop/survey.json#/2024_preliminary/weighted/b_million/se",
+        "field:research/trade-stop/survey.json#/2024_preliminary/weighted/duration/estimate"
+      ],
+      "locator": "research/trade-stop/households.md#what-we-tested",
+      "reason": "The lost-service estimate applies to households. No attribution to a trade interruption is supported."
+    },
+    {
+      "source": "research/trade-stop/households.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/2023units.pdf",
+        "research/trade-stop/files.json#/documents/doerac.pdf",
+        "research/trade-stop/files.json#/documents/house1.xlsx",
+        "research/trade-stop/files.json#/documents/house5.xlsx",
+        "research/trade-stop/files.json#/documents/house6.xlsx"
+      ],
+      "locator": "research/trade-stop/households.md#how-much-equipment-is-already-installed",
+      "reason": "Official household tabulations, engineering lifetime and certified shipments describe different product scopes. They bound the comparison without linking individual failures."
+    },
+    {
+      "source": "q:capacity.cooling",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-days"
+      ],
+      "locator": "research/trade-stop/households.md#how-much-equipment-is-already-installed",
+      "reason": "The next study still requires job records, eligibility and cylinders. Aggregate days without cooling are insufficient."
+    }
+  ]
+}

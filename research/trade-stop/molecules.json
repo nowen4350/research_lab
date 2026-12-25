@@ -1,0 +1,335 @@
+{
+  "blends": {
+    "R410A": {
+      "fluorine_g_per_kg": 760.9103,
+      "grams_per_kg": {
+        "R125": 500,
+        "R32": 500
+      },
+      "mol_pct": {
+        "R125": 30.23837,
+        "R32": 69.76163
+      }
+    },
+    "R454B": {
+      "fluorine_g_per_kg": 710.4614,
+      "grams_per_kg": {
+        "R1234yf": 311,
+        "R32": 689
+      },
+      "mol_pct": {
+        "R1234yf": 17.07501,
+        "R32": 82.92499
+      }
+    }
+  },
+  "equations": {
+    "calcination": {
+      "atoms": {
+        "Al": 2,
+        "H": 6,
+        "O": 6
+      },
+      "left": {
+        "Al(OH)3": 2
+      },
+      "mg_per_as_written": 156006,
+      "right": {
+        "Al2O3": 1,
+        "H2O": 3
+      }
+    },
+    "electrolysis": {
+      "atoms": {
+        "Al": 4,
+        "C": 3,
+        "O": 6
+      },
+      "left": {
+        "Al2O3": 2,
+        "C": 3
+      },
+      "mg_per_as_written": 239955,
+      "right": {
+        "Al": 4,
+        "CO2": 3
+      }
+    }
+  },
+  "factories": {
+    "A": {
+      "1000000": {
+        "aluminium_all_primary": {
+          "alumina_t": 6235.1067,
+          "carbon_t": 1101.7428,
+          "hydroxide_t": 9540.06,
+          "primary_al_t": 3300.0,
+          "reaction_co2_t": 4036.8496,
+          "smelter_MWh_at_2015_intensity": 48935.7,
+          "water_t": 3304.9533
+        },
+        "aluminium_half_primary_90pct_retention": {
+          "alumina_t": 3463.9482,
+          "carbon_t": 612.0793,
+          "hydroxide_t": 5300.0334,
+          "primary_al_t": 1833.3333,
+          "reaction_co2_t": 2242.6942,
+          "smelter_MWh_at_2015_intensity": 27186.5,
+          "water_t": 1836.0852
+        },
+        "appliances": 1000000,
+        "bill_minus_reported_g": 260,
+        "bill_t": {
+          "PA6": 850.0,
+          "PP": 7040.0,
+          "aluminium": 3300.0,
+          "compressor": 6700.0,
+          "copper": 6070.0,
+          "electronics": 1340.0,
+          "rubber": 4680.0,
+          "steel": 12480.0
+        },
+        "factory_inputs": {
+          "Wh": 35700000000,
+          "diesel_kJ": 45300000000,
+          "water_ml": 4600000000
+        },
+        "initial_t": {
+          "R125": 550.0,
+          "R32": 550.0
+        }
+      },
+      "2000000": {
+        "aluminium_all_primary": {
+          "alumina_t": 12470.2135,
+          "carbon_t": 2203.4857,
+          "hydroxide_t": 19080.1201,
+          "primary_al_t": 6600.0,
+          "reaction_co2_t": 8073.6991,
+          "smelter_MWh_at_2015_intensity": 97871.4,
+          "water_t": 6609.9066
+        },
+        "aluminium_half_primary_90pct_retention": {
+          "alumina_t": 6927.8964,
+          "carbon_t": 1224.1587,
+          "hydroxide_t": 10600.0667,
+          "primary_al_t": 3666.6667,
+          "reaction_co2_t": 4485.3884,
+          "smelter_MWh_at_2015_intensity": 54373.0,
+          "water_t": 3672.1703
+        },
+        "appliances": 2000000,
+        "bill_minus_reported_g": 260,
+        "bill_t": {
+          "PA6": 1700.0,
+          "PP": 14080.0,
+          "aluminium": 6600.0,
+          "compressor": 13400.0,
+          "copper": 12140.0,
+          "electronics": 2680.0,
+          "rubber": 9360.0,
+          "steel": 24960.0
+        },
+        "factory_inputs": {
+          "Wh": 71400000000,
+          "diesel_kJ": 90600000000,
+          "water_ml": 9200000000
+        },
+        "initial_t": {
+          "R125": 1100.0,
+          "R32": 1100.0
+        }
+      }
+    },
+    "B": {
+      "1000000": {
+        "aluminium_all_primary": {
+          "alumina_t": 6310.6838,
+          "carbon_t": 1115.0973,
+          "hydroxide_t": 9655.6971,
+          "primary_al_t": 3340.0,
+          "reaction_co2_t": 4085.7811,
+          "smelter_MWh_at_2015_intensity": 49528.86,
+          "water_t": 3345.0133
+        },
+        "aluminium_half_primary_90pct_retention": {
+          "alumina_t": 3505.9354,
+          "carbon_t": 619.4985,
+          "hydroxide_t": 5364.2762,
+          "primary_al_t": 1855.5556,
+          "reaction_co2_t": 2269.8784,
+          "smelter_MWh_at_2015_intensity": 27516.0333,
+          "water_t": 1858.3407
+        },
+        "appliances": 1000000,
+        "bill_minus_reported_g": -60,
+        "bill_t": {
+          "PA6": 940.0,
+          "PP": 7750.0,
+          "aluminium": 3340.0,
+          "compressor": 13800.0,
+          "copper": 6790.0,
+          "electronics": 1480.0,
+          "rubber": 5110.0,
+          "steel": 7230.0
+        },
+        "factory_inputs": {
+          "Wh": 40100000000,
+          "diesel_kJ": 51000000000,
+          "water_ml": 5200000000
+        },
+        "initial_t": {
+          "R290": 550.0
+        }
+      },
+      "2000000": {
+        "aluminium_all_primary": {
+          "alumina_t": 12621.3676,
+          "carbon_t": 2230.1946,
+          "hydroxide_t": 19311.3943,
+          "primary_al_t": 6680.0,
+          "reaction_co2_t": 8171.5622,
+          "smelter_MWh_at_2015_intensity": 99057.72,
+          "water_t": 6690.0267
+        },
+        "aluminium_half_primary_90pct_retention": {
+          "alumina_t": 7011.8709,
+          "carbon_t": 1238.997,
+          "hydroxide_t": 10728.5524,
+          "primary_al_t": 3711.1111,
+          "reaction_co2_t": 4539.7568,
+          "smelter_MWh_at_2015_intensity": 55032.0667,
+          "water_t": 3716.6815
+        },
+        "appliances": 2000000,
+        "bill_minus_reported_g": -60,
+        "bill_t": {
+          "PA6": 1880.0,
+          "PP": 15500.0,
+          "aluminium": 6680.0,
+          "compressor": 27600.0,
+          "copper": 13580.0,
+          "electronics": 2960.0,
+          "rubber": 10220.0,
+          "steel": 14460.0
+        },
+        "factory_inputs": {
+          "Wh": 80200000000,
+          "diesel_kJ": 102000000000,
+          "water_ml": 10400000000
+        },
+        "initial_t": {
+          "R290": 1100.0
+        }
+      }
+    }
+  },
+  "formulas": {
+    "R1234yf": {
+      "atoms": {
+        "C": 3,
+        "F": 4,
+        "H": 2
+      },
+      "formula": "C3H2F4",
+      "mg_per_mol": 114041
+    },
+    "R125": {
+      "atoms": {
+        "C": 2,
+        "F": 5,
+        "H": 1
+      },
+      "formula": "C2HF5",
+      "mg_per_mol": 120020
+    },
+    "R290": {
+      "atoms": {
+        "C": 3,
+        "H": 8
+      },
+      "formula": "C3H8",
+      "mg_per_mol": 44097
+    },
+    "R32": {
+      "atoms": {
+        "C": 1,
+        "F": 2,
+        "H": 2
+      },
+      "formula": "CH2F2",
+      "mg_per_mol": 52023
+    }
+  },
+  "mix": {
+    "a_univariate": {
+      "copper": [
+        541667,
+        1000000
+      ],
+      "steel": [
+        0,
+        527619
+      ]
+    },
+    "change_both_limits_basis_points": {
+      "-20": 996702,
+      "-500": 948765,
+      "0": 998700,
+      "20": 1000697,
+      "500": 1048635
+    },
+    "joint": {
+      "a_interval": [
+        529407,
+        529409
+      ],
+      "units": 998700
+    },
+    "limit_g": {
+      "copper": 6400000000,
+      "steel": 10000000000
+    },
+    "new_order": 1000000,
+    "one_input_relief_g": {
+      "copper": 10114320,
+      "steel": 73751750
+    },
+    "same_copper_budget": {
+      "share_pct": {
+        "0": {
+          "a_interval": [
+            529407,
+            529409
+          ],
+          "units": 998700
+        },
+        "10": {
+          "a_interval": [
+            546513,
+            546517
+          ],
+          "units": 986277
+        },
+        "100": {
+          "a_interval": [
+            680598,
+            680604
+          ],
+          "units": 888911
+        },
+        "50": {
+          "a_interval": [
+            610219,
+            610225
+          ],
+          "units": 940016
+        }
+      },
+      "wiring_g": [
+        940,
+        1030
+      ]
+    }
+  }
+}

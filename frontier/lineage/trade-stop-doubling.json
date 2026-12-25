@@ -1,0 +1,204 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-emergency",
+      "title": "Census full and emergency plant rates, uncertainty, coverage and questionnaire assumptions",
+      "status": "observed",
+      "test": "Recompare each released quarter, suppression and response flags. Check the denominator for Table 3b and annual operation with assured inputs."
+    },
+    {
+      "id": "evidence:stop-nbs",
+      "title": "Official Chinese and English releases on sustainable industrial utilization",
+      "status": "observed",
+      "test": "Re-read notes 1–3, output definition and the Q3 column in both languages. Compare with any revised release."
+    },
+    {
+      "id": "claim:stop-survey",
+      "title": "Only 17 of 90 US detail lines pass the point test for doubling even under emergency survey assumptions",
+      "status": "conditional",
+      "test": "Check coverage, plus or minus two standard errors, product mix and sustained completed units on the same line."
+    },
+    {
+      "id": "assumption:stop-extra-order",
+      "title": "Double one class of domestic final orders at a time while preserving every surviving external commitment",
+      "status": "scenario",
+      "test": "Check whether the order is final or intermediate and if foreign commitments can be released, diverted or expanded."
+    },
+    {
+      "id": "model:stop-expansion",
+      "title": "Monotone requirements with surviving imports deducted and surplus disposable",
+      "status": "scenario",
+      "test": "Require agreement of residual correction and directed integer iterations. Report units instead of multiplying a zero base."
+    },
+    {
+      "id": "claim:stop-machinery",
+      "title": "A second US machinery order after the stop requires over 1.8 times baseline activity in that class",
+      "status": "conditional",
+      "test": "Test a matched order including its parts, qualified alternatives and inventory. Reconcile the absent Chinese T row before comparing total expansions."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-emergency",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/qform2.pdf",
+        "research/trade-stop/files.json#/documents/qnotice.html",
+        "research/trade-stop/files.json#/documents/qpc2025-1.xlsx",
+        "research/trade-stop/files.json#/documents/qpc2025-2.xlsx",
+        "research/trade-stop/files.json#/documents/qpc2025-3.xlsx",
+        "research/trade-stop/files.json#/documents/qpc2025-4.xlsx",
+        "research/trade-stop/files.json#/documents/qpc2026-1.xlsx",
+        "research/trade-stop/files.json#/documents/qpc2026-2.xlsx",
+        "research/trade-stop/files.json#/documents/qpc2026-3.xlsx",
+        "research/trade-stop/plant.py",
+        "research/trade-stop/plant.json",
+        "field:research/trade-stop/plant.json#/us/2026Q3/emergency/point_fits",
+        "field:research/trade-stop/plant.json#/us/2026Q3/emergency/selected/3334/tenths",
+        "field:research/trade-stop/plant.json#/us/2026Q3/emergency/low_coverage"
+      ],
+      "locator": "research/trade-stop/doubling.md#can-existing-factories-do-it",
+      "reason": "The ceiling is relative to a respondent's value of production at sustained emergency operations, with inputs and utilities available to suppliers."
+    },
+    {
+      "source": "evidence:stop-nbs",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/published-rates.json",
+        "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965611.html",
+        "https://www.stats.gov.cn/english/PressRelease/202610/t20261020_1965659.html"
+      ],
+      "locator": "research/trade-stop/doubling.md#can-existing-factories-do-it",
+      "reason": "These are manual readings. No emergency equivalent is imputed."
+    },
+    {
+      "source": "research/trade-stop/doubling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-survey"
+      ],
+      "locator": "research/trade-stop/doubling.md#can-existing-factories-do-it",
+      "reason": "At a positive comparable base, doubling output requires available capacity of at least twice utilization."
+    },
+    {
+      "source": "claim:stop-survey",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-emergency"
+      ],
+      "locator": "research/trade-stop/doubling.md#can-existing-factories-do-it",
+      "reason": "At a positive comparable base, doubling output requires available capacity of at least twice utilization."
+    },
+    {
+      "source": "claim:stop-survey",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.OrderLimits.hvac",
+        "lean:ResearchLab.OrderFloor.twice"
+      ],
+      "locator": "research/trade-stop/doubling.md#can-existing-factories-do-it",
+      "reason": "Assume comparable capacity. US ventilation and cooling equipment utilization is stored as tenths of a percentage point."
+    },
+    {
+      "source": "claim:stop-survey",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.OrderLimits.utilization"
+      ],
+      "locator": "research/trade-stop/doubling.md#can-existing-factories-do-it",
+      "reason": "Assume comparable capacity. US ventilation and cooling equipment utilization is stored as tenths of a percentage point."
+    },
+    {
+      "source": "research/trade-stop/doubling.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-nbs"
+      ],
+      "locator": "research/trade-stop/doubling.md#can-existing-factories-do-it",
+      "reason": "The Chinese national series is a separate description of normal sustainable capacity."
+    },
+    {
+      "source": "model:stop-expansion",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-accounts",
+        "research/trade-stop/mobilize.py",
+        "research/trade-stop/market_allocation.py",
+        "research/trade-stop/certificates.py",
+        "research/trade-stop/market.json",
+        "research/trade-stop/examples_market.py"
+      ],
+      "locator": "research/trade-stop/doubling.md#what-would-every-supplier-have-to-deliver",
+      "reason": "The 20 finite computations use the same annual tables. A positive requirement on a zero row is a classification warning."
+    },
+    {
+      "source": "model:stop-expansion",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-recipe",
+        "assumption:stop-extra-order"
+      ],
+      "locator": "research/trade-stop/doubling.md#what-would-every-supplier-have-to-deliver",
+      "reason": "Normal trade and the direct stop use different net final orders but identical coefficients."
+    },
+    {
+      "source": "research/trade-stop/doubling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-machinery"
+      ],
+      "locator": "research/trade-stop/doubling.md#what-would-every-supplier-have-to-deliver",
+      "reason": "The scale is one trillion, with a separate absolute unit for a zero base. This calculation is independent of the survey rates."
+    },
+    {
+      "source": "claim:stop-machinery",
+      "relation": "uses",
+      "targets": [
+        "model:stop-expansion",
+        "assumption:stop-deliveries",
+        "field:research/trade-stop/market.json#/order_bounds/cases/US_direct_C28/ratios/C28/0",
+        "field:research/trade-stop/market.json#/order_bounds/cases/CN_direct_C28/new_thousand_units/T/0"
+      ],
+      "locator": "research/trade-stop/doubling.md#what-would-every-supplier-have-to-deliver",
+      "reason": "The scale is one trillion, with a separate absolute unit for a zero base. This calculation is independent of the survey rates."
+    },
+    {
+      "source": "model:stop-expansion",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.OrderFloor.absent",
+        "lean:ResearchLab.OrderFloor.correct",
+        "lean:ResearchLab.OrderFloor.grid_bound",
+        "lean:ResearchLab.OrderFloor.lower",
+        "lean:ResearchLab.OrderFloor.ordered",
+        "lean:ResearchLab.OrderFloor.rounded",
+        "lean:Studies.OrderLimits.expansion",
+        "lean:Studies.OrderLimits.no_multiplier"
+      ],
+      "locator": "research/trade-stop/doubling.md#how-we-check-the-lower-limits",
+      "reason": "Nonnegative coefficients, downward rounding from zero and a checked upper plan bracket the requirements. The zero-base result needs a positive iterate."
+    },
+    {
+      "source": "model:stop-expansion",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.OrderFloor.Adequate",
+        "lean:ResearchLab.OrderFloor.needed",
+        "lean:ResearchLab.OrderFloor.stage",
+        "lean:Studies.OrderLimits.machinery",
+        "lean:Studies.OrderLimits.households"
+      ],
+      "locator": "research/trade-stop/doubling.md#how-we-check-the-lower-limits",
+      "reason": "Nonnegative coefficients, downward rounding from zero and a checked upper plan bracket the requirements. The zero-base result needs a positive iterate."
+    },
+    {
+      "source": "research/trade-stop/doubling.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/economy.md"
+      ],
+      "locator": "research/trade-stop/doubling.md#how-we-check-the-lower-limits",
+      "reason": "This companion describes the same accounting network and a different question about rationing."
+    }
+  ]
+}

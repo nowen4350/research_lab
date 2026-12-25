@@ -1,0 +1,192 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-outlooks",
+      "title": "EIA monthly oil outlook vintages, security table and historical cutoff",
+      "status": "observed",
+      "test": "Compare February and December world totals to revisions. Rebuild daily rates using the actual length of each month."
+    },
+    {
+      "id": "assumption:stop-oil-base",
+      "title": "Expected supply and use add the February vintage's year-on-year changes to revised prior levels",
+      "status": "empirical",
+      "test": "Repeat against 2025 levels and against the three-month prewar baseline. Check seasonality, the Gulf baseline and the producer forecast scope."
+    },
+    {
+      "id": "model:stop-oil",
+      "title": "Balance the seven-producer Gulf shortfall against added supply, reduced use, forgone additions and draws",
+      "status": "scenario",
+      "test": "Require accounting closure for each month. Match outside producers to prior forecasts separately. Keep rerouting outside the production account."
+    },
+    {
+      "id": "claim:stop-oil-gap",
+      "title": "About 1.4 of 9.3 million barrels per day in lost Gulf output is offset by the rest of the world on the prewar path",
+      "status": "conditional",
+      "test": "Repeat after revisions and compare named matched producers against the unexplained portion. Check group boundaries."
+    },
+    {
+      "id": "evidence:stop-stock",
+      "title": "Named stocks, IEA estimates, JODI national balances and alternative use vintages",
+      "status": "observed",
+      "test": "Compare crude and product scope, onshore and floating coverage and China imputations. Replace secondary summaries with primary data if available."
+    },
+    {
+      "id": "claim:stop-majority",
+      "title": "Lower use crosses half of the world oil gap when the implied draw replaces the outside count",
+      "status": "conditional",
+      "test": "Check the September miss, alternative definitions of observed stocks, revisions and the last unsettled month. Keep the expected path fixed in this substitution."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-outlooks",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/iran-inputs.json#/files/0",
+        "research/trade-stop/iran-inputs.json#/files/1",
+        "research/trade-stop/iran-inputs.json#/files/2",
+        "research/trade-stop/iran-inputs.json#/files/3",
+        "research/trade-stop/iran-inputs.json#/files/4",
+        "research/trade-stop/iran-inputs.json#/files/5",
+        "research/trade-stop/iran-inputs.json#/files/6",
+        "research/trade-stop/iran-inputs.json#/files/7",
+        "research/trade-stop/iran-inputs.json#/files/8",
+        "research/trade-stop/iran-inputs.json#/files/9",
+        "research/trade-stop/iran-inputs.json#/files/10",
+        "research/trade-stop/iran-inputs.json#/files/11",
+        "research/trade-stop/files.json#/documents/decstock.html",
+        "research/trade-stop/iran.py",
+        "research/trade-stop/iran.json"
+      ],
+      "locator": "research/trade-stop/iran.md#the-bridge",
+      "reason": "March through November is the completed observation window under the December vintage. Forecasts in earlier vintages are different observations."
+    },
+    {
+      "source": "assumption:stop-oil-base",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:stop-outlooks"
+      ],
+      "locator": "research/trade-stop/iran.md#the-bridge",
+      "reason": "The February outlook supplies expected changes and the December vintage supplies revised historical levels. They do not identify a world without the disruption."
+    },
+    {
+      "source": "model:stop-oil",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-outlooks"
+      ],
+      "locator": "research/trade-stop/iran.md#the-bridge",
+      "reason": "Keep supply, use and planned versus actual inventory changes on the same basis before converting from daily rates."
+    },
+    {
+      "source": "model:stop-oil",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-oil-base"
+      ],
+      "locator": "research/trade-stop/iran.md#the-bridge",
+      "reason": "Dependence on this expected path is measured by alternative comparisons. The balance itself is an identity."
+    },
+    {
+      "source": "research/trade-stop/iran.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-oil-gap"
+      ],
+      "locator": "research/trade-stop/iran.md#the-bridge",
+      "reason": "The implied outside offset includes a remainder that cannot be assigned to named producers."
+    },
+    {
+      "source": "claim:stop-oil-gap",
+      "relation": "uses",
+      "targets": [
+        "model:stop-oil",
+        "field:research/trade-stop/iran.json#/nine_months_mb/gulf_loss",
+        "field:research/trade-stop/iran.json#/nine_months_mb/elsewhere",
+        "field:research/trade-stop/iran.json#/nine_months_mb/supply_gap",
+        "field:research/trade-stop/iran.json#/nine_months_mb/lower_use"
+      ],
+      "locator": "research/trade-stop/iran.md#the-bridge",
+      "reason": "The implied outside offset includes a remainder that cannot be assigned to named producers."
+    },
+    {
+      "source": "evidence:stop-stock",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/iran-inputs.json#/files/12",
+        "research/trade-stop/iran-inputs.json#/files/13",
+        "research/trade-stop/iran-inputs.json#/files/14",
+        "research/trade-stop/iran-inputs.json#/files/15",
+        "research/trade-stop/iran-inputs.json#/files/16",
+        "research/trade-stop/iran-inputs.json#/files/17",
+        "research/trade-stop/iran-inputs.json#/files/18",
+        "research/trade-stop/iran-inputs.json#/files/19",
+        "research/trade-stop/iran-inputs.json#/files/20",
+        "research/trade-stop/iran-inputs.json#/files/21",
+        "research/trade-stop/iran-inputs.json#/files/22"
+      ],
+      "locator": "research/trade-stop/iran.md#where-did-the-stock-barrels-come-from",
+      "reason": "JODI inputs also serve the national allocation study. The IEA and EIA estimates share information and are not independent draws."
+    },
+    {
+      "source": "research/trade-stop/iran.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-majority"
+      ],
+      "locator": "research/trade-stop/iran.md#does-an-outside-count-agree",
+      "reason": "The difference between 461.617 and 500 million barrels spans the 495.839 million barrel cutoff."
+    },
+    {
+      "source": "claim:stop-majority",
+      "relation": "uses",
+      "targets": [
+        "model:stop-oil",
+        "evidence:stop-stock",
+        "field:research/trade-stop/iran.json#/nine_months_mb/actual_draw",
+        "field:research/trade-stop/iran.json#/nine_months_mb/planned_build",
+        "field:research/trade-stop/iran.json#/observed_stock_check_mb/2026-11/iea_observed_draw",
+        "field:research/trade-stop/iran.json#/draw_sensitivity/half_use_cutoff_mb"
+      ],
+      "locator": "research/trade-stop/iran.md#does-an-outside-count-agree",
+      "reason": "The difference between 461.617 and 500 million barrels spans the 495.839 million barrel cutoff."
+    },
+    {
+      "source": "claim:stop-majority",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Adjustment.accounting",
+        "lean:ResearchLab.Adjustment.majority",
+        "lean:ResearchLab.Adjustment.robust",
+        "lean:ResearchLab.Adjustment.substitution",
+        "lean:ResearchLab.Adjustment.unidentified",
+        "lean:Studies.EnergyChanges.closed",
+        "lean:Studies.EnergyChanges.majority_limit",
+        "lean:Studies.EnergyChanges.count_matters",
+        "lean:Studies.EnergyChanges.not_robust"
+      ],
+      "locator": "research/trade-stop/iran.md#does-an-outside-count-agree",
+      "reason": "Integer inputs are thousand barrels. The identity establishes an exact crossover and a failure of robustness under substitution of stock measures."
+    },
+    {
+      "source": "claim:stop-majority",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.EnergyChanges.useGap"
+      ],
+      "locator": "research/trade-stop/iran.md#does-an-outside-count-agree",
+      "reason": "Integer inputs are thousand barrels. The identity establishes an exact crossover and a failure of robustness under substitution of stock measures."
+    },
+    {
+      "source": "research/trade-stop/iran.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/iran-inputs.json",
+        "research/trade-stop/test_iran.py"
+      ],
+      "locator": "research/trade-stop/iran.md#replay",
+      "reason": "The full oil reproduction checks every named input and retains the failed provisional tolerance."
+    }
+  ]
+}

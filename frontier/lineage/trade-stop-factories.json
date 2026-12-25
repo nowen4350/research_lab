@@ -1,0 +1,215 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-export",
+      "title": "Bilateral exporter and importer records with missing Thai item counts",
+      "status": "observed",
+      "test": "Require matched nonestimated units, dates and product direction. Retain the coverage failure on the exporter side."
+    },
+    {
+      "id": "evidence:stop-oie",
+      "title": "Thai factory output, sales by market and inventory by air-conditioning product",
+      "status": "observed",
+      "test": "Reconcile both yearly and monthly flows. Retain the unassigned quantity and report dates, coverage and revisions."
+    },
+    {
+      "id": "claim:stop-thai",
+      "title": "US receipts rose as reported Thai window export sales to all markets fell in January–October 2026",
+      "status": "observed",
+      "test": "Recheck classification, other destinations, inventory and production for the same suppliers. Retain the incomplete exporter comparison."
+    },
+    {
+      "id": "assumption:stop-shipping",
+      "title": "Every candidate window export sale can serve at most one eligible US item after one or two months",
+      "status": "scenario",
+      "test": "Verify shipment identity, destinations, plant universe and timing. Run a matched sample against wrong-year and wrong-product controls."
+    },
+    {
+      "id": "model:stop-eligibility",
+      "title": "Bound simultaneous matches between months of sales and US arrivals",
+      "status": "scenario",
+      "test": "Check a feasible allocation and a cover of all admissible pairs, including opening months. Compare wrong-year coverage."
+    },
+    {
+      "id": "claim:stop-clock",
+      "title": "A two-month eligibility window can reconcile the series but also fits four of six wrong-year controls",
+      "status": "conditional",
+      "test": "Match individual sales and receipts before inferring origin. Repeat with lower supplier shares and measured transit times."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-export",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/partner-392-M-2024.json",
+        "research/trade-stop/files.json#/documents/partner-392-M-2025.json",
+        "research/trade-stop/files.json#/documents/partner-392-X-2024.json",
+        "research/trade-stop/files.json#/documents/partner-392-X-2025.json",
+        "research/trade-stop/files.json#/documents/partner-410-M-2024.json",
+        "research/trade-stop/files.json#/documents/partner-410-M-2025.json",
+        "research/trade-stop/files.json#/documents/partner-410-X-2024.json",
+        "research/trade-stop/files.json#/documents/partner-410-X-2025.json",
+        "research/trade-stop/files.json#/documents/partner-458-M-2024.json",
+        "research/trade-stop/files.json#/documents/partner-458-M-2025.json",
+        "research/trade-stop/files.json#/documents/partner-458-X-2024.json",
+        "research/trade-stop/files.json#/documents/partner-458-X-2025.json",
+        "research/trade-stop/files.json#/documents/partner-484-M-2024.json",
+        "research/trade-stop/files.json#/documents/partner-484-M-2025.json",
+        "research/trade-stop/files.json#/documents/partner-484-X-2024.json",
+        "research/trade-stop/files.json#/documents/partner-484-X-2025.json",
+        "research/trade-stop/files.json#/documents/partner-704-M-2024.json",
+        "research/trade-stop/files.json#/documents/partner-704-M-2025.json",
+        "research/trade-stop/files.json#/documents/partner-704-X-2024.json",
+        "research/trade-stop/files.json#/documents/partner-704-X-2025.json",
+        "research/trade-stop/files.json#/documents/partner-764-M-2024.json",
+        "research/trade-stop/files.json#/documents/partner-764-M-2025.json",
+        "research/trade-stop/files.json#/documents/partner-764-X-2024.json",
+        "research/trade-stop/files.json#/documents/partner-764-X-2025.json",
+        "research/trade-stop/commerce.py",
+        "research/trade-stop/commerce.json",
+        "research/trade-stop/export-lock.json",
+        "research/trade-stop/export-protocol.md",
+        "research/trade-stop/export_test.py",
+        "evidence:stop-months"
+      ],
+      "locator": "research/trade-stop/factories.md#three-views-of-the-same-question",
+      "reason": "Partner pages cannot supply the missing Thai quantity. The two decisions remain open."
+    },
+    {
+      "source": "evidence:stop-oie",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/oie-010-2023-2026-10.json",
+        "research/trade-stop/files.json#/documents/oie-020-2023-2026-10.json",
+        "research/trade-stop/files.json#/documents/oie-030-2023-2026-10.json",
+        "research/trade-stop/files.json#/documents/oie-040-2023-2026-10.json",
+        "research/trade-stop/files.json#/documents/oiedata.html",
+        "research/trade-stop/files.json#/documents/thai-annual.pdf",
+        "research/trade-stop/files.json#/documents/thai-ministry.pdf",
+        "research/trade-stop/factories.py",
+        "research/trade-stop/factories.json",
+        "research/trade-stop/factory_rules.py",
+        "research/trade-stop/factory-protocol.md",
+        "research/trade-stop/factory-lock.json"
+      ],
+      "locator": "research/trade-stop/factories.md#three-views-of-the-same-question",
+      "reason": "The early outlook informed the comparison. The sector survey then measures window and split units independently."
+    },
+    {
+      "source": "research/trade-stop/factories.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-thai"
+      ],
+      "locator": "research/trade-stop/factories.md#three-views-of-the-same-question",
+      "reason": "Direction alone does not establish new production or transshipment."
+    },
+    {
+      "source": "claim:stop-thai",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-export",
+        "evidence:stop-oie",
+        "evidence:stop-lines"
+      ],
+      "locator": "research/trade-stop/factories.md#three-views-of-the-same-question",
+      "reason": "Direction alone does not establish new production or transshipment."
+    },
+    {
+      "source": "model:stop-eligibility",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-oie",
+        "evidence:stop-lines",
+        "research/trade-stop/shipment_matching.py",
+        "research/trade-stop/tariff.py",
+        "research/trade-stop/tariff.json"
+      ],
+      "locator": "research/trade-stop/factories.md#could-earlier-sales-explain-later-arrivals",
+      "reason": "Monthly eligibility, supply and US receipts limit the number of distinct matches."
+    },
+    {
+      "source": "model:stop-eligibility",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-shipping"
+      ],
+      "locator": "research/trade-stop/factories.md#could-earlier-sales-explain-later-arrivals",
+      "reason": "The flow test only checks if the proposed dates are possible."
+    },
+    {
+      "source": "research/trade-stop/factories.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-clock"
+      ],
+      "locator": "research/trade-stop/factories.md#could-earlier-sales-explain-later-arrivals",
+      "reason": "A matching witness alone has little identifying power if unrelated years also match."
+    },
+    {
+      "source": "claim:stop-clock",
+      "relation": "uses",
+      "targets": [
+        "model:stop-eligibility"
+      ],
+      "locator": "research/trade-stop/factories.md#could-earlier-sales-explain-later-arrivals",
+      "reason": "A matching witness alone has little identifying power if unrelated years also match."
+    },
+    {
+      "source": "model:stop-eligibility",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.MatchCover.ceiling",
+        "lean:ResearchLab.MatchCover.optimal",
+        "lean:ResearchLab.TwoDates.boundary",
+        "lean:ResearchLab.TwoDates.monotone_quota",
+        "lean:ResearchLab.TwoDates.oldest_first",
+        "lean:ResearchLab.TwoDates.relax",
+        "lean:Studies.ThaiClock.ceiling_at_three_quarters",
+        "lean:Studies.ThaiClock.monthly_cap",
+        "lean:Studies.ThaiClock.window"
+      ],
+      "locator": "research/trade-stop/factories.md#checking-the-bound",
+      "reason": "Sales have fixed integer limits. Earlier expiring monthly eligibility and a checked cover bound feasible matches. The three-quarter calculation constrains available sales."
+    },
+    {
+      "source": "model:stop-eligibility",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.MatchCover.Covers",
+        "lean:ResearchLab.MatchCover.Fits",
+        "lean:ResearchLab.MatchCover.Network",
+        "lean:ResearchLab.MatchCover.cost",
+        "lean:ResearchLab.MatchCover.matched",
+        "lean:ResearchLab.TwoDates.Period",
+        "lean:ResearchLab.TwoDates.Possible",
+        "lean:ResearchLab.TwoDates.quota",
+        "lean:ResearchLab.TwoDates.works",
+        "lean:Studies.ThaiClock.november",
+        "lean:Studies.ThaiClock.series"
+      ],
+      "locator": "research/trade-stop/factories.md#checking-the-bound",
+      "reason": "Sales have fixed integer limits. Earlier expiring monthly eligibility and a checked cover bound feasible matches. The three-quarter calculation constrains available sales."
+    },
+    {
+      "source": "q:capacity.diversion",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-clock",
+        "claim:stop-thai"
+      ],
+      "locator": "research/trade-stop/factories.md#checking-the-bound",
+      "reason": "The next test needs measured destinations and changes in actual production."
+    },
+    {
+      "source": "q:capacity.mirrors",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-thai"
+      ],
+      "locator": "research/trade-stop/factories.md#checking-the-bound",
+      "reason": "A missing quantity on one side of the comparison must remain visible."
+    }
+  ]
+}

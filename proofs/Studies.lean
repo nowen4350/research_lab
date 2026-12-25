@@ -44,3 +44,11 @@ import Studies.MirrorMass
 import Studies.OrderBook
 import Studies.Vehicles
 import Studies.ShareAudit
+import Studies.CapacityChoice
+import Studies.CoolingMix
+import Studies.EnergyChanges
+import Studies.ImportCalendar
+import Studies.OrderLimits
+import Studies.OrderRules
+import Studies.ThaiClock
+import Studies.TradeSpread

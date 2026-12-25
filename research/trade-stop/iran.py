@@ -164,8 +164,11 @@ def read_claims(sources, directory):
     pages, out = {}, {}
     for name, claim in sources["claims"].items():
         page = pages.setdefault(claim["file"], plain(directory / claim["file"]))
-        if claim["quote"] not in page:
-            raise ValueError(f"quotation missing for {name}")
+        start = claim["offset"]
+        snippet = page[start : start + claim["characters"]]
+        digest = hashlib.sha256(snippet.encode()).hexdigest()
+        if digest != claim["sha256"] or str(claim["value"]).lstrip("-") not in snippet:
+            raise ValueError(f"Claim text or magnitude changed for {name}")
         out[name] = claim["value"]
     return out
 
@@ -195,7 +198,7 @@ def expected(old, new, months, method="rebased"):
 def bridge(plan_supply, supply, plan_demand, demand, gulf_loss):
     """Close one month.
 
-    Gulf loss + change elsewhere = supply gap = lower use + stock swing.
+    Gulf loss - change elsewhere = supply gap = lower use + stock swing.
     The stock swing is a planned build that never happened plus an actual draw.
     """
     gap = plan_supply - supply
@@ -261,6 +264,34 @@ def accounting(old, new, method="rebased", months=SHOCK):
 def summary(rows, months):
     keys = next(iter(rows.values())).keys()
     return {k: mean({m: rows[m][k] for m in months}, months) for k in keys}
+
+
+def outsiders(old, new, monthly):
+    """Keep every forecast country producer outside the seven, excluding group rows."""
+    names = sorted(
+        k
+        for k in old
+        if re.fullmatch("papr_[a-z]{2}", k)
+        and k not in GULF
+        and k in new
+        and all(m in old[k] and m in new[k] for m in SHOCK)
+    )
+    if not names:
+        raise ValueError("Missing named producers")
+    contributions = {}
+    for name in names:
+        forecast = expected(old[name], new[name], SHOCK)
+        contributions[name] = mean(new[name], SHOCK) - mean(forecast, SHOCK)
+    net = sum(contributions.values())
+    gap = mean({m: monthly[m]["elsewhere"] for m in SHOCK}, SHOCK)
+    return {
+        "country_deltas": contributions,
+        "net": net,
+        "above": sum(max(v, 0) for v in contributions.values()),
+        "below": sum(min(v, 0) for v in contributions.values()),
+        "unallocated": gap - net,
+        "missing_group_forecasts": [k for k in GULF if not all(m in old[k] for m in SHOCK)],
+    }
 
 
 def build(directory, sources=None, check=True):
@@ -409,6 +440,7 @@ def build(directory, sources=None, check=True):
             k: total({m: counted[m][k] for m in SHOCK}, SHOCK) for k in counted[SHOCK[0]]
         },
         "methods": methods,
+        "named_outside": outsiders(old, new, rows),
         "restoration": {
             "prewar_gulf_output": base,
             "trough_month": label(*trough),
@@ -441,8 +473,20 @@ def build(directory, sources=None, check=True):
                 "eia_implied_draw": through[k],
                 "iea_observed_draw": float(iea[k]),
                 "difference": through[k] - iea[k],
+                "provisional_50mb": "pass" if abs(through[k] - iea[k]) <= 50 else "fail",
             }
             for k in iea
+        },
+        "draw_sensitivity": {
+            "half_use_cutoff_mb": n * (whole["supply_gap"] / 2 - whole["planned_build"]),
+            "missing_use_with_iea_mb": n * (whole["supply_gap"] - whole["planned_build"])
+            - observed,
+            "lower_use_share_pct": {
+                "implied": 100 * whole["lower_use"] / whole["supply_gap"],
+                "stitched": 100
+                * (whole["supply_gap"] - whole["planned_build"] - observed / n)
+                / whole["supply_gap"],
+            },
         },
         "demand_from_observed_stocks": {
             "eia_use": actual_demand,

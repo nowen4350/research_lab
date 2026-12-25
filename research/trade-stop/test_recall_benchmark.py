@@ -138,16 +138,16 @@ def test_lock_blocks_changed_predictions_and_results_stay_aggregate(tmp_path, mo
     monkeypatch.setattr(bench, "LOCK", tmp_path / "lock.json")
     monkeypatch.setattr(bench, "RESULT", tmp_path / "result.json")
     prepare(tmp_path, corpus())
-    bench.predict(tmp_path, PARAMS)
-    bench.score(tmp_path)
-    result = json.loads((tmp_path / "result.json").read_text())
+    candidate = bench.predict(tmp_path, PARAMS)
+    result = bench.score(tmp_path, candidate)
+    assert not bench.LOCK.exists() and not bench.RESULT.exists()
     assert result["label_status"] == {"labelled": 5, "missing": 1}
     assert result["label_sets"]["China and others"] == 1
-    assert "harbor" not in (tmp_path / "result.json").read_text().lower()
+    assert "harbor" not in json.dumps(result).lower()
     path = tmp_path / "recall-predictions.json"
     path.write_text(path.read_text().replace('"known": true', '"known": false', 1))
     with pytest.raises(SystemExit, match="differs"):
-        bench.score(tmp_path)
+        bench.score(tmp_path, candidate)
 
 
 def test_combined_rule_uses_links_only_when_no_foreign_address_is_present():

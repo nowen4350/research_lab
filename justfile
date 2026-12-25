@@ -210,6 +210,7 @@ verify-proofs:
     cd proofs && lake env lean CheckRemedy.lean
     cd proofs && lake env lean CheckLeverage.lean
     cd proofs && lake env lean CheckContinuity.lean
+    cd proofs && lake env lean CheckTradeStop.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -543,6 +544,23 @@ verify-brand-mentions root=".local":
 # Separate exploratory check on repeated wording, with the same locked ZIPs.
 verify-description-coverage root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/description_coverage.py {{quote(root)}}
+
+# Verify the published results without downloading data.
+verify-trade-stop:
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/replay_trade.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop
+
+# Run the separate, pinned numerical experiments. No archived data required.
+verify-trade-stop-examples:
+    PYTHONPATH=. uv run --locked --offline --script research/trade-stop/market.py --examples
+
+# Rebuild all non-solver analyses and check the source archive.
+verify-trade-stop-data root=".local":
+    PYTHONPATH=.:research/leverage uv run --locked --offline python research/trade-stop/replay_trade.py --data {{quote(root)}}/trade-stop/v1
+
+# Include national and joint allocations with the locked numerical dependencies.
+verify-trade-stop-market root=".local":
+    PYTHONPATH=. uv run --locked --offline --script research/trade-stop/market.py --data {{quote(root)}}/trade-stop/v1
 
 # Recheck the frozen decisions, published aggregates and synthetic boundary cases.
 verify-continuity:

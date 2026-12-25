@@ -1,0 +1,360 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-accounts",
+      "title": "Annual FIGARO industry flows with primary rows and all final uses",
+      "status": "observed",
+      "test": "Compare 2022–24 revisions, industry scope and signed stock rows. Reconcile each column at basic prices."
+    },
+    {
+      "id": "assumption:stop-recipe",
+      "title": "One unit of positive sales uses the observed annual input bundle",
+      "status": "empirical",
+      "test": "Test realized physical input per unit by grade, producer and utilization. Reject for changed products or qualified redesigns."
+    },
+    {
+      "id": "model:stop-origin",
+      "title": "Trace upstream cost shares until the first visit to a supplying country",
+      "status": "scenario",
+      "test": "Compare against disclosed input invoices, rerun without third-area paths and check the residual at every step."
+    },
+    {
+      "id": "claim:stop-origins",
+      "title": "Tracing costs upstream raises China's share of US final goods from 5.46% to 8.98%",
+      "status": "conditional",
+      "test": "Retest at product resolution and separate imports for re-export. Check the reverse trade direction independently."
+    },
+    {
+      "id": "assumption:stop-deliveries",
+      "title": "Direct US and Chinese exchange stops, with specified fractions of other goods unavailable",
+      "status": "scenario",
+      "test": "Separate failed deliveries to final markets from lost upstream supply. Rebuild surviving flows by partner, product and date."
+    },
+    {
+      "id": "assumption:stop-acceptance",
+      "title": "Users accept up to 110% of surviving receipts on inputs costing at least 0.1% of their output",
+      "status": "scenario",
+      "test": "Check dated approvals, part compatibility and reassignments on a later interruption, including rejected offers and minor inputs."
+    },
+    {
+      "id": "model:stop-program",
+      "title": "Maximize retained final orders subject to industry, acceptance and international delivery limits",
+      "status": "scenario",
+      "test": "Recover baseline, check rational witnesses, compare pooled and restricted users and repeat with observed acceptance rules."
+    },
+    {
+      "id": "claim:stop-flexibility",
+      "title": "Under fixed recipes the US maximum falls over ten points with the specified acceptance limit and another thirteen with additional loss",
+      "status": "conditional",
+      "test": "Try a product crosswalk, lift the cap and compute break-even eligibility. Compare both results to a predeclared set of delivered orders."
+    },
+    {
+      "id": "claim:stop-common",
+      "title": "With both additional losses the best minimum national retention is 82.54% under the illustrative acceptance limit",
+      "status": "conditional",
+      "test": "Recompute the global program with plant-level eligibility and check each surviving link. Compare the world aggregate and country minima separately."
+    },
+    {
+      "id": "assumption:stop-book",
+      "title": "Surviving orders cannot grow, the first batch is ready and subsequent batches use prior deliveries",
+      "status": "scenario",
+      "test": "Test if producers actually raise orders for domestic inputs, hold usable stock or consume a different recipe. Do not map batches to months without lead times."
+    },
+    {
+      "id": "model:stop-batches",
+      "title": "Compare proportional, partial and full intermediate priority on a fixed book",
+      "status": "scenario",
+      "test": "Check conservation in every round. Add carryover or cover small input shortfalls and track the outside allocation required."
+    },
+    {
+      "id": "claim:stop-priority",
+      "title": "The same missing imports allow collapse or high sustained deliveries depending on order and priority rules",
+      "status": "conditional",
+      "test": "Test both a short and long horizon with actual reorder and expiry data. Check if an input is wasted on a plant missing its complement."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-accounts",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/figaro-info.html",
+        "research/trade-stop/files.json#/documents/io-meta.html",
+        "research/trade-stop/files.json#/documents/io.tsv.gz",
+        "research/trade-stop/files.json#/documents/iomap.xml",
+        "research/trade-stop/figaro.py",
+        "field:research/trade-stop/market.json#/2024/audit/renormalized_ppm",
+        "field:research/trade-stop/market.json#/2024/audit/nonzero_inputs"
+      ],
+      "locator": "research/trade-stop/economy.md#what-the-accounts-measure",
+      "reason": "The schema and accounts determine the 50 areas and 64 industries. The balance includes the stock row even though the production base excludes it."
+    },
+    {
+      "source": "assumption:stop-recipe",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:stop-accounts"
+      ],
+      "locator": "research/trade-stop/economy.md#what-the-accounts-measure",
+      "reason": "Input purchases divided by sales excluding signed inventories set the fixed coefficients for each year. Constant future use is a scenario."
+    },
+    {
+      "source": "model:stop-origin",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-accounts",
+        "research/trade-stop/origin_trace.py"
+      ],
+      "locator": "research/trade-stop/economy.md#what-the-accounts-measure",
+      "reason": "Cap each input-share budget at one and remove the hit at the first purchase. The immediate buyer assigns the route."
+    },
+    {
+      "source": "research/trade-stop/economy.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-origins"
+      ],
+      "locator": "research/trade-stop/economy.md#what-the-accounts-measure",
+      "reason": "The direct and indirect portions use the same 2024 denominator and disjoint first visits."
+    },
+    {
+      "source": "claim:stop-origins",
+      "relation": "uses",
+      "targets": [
+        "model:stop-origin",
+        "field:research/trade-stop/market.json#/2024/tracing/CN_to_US/ordered_final_pct/goods/direct_final",
+        "field:research/trade-stop/market.json#/2024/tracing/CN_to_US/ordered_final_pct/goods/any"
+      ],
+      "locator": "research/trade-stop/economy.md#what-the-accounts-measure",
+      "reason": "The direct and indirect portions use the same 2024 denominator and disjoint first visits."
+    },
+    {
+      "source": "model:stop-origin",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FirstVisit.deletion",
+        "lean:ResearchLab.FirstVisit.extension",
+        "lean:ResearchLab.FirstVisit.mass",
+        "lean:ResearchLab.FirstVisit.nonnegative",
+        "lean:Studies.OrderRules.remaining_cost",
+        "lean:Studies.OrderRules.handoff"
+      ],
+      "locator": "research/trade-stop/economy.md#what-the-accounts-measure",
+      "reason": "Nonnegative weights and column budgets bound all unresolved path weight. Deleting final-market handoffs cannot add visits."
+    },
+    {
+      "source": "model:stop-origin",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.FirstVisit.lower",
+        "lean:ResearchLab.FirstVisit.remaining"
+      ],
+      "locator": "research/trade-stop/economy.md#what-the-accounts-measure",
+      "reason": "Nonnegative weights and column budgets bound all unresolved path weight. Deleting final-market handoffs cannot add visits."
+    },
+    {
+      "source": "model:stop-program",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-accounts",
+        "research/trade-stop/market_allocation.py",
+        "research/trade-stop/compatibility.py",
+        "research/trade-stop/multilateral.py",
+        "research/trade-stop/timing.py",
+        "research/trade-stop/certificates.py",
+        "research/trade-stop/market.py",
+        "research/trade-stop/market.json"
+      ],
+      "locator": "research/trade-stop/economy.md#what-can-a-factory-accept",
+      "reason": "The local experiments protect external contracts. Joint optimization lets international commitments shrink and charges each shipment once."
+    },
+    {
+      "source": "model:stop-program",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-recipe",
+        "assumption:stop-deliveries",
+        "assumption:stop-acceptance"
+      ],
+      "locator": "research/trade-stop/economy.md#what-can-a-factory-accept",
+      "reason": "The acceptance restriction enters only the indicated cases. The surrounding grid varies it explicitly."
+    },
+    {
+      "source": "research/trade-stop/economy.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-flexibility"
+      ],
+      "locator": "research/trade-stop/economy.md#what-can-a-factory-accept",
+      "reason": "The three bounded 2024 local solutions share the same positive final book. Eligibility and the additional shock are changed separately."
+    },
+    {
+      "source": "claim:stop-flexibility",
+      "relation": "uses",
+      "targets": [
+        "model:stop-program",
+        "field:research/trade-stop/market.json#/2024/certified_ppb/US_0/aggregate/0",
+        "field:research/trade-stop/market.json#/2024/certified_ppb/US_0/qualified/1",
+        "field:research/trade-stop/market.json#/2024/certified_ppb/US_25/qualified/1"
+      ],
+      "locator": "research/trade-stop/economy.md#what-can-a-factory-accept",
+      "reason": "The three bounded 2024 local solutions share the same positive final book. Eligibility and the additional shock are changed separately."
+    },
+    {
+      "source": "claim:stop-flexibility",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Rationing.bracket",
+        "lean:ResearchLab.Rationing.ceiling",
+        "lean:ResearchLab.Rationing.price_bound",
+        "lean:ResearchLab.Rationing.relax",
+        "lean:Studies.TradeSpread.outside",
+        "lean:Studies.TradeSpread.separates"
+      ],
+      "locator": "research/trade-stop/economy.md#what-can-a-factory-accept",
+      "reason": "Feasible activity and nonnegative row prices are checked with fractions. The price correction pays for every positive residual at its variable cap."
+    },
+    {
+      "source": "claim:stop-flexibility",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Rationing.Fits",
+        "lean:ResearchLab.Rationing.Plan",
+        "lean:ResearchLab.Rationing.cost",
+        "lean:ResearchLab.Rationing.served",
+        "lean:ResearchLab.Rationing.upper",
+        "lean:Studies.TradeSpread.Checked",
+        "lean:Studies.TradeSpread.flexible",
+        "lean:Studies.TradeSpread.further",
+        "lean:Studies.TradeSpread.limited"
+      ],
+      "locator": "research/trade-stop/economy.md#what-can-a-factory-accept",
+      "reason": "Feasible activity and nonnegative row prices are checked with fractions. The price correction pays for every positive residual at its variable cap."
+    },
+    {
+      "source": "research/trade-stop/economy.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-common"
+      ],
+      "locator": "research/trade-stop/economy.md#can-everyone-get-the-same-extra-supply",
+      "reason": "Country floors and total are separate objectives. The large joint results have floating-point checks only."
+    },
+    {
+      "source": "claim:stop-common",
+      "relation": "uses",
+      "targets": [
+        "model:stop-program",
+        "field:research/trade-stop/market.json#/world/qualified_both/common",
+        "field:research/trade-stop/market.json#/world/qualified_both/total"
+      ],
+      "locator": "research/trade-stop/economy.md#can-everyone-get-the-same-extra-supply",
+      "reason": "Country floors and total are separate objectives. The large joint results have floating-point checks only."
+    },
+    {
+      "source": "model:stop-batches",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-accounts",
+        "research/trade-stop/waves.py",
+        "research/trade-stop/market.py",
+        "research/trade-stop/examples_market.py",
+        "research/trade-stop/market.json"
+      ],
+      "locator": "research/trade-stop/economy.md#where-does-a-collapse-come-from",
+      "reason": "Each of 54 scenarios charges inputs against the preceding batch and records extra cover."
+    },
+    {
+      "source": "model:stop-batches",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-book",
+        "assumption:stop-recipe",
+        "assumption:stop-deliveries"
+      ],
+      "locator": "research/trade-stop/economy.md#where-does-a-collapse-come-from",
+      "reason": "Withholding is a separate shock. Strict cases get no unrecorded help on small inputs."
+    },
+    {
+      "source": "research/trade-stop/economy.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-priority"
+      ],
+      "locator": "research/trade-stop/economy.md#where-does-a-collapse-come-from",
+      "reason": "The national paths illustrate sensitivity. The exact one-sector examples and one-step diversion results use their own small numerical premises."
+    },
+    {
+      "source": "claim:stop-priority",
+      "relation": "uses",
+      "targets": [
+        "model:stop-batches",
+        "field:research/trade-stop/market.json#/waves/two_way/0.0_1/series/4/orders_pct/US",
+        "field:research/trade-stop/market.json#/waves/two_way/0.0_first/series/4/orders_pct/US"
+      ],
+      "locator": "research/trade-stop/economy.md#where-does-a-collapse-come-from",
+      "reason": "The national paths illustrate sensitivity. The exact one-sector examples and one-step diversion results use their own small numerical premises."
+    },
+    {
+      "source": "claim:stop-priority",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FixedOrders.ceiling",
+        "lean:ResearchLab.FixedOrders.cliff",
+        "lean:ResearchLab.FixedOrders.difference",
+        "lean:ResearchLab.FixedOrders.fixed",
+        "lean:ResearchLab.FixedOrders.sustained",
+        "lean:ResearchLab.Priority.blocked",
+        "lean:ResearchLab.Priority.conserve",
+        "lean:ResearchLab.Priority.feasible",
+        "lean:ResearchLab.Priority.optimum",
+        "lean:ResearchLab.Priority.priority",
+        "lean:ResearchLab.Priority.useful_amount",
+        "lean:ResearchLab.Priority.wait_cost",
+        "lean:Studies.OrderRules.fixed_case",
+        "lean:Studies.OrderRules.sustaining",
+        "lean:Studies.OrderRules.same_loss",
+        "lean:Studies.OrderRules.eventually",
+        "lean:Studies.OrderRules.protect_orders",
+        "lean:Studies.OrderRules.blocked_orders",
+        "lean:Studies.OrderRules.middle"
+      ],
+      "locator": "research/trade-stop/economy.md#where-does-a-collapse-come-from",
+      "reason": "Conservation on a fixed recipe permits different splits. Positive next-step value and complementary supply bound the useful diversion."
+    },
+    {
+      "source": "claim:stop-priority",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.FixedOrders.Plan",
+        "lean:ResearchLab.FixedOrders.sales",
+        "lean:ResearchLab.Priority.gain",
+        "lean:ResearchLab.Priority.room",
+        "lean:ResearchLab.Priority.useful"
+      ],
+      "locator": "research/trade-stop/economy.md#where-does-a-collapse-come-from",
+      "reason": "Conservation on a fixed recipe permits different splits. Positive next-step value and complementary supply bound the useful diversion."
+    },
+    {
+      "source": "research/trade-stop/economy.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/files.json#/documents/ration.pdf",
+        "arxiv:2410.05595",
+        "arxiv:2603.12128"
+      ],
+      "locator": "research/trade-stop/economy.md#checks-and-limits",
+      "reason": "Earlier work motivates different allocation rules, resolution and tracing. No reaction coefficients come from these papers."
+    },
+    {
+      "source": "q:capacity.redirect",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-flexibility",
+        "claim:stop-priority"
+      ],
+      "locator": "research/trade-stop/economy.md#checks-and-limits",
+      "reason": "Measured acceptance and reorders would distinguish the alternative mechanisms."
+    }
+  ]
+}

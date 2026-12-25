@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -79,10 +80,16 @@ def test_reader_skips_unpublished_months(tmp_path):
 
 def test_transcribed_numbers_need_their_sentence(tmp_path):
     (tmp_path / "page.html").write_text("<p>Stocks fell by <b>10</b> mb.</p>")
-    claim = {"file": "page.html", "value": 10, "quote": "fell by 10 mb"}
+    claim = {
+        "file": "page.html",
+        "value": 10,
+        "offset": 7,
+        "characters": 13,
+        "sha256": hashlib.sha256(b"fell by 10 mb").hexdigest(),
+    }
     assert iran.read_claims({"claims": {"draw": claim}}, tmp_path) == {"draw": 10}
     with pytest.raises(ValueError):
-        iran.read_claims({"claims": {"draw": claim | {"quote": "fell by 11 mb"}}}, tmp_path)
+        iran.read_claims({"claims": {"draw": claim | {"offset": 8}}}, tmp_path)
 
 
 def test_changed_input_is_rejected(tmp_path):
@@ -113,6 +120,15 @@ def test_result_reports_the_checks_that_can_fail():
     for check in checks:
         gap = check["eia_implied_draw"] - check["iea_observed_draw"]
         assert gap == pytest.approx(check["difference"], abs=0.002)
+        assert (check["provisional_50mb"] == "pass") == (abs(gap) <= 50)
+    failed = [
+        k for k, r in RESULT["observed_stock_check_mb"].items() if r["provisional_50mb"] == "fail"
+    ]
+    assert failed == ["2026-09"]
+    deltas = RESULT["named_outside"]
+    assert deltas["net"] + deltas["unallocated"] == pytest.approx(
+        RESULT["nine_months"]["elsewhere"], abs=0.002
+    )
     labels = RESULT["security_page_supply_row_max_error"]
     assert labels["one_quarter_later"] < 0.1 < labels["as_labelled"]
     for year in RESULT["china_april_to_september"].values():

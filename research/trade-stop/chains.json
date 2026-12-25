@@ -1,0 +1,634 @@
+{
+  "counsel_fanout": {
+    "85822338": 2,
+    "86025553": 714,
+    "86238023": 197
+  },
+  "mass_checks": {
+    "DRPTHP09Y32351A": {
+      "kg_net": 47.4911,
+      "kg_per_displayed_count": 47.6632,
+      "kg_shipping": 51.4827,
+      "r32_if_all_complete_kg": 60.86643,
+      "r32_per_unit_kg": 0.640699,
+      "vs_net_pct": 0.3623,
+      "vs_shipping_pct": -7.4191
+    },
+    "DRPTHP12Y32351A": {
+      "kg_net": 49.9859,
+      "kg_per_displayed_count": 49.2211,
+      "kg_shipping": 53.9775,
+      "r32_if_all_complete_kg": 72.17789,
+      "r32_per_unit_kg": 0.759767,
+      "vs_net_pct": -1.5301,
+      "vs_shipping_pct": -8.8119
+    }
+  },
+  "outside_china": {
+    "all_variants": 6,
+    "cases": 7,
+    "compressor_every_variant": 5,
+    "some_variants": 1
+  },
+  "rulings": {
+    "H320036": {
+      "assembly": [
+        "TH"
+      ],
+      "assembly_match": "unreported",
+      "by_variant": [
+        [
+          "compressor",
+          "materials"
+        ]
+      ],
+      "compressors_per_unit": [
+        1,
+        1
+      ],
+      "named_inputs": "all",
+      "ruling_origin": "TH"
+    },
+    "H320037": {
+      "assembly": [
+        "TH"
+      ],
+      "assembly_match": "unreported",
+      "by_variant": [
+        [
+          "compressor",
+          "materials"
+        ]
+      ],
+      "compressors_per_unit": [
+        1,
+        1
+      ],
+      "named_inputs": "all",
+      "ruling_origin": "TH"
+    },
+    "H321787": {
+      "assembly": [
+        "TH"
+      ],
+      "assembly_match": "unreported",
+      "by_variant": [
+        [
+          "compressor",
+          "materials",
+          "valve"
+        ]
+      ],
+      "compressors_per_unit": [
+        1,
+        1
+      ],
+      "named_inputs": "all",
+      "ruling_origin": "TH"
+    },
+    "N316844": {
+      "assembly": [
+        "TH"
+      ],
+      "assembly_match": "unreported",
+      "by_variant": [
+        [
+          "compressor",
+          "remote",
+          "unfinished_coils"
+        ]
+      ],
+      "compressors_per_unit": [
+        1,
+        1
+      ],
+      "named_inputs": "all",
+      "ruling_origin": "TH"
+    },
+    "N322266": {
+      "assembly": [
+        "TH"
+      ],
+      "assembly_match": "unreported",
+      "by_variant": [
+        [
+          "compressor",
+          "motor",
+          "unfinished_coils"
+        ]
+      ],
+      "compressors_per_unit": [
+        1,
+        1
+      ],
+      "named_inputs": "all",
+      "ruling_origin": "TH"
+    },
+    "N348913": {
+      "assembly": [
+        "CN",
+        "IN"
+      ],
+      "assembly_match": "some",
+      "by_variant": [
+        [
+          "control",
+          "shroud"
+        ],
+        [
+          "compressor",
+          "control",
+          "shroud"
+        ],
+        [
+          "compressor",
+          "control",
+          "shroud"
+        ]
+      ],
+      "compressors_per_unit": [
+        0,
+        1
+      ],
+      "named_inputs": "all",
+      "ruling_origin": "IN"
+    },
+    "N350773": {
+      "assembly": [
+        "KR"
+      ],
+      "assembly_match": "unreported",
+      "by_variant": [
+        [
+          "components"
+        ]
+      ],
+      "compressors_per_unit": null,
+      "named_inputs": "all",
+      "ruling_origin": "CN"
+    },
+    "N352739": {
+      "assembly": [
+        "TH"
+      ],
+      "assembly_match": "unreported",
+      "by_variant": [
+        [],
+        [
+          "compressor"
+        ]
+      ],
+      "compressors_per_unit": [
+        0,
+        1
+      ],
+      "named_inputs": "some",
+      "ruling_origin": "TH"
+    }
+  },
+  "selected": {
+    "25-320": {
+      "country": "CN",
+      "cutoff": "2026-12-25",
+      "other_countries": [
+        {
+          "channel": "reported_manufacture",
+          "dates": [
+            "2025-06-05"
+          ],
+          "different_report_dates": false,
+          "nodes": [
+            "25-320",
+            "TH"
+          ],
+          "sources": [
+            "notice"
+          ],
+          "via": [
+            "reported_manufacture"
+          ]
+        }
+      ],
+      "stop_at": [
+        {
+          "dates": [
+            "2025-06-05",
+            "2026-04-24"
+          ],
+          "nodes": [
+            "25-320",
+            "gd",
+            "cg"
+          ],
+          "sources": [
+            "report",
+            "report"
+          ],
+          "via": [
+            "manufacturer",
+            "minority_investor"
+          ]
+        }
+      ],
+      "subject": "25-320",
+      "target_channels": [
+        "manufacturer_group_link",
+        "reported_manufacture"
+      ],
+      "target_paths": [
+        {
+          "channel": "manufacturer_group_link",
+          "dates": [
+            "2025-06-05",
+            "2026-04-24",
+            "2026-12-21"
+          ],
+          "different_report_dates": true,
+          "nodes": [
+            "25-320",
+            "gd",
+            "midea",
+            "CN"
+          ],
+          "sources": [
+            "report",
+            "report",
+            "roster"
+          ],
+          "via": [
+            "manufacturer",
+            "reported_group",
+            "jurisdiction"
+          ]
+        },
+        {
+          "channel": "reported_manufacture",
+          "dates": [
+            "2025-06-05"
+          ],
+          "different_report_dates": false,
+          "nodes": [
+            "25-320",
+            "CN"
+          ],
+          "sources": [
+            "notice"
+          ],
+          "via": [
+            "reported_manufacture"
+          ]
+        }
+      ],
+      "unobserved_inputs": "unknown"
+    },
+    "DRPTHP09Y32351A": {
+      "country": "CN",
+      "cutoff": "2026-12-25",
+      "other_countries": [
+        {
+          "channel": "declared_origin",
+          "dates": [
+            "2026-12-25"
+          ],
+          "different_report_dates": false,
+          "nodes": [
+            "DRPTHP09Y32351A",
+            "ID"
+          ],
+          "sources": [
+            "bill"
+          ],
+          "via": [
+            "declared_origin"
+          ]
+        },
+        {
+          "channel": "exporter_jurisdiction",
+          "dates": [
+            "2026-12-25",
+            "2026-03-31"
+          ],
+          "different_report_dates": true,
+          "nodes": [
+            "DRPTHP09Y32351A",
+            "jaya",
+            "ID"
+          ],
+          "sources": [
+            "bill",
+            "disclosure"
+          ],
+          "via": [
+            "exporter",
+            "jurisdiction"
+          ]
+        }
+      ],
+      "stop_at": [
+        {
+          "dates": [
+            "2026-12-25",
+            "2026-12-25"
+          ],
+          "nodes": [
+            "DRPTHP09Y32351A",
+            "jaya",
+            "household-ac"
+          ],
+          "sources": [
+            "bill",
+            "cert"
+          ],
+          "via": [
+            "exporter",
+            "capability"
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25"
+          ],
+          "nodes": [
+            "DRPTHP09Y32351A",
+            "durastar"
+          ],
+          "sources": [
+            "spec"
+          ],
+          "via": [
+            "brand"
+          ]
+        }
+      ],
+      "subject": "DRPTHP09Y32351A",
+      "target_channels": [
+        "exporter_group_link"
+      ],
+      "target_paths": [
+        {
+          "channel": "exporter_group_link",
+          "dates": [
+            "2026-12-25",
+            "2026-03-31",
+            "2026-12-21"
+          ],
+          "different_report_dates": true,
+          "nodes": [
+            "DRPTHP09Y32351A",
+            "jaya",
+            "midea",
+            "CN"
+          ],
+          "sources": [
+            "bill",
+            "disclosure",
+            "roster"
+          ],
+          "via": [
+            "exporter",
+            "reported_group",
+            "jurisdiction"
+          ]
+        }
+      ],
+      "unobserved_inputs": "unknown"
+    },
+    "DRPTHP12Y32351A": {
+      "country": "CN",
+      "cutoff": "2026-12-25",
+      "other_countries": [
+        {
+          "channel": "declared_origin",
+          "dates": [
+            "2026-12-25"
+          ],
+          "different_report_dates": false,
+          "nodes": [
+            "DRPTHP12Y32351A",
+            "ID"
+          ],
+          "sources": [
+            "bill"
+          ],
+          "via": [
+            "declared_origin"
+          ]
+        },
+        {
+          "channel": "exporter_jurisdiction",
+          "dates": [
+            "2026-12-25",
+            "2026-03-31"
+          ],
+          "different_report_dates": true,
+          "nodes": [
+            "DRPTHP12Y32351A",
+            "jaya",
+            "ID"
+          ],
+          "sources": [
+            "bill",
+            "disclosure"
+          ],
+          "via": [
+            "exporter",
+            "jurisdiction"
+          ]
+        }
+      ],
+      "stop_at": [
+        {
+          "dates": [
+            "2026-12-25",
+            "2026-12-25"
+          ],
+          "nodes": [
+            "DRPTHP12Y32351A",
+            "jaya",
+            "household-ac"
+          ],
+          "sources": [
+            "bill",
+            "cert"
+          ],
+          "via": [
+            "exporter",
+            "capability"
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25"
+          ],
+          "nodes": [
+            "DRPTHP12Y32351A",
+            "durastar"
+          ],
+          "sources": [
+            "spec"
+          ],
+          "via": [
+            "brand"
+          ]
+        }
+      ],
+      "subject": "DRPTHP12Y32351A",
+      "target_channels": [
+        "exporter_group_link"
+      ],
+      "target_paths": [
+        {
+          "channel": "exporter_group_link",
+          "dates": [
+            "2026-12-25",
+            "2026-03-31",
+            "2026-12-21"
+          ],
+          "different_report_dates": true,
+          "nodes": [
+            "DRPTHP12Y32351A",
+            "jaya",
+            "midea",
+            "CN"
+          ],
+          "sources": [
+            "bill",
+            "disclosure",
+            "roster"
+          ],
+          "via": [
+            "exporter",
+            "reported_group",
+            "jurisdiction"
+          ]
+        }
+      ],
+      "unobserved_inputs": "unknown"
+    },
+    "cc": {
+      "country": "CN",
+      "cutoff": "2026-12-25",
+      "other_countries": [
+        {
+          "channel": "group_link",
+          "dates": [
+            "2026-12-21",
+            "2026-12-21"
+          ],
+          "different_report_dates": false,
+          "nodes": [
+            "cc",
+            "cg",
+            "US"
+          ],
+          "sources": [
+            "report",
+            "roster"
+          ],
+          "via": [
+            "consolidated_by",
+            "jurisdiction"
+          ]
+        }
+      ],
+      "stop_at": [
+        {
+          "dates": [
+            "2026-12-21",
+            "2026-04-24"
+          ],
+          "nodes": [
+            "cc",
+            "cg",
+            "midea"
+          ],
+          "sources": [
+            "report",
+            "report"
+          ],
+          "via": [
+            "consolidated_by",
+            "agreement_with"
+          ]
+        }
+      ],
+      "subject": "cc",
+      "target_channels": [],
+      "target_paths": [],
+      "unobserved_inputs": "unknown"
+    },
+    "km": {
+      "country": "CN",
+      "cutoff": "2026-12-25",
+      "other_countries": [
+        {
+          "channel": "group_link",
+          "dates": [
+            "2026-12-21",
+            "2026-12-21"
+          ],
+          "different_report_dates": false,
+          "nodes": [
+            "km",
+            "kg",
+            "DE"
+          ],
+          "sources": [
+            "report",
+            "roster"
+          ],
+          "via": [
+            "consolidated_by",
+            "jurisdiction"
+          ]
+        },
+        {
+          "channel": "jurisdiction",
+          "dates": [
+            "2026-12-21"
+          ],
+          "different_report_dates": false,
+          "nodes": [
+            "km",
+            "US"
+          ],
+          "sources": [
+            "roster"
+          ],
+          "via": [
+            "jurisdiction"
+          ]
+        }
+      ],
+      "stop_at": [],
+      "subject": "km",
+      "target_channels": [
+        "group_link"
+      ],
+      "target_paths": [
+        {
+          "channel": "group_link",
+          "dates": [
+            "2026-12-21",
+            "2026-12-21"
+          ],
+          "different_report_dates": false,
+          "nodes": [
+            "km",
+            "midea",
+            "CN"
+          ],
+          "sources": [
+            "report",
+            "roster"
+          ],
+          "via": [
+            "consolidated_by",
+            "jurisdiction"
+          ]
+        }
+      ],
+      "unobserved_inputs": "unknown"
+    }
+  }
+}

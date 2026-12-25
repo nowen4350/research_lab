@@ -1,0 +1,112 @@
+{
+  "nodes": [],
+  "links": [
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-receipts",
+        "claim:stop-flexibility",
+        "claim:stop-common",
+        "claim:stop-priority"
+      ],
+      "locator": "research/trade-stop/README.md#if-trade-stopped-tomorrow",
+      "reason": "Equipment counts and the national and global scenarios have separate denominators. Recheck the routing, qualification and order rules independently."
+    },
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/cooling.md",
+        "research/trade-stop/factories.md",
+        "research/trade-stop/chains.md",
+        "research/trade-stop/recall.md",
+        "research/trade-stop/materials.md",
+        "research/trade-stop/doubling.md",
+        "research/trade-stop/households.md"
+      ],
+      "locator": "research/trade-stop/README.md#follow-a-product-through-the-chain",
+      "reason": "The linked studies distinguish displacement, new factory volume, dated participation, required inputs and observed loss of service."
+    },
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/iran.md",
+        "research/trade-stop/gas.md",
+        "research/trade-stop/refiners.md",
+        "research/trade-stop/game.md",
+        "research/trade-stop/economy.md"
+      ],
+      "locator": "research/trade-stop/README.md#how-did-the-world-adapt-to-the-iran-disruption",
+      "reason": "Use the measured adaptation channels as hypotheses to test. The policy game and the economic scenarios do not borrow oil coefficients."
+    },
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/windows-lock.json",
+        "research/trade-stop/export-lock.json",
+        "research/trade-stop/service-lock.json",
+        "research/trade-stop/factory-lock.json",
+        "research/trade-stop/tariff-lock.json",
+        "research/trade-stop/allocation-lock.json",
+        "research/trade-stop/recall_lock.json"
+      ],
+      "locator": "research/trade-stop/README.md#what-was-tested-before-scoring",
+      "reason": "The six historical sets and the separate recall benchmark have distinct prediction records. Decisions sharing outcomes remain dependent."
+    },
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/search.json"
+      ],
+      "locator": "research/trade-stop/README.md#what-was-tested-before-scoring",
+      "reason": "The searches identify readings and missing coverage. Returned papers are not automatically evidence."
+    },
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/epa-components.pdf",
+        "research/leverage/files.json#/documents/epa.html",
+        "research/leverage/files.json#/documents/epa25.xlsx",
+        "research/leverage/files.json#/documents/reclaim.xlsx",
+        "research/leverage/files.json#/documents/items2023.json",
+        "research/leverage/files.json#/documents/items2024.json",
+        "research/leverage/files.json#/documents/items2025.json",
+        "research/leverage/files.json#/documents/mag202505.json",
+        "research/leverage/files.json#/documents/mag202608.json",
+        "research/leverage/files.json#/documents/mag202604.json"
+      ],
+      "locator": "research/trade-stop/README.md#which-evidence-is-reused",
+      "reason": "Seven requests repeat unchanged. Three pairs of empty responses match across products without contributing a shared observation."
+    },
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "context",
+      "targets": [
+        "releases/leverage-v1.json",
+        "research/leverage/README.md"
+      ],
+      "locator": "research/trade-stop/README.md#which-evidence-is-reused",
+      "reason": "The earlier frozen release independently replays the named requests and aggregates."
+    },
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/replay_trade.py",
+        "research/trade-stop/files.json",
+        "research/trade-stop/iran-inputs.json",
+        "research/trade-stop/test_trade.py",
+        "research/trade-stop/test_refiners.py",
+        "research/trade-stop/test_iran.py",
+        "research/trade-stop/test_recall_benchmark.py"
+      ],
+      "locator": "research/trade-stop/README.md#replay",
+      "reason": "Full reproduction checks each byte digest and the indicated source anchors. The local test files separately check derived data and edge cases."
+    }
+  ]
+}

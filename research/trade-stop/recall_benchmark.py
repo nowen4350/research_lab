@@ -1,9 +1,9 @@
 """Benchmark origin identification on public CPSC recalls. Offline after `fetch`.
 
 Every command takes the private input directory:
-  fetch DIR | split DIR | tune DIR | predict DIR | score DIR
+  replay DIR | fetch DIR | split DIR | tune DIR | predict DIR | score DIR
 `split` separates model inputs from reported countries. `tune` reads labels before 2024 only.
-`predict` writes private predictions and a public lock. `score` refuses files that differ from it.
+`predict` writes private predictions with a candidate lock. `score` checks the committed lock.
 """
 
 import argparse
@@ -16,6 +16,8 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).parent
 LOCK, RESULT = HERE / "recall_lock.json", HERE / "recall_results.json"
@@ -525,9 +527,10 @@ def family(tokens):
 def predict(root, params):
     rows, reported = load(root)
     out = predictions(rows, reported, params)
+    candidate = root / "recall-candidate.json"
     dump(root / "recall-predictions.json", out)
     dump(
-        LOCK,
+        candidate,
         {
             "parameters": params,
             "rows": len(out),
@@ -537,7 +540,7 @@ def predict(root, params):
             "code_sha256": sha(__file__),
         },
     )
-    print(LOCK.read_text())
+    return candidate
 
 
 def ratio(a, b):
@@ -820,8 +823,9 @@ def explore(rows):
     }
 
 
-def score(root):
-    lock = json.loads(LOCK.read_text())
+def score(root, reference=None):
+    reference = reference or LOCK
+    lock = json.loads(reference.read_text())
     paths = {
         "raw_sha256": root / RAW,
         "inputs_sha256": root / "recall-inputs.json",
@@ -829,24 +833,56 @@ def score(root):
     }
     for field, path in paths.items():
         if sha(path) != lock[field]:
-            raise SystemExit(f"{path.name} differs from {LOCK.name}")
+            raise SystemExit(f"{path.name} differs from {reference.name}")
     out = json.loads(paths["predictions_sha256"].read_text())
     reported = load(root)[1]
     result = {"lock": lock, "source": URL} | evaluate(out, reported)
     result["exploratory"] = explore([r for r in out if r["truth"]])
-    dump(RESULT, result)
-    print(json.dumps({k: result[k] for k in ("label_status", "primary", "methods")}, indent=1))
+    return result
+
+
+def replay(root):
+    """Rebuild from the raw file. No writes to the input archive or published locks."""
+    parameters = json.loads((HERE / "recall_parameters.json").read_bytes())
+    if parameters != json.loads(LOCK.read_bytes())["parameters"]:
+        raise ValueError("Parameters differ from locked values")
+    with TemporaryDirectory() as directory:
+        tmp = Path(directory)
+        copyfile(root / RAW, tmp / RAW)
+        split(tmp)
+        predict(tmp, parameters)
+        actual = score(tmp)
+        # Remove all test-period labels and regenerate. Rolling models, which are
+        # allowed to see strictly earlier reports, are excluded from this check.
+        rows, reported = load(tmp)
+        masked = {r["id"]: reported[r["id"]] if r["date"] < TEST else [] for r in rows}
+        blind = predictions(rows, masked, parameters)
+        frozen = json.loads((tmp / "recall-predictions.json").read_bytes())
+        if not frozen:
+            raise ValueError("No examples")
+        for a, b in zip(frozen, blind, strict=True):
+            for rec in (a, b):
+                del rec["calls"]["links, rolling"]
+                del rec["probability"]["full, rolling links"]
+            if a != b:
+                raise ValueError("Frozen estimate depends on a test-period country")
+        if actual != json.loads(RESULT.read_bytes()):
+            raise ValueError("Recall score changed")
+        return actual
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["fetch", "split", "tune", "predict", "score"])
+    parser.add_argument("command", choices=["replay", "fetch", "split", "tune", "predict", "score"])
     parser.add_argument("root", type=Path)
     args = parser.parse_args()
     if args.command == "predict":
-        predict(args.root, json.loads((HERE / "recall_parameters.json").read_text()))
+        print(predict(args.root, json.loads((HERE / "recall_parameters.json").read_text())))
+    elif args.command in ("replay", "score"):
+        result = (replay if args.command == "replay" else score)(args.root)
+        print(json.dumps({k: result[k] for k in ("label_status", "primary")}, indent=1))
     else:
-        {"fetch": fetch, "split": split, "tune": tune, "score": score}[args.command](args.root)
+        {"fetch": fetch, "split": split, "tune": tune}[args.command](args.root)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Does a known manufacturer reveal Chinese manufacture?
 
-**A named manufacturer with a stated location helps. Its recall history adds almost nothing.** On 1,295 US recalls from 2024 to 2026, manufacturer evidence raised balanced accuracy for Chinese manufacture from 0.718 to 0.751. The gain was 0.033, with a 95% interval of 0.013 to 0.054. The stated role and location supplied 0.033 when added alone. History added alone supplied 0.002.
+**A named manufacturer with a stated location helps. Its recall history adds almost nothing.** On 1,295 US recalls from 2024 to 2026, manufacturer evidence raised balanced accuracy for Chinese manufacture from 0.718 to 0.751. The gain was 0.033, with a 95% percentile interval of 0.013 to 0.054 from 2,000 firm-cluster bootstrap draws. The stated role and location supplied 0.033 when added alone. History added alone supplied 0.002.
 
 The [protocol](recall_protocol.md) and [digest of predictions](recall_lock.json) were committed before scoring, in `e3efcbf` and `7f0415b`. The [results](recall_results.json) hold aggregates only. The test is retrospective, since public labels and inputs arrive in one file.
 
@@ -24,15 +24,15 @@ Unknown answers count against *correct* and *recall*. The same code can target a
 ## What the comparison shows
 
 - **Manufacturer evidence matters where it exists.** CPSC names a manufacturer in 322 test notices, 25% of the total. Balanced accuracy there rose from 0.711 to 0.889, and false positives fell from 30 to 7 of 166.
-- **Location is close to the label.** A Chinese manufacturer address agreed with a China label in 121 of 122 test notices. CPSC reports both facts, so this measures disclosure. In the 1,127 notices without a foreign manufacturer address, manufacturer history changed balanced accuracy by 0.0006.
+- **Location is close to the label.** The [disclosure rule, paragraph (h)](https://www.ecfr.gov/current/title-16/section-1115.27) requires both manufacturer identification, including importers, and the country of manufacture. A Chinese manufacturer address agreed with a China label in 121 of 122 test notices. CPSC reports both facts, so this measures disclosure. In the 1,127 notices without a foreign manufacturer address, manufacturer history changed balanced accuracy by 0.0006.
 - **Links lose the full comparison on coverage.** The link rule classified 37 percentage points fewer notices correctly than the address rule, with an interval of 33 to 41 points. Of 1,295 notices, 954 involve no firm or brand seen from 2012 to 2023.
 - **Links help when they apply.** In an exploratory look at the 295 linked notices, links classified 82% correctly and addresses 48%. Links called China wrongly in 34 of 138 linked notices without a China label. Vietnam was the reported country in 10 of those and the United States in five.
-- **US addresses say little about origin.** The address rule answered United States 791 times and was right 139 times. It looks safe on China because it misses 509 Chinese products while answering *not China*.
-- **Importer disclosure carries origin information.** [16 CFR 1115.27(h)](https://www.ecfr.gov/current/title-16/section-1115.27) asks a recall notice to name the US importer of a foreign-made product. Removing importer and distributor roles and locations worsened the Brier score by 0.013. It raised balanced accuracy by 0.020, so the 0.5 cutoff is poorly placed.
+- **US addresses say little about origin.** The address rule answered United States 791 times and was right 139 times. It gave a different country for 509 China-labelled notices and abstained on another 55.
+- **Importer disclosure carries origin information.** For a foreign-made product the same paragraph calls for identifying the US importer. Removing importer and distributor roles and locations worsened the Brier score by 0.013. It raised balanced accuracy by 0.020, so the 0.5 cutoff is poorly placed.
 
-## Use in a wider chain engine
+## Use in a wider supply chain study
 
-1. Treat a stated foreign manufacturer address as direct evidence with its source attached.
+1. Record a stated foreign manufacturer address in [its own evidence field](chains.md). Use it as a strong lead for manufacture. Require separate evidence for the plant, ownership and components.
 2. Treat a US firm address as evidence about the seller. Leave manufacture unknown.
 3. Use earlier links next, with their date and the share of linked notices that agree. Sourcing changes make old links wrong.
 4. Report the prior separately. Always answering China scores 0.729 here because recalled products are a selected group.
@@ -58,12 +58,12 @@ Use any environment with Python 3.12 or later. Only the tests need `pytest`. Wit
 ```bash
 D=.local/trade-stop/v1
 python -m pytest -q research/trade-stop/test_recall_benchmark.py
-python research/trade-stop/recall_benchmark.py score "$D"
+python research/trade-stop/recall_benchmark.py replay "$D"
 ```
 
-The score takes about 16 seconds on the PN51. To rebuild from the raw file, run `split`, `tune`, `predict` and `score` in that order. `predict` rewrites the lock. The prediction digest should stay `4bb59f91…`. The code digest differs from the committed lock because faster intervals and exploratory summaries were added after scoring. `fetch` downloads a new snapshot into an empty directory and will change the inputs.
+The replay splits the raw file in a temporary directory, applies the [frozen parameters](recall_parameters.json) and checks the locked prediction digest and the result table. It then removes **all** test-period labels and regenerates the predictions. All 1,301 frozen estimates agree. The two rolling comparisons can use earlier labels and are excluded from that check. This catches computational leakage through the country field. The common disclosure mechanism remains.
 
-The private inputs are in `/srv/data/research-lab/side-labels/.local/trade-stop/v1/` on the PN51.
+The code digest refers to `7f0415b`. Subsequent changes sped up intervals, added exploratory summaries and made replay read-only on the archive. The repository holds the protocol, lock and aggregates. The only raw file needed here is the first row. The other rows are private intermediates.
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -72,7 +72,7 @@ The private inputs are in `/srv/data/research-lab/side-labels/.local/trade-stop/
 | `recall-labels.json` | 633,484 | `29d7297e581b5c01ddcafbcb33979ea8a1279cd3e27dccde8a4156ce5fd4d7d5` |
 | `recall-predictions.json` | 2,381,945 | `4bb59f914721c62025e8bf21b556b32c200e8ff20140523d4c025a22283d7aa6` |
 
-`recall-metadata.json` records the exact request URL and retrieval time. `recall-papers.json` holds the literature queries, totals and paper IDs. `recall-16cfr1115-27.xml` holds the rule as of 2 December 2024. `recall-replay/` is a second build from the raw file with the same prediction digest. Records are keyed by CPSC `RecallID`.
+[Files](files.json) records the request, digest and rule as of 2 December 2024. [Search](search.json) records the queries and coverage. Records are keyed by CPSC `RecallID`. Running `fetch` in a new, empty directory creates a different input version.
 
 ## Literature checked
 

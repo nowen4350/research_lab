@@ -1,0 +1,164 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-retention",
+      "title": "Quarterly JODI physical use, output, exports and stock changes for the fixed comparison panel",
+      "status": "observed",
+      "test": "Recheck product totals, completeness and year-on-year changes, then test exclusion of questionable reporting and the country versus barrel weighting."
+    },
+    {
+      "id": "claim:stop-local",
+      "title": "Use held up better than exports in five of seven economies in Q2 and four in Q3, with a reversal in pooled Q3 volumes",
+      "status": "observed",
+      "test": "Score future periods under the locked selection. Inspect missing or low-quality flows, domestic use scope and unresolved national discrepancies."
+    },
+    {
+      "id": "evidence:stop-korean",
+      "title": "Korean export indices, adjustment orders and changes to conditional allowances",
+      "status": "observed",
+      "test": "Verify the three product groups, value and volume windows, translations of the operative clauses and actual application decisions."
+    },
+    {
+      "id": "claim:stop-value",
+      "title": "Reported Korean export value rose 45.4% as volume fell 21.3% in the three-fuel comparison",
+      "status": "observed",
+      "test": "Test the basket and weights, unit value changes and individual monthly export limits. Obtain actual adjusted ceilings before inferring utilization."
+    },
+    {
+      "id": "evidence:stop-lithuania",
+      "title": "Lithuanian product observations and alternative throughput records across the reporting break",
+      "status": "observed",
+      "test": "Trace confidential or missing products from August 2025, compare crude runs and seek revised national series with consistent scope."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-retention",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/iran-inputs.json#/files/13",
+        "research/trade-stop/allocation-protocol.md",
+        "research/trade-stop/allocation_rules.py",
+        "research/trade-stop/allocation-lock.json",
+        "research/trade-stop/refiners.py",
+        "research/trade-stop/refiners.json"
+      ],
+      "locator": "research/trade-stop/refiners.md#the-country-comparison",
+      "reason": "Two decisions compare national retention fractions in the same seven selected economies. A reported demand category includes refinery fuel and bunkers."
+    },
+    {
+      "source": "research/trade-stop/refiners.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-local"
+      ],
+      "locator": "research/trade-stop/refiners.md#the-country-comparison",
+      "reason": "This is a relative comparison of physical flows. It does not identify intent or extra local supply."
+    },
+    {
+      "source": "claim:stop-local",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-retention"
+      ],
+      "locator": "research/trade-stop/refiners.md#the-country-comparison",
+      "reason": "This is a relative comparison of physical flows. It does not identify intent or extra local supply."
+    },
+    {
+      "source": "evidence:stop-korean",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/ko-aug.pdf",
+        "research/trade-stop/files.json#/documents/ko-base.pdf",
+        "research/trade-stop/files.json#/documents/ko-oct.html",
+        "research/trade-stop/files.json#/documents/ko-order.pdf",
+        "research/trade-stop/refinery_audit.py"
+      ],
+      "locator": "research/trade-stop/refiners.md#south-korea-higher-revenue-on-fewer-tonnes",
+      "reason": "The ministry summary has narrower coverage than the JODI check. Order dates alone do not establish effective relief."
+    },
+    {
+      "source": "research/trade-stop/refiners.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-value"
+      ],
+      "locator": "research/trade-stop/refiners.md#south-korea-higher-revenue-on-fewer-tonnes",
+      "reason": "The ministry's March–June indices establish opposite signs. The separately reported tonnes check only the direction."
+    },
+    {
+      "source": "claim:stop-value",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-korean",
+        "evidence:stop-retention",
+        "field:research/trade-stop/refiners.json#/korea/tenths_pct/value",
+        "field:research/trade-stop/refiners.json#/korea/tenths_pct/exports"
+      ],
+      "locator": "research/trade-stop/refiners.md#south-korea-higher-revenue-on-fewer-tonnes",
+      "reason": "The ministry's March–June indices establish opposite signs. The separately reported tonnes check only the direction."
+    },
+    {
+      "source": "claim:stop-value",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.EnergyChanges.opposite",
+        "lean:Studies.EnergyChanges.rounded",
+        "lean:Studies.EnergyChanges.same_total"
+      ],
+      "locator": "research/trade-stop/refiners.md#south-korea-higher-revenue-on-fewer-tonnes",
+      "reason": "Taking the same comparison basket, positive volume and nearest-tenth rounding gives unit value bounds. Equal aggregate totals can differ on a monthly limit."
+    },
+    {
+      "source": "claim:stop-value",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.EnergyChanges.volume",
+        "lean:Studies.EnergyChanges.reportedValue"
+      ],
+      "locator": "research/trade-stop/refiners.md#south-korea-higher-revenue-on-fewer-tonnes",
+      "reason": "Taking the same comparison basket, positive volume and nearest-tenth rounding gives unit value bounds. Equal aggregate totals can differ on a monthly limit."
+    },
+    {
+      "source": "evidence:stop-lithuania",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/oil-all.tsv.gz",
+        "research/trade-stop/files.json#/documents/orlen.pdf",
+        "research/trade-stop/files.json#/documents/orlen3.pdf",
+        "research/trade-stop/iran-inputs.json#/files/12",
+        "research/trade-stop/refinery_audit.py"
+      ],
+      "locator": "research/trade-stop/refiners.md#the-lithuanian-break-precedes-the-shock",
+      "reason": "National balances, company reports and crude throughput challenge the recorded product collapse."
+    },
+    {
+      "source": "research/trade-stop/refiners.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-lithuania"
+      ],
+      "locator": "research/trade-stop/refiners.md#the-lithuanian-break-precedes-the-shock",
+      "reason": "This cross-check preserves the selected report and flags the discrepancy before drawing conclusions about actual capacity."
+    },
+    {
+      "source": "claim:stop-local",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:stop-lithuania"
+      ],
+      "locator": "research/trade-stop/refiners.md#the-lithuanian-break-precedes-the-shock",
+      "reason": "A break in product reporting may affect membership in the selected group. The sensitivity check excludes disputed data."
+    },
+    {
+      "source": "q:capacity.retention",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-value",
+        "claim:stop-local"
+      ],
+      "locator": "research/trade-stop/refiners.md#the-lithuanian-break-precedes-the-shock",
+      "reason": "To distinguish incentives from changes in output, the next study needs enacted product limits and accepted exemptions."
+    }
+  ]
+}

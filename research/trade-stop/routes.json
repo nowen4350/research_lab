@@ -1,0 +1,268 @@
+{
+  "sources": {
+    "bill": {
+      "kind": "commercial preview",
+      "url": "https://www.tradeint.com/search/united-states/import-data/hs-code/841510/",
+      "locator": "Snapshot read 2026-12-25, dated August 25 on opening. Rows 1 and 2, reported May 2026, Indonesia to US, exporter PT Jaya. Importers hidden. Counts as displayed. Dynamic listing. No archived manifests."
+    },
+    "spec": {
+      "kind": "product sheet",
+      "file": "durastar.pdf",
+      "locator": "pp. 1, 2 and 4, PTHP columns 2 and 3"
+    },
+    "disclosure": {
+      "kind": "issuer",
+      "file": "guarantees.pdf",
+      "locator": "Midea disclosure 2026-012, p. 5, holdings in PT Jaya Refrigeration Equipment and Midea America Corp."
+    },
+    "cert": {
+      "kind": "certificate registry",
+      "file": "jaya-audit.html",
+      "locator": "JRQQ01, scope and status, through 13 March 2027 as read"
+    },
+    "roster": {
+      "kind": "lab evidence",
+      "file": "../leverage/companies.json",
+      "locator": "registry, KUKA Robotics Corporation, US-MI, ultimate jurisdiction CN"
+    },
+    "report": {
+      "kind": "lab evidence",
+      "file": "../leverage/relationships.json",
+      "locator": "2025 group reports and GLEIF 2026-12-21. See companies.md and cooling.md for primary locators."
+    },
+    "notice": {
+      "kind": "public recall",
+      "file": "recall-cpsc-all.json",
+      "locator": "CPSC recall 25-320, group of models only"
+    }
+  },
+  "models": [
+    {
+      "id": "DRPTHP09Y32351A",
+      "period": "2026-05",
+      "pieces": 95,
+      "kg": 4528,
+      "net_lb10": 1047,
+      "ship_lb10": 1135,
+      "r32_oz10": 226
+    },
+    {
+      "id": "DRPTHP12Y32351A",
+      "period": "2026-05",
+      "pieces": 95,
+      "kg": 4676,
+      "net_lb10": 1102,
+      "ship_lb10": 1190,
+      "r32_oz10": 268
+    }
+  ],
+  "entities": {
+    "jaya": "PT Jaya Refrigeration Equipment",
+    "household-ac": "Household air conditioners",
+    "durastar": "Durastar",
+    "25-320": "CPSC recall 25-320 (all models)",
+    "midea-america": "Midea America Corp."
+  },
+  "fields": [
+    "subject",
+    "relation",
+    "object",
+    "evidence_date",
+    "source",
+    "scope"
+  ],
+  "edges": [
+    [
+      "jaya",
+      "reported_group",
+      "midea",
+      "2026-03-31",
+      "disclosure",
+      "100% group holding"
+    ],
+    [
+      "midea-america",
+      "reported_group",
+      "midea",
+      "2026-03-31",
+      "disclosure",
+      "100% group holding"
+    ],
+    [
+      "jaya",
+      "jurisdiction",
+      "ID",
+      "2026-03-31",
+      "disclosure",
+      "Indonesia"
+    ],
+    [
+      "midea-america",
+      "jurisdiction",
+      "US",
+      "2026-03-31",
+      "disclosure",
+      "United States"
+    ],
+    [
+      "jaya",
+      "capability",
+      "household-ac",
+      "2026-12-25",
+      "cert",
+      "Certification scope only"
+    ],
+    [
+      "midea",
+      "jurisdiction",
+      "CN",
+      "2026-12-21",
+      "roster",
+      "Mainland China"
+    ],
+    [
+      "km",
+      "consolidated_by",
+      "midea",
+      "2026-12-21",
+      "report",
+      "Ultimate consolidator"
+    ],
+    [
+      "km",
+      "consolidated_by",
+      "kg",
+      "2026-12-21",
+      "report",
+      "Direct consolidator"
+    ],
+    [
+      "kg",
+      "jurisdiction",
+      "DE",
+      "2026-12-21",
+      "roster",
+      "Germany"
+    ],
+    [
+      "km",
+      "jurisdiction",
+      "US",
+      "2026-12-21",
+      "roster",
+      "US-MI"
+    ],
+    [
+      "cc",
+      "consolidated_by",
+      "cg",
+      "2026-12-21",
+      "report",
+      "Direct and ultimate"
+    ],
+    [
+      "cg",
+      "jurisdiction",
+      "US",
+      "2026-12-21",
+      "roster",
+      "US-DE"
+    ],
+    [
+      "gd",
+      "reported_group",
+      "midea",
+      "2026-04-24",
+      "report",
+      "80% total in 2025 report"
+    ],
+    [
+      "gd",
+      "minority_investor",
+      "cg",
+      "2026-04-24",
+      "report",
+      "20% through affiliate"
+    ],
+    [
+      "cg",
+      "agreement_with",
+      "midea",
+      "2026-04-24",
+      "report",
+      "Framework includes other products. No delivery inference"
+    ],
+    [
+      "25-320",
+      "manufacturer",
+      "gd",
+      "2025-06-05",
+      "report",
+      "CPSC recall group"
+    ],
+    [
+      "25-320",
+      "reported_manufacture",
+      "CN",
+      "2025-06-05",
+      "notice",
+      "One of two countries in recall group"
+    ],
+    [
+      "25-320",
+      "reported_manufacture",
+      "TH",
+      "2025-06-05",
+      "notice",
+      "One of two countries in recall group"
+    ],
+    [
+      "DRPTHP09Y32351A",
+      "declared_origin",
+      "ID",
+      "2026-12-25",
+      "bill",
+      "Preview row dated 2026-05"
+    ],
+    [
+      "DRPTHP09Y32351A",
+      "exporter",
+      "jaya",
+      "2026-12-25",
+      "bill",
+      "Exporter. Actual manufacturer unresolved"
+    ],
+    [
+      "DRPTHP09Y32351A",
+      "brand",
+      "durastar",
+      "2026-12-25",
+      "spec",
+      "Exact model, no buyer attribution"
+    ],
+    [
+      "DRPTHP12Y32351A",
+      "declared_origin",
+      "ID",
+      "2026-12-25",
+      "bill",
+      "Preview row dated 2026-05"
+    ],
+    [
+      "DRPTHP12Y32351A",
+      "exporter",
+      "jaya",
+      "2026-12-25",
+      "bill",
+      "Exporter. Actual manufacturer unresolved"
+    ],
+    [
+      "DRPTHP12Y32351A",
+      "brand",
+      "durastar",
+      "2026-12-25",
+      "spec",
+      "Exact model, no buyer attribution"
+    ]
+  ]
+}

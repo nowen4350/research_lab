@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (61)
+## Ready to investigate (65)
 
 <a id="search-review"></a>
 
@@ -153,11 +153,23 @@ Use civilian supplies with dated expirations. Identify the next distinct solicit
 
 The China share of HFC-32 differs sharply between neat and contained material. A component can be available while service packaging is scarce.
 
-Find two matched civilian equipment cohorts and dated service orders with accepted substitutes, held inventory, completion dates and cylinder availability. Preserve separate exporter and production fields.
+Cooling import deadlines diverge by product. A national breakdown survey gives duration and affordability but no matched refrigerant inventory. Link two equipment cohorts to cylinder stocks, approved substitutions and repair completions before testing late service. [Continue here](../research/trade-stop/households.md)
 
 **Test**  Before opening a later season, fix demand intervals, a fill deadline and a local alternative rule. Compare missed service rates with predictions using neat imports only, component balance and available alternatives. Count unresolved jobs.
 
 `capacity.cooling` · collect · about 60 min for the next step · [research/leverage/cooling.md](../research/leverage/cooling.md)
+
+<a id="capacity-diversion"></a>
+
+### How much of the rise in alternative imports comes from new production?
+
+Thai exports and US arrivals can be reconciled by shipment lags even with the wrong year of factory sales. Matching totals alone does not identify new production.
+
+Pair monthly output, domestic deliveries, opening and closing stocks and shipments by destination for two equipment classes at the same plants. Require a matched physical unit and retain the reported origin of components.
+
+**Test**  Lock baseline and lag bounds before two later quarters. Separate faster production, inventory draw and diversion from other customers. Report incremental purchases from the interrupted economy and coverage of missing plants. Compare with wrong-year and wrong-product controls.
+
+`capacity.diversion` · collect · about 60 min for the next step · [research/trade-stop/factories.md](../research/trade-stop/factories.md)
 
 <a id="capacity-factory"></a>
 
@@ -177,11 +189,23 @@ Two developer cohorts reverse direction on estimated work per implementation min
 
 One FY2019 award probably matches two imported forklifts yet carries a US origin code. A known enforcement case is a poor rate sample.
 
-Choose a complete civilian purchase frame with receiving records. Have two readers link manufacturer, seller and product before opening recorded origin, including cases with no suspected problem.
+In 1,295 later recalled products, location plus role helped the manufacturing label, yet the full model misclassified 146 of 351 negatives. Freeze rules before collecting a complete civilian purchase frame with independent receipts, origin labels, unmatched cases and two readers. [Continue here](../research/trade-stop/recall.md)
 
 **Test**  Compare recipient, country, dated corporate records and full product evidence against adjudicated receipt and origin as separate labels. Keep unmatched cases, wrong dates and agreement by reader. Report rates by reporting rule.
 
 `capacity.origins` · check · about 60 min for the next step · [research/leverage/companies.md](../research/leverage/companies.md)
+
+<a id="capacity-redirect"></a>
+
+### Which existing buyers can accept a diverted input before the next batch?
+
+Keeping the same national recipe but changing buyer acceptance cuts the illustrative US ceiling by ten points. A cheaper part can be unusable without a complement.
+
+Find a dated panel of civilian orders, acceptance tests, buyer-specific stock and outcomes on rejected as well as approved substitutes. Identify when orders were allowed to change.
+
+**Test**  Hold out the next interruption. Compare absolute errors for next-batch deliveries and missed deadlines under proportional orders, priority, measured qualification and free reassignment. Report incomplete inputs, abstentions and sensitivity to product aggregation.
+
+`capacity.redirect` · check · about 60 min for the next step · [research/trade-stop/economy.md](../research/trade-stop/economy.md)
 
 <a id="capacity-remedies"></a>
 
@@ -567,6 +591,18 @@ Find a provider reporting paid and available GPU-hours by region, GPU family and
 
 `capacity.rentals` · collect · about 60 min for the next step · [research/data-centers/gpu-market.md](../research/data-centers/gpu-market.md)
 
+<a id="capacity-retention"></a>
+
+### Does a documented export limit predict who loses physical deliveries in a supply shortage?
+
+Most of seven reporting economies favored local deliveries in a relative comparison, but pooling barrels reversed the second quarter of that comparison.
+
+Record dated implementation, exceptions, maintenance, inventories and product-level domestic and export volumes before opening revised and later fuel balances.
+
+**Test**  Compare forecasts using enacted eligibility and historical allocations with flat retention, on new months and on untreated products. Keep country and quantity weighting separate. Flag reporting breaks against measured runs before scoring.
+
+`capacity.retention` · check · about 60 min for the next step · [research/trade-stop/refiners.md](../research/trade-stop/refiners.md)
+
 <a id="capacity-robots"></a>
 
 ### Which robot designs need the most new magnet production for the same service?
@@ -662,6 +698,18 @@ On 91 targets in 22 held-out people the far versus near scan log-score differenc
 **Test**  Hold out sites and later scans. Report interval coverage, threshold calibration, missing follow-up and net value at several loss ratios. Abstain outside support.
 
 `worlds.patient` · check · about 60 min for the next step · Needs [worlds.scans](#worlds-scans), [worlds.tail](#worlds-tail) · [research/growth-feasibility/README.md](../research/growth-feasibility/README.md)
+
+<a id="worlds-reservation"></a>
+
+### Does a purchase commitment add qualified output when shortage prices disappear?
+
+A backstop can pay for a deterrent alternative even when the supplier cannot earn a premium after entry. A firm offtake agreement and a memorandum have different evidence requirements.
+
+Find a dated purchase floor and a comparable unprotected line. Record the commissioning plan, pre-existing production, contracted volumes and qualified sales before looking at post-contract low-price quarters.
+
+**Test**  Compare incremental qualified deliveries per committed unit in low- and high-price periods against the locked plans and controls. Measure floor payments separately. Test for pretrends and keep selection into the contract explicit.
+
+`worlds.reservation` · check · about 60 min for the next step · [research/trade-stop/game.md](../research/trade-stop/game.md)
 
 <a id="worlds-roster"></a>
 

@@ -1,0 +1,397 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-months",
+      "title": "US imports of air-conditioning machines and separately shipped compressors, reported in items",
+      "status": "observed",
+      "test": "Require reporter, period, product, unit and estimation flags. Compare annual totals and retain missing coverage."
+    },
+    {
+      "id": "claim:stop-offset",
+      "title": "Other origins filled 43.5% of the equipment loss and 97% of the compressor loss in May–July 2025",
+      "status": "observed",
+      "test": "Repeat in another interruption with matched demand and lead times. Compare year-on-year offsets without assigning a cause."
+    },
+    {
+      "id": "assumption:stop-coverage",
+      "title": "Monthly 2026 imports set the requirement for immediately usable replacement items",
+      "status": "scenario",
+      "test": "Reject where model, capacity, domestic output, repairs, stock at a distributor or a different due date changes the need."
+    },
+    {
+      "id": "assumption:stop-march",
+      "title": "Every surviving source can supply one quarter more starting in March",
+      "status": "scenario",
+      "test": "Check signed orders, arrival dates and qualified producers. Replace the common rate with observed unit increments by supplier."
+    },
+    {
+      "id": "model:stop-prefix",
+      "title": "A delivery covers one on-time order and unused stock carries forward within a compatible class",
+      "status": "scenario",
+      "test": "Replay shortages on all prefixes and compare late fills, spoilage, delivery variability and alternate eligibility rules."
+    },
+    {
+      "id": "claim:stop-receipts",
+      "title": "86.44% of 2026 US equipment imports remain after a direct stop and 64.83% after a further quarter loss",
+      "status": "conditional",
+      "test": "Replace reported partner with actual assembly and upstream evidence. Compare the same period of 2025 and the Thai overlap bounds."
+    },
+    {
+      "id": "evidence:stop-lines",
+      "title": "US detailed equipment lines and their monthly origin quantities",
+      "status": "observed",
+      "test": "Check historical code coverage, quantity units and agreement with the total. Check heat pumps and other equipment separately."
+    },
+    {
+      "id": "model:stop-separate",
+      "title": "Keep the five tariff classes distinct when computing the minimum opening inventory",
+      "status": "scenario",
+      "test": "Compare actual compatibility and transfers between the classes. Confirm that each unit arrives by the month needed."
+    },
+    {
+      "id": "claim:stop-deadlines",
+      "title": "Separating five classes raises required opening stock from 161,250 to 488,535 despite sufficient aggregate supply",
+      "status": "conditional",
+      "test": "Test matched opening inventory, due dates and permitted swaps. Changing any of them can change the needed cover."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-months",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/ac202201.json",
+        "research/trade-stop/files.json#/documents/ac202202.json",
+        "research/trade-stop/files.json#/documents/ac202203.json",
+        "research/trade-stop/files.json#/documents/ac202204.json",
+        "research/trade-stop/files.json#/documents/ac202205.json",
+        "research/trade-stop/files.json#/documents/ac202206.json",
+        "research/trade-stop/files.json#/documents/ac202207.json",
+        "research/trade-stop/files.json#/documents/ac202208.json",
+        "research/trade-stop/files.json#/documents/ac202209.json",
+        "research/trade-stop/files.json#/documents/ac202210.json",
+        "research/trade-stop/files.json#/documents/ac202211.json",
+        "research/trade-stop/files.json#/documents/ac202212.json",
+        "research/trade-stop/files.json#/documents/ac202301.json",
+        "research/trade-stop/files.json#/documents/ac202302.json",
+        "research/trade-stop/files.json#/documents/ac202303.json",
+        "research/trade-stop/files.json#/documents/ac202304.json",
+        "research/trade-stop/files.json#/documents/ac202305.json",
+        "research/trade-stop/files.json#/documents/ac202306.json",
+        "research/trade-stop/files.json#/documents/ac202307.json",
+        "research/trade-stop/files.json#/documents/ac202308.json",
+        "research/trade-stop/files.json#/documents/ac202309.json",
+        "research/trade-stop/files.json#/documents/ac202310.json",
+        "research/trade-stop/files.json#/documents/ac202311.json",
+        "research/trade-stop/files.json#/documents/ac202312.json",
+        "research/trade-stop/files.json#/documents/ac202401.json",
+        "research/trade-stop/files.json#/documents/ac202402.json",
+        "research/trade-stop/files.json#/documents/ac202403.json",
+        "research/trade-stop/files.json#/documents/ac202404.json",
+        "research/trade-stop/files.json#/documents/ac202405.json",
+        "research/trade-stop/files.json#/documents/ac202406.json",
+        "research/trade-stop/files.json#/documents/ac202407.json",
+        "research/trade-stop/files.json#/documents/ac202408.json",
+        "research/trade-stop/files.json#/documents/ac202409.json",
+        "research/trade-stop/files.json#/documents/ac202410.json",
+        "research/trade-stop/files.json#/documents/ac202411.json",
+        "research/trade-stop/files.json#/documents/ac202412.json",
+        "research/trade-stop/files.json#/documents/ac202501.json",
+        "research/trade-stop/files.json#/documents/ac202502.json",
+        "research/trade-stop/files.json#/documents/ac202503.json",
+        "research/trade-stop/files.json#/documents/ac202504.json",
+        "research/trade-stop/files.json#/documents/ac202505.json",
+        "research/trade-stop/files.json#/documents/ac202506.json",
+        "research/trade-stop/files.json#/documents/ac202507.json",
+        "research/trade-stop/files.json#/documents/ac202508.json",
+        "research/trade-stop/files.json#/documents/ac202509.json",
+        "research/trade-stop/files.json#/documents/ac202510.json",
+        "research/trade-stop/files.json#/documents/ac202511.json",
+        "research/trade-stop/files.json#/documents/ac202512.json",
+        "research/trade-stop/files.json#/documents/ac202601.json",
+        "research/trade-stop/files.json#/documents/ac202602.json",
+        "research/trade-stop/files.json#/documents/ac202603.json",
+        "research/trade-stop/files.json#/documents/ac202604.json",
+        "research/trade-stop/files.json#/documents/ac202605.json",
+        "research/trade-stop/files.json#/documents/ac202606.json",
+        "research/trade-stop/files.json#/documents/ac202607.json",
+        "research/trade-stop/files.json#/documents/ac202608.json",
+        "research/trade-stop/files.json#/documents/ac202609.json",
+        "research/trade-stop/files.json#/documents/ac202610.json",
+        "research/trade-stop/files.json#/documents/items2023.json",
+        "research/trade-stop/files.json#/documents/items2024.json",
+        "research/trade-stop/files.json#/documents/items2025.json",
+        "research/trade-stop/files.json#/documents/mix202501.json",
+        "research/trade-stop/files.json#/documents/mix202502.json",
+        "research/trade-stop/files.json#/documents/mix202503.json",
+        "research/trade-stop/files.json#/documents/mix202504.json",
+        "research/trade-stop/files.json#/documents/mix202505.json",
+        "research/trade-stop/files.json#/documents/mix202506.json",
+        "research/trade-stop/files.json#/documents/mix202507.json",
+        "research/trade-stop/files.json#/documents/mix202508.json",
+        "research/trade-stop/files.json#/documents/mix202509.json",
+        "research/trade-stop/files.json#/documents/mix202510.json",
+        "research/trade-stop/files.json#/documents/mix202601.json",
+        "research/trade-stop/files.json#/documents/mix202602.json",
+        "research/trade-stop/files.json#/documents/mix202603.json",
+        "research/trade-stop/files.json#/documents/mix202604.json",
+        "research/trade-stop/files.json#/documents/mix202605.json",
+        "research/trade-stop/files.json#/documents/mix202606.json",
+        "research/trade-stop/files.json#/documents/mix202607.json",
+        "research/trade-stop/files.json#/documents/mix202608.json",
+        "research/trade-stop/files.json#/documents/mix202609.json",
+        "research/trade-stop/files.json#/documents/mix202610.json",
+        "research/trade-stop/files.json#/documents/trade.html",
+        "research/trade-stop/disruption.py",
+        "research/trade-stop/disruption.json",
+        "research/trade-stop/commerce.py",
+        "research/trade-stop/commerce.json"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-changed-at-customs",
+      "reason": "World, Chinese and partner flows share periods and item definitions. The first incomplete year remains outside the comparisons."
+    },
+    {
+      "source": "research/trade-stop/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-offset"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-changed-at-customs",
+      "reason": "The same months a year earlier are a historical reference. Both equipment predictions fail on the locked rules."
+    },
+    {
+      "source": "claim:stop-offset",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-months",
+        "research/trade-stop/windows-protocol.md",
+        "research/trade-stop/predictions.py",
+        "research/trade-stop/windows-lock.json",
+        "field:research/trade-stop/disruption.json#/goods/may_july/2025/841510/lost",
+        "field:research/trade-stop/disruption.json#/goods/may_july/2025/841430/other_change"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-changed-at-customs",
+      "reason": "The same months a year earlier are a historical reference. Both equipment predictions fail on the locked rules."
+    },
+    {
+      "source": "research/trade-stop/cooling.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/cooling.md"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-changed-at-customs",
+      "reason": "The annual shift was known before opening the monthly windows."
+    },
+    {
+      "source": "model:stop-prefix",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-months",
+        "research/trade-stop/cooling.py",
+        "research/trade-stop/cooling.json"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-an-interruption-can-remove",
+      "reason": "Subtract each order once and bound overlapping upstream and delivery interruptions. Earlier misses cannot be undone."
+    },
+    {
+      "source": "model:stop-prefix",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-deliveries",
+        "assumption:stop-coverage"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-an-interruption-can-remove",
+      "reason": "The stop removes reported China items first. Additional losses refer only to the surviving pool."
+    },
+    {
+      "source": "research/trade-stop/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-receipts"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-an-interruption-can-remove",
+      "reason": "The denominator is the ten-month equipment requirement alone. Separate compressors cannot be added to it."
+    },
+    {
+      "source": "claim:stop-receipts",
+      "relation": "uses",
+      "targets": [
+        "model:stop-prefix",
+        "field:research/trade-stop/cooling.json#/841510/2026/direct/arrivals",
+        "field:research/trade-stop/cooling.json#/841510/2026/add_25/arrivals"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-an-interruption-can-remove",
+      "reason": "The denominator is the ten-month equipment requirement alone. Separate compressors cannot be added to it."
+    },
+    {
+      "source": "model:stop-prefix",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ImportCalendar.overlap"
+      ],
+      "locator": "research/trade-stop/cooling.md#what-an-interruption-can-remove",
+      "reason": "With two nonnegative losses in the same finite surviving pool, bound the union rather than adding losses twice."
+    },
+    {
+      "source": "evidence:stop-lines",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/part-202508-3040.json",
+        "research/trade-stop/files.json#/documents/part-202508-3060.json",
+        "research/trade-stop/files.json#/documents/part-202508-3080.json",
+        "research/trade-stop/files.json#/documents/part-202508-6000.json",
+        "research/trade-stop/files.json#/documents/part-202508-9000.json",
+        "research/trade-stop/files.json#/documents/part-202509-3040.json",
+        "research/trade-stop/files.json#/documents/part-202509-3060.json",
+        "research/trade-stop/files.json#/documents/part-202509-3080.json",
+        "research/trade-stop/files.json#/documents/part-202509-6000.json",
+        "research/trade-stop/files.json#/documents/part-202509-9000.json",
+        "research/trade-stop/files.json#/documents/part-202510-3040.json",
+        "research/trade-stop/files.json#/documents/part-202510-3060.json",
+        "research/trade-stop/files.json#/documents/part-202510-3080.json",
+        "research/trade-stop/files.json#/documents/part-202510-6000.json",
+        "research/trade-stop/files.json#/documents/part-202510-9000.json",
+        "research/trade-stop/files.json#/documents/stat-202401.json",
+        "research/trade-stop/files.json#/documents/stat-202402.json",
+        "research/trade-stop/files.json#/documents/stat-202403.json",
+        "research/trade-stop/files.json#/documents/stat-202404.json",
+        "research/trade-stop/files.json#/documents/stat-202405.json",
+        "research/trade-stop/files.json#/documents/stat-202406.json",
+        "research/trade-stop/files.json#/documents/stat-202407.json",
+        "research/trade-stop/files.json#/documents/stat-202408.json",
+        "research/trade-stop/files.json#/documents/stat-202409.json",
+        "research/trade-stop/files.json#/documents/stat-202410.json",
+        "research/trade-stop/files.json#/documents/stat-202411.json",
+        "research/trade-stop/files.json#/documents/stat-202412.json",
+        "research/trade-stop/files.json#/documents/stat-202501.json",
+        "research/trade-stop/files.json#/documents/stat-202502.json",
+        "research/trade-stop/files.json#/documents/stat-202503.json",
+        "research/trade-stop/files.json#/documents/stat-202504.json",
+        "research/trade-stop/files.json#/documents/stat-202505.json",
+        "research/trade-stop/files.json#/documents/stat-202506.json",
+        "research/trade-stop/files.json#/documents/stat-202507.json",
+        "research/trade-stop/files.json#/documents/stat-202508.json",
+        "research/trade-stop/files.json#/documents/stat-202509.json",
+        "research/trade-stop/files.json#/documents/stat-202510.json",
+        "research/trade-stop/files.json#/documents/stat-202511.json",
+        "research/trade-stop/files.json#/documents/stat-202512.json",
+        "research/trade-stop/files.json#/documents/stat-202601.json",
+        "research/trade-stop/files.json#/documents/stat-202602.json",
+        "research/trade-stop/files.json#/documents/stat-202603.json",
+        "research/trade-stop/files.json#/documents/stat-202604.json",
+        "research/trade-stop/files.json#/documents/stat-202605.json",
+        "research/trade-stop/files.json#/documents/stat-202606.json",
+        "research/trade-stop/files.json#/documents/stat-202607.json",
+        "research/trade-stop/files.json#/documents/stat-202608.json",
+        "research/trade-stop/files.json#/documents/stat-202609.json",
+        "research/trade-stop/files.json#/documents/stat-202610.json",
+        "research/trade-stop/files.json#/documents/ushts84.pdf",
+        "research/trade-stop/tariff.py",
+        "research/trade-stop/tariff.json",
+        "research/trade-stop/tariff-protocol.md",
+        "research/trade-stop/tariff_rules.py",
+        "research/trade-stop/tariff-lock.json",
+        "evidence:stop-months"
+      ],
+      "locator": "research/trade-stop/cooling.md#when-the-extra-units-arrive",
+      "reason": "Detailed lines share dates and a control total with the aggregate reader. One of three predictions survived disaggregation."
+    },
+    {
+      "source": "model:stop-separate",
+      "relation": "uses",
+      "targets": [
+        "model:stop-prefix",
+        "evidence:stop-lines"
+      ],
+      "locator": "research/trade-stop/cooling.md#when-the-extra-units-arrive",
+      "reason": "Each class gets its own running deficit before the stock requirements are added."
+    },
+    {
+      "source": "model:stop-separate",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-march"
+      ],
+      "locator": "research/trade-stop/cooling.md#when-the-extra-units-arrive",
+      "reason": "The same delayed increase is applied to the survivors of each class, subject to whole units."
+    },
+    {
+      "source": "research/trade-stop/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-deadlines"
+      ],
+      "locator": "research/trade-stop/cooling.md#when-the-extra-units-arrive",
+      "reason": "One pooled prefix and the sum of five separate peaks answer different compatibility questions."
+    },
+    {
+      "source": "claim:stop-deadlines",
+      "relation": "uses",
+      "targets": [
+        "model:stop-separate",
+        "field:research/trade-stop/tariff.json#/shocks/2026/delayed_minimum_stock_all",
+        "field:research/trade-stop/tariff.json#/shocks/2026/delayed_minimum_stock_separate",
+        "field:research/trade-stop/cooling.json#/841510/2026/expand_25_march/arrivals"
+      ],
+      "locator": "research/trade-stop/cooling.md#when-the-extra-units-arrive",
+      "reason": "One pooled prefix and the sum of five separate peaks answer different compatibility questions."
+    },
+    {
+      "source": "model:stop-separate",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Replacement.all_prefixes",
+        "lean:ResearchLab.Replacement.contract_iff",
+        "lean:ResearchLab.Replacement.gap",
+        "lean:ResearchLab.Replacement.length_contract",
+        "lean:ResearchLab.Replacement.too_late",
+        "lean:ResearchLab.Replacement.totals",
+        "lean:ResearchLab.Pooling.pooling",
+        "lean:ResearchLab.Pooling.subadditive",
+        "lean:Studies.FiveClasses.separate",
+        "lean:Studies.FiveClasses.shared",
+        "lean:Studies.FiveClasses.stock_each",
+        "lean:Studies.ImportCalendar.constant_iff",
+        "lean:Studies.ImportCalendar.early_misses",
+        "lean:Studies.ImportCalendar.march_cannot_fix"
+      ],
+      "locator": "research/trade-stop/cooling.md#when-the-extra-units-arrive",
+      "reason": "Use integer counts by deadline, a nonnegative opening stock and nonnegative additions. The application checks monthly lists and separate versus pooled prefixes."
+    },
+    {
+      "source": "model:stop-separate",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Replacement.Period",
+        "lean:ResearchLab.Replacement.contract",
+        "lean:ResearchLab.Replacement.missed",
+        "lean:ResearchLab.Replacement.orders",
+        "lean:ResearchLab.Replacement.reserve",
+        "lean:ResearchLab.Replacement.supply",
+        "lean:ResearchLab.Pooling.together",
+        "lean:Studies.FiveClasses.Series",
+        "lean:Studies.FiveClasses.classes",
+        "lean:Studies.FiveClasses.h3040",
+        "lean:Studies.FiveClasses.h3060",
+        "lean:Studies.FiveClasses.h3080",
+        "lean:Studies.FiveClasses.h6000",
+        "lean:Studies.FiveClasses.h9000",
+        "lean:Studies.FiveClasses.ramp",
+        "lean:Studies.ImportCalendar.delayed",
+        "lean:Studies.ImportCalendar.direct",
+        "lean:Studies.ImportCalendar.monthly"
+      ],
+      "locator": "research/trade-stop/cooling.md#when-the-extra-units-arrive",
+      "reason": "Use integer counts by deadline, a nonnegative opening stock and nonnegative additions. The application checks monthly lists and separate versus pooled prefixes."
+    },
+    {
+      "source": "q:capacity.backup",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-deadlines"
+      ],
+      "locator": "research/trade-stop/cooling.md#when-the-extra-units-arrive",
+      "reason": "The separate and common deadline requirements motivate testing the actual overlap of backup pools."
+    }
+  ]
+}

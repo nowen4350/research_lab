@@ -1,0 +1,181 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:stop-jare",
+      "title": "Lynas and JARE firm purchase terms, conditional ceiling and implementation",
+      "status": "observed",
+      "test": "Compare confirmed delivery and actual floor payments with the contractual minimum. Seek an independent counterparty account."
+    },
+    {
+      "id": "evidence:stop-truce",
+      "title": "Announcements and specific implementing dates for trade measures",
+      "status": "observed",
+      "test": "Check each covered transaction against the applicable order and later implementing action."
+    },
+    {
+      "id": "assumption:stop-visibility",
+      "title": "The sender sees the build and the buyer can commit to paying for it even in quiet states",
+      "status": "scenario",
+      "test": "Check enforceability, review dates, knowledge of the build and changes in strategic incentives from the payment itself."
+    },
+    {
+      "id": "assumption:stop-premium",
+      "title": "Only continuing pressure earns the supplier a scarcity premium above ordinary business",
+      "status": "scenario",
+      "test": "Compare low-price period sales and standby revenue. A floor, substitute buyer or recurring option value can change the resulting investment."
+    },
+    {
+      "id": "model:stop-underwriting",
+      "title": "Observable capacity choice before the economic pressure game",
+      "status": "scenario",
+      "test": "Reproduce all ties and compare the fee rule to enumeration. Vary the value of a concession, the premium, the cost and the stress weight."
+    },
+    {
+      "id": "claim:stop-deter",
+      "title": "A better physical option can lose its scarcity income and need a buyer commitment",
+      "status": "conditional",
+      "test": "Check whether low-price deliveries are additional relative to existing plans and compare alternative strategic payoffs."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:stop-jare",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/jare-agm.pdf",
+        "research/trade-stop/files.json#/documents/jare-dec.pdf",
+        "research/trade-stop/files.json#/documents/jare-mou.pdf",
+        "research/trade-stop/files.json#/documents/jare.pdf"
+      ],
+      "locator": "research/trade-stop/game.md#what-can-be-observed",
+      "reason": "The March release gives exact terms and two later issuer statements confirm the minimum. A separate memorandum is nonbinding."
+    },
+    {
+      "source": "evidence:stop-truce",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/files.json#/documents/cn-notice.html",
+        "research/trade-stop/files.json#/documents/cn-trade.html",
+        "research/trade-stop/files.json#/documents/ships-notice.pdf",
+        "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/"
+      ],
+      "locator": "research/trade-stop/game.md#what-can-be-observed",
+      "reason": "The December extension and the earlier national schedules have different scopes."
+    },
+    {
+      "source": "research/trade-stop/game.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-jare",
+        "evidence:stop-truce"
+      ],
+      "locator": "research/trade-stop/game.md#what-can-be-observed",
+      "reason": "Separate a firm commitment and implementation record from general announcements."
+    },
+    {
+      "source": "research/trade-stop/game.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/refiners.md"
+      ],
+      "locator": "research/trade-stop/game.md#what-can-be-observed",
+      "reason": "The Korean case illustrates export relief conditional on domestic obligations."
+    },
+    {
+      "source": "model:stop-underwriting",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/games.py",
+        "research/leverage/pressure.md",
+        "research/trade-stop/investment.py",
+        "research/trade-stop/investment.json"
+      ],
+      "locator": "research/trade-stop/game.md#move-the-starting-point-back-one-decision",
+      "reason": "Continuation decisions and the receiver's payoffs use the prior pressure game. No probability or government preferences are fitted to the announcements."
+    },
+    {
+      "source": "model:stop-underwriting",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop-visibility",
+        "assumption:stop-premium"
+      ],
+      "locator": "research/trade-stop/game.md#move-the-starting-point-back-one-decision",
+      "reason": "The supplier enters on a tie. The buyer declines an optional payment on a tie and cannot prohibit self-financed entry."
+    },
+    {
+      "source": "research/trade-stop/game.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop-deter"
+      ],
+      "locator": "research/trade-stop/game.md#same-eligibility-to-build-different-incentive-to-do-it",
+      "reason": "The cutoff compares a gain of five with a cost of three at unit price. The partial option and unsolicited entry are separate counterexamples."
+    },
+    {
+      "source": "claim:stop-deter",
+      "relation": "uses",
+      "targets": [
+        "model:stop-underwriting",
+        "field:research/trade-stop/investment.json#/stress_continuations/base/receiver",
+        "field:research/trade-stop/investment.json#/stress_continuations/partial/receiver",
+        "field:research/trade-stop/investment.json#/stress_continuations/strong/receiver"
+      ],
+      "locator": "research/trade-stop/game.md#same-eligibility-to-build-different-incentive-to-do-it",
+      "reason": "The cutoff compares a gain of five with a cost of three at unit price. The partial option and unsolicited entry are separate counterexamples."
+    },
+    {
+      "source": "model:stop-underwriting",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Reservation.buyer_best",
+        "lean:ResearchLab.Reservation.defended",
+        "lean:ResearchLab.Reservation.deterred",
+        "lean:ResearchLab.Reservation.feasible",
+        "lean:ResearchLab.Reservation.outcome",
+        "lean:ResearchLab.Reservation.prevention",
+        "lean:ResearchLab.Reservation.relief",
+        "lean:ResearchLab.Reservation.supplier_best",
+        "lean:ResearchLab.Reservation.threshold",
+        "lean:Studies.CapacityChoice.choices",
+        "lean:Studies.CapacityChoice.costly",
+        "lean:Studies.CapacityChoice.cutoff",
+        "lean:Studies.CapacityChoice.market",
+        "lean:Studies.CapacityChoice.revenue",
+        "lean:Studies.CapacityChoice.unsolicited"
+      ],
+      "locator": "research/trade-stop/game.md#what-survived-checking",
+      "reason": "Backward choices and scaled integer utilities give the minimum acceptable nonnegative offer. Stress weights and payoff units are explicit scenarios."
+    },
+    {
+      "source": "model:stop-underwriting",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Reservation.Plan",
+        "lean:ResearchLab.Reservation.builds",
+        "lean:ResearchLab.Reservation.buyer",
+        "lean:ResearchLab.Reservation.funding",
+        "lean:ResearchLab.Reservation.needed",
+        "lean:ResearchLab.Reservation.offerFee",
+        "lean:ResearchLab.Reservation.persists",
+        "lean:ResearchLab.Reservation.supplier",
+        "lean:ResearchLab.Reservation.value",
+        "lean:Studies.CapacityChoice.base",
+        "lean:Studies.CapacityChoice.fullCover",
+        "lean:Studies.CapacityChoice.partialCover",
+        "lean:Studies.CapacityChoice.plan"
+      ],
+      "locator": "research/trade-stop/game.md#what-survived-checking",
+      "reason": "Backward choices and scaled integer utilities give the minimum acceptable nonnegative offer. Stress weights and payoff units are explicit scenarios."
+    },
+    {
+      "source": "q:worlds.reservation",
+      "relation": "uses",
+      "targets": [
+        "claim:stop-deter"
+      ],
+      "locator": "research/trade-stop/game.md#what-survived-checking",
+      "reason": "The future comparison needs evidence of output added by the commitment, including when premiums disappear."
+    }
+  ]
+}

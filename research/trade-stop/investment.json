@@ -1,0 +1,215 @@
+{
+  "checks": {
+    "different_funding_inputs": 44,
+    "fee_comparisons": 8800,
+    "game_pairs": 2592
+  },
+  "funding_times_total": {
+    "expensive": {
+      "build": false,
+      "cost": 6,
+      "fee": 0,
+      "gain": 5,
+      "hits": 1,
+      "minimum": 6,
+      "net_gain": 0,
+      "premium": 8,
+      "price": 1,
+      "total": 1
+    },
+    "partial": [
+      {
+        "build": false,
+        "cost": 3,
+        "fee": 0,
+        "gain": 0,
+        "hits": 0,
+        "minimum": 60,
+        "net_gain": 0,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": false,
+        "cost": 3,
+        "fee": 0,
+        "gain": 10,
+        "hits": 10,
+        "minimum": 20,
+        "net_gain": 0,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": false,
+        "cost": 3,
+        "fee": 0,
+        "gain": 12,
+        "hits": 12,
+        "minimum": 12,
+        "net_gain": 0,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": true,
+        "cost": 3,
+        "fee": 8,
+        "gain": 13,
+        "hits": 13,
+        "minimum": 8,
+        "net_gain": 5,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": true,
+        "cost": 3,
+        "fee": 0,
+        "gain": 15,
+        "hits": 15,
+        "minimum": 0,
+        "net_gain": 15,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": true,
+        "cost": 3,
+        "fee": 0,
+        "gain": 20,
+        "hits": 20,
+        "minimum": 0,
+        "net_gain": 20,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      }
+    ],
+    "strong": [
+      {
+        "build": false,
+        "cost": 3,
+        "fee": 0,
+        "gain": 0,
+        "hits": 0,
+        "minimum": 60,
+        "net_gain": 0,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": false,
+        "cost": 3,
+        "fee": 0,
+        "gain": 50,
+        "hits": 10,
+        "minimum": 60,
+        "net_gain": 0,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": false,
+        "cost": 3,
+        "fee": 0,
+        "gain": 60,
+        "hits": 12,
+        "minimum": 60,
+        "net_gain": 0,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": true,
+        "cost": 3,
+        "fee": 60,
+        "gain": 65,
+        "hits": 13,
+        "minimum": 60,
+        "net_gain": 5,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": true,
+        "cost": 3,
+        "fee": 60,
+        "gain": 75,
+        "hits": 15,
+        "minimum": 60,
+        "net_gain": 15,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      },
+      {
+        "build": true,
+        "cost": 3,
+        "fee": 60,
+        "gain": 100,
+        "hits": 20,
+        "minimum": 60,
+        "net_gain": 40,
+        "premium": 4,
+        "price": 1,
+        "total": 20
+      }
+    ],
+    "unsolicited": {
+      "build": true,
+      "cost": 3,
+      "fee": 0,
+      "gain": -4,
+      "hits": 1,
+      "minimum": 0,
+      "net_gain": -4,
+      "premium": 4,
+      "price": 1,
+      "total": 1
+    }
+  },
+  "stress_continuations": {
+    "base": {
+      "continued": false,
+      "held": false,
+      "initiated": true,
+      "receiver": -1
+    },
+    "less_valuable_concession": {
+      "base": {
+        "continued": false,
+        "held": true,
+        "initiated": false,
+        "receiver": 4
+      },
+      "partial": {
+        "continued": true,
+        "held": true,
+        "initiated": true,
+        "receiver": 0
+      }
+    },
+    "partial": {
+      "continued": true,
+      "held": true,
+      "initiated": true,
+      "receiver": 0
+    },
+    "strong": {
+      "continued": false,
+      "held": true,
+      "initiated": false,
+      "receiver": 4
+    }
+  }
+}
