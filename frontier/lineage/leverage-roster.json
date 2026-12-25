@@ -1,0 +1,484 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:public-catalogues",
+      "title": "Twelve producer-account queries returned 1,564 records. Dates are creation times on surviving listings.",
+      "status": "observed",
+      "test": "Review uncapped response coverage, every account, duplicate IDs, public flags, task, file size, missing fields and time zones."
+    },
+    {
+      "id": "claim:publisher-breadth",
+      "title": "Seven other accounts meet the large-listing rule and six have MIT or Apache tags. The original floors were four and two.",
+      "status": "observed",
+      "test": "Rebuild the account table and compare the screen before and after format exclusions. Recheck absent or delisted releases separately."
+    },
+    {
+      "id": "evidence:all-listing-texts",
+      "title": "Reading every eligible 2026 revision yields 72 separate texts and 47 cards. Forty separate texts match the compared license bodies.",
+      "status": "observed",
+      "test": "Verify each URL against its revision and label. Inspect header, appendix, scope and card-only limitations separately."
+    },
+    {
+      "id": "claim:license-bodies",
+      "title": "Four of eight additional publisher accounts have at least one separate 2026 text matching the MIT or Apache core. Conditions can differ within a publisher.",
+      "status": "observed",
+      "test": "Replace body matching with full scope review, retaining both the original files and any revisions. Check derivative obligations."
+    },
+    {
+      "id": "assumption:publication-moment",
+      "title": "The number of publishers is between zero and four. Only its expected count is supplied. A 60% average is a scenario.",
+      "status": "scenario",
+      "test": "Change the mean or supply joint information. Reject any inference that the historical panel specifies a 2027 mean."
+    },
+    {
+      "id": "model:mean-to-tail",
+      "title": "Binary mixtures of finite counts define the attainable mean and tail region without independence.",
+      "status": "scenario",
+      "test": "Mix extremal counts and verify every attainable pair is inside the sharp polygon."
+    },
+    {
+      "id": "claim:publisher-tail",
+      "title": "A probability over one half for at least two publishers follows from the average alone exactly above five eighths.",
+      "status": "conditional",
+      "test": "Check the two boundary lotteries and explicit means on either side of five eighths."
+    },
+    {
+      "id": "evidence:license-benchmark",
+      "title": "Of 96 qualifying 2025 listings, 82 were tagged MIT or Apache. 46 had separate files, 44 matched and none was unread.",
+      "status": "observed",
+      "test": "Recheck the 12 fixed revision lists, two original captures and 44 added responses with the locked body test."
+    },
+    {
+      "id": "claim:text-comparison",
+      "title": "Documented matches fell from 44/96 to 40/119. Equal weighting within the 11 accounts with listings in both years preserves the direction.",
+      "status": "observed",
+      "test": "Rebuild from the same editions. Check file variants, tags, contributors, inclusion, survivorship and incomplete coverage."
+    },
+    {
+      "id": "assumption:license-completions",
+      "title": "Only tagged listings without a separate license file can gain a favorable outcome in the sensitivity exercise. Other observed classifications are fixed.",
+      "status": "scenario",
+      "test": "A broader criterion that includes other agreements or omitted repositories changes the completion set and requires a new comparison."
+    },
+    {
+      "id": "claim:completion-gap",
+      "title": "For the later share to catch up it needs at least a 5/18 advantage in favorable completions among whole tag-only listings.",
+      "status": "conditional",
+      "test": "Enumerate the 1,776 completion pairs and check the 26 and 47 witness. Repeat after changes in denominators or eligibility."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:public-catalogues",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/roster-lock.json",
+        "research/leverage/roster-protocol.md",
+        "research/leverage/roster.py",
+        "research/leverage/publishers.json",
+        "research/leverage/files.json#/documents/list-ByteDance-Seed.json",
+        "research/leverage/files.json#/documents/list-MiniMaxAI.json",
+        "research/leverage/files.json#/documents/list-Qwen.json",
+        "research/leverage/files.json#/documents/list-XiaomiMiMo.json",
+        "research/leverage/files.json#/documents/list-baidu.json",
+        "research/leverage/files.json#/documents/list-deepseek-ai.json",
+        "research/leverage/files.json#/documents/list-inclusionAI.json",
+        "research/leverage/files.json#/documents/list-meituan-longcat.json",
+        "research/leverage/files.json#/documents/list-moonshotai.json",
+        "research/leverage/files.json#/documents/list-stepfun-ai.json",
+        "research/leverage/files.json#/documents/list-tencent.json",
+        "research/leverage/files.json#/documents/list-zai-org.json"
+      ],
+      "locator": "research/leverage/roster.md#freeze-the-screen-then-count",
+      "reason": "The two floors were set before retrieving the twelve responses. The main four are not counted as other accounts."
+    },
+    {
+      "source": "research/leverage/roster.md",
+      "relation": "reports",
+      "targets": [
+        "claim:publisher-breadth"
+      ],
+      "locator": "research/leverage/roster.md#freeze-the-screen-then-count",
+      "reason": "The primary test concerns appearance in a fixed set of responses."
+    },
+    {
+      "source": "claim:publisher-breadth",
+      "relation": "uses",
+      "targets": [
+        "evidence:public-catalogues"
+      ],
+      "locator": "research/leverage/roster.md#freeze-the-screen-then-count",
+      "reason": "The count is by account and UTC creation year."
+    },
+    {
+      "source": "evidence:all-listing-texts",
+      "relation": "uses",
+      "targets": [
+        "evidence:public-catalogues",
+        "research/leverage/publishing.py",
+        "research/leverage/publishers.json",
+        "research/leverage/files.json#/documents/apache-reference",
+        "research/leverage/files.json#/documents/mit-reference",
+        "research/leverage/files.json#/documents/terms-028544b2ffce",
+        "research/leverage/files.json#/documents/terms-0352df43ab9a",
+        "research/leverage/files.json#/documents/terms-08c8657f0229",
+        "research/leverage/files.json#/documents/terms-0a6536713b0b",
+        "research/leverage/files.json#/documents/terms-0a96b0a3c68f",
+        "research/leverage/files.json#/documents/terms-0ba747eda9d6",
+        "research/leverage/files.json#/documents/terms-19623ae192b5",
+        "research/leverage/files.json#/documents/terms-1b6df59d5f75",
+        "research/leverage/files.json#/documents/terms-1f398c937d60",
+        "research/leverage/files.json#/documents/terms-20eb193648df",
+        "research/leverage/files.json#/documents/terms-2109a6863fb1",
+        "research/leverage/files.json#/documents/terms-2314abdf9e38",
+        "research/leverage/files.json#/documents/terms-26e1bd6e011f",
+        "research/leverage/files.json#/documents/terms-28bf489f3e33",
+        "research/leverage/files.json#/documents/terms-2bf95e86ade3",
+        "research/leverage/files.json#/documents/terms-2c4299ecfbd5",
+        "research/leverage/files.json#/documents/terms-314113f8a7da",
+        "research/leverage/files.json#/documents/terms-32b76b6af107",
+        "research/leverage/files.json#/documents/terms-33a9925b1750",
+        "research/leverage/files.json#/documents/terms-3461a277cce3",
+        "research/leverage/files.json#/documents/terms-34f7c1ed096b",
+        "research/leverage/files.json#/documents/terms-35de83a18b58",
+        "research/leverage/files.json#/documents/terms-36f171c15db6",
+        "research/leverage/files.json#/documents/terms-4215ec29de87",
+        "research/leverage/files.json#/documents/terms-46a050bec130",
+        "research/leverage/files.json#/documents/terms-4c7a67683c9e",
+        "research/leverage/files.json#/documents/terms-4f96cc5eec29",
+        "research/leverage/files.json#/documents/terms-549c2b3a0fd5",
+        "research/leverage/files.json#/documents/terms-54a62bb00a50",
+        "research/leverage/files.json#/documents/terms-58a95bf3be09",
+        "research/leverage/files.json#/documents/terms-5f6244077ac6",
+        "research/leverage/files.json#/documents/terms-60032d966e63",
+        "research/leverage/files.json#/documents/terms-60d8d70770c6",
+        "research/leverage/files.json#/documents/terms-62af8fffb2f7",
+        "research/leverage/files.json#/documents/terms-64beeb8a0489",
+        "research/leverage/files.json#/documents/terms-653026b0ba07",
+        "research/leverage/files.json#/documents/terms-6821d6ad3681",
+        "research/leverage/files.json#/documents/terms-6a5a5f6a106b",
+        "research/leverage/files.json#/documents/terms-6ab344a65f07",
+        "research/leverage/files.json#/documents/terms-6b0d02b2912c",
+        "research/leverage/files.json#/documents/terms-6eebda59dd87",
+        "research/leverage/files.json#/documents/terms-6f040eebd79d",
+        "research/leverage/files.json#/documents/terms-705d81ee5156",
+        "research/leverage/files.json#/documents/terms-72e1d3230f6c",
+        "research/leverage/files.json#/documents/terms-74797c9c6237",
+        "research/leverage/files.json#/documents/terms-78037597c0ed",
+        "research/leverage/files.json#/documents/terms-7872f01b1d1f",
+        "research/leverage/files.json#/documents/terms-7a6274439e29",
+        "research/leverage/files.json#/documents/terms-7c09739fd136",
+        "research/leverage/files.json#/documents/terms-7eb5002f6aad",
+        "research/leverage/files.json#/documents/terms-7fb48d708ca6",
+        "research/leverage/files.json#/documents/terms-812d96e10a0d",
+        "research/leverage/files.json#/documents/terms-82051a683eeb",
+        "research/leverage/files.json#/documents/terms-834bf5ffe304",
+        "research/leverage/files.json#/documents/terms-8472618112ab",
+        "research/leverage/files.json#/documents/terms-8821d1de13c3",
+        "research/leverage/files.json#/documents/terms-88d48c5a46e1",
+        "research/leverage/files.json#/documents/terms-89f8441a8702",
+        "research/leverage/files.json#/documents/terms-8c98d18feefe",
+        "research/leverage/files.json#/documents/terms-8f11016727d9",
+        "research/leverage/files.json#/documents/terms-9532d650151d",
+        "research/leverage/files.json#/documents/terms-9ab15d2b55a7",
+        "research/leverage/files.json#/documents/terms-9b78da3f9149",
+        "research/leverage/files.json#/documents/terms-9c9d569b9183",
+        "research/leverage/files.json#/documents/terms-a099dee70ccf",
+        "research/leverage/files.json#/documents/terms-a186e783335f",
+        "research/leverage/files.json#/documents/terms-a360ff90144a",
+        "research/leverage/files.json#/documents/terms-a4e75e0c97f4",
+        "research/leverage/files.json#/documents/terms-a546af7b525a",
+        "research/leverage/files.json#/documents/terms-a5b4afb48f52",
+        "research/leverage/files.json#/documents/terms-a7fbcb5c0e12",
+        "research/leverage/files.json#/documents/terms-a960ebc3da32",
+        "research/leverage/files.json#/documents/terms-aa89b99cf8f1",
+        "research/leverage/files.json#/documents/terms-ab446a3de5e1",
+        "research/leverage/files.json#/documents/terms-abf42e6c0e53",
+        "research/leverage/files.json#/documents/terms-b3d7916fccac",
+        "research/leverage/files.json#/documents/terms-b5968e9190ef",
+        "research/leverage/files.json#/documents/terms-b62b68827ead",
+        "research/leverage/files.json#/documents/terms-ba32f8c19c87",
+        "research/leverage/files.json#/documents/terms-bafc909a5f73",
+        "research/leverage/files.json#/documents/terms-bd86ac0f7238",
+        "research/leverage/files.json#/documents/terms-be26a1d08b61",
+        "research/leverage/files.json#/documents/terms-c0ca7213603a",
+        "research/leverage/files.json#/documents/terms-c252f7838ab7",
+        "research/leverage/files.json#/documents/terms-c2cad79e46fc",
+        "research/leverage/files.json#/documents/terms-c3b82a1356f9",
+        "research/leverage/files.json#/documents/terms-c4499cfd732c",
+        "research/leverage/files.json#/documents/terms-c658d020bd50",
+        "research/leverage/files.json#/documents/terms-c8cea722e6b0",
+        "research/leverage/files.json#/documents/terms-c93e56b88723",
+        "research/leverage/files.json#/documents/terms-ce7f4df87d2e",
+        "research/leverage/files.json#/documents/terms-cf457fa734ab",
+        "research/leverage/files.json#/documents/terms-d179b559832b",
+        "research/leverage/files.json#/documents/terms-d2be410f4832",
+        "research/leverage/files.json#/documents/terms-d5189e504c89",
+        "research/leverage/files.json#/documents/terms-d5f32b1aaee4",
+        "research/leverage/files.json#/documents/terms-daee8253a22e",
+        "research/leverage/files.json#/documents/terms-dc4d348443bc",
+        "research/leverage/files.json#/documents/terms-dc72d0840cc7",
+        "research/leverage/files.json#/documents/terms-dfab899dadcf",
+        "research/leverage/files.json#/documents/terms-e08355106a42",
+        "research/leverage/files.json#/documents/terms-e810e497e214",
+        "research/leverage/files.json#/documents/terms-e94b6b4e3b4f",
+        "research/leverage/files.json#/documents/terms-ea5b4f81096f",
+        "research/leverage/files.json#/documents/terms-eca4bd5022cc",
+        "research/leverage/files.json#/documents/terms-ecc1d8e194e0",
+        "research/leverage/files.json#/documents/terms-f24ab44072b4",
+        "research/leverage/files.json#/documents/terms-f33c6dc501ee",
+        "research/leverage/files.json#/documents/terms-f396cf805182",
+        "research/leverage/files.json#/documents/terms-f74bd27bd26f",
+        "research/leverage/files.json#/documents/terms-f9fed3bbc822",
+        "research/leverage/files.json#/documents/terms-fc5a626ccc81",
+        "research/leverage/files.json#/documents/terms-fcc60a52b34c",
+        "research/leverage/files.json#/documents/deep-license",
+        "research/leverage/files.json#/documents/kimi-old-license",
+        "research/leverage/files.json#/documents/kimi-license",
+        "research/leverage/files.json#/documents/qwen-license",
+        "research/leverage/files.json#/documents/glm-old-readme",
+        "research/leverage/files.json#/documents/glm-license"
+      ],
+      "locator": "research/leverage/roster.md#read-what-a-tag-points-to",
+      "reason": "Each revision supplies either the matched text or a card. The comparison files specify exactly what was matched."
+    },
+    {
+      "source": "research/leverage/roster.md",
+      "relation": "reports",
+      "targets": [
+        "claim:license-bodies"
+      ],
+      "locator": "research/leverage/roster.md#read-what-a-tag-points-to",
+      "reason": "The text audit is an exploratory check on the tagged subset."
+    },
+    {
+      "source": "claim:license-bodies",
+      "relation": "uses",
+      "targets": [
+        "evidence:all-listing-texts"
+      ],
+      "locator": "research/leverage/roster.md#read-what-a-tag-points-to",
+      "reason": "The count requires observed file bodies. Cards alone do not suffice."
+    },
+    {
+      "source": "model:mean-to-tail",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CountTail.between",
+        "lean:ResearchLab.CountTail.bounds",
+        "lean:ResearchLab.CountTail.sharp"
+      ],
+      "locator": "research/leverage/roster.md#how-confident-can-we-be-without-independence",
+      "reason": "Atom counts and mixtures give the necessity and attainment of all intermediate means."
+    },
+    {
+      "source": "research/leverage/roster.md",
+      "relation": "reports",
+      "targets": [
+        "claim:publisher-tail"
+      ],
+      "locator": "research/leverage/roster.md#how-confident-can-we-be-without-independence",
+      "reason": "The threshold is a condition for a logical guarantee, without a point forecast."
+    },
+    {
+      "source": "claim:publisher-tail",
+      "relation": "assumes",
+      "targets": [
+        "assumption:publication-moment"
+      ],
+      "locator": "research/leverage/roster.md#how-confident-can-we-be-without-independence",
+      "reason": "The four-publisher event differs from an arbitrary number of listings."
+    },
+    {
+      "source": "claim:publisher-tail",
+      "relation": "uses",
+      "targets": [
+        "model:mean-to-tail"
+      ],
+      "locator": "research/leverage/roster.md#how-confident-can-we-be-without-independence",
+      "reason": "The abstract moment set specializes to four trials and a threshold of two."
+    },
+    {
+      "source": "claim:publisher-tail",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Publication.more_likely",
+        "lean:Studies.Publication.sixty",
+        "lean:Studies.Publication.two"
+      ],
+      "locator": "research/leverage/roster.md#how-confident-can-we-be-without-independence",
+      "reason": "The exact tail interval and reversal at an illustrative 60% require no independence."
+    },
+    {
+      "source": "research/leverage/roster.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/weights.md"
+      ],
+      "locator": "research/leverage/roster.md#freeze-the-screen-then-count",
+      "reason": "The earlier selected positive examples motivated the roster. The new outcome is independent of their detailed licensing labels."
+    },
+    {
+      "source": "q:worlds.publication",
+      "relation": "uses",
+      "targets": [
+        "claim:license-bodies",
+        "claim:publisher-tail"
+      ],
+      "locator": "research/leverage/roster.md#how-confident-can-we-be-without-independence",
+      "reason": "Track terms at publication and avoid inferring a group probability from a count of past listings."
+    },
+    {
+      "source": "evidence:license-benchmark",
+      "relation": "uses",
+      "targets": [
+        "evidence:public-catalogues",
+        "research/leverage/terms-protocol.md",
+        "research/leverage/terms-lock.json",
+        "research/leverage/terms_test.py",
+        "research/leverage/documentation.py",
+        "research/leverage/documentation.json",
+        "research/leverage/files.json#/documents/mit-reference",
+        "research/leverage/files.json#/documents/apache-reference",
+        "research/leverage/files.json#/documents/deep-old-license",
+        "research/leverage/files.json#/documents/qwen-old-license",
+        "research/leverage/files.json#/documents/early-08040a021ae6",
+        "research/leverage/files.json#/documents/early-0a7f85b15d38",
+        "research/leverage/files.json#/documents/early-0f6a79da3a34",
+        "research/leverage/files.json#/documents/early-1132af01fc7b",
+        "research/leverage/files.json#/documents/early-1ab45e0a8a37",
+        "research/leverage/files.json#/documents/early-2433da5e9189",
+        "research/leverage/files.json#/documents/early-38520f0bed2e",
+        "research/leverage/files.json#/documents/early-3b922840081f",
+        "research/leverage/files.json#/documents/early-454c74f51c7a",
+        "research/leverage/files.json#/documents/early-50405894f57c",
+        "research/leverage/files.json#/documents/early-5181ee57817f",
+        "research/leverage/files.json#/documents/early-55dfa617a4d4",
+        "research/leverage/files.json#/documents/early-5c07d1eec6d7",
+        "research/leverage/files.json#/documents/early-5ed18beeb1e5",
+        "research/leverage/files.json#/documents/early-678667ce2e92",
+        "research/leverage/files.json#/documents/early-686d6ae12f9d",
+        "research/leverage/files.json#/documents/early-6d4193523d2a",
+        "research/leverage/files.json#/documents/early-7098f5d60415",
+        "research/leverage/files.json#/documents/early-7ba6a9d6b0e3",
+        "research/leverage/files.json#/documents/early-81cf8b39c0dd",
+        "research/leverage/files.json#/documents/early-8494e0b3d7eb",
+        "research/leverage/files.json#/documents/early-8be0ecf590eb",
+        "research/leverage/files.json#/documents/early-8f8a28cbca93",
+        "research/leverage/files.json#/documents/early-96b50db9bb55",
+        "research/leverage/files.json#/documents/early-9c043bd456b8",
+        "research/leverage/files.json#/documents/early-9cf3536abc59",
+        "research/leverage/files.json#/documents/early-a1fb2031e5a0",
+        "research/leverage/files.json#/documents/early-a24db14e93e6",
+        "research/leverage/files.json#/documents/early-a26ddfae5e3d",
+        "research/leverage/files.json#/documents/early-a2866f9b0f23",
+        "research/leverage/files.json#/documents/early-a36b2b541cb3",
+        "research/leverage/files.json#/documents/early-a4ac87e08300",
+        "research/leverage/files.json#/documents/early-a814c426652e",
+        "research/leverage/files.json#/documents/early-b2c6f25e639a",
+        "research/leverage/files.json#/documents/early-b9e50b3eb3c4",
+        "research/leverage/files.json#/documents/early-bf074f93457d",
+        "research/leverage/files.json#/documents/early-d227e27026e4",
+        "research/leverage/files.json#/documents/early-d4a61678e288",
+        "research/leverage/files.json#/documents/early-dd1d574bac7a",
+        "research/leverage/files.json#/documents/early-dfb551baaacd",
+        "research/leverage/files.json#/documents/early-e647f3ee07cc",
+        "research/leverage/files.json#/documents/early-e721fd656d8b",
+        "research/leverage/files.json#/documents/early-ec8b42d246e1",
+        "research/leverage/files.json#/documents/early-f61ca0e98f6a"
+      ],
+      "locator": "research/leverage/roster.md#did-the-documentation-rate-fall",
+      "reason": "The earlier cohort uses one archive response per publisher shared with the later cohort. Only 16 distinct file contents appear in the 46 separate texts."
+    },
+    {
+      "source": "evidence:all-listing-texts",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/terms_test.py"
+      ],
+      "locator": "research/leverage/roster.md#did-the-documentation-rate-fall",
+      "reason": "Both years use the same body extraction. Tag and size criteria are shared."
+    },
+    {
+      "source": "research/leverage/roster.md",
+      "relation": "reports",
+      "targets": [
+        "claim:text-comparison"
+      ],
+      "locator": "research/leverage/roster.md#did-the-documentation-rate-fall",
+      "reason": "The two years are grouped by repository creation date in a common snapshot."
+    },
+    {
+      "source": "claim:text-comparison",
+      "relation": "uses",
+      "targets": [
+        "evidence:license-benchmark",
+        "evidence:all-listing-texts"
+      ],
+      "locator": "research/leverage/roster.md#did-the-documentation-rate-fall",
+      "reason": "The result uses both sets of labels and files. Counts mix breadth, variants and publisher composition."
+    },
+    {
+      "source": "claim:text-comparison",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.RateComparison.split",
+        "lean:Studies.Publication.paired_share"
+      ],
+      "locator": "research/leverage/roster.md#did-the-documentation-rate-fall",
+      "reason": "The change splits symmetrically between documented rates and weights."
+    },
+    {
+      "source": "research/leverage/roster.md",
+      "relation": "reports",
+      "targets": [
+        "claim:completion-gap"
+      ],
+      "locator": "research/leverage/roster.md#what-if-the-missing-texts-were-favorable",
+      "reason": "The integer cutoff differs from the continuous relaxation."
+    },
+    {
+      "source": "claim:completion-gap",
+      "relation": "uses",
+      "targets": [
+        "claim:text-comparison",
+        "proofs/CheckLeverage.lean",
+        "research/leverage/test_leverage.py"
+      ],
+      "locator": "research/leverage/roster.md#what-if-the-missing-texts-were-favorable",
+      "reason": "Lean reads the observed counts and Python enumerates all integer completions."
+    },
+    {
+      "source": "claim:completion-gap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:license-completions"
+      ],
+      "locator": "research/leverage/roster.md#what-if-the-missing-texts-were-favorable",
+      "reason": "Only unknown outcomes in the two fixed groups can move."
+    },
+    {
+      "source": "claim:completion-gap",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.RateComparison.larger",
+        "lean:ResearchLab.RateComparison.smaller",
+        "lean:Studies.Publication.attained",
+        "lean:Studies.Publication.continuous",
+        "lean:Studies.Publication.whole"
+      ],
+      "locator": "research/leverage/roster.md#what-if-the-missing-texts-were-favorable",
+      "reason": "Continuous bounds and whole-number witnesses are different identification checks."
+    },
+    {
+      "source": "q:worlds.publication",
+      "relation": "uses",
+      "targets": [
+        "claim:text-comparison",
+        "claim:completion-gap"
+      ],
+      "locator": "research/leverage/roster.md#what-if-the-missing-texts-were-favorable",
+      "reason": "Separate the documented terms from access to weights and future release behavior."
+    }
+  ]
+}

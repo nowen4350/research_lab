@@ -2585,5 +2585,144 @@
         "body": "The Bronco follow-up establishes a problem with dealer closures and supplies a test for double counting. It omits the overlap with the federal completion totals."
       }
     ]
+  },
+  {
+    "id": "capacity.origins",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "How often do recipient and origin searches miss a purchase supported by a separate record?",
+    "reason": "One FY2019 award probably matches two imported forklifts yet carries a US origin code. A known enforcement case is a poor rate sample.",
+    "next_step": "Choose a complete civilian purchase frame with receiving records. Have two readers link manufacturer, seller and product before opening recorded origin, including cases with no suspected problem.",
+    "test": "Compare recipient, country, dated corporate records and full product evidence against adjudicated receipt and origin as separate labels. Keep unmatched cases, wrong dates and agreement by reader. Report rates by reporting rule.",
+    "needs": [],
+    "related": [
+      "capacity.parents",
+      "capacity.chips"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/leverage/companies.md",
+        "body": "One FY2019 award probably matches two imported forklifts yet carries a US origin code. A known enforcement case is a poor rate sample."
+      }
+    ]
+  },
+  {
+    "id": "capacity.cooling",
+    "track": "capacity",
+    "kind": "collect",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Does high refrigerant import concentration predict late civilian cooling service after accounting for blends and stock?",
+    "reason": "The China share of HFC-32 differs sharply between neat and contained material. A component can be available while service packaging is scarce.",
+    "next_step": "Find two matched civilian equipment cohorts and dated service orders with accepted substitutes, held inventory, completion dates and cylinder availability. Preserve separate exporter and production fields.",
+    "test": "Before opening a later season, fix demand intervals, a fill deadline and a local alternative rule. Compare missed service rates with predictions using neat imports only, component balance and available alternatives. Count unresolved jobs.",
+    "needs": [],
+    "related": [
+      "capacity.graph",
+      "capacity.backup"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/leverage/cooling.md",
+        "body": "The China share of HFC-32 differs sharply between neat and contained material. A component can be available while service packaging is scarce."
+      }
+    ]
+  },
+  {
+    "id": "capacity.cumulative",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 45,
+    "question": "Do matched grades of magnets recover on a cumulative basis when the aggregate article count recovers?",
+    "reason": "US imports in September and October 2025 nearly matched the prior year from China, with a large cumulative gap remaining.",
+    "next_step": "Seek bilateral monthly net weight for a matched product scope and dated new orders. Require reported measurements and preserve missing months.",
+    "test": "Lock a matched-grade period and seasonal repeat baseline. Report the first recovery month and maximum cumulative deficit under alternate reset dates, separating verified orders from prior-year demand scenarios.",
+    "needs": [],
+    "related": [
+      "capacity.backup",
+      "capacity.graph"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/leverage/trade.md",
+        "body": "US imports in September and October 2025 nearly matched the prior year from China, with a large cumulative gap remaining."
+      }
+    ]
+  },
+  {
+    "id": "worlds.access",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Does the supplier that controls a necessary input capture a software saving when the buyer can qualify another line?",
+    "reason": "With proposal rights the sign depends on gains relative to the outside option. Affiliate volumes and fiscal transfers can mask the answer.",
+    "next_step": "Collect two executable quotes and delivery schedules before and after a common license change, plus accepted costs and payment rights. Keep external and affiliate quantities separate.",
+    "test": "Register which route gains more and who can set prices before inspecting the new charge. Check both realized net rent and units by deadline. Record failures of the two-option model and compare with a fixed charge.",
+    "needs": [],
+    "related": [
+      "worlds.ownership",
+      "worlds.capital",
+      "worlds.slack"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/leverage/access.md",
+        "body": "With proposal rights the sign depends on gains relative to the outside option. Affiliate volumes and fiscal transfers can mask the answer."
+      }
+    ]
+  },
+  {
+    "id": "worlds.strait",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 45,
+    "question": "Which changes in Taiwan forecasts survive a common event definition and a fixed deadline?",
+    "reason": "A mainland invasion, an offensive against any inhabited territory and a blockade have different criteria and can overlap.",
+    "next_step": "Preserve the December 2026 definitions and snapshots. Code implemented trade measures separately from official statements and record whether counterparties confirm any political linkage.",
+    "test": "At later fixed cutoffs compare only like events. Score the original 2027 forecasts when resolved, recording rule changes. Keep overlapping events separate and never infer a causal trade effect from a forecast revision.",
+    "needs": [],
+    "related": [
+      "worlds.signals",
+      "worlds.institutions"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/leverage/taiwan.md",
+        "body": "A mainland invasion, an offensive against any inhabited territory and a blockade have different criteria and can overlap."
+      }
+    ]
+  },
+  {
+    "id": "worlds.publication",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 45,
+    "question": "Will at least two of the four reviewed model producers publish a distinct large language model in 2027?",
+    "reason": "Seven other producer accounts passed the historical listing screen. Distribution and license conditions can change independently.",
+    "next_step": "Capture dated 2027 releases and the terms at the same revision for deepseek-ai, moonshotai, Qwen and zai-org. Preserve evidence of removals and public launch dates.",
+    "test": "Use the study's prospective rule of a new ungated language model with complete indexed weights of at least 100 billion bytes. Exclude conversions, mirrors, quantizations of existing releases and adapters. Count publishers once. Record restrictions separately. Incomplete histories leave absence open.",
+    "needs": [],
+    "related": [
+      "worlds.capital",
+      "worlds.signals"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/leverage/weights.md",
+        "body": "Seven other producer accounts passed the historical listing screen. Distribution and license conditions can change independently."
+      }
+    ]
   }
 ]

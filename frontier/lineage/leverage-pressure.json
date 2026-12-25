@@ -1,0 +1,365 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:taiwan-orders",
+      "title": "Three measures dated February 2023, December 2024 and September 2025 expressly connect economic pressure to Taiwan.",
+      "status": "observed",
+      "test": "Reconcile dates, legal form, exact names, conduct and effective scope against the original language. Count each event once."
+    },
+    {
+      "id": "evidence:issuer-reactions",
+      "title": "Lockheed, RTX and Oceaneering report restrictions and no then-expected material impact. Two guidance sentences share 25 trailing tokens.",
+      "status": "observed",
+      "test": "Check the dated risk disclosures, the segment boundary, the expected rather than realized outcome and the shared-language calculation."
+    },
+    {
+      "id": "evidence:aerkomm-accounts",
+      "title": "Aerkomm attributes loss of control of two subsidiaries to sanctions but elsewhere reports no knowledge of concrete action.",
+      "status": "observed",
+      "test": "Recheck both passages together. Separate the later merger and distinguish access to records, consolidation, commercial operation and enforcement."
+    },
+    {
+      "id": "claim:pressure-incidence",
+      "title": "Firm-level frictions and a lack of expected material group effects can coexist. The evidence does not establish enforcement or a population rate.",
+      "status": "exploratory",
+      "test": "Recheck independent evidence of account control, amendments and realized disruptions. Reconsider if the loss predates the earlier measure."
+    },
+    {
+      "id": "evidence:hudson-filings",
+      "title": "The two US corporate filings identify a wholly owned subsidiary, a DLA relationship and a later re-award.",
+      "status": "observed",
+      "test": "Confirm issuer, time, preexisting agreement and named operating subsidiary. Verify whether the group or a unit reports each measure."
+    },
+    {
+      "id": "evidence:gas-boundary",
+      "title": "GAO separates gas and cylinder in a Defense procurement. USITC suppresses the source cells in the 2019 importer row.",
+      "status": "observed",
+      "test": "Read the decision for what was certified and the table for what was suppressed. Seek separate origin evidence for actual deliveries."
+    },
+    {
+      "id": "claim:hudson-scope",
+      "title": "A US refrigerant contracting group is identified. A similar label in the Chinese decree is unresolved. The gas need not share the packaging origin.",
+      "status": "exploratory",
+      "test": "Require exact issuer identification in an official clarification or direct acknowledgment, and separate origin records to trace material."
+    },
+    {
+      "id": "evidence:hudson-treasury",
+      "title": "The Company recipient name occurs on 3,576 and 3,246 awards. Neither window has the Inc. parent, and every parent ID repeats the recipient ID.",
+      "status": "observed",
+      "test": "Verify both frozen archive digests and names on each individual action. Recheck standard, raw, missing, overlapping and repeated fields."
+    },
+    {
+      "id": "evidence:hudson-mark",
+      "title": "One serial has the registrant and later owner names. Three shared counsel strings span 1,569 applicant keys.",
+      "status": "observed",
+      "test": "Rebuild the role pairs, full-name matches and case text from the same edition. Do not date a transfer with a filing date."
+    },
+    {
+      "id": "claim:parent-recovery",
+      "title": "No paired parent name in either window. One mark connects the labels and an issuer filing supplies the parent relationship.",
+      "status": "observed",
+      "test": "Test other historical windows against contemporaneous corporate reports. Do not extend the result to every entity."
+    },
+    {
+      "id": "evidence:policy-timeline",
+      "title": "A package notified after the three orders cleared Congress. A later decision was held up and publicly discussed as a bargaining issue.",
+      "status": "observed",
+      "test": "Verify which proposal and which step each source describes. Compare the two government accounts and any later authorizations."
+    },
+    {
+      "id": "claim:pressure-policy",
+      "title": "The chronology contradicts an immediate blanket halt. Neither the later delay nor continuing decisions identifies a linked exchange of sanctions relief for policy.",
+      "status": "exploratory",
+      "test": "Seek a dated conditional offer, a counterparty response and implementation. Test competing explanations against unaffected decisions."
+    },
+    {
+      "id": "assumption:credible-relief",
+      "title": "The receiver faces a common loss and a continuation-only loss, anticipates the sender’s last move, and retains backing on ties. Payoffs are actor-specific and stable.",
+      "status": "scenario",
+      "test": "Retest if relief is enforceable by commitment, if repeated play changes credibility, or if the burden changes resolve independently."
+    },
+    {
+      "id": "model:relief-game",
+      "title": "The sender chooses entry, the receiver chooses backing and the sender then decides whether to sustain pressure.",
+      "status": "scenario",
+      "test": "Vary continuing benefits on both paths and recompute all choices, including paths not reached."
+    },
+    {
+      "id": "claim:avoidable-pressure",
+      "title": "A common loss cancels. A credible conditional difference must exceed resolve and also pay for entry. A greater observed loss can accompany a failed attempt.",
+      "status": "conditional",
+      "test": "Test equality at each threshold. Compare the same initial loss with and without an incentive to continue after withdrawal."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:taiwan-orders",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/uel.html",
+        "research/leverage/files.json#/documents/uelexp.html",
+        "research/leverage/files.json#/documents/mfasanction.html",
+        "research/leverage/files.json#/documents/mfasanction-cn.html",
+        "research/leverage/files.json#/documents/mfaremarks.html",
+        "research/leverage/files.json#/documents/oiuel.html",
+        "research/leverage/files.json#/documents/oisanction.html"
+      ],
+      "locator": "research/leverage/pressure.md#what-the-orders-say",
+      "reason": "Separate ministry decisions and explanations. The September notice repeats three labels from the December order."
+    },
+    {
+      "source": "evidence:issuer-reactions",
+      "relation": "uses",
+      "targets": [
+        "https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/101829/000010182926000031/rtx-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/73756/000007375626000016/oii-20251231.htm",
+        "research/leverage/files.json#/documents/lmt2025.html",
+        "research/leverage/files.json#/documents/rtx2026.html",
+        "research/leverage/files.json#/documents/oifiling.pdf",
+        "research/leverage/leverage_replay.py"
+      ],
+      "locator": "research/leverage/pressure.md#what-the-companies-acknowledge",
+      "reason": "Each mirror archives the filing named by the SEC link. Common wording limits the weight of repetition."
+    },
+    {
+      "source": "evidence:aerkomm-accounts",
+      "relation": "uses",
+      "targets": [
+        "https://www.sec.gov/Archives/edgar/data/1590496/000121390026121318/ea0311386-10q_aerkomm.htm",
+        "research/leverage/files.json#/documents/akq3.html"
+      ],
+      "locator": "research/leverage/pressure.md#what-the-companies-acknowledge",
+      "reason": "The SEC document and copy supply the same Q3 2026 issuer report, particularly notes 1 and 4."
+    },
+    {
+      "source": "research/leverage/pressure.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pressure-incidence"
+      ],
+      "locator": "research/leverage/pressure.md#what-the-companies-acknowledge",
+      "reason": "Selected issuer cases test whether announcements imply business costs."
+    },
+    {
+      "source": "claim:pressure-incidence",
+      "relation": "uses",
+      "targets": [
+        "evidence:taiwan-orders",
+        "evidence:issuer-reactions",
+        "evidence:aerkomm-accounts"
+      ],
+      "locator": "research/leverage/pressure.md#what-the-companies-acknowledge",
+      "reason": "Timing links the reported episode to the earlier action only. The issuer accounts have distinct units and status."
+    },
+    {
+      "source": "evidence:hudson-filings",
+      "relation": "uses",
+      "targets": [
+        "https://www.sec.gov/Archives/edgar/data/925528/000110465926028445/hdsn-20251231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/925528/000110465926123318/hdsn-20260930x10q.htm",
+        "research/leverage/files.json#/documents/hdsn25q.html",
+        "research/leverage/files.json#/documents/hdsn26.html",
+        "research/leverage/files.json#/documents/hsnews.html"
+      ],
+      "locator": "research/leverage/pressure.md#a-refrigerant-company-and-an-unresolved-name",
+      "reason": "The bid announcement and Q3 disclosure concern the same rebid. Do not count them twice."
+    },
+    {
+      "source": "evidence:gas-boundary",
+      "relation": "uses",
+      "targets": [
+        "https://www.gao.gov/assets/890/887254.pdf",
+        "research/leverage/files.json#/documents/itc32.pdf"
+      ],
+      "locator": "research/leverage/pressure.md#a-refrigerant-company-and-an-unresolved-name",
+      "reason": "A protest decision about end products and a redacted import table establish different limits."
+    },
+    {
+      "source": "research/leverage/pressure.md",
+      "relation": "reports",
+      "targets": [
+        "claim:hudson-scope"
+      ],
+      "locator": "research/leverage/pressure.md#a-refrigerant-company-and-an-unresolved-name",
+      "reason": "Keep a plausible candidate separate from a legal match and both separate from material sourcing."
+    },
+    {
+      "source": "claim:hudson-scope",
+      "relation": "uses",
+      "targets": [
+        "evidence:hudson-filings",
+        "evidence:gas-boundary",
+        "research/leverage/files.json#/documents/mfasanction-cn.html",
+        "research/leverage/files.json#/documents/hudmetal.html",
+        "research/leverage/relationships.json",
+        "research/leverage/company_graph.py"
+      ],
+      "locator": "research/leverage/pressure.md#a-refrigerant-company-and-an-unresolved-name",
+      "reason": "The order lacks a US identifier. The additional overlapping brand tests how specific a stem is."
+    },
+    {
+      "source": "evidence:hudson-treasury",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/hudson-protocol.md",
+        "research/leverage/hudson-lock.json",
+        "research/leverage/hudson_test.py",
+        "research/leverage/defense_records.py",
+        "research/leverage/purchases.json",
+        "research/production-graph/vintages.py",
+        "research/production-graph/treasury_inputs.py",
+        "research/production-graph/brand-fields.sql"
+      ],
+      "locator": "research/leverage/pressure.md#a-failed-test-of-the-parent-fields",
+      "reason": "The registered paired-name test and post-score diagnostics use exactly the same windows and different fields."
+    },
+    {
+      "source": "evidence:hudson-mark",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/companies.json",
+        "research/leverage/companies.py",
+        "data/collections/trademarks-v1.json",
+        "data/collections/trademark-parts.json",
+        "research/leverage/files.json#/documents/tmguide.pdf",
+        "research/leverage/files.json#/documents/tmtypes.pdf"
+      ],
+      "locator": "research/leverage/pressure.md#a-failed-test-of-the-parent-fields",
+      "reason": "Track the serial and role sequence separately from attorney-name overlap."
+    },
+    {
+      "source": "research/leverage/pressure.md",
+      "relation": "reports",
+      "targets": [
+        "claim:parent-recovery"
+      ],
+      "locator": "research/leverage/pressure.md#a-failed-test-of-the-parent-fields",
+      "reason": "The precommitted positive prediction failed. The mark and repeated IDs were examined afterwards."
+    },
+    {
+      "source": "claim:parent-recovery",
+      "relation": "uses",
+      "targets": [
+        "evidence:hudson-treasury",
+        "evidence:hudson-mark",
+        "evidence:hudson-filings",
+        "research/leverage/company_graph.py"
+      ],
+      "locator": "research/leverage/pressure.md#a-failed-test-of-the-parent-fields",
+      "reason": "The filing establishes ownership. The other sources reveal how a label-based search can miss it."
+    },
+    {
+      "source": "evidence:policy-timeline",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/tw25notice.html",
+        "research/leverage/files.json#/documents/tw26delay.html",
+        "research/leverage/files.json#/documents/uscc26.pdf",
+        "research/leverage/files.json#/documents/crs26.pdf"
+      ],
+      "locator": "research/leverage/pressure.md#did-washington-change-course",
+      "reason": "Record notification, clearance and the separate hold without equating them with delivery."
+    },
+    {
+      "source": "research/leverage/pressure.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pressure-policy"
+      ],
+      "locator": "research/leverage/pressure.md#did-washington-change-course",
+      "reason": "Coercive intent, observed restrictions and confirmed changes in policy are separate."
+    },
+    {
+      "source": "claim:pressure-policy",
+      "relation": "uses",
+      "targets": [
+        "evidence:taiwan-orders",
+        "evidence:policy-timeline"
+      ],
+      "locator": "research/leverage/pressure.md#did-washington-change-course",
+      "reason": "Compare the dates and stated aims to subsequent policy milestones. No inference that a firm response determined the decisions."
+    },
+    {
+      "source": "model:relief-game",
+      "relation": "assumes",
+      "targets": [
+        "assumption:credible-relief"
+      ],
+      "locator": "research/leverage/pressure.md#when-relief-is-credible",
+      "reason": "The government response is a conditional example. Corporate costs have no calibrated mapping to it."
+    },
+    {
+      "source": "model:relief-game",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Relief.behavior",
+        "lean:ResearchLab.Relief.changes_iff",
+        "lean:ResearchLab.Relief.first_best",
+        "lean:ResearchLab.Relief.last_best",
+        "lean:ResearchLab.Relief.middle_best",
+        "lean:ResearchLab.Relief.no_change",
+        "lean:ResearchLab.Relief.realized",
+        "lean:ResearchLab.Relief.response",
+        "lean:ResearchLab.Relief.sunk_irrelevant"
+      ],
+      "locator": "research/leverage/pressure.md#when-relief-is-credible",
+      "reason": "The general game proves optimality at each stage and both directions of the support and entry cutoffs."
+    },
+    {
+      "source": "research/leverage/pressure.md",
+      "relation": "reports",
+      "targets": [
+        "claim:avoidable-pressure"
+      ],
+      "locator": "research/leverage/pressure.md#when-relief-is-credible",
+      "reason": "Connect relief incentives to the alternative values in the three-way continuation game."
+    },
+    {
+      "source": "claim:avoidable-pressure",
+      "relation": "uses",
+      "targets": [
+        "model:relief-game",
+        "model:strait-choices",
+        "research/leverage/games.py",
+        "research/leverage/games.json"
+      ],
+      "locator": "research/leverage/pressure.md#when-relief-is-credible",
+      "reason": "The earlier example supplies baseline continuation values. Exhaustive small games check the decision formula."
+    },
+    {
+      "source": "claim:avoidable-pressure",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Strait.ConditionalPressure.cost_limit",
+        "lean:Studies.Strait.ConditionalPressure.different_paths",
+        "lean:Studies.Strait.ConditionalPressure.less_observed_loss",
+        "lean:Studies.Strait.ConditionalPressure.no_relief",
+        "lean:Studies.Strait.ConditionalPressure.values"
+      ],
+      "locator": "research/leverage/pressure.md#when-relief-is-credible",
+      "reason": "The specialized examples compare both actor decisions and the two distinct losses."
+    },
+    {
+      "source": "q:capacity.cooling",
+      "relation": "uses",
+      "targets": [
+        "claim:hudson-scope",
+        "claim:parent-recovery"
+      ],
+      "locator": "research/leverage/pressure.md#a-failed-test-of-the-parent-fields",
+      "reason": "Examine the parent, procurement and origin checks separately."
+    },
+    {
+      "source": "q:worlds.strait",
+      "relation": "uses",
+      "targets": [
+        "claim:pressure-policy",
+        "claim:pressure-incidence",
+        "claim:avoidable-pressure"
+      ],
+      "locator": "research/leverage/pressure.md#when-relief-is-credible",
+      "reason": "Pressure can be observed without identifying a change of policy or estimating the probability of conflict."
+    }
+  ]
+}

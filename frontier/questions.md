@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (49)
+## Ready to investigate (55)
 
 <a id="search-review"></a>
 
@@ -75,6 +75,18 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 
 `cca.policy` · reason · about 45 min for the next step · Needs [cca.reports](#cca-reports), [cca.provenance](#cca-provenance), [logic.bounds](#logic-bounds) · [pmid:15774793](https://pubmed.ncbi.nlm.nih.gov/15774793) · [research/early-warning/README.md](../research/early-warning/README.md)
 
+<a id="worlds-publication"></a>
+
+### Will at least two of the four reviewed model producers publish a distinct large language model in 2027?
+
+Seven other producer accounts passed the historical listing screen. Distribution and license conditions can change independently.
+
+Capture dated 2027 releases and the terms at the same revision for deepseek-ai, moonshotai, Qwen and zai-org. Preserve evidence of removals and public launch dates.
+
+**Test**  Use the study's prospective rule of a new ungated language model with complete indexed weights of at least 100 billion bytes. Exclude conversions, mirrors, quantizations of existing releases and adapters. Count publishers once. Record restrictions separately. Incomplete histories leave absence open.
+
+`worlds.publication` · check · about 45 min for the next step · [research/leverage/weights.md](../research/leverage/weights.md)
+
 <a id="worlds-slack"></a>
 
 ### Can independently recorded delivery calendars bound the benefit of a cheaper design?
@@ -111,6 +123,18 @@ Two wafer reports share a prime. The October–March FY2025 and FY2026 search fo
 
 `capacity.chips` · check · about 60 min for the next step · Needs [capacity.address](#capacity-address) · [research/company-evidence/correspondence.md](../research/company-evidence/correspondence.md)
 
+<a id="capacity-cooling"></a>
+
+### Does high refrigerant import concentration predict late civilian cooling service after accounting for blends and stock?
+
+The China share of HFC-32 differs sharply between neat and contained material. A component can be available while service packaging is scarce.
+
+Find two matched civilian equipment cohorts and dated service orders with accepted substitutes, held inventory, completion dates and cylinder availability. Preserve separate exporter and production fields.
+
+**Test**  Before opening a later season, fix demand intervals, a fill deadline and a local alternative rule. Compare missed service rates with predictions using neat imports only, component balance and available alternatives. Count unresolved jobs.
+
+`capacity.cooling` · collect · about 60 min for the next step · [research/leverage/cooling.md](../research/leverage/cooling.md)
+
 <a id="capacity-factory"></a>
 
 ### Which production tasks could AI make dramatically cheaper per accepted unit?
@@ -123,6 +147,18 @@ Screening and cycle times give partial evidence. Measure review, escapes and rew
 
 `capacity.factory` · check · about 60 min for the next step · Needs [capacity.software](#capacity-software) · [research/productive-capacity/README.md](../research/productive-capacity/README.md)
 
+<a id="capacity-origins"></a>
+
+### How often do recipient and origin searches miss a purchase supported by a separate record?
+
+One FY2019 award probably matches two imported forklifts yet carries a US origin code. A known enforcement case is a poor rate sample.
+
+Choose a complete civilian purchase frame with receiving records. Have two readers link manufacturer, seller and product before opening recorded origin, including cases with no suspected problem.
+
+**Test**  Compare recipient, country, dated corporate records and full product evidence against adjudicated receipt and origin as separate labels. Keep unmatched cases, wrong dates and agreement by reader. Report rates by reporting rule.
+
+`capacity.origins` · check · about 60 min for the next step · [research/leverage/companies.md](../research/leverage/companies.md)
+
 <a id="capacity-remedies"></a>
 
 ### Does a remote remedy reach an installed machine faster after accounting for prior work and rechecks?
@@ -134,6 +170,18 @@ Obtain an anonymized aggregate from one completed campaign. Request eligible cou
 **Test**  Freeze the eligible cohorts, receipt dates and a prediction on another matched pair before obtaining its day 180 counts. Compare new verified installations per eligible machine against physical service on the same clock. Record any ten-point lead supported by closures but lost on verified counts. Retain all unknown baselines as intervals.
 
 `capacity.remedies` · collect · about 60 min for the next step · [research/remedy-time/field.md](../research/remedy-time/field.md)
+
+<a id="worlds-access"></a>
+
+### Does the supplier that controls a necessary input capture a software saving when the buyer can qualify another line?
+
+With proposal rights the sign depends on gains relative to the outside option. Affiliate volumes and fiscal transfers can mask the answer.
+
+Collect two executable quotes and delivery schedules before and after a common license change, plus accepted costs and payment rights. Keep external and affiliate quantities separate.
+
+**Test**  Register which route gains more and who can set prices before inspecting the new charge. Check both realized net rent and units by deadline. Record failures of the two-option model and compare with a fixed charge.
+
+`worlds.access` · check · about 60 min for the next step · [research/leverage/access.md](../research/leverage/access.md)
 
 <a id="worlds-blueprint"></a>
 
@@ -219,6 +267,18 @@ The AID-CXR paper planned five readers with two unaided passes, absent from the 
 
 `reads.timing` · collect · about 30 min for the next step · Needs [reads.routing](#reads-routing) · [pmid:34117912](https://pubmed.ncbi.nlm.nih.gov/34117912) · [research/second-read/decisions.md](../research/second-read/decisions.md)
 
+<a id="capacity-cumulative"></a>
+
+### Do matched grades of magnets recover on a cumulative basis when the aggregate article count recovers?
+
+US imports in September and October 2025 nearly matched the prior year from China, with a large cumulative gap remaining.
+
+Seek bilateral monthly net weight for a matched product scope and dated new orders. Require reported measurements and preserve missing months.
+
+**Test**  Lock a matched-grade period and seasonal repeat baseline. Report the first recovery month and maximum cumulative deficit under alternate reset dates, separating verified orders from prior-year demand scenarios.
+
+`capacity.cumulative` · check · about 45 min for the next step · [research/leverage/trade.md](../research/leverage/trade.md)
+
 <a id="evidence-transfer"></a>
 
 ### Can one disease inform a decision about another without importing misleading certainty?
@@ -254,6 +314,18 @@ A masked packet covers all 488 unresolved cases with unequal weights and 240 obs
 **Test**  Use reported overlap to audit mapping and valuation. Retain unresolved cases and recompute paired bounds. Only declare a stable ordering if the bounds exclude zero. Never infer a producer or origin from a trade flow alone.
 
 `supply.persistence` · check · about 45 min for the next step · [research/export-entry/persistence.md](../research/export-entry/persistence.md)
+
+<a id="worlds-strait"></a>
+
+### Which changes in Taiwan forecasts survive a common event definition and a fixed deadline?
+
+A mainland invasion, an offensive against any inhabited territory and a blockade have different criteria and can overlap.
+
+Preserve the December 2026 definitions and snapshots. Code implemented trade measures separately from official statements and record whether counterparties confirm any political linkage.
+
+**Test**  At later fixed cutoffs compare only like events. Score the original 2027 forecasts when resolved, recording rule changes. Keep overlapping events separate and never infer a causal trade effect from a forecast revision.
+
+`worlds.strait` · check · about 45 min for the next step · [research/leverage/taiwan.md](../research/leverage/taiwan.md)
 
 <a id="agents-independence"></a>
 

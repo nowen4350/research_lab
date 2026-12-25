@@ -94,6 +94,12 @@ For example, a team cuts its cost from 100 to 70 and pays 10 for automation. The
 
 [Buffer](ResearchLab/Economics/Buffer.lean) characterizes feasible lossless storage and bounds partially observed installed stock. [Cohorts](ResearchLab/Economics/Cohorts.lean) relates annual growth to successive groups with a common age profile. [DataCenters](Studies/DataCenters.lean) applies both results and bounds coincident electricity demand from individual peaks. See the [study assumptions and checks](../research/data-centers/#proven-statements).
 
+## Supply relationships and leverage
+
+[AccessPrice](ResearchLab/Economics/AccessPrice.lean) combines the factory with a buyer's alternative. [PriceFloor](ResearchLab/Economics/PriceFloor.lean) separates receipts from the benchmark. [Exposure](ResearchLab/Economics/Exposure.lean) checks which allocations are unavoidable and what survives a censored table. See [the study applications](../research/leverage/) and the [numerical checks](CheckLeverage.lean).
+
+[Crisis](ResearchLab/Economics/Crisis.lean) and [SupportRisk](ResearchLab/Economics/SupportRisk.lean) compare observed and uncertain support in [the Taiwan games](../research/leverage/taiwan.md). [Relief](ResearchLab/Economics/Relief.lean) and [its Strait application](Studies/Strait.lean) distinguish observed losses from incentives to change policy in [the sanctions study](../research/leverage/pressure.md). [RateComparison](ResearchLab/Economics/RateComparison.lean) checks [how much selective missing documentation could change the comparison](../research/leverage/roster.md#did-the-documentation-rate-fall). [Distribution](ResearchLab/Economics/Distribution.lean) derives [publisher responses](../research/leverage/weights.md). [CountTail](ResearchLab/Economics/CountTail.lean) gives the exact [probability range](../research/leverage/roster.md#how-confident-can-we-be-without-independence) from a count mean alone.
+
 ## Economics source pins
 
 The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.

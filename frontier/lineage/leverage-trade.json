@@ -1,0 +1,282 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:trade-policy",
+      "title": "The April 2025 instrument and later announcements cover different notices, scopes and implementation dates.",
+      "status": "observed",
+      "test": "Check subsequent legal texts, effective date, actual licenses and the counterpart's account."
+    },
+    {
+      "id": "evidence:magnet-weight",
+      "title": "China-reported March to September bilateral mass is absent in the selected 2025 and 2026 monthly calls.",
+      "status": "observed",
+      "test": "Recheck reporter, partner code, coverage, estimates and all empty responses before considering any revisions."
+    },
+    {
+      "id": "evidence:magnet-count",
+      "title": "US-reported alternate unit counts are present for 44 of 46 months, including all four 2025 scoring months.",
+      "status": "observed",
+      "test": "Verify unit, estimation and partner flags, the July and August 2026 gaps and the cumulative comparison against raw results."
+    },
+    {
+      "id": "claim:import-recovery",
+      "title": "The article count test clears both thresholds while the mass question remains open. The 2025 China share rises despite lower counts.",
+      "status": "observed",
+      "test": "Compare other suppliers and adjacent years. Re-extract unestimated unit counts and revisit demand shifts and mix."
+    },
+    {
+      "id": "assumption:repeated-orders",
+      "title": "March through December 2024 article flows repeat as hypothetical 2025 demand. Orders and fulfillment have no lag within a month.",
+      "status": "scenario",
+      "test": "Replace with observed order and cancellation dates. Vary reset month and grade compatibility."
+    },
+    {
+      "id": "assumption:perfect-pooling",
+      "title": "Reserve allocations are irreversible. Either stock can be used on both routes in the pooled case, with perfect grade compatibility.",
+      "status": "hypothesis",
+      "test": "Check qualification, carrying constraints, actual inventory and transfer timing. Exclude interchangeable use if grades differ."
+    },
+    {
+      "id": "model:gap-peak",
+      "title": "The running peak of cumulative uncovered demand is the least initial reserve under the stated withdrawal rule.",
+      "status": "scenario",
+      "test": "Reconstruct the nondecreasing allocation from each series and check a stock one unit below the bound."
+    },
+    {
+      "id": "claim:timed-shortfall",
+      "title": "The March reset leaves 98,793,838 China articles short at year end. Perfect pooling lowers the hypothetical peak by 3,036,517 articles.",
+      "status": "conditional",
+      "test": "Use matched grades, dated demand and the same calendar before inferring a physical loss."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:trade-policy",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/magnets.html",
+        "research/leverage/files.json#/documents/pledge.html",
+        "research/leverage/files.json#/documents/controls.html",
+        "research/leverage/files.json#/documents/bis.pdf",
+        "research/leverage/files.json#/documents/dec24.html"
+      ],
+      "locator": "research/leverage/trade.md#separate-an-order-a-promise-and-a-flow",
+      "reason": "The primary documents separate Chinese implementing instruments, the US rule and the December announcement."
+    },
+    {
+      "source": "research/leverage/trade.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/files.json#/documents/june2.html",
+        "research/production-graph/robotics.md"
+      ],
+      "locator": "research/leverage/trade.md#separate-an-order-a-promise-and-a-flow",
+      "reason": "The narrow press figure and an annual baseline prompted two different tests of a broader series."
+    },
+    {
+      "source": "evidence:magnet-weight",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/magnet_test.py",
+        "research/leverage/magnets-lock.json",
+        "research/leverage/magnets-protocol.md",
+        "research/leverage/shipments.py",
+        "research/leverage/shipments.json",
+        "research/leverage/files.json#/documents/mag202303.json",
+        "research/leverage/files.json#/documents/mag202304.json",
+        "research/leverage/files.json#/documents/mag202305.json",
+        "research/leverage/files.json#/documents/mag202306.json",
+        "research/leverage/files.json#/documents/mag202307.json",
+        "research/leverage/files.json#/documents/mag202308.json",
+        "research/leverage/files.json#/documents/mag202309.json",
+        "research/leverage/files.json#/documents/mag202403.json",
+        "research/leverage/files.json#/documents/mag202404.json",
+        "research/leverage/files.json#/documents/mag202406.json",
+        "research/leverage/files.json#/documents/mag202407.json",
+        "research/leverage/files.json#/documents/mag202408.json",
+        "research/leverage/files.json#/documents/mag202409.json",
+        "research/leverage/files.json#/documents/mag202503.json",
+        "research/leverage/files.json#/documents/mag202504.json",
+        "research/leverage/files.json#/documents/mag202505.json",
+        "research/leverage/files.json#/documents/mag202506.json",
+        "research/leverage/files.json#/documents/mag202507.json",
+        "research/leverage/files.json#/documents/mag202508.json",
+        "research/leverage/files.json#/documents/mag202509.json",
+        "research/leverage/files.json#/documents/mag202603.json",
+        "research/leverage/files.json#/documents/mag202604.json",
+        "research/leverage/files.json#/documents/mag202605.json",
+        "research/leverage/files.json#/documents/mag202606.json",
+        "research/leverage/files.json#/documents/mag202607.json",
+        "research/leverage/files.json#/documents/mag202608.json",
+        "research/leverage/files.json#/documents/mag202609.json",
+        "research/leverage/files.json#/documents/metalmay.json"
+      ],
+      "locator": "research/leverage/trade.md#two-tests-two-measurements",
+      "reason": "The separate export protocol makes an empty outcome ineligible for scoring."
+    },
+    {
+      "source": "evidence:magnet-count",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/articles.py",
+        "research/leverage/articles-lock.json",
+        "research/leverage/articles-protocol.md",
+        "research/leverage/shipments.py",
+        "research/leverage/shipments.json",
+        "research/leverage/files.json#/documents/art202301.json",
+        "research/leverage/files.json#/documents/art202302.json",
+        "research/leverage/files.json#/documents/art202303.json",
+        "research/leverage/files.json#/documents/art202304.json",
+        "research/leverage/files.json#/documents/art202305.json",
+        "research/leverage/files.json#/documents/art202306.json",
+        "research/leverage/files.json#/documents/art202307.json",
+        "research/leverage/files.json#/documents/art202308.json",
+        "research/leverage/files.json#/documents/art202309.json",
+        "research/leverage/files.json#/documents/art202310.json",
+        "research/leverage/files.json#/documents/art202311.json",
+        "research/leverage/files.json#/documents/art202312.json",
+        "research/leverage/files.json#/documents/art202401.json",
+        "research/leverage/files.json#/documents/art202402.json",
+        "research/leverage/files.json#/documents/art202403.json",
+        "research/leverage/files.json#/documents/art202404.json",
+        "research/leverage/files.json#/documents/art202406.json",
+        "research/leverage/files.json#/documents/art202407.json",
+        "research/leverage/files.json#/documents/art202408.json",
+        "research/leverage/files.json#/documents/art202409.json",
+        "research/leverage/files.json#/documents/art202410.json",
+        "research/leverage/files.json#/documents/art202411.json",
+        "research/leverage/files.json#/documents/art202412.json",
+        "research/leverage/files.json#/documents/art202501.json",
+        "research/leverage/files.json#/documents/art202502.json",
+        "research/leverage/files.json#/documents/art202503.json",
+        "research/leverage/files.json#/documents/art202504.json",
+        "research/leverage/files.json#/documents/art202505.json",
+        "research/leverage/files.json#/documents/art202506.json",
+        "research/leverage/files.json#/documents/art202507.json",
+        "research/leverage/files.json#/documents/art202508.json",
+        "research/leverage/files.json#/documents/art202509.json",
+        "research/leverage/files.json#/documents/art202510.json",
+        "research/leverage/files.json#/documents/art202511.json",
+        "research/leverage/files.json#/documents/art202512.json",
+        "research/leverage/files.json#/documents/art202601.json",
+        "research/leverage/files.json#/documents/art202602.json",
+        "research/leverage/files.json#/documents/art202603.json",
+        "research/leverage/files.json#/documents/art202604.json",
+        "research/leverage/files.json#/documents/art202605.json",
+        "research/leverage/files.json#/documents/art202606.json",
+        "research/leverage/files.json#/documents/art202607.json",
+        "research/leverage/files.json#/documents/art202608.json",
+        "research/leverage/files.json#/documents/art202609.json",
+        "research/leverage/files.json#/documents/art202610.json",
+        "research/leverage/files.json#/documents/may24.json"
+      ],
+      "locator": "research/leverage/trade.md#two-tests-two-measurements",
+      "reason": "The independent article rule fixes the windows and uses a US reporter for both China and the world."
+    },
+    {
+      "source": "research/leverage/trade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:import-recovery"
+      ],
+      "locator": "research/leverage/trade.md#was-this-specifically-china",
+      "reason": "Changing units would answer a different question."
+    },
+    {
+      "source": "claim:import-recovery",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-weight",
+        "evidence:magnet-count"
+      ],
+      "locator": "research/leverage/trade.md#two-tests-two-measurements",
+      "reason": "Two locks and outcomes remain distinct."
+    },
+    {
+      "source": "claim:import-recovery",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Shipments.annual"
+      ],
+      "locator": "research/leverage/trade.md#was-this-specifically-china",
+      "reason": "Annual counts enter a cross-product comparison independent of prices."
+    },
+    {
+      "source": "claim:import-recovery",
+      "relation": "context",
+      "targets": [
+        "evidence:trade-policy"
+      ],
+      "locator": "research/leverage/trade.md#separate-an-order-a-promise-and-a-flow",
+      "reason": "The comparison follows an announced measure. No causal attribution is required to reproduce it."
+    },
+    {
+      "source": "model:gap-peak",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Shipments.reserve"
+      ],
+      "locator": "research/leverage/trade.md#put-a-delivery-deadline-back-in",
+      "reason": "The monotone reserve theorem identifies feasibility across all dates."
+    },
+    {
+      "source": "research/leverage/trade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:timed-shortfall"
+      ],
+      "locator": "research/leverage/trade.md#put-a-delivery-deadline-back-in",
+      "reason": "A recovery rate does not fix all cumulative deficits."
+    },
+    {
+      "source": "claim:timed-shortfall",
+      "relation": "uses",
+      "targets": [
+        "model:gap-peak",
+        "evidence:magnet-count"
+      ],
+      "locator": "research/leverage/trade.md#put-a-delivery-deadline-back-in",
+      "reason": "All three nonnegative ten-month gap vectors use the same comparison clock."
+    },
+    {
+      "source": "claim:timed-shortfall",
+      "relation": "assumes",
+      "targets": [
+        "assumption:repeated-orders",
+        "assumption:perfect-pooling"
+      ],
+      "locator": "research/leverage/trade.md#put-a-delivery-deadline-back-in",
+      "reason": "The stress result depends on the demand and allocation conventions."
+    },
+    {
+      "source": "claim:timed-shortfall",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Shipments.combined",
+        "lean:Studies.Shipments.peaks",
+        "lean:Studies.Shipments.separate"
+      ],
+      "locator": "research/leverage/trade.md#put-a-delivery-deadline-back-in",
+      "reason": "The article series determine sharp cutoffs for separate and common stocks."
+    },
+    {
+      "source": "q:capacity.cumulative",
+      "relation": "uses",
+      "targets": [
+        "claim:timed-shortfall",
+        "claim:import-recovery"
+      ],
+      "locator": "research/leverage/trade.md#put-a-delivery-deadline-back-in",
+      "reason": "The question asks for grade and demand evidence before extrapolating the article gap."
+    },
+    {
+      "source": "research/leverage/trade.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:trade-policy"
+      ],
+      "locator": "research/leverage/trade.md#separate-an-order-a-promise-and-a-flow",
+      "reason": "The timeline requires dated instruments. Its interpretation remains separate from the two customs verdicts."
+    }
+  ]
+}

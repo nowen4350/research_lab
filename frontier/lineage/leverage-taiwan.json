@@ -1,0 +1,394 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:strait-snapshot",
+      "title": "Metaculus centers as of December 23 UTC are 4%, 14.8% and 25% before 2028, 2030 and 2035.",
+      "status": "observed",
+      "test": "Verify post, subquestion IDs, criteria, timestamp, aggregation and archived history rather than using current quotes."
+    },
+    {
+      "id": "evidence:strait-quotes",
+      "title": "The separate invasion and blockade contracts have December 24, 2026 midpoints of 6.5 and 10 cents.",
+      "status": "observed",
+      "test": "Verify each market ID rather than event title. Check deadline, enforceability, coverage and two-sided quotes."
+    },
+    {
+      "id": "assumption:strait-marginals",
+      "title": "For the bounds exercise only, treat market midpoints as coherent marginals and crowd centers as coherent cumulative endpoints in two separate exercises.",
+      "status": "scenario",
+      "test": "Reject interpretations that fail common-clock, identical-population, liquidity or calibration checks."
+    },
+    {
+      "id": "claim:strait-envelope",
+      "title": "The 2030 year-end interpoland can lie anywhere from 14.8% to 25% on the chosen grid. The two different market events can overlap by 0 to 6.5 points.",
+      "status": "conditional",
+      "test": "Check direct forecasts at the missing horizon. Test new definitions separately from price changes."
+    },
+    {
+      "id": "evidence:strait-positions",
+      "title": "Chinese documents pair unification and opposition to independence. US reporting contests a December quote. Taiwanese sources describe conditions and domestic preferences.",
+      "status": "observed",
+      "test": "Compare statements across languages and audiences with enacted measures. Verify survey questions, sampling method and timing."
+    },
+    {
+      "id": "evidence:strait-assessments",
+      "title": "The March US intelligence assessment reported no fixed invasion timeline. The November commission describes an election window.",
+      "status": "observed",
+      "test": "Check publication and information dates and subsequent changes. Do not extrapolate a lack of an existing plan indefinitely."
+    },
+    {
+      "id": "assumption:intent-readout",
+      "title": "Public policy documents and costly conduct are informative about durable political goals but weak evidence about a private timetable.",
+      "status": "hypothesis",
+      "test": "Reassess if actions conflict with stated preferences or repeated accounts rely on a single unconfirmed statement."
+    },
+    {
+      "id": "claim:strait-assessment",
+      "title": "Continued pressure short of invasion is the central near-term political judgment. The assessed aims include unification and discouraging independence and outside support.",
+      "status": "exploratory",
+      "test": "Seek corroborated changes in commitments and evidence on coercion and political bargaining at dated cutoffs."
+    },
+    {
+      "id": "assumption:response-policy",
+      "title": "The outside government uses one surplus cutoff across paths. The local actor values autonomy and a backing increment. Both hold on ties.",
+      "status": "scenario",
+      "test": "Check for divergent commitments across options, asymmetric costs, counterpressure or domestic resolve changes."
+    },
+    {
+      "id": "assumption:support-belief",
+      "title": "The first actor chooses under expected utility before learning a common binary response. The probability is shared across both active options.",
+      "status": "scenario",
+      "test": "Reject if the timing is reversed or coercion and force induce different support probabilities."
+    },
+    {
+      "id": "model:strait-choices",
+      "title": "Compare the best of waiting, a costly claim and force, using optimal continuation responses.",
+      "status": "scenario",
+      "test": "Check all tie boundaries, deviations, support changes and the local decision."
+    },
+    {
+      "id": "claim:pressure-switch",
+      "title": "Loss of backing can induce force, leave negotiation preferable or lead to negotiation. The support threshold and the local response matter.",
+      "status": "conditional",
+      "test": "Change the fallback response and verify the same burden does not predict a unique general sign."
+    },
+    {
+      "id": "claim:interior-support",
+      "title": "At illustrated values, force wins only for backing beliefs strictly between one half and three quarters. The probability of invasion remains unidentified.",
+      "status": "conditional",
+      "test": "Change relative reductions, reveal the response first and compare the selected action at both ties."
+    },
+    {
+      "id": "claim:invasion-baseline",
+      "title": "The working invasion estimate through 2027 is the unchanged 4% recency-weighted Metaculus center observed December 24.",
+      "status": "observed",
+      "test": "Replay the archived history at this cutoff and score the fixed event when it resolves. Do not overwrite the snapshot with an update."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:strait-snapshot",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/metag.json",
+        "research/leverage/files.json#/documents/metae.html",
+        "research/leverage/forecasts.py",
+        "research/leverage/forecasts.json",
+        "field:research/leverage/forecasts.json#/before_january/2028/latest/center_bp"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "Group resolution text and the recency-weighted series supply the forecast, not a fitted hazard."
+    },
+    {
+      "source": "evidence:strait-quotes",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/poly.json",
+        "research/leverage/files.json#/documents/block.json",
+        "research/leverage/forecasts.json",
+        "research/leverage/forecasts.py"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "The paired quotes have different resolution events. No independence assumption follows."
+    },
+    {
+      "source": "research/leverage/taiwan.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/files.json#/documents/swift.html"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "The older blockade forecast has a different horizon."
+    },
+    {
+      "source": "research/leverage/taiwan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:strait-envelope"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "Partial identification cannot calibrate market prices."
+    },
+    {
+      "source": "claim:strait-envelope",
+      "relation": "assumes",
+      "targets": [
+        "assumption:strait-marginals"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "The grid calculations are conditional on coherent marginals, with no mixing between venues."
+    },
+    {
+      "source": "claim:strait-envelope",
+      "relation": "uses",
+      "targets": [
+        "evidence:strait-snapshot",
+        "evidence:strait-quotes"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "The two exercises use separate pairs of numerical inputs."
+    },
+    {
+      "source": "claim:strait-envelope",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Strait.end_2030",
+        "lean:Studies.Strait.overlap"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "The application imports a joint table and enumerates feasible increments in basis points."
+    },
+    {
+      "source": "evidence:strait-positions",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/anti.html",
+        "research/leverage/files.json#/documents/white2.html",
+        "research/leverage/files.json#/documents/xireport.html",
+        "research/leverage/files.json#/documents/policy23.html",
+        "research/leverage/files.json#/documents/pres.html",
+        "research/leverage/files.json#/documents/december.html",
+        "research/leverage/files.json#/documents/rebuttal.html",
+        "research/leverage/files.json#/documents/twopinion.pdf",
+        "research/leverage/files.json#/documents/pollq.pdf",
+        "research/leverage/files.json#/documents/pollnotes.pdf",
+        "https://apnews.com/article/c42ac54fca202e2cbcd396376d0d84ff"
+      ],
+      "locator": "research/leverage/taiwan.md#what-the-governments-say-and-what-it-costs-them-to-say-it",
+      "reason": "The two languages and three survey files repeat underlying events. Treat conflicting public accounts as conflicting."
+    },
+    {
+      "source": "evidence:strait-assessments",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/ata.pdf",
+        "research/leverage/files.json#/documents/uscc26.pdf"
+      ],
+      "locator": "research/leverage/taiwan.md#what-the-governments-say-and-what-it-costs-them-to-say-it",
+      "reason": "Different US assessments discuss readiness, intent and political alternatives."
+    },
+    {
+      "source": "research/leverage/taiwan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:strait-assessment"
+      ],
+      "locator": "research/leverage/taiwan.md#what-would-change-the-assessment",
+      "reason": "The political interpretation is a judgment about stated aims and the near term."
+    },
+    {
+      "source": "claim:strait-assessment",
+      "relation": "uses",
+      "targets": [
+        "evidence:strait-positions",
+        "evidence:strait-assessments"
+      ],
+      "locator": "research/leverage/taiwan.md#what-the-governments-say-and-what-it-costs-them-to-say-it",
+      "reason": "Policy documents, domestic preferences and two US assessments inform the political judgment."
+    },
+    {
+      "source": "claim:strait-assessment",
+      "relation": "assumes",
+      "targets": [
+        "assumption:intent-readout"
+      ],
+      "locator": "research/leverage/taiwan.md#what-the-governments-say-and-what-it-costs-them-to-say-it",
+      "reason": "Public statements and implementation evidence have different evidentiary weight."
+    },
+    {
+      "source": "model:strait-choices",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Crisis.deal_iff",
+        "lean:ResearchLab.Crisis.equilibrium",
+        "lean:ResearchLab.Crisis.force_iff",
+        "lean:ResearchLab.Crisis.local_channel",
+        "lean:ResearchLab.Crisis.local_choice",
+        "lean:ResearchLab.Crisis.plateau",
+        "lean:ResearchLab.Crisis.policy",
+        "lean:ResearchLab.Crisis.rational",
+        "lean:ResearchLab.Crisis.response_best",
+        "lean:ResearchLab.Crisis.substitute",
+        "lean:ResearchLab.Crisis.support_loss",
+        "lean:ResearchLab.Crisis.switch",
+        "lean:ResearchLab.Crisis.value",
+        "lean:ResearchLab.Crisis.waiting_iff"
+      ],
+      "locator": "research/leverage/taiwan.md#one-known-response",
+      "reason": "Integer returns order all three options with specified tie handling and sequential responses."
+    },
+    {
+      "source": "research/leverage/taiwan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pressure-switch"
+      ],
+      "locator": "research/leverage/taiwan.md#one-known-response",
+      "reason": "The payoff example is an existence proof."
+    },
+    {
+      "source": "claim:pressure-switch",
+      "relation": "uses",
+      "targets": [
+        "model:strait-choices",
+        "research/leverage/games.py",
+        "research/leverage/games.json"
+      ],
+      "locator": "research/leverage/taiwan.md#one-known-response",
+      "reason": "An independent evaluator checks the illustrative values and the pressure grid."
+    },
+    {
+      "source": "claim:pressure-switch",
+      "relation": "assumes",
+      "targets": [
+        "assumption:response-policy"
+      ],
+      "locator": "research/leverage/taiwan.md#one-known-response",
+      "reason": "These behavior rules are hypothesized."
+    },
+    {
+      "source": "claim:pressure-switch",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Strait.agreed_instead",
+        "lean:Studies.Strait.three_responses"
+      ],
+      "locator": "research/leverage/taiwan.md#one-known-response",
+      "reason": "The selected values yield the table under both backing decisions."
+    },
+    {
+      "source": "research/leverage/taiwan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:interior-support"
+      ],
+      "locator": "research/leverage/taiwan.md#a-response-learned-too-late",
+      "reason": "The game separates an uncertain response from a frequency of war."
+    },
+    {
+      "source": "claim:interior-support",
+      "relation": "assumes",
+      "targets": [
+        "assumption:response-policy",
+        "assumption:support-belief"
+      ],
+      "locator": "research/leverage/taiwan.md#a-response-learned-too-late",
+      "reason": "Common backing probability and fixed continuation rules determine the slopes."
+    },
+    {
+      "source": "claim:interior-support",
+      "relation": "uses",
+      "targets": [
+        "model:strait-choices",
+        "research/leverage/games.py",
+        "research/leverage/games.json"
+      ],
+      "locator": "research/leverage/taiwan.md#a-response-learned-too-late",
+      "reason": "The branch values feed an independent small-grid enumeration."
+    },
+    {
+      "source": "claim:interior-support",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.SupportRisk.branches",
+        "lean:ResearchLab.SupportRisk.information",
+        "lean:ResearchLab.SupportRisk.monotone",
+        "lean:ResearchLab.SupportRisk.reversal",
+        "lean:ResearchLab.SupportRisk.threshold",
+        "lean:Studies.Strait.middle",
+        "lean:Studies.Strait.values"
+      ],
+      "locator": "research/leverage/taiwan.md#a-response-learned-too-late",
+      "reason": "The expected payoff comparison and the two slope conditions hold over real beliefs."
+    },
+    {
+      "source": "research/leverage/taiwan.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/files.json#/documents/fearon.html",
+        "research/leverage/files.json#/documents/belfer.html",
+        "research/leverage/trade.md",
+        "research/leverage/cooling.md"
+      ],
+      "locator": "research/leverage/taiwan.md",
+      "reason": "Bargaining and network theory motivate the question. The commercial observations imply no calibrated policy effect."
+    },
+    {
+      "source": "q:worlds.strait",
+      "relation": "uses",
+      "targets": [
+        "claim:strait-assessment",
+        "claim:strait-envelope",
+        "claim:interior-support",
+        "claim:pressure-switch"
+      ],
+      "locator": "research/leverage/taiwan.md#what-would-change-the-assessment",
+      "reason": "Follow observed probabilities and political choices without treating the game as a new forecast."
+    },
+    {
+      "source": "research/leverage/taiwan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:invasion-baseline"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "A dated public baseline is distinct from the evaluation of goals or a strategic scenario."
+    },
+    {
+      "source": "claim:invasion-baseline",
+      "relation": "uses",
+      "targets": [
+        "evidence:strait-snapshot"
+      ],
+      "locator": "research/leverage/taiwan.md#keep-the-clocks-and-the-definitions",
+      "reason": "This headline depends only on the group rules, current horizon and the last center by cutoff."
+    },
+    {
+      "source": "q:worlds.strait",
+      "relation": "uses",
+      "targets": [
+        "claim:invasion-baseline"
+      ],
+      "locator": "research/leverage/taiwan.md#what-would-change-the-assessment",
+      "reason": "Use the dated baseline to measure later changes on precisely the same event."
+    },
+    {
+      "source": "claim:strait-assessment",
+      "relation": "uses",
+      "targets": [
+        "claim:pressure-policy"
+      ],
+      "locator": "research/leverage/taiwan.md#direct-economic-pressure",
+      "reason": "The sequence of sanctions and later decisions informs intent. The game and the historical examples supply no update to the crowd number."
+    },
+    {
+      "source": "research/leverage/taiwan.md",
+      "relation": "context",
+      "targets": [
+        "claim:avoidable-pressure"
+      ],
+      "locator": "research/leverage/taiwan.md#direct-economic-pressure",
+      "reason": "This is a separate game about whether the cost can be relieved. The next two games vary the remaining policy-relevant cost."
+    }
+  ]
+}

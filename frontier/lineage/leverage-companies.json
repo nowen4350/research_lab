@@ -1,0 +1,459 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:dated-subawards",
+      "title": "Of 2,323,335 reports, 111 have a qualifying mainland recipient and 13 survive recent funding and positive-amount filters.",
+      "status": "observed",
+      "test": "Recheck recipient and performance geography separately. Recount comparison keys and remove amended amounts."
+    },
+    {
+      "id": "evidence:applicant-links",
+      "title": "Two of 26 labels match both first applicant and original trademark applicant. Counsel reaches up to 714 keys on the exact text rule.",
+      "status": "observed",
+      "test": "Verify legal suffixes, entity roles, unclassified corporate codes, missing years, duplicates and the attorney normalization alternatives."
+    },
+    {
+      "id": "assumption:label-keys",
+      "title": "An exact normalized applicant string is a lead. Keep two recipient IDs and counsel-only matches separate.",
+      "status": "hypothesis",
+      "test": "Find the historical company identifiers, assignments or contrary registrants. Do not equate office location with factory location."
+    },
+    {
+      "id": "claim:supplier-names",
+      "title": "Jinan Jingzheng and China Energy Lithium recur as labels in all three record types. This is a link between names.",
+      "status": "observed",
+      "test": "Blind a separate company sample. Compare to a name-only search and inspect false mergers and waivers."
+    },
+    {
+      "id": "evidence:consolidation-filings",
+      "title": "Annual reports and the dated registry show distinct ownership, voting, trademark and consolidation rights.",
+      "status": "observed",
+      "test": "Check reporting dates, note numbers, entity history and vote blocks against the next register and any restatements."
+    },
+    {
+      "id": "evidence:container-parent",
+      "title": "A reported parent conflicts with 100% ownership in the 2012 and 2014 financial tables bracketing the action.",
+      "status": "observed",
+      "test": "Look for an intraperiod sale, a namesake and a dated entity crosswalk."
+    },
+    {
+      "id": "claim:supplier-rights",
+      "title": "Some US recipients consolidate under other groups. The evidence for the Tonglee label conflicts.",
+      "status": "observed",
+      "test": "Resolve gaps in as-of status and see whether a named affiliate appears on a dated receipt before inferring manufacturer."
+    },
+    {
+      "id": "claim:prior-channel",
+      "title": "Nine of 14 buyer relationships in Ingram's historical ownership window appear before it. The Lexmark investor relationship differs.",
+      "status": "observed",
+      "test": "Repeat identity verification on both sides of each closing. Date any proposed product attribution separately."
+    },
+    {
+      "id": "evidence:forklift-case",
+      "title": "The DOJ account describes a guilty plea covering two imported forklifts. The filed information supplies approximate linkage fields.",
+      "status": "observed",
+      "test": "Read the plea announcement separately from the charge. Check for changes in case disposition or a more precise public identity."
+    },
+    {
+      "id": "evidence:origin-candidate",
+      "title": "The FY2019 archive produces one candidate with a US recipient, US origin, forklift term and matching action day.",
+      "status": "observed",
+      "test": "Replay all five CSV files. Check the 79 date-amount candidates, the tighter tolerance and product-class failure."
+    },
+    {
+      "id": "assumption:origin-join",
+      "title": "The case account and the single archive candidate probably describe the same award despite the rounded amount.",
+      "status": "empirical",
+      "test": "Seek the awarding record and an independently matched contract number. Withdraw the link on a mismatch."
+    },
+    {
+      "id": "claim:origin-blindspot",
+      "title": "The China-only field search misses a probable counterpart of a documented delivery. Neither a false-report rate nor a manufacturer is identified.",
+      "status": "conditional",
+      "test": "Repeat on a sample selected independently of enforcement and retain ambiguous links."
+    },
+    {
+      "id": "evidence:vizocom-order",
+      "title": "The official order records Vizocom's admission and describes 450 Chinese-produced items delivered to the Navy in 2019.",
+      "status": "observed",
+      "test": "Check the admission, item count and award timeline. Do not generalize to other purchases or imply that the upstream supplier is identified."
+    },
+    {
+      "id": "evidence:payment-observation",
+      "title": "One exact price hit has a US origin and matches the name and timing. The required term is absent in the description but found in the class.",
+      "status": "observed",
+      "test": "Recheck cents, fiscal-year cutoff and unique keys. Keep the later branch and class diagnostics outside the initial gate."
+    },
+    {
+      "id": "assumption:payment-link",
+      "title": "A unique exact amount with company, timing, branch and product-class agreement probably links the administrative case and the reported action.",
+      "status": "hypothesis",
+      "test": "Seek a common contract identifier or conflicting evidence. An alternate invoice or obligation structure would undermine the linkage."
+    },
+    {
+      "id": "claim:payment-origin",
+      "title": "Another probable US-coded Chinese product. The exact-cent prediction remains open because the transaction text omitted the required word.",
+      "status": "exploratory",
+      "test": "Repeat using newly documented cases and a separate class-based protocol. Retain the existing verdict."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:dated-subawards",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/years.json",
+        "research/production-graph/treasury_inputs.py",
+        "research/production-graph/report-views.sql",
+        "research/production-graph/procurement.md",
+        "research/leverage/companies.py",
+        "research/leverage/companies.json",
+        "field:research/leverage/companies.json#/coverage/cn_reports"
+      ],
+      "locator": "research/leverage/companies.md#count-the-reports-three-ways",
+      "reason": "The sixteen vintages and seller filters determine coverage and recurrence."
+    },
+    {
+      "source": "evidence:applicant-links",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/companies.py",
+        "research/leverage/companies.json",
+        "data/collections/trademarks-v1.json",
+        "data/collections/trademark-parts.json",
+        "data/collections/patents-v1.json",
+        "research/material-paths/history.py",
+        "research/material-paths/history-parts.json",
+        "research/leverage/files.json#/documents/tmtypes.pdf",
+        "research/leverage/files.json#/documents/tmguide.pdf",
+        "research/leverage/files.json#/documents/jinan.html",
+        "research/leverage/files.json#/documents/jn.html",
+        "research/leverage/files.json#/documents/nano.html",
+        "research/leverage/files.json#/documents/lithium.html"
+      ],
+      "locator": "research/leverage/companies.md#two-names-out-of-26",
+      "reason": "Filing coverage, role semantics, issuer information and inventor records condition the name screen."
+    },
+    {
+      "source": "research/leverage/companies.md",
+      "relation": "reports",
+      "targets": [
+        "claim:supplier-names"
+      ],
+      "locator": "research/leverage/companies.md#two-names-out-of-26",
+      "reason": "The exact label leads are the joint output of three searches."
+    },
+    {
+      "source": "claim:supplier-names",
+      "relation": "uses",
+      "targets": [
+        "evidence:dated-subawards",
+        "evidence:applicant-links"
+      ],
+      "locator": "research/leverage/companies.md#two-names-out-of-26",
+      "reason": "Every match needs a reported name and the two auxiliary records."
+    },
+    {
+      "source": "claim:supplier-names",
+      "relation": "assumes",
+      "targets": [
+        "assumption:label-keys"
+      ],
+      "locator": "research/leverage/companies.md#two-names-out-of-26",
+      "reason": "Conservative keys allow a name comparison without legal consolidation."
+    },
+    {
+      "source": "evidence:consolidation-filings",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/dill.pdf",
+        "research/leverage/files.json#/documents/court.pdf",
+        "research/leverage/files.json#/documents/legend.pdf",
+        "research/leverage/files.json#/documents/lenovo.pdf",
+        "research/leverage/files.json#/documents/kuka.pdf",
+        "research/leverage/files.json#/documents/fuan26.pdf",
+        "data/collections/gleif-v1.json",
+        "research/leverage/companies.json",
+        "research/leverage/companies.py",
+        "research/leverage/relationships.json"
+      ],
+      "locator": "research/leverage/companies.md#follow-the-corporate-rights",
+      "reason": "The filed rights have different scopes. The register corroborates selected consolidations."
+    },
+    {
+      "source": "evidence:container-parent",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/cimc12.pdf",
+        "research/leverage/files.json#/documents/cimc14.pdf",
+        "research/leverage/files.json#/documents/tonglee.html",
+        "research/leverage/companies.json",
+        "research/leverage/relationships.json"
+      ],
+      "locator": "research/leverage/companies.md#keep-the-contradiction",
+      "reason": "Both bracketing statements and the contradictory label are retained."
+    },
+    {
+      "source": "research/leverage/companies.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/files.json#/documents/fmc.pdf"
+      ],
+      "locator": "research/leverage/companies.md#keep-the-contradiction",
+      "reason": "The reported global concentration motivates inspection and cannot identify the seller."
+    },
+    {
+      "source": "research/leverage/companies.md",
+      "relation": "reports",
+      "targets": [
+        "claim:supplier-rights"
+      ],
+      "locator": "research/leverage/companies.md#follow-the-corporate-rights",
+      "reason": "Separate reports, rights and issuer observations remain queryable."
+    },
+    {
+      "source": "claim:supplier-rights",
+      "relation": "uses",
+      "targets": [
+        "evidence:consolidation-filings",
+        "evidence:container-parent",
+        "evidence:dated-subawards",
+        "evidence:prime-windows",
+        "research/leverage/company_graph.py",
+        "research/leverage/files.json#/documents/senate.html"
+      ],
+      "locator": "research/leverage/companies.md#inspect-the-graph",
+      "reason": "Company queries preserve counterevidence and historical committee findings without manufacturing a transitive supply route."
+    },
+    {
+      "source": "research/leverage/companies.md",
+      "relation": "reports",
+      "targets": [
+        "claim:prior-channel"
+      ],
+      "locator": "research/leverage/companies.md#the-buyer-relationships-can-predate-the-acquisition",
+      "reason": "The older study supplies historical comparisons and a separate US purchase-card observation."
+    },
+    {
+      "source": "claim:prior-channel",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/distribution.md",
+        "research/production-graph/periods.json",
+        "research/production-graph/purchasing-results.json",
+        "research/production-graph/graph.json",
+        "research/production-graph/procurement.md",
+        "research/leverage/company_graph.py"
+      ],
+      "locator": "research/leverage/companies.md#the-buyer-relationships-can-predate-the-acquisition",
+      "reason": "The earlier product labels and matched buyer intervals are read from their original records."
+    },
+    {
+      "source": "evidence:forklift-case",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/fork-case.pdf",
+        "https://www.justice.gov/usao-nj/pr/chief-executive-officer-admits-false-statements-conceal-foreign-origin-forklifts"
+      ],
+      "locator": "research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss",
+      "reason": "The document at page two supplies the amount and date. The admission is reported on a separate live page."
+    },
+    {
+      "source": "evidence:origin-candidate",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/origin-source.json#/archive",
+        "research/leverage/origin-source.json",
+        "research/leverage/origin_data.py",
+        "research/leverage/origin_test.py",
+        "research/leverage/origin-lock.json",
+        "research/leverage/origin-protocol.md",
+        "research/leverage/origin.json",
+        "research/production-graph/brand-fields.sql",
+        "research/production-graph/treasury_inputs.py"
+      ],
+      "locator": "research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss",
+      "reason": "The locked test and later diagnostic use the same archive. Only the first determines the verdict."
+    },
+    {
+      "source": "assumption:origin-join",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:forklift-case",
+        "evidence:origin-candidate"
+      ],
+      "locator": "research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss",
+      "reason": "The company, day, approximate obligation and product term agree. The code, model and exact amount do not provide confirmation."
+    },
+    {
+      "source": "research/leverage/companies.md",
+      "relation": "reports",
+      "targets": [
+        "claim:origin-blindspot"
+      ],
+      "locator": "research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss",
+      "reason": "The likely match is the application. The Treasury code and the DOJ statement can each stand independently."
+    },
+    {
+      "source": "claim:origin-blindspot",
+      "relation": "assumes",
+      "targets": [
+        "assumption:origin-join"
+      ],
+      "locator": "research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss",
+      "reason": "The claimed miss needs the linkage."
+    },
+    {
+      "source": "claim:origin-blindspot",
+      "relation": "uses",
+      "targets": [
+        "evidence:forklift-case",
+        "evidence:origin-candidate"
+      ],
+      "locator": "research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss",
+      "reason": "The case and the procurement observation have different authorities."
+    },
+    {
+      "source": "q:capacity.origins",
+      "relation": "uses",
+      "targets": [
+        "claim:origin-blindspot"
+      ],
+      "locator": "research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss",
+      "reason": "A known failure motivates a blind receipt-based comparison."
+    },
+    {
+      "source": "research/leverage/companies.md",
+      "relation": "context",
+      "targets": [
+        "https://www.acquisition.gov/far/52.204-10"
+      ],
+      "locator": "research/leverage/companies.md#count-the-reports-three-ways",
+      "reason": "Reporting rules limit lower-tier coverage."
+    },
+    {
+      "source": "q:capacity.chips",
+      "relation": "context",
+      "targets": [
+        "claim:supplier-names",
+        "claim:prior-channel",
+        "claim:supplier-rights"
+      ],
+      "locator": "research/leverage/companies.md#count-the-reports-three-ways",
+      "reason": "These examples do not meet the independent electronics review test."
+    },
+    {
+      "source": "q:capacity.parents",
+      "relation": "context",
+      "targets": [
+        "claim:prior-channel",
+        "evidence:container-parent"
+      ],
+      "locator": "research/leverage/companies.md#the-buyer-relationships-can-predate-the-acquisition",
+      "reason": "Cases selected for inspection cannot substitute for a masked register cohort."
+    },
+    {
+      "source": "research/production-graph/procurement.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/kuka.pdf",
+        "research/leverage/files.json#/documents/dill.pdf",
+        "research/leverage/files.json#/documents/nano.html"
+      ],
+      "locator": "research/production-graph/procurement.md#three-additional-ways-a-connection-becomes-visible",
+      "reason": "The earlier note cites the same 2025 KUKA report on pages 57 and 128, Baolong on pages 5 and 168 and the NanoLN catalogue. These copies corroborate those specific statements."
+    },
+    {
+      "source": "research/production-graph/procurement.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/files.json#/documents/gao.html"
+      ],
+      "locator": "research/production-graph/procurement.md#microelectronics",
+      "reason": "GAO provides historical microcircuit context for the earlier note. It does not supply a company-level observation."
+    },
+    {
+      "source": "research/leverage/companies.md",
+      "relation": "uses",
+      "targets": [
+        "claim:parent-recovery"
+      ],
+      "locator": "research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss",
+      "reason": "One overlapping label history and a different parent in a filing check the coverage of primary records."
+    },
+    {
+      "source": "evidence:vizocom-order",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/order26.pdf"
+      ],
+      "locator": "research/leverage/companies.md#an-exact-payment-and-a-missing-word",
+      "reason": "The admitted conduct supplies a delivery account independent of the Treasury match."
+    },
+    {
+      "source": "evidence:payment-observation",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/origin-source.json#/archive",
+        "research/leverage/origin-source.json",
+        "research/leverage/origin_data.py",
+        "research/leverage/origin.json",
+        "research/leverage/origin_test.py",
+        "research/leverage/payment-lock.json",
+        "research/leverage/payment_test.py",
+        "research/leverage/payment-protocol.md",
+        "research/production-graph/brand-fields.sql",
+        "research/production-graph/treasury_inputs.py"
+      ],
+      "locator": "research/leverage/companies.md#an-exact-payment-and-a-missing-word",
+      "reason": "Both selected cases draw on one archive. The exact payment rule has a separate lock."
+    },
+    {
+      "source": "assumption:payment-link",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:vizocom-order",
+        "evidence:payment-observation"
+      ],
+      "locator": "research/leverage/companies.md#an-exact-payment-and-a-missing-word",
+      "reason": "Class and awarding authority are post-score evidence."
+    },
+    {
+      "source": "research/leverage/companies.md",
+      "relation": "reports",
+      "targets": [
+        "claim:payment-origin"
+      ],
+      "locator": "research/leverage/companies.md#an-exact-payment-and-a-missing-word",
+      "reason": "The coding discrepancy is conditional on linkage. The reported conduct is separately documented."
+    },
+    {
+      "source": "claim:payment-origin",
+      "relation": "assumes",
+      "targets": [
+        "assumption:payment-link"
+      ],
+      "locator": "research/leverage/companies.md#an-exact-payment-and-a-missing-word",
+      "reason": "The administrative record has no shared key with the data extract."
+    },
+    {
+      "source": "claim:payment-origin",
+      "relation": "uses",
+      "targets": [
+        "evidence:vizocom-order",
+        "evidence:payment-observation"
+      ],
+      "locator": "research/leverage/companies.md#an-exact-payment-and-a-missing-word",
+      "reason": "The entered country code and physical manufacture come from different sources."
+    },
+    {
+      "source": "q:capacity.origins",
+      "relation": "uses",
+      "targets": [
+        "claim:payment-origin"
+      ],
+      "locator": "research/leverage/companies.md#an-exact-payment-and-a-missing-word",
+      "reason": "A replication with a different matching criterion remains unresolved."
+    }
+  ]
+}

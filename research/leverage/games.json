@@ -1,0 +1,257 @@
+{
+  "conditional_pressure": [
+    {
+      "local_burden": 2,
+      "retained": -1,
+      "continuations": [
+        0,
+        3
+      ],
+      "starts": true,
+      "backing_if_started": false,
+      "backing": false,
+      "continued": false,
+      "loss_if_started": [
+        14,
+        9
+      ],
+      "realized_loss": 9,
+      "action": 2
+    },
+    {
+      "local_burden": 3,
+      "retained": -1,
+      "continuations": [
+        0,
+        5
+      ],
+      "starts": true,
+      "backing_if_started": false,
+      "backing": false,
+      "continued": false,
+      "loss_if_started": [
+        14,
+        9
+      ],
+      "realized_loss": 9,
+      "action": 1
+    },
+    {
+      "local_burden": 5,
+      "retained": -1,
+      "continuations": [
+        5,
+        5
+      ],
+      "starts": false,
+      "backing_if_started": false,
+      "backing": true,
+      "continued": false,
+      "loss_if_started": [
+        14,
+        9
+      ],
+      "realized_loss": 0,
+      "action": 1
+    },
+    {
+      "local_burden": 3,
+      "retained": 1,
+      "continuations": [
+        0,
+        5
+      ],
+      "starts": true,
+      "backing_if_started": true,
+      "backing": true,
+      "continued": true,
+      "loss_if_started": [
+        14,
+        14
+      ],
+      "realized_loss": 14,
+      "action": 0
+    }
+  ],
+  "access": [
+    {
+      "capacities": [
+        14,
+        11
+      ],
+      "at_fee_4": {
+        "units": [
+          10,
+          10
+        ],
+        "buyer": 6,
+        "seller": 8,
+        "total": 14
+      },
+      "at_fee_0": {
+        "units": [
+          14,
+          11
+        ],
+        "buyer": 11,
+        "seller": 15,
+        "total": 26
+      }
+    },
+    {
+      "capacities": [
+        11,
+        14
+      ],
+      "at_fee_4": {
+        "units": [
+          10,
+          10
+        ],
+        "buyer": 6,
+        "seller": 8,
+        "total": 14
+      },
+      "at_fee_0": {
+        "units": [
+          11,
+          14
+        ],
+        "buyer": 14,
+        "seller": 6,
+        "total": 20
+      }
+    },
+    {
+      "capacities": [
+        10,
+        10
+      ],
+      "at_fee_4": {
+        "units": [
+          10,
+          10
+        ],
+        "buyer": 6,
+        "seller": 8,
+        "total": 14
+      },
+      "at_fee_0": {
+        "units": [
+          10,
+          10
+        ],
+        "buyer": 10,
+        "seller": 8,
+        "total": 18
+      }
+    }
+  ],
+  "known_support": {
+    "actions": [
+      "wait",
+      "seek deal",
+      "force"
+    ],
+    "costs": [
+      4,
+      5
+    ],
+    "by_pressure": {
+      "2": [
+        0,
+        2
+      ],
+      "3": [
+        0,
+        1
+      ],
+      "5": [
+        1,
+        1
+      ]
+    }
+  },
+  "unknown_support": {
+    "pressure": 3,
+    "denominator": 8,
+    "by_backing_numerator": {
+      "0": {
+        "action": 1,
+        "values_times_denominator": [
+          0,
+          40,
+          24
+        ],
+        "with_information_times_denominator": 40
+      },
+      "4": {
+        "action": 1,
+        "values_times_denominator": [
+          0,
+          8,
+          8
+        ],
+        "with_information_times_denominator": 20
+      },
+      "5": {
+        "action": 2,
+        "values_times_denominator": [
+          0,
+          0,
+          4
+        ],
+        "with_information_times_denominator": 15
+      },
+      "6": {
+        "action": 0,
+        "values_times_denominator": [
+          0,
+          -8,
+          0
+        ],
+        "with_information_times_denominator": 10
+      },
+      "8": {
+        "action": 0,
+        "values_times_denominator": [
+          0,
+          -24,
+          -8
+        ],
+        "with_information_times_denominator": 0
+      }
+    }
+  },
+  "policy": {
+    "actions": [
+      "hosted",
+      "conditional",
+      "permissive"
+    ],
+    "substitutes": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "complements": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "changed_diversion": [
+      2,
+      1
+    ]
+  }
+}

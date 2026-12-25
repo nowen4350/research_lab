@@ -26,3 +26,9 @@ import Studies.Renewal
 import Studies.DatedSignals
 import Studies.JointVenture
 import Studies.RemedyTime
+import Studies.Access
+import Studies.TradeExposure
+import Studies.Strait
+import Studies.Weights
+import Studies.Shipments
+import Studies.Publication

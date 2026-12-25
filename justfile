@@ -208,6 +208,7 @@ verify-proofs:
     cd proofs && lake build && lake env lean Audit.lean && lake env lean CheckPeak.lean
     cd proofs && lake env lean CheckRentals.lean
     cd proofs && lake env lean CheckRemedy.lean
+    cd proofs && lake env lean CheckLeverage.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -541,3 +542,24 @@ verify-brand-mentions root=".local":
 # Separate exploratory check on repeated wording, with the same locked ZIPs.
 verify-description-coverage root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/description_coverage.py {{quote(root)}}
+
+# Public arithmetic, registered decisions, simulated games and generated checks.
+verify-leverage:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/leverage_replay.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage
+
+# Check the historical product origin match in the separate fiscal-year archive.
+verify-leverage-origin root=".local":
+    PYTHONPATH=.:research/production-graph uv run --locked --offline python research/leverage/leverage_replay.py --origin {{quote(root)}}/leverage/origin-v1
+
+# Rebuild the eight measurements from the frozen evidence bundle.
+verify-leverage-data root=".local":
+    PYTHONPATH=. uv run --locked --offline --with cryptography==51.0.1 python research/leverage/leverage_replay.py --data {{quote(root)}}/leverage/v1
+
+# Large archives follow the layout used by the industrial studies.
+verify-leverage-collections root=".local":
+    PYTHONPATH=.:research/production-graph:research/material-paths uv run --locked --offline python research/leverage/leverage_replay.py --collections {{quote(root)}}
+
+# Show only incident, sourced edges. Adjacent edges need not describe one purchase.
+leverage-firm term:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/leverage_replay.py --firm {{quote(term)}}

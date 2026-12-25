@@ -1,0 +1,60 @@
+{
+  "nodes": [],
+  "links": [
+    {
+      "source": "research/leverage/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/companies.md",
+        "research/leverage/cooling.md",
+        "research/leverage/trade.md",
+        "research/leverage/access.md",
+        "research/leverage/taiwan.md",
+        "research/leverage/weights.md",
+        "research/leverage/roster.md",
+        "research/leverage/pressure.md"
+      ],
+      "locator": "research/leverage/README.md#what-we-found",
+      "reason": "The overview summarizes eight source-specific notes. Check their separate evidence and limitations before combining findings."
+    },
+    {
+      "source": "research/leverage/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/leverage_replay.py",
+        "research/leverage/test_leverage.py",
+        "research/leverage/files.json",
+        "proofs/CheckLeverage.lean",
+        "research/leverage/origin-source.json"
+      ],
+      "locator": "research/leverage/README.md#replay",
+      "reason": "The replay rehashes the complete evidence bundle and separately tests selected literal inputs to Lean."
+    },
+    {
+      "source": "research/leverage/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/cooling-lock.json",
+        "research/leverage/customs-lock.json",
+        "research/leverage/magnets-lock.json",
+        "research/leverage/articles-lock.json",
+        "research/leverage/roster-lock.json",
+        "research/leverage/origin-lock.json",
+        "research/leverage/hudson-lock.json",
+        "research/leverage/payment-lock.json",
+        "research/leverage/terms-lock.json"
+      ],
+      "locator": "research/leverage/README.md#nine-locked-comparisons",
+      "reason": "Nine historical checks retain their original decisions, including failed and open results."
+    },
+    {
+      "source": "research/leverage/README.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/search.json"
+      ],
+      "locator": "research/leverage/README.md#assumptions-to-challenge",
+      "reason": "The library searches record scope, coverage and candidate reading. Retrieval alone supplies no empirical premise."
+    }
+  ]
+}

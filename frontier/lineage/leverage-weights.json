@@ -1,0 +1,309 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:listed-shards",
+      "title": "The four public repositories list exactly the 639 shards in the checked indices. Their license conditions differ.",
+      "status": "observed",
+      "test": "Compare revision, tags, hashes of the small texts and shard metadata. A corrupted or inaccessible payload needs a separate test."
+    },
+    {
+      "id": "evidence:glm-versions",
+      "title": "Two GLM-5.4 revisions change one file, LICENSE, while the other 291 file entries match.",
+      "status": "observed",
+      "test": "Compare the full manifests and the two texts at the exact revision IDs. Verify the commit gap and distinguish current user terms."
+    },
+    {
+      "id": "assumption:glm-covered",
+      "title": "The entity operates the covered business and the revenue variable is combined whole-dollar revenue for a qualifying twelve-month window.",
+      "status": "empirical",
+      "test": "Read both versions and obtain the business classification, affiliates, revenue period and terms applicable to a specific deployment."
+    },
+    {
+      "id": "claim:glm-screen",
+      "title": "For a covered business the newly triggered textual screen is over one through ten billion dollars inclusive of the upper end.",
+      "status": "conditional",
+      "test": "Confirm the defined revenue base and applicable version. Do not infer retroactivity or fees."
+    },
+    {
+      "id": "evidence:public-release-policy",
+      "title": "National and municipal statements encourage some open releases. An interim registration measure and proposed catalogue revision have different scope.",
+      "status": "observed",
+      "test": "Seek operative successor rules and actual implementation or awards before assuming automatic export eligibility."
+    },
+    {
+      "id": "assumption:publisher-payoffs",
+      "title": "Each firm simultaneously selects hosted, conditional or permissive. A rival's release changes the baseline and the tie rule favors less disclosure.",
+      "status": "scenario",
+      "test": "Check shared control, binding regulation, bundling and whether the rival's actual terms affect utility beyond publication."
+    },
+    {
+      "id": "model:publisher-game",
+      "title": "Net adoption and diversion values select disclosure terms. Rival incentives may substitute or complement.",
+      "status": "scenario",
+      "test": "Compare every unilateral deviation and look for ties or missing pure fixed points."
+    },
+    {
+      "id": "claim:public-but-conditional",
+      "title": "Tighter use terms can coexist with public weights. Either one or multiple providers can release in different games.",
+      "status": "conditional",
+      "test": "Change adoption, competitor spillover and foregone service revenue. Compare all equilibrium selections."
+    },
+    {
+      "id": "assumption:publication-persistence",
+      "title": "Several recent independent incentives to distribute will persist despite possible common technical or policy constraints.",
+      "status": "hypothesis",
+      "test": "A coordinated release halt, widespread hosted-only strategy or a binding policy would undermine transfer. No average probability is assigned."
+    },
+    {
+      "id": "claim:release-outlook",
+      "title": "The 2027 judgment expects two or more of the four producers to publish new large language model weights. Permissive use is a separate outcome.",
+      "status": "exploratory",
+      "test": "Count distinct producers at a 100 billion byte minimum on the published terms. Exclude derivative conversions and preserve archives."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:listed-shards",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/weights.py",
+        "research/leverage/weights.json",
+        "research/leverage/files.json#/documents/deep-config.json",
+        "research/leverage/files.json#/documents/deep-current.json",
+        "research/leverage/files.json#/documents/deep-index.json",
+        "research/leverage/files.json#/documents/deep-license",
+        "research/leverage/files.json#/documents/deep-log.json",
+        "research/leverage/files.json#/documents/deep-old-license",
+        "research/leverage/files.json#/documents/deep-old.json",
+        "research/leverage/files.json#/documents/deep-readme",
+        "research/leverage/files.json#/documents/glm-config.json",
+        "research/leverage/files.json#/documents/glm-current.json",
+        "research/leverage/files.json#/documents/glm-index-large.json",
+        "research/leverage/files.json#/documents/glm-license",
+        "research/leverage/files.json#/documents/glm-log.json",
+        "research/leverage/files.json#/documents/glm-old-readme",
+        "research/leverage/files.json#/documents/glm-old.json",
+        "research/leverage/files.json#/documents/glm-readme",
+        "research/leverage/files.json#/documents/kimi-config.json",
+        "research/leverage/files.json#/documents/kimi-current.json",
+        "research/leverage/files.json#/documents/kimi-index-large.json",
+        "research/leverage/files.json#/documents/kimi-license",
+        "research/leverage/files.json#/documents/kimi-log.json",
+        "research/leverage/files.json#/documents/kimi-old-license",
+        "research/leverage/files.json#/documents/kimi-old.json",
+        "research/leverage/files.json#/documents/kimi-readme",
+        "research/leverage/files.json#/documents/qwen-config.json",
+        "research/leverage/files.json#/documents/qwen-current.json",
+        "research/leverage/files.json#/documents/qwen-index.json",
+        "research/leverage/files.json#/documents/qwen-license",
+        "research/leverage/files.json#/documents/qwen-log.json",
+        "research/leverage/files.json#/documents/qwen-old-license",
+        "research/leverage/files.json#/documents/qwen-old.json",
+        "research/leverage/files.json#/documents/qwen-readme"
+      ],
+      "locator": "research/leverage/weights.md#what-we-can-actually-see",
+      "reason": "The matched API records, license files, cards, configuration, log and tensor indices support the text and file comparison."
+    },
+    {
+      "source": "evidence:glm-versions",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/glm-current.json",
+        "research/leverage/files.json#/documents/glm-previous.json",
+        "research/leverage/files.json#/documents/glm-previous",
+        "research/leverage/files.json#/documents/glm-license",
+        "research/leverage/files.json#/documents/glm-log.json",
+        "research/leverage/weights.py",
+        "research/leverage/weights.json"
+      ],
+      "locator": "research/leverage/weights.md#the-strongest-within-release-check",
+      "reason": "The isolated revision change gives the two thresholds and the unchanged file set."
+    },
+    {
+      "source": "assumption:glm-covered",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:glm-versions"
+      ],
+      "locator": "research/leverage/weights.md#the-strongest-within-release-check",
+      "reason": "Only the numerical amounts and definition come from the texts. Coverage for any particular user remains a condition."
+    },
+    {
+      "source": "research/leverage/weights.md",
+      "relation": "reports",
+      "targets": [
+        "claim:glm-screen"
+      ],
+      "locator": "research/leverage/weights.md#the-strongest-within-release-check",
+      "reason": "The two thresholds change the screen without a new shard set."
+    },
+    {
+      "source": "claim:glm-screen",
+      "relation": "assumes",
+      "targets": [
+        "assumption:glm-covered"
+      ],
+      "locator": "research/leverage/weights.md#the-strongest-within-release-check",
+      "reason": "The arithmetic comparison assumes a covered business."
+    },
+    {
+      "source": "claim:glm-screen",
+      "relation": "uses",
+      "targets": [
+        "evidence:glm-versions"
+      ],
+      "locator": "research/leverage/weights.md#the-strongest-within-release-check",
+      "reason": "The revision pair is the evidence for both numerical thresholds."
+    },
+    {
+      "source": "claim:glm-screen",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Weights.changed_review"
+      ],
+      "locator": "research/leverage/weights.md#the-strongest-within-release-check",
+      "reason": "The theorem checks strict and weak endpoints over whole dollars."
+    },
+    {
+      "source": "evidence:public-release-policy",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/policy.html",
+        "research/leverage/files.json#/documents/shanghai.html",
+        "research/leverage/files.json#/documents/ndrc.pdf",
+        "research/leverage/files.json#/documents/commerce.html",
+        "research/leverage/files.json#/documents/qa.html"
+      ],
+      "locator": "research/leverage/weights.md#government-objectives-and-producer-incentives",
+      "reason": "The original Chinese text identifies policy aims, a ceiling, an interim action and proposed arrangements."
+    },
+    {
+      "source": "research/leverage/weights.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/files.json#/documents/compute.html",
+        "research/leverage/files.json#/documents/stale.html",
+        "research/data-centers/README.md"
+      ],
+      "locator": "research/leverage/weights.md#government-objectives-and-producer-incentives",
+      "reason": "Compute access, release policy and affordable local operation are different questions."
+    },
+    {
+      "source": "model:publisher-game",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Distribution.both",
+        "lean:ResearchLab.Distribution.conditional_iff",
+        "lean:ResearchLab.Distribution.equilibrium",
+        "lean:ResearchLab.Distribution.hosted_iff",
+        "lean:ResearchLab.Distribution.incentive",
+        "lean:ResearchLab.Distribution.neither",
+        "lean:ResearchLab.Distribution.one",
+        "lean:ResearchLab.Distribution.optimum",
+        "lean:ResearchLab.Distribution.permissive_iff",
+        "lean:ResearchLab.Distribution.public_iff",
+        "lean:ResearchLab.Distribution.substitutes",
+        "lean:ResearchLab.Distribution.tighten"
+      ],
+      "locator": "research/leverage/weights.md#two-competing-producers",
+      "reason": "Best responses and existence conditions govern a two-firm game with arbitrary signed integer payoffs."
+    },
+    {
+      "source": "research/leverage/weights.md",
+      "relation": "reports",
+      "targets": [
+        "claim:public-but-conditional"
+      ],
+      "locator": "research/leverage/weights.md#two-competing-producers",
+      "reason": "The examples explain a possibility, without estimating the motives of any named firm."
+    },
+    {
+      "source": "claim:public-but-conditional",
+      "relation": "assumes",
+      "targets": [
+        "assumption:publisher-payoffs"
+      ],
+      "locator": "research/leverage/weights.md#two-competing-producers",
+      "reason": "The sign of competition is a scenario choice."
+    },
+    {
+      "source": "claim:public-but-conditional",
+      "relation": "uses",
+      "targets": [
+        "model:publisher-game",
+        "research/leverage/games.py",
+        "research/leverage/games.json"
+      ],
+      "locator": "research/leverage/weights.md#two-competing-producers",
+      "reason": "The enumerated fixed points are distinct from producer observations."
+    },
+    {
+      "source": "claim:public-but-conditional",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Weights.coordination",
+        "lean:Studies.Weights.optional_provider"
+      ],
+      "locator": "research/leverage/weights.md#two-competing-producers",
+      "reason": "Two examples witness replacement and complementarity."
+    },
+    {
+      "source": "research/leverage/weights.md",
+      "relation": "reports",
+      "targets": [
+        "claim:release-outlook"
+      ],
+      "locator": "research/leverage/weights.md",
+      "reason": "The forecast is a dated judgment based on available releases and incentives."
+    },
+    {
+      "source": "claim:release-outlook",
+      "relation": "assumes",
+      "targets": [
+        "assumption:publication-persistence"
+      ],
+      "locator": "research/leverage/weights.md",
+      "reason": "Survival of catalogued files does not guarantee another publication."
+    },
+    {
+      "source": "claim:release-outlook",
+      "relation": "uses",
+      "targets": [
+        "evidence:listed-shards",
+        "evidence:public-release-policy",
+        "claim:publisher-breadth"
+      ],
+      "locator": "research/leverage/weights.md",
+      "reason": "The four examples, the second panel and current policy motivate the judgment."
+    },
+    {
+      "source": "claim:release-outlook",
+      "relation": "context",
+      "targets": [
+        "claim:public-but-conditional",
+        "claim:glm-screen",
+        "claim:publisher-tail"
+      ],
+      "locator": "research/leverage/weights.md#two-competing-producers",
+      "reason": "Neither the payoff example nor the mean-only bound assigns a release probability to a producer."
+    },
+    {
+      "source": "q:worlds.publication",
+      "relation": "uses",
+      "targets": [
+        "claim:release-outlook"
+      ],
+      "locator": "research/leverage/weights.md",
+      "reason": "Score this judgment on actual new publications and keep terms distinct."
+    },
+    {
+      "source": "research/leverage/weights.md",
+      "relation": "uses",
+      "targets": [
+        "claim:text-comparison"
+      ],
+      "locator": "research/leverage/weights.md",
+      "reason": "Matched separate documentation changes the interpretation of rising permissive tag counts."
+    }
+  ]
+}

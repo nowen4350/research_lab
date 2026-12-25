@@ -1,0 +1,456 @@
+{
+  "entities": {
+    "sub": "Defense-awarded subaward reports",
+    "prime": "Defense-awarded positive prime records",
+    "review": "2012 Senate Armed Services Committee inquiry",
+    "jn": "Jinan Jingzheng Electronics Co., Ltd.",
+    "li": "China Energy Lithium Co., Ltd.",
+    "box": "Yangzhou Tonglee Reefer Container Co., Ltd.",
+    "cnbox": "China International Marine Containers (Group) Co., Ltd. (CIMC)",
+    "other": "AIA Company Limited Beijing Branch",
+    "qd": "Qingdao Jinhuanghai Container Co., Ltd.",
+    "fuan": "Liaoning Fu-An Heavy Industry Co., Ltd.",
+    "control": "福鞍控股有限公司 (Fu-An Holdings)",
+    "votes": "Fu-An Holdings and parties acting in concert",
+    "len": "Lenovo (United States) Inc.",
+    "lgl": "Lenovo Group Limited (Hong Kong)",
+    "legend": "联想控股股份有限公司 (Legend Holdings)",
+    "km": "KUKA Robotics Corporation",
+    "kg": "KUKA SE & Co. KGaA",
+    "midea": "美的集团股份有限公司 (Midea Group)",
+    "gd": "GD Midea Air-Conditioning Equipment Co., Ltd.",
+    "cc": "Carrier Corporation (Delaware)",
+    "cg": "Carrier Global Corporation",
+    "dill": "Dill Air Controls Products LLC",
+    "baolong": "上海保隆汽车科技股份有限公司 (Shanghai Baolong)",
+    "hong": "Hong Dark Electronic Trade",
+    "recall": "CPSC recall 25-320",
+    "patl": "US 12,519,142 B2",
+    "patj": "US 2023/0059629 A1",
+    "th": "Midea HVAC manufacturing in Thailand",
+    "fee": "Midea group to Carrier group supply framework",
+    "unknown": "China origin with US recipient in the cooling screen",
+    "toner": "Toner Connect LLC",
+    "delivery": "Historical DOJ account of two imported forklifts",
+    "fork": "FY2019 reported US origin and recipient, probable case match",
+    "hsub": "Hudson Technologies Company",
+    "hinc": "Hudson Technologies, Inc.",
+    "flmetal": "Hudson Technologies (Florida metalworking brand)",
+    "hlabel": "Hudson Technologies Co. (unresolved label in Chinese decree)",
+    "hcontract": "Defense Logistics Agency refrigerant and gas contract",
+    "order16": "China Ministry of Foreign Affairs Decree 16",
+    "list23": "China Unreliable Entity List notice 2023 No. 1",
+    "list25": "China Unreliable Entity List notice 2025 No. 9",
+    "ock": "Oceaneering International, Inc.",
+    "aer": "Aerkomm Inc.",
+    "controlLoss": "Loss of operational control of Aerkomm HK and Beijing Yatai",
+    "saronic": "Saronic Technologies, Inc.",
+    "lmt": "Lockheed Martin Corporation",
+    "rmd": "Raytheon Missiles & Defense",
+    "rtx": "RTX Corporation",
+    "vz": "Vizocom ICT",
+    "pm": "FY2019 exact payment candidate",
+    "bis": "Commerce order on a 450-item delivery"
+  },
+  "report_nodes": {
+    "wafers": "jn",
+    "foil": "li",
+    "containers": "qd",
+    "box": "box",
+    "label": "len",
+    "robotics": "km",
+    "foundry": "fuan"
+  },
+  "prime_nodes": {
+    "dill": "DILLAIRCONTROLSPRODUCTSLLC",
+    "cc": "corporation",
+    "cg": "group"
+  },
+  "edges": [
+    {
+      "from": "jn",
+      "relation": "original_assignee_name",
+      "to": "patj",
+      "as_of": "2023 publication",
+      "source": "jinan.html",
+      "note": "Independent product capability check."
+    },
+    {
+      "from": "li",
+      "relation": "original_assignee_name",
+      "to": "patl",
+      "as_of": "2026 publication",
+      "source": "lithium.html",
+      "note": "Independent product capability check."
+    },
+    {
+      "from": "box",
+      "relation": "reported_parent",
+      "to": "other",
+      "as_of": "FY2013",
+      "source": "companies.json",
+      "note": "Disputed by the two consolidated lists."
+    },
+    {
+      "from": "box",
+      "relation": "equity_interest",
+      "to": "cnbox",
+      "as_of": "2012 year end",
+      "source": "cimc12.pdf",
+      "note": "CIMC table entry 14 reports 100% equity and voting rights."
+    },
+    {
+      "from": "box",
+      "relation": "equity_interest",
+      "to": "cnbox",
+      "as_of": "2014 interim",
+      "source": "cimc14.pdf",
+      "note": "Same name and percentage at the second observation."
+    },
+    {
+      "from": "fuan",
+      "relation": "equity_interest",
+      "to": "control",
+      "as_of": "2026 interim",
+      "source": "fuan26.pdf",
+      "note": "Direct holding of 23.63%."
+    },
+    {
+      "from": "fuan",
+      "relation": "voting_control",
+      "to": "votes",
+      "as_of": "2026 interim",
+      "source": "fuan26.pdf",
+      "note": "Reported block of 50.84% including concert parties."
+    },
+    {
+      "from": "len",
+      "relation": "subsidiary",
+      "to": "lgl",
+      "as_of": "2024 court record",
+      "source": "court.pdf",
+      "note": "Court describes the US entity as wholly owned."
+    },
+    {
+      "from": "lgl",
+      "relation": "consolidated_by",
+      "to": "legend",
+      "as_of": "2026-12-21",
+      "source": "companies.json",
+      "note": "GLEIF shows the same direct and ultimate consolidator."
+    },
+    {
+      "from": "lgl",
+      "relation": "equity_interest",
+      "to": "legend",
+      "as_of": "2026 interim",
+      "source": "legend.pdf",
+      "note": "Legend reports a direct and indirect 32.95% interest."
+    },
+    {
+      "from": "lgl",
+      "relation": "subsidiary",
+      "to": "legend",
+      "as_of": "2026-05-22",
+      "source": "lenovo.pdf",
+      "note": "Legend consolidated results announcement."
+    },
+    {
+      "from": "dill",
+      "relation": "equity_interest",
+      "to": "baolong",
+      "as_of": "2025 annual",
+      "source": "dill.pdf",
+      "note": "Reported group holding of 90%."
+    },
+    {
+      "from": "km",
+      "relation": "consolidated_by",
+      "to": "kg",
+      "as_of": "2026-12-21",
+      "source": "companies.json",
+      "note": "GLEIF direct relationship."
+    },
+    {
+      "from": "km",
+      "relation": "consolidated_by",
+      "to": "midea",
+      "as_of": "2026-12-21",
+      "source": "companies.json",
+      "note": "GLEIF ultimate relationship."
+    },
+    {
+      "from": "km",
+      "relation": "equity_interest",
+      "to": "kg",
+      "as_of": "2025 annual",
+      "source": "kuka.pdf",
+      "note": "KUKA list item 63 reports the US corporation at 100%."
+    },
+    {
+      "from": "kg",
+      "relation": "subsidiary",
+      "to": "midea",
+      "as_of": "2025 annual",
+      "source": "kuka.pdf",
+      "note": "Indirect subsidiary with 100% group ownership."
+    },
+    {
+      "from": "gd",
+      "relation": "equity_interest",
+      "to": "midea",
+      "as_of": "2025 annual",
+      "source": "parentac.pdf",
+      "note": "73% direct and 7% indirect equity interest."
+    },
+    {
+      "from": "gd",
+      "relation": "equity_interest",
+      "to": "cg",
+      "as_of": "2025 annual",
+      "source": "parentac.pdf",
+      "note": "Carrier Global holds 20% through Toshiba Carrier."
+    },
+    {
+      "from": "cc",
+      "relation": "consolidated_by",
+      "to": "cg",
+      "as_of": "2026-12-21",
+      "source": "companies.json",
+      "note": "GLEIF direct and ultimate consolidator."
+    },
+    {
+      "from": "midea",
+      "relation": "supplier_group",
+      "to": "fee",
+      "as_of": "2025 annual",
+      "source": "parentac.pdf",
+      "note": "Includes HVAC and non-HVAC products. Reported receipts exclude any buyer breakdown."
+    },
+    {
+      "from": "fee",
+      "relation": "buyer_group",
+      "to": "cg",
+      "as_of": "2025 annual",
+      "source": "parentac.pdf",
+      "note": "Carrier and associates. No particular downstream destination."
+    },
+    {
+      "from": "cg",
+      "relation": "joint_ventures",
+      "to": "midea",
+      "as_of": "2025 annual",
+      "source": "caryear.pdf",
+      "note": "Carrier reports several joint ventures with group members."
+    },
+    {
+      "from": "gd",
+      "relation": "named_manufacturer",
+      "to": "recall",
+      "as_of": "2025-06-05",
+      "source": "cpsc.html",
+      "note": "Models made in two countries under ten brands."
+    },
+    {
+      "from": "th",
+      "relation": "group_activity",
+      "to": "midea",
+      "as_of": "producer disclosure",
+      "source": "thai.html",
+      "note": "The plant describes primary sales to North America."
+    },
+    {
+      "from": "review",
+      "relation": "committee_finding",
+      "to": "hong",
+      "as_of": "2012",
+      "source": "senate.html",
+      "note": "Committee reported suspect counterfeit parts reaching the defense supply chain."
+    },
+    {
+      "from": "prime",
+      "relation": "coded_origin",
+      "to": "unknown",
+      "as_of": "FY2026 Oct–Mar",
+      "source": "purchases.json",
+      "note": "One equipment award. No manufacturer inferred."
+    },
+    {
+      "from": "toner",
+      "relation": "case_document",
+      "to": "delivery",
+      "as_of": "2019 delivery, 2023 filing",
+      "source": "fork-case.pdf",
+      "note": "Paragraphs 1e–h describe a purchase in China. Upstream seller unnamed."
+    },
+    {
+      "from": "fork",
+      "relation": "prime_recipient_name",
+      "to": "toner",
+      "as_of": "FY2019",
+      "source": "origin.json",
+      "note": "One candidate on legal name, date window and approximate price. No exact identifier bridge."
+    },
+    {
+      "from": "delivery",
+      "relation": "probable_match",
+      "to": "fork",
+      "as_of": "January 2019 award",
+      "source": "origin.json",
+      "note": "Product term, exact day and nearest thousand agree. Within 100 dollars fails."
+    },
+    {
+      "from": "list23",
+      "relation": "names",
+      "to": "lmt",
+      "as_of": "2023-02-16",
+      "source": "uel.html",
+      "note": "China-related trade and investment restrictions. Only the named entity."
+    },
+    {
+      "from": "list23",
+      "relation": "names",
+      "to": "rmd",
+      "as_of": "2023-02-16",
+      "source": "uel.html",
+      "note": "China-related trade and investment restrictions. Only the named entity."
+    },
+    {
+      "from": "rmd",
+      "relation": "former_segment_of",
+      "to": "rtx",
+      "as_of": "merged into Raytheon in Q3 2023",
+      "source": "rtx2026.html",
+      "note": "Do not apply a segment-specific measure automatically to the group."
+    },
+    {
+      "from": "order16",
+      "relation": "names",
+      "to": "hlabel",
+      "as_of": "2024-12-27",
+      "source": "mfasanction.html",
+      "note": "One of seven labels. China announced a freeze and restrictions on transactions within its jurisdiction."
+    },
+    {
+      "from": "order16",
+      "relation": "names",
+      "to": "aer",
+      "as_of": "2024-12-27",
+      "source": "mfasanction.html",
+      "note": "One of seven labels. China announced a freeze and restrictions on transactions within its jurisdiction."
+    },
+    {
+      "from": "order16",
+      "relation": "names",
+      "to": "ock",
+      "as_of": "2024-12-27",
+      "source": "mfasanction.html",
+      "note": "One of seven labels. China announced a freeze and restrictions on transactions within its jurisdiction."
+    },
+    {
+      "from": "order16",
+      "relation": "names",
+      "to": "saronic",
+      "as_of": "2024-12-27",
+      "source": "mfasanction.html",
+      "note": "One of seven labels. China announced a freeze and restrictions on transactions within its jurisdiction."
+    },
+    {
+      "from": "list25",
+      "relation": "names",
+      "to": "aer",
+      "as_of": "2025-09-25",
+      "source": "oiuel.html",
+      "note": "A new restriction distinct from the December 2024 action."
+    },
+    {
+      "from": "list25",
+      "relation": "names",
+      "to": "ock",
+      "as_of": "2025-09-25",
+      "source": "oiuel.html",
+      "note": "A new restriction distinct from the December 2024 action."
+    },
+    {
+      "from": "list25",
+      "relation": "names",
+      "to": "saronic",
+      "as_of": "2025-09-25",
+      "source": "oiuel.html",
+      "note": "A new restriction distinct from the December 2024 action."
+    },
+    {
+      "from": "aer",
+      "relation": "reports",
+      "to": "controlLoss",
+      "as_of": "2025-01-04",
+      "source": "akq3.html",
+      "note": "Note 4 attributes this to sanctions. Management also says it knows of no concrete measures. No bankruptcy or change of title inferred."
+    },
+    {
+      "from": "hlabel",
+      "relation": "unresolved_name",
+      "to": "hsub",
+      "as_of": "2024-12-27",
+      "source": "mfasanction-cn.html",
+      "note": "A suffix expansion fits. No issuer ID or independent confirmation connects the order to the US company."
+    },
+    {
+      "from": "flmetal",
+      "relation": "shares_words_only",
+      "to": "hsub",
+      "as_of": "reviewed in 2026",
+      "source": "hudmetal.html",
+      "note": "A separate business also uses both words. No affiliation inferred."
+    },
+    {
+      "from": "hsub",
+      "relation": "wholly_owned_by",
+      "to": "hinc",
+      "as_of": "FY2025",
+      "source": "hdsn25q.html",
+      "note": "The filing supplies this relationship. The Defense parent fields repeat the subsidiary."
+    },
+    {
+      "from": "hinc",
+      "relation": "reports_contract",
+      "to": "hcontract",
+      "as_of": "August 2026",
+      "source": "hdsn26.html",
+      "note": "Company reports a new award after a rebid. The filing does not identify the country of production of delivered inputs."
+    },
+    {
+      "from": "bis",
+      "relation": "records_admission_by",
+      "to": "vz",
+      "as_of": "2026 order on 2019 conduct",
+      "source": "order26.pdf",
+      "note": "The reported delivery involved Chinese production. The upstream firm is not named."
+    },
+    {
+      "from": "pm",
+      "relation": "candidate_recipient",
+      "to": "vz",
+      "as_of": "FY2019",
+      "source": "origin.json",
+      "note": "One action matches the payment to the cent. Origin and recipient fields both say US."
+    },
+    {
+      "from": "bis",
+      "relation": "probable_match",
+      "to": "pm",
+      "as_of": "FY2019",
+      "source": "origin.json",
+      "note": "The precommitted test remains open. The product class and awarding branch support a match on follow-up, without a shared identifier."
+    }
+  ],
+  "registry_names": {
+    "lgl": "LENOVO GROUP LIMITED",
+    "legend": "联想控股股份有限公司",
+    "kg": "KUKA SE & Co. KGaA",
+    "km": "KUKA Robotics Corporation",
+    "midea": "美的集团股份有限公司",
+    "cc": "CARRIER CORPORATION",
+    "cg": "CARRIER GLOBAL CORPORATION"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:access-terms",
+      "title": "One seller can quote a buyer-specific total for an indivisible order. The buyer knows its alternative, accepts a tie and can settle out of proceeds.",
+      "status": "hypothesis",
+      "test": "Check cost, actual proposal rights and whether the settlement competes for operating capital. Compare the buyer-offer case."
+    },
+    {
+      "id": "model:access-price",
+      "title": "The maximum accepted charge is the excess of contribution over the best alternative, including exit.",
+      "status": "scenario",
+      "test": "Check rejected quotes and a buyer offer at cost. Search for a profitable deviation."
+    },
+    {
+      "id": "assumption:access-plants",
+      "title": "Timely capacity, working capital and a common fixed fee change determine output. The seller cost and net unit margins are fixed.",
+      "status": "scenario",
+      "test": "Test unmet demand, calendar changes, switching costs, wage changes and newly binding credit limits."
+    },
+    {
+      "id": "claim:access-reversal",
+      "title": "A seller with proposal rights can ship more and earn less when the alternative improves faster. Reversing proposal rights changes incidence.",
+      "status": "conditional",
+      "test": "Compare executable quotes before and after a fee change, holding the other model inputs fixed."
+    },
+    {
+      "id": "evidence:mp-physical",
+      "title": "MP reports rising Q3 NdPr production and equivalent sales, changes the conversion multiplier, and adds affiliate sales.",
+      "status": "observed",
+      "test": "Verify Q3 versus year-to-date columns and note 21. Locate any restatement of prior volumes."
+    },
+    {
+      "id": "assumption:conversion-basis",
+      "title": "Convert the entire possible metal share from 1.25 to 1.20. Subtract affiliate tonnes on the same basis. Apply independent half-tonne rounding intervals.",
+      "status": "empirical",
+      "test": "Check the disclosed assumptions, whether affiliates are fully counted, and rounding policies. Replace the range with reported metal tonnage when available."
+    },
+    {
+      "id": "claim:mp-external",
+      "title": "The external gain survives all mixes with less than 453.22 old-basis affiliate tonnes under nearest-tonne rounding.",
+      "status": "conditional",
+      "test": "Obtain affiliate and metal volumes separately and compare comparable external shipments."
+    },
+    {
+      "id": "assumption:mp-contract",
+      "title": "One designation receives the stated benchmark calculation with a 110 dollar floor and an excess share only after full production.",
+      "status": "empirical",
+      "test": "Check the milestone date, designation eligibility, volume definition and realized sales basis against statements."
+    },
+    {
+      "id": "claim:access-transfer",
+      "title": "The benchmark transfer can leave the seller below the nominal floor. The payer bears the opposite transfer.",
+      "status": "conditional",
+      "test": "Compare net receipts to actual selling prices, designation history and the benchmark. Identify excluded financing effects."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:access-price",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.AccessPrice.accepts",
+        "lean:ResearchLab.AccessPrice.account",
+        "lean:ResearchLab.AccessPrice.attained",
+        "lean:ResearchLab.AccessPrice.bound",
+        "lean:ResearchLab.AccessPrice.buyer_offer",
+        "lean:ResearchLab.AccessPrice.capture",
+        "lean:ResearchLab.AccessPrice.entry",
+        "lean:ResearchLab.AccessPrice.invest",
+        "lean:ResearchLab.AccessPrice.portable",
+        "lean:ResearchLab.AccessPrice.unique_sale",
+        "lean:ResearchLab.AccessPrice.variable_saving"
+      ],
+      "locator": "research/leverage/access.md#a-price-for-access",
+      "reason": "These results characterize all seller quotes and changes under the indicated outside option."
+    },
+    {
+      "source": "research/leverage/access.md",
+      "relation": "reports",
+      "targets": [
+        "claim:access-reversal"
+      ],
+      "locator": "research/leverage/access.md#link-prices-to-output",
+      "reason": "The numerical reversals distinguish more output from extra supplier rent."
+    },
+    {
+      "source": "claim:access-reversal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:access-terms",
+        "assumption:access-plants"
+      ],
+      "locator": "research/leverage/access.md#link-prices-to-output",
+      "reason": "Scarcity and the price-setting mechanism are separate premises."
+    },
+    {
+      "source": "claim:access-reversal",
+      "relation": "uses",
+      "targets": [
+        "model:access-price",
+        "research/leverage/games.py",
+        "research/leverage/games.json",
+        "research/constraint-tests/ownership.md",
+        "research/delivery-frontier/README.md"
+      ],
+      "locator": "research/leverage/access.md#link-prices-to-output",
+      "reason": "The earlier project supplies the physical cutoff. A second calculation checks the examples."
+    },
+    {
+      "source": "claim:access-reversal",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.AccessPrice.factory_switch",
+        "lean:ResearchLab.AccessPrice.project_gain",
+        "lean:Studies.Access.first",
+        "lean:Studies.Access.fixed",
+        "lean:Studies.Access.second"
+      ],
+      "locator": "research/leverage/access.md#link-prices-to-output",
+      "reason": "The examples spend fourteen units. Spare slots and affordable units are checked independently of the language of the paper."
+    },
+    {
+      "source": "research/leverage/access.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/files.json#/documents/empower.html"
+      ],
+      "locator": "research/leverage/access.md",
+      "reason": "General equilibrium withdrawal costs motivate measuring both sides, with no estimates imported."
+    },
+    {
+      "source": "evidence:mp-physical",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/mp25.pdf",
+        "research/leverage/files.json#/documents/mp26.pdf",
+        "research/leverage/filings.json",
+        "research/leverage/filings.py"
+      ],
+      "locator": "research/leverage/access.md#check-against-a-real-contract",
+      "reason": "The two issuer filings provide related-party dates, physical KPIs and the reporting changes."
+    },
+    {
+      "source": "assumption:conversion-basis",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:mp-physical"
+      ],
+      "locator": "research/leverage/access.md#check-against-a-real-contract",
+      "reason": "The KPI notes give both ratios and the chronology. Half-tonne error is a sensitivity choice."
+    },
+    {
+      "source": "research/leverage/access.md",
+      "relation": "reports",
+      "targets": [
+        "claim:mp-external"
+      ],
+      "locator": "research/leverage/access.md#check-against-a-real-contract",
+      "reason": "This is a robust threshold. The true volume remains unknown."
+    },
+    {
+      "source": "claim:mp-external",
+      "relation": "uses",
+      "targets": [
+        "evidence:mp-physical"
+      ],
+      "locator": "research/leverage/access.md#check-against-a-real-contract",
+      "reason": "The two totals and their reporting conventions are needed."
+    },
+    {
+      "source": "claim:mp-external",
+      "relation": "assumes",
+      "targets": [
+        "assumption:conversion-basis"
+      ],
+      "locator": "research/leverage/access.md#check-against-a-real-contract",
+      "reason": "Reported tonnes must be put on the same scale before comparison."
+    },
+    {
+      "source": "claim:mp-external",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Access.external_threshold",
+        "lean:Studies.Access.rounded"
+      ],
+      "locator": "research/leverage/access.md#check-against-a-real-contract",
+      "reason": "The bound minimizes comparable volume over possible metal mixes and conservatively includes rounding endpoints."
+    },
+    {
+      "source": "assumption:mp-contract",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:mp-physical"
+      ],
+      "locator": "research/leverage/access.md#who-pays-for-the-alternative",
+      "reason": "The price protection note gives the milestone, floor, share and eligible designations."
+    },
+    {
+      "source": "research/leverage/access.md",
+      "relation": "reports",
+      "targets": [
+        "claim:access-transfer"
+      ],
+      "locator": "research/leverage/access.md#who-pays-for-the-alternative",
+      "reason": "The accounting unit is one eligible equivalent kilogram."
+    },
+    {
+      "source": "claim:access-transfer",
+      "relation": "assumes",
+      "targets": [
+        "assumption:mp-contract"
+      ],
+      "locator": "research/leverage/access.md#who-pays-for-the-alternative",
+      "reason": "The formula is applied to eligible production in the relevant contract phase."
+    },
+    {
+      "source": "claim:access-transfer",
+      "relation": "uses",
+      "targets": [
+        "evidence:mp-physical"
+      ],
+      "locator": "research/leverage/access.md#who-pays-for-the-alternative",
+      "reason": "The filing also discloses agreement income, corroborating use of the instrument."
+    },
+    {
+      "source": "claim:access-transfer",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.PriceFloor.basis",
+        "lean:ResearchLab.PriceFloor.covered",
+        "lean:ResearchLab.PriceFloor.parties",
+        "lean:ResearchLab.PriceFloor.phase",
+        "lean:Studies.Access.example_prices",
+        "lean:Studies.Access.later"
+      ],
+      "locator": "research/leverage/access.md#who-pays-for-the-alternative",
+      "reason": "The identity covers both phases. The illustrative sale at 85 and benchmark at 90 separate the sale from the transfer."
+    },
+    {
+      "source": "q:worlds.access",
+      "relation": "uses",
+      "targets": [
+        "claim:access-reversal",
+        "claim:mp-external",
+        "claim:access-transfer"
+      ],
+      "locator": "research/leverage/access.md#who-pays-for-the-alternative",
+      "reason": "The test needs bid evidence, consistent quantities and all payers."
+    },
+    {
+      "source": "q:worlds.ownership",
+      "relation": "context",
+      "targets": [
+        "claim:access-reversal"
+      ],
+      "locator": "research/leverage/access.md#link-prices-to-output",
+      "reason": "Proposal rights are an extension beyond the fixed payment split."
+    }
+  ]
+}

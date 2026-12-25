@@ -1,0 +1,564 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:prime-windows",
+      "title": "The two prime archives yield 108 and 95 eligible equipment awards, one with Chinese origin.",
+      "status": "observed",
+      "test": "Rebuild the first six months from each archive. Check transaction keys, missing text, distinct awards and alternate origin flags."
+    },
+    {
+      "id": "claim:cooling-brands",
+      "title": "The registered extension beyond direct brand names produced no qualifying leads. No model matched.",
+      "status": "observed",
+      "test": "Verify all 42 product strings against the notice. Check the excluded hit and comparison brands."
+    },
+    {
+      "id": "evidence:group-supply",
+      "title": "Midea and Carrier disclose group ties. The 2025 framework amount is positive but has no allocation by buyer program.",
+      "status": "observed",
+      "test": "Check pages 152, 153 and 246 for term, interest and group scope. Look for US division quantities or an amendment."
+    },
+    {
+      "id": "claim:carrier-link",
+      "title": "A paid commercial route exists. Neither reviewed group name appears on an action in the two cooling classes in these windows.",
+      "status": "observed",
+      "test": "Seek a matching sales invoice or product certificate and link it to a receipt. Check other dates, seller aliases and exclusions."
+    },
+    {
+      "id": "evidence:room-imports",
+      "title": "The selected 2025 line has 8,590,542 units, 2,582,832 from China and 5,066,235 from Thailand.",
+      "status": "observed",
+      "test": "Repeat partner reconciliation including HS edition, geography, item counts and estimation flags."
+    },
+    {
+      "id": "assumption:route-pool",
+      "title": "One common period, freely interchangeable known units and a buyer that can draw on that pool. Other channels may overlap.",
+      "status": "hypothesis",
+      "test": "Check domestic supply, commitments, qualification, deadlines, delivery losses and whether the customer is in this pool."
+    },
+    {
+      "id": "model:pool-range",
+      "title": "A two-way allocation table and a union over two unknown exposure channels.",
+      "status": "scenario",
+      "test": "Check integer feasibility and the extremal nested and disjoint configurations."
+    },
+    {
+      "id": "claim:route-pool-threshold",
+      "title": "In the 2025 imports-only pool, a buyer must draw on China only above 6,007,710 units. Even all Thai units leave the two-country share below China's 2018 share.",
+      "status": "conditional",
+      "test": "Vary attribution, update the pool and check physical compatibility using the matching condition."
+    },
+    {
+      "id": "evidence:epa-schedules",
+      "title": "The 2025 workbook lists 115 products across 23 exporters, with repeated country totals and censored lines.",
+      "status": "observed",
+      "test": "Verify country totals once per party and compare the chemical, inventory and bulk sheets including grams and residuals."
+    },
+    {
+      "id": "assumption:top-ten",
+      "title": "Each omission fits the last rank and the residual, with gram rounding and complete reporting for short lists.",
+      "status": "empirical",
+      "test": "Check full unrounded export schedules and a disclosure rule for rare items."
+    },
+    {
+      "id": "claim:neat-share",
+      "title": "China supplies less than 1% of the neat HFC-32 import mass by exporting party and about 44% of R-454B.",
+      "status": "conditional",
+      "test": "Obtain uncensored product tonnages. Compare the two products separately, with the same exporter definition."
+    },
+    {
+      "id": "claim:neat-customs",
+      "title": "HS 290342 has no China row. The registered transfer test stays open despite exact reconciliation.",
+      "status": "observed",
+      "test": "Inspect revised partner mass and scope without backfilling an absent row."
+    },
+    {
+      "id": "evidence:formula-masses",
+      "title": "Nominal blend fractions account for 2,807.9506 tonnes of HFC-32 in the China route and 19,454.06291673 elsewhere.",
+      "status": "observed",
+      "test": "Recheck weight fractions on PDF page 53, name matching, all chemical totals and unassigned mixtures."
+    },
+    {
+      "id": "assumption:blend-bridge",
+      "title": "The product and component schedules cover the same flows and the nominal fractions apply.",
+      "status": "empirical",
+      "test": "Test actual formulation, impurities, measured fractions, HFC coverage and inconsistent vintages against the component totals."
+    },
+    {
+      "id": "claim:contained-share",
+      "title": "China's HFC-32 share across neat product and blends lies between 12.52% and 13.26% by exporter with relaxed residual compatibility.",
+      "status": "conditional",
+      "test": "Rerun lower fractions and test a full product allocation on uncensored data. Trace where components were actually made."
+    },
+    {
+      "id": "evidence:gross-input",
+      "title": "The preliminary consumptive-use schedules distinguish production from imports. Reclamation and year-end inventory are separate.",
+      "status": "observed",
+      "test": "Compare final tables 29 and 32 with the draft and check kilogram fields against pounds."
+    },
+    {
+      "id": "claim:gross-dilution",
+      "title": "Even all 589 tonnes of HFC-227ea imports are below 30% of imports plus 1,425 tonnes of production. HFC-236fa lacks that domestic production offset.",
+      "status": "conditional",
+      "test": "Update preliminary figures and subtract trade, inventory movements and unavailable grades before estimating use."
+    },
+    {
+      "id": "evidence:cooling-service",
+      "title": "EPA records military HFC demand and DOE discusses data-center cooling. Civilian trade reporting separates equipment from service cylinders.",
+      "status": "observed",
+      "test": "Check actual eligible applications, refill fulfillment and approved substitutes."
+    },
+    {
+      "id": "assumption:service-transfer",
+      "title": "A shared civilian input market can transmit a cost or delay if qualified substitutes and held stock are insufficient by the deadline.",
+      "status": "hypothesis",
+      "test": "Reject for a buyer with timely unaffected alternatives or a separate procurement channel."
+    },
+    {
+      "id": "claim:route-pressure",
+      "title": "Cost and delay are plausible indirect channels. The evidence leaves supplier-specific Defense reliance unresolved.",
+      "status": "exploratory",
+      "test": "Match civilian receipts to approved formulations, service dates and executable alternatives. Test the cost and delay prediction on held-out orders."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:prime-windows",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/purchases.json",
+        "research/leverage/defense_records.py",
+        "research/production-graph/vintages.py",
+        "research/production-graph/treasury_inputs.py",
+        "research/production-graph/brand-fields.sql",
+        "research/leverage/cooling-lock.json",
+        "research/leverage/files.json#/documents/gao.html"
+      ],
+      "locator": "research/leverage/cooling.md#a-failed-prediction-about-hidden-brands",
+      "reason": "The source vintage, field layout and codebook limitations determine the observations."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cooling-brands"
+      ],
+      "locator": "research/leverage/cooling.md#a-failed-prediction-about-hidden-brands",
+      "reason": "The joint test fails if either arm falls short."
+    },
+    {
+      "source": "claim:cooling-brands",
+      "relation": "uses",
+      "targets": [
+        "evidence:prime-windows",
+        "research/leverage/files.json#/documents/cpsc.html",
+        "research/leverage/cooling-protocol.md",
+        "research/leverage/cooling_rules.py",
+        "research/leverage/models.json",
+        "research/leverage/test_cooling_rules.py"
+      ],
+      "locator": "research/leverage/cooling.md#a-failed-prediction-about-hidden-brands",
+      "reason": "The public recall fixes the names and models before scoring."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "context",
+      "targets": [
+        "research/production-graph/brands.md"
+      ],
+      "locator": "research/leverage/cooling.md#a-failed-prediction-about-hidden-brands",
+      "reason": "The computer comparison motivated this retrieval design."
+    },
+    {
+      "source": "evidence:group-supply",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/parentac.pdf",
+        "research/leverage/files.json#/documents/caryear.pdf",
+        "research/leverage/files.json#/documents/boj.pdf",
+        "research/leverage/files.json#/documents/thai.html",
+        "research/leverage/files.json#/documents/cpsc.html",
+        "research/leverage/relationships.json",
+        "research/leverage/companies.json",
+        "data/collections/gleif-v1.json",
+        "research/leverage/companies.py",
+        "data/collections/patents-v1.json",
+        "research/material-paths/history-parts.json"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-supply-agreement",
+      "reason": "Corporate, issuer, recall and local sourcing evidence corroborate different rights and capabilities."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:carrier-link"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-supply-agreement",
+      "reason": "The two group records and the award screen stop at a gap."
+    },
+    {
+      "source": "claim:carrier-link",
+      "relation": "uses",
+      "targets": [
+        "evidence:prime-windows",
+        "evidence:group-supply",
+        "research/leverage/company_graph.py"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-supply-agreement",
+      "reason": "Group supply and a prime parent elsewhere do not identify a delivered model."
+    },
+    {
+      "source": "evidence:room-imports",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/quantities.py",
+        "research/leverage/quantities.json",
+        "research/leverage/files.json#/documents/items2018.json",
+        "research/leverage/files.json#/documents/items2019.json",
+        "research/leverage/files.json#/documents/items2020.json",
+        "research/leverage/files.json#/documents/items2021.json",
+        "research/leverage/files.json#/documents/items2022.json",
+        "research/leverage/files.json#/documents/items2023.json",
+        "research/leverage/files.json#/documents/items2024.json",
+        "research/leverage/files.json#/documents/items2025.json"
+      ],
+      "locator": "research/leverage/cooling.md#when-use-is-unavoidable",
+      "reason": "The annual Comtrade rows supply the import pool only."
+    },
+    {
+      "source": "model:pool-range",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Exposure.endpoints",
+        "lean:ResearchLab.Exposure.interval",
+        "lean:ResearchLab.Exposure.joint",
+        "lean:ResearchLab.Exposure.necessary",
+        "lean:ResearchLab.Exposure.possible",
+        "lean:ResearchLab.Exposure.route_bounds",
+        "lean:ResearchLab.Exposure.shortfall",
+        "lean:ResearchLab.Exposure.unavoidable",
+        "lean:ResearchLab.Exposure.union_range"
+      ],
+      "locator": "research/leverage/cooling.md#when-use-is-unavoidable",
+      "reason": "The general results require nonnegative mass in one population and a feasible demand."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:route-pool-threshold"
+      ],
+      "locator": "research/leverage/cooling.md#when-use-is-unavoidable",
+      "reason": "The example is an identification bound. No Defense demand count enters."
+    },
+    {
+      "source": "claim:route-pool-threshold",
+      "relation": "assumes",
+      "targets": [
+        "assumption:route-pool"
+      ],
+      "locator": "research/leverage/cooling.md#when-use-is-unavoidable",
+      "reason": "This application requires routing freedom and a meaningful denominator."
+    },
+    {
+      "source": "claim:route-pool-threshold",
+      "relation": "uses",
+      "targets": [
+        "model:pool-range",
+        "evidence:room-imports"
+      ],
+      "locator": "research/leverage/cooling.md#when-use-is-unavoidable",
+      "reason": "The range uses the annual partner counts and a separate 99 of 100 illustration."
+    },
+    {
+      "source": "claim:route-pool-threshold",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.TradeExposure.ninety_nine",
+        "lean:Studies.TradeExposure.room",
+        "lean:Studies.TradeExposure.thailand"
+      ],
+      "locator": "research/leverage/cooling.md#when-use-is-unavoidable",
+      "reason": "Imported unit counts, under the common-pool hypothesis, are checked in Lean."
+    },
+    {
+      "source": "evidence:epa-schedules",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/quantities.py",
+        "research/leverage/quantities.json",
+        "research/leverage/files.json#/documents/epa.html",
+        "research/leverage/files.json#/documents/epa24.html",
+        "research/leverage/files.json#/documents/epa24.xlsx",
+        "research/leverage/files.json#/documents/epa25.xlsx"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The hub supplies top-ten reporting rules and both annual snapshots."
+    },
+    {
+      "source": "assumption:top-ten",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:epa-schedules"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The published display rule and the workbook totals set both caps."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:neat-share"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "Bounds for separate products must not be summed."
+    },
+    {
+      "source": "claim:neat-share",
+      "relation": "uses",
+      "targets": [
+        "evidence:epa-schedules"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "Top ranks and known masses in grams enter the proof."
+    },
+    {
+      "source": "claim:neat-share",
+      "relation": "assumes",
+      "targets": [
+        "assumption:top-ten"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The displayed country schedules are incomplete at the product level."
+    },
+    {
+      "source": "claim:neat-share",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Exposure.omitted",
+        "lean:ResearchLab.Exposure.omitted_range",
+        "lean:ResearchLab.Exposure.share",
+        "lean:Studies.TradeExposure.blend",
+        "lean:Studies.TradeExposure.neat"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "Single-product endpoints follow from ranking, bounded residual mass and cross multiplication."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:neat-customs"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The signed verdict concerns missingness, independent of the chemical estimate."
+    },
+    {
+      "source": "claim:neat-customs",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/difluoro.json",
+        "research/leverage/customs.py",
+        "research/leverage/customs-lock.json",
+        "research/leverage/customs-protocol.md",
+        "research/leverage/test_customs.py",
+        "research/leverage/quantities.json"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The protocol tests an independently requested measure with an explicit missing-row rule."
+    },
+    {
+      "source": "claim:neat-customs",
+      "relation": "context",
+      "targets": [
+        "claim:neat-share"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The earlier neat-product bound motivated the transfer test."
+    },
+    {
+      "source": "evidence:formula-masses",
+      "relation": "uses",
+      "targets": [
+        "evidence:epa-schedules",
+        "research/leverage/files.json#/documents/epa-components.pdf",
+        "research/leverage/mixtures.py",
+        "research/leverage/mixtures.json"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The decomposition combines nominal composition with reported mixture mass."
+    },
+    {
+      "source": "assumption:blend-bridge",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:formula-masses"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "Schedules and the published formulations let us check a necessary mass balance."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:contained-share"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The mass bound is wider than any one compatible allocation."
+    },
+    {
+      "source": "claim:contained-share",
+      "relation": "assumes",
+      "targets": [
+        "assumption:blend-bridge"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "Both sides must refer to the same chemical mass universe."
+    },
+    {
+      "source": "claim:contained-share",
+      "relation": "uses",
+      "targets": [
+        "evidence:formula-masses"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "Measured component totals and the two remaining bulk capacities set the interval."
+    },
+    {
+      "source": "claim:contained-share",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Exposure.component_range",
+        "lean:Studies.TradeExposure.contained",
+        "lean:Studies.TradeExposure.fractions"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "Unmatched product capacity limits the additional component amount. The application is in milligrams."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/files.json#/documents/ina.pdf",
+        "research/leverage/files.json#/documents/tr.pdf"
+      ],
+      "locator": "research/leverage/cooling.md#follow-the-refrigerant-including-the-blends",
+      "reason": "The two Commerce determinations illustrate origin ambiguity for other transactions."
+    },
+    {
+      "source": "evidence:gross-input",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/filings.py",
+        "research/leverage/filings.json",
+        "research/leverage/files.json#/documents/epa.pdf",
+        "research/leverage/files.json#/documents/recycle.html",
+        "research/leverage/files.json#/documents/reclaim.xlsx",
+        "research/leverage/mixtures.py",
+        "research/leverage/mixtures.json"
+      ],
+      "locator": "research/leverage/cooling.md#where-the-99-claim-works-and-where-it-breaks",
+      "reason": "The denominators and published measures differ."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:gross-dilution"
+      ],
+      "locator": "research/leverage/cooling.md#where-the-99-claim-works-and-where-it-breaks",
+      "reason": "Gross flows are illustrative boundaries."
+    },
+    {
+      "source": "claim:gross-dilution",
+      "relation": "uses",
+      "targets": [
+        "evidence:gross-input"
+      ],
+      "locator": "research/leverage/cooling.md#where-the-99-claim-works-and-where-it-breaks",
+      "reason": "The calculation uses one denominator and the same draft vintage."
+    },
+    {
+      "source": "claim:gross-dilution",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Exposure.dilute",
+        "lean:Studies.TradeExposure.gross"
+      ],
+      "locator": "research/leverage/cooling.md#where-the-99-claim-works-and-where-it-breaks",
+      "reason": "The comparison concerns the same positive numerator in tonnes."
+    },
+    {
+      "source": "evidence:cooling-service",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/files.json#/documents/final.pdf",
+        "research/leverage/files.json#/documents/dc.pdf",
+        "research/leverage/files.json#/documents/hvac2.html"
+      ],
+      "locator": "research/leverage/cooling.md#what-is-credible-leverage",
+      "reason": "These records concern service need and constraints, without customer sourcing shares."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:route-pressure"
+      ],
+      "locator": "research/leverage/cooling.md#what-is-credible-leverage",
+      "reason": "Aggregate evidence leaves the company-to-customer bridge open."
+    },
+    {
+      "source": "claim:route-pressure",
+      "relation": "assumes",
+      "targets": [
+        "assumption:service-transfer"
+      ],
+      "locator": "research/leverage/cooling.md#what-is-credible-leverage",
+      "reason": "Changing a market price matters only where the buyer faces that market."
+    },
+    {
+      "source": "claim:route-pressure",
+      "relation": "uses",
+      "targets": [
+        "claim:carrier-link",
+        "claim:cooling-brands",
+        "claim:route-pool-threshold",
+        "claim:contained-share",
+        "claim:neat-share",
+        "claim:gross-dilution",
+        "evidence:cooling-service"
+      ],
+      "locator": "research/leverage/cooling.md#what-is-credible-leverage",
+      "reason": "The route, commercial terms, market, chemical mix and available alternatives are distinct parts of the question."
+    },
+    {
+      "source": "q:capacity.cooling",
+      "relation": "uses",
+      "targets": [
+        "claim:route-pressure"
+      ],
+      "locator": "research/leverage/cooling.md#what-is-credible-leverage",
+      "reason": "The new question asks for effective capacity and service outcomes."
+    },
+    {
+      "source": "q:capacity.graph",
+      "relation": "context",
+      "targets": [
+        "claim:route-pool-threshold"
+      ],
+      "locator": "research/leverage/cooling.md#when-use-is-unavoidable",
+      "reason": "A sharp marginal bound offers a check on any imputation."
+    },
+    {
+      "source": "research/leverage/cooling.md",
+      "relation": "uses",
+      "targets": [
+        "claim:hudson-scope"
+      ],
+      "locator": "research/leverage/cooling.md#which-part-is-domestic",
+      "reason": "The example distinguishes packaging origin, issuer ownership and the actual procurement category."
+    }
+  ]
+}

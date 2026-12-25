@@ -32,3 +32,12 @@ import ResearchLab.Economics.Bilateral
 import ResearchLab.Economics.Geography
 import ResearchLab.Economics.Completion
 import ResearchLab.Economics.Rework
+import ResearchLab.Economics.AccessPrice
+import ResearchLab.Economics.PriceFloor
+import ResearchLab.Economics.Exposure
+import ResearchLab.Economics.Crisis
+import ResearchLab.Economics.SupportRisk
+import ResearchLab.Economics.Distribution
+import ResearchLab.Economics.CountTail
+import ResearchLab.Economics.RateComparison
+import ResearchLab.Economics.Relief
