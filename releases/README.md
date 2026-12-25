@@ -29,7 +29,7 @@ External checks use the data directory you supply. They must validate their own 
 
 Saved and external checks use `uv` offline with the original locked runtime packages. If the cache is empty, run `uv sync --locked --no-dev` in a checkout of that commit first. Python, `uv`, `just` and the OS are supplied by the host. These checks compare the results specified by each study. They do not preserve a complete operating system, recreate a remote service or guarantee compatibility with future interpreters.
 
-The PDF checks in `remedy-time-v1`, `remedy-pdfs-v1`, `constraint-tests-v1`, `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
+The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint-tests-v1`, `delivery-frontier-v1`, `epd-materials-v1` and `robot-lifetimes-v1` add an optional PDF reader dependency for those runs. To prepare a fresh cache before going offline, run `uv run --locked --with cryptography==51.0.1 python -c "import cryptography, pypdf"` in the pinned checkout. These checks use the same interpreter and package cache as the replay.
 
 ## Replay by topic
 
@@ -92,6 +92,12 @@ The PDF checks in `remedy-time-v1`, `remedy-pdfs-v1`, `constraint-tests-v1`, `de
 
 | Check | Inputs |
 | --- | --- |
+| `just replay leverage-v1 leverage` | [Nine historical predictions](../research/leverage/#nine-locked-comparisons), 96 company and evidence nodes, synthetic games, quantity bounds and 29 tests from Git. |
+| `just replay leverage-v1 leverage-data` | [380 saved responses](leverage-v1.json). Check 185 passages and 42 product strings, then rebuild the eight filing, physical flow, forecast and model comparisons. |
+| `just replay leverage-v1 leverage-origin` | One FY2019 Treasury archive. Rebuild the [two case comparisons](../research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss) across 4,340,655 actions. |
+| `just replay leverage-v1 leverage-collections "$WAREHOUSE_ROOT"` | [External sources](../research/leverage/#replay) with the frozen Treasury, patent, trademark and registry inputs. Includes the [failed parent lookup](../research/leverage/pressure.md#a-failed-test-of-the-parent-fields). |
+| `just replay leverage-v1 knowledge` | Check the pinned graph, including the separation of observed sanctions, illustrative games and forecast evidence. |
+| `just replay leverage-v1 cached-proofs proofs/.lake/packages` | Rebuild the [Lean results](../proofs/#supply-relationships-and-leverage) and check eight public aggregates against six application modules. |
 | `just replay remedy-time-v1 remedy-time` | [Six primary pairs and six secondary pairs](../research/remedy-time/) from Git and 16 tests. The full record changes the primary result to five clearances, one open. |
 | `just replay remedy-time-v1 remedy-time-data` | [65 inputs](remedy-time-v1.json) including the quarterly archive, field definitions, a service bulletin and two reviewed court extracts. Recompute 143 rows for 19 campaigns. |
 | `just replay remedy-time-v1 knowledge` | Check the graph and the effects of changing one filed count or one disputed narrative. |

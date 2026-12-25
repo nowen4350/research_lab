@@ -56,4 +56,6 @@ From the repository root. Start with `just verify-leverage` using Git, the locke
 | `just verify-proofs` | The [Lean project](../../proofs/) with pinned packages. [CheckLeverage](../../proofs/CheckLeverage.lean) reads eight public result files for selected numerical applications, including all thirty monthly gaps. The definitions and proofs do not certify the sources or economic premises. |
 | `just knowledge why claim:route-pressure` | Follow one conclusion to the evidence and assumptions. For a reverse check run `just knowledge impact assumption:route-pool --kind claim`. |
 
+For the original results, `just replay leverage-v1 leverage` runs the public check at commit `2a33190`. The [release manifest](../../releases/leverage-v1.json) pins 381 paths with 302 distinct byte digests. See the [six replay commands](../../releases/#factories-and-suppliers) for the private inputs, graph, external collections and Lean cache. The graph at the pinned commit predates the manifest itself.
+
 The [replay code](leverage_replay.py) and [negative tests](test_leverage.py) run offline. The archive does not contain model weights. The company graph is a reader over aggregate evidence. The [lab knowledge graph](../../frontier/knowledge.md) separately tracks papers, source dependencies, assumptions, Lean results and unresolved questions.
