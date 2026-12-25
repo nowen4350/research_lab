@@ -92,6 +92,10 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay continuity-v1 continuity` | Recheck [sixteen comparisons](../research/continuity/#sixteen-registered-comparisons), the public ledgers and 24 tests from Git. |
+| `just replay continuity-v1 continuity-data` | Verify [467 saved inputs](continuity-v1.json) and 168 passages. Rebuild the 23 [aggregate results](../research/continuity/#replay), including the two Treasury comparisons and the [SafeBots calculations](../research/continuity/serving.md). |
+| `just replay continuity-v1 knowledge` | Check the pinned evidence, model, proof and question links. |
+| `just replay continuity-v1 cached-proofs proofs/.lake/packages` | Compile the [service and capacity proofs](../proofs/#service-alternatives-and-effective-capital) and check selected inputs from 13 files against nine applications. |
 | `just replay leverage-v1 leverage` | [Nine historical predictions](../research/leverage/#nine-locked-comparisons), 96 company and evidence nodes, synthetic games, quantity bounds and 29 tests from Git. |
 | `just replay leverage-v1 leverage-data` | [380 saved responses](leverage-v1.json). Check 185 passages and 42 product strings, then rebuild the eight filing, physical flow, forecast and model comparisons. |
 | `just replay leverage-v1 leverage-origin` | One FY2019 Treasury archive. Rebuild the [two case comparisons](../research/leverage/companies.md#a-delivery-that-a-country-filter-would-miss) across 4,340,655 actions. |

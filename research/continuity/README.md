@@ -61,6 +61,8 @@ The [file index](files.json) records URLs, versions, hashes and selected passage
 
 ## Replay
 
+[Release manifest](../../releases/continuity-v1.json) · [Replay the original tree](../../releases/#factories-and-suppliers)
+
 Run from the repository root. No live API or translation service is required.
 
 ```sh
