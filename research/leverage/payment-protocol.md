@@ -1,0 +1,9 @@
+# Can an exact payment identify another origin discrepancy?
+
+Historical replication, December 25, 2026 UTC. In [the Commerce settlement, PDF pp. 2–3](https://www.bis.gov/media/documents/vizocom-ict-final-order-2-24-2026.pdf#page=2), Vizocom admits the conduct described in the charge. The account links 450 Chinese-produced items supplied to the Navy, a price of USD 165,109.50 and an award received by May 22, 2019. We know this episode and have already tested the [forklift case](origin-protocol.md) on this year's archive. We have not inspected Vizocom's Treasury observations. This is a deliberately selected case with misidentified manufacture. No population rate follows.
+
+**Prediction.** The unique candidate has US origin. Use the December 6, 2026 edition of the FY2019 Treasury Defense prime file identified in the [prior code](origin_test.py). Require the entire verified year. Select the exact federal action obligation in cents, matching either standard or raw recipient with uppercase letters and digits only starting with VIZOCOM, and date within the fiscal year through May 22 inclusive. No widening, sums across transactions or matching on origin.
+
+Require one action, a usable award and transaction key, and ANTENNA in the uppercased description as corroboration. For that row US or USA passes. Any other populated origin fails. A missing origin, absent or multiple matches, an unusable key or missing product term leaves it open. The name, amount and product are strong but fallible linkage evidence. The public order does not provide a common unique key. Inspect the number of amount-only and name-only hits, recipient country and the origins on any other actions for the same award as diagnostics. Keep source identifiers and raw rows private.
+
+[Code](payment_test.py) · [Prediction and file hashes](payment-lock.json)
