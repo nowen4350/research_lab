@@ -92,6 +92,12 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay trade-stop-v1 trade-stop` | Check [17 historical decisions and the separate recall lock](../research/trade-stop/#what-was-tested-before-scoring), the public summaries and small tests. One test needs the private oil files. |
+| `just replay trade-stop-v1 trade-stop-examples` | [Small optimization examples](../research/trade-stop/examples_market.py), 60 generated economies and 60 directed order grids. The numerical runs use the separate [script lock](../research/trade-stop/market.py.lock). |
+| `just replay trade-stop-v1 trade-stop-data` | [274 inputs](trade-stop-v1.json) and 107 passages. Rebuild the empirical results including the [Iran balance](../research/trade-stop/iran.md) and [origin test](../research/trade-stop/recall.md). |
+| `just replay trade-stop-v1 trade-stop-market` | The archived FIGARO file for the [2022–24 allocations](../research/trade-stop/economy.md), orders, joint optimization and timing. Budget about half an hour on the lab CPU. |
+| `just replay trade-stop-v1 knowledge` | Rebuild the graph and check the [study links](../frontier/lineage/trade-stop-readme.json), including shared files and empty trade responses. |
+| `just replay trade-stop-v1 cached-proofs proofs/.lake/packages` | Rebuild [the proof library and trade applications](../proofs/#trade-interruptions-and-replacement) with the pinned Lean packages. |
 | `just replay continuity-v1 continuity` | Recheck [sixteen comparisons](../research/continuity/#sixteen-registered-comparisons), the public ledgers and 24 tests from Git. |
 | `just replay continuity-v1 continuity-data` | Verify [467 saved inputs](continuity-v1.json) and 168 passages. Rebuild the 23 [aggregate results](../research/continuity/#replay), including the two Treasury comparisons and the [SafeBots calculations](../research/continuity/serving.md). |
 | `just replay continuity-v1 knowledge` | Check the pinned evidence, model, proof and question links. |

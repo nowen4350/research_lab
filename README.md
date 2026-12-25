@@ -11,6 +11,7 @@ A radiologist has time to revisit ten films. A manufacturer can check one suppli
 | Goal | Where to start |
 | --- | --- |
 | Decide what to test next | See the [industrial research plan](frontier/industrial.md) or [results awaiting independent checks](research/#what-needs-an-independent-check). |
+| Test a US–China trade stop | Compare [replacement equipment by deadline](research/trade-stop/cooling.md), [economy-wide order rules](research/trade-stop/economy.md) and [observed adaptation during the Iran disruption](research/trade-stop/#how-did-the-world-adapt-to-the-iran-disruption). |
 | Check whether a backup can deliver | [Sixteen tests](research/continuity/) cover winning suppliers, [critical materials](research/continuity/minerals.md), civil continuity and [effective capital](research/continuity/science.md). |
 | Trace economic leverage | Start with [Defense supply records and cooling](research/leverage/) or compare [Taiwan forecasts](research/leverage/taiwan.md) and [model releases](research/leverage/roster.md). |
 | Compare two economies | Separate [production, payments and ownership](research/constraint-tests/) and check where a change of calendar or reporting boundary reverses the result. |

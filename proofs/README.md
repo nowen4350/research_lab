@@ -110,6 +110,14 @@ For example, a team cuts its cost from 100 to 70 and pays 10 for automation. The
 
 [CheckContinuity](CheckContinuity.lean) verifies selected constants from 13 aggregate files against nine numerical applications. See [the replay](../research/continuity/#replay) for the observations, illustrative inputs and coverage limits.
 
+## Trade interruptions and replacement
+
+The [trade study](../research/trade-stop/) separates what was bought, what could be redirected and what was received by the deadline. [CheckTradeStop](CheckTradeStop.lean) compares selected exact numbers with the application modules. The [offline rebuilds](../research/trade-stop/#replay) check the data and numerical witnesses.
+
+- [First visits](ResearchLab/Economics/FirstVisit.lean) trace purchases without counting loops twice. [Price bounds](ResearchLab/Economics/Rationing.lean) give an [explicit separation between scenarios](Studies/TradeSpread.lean). [Fixed orders](ResearchLab/Economics/FixedOrders.lean) and [production priority](ResearchLab/Economics/Priority.lean) give [different outcomes after the same loss](Studies/OrderRules.lean).
+- [Order requirements](ResearchLab/Economics/OrderFloor.lean) and [their applications](Studies/OrderLimits.lean) bound expansion even with surplus imports or a missing domestic industry. [Replacement](ResearchLab/Economics/Replacement.lean) and [pooling](ResearchLab/Economics/Pooling.lean) apply to [monthly imports](Studies/ImportCalendar.lean). [Two dates](ResearchLab/Economics/TwoDates.lean) and [matching covers](ResearchLab/Economics/MatchCover.lean) constrain [Thai deliveries](Studies/ThaiClock.lean).
+- [Component combinations](ResearchLab/Economics/Combinations.lean) and [atom balances](ResearchLab/Economics/MaterialBalance.lean) constrain [cooling equipment](Studies/CoolingMix.lean). [Stock accounting](ResearchLab/Economics/Adjustment.lean) supports the [oil, gas and export comparisons](Studies/EnergyChanges.lean). [Reservation](ResearchLab/Economics/Reservation.lean) asks [who invests before pressure starts](Studies/CapacityChoice.lean).
+
 ## Economics source pins
 
 The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.

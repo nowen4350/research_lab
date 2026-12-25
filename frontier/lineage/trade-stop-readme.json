@@ -107,6 +107,15 @@
       ],
       "locator": "research/trade-stop/README.md#replay",
       "reason": "Full reproduction checks each byte digest and the indicated source anchors. The local test files separately check derived data and edge cases."
+    },
+    {
+      "source": "research/trade-stop/README.md",
+      "relation": "uses",
+      "targets": [
+        "releases/trade-stop-v1.json"
+      ],
+      "locator": "research/trade-stop/README.md#replay",
+      "reason": "The named release pins the tested tree, six replay recipes and all 274 archived input digests."
     }
   ]
 }
