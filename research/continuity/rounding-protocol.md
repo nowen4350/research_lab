@@ -1,0 +1,9 @@
+# Resolve two units of reported ferroniobium mass
+
+**Prediction.** The non-US domestic export test still exceeds the 2025 niobium margin at 65% content with either product level and using the lower of the two quantities in each month and destination.
+
+The [strict comparison](reserve-protocol.md) requires kilograms at both levels. Inspection showed the Canadian files use KGM at HS8 and TNE at HS6, making that result open. We have seen one matched example of 251,000 kilograms or 251 tonnes, per-country counts of observations, the identities of the countries, the US inbound number and the file periods. We have not computed any Canadian totals or compared other quantities. This follow-up uses the same observations and is conditional on this discovery.
+
+Take HS8 domestic and total in kilograms, multiplying corresponding HS6 quantities in metric tonnes by exactly 1,000. Keep all other rules. Require the same set of original keys in both levels after replacing the product code, and an absolute difference at most 1,000 kg per original row. Expect possible rounding to whole tonnes. Count discrepancies over 500 kg separately. Require domestic mass at most total at month and destination at both levels. For every non-US member destination and month, take the lower of the two reported domestic masses after collapsing provinces and states. Sum these lower observations.
+
+Pass if this lower sum at 65% content exceeds 360,500 kg of niobium, fail otherwise. Leave open for any unresolved support or precision checks. Do not interpret the lower sum as a confidence bound. Compare with HS8 alone, the earlier two calendar years and the full available 2026 period through October as diagnostics. Do not annualize the partial year. A comparison of repeated shipments still does not identify future commitments or feedstock origin.
