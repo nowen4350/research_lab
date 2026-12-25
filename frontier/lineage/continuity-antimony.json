@@ -1,0 +1,259 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:processor-feed",
+      "title": "US Antimony workforce, sources, product codes and issuer description of delivery constraints",
+      "status": "observed",
+      "test": "Reconcile current origin records and volumes, employee count, actual contracting entity, business classification and the timing of feed receipts."
+    },
+    {
+      "id": "claim:feed-visibility",
+      "title": "A domestic end-product designation coexists with a processor that obtains foreign feed",
+      "status": "observed",
+      "test": "Obtain matched input-lot provenance, remaining stocks and accepted grades. Distinguish a company-level dependency from a specific shipment."
+    },
+    {
+      "id": "evidence:accepted-orders",
+      "title": "October 31 cutoff for the four disclosed stockpile orders",
+      "status": "observed",
+      "test": "Check the units, dates, base contract terms, amendments, acceptance allocation and whether the performance windows match contractual due dates."
+    },
+    {
+      "id": "assumption:acceptance-margins",
+      "title": "The recorded stockpile cohort has whole units, no cancellations and can include early acceptance",
+      "status": "scenario",
+      "test": "Reject or change the margins for substitutions, split measures, canceled orders or a rule precluding early acceptance."
+    },
+    {
+      "id": "claim:acceptance-window",
+      "title": "A low accepted share alone permits zero overdue units",
+      "status": "conditional",
+      "test": "Obtain matched lot due dates, not just performance intervals. Recalculate with both the original and current schedules."
+    },
+    {
+      "id": "evidence:ore-credit",
+      "title": "Contained Sb, oxide shipments, recovered and payable production in different source accounts",
+      "status": "observed",
+      "test": "Verify ore tonnes versus elemental tonnes, average grade versus cutoff, imports for consumption versus general trade and life-of-mine pounds versus annual sales."
+    },
+    {
+      "id": "claim:antimony-credit",
+      "title": "Two project estimates show lower recovered antimony with higher payable antimony",
+      "status": "observed",
+      "test": "Reconcile the same commercial scope and stage definitions in the two plans. Check whether actual operating results agree."
+    },
+    {
+      "id": "claim:control-scope",
+      "title": "The control language, foreign sourcing disclosures and conversion routes leave actual customer exposure unresolved",
+      "status": "exploratory",
+      "test": "Revisit each clause at each shipment date. Match legal scope, supplier, intermediate conversion, purchaser and executed license."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:processor-feed",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/continuity/files.json#/documents/usac-k.html",
+        "research/continuity/files.json#/documents/ac3.html",
+        "research/continuity/files.json#/documents/ac3news.html",
+        "research/continuity/files.json#/documents/acdeal.html",
+        "research/continuity/files.json#/documents/decac.html",
+        "research/continuity/channel.json",
+        "research/continuity/contracts.py",
+        "evidence:buying-actions",
+        "https://www.sec.gov/Archives/edgar/data/101538/000110465926032049/uamy-20251231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/101538/000110465926126202/uamy-20260930x10q.htm",
+        "https://www.sec.gov/Archives/edgar/data/101538/000110465926126237/tm2629635d1_ex99-1.htm"
+      ],
+      "locator": "research/continuity/antimony.md#what-survives-a-cross-check",
+      "reason": "An issuer describes upstream sources and delayed industrial shipments. Treasury measures a different stage of the chain."
+    },
+    {
+      "source": "research/continuity/antimony.md",
+      "relation": "reports",
+      "targets": [
+        "claim:feed-visibility"
+      ],
+      "locator": "research/continuity/antimony.md#what-survives-a-cross-check",
+      "reason": "Employee, procurement and producer status apply at different levels. No foreign input is attributed to an individual order."
+    },
+    {
+      "source": "claim:feed-visibility",
+      "relation": "uses",
+      "targets": [
+        "evidence:processor-feed",
+        "research/continuity/files.json#/documents/usorder1.json",
+        "research/continuity/files.json#/documents/usorder3.json",
+        "research/continuity/files.json#/documents/usorder4.json"
+      ],
+      "locator": "research/continuity/antimony.md#what-survives-a-cross-check",
+      "reason": "The company and early purchases are linked through the disclosed contract and dated records, with separate statements of product and feed origin."
+    },
+    {
+      "source": "evidence:accepted-orders",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/usorder0.json",
+        "research/continuity/files.json#/documents/usorder1.json",
+        "research/continuity/files.json#/documents/usorder2.json",
+        "research/continuity/files.json#/documents/usorder3.json",
+        "research/continuity/files.json#/documents/usorder4.json",
+        "research/continuity/files.json#/documents/acdeal.html",
+        "research/continuity/files.json#/documents/ac3.html",
+        "research/continuity/files.json#/documents/decac.html",
+        "research/continuity/accounting.py",
+        "research/continuity/programs.json",
+        "field:research/continuity/programs.json#/orders/total_lb",
+        "field:research/continuity/programs.json#/orders/accepted_lb_by_order/0",
+        "https://www.sec.gov/Archives/edgar/data/101538/000110465925110313/uamy-20250930xex10d1.htm"
+      ],
+      "locator": "research/continuity/antimony.md#order-acceptance-and-calendar",
+      "reason": "Use issued quantities and accepted pounds, separately from ceilings and expected later deliveries."
+    },
+    {
+      "source": "research/continuity/antimony.md",
+      "relation": "reports",
+      "targets": [
+        "claim:acceptance-window"
+      ],
+      "locator": "research/continuity/antimony.md#order-acceptance-and-calendar",
+      "reason": "The bound depends on which quantities were due by the cutoff and what was accepted."
+    },
+    {
+      "source": "claim:acceptance-window",
+      "relation": "uses",
+      "targets": [
+        "evidence:accepted-orders"
+      ],
+      "locator": "research/continuity/antimony.md#order-acceptance-and-calendar",
+      "reason": "Use both the known first-order acceptance and the looser aggregate-only case."
+    },
+    {
+      "source": "claim:acceptance-window",
+      "relation": "assumes",
+      "targets": [
+        "assumption:acceptance-margins"
+      ],
+      "locator": "research/continuity/antimony.md#order-acceptance-and-calendar",
+      "reason": "These bounds are about all possible assignments at the specified margins and omit calendar information on purpose."
+    },
+    {
+      "source": "claim:acceptance-window",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.OrderStatus.range",
+        "lean:ResearchLab.OrderStatus.unknown",
+        "lean:Studies.OrderBook.aggregate",
+        "lean:Studies.OrderBook.first_due",
+        "lean:Studies.OrderBook.unobserved"
+      ],
+      "locator": "research/continuity/antimony.md#order-acceptance-and-calendar",
+      "reason": "Accepted and due quantities each lie between zero and issued quantity. The numeric check also tests the known assignment to order one."
+    },
+    {
+      "source": "evidence:ore-credit",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/continuity/files.json#/documents/impex.html",
+        "research/continuity/files.json#/documents/perpt.html",
+        "research/continuity/accounting.py",
+        "research/continuity/programs.json",
+        "research/continuity/imports.json",
+        "field:research/continuity/programs.json#/project/recovered_klb/1",
+        "field:research/continuity/programs.json#/project/payable_klb/1",
+        "https://www.sec.gov/Archives/edgar/data/1526243/000110465926037403/ppta-20251231xex96d1.htm",
+        "evidence:import-forms"
+      ],
+      "locator": "research/continuity/antimony.md#a-unit-check-that-changes-the-conclusion",
+      "reason": "Check published percentages against physical totals. The project report supplies both studies on the same comparison table."
+    },
+    {
+      "source": "research/continuity/antimony.md",
+      "relation": "reports",
+      "targets": [
+        "claim:antimony-credit"
+      ],
+      "locator": "research/continuity/antimony.md#physical-tonnes-can-fall-as-payable-tonnes-rise",
+      "reason": "Projected commercial credit is a distinct quantity from physical recovery."
+    },
+    {
+      "source": "claim:antimony-credit",
+      "relation": "uses",
+      "targets": [
+        "evidence:ore-credit"
+      ],
+      "locator": "research/continuity/antimony.md#a-unit-check-that-changes-the-conclusion",
+      "reason": "The claim uses the reported table columns and their unit conversion."
+    },
+    {
+      "source": "claim:antimony-credit",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.OrderStatus.crossing",
+        "lean:ResearchLab.OrderStatus.reversal",
+        "lean:Studies.OrderBook.change",
+        "lean:Studies.OrderBook.threshold"
+      ],
+      "locator": "research/continuity/antimony.md#physical-tonnes-can-fall-as-payable-tonnes-rise",
+      "reason": "Positive recovered mass sets the exact threshold for a credit reversal. The projections use common thousands of pounds."
+    },
+    {
+      "source": "research/continuity/antimony.md",
+      "relation": "reports",
+      "targets": [
+        "claim:control-scope"
+      ],
+      "locator": "research/continuity/antimony.md#how-much-can-be-inferred-about-china",
+      "reason": "A suspension of one clause cannot be generalized to the entire notice. Supplier disclosures concern different periods and products."
+    },
+    {
+      "source": "claim:control-scope",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/mofqa.html",
+        "research/continuity/files.json#/documents/mof46.html",
+        "research/continuity/files.json#/documents/notice25.html",
+        "research/continuity/files.json#/documents/notice26.html",
+        "research/continuity/files.json#/documents/campine24.pdf",
+        "research/continuity/files.json#/documents/campineTrade.pdf",
+        "research/continuity/files.json#/documents/campine25.pdf",
+        "research/continuity/files.json#/documents/tung.html",
+        "https://www.sec.gov/Archives/edgar/data/2101698/000121390026123658/ea0313202-s1_elmet.htm"
+      ],
+      "locator": "research/continuity/antimony.md#how-much-can-be-inferred-about-china",
+      "reason": "Use the dated ministry notices and the firms' descriptions of purchasing and conversion as separate evidence."
+    },
+    {
+      "source": "research/continuity/antimony.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/pairs-protocol.md",
+        "research/continuity/channel-protocol.md",
+        "research/continuity/weights.md"
+      ],
+      "locator": "research/continuity/antimony.md#order-acceptance-and-calendar",
+      "reason": "The screen and mirror comparison have distinct case definitions."
+    },
+    {
+      "source": "claim:antimony-credit",
+      "relation": "uses",
+      "targets": [
+        "example:proofs/CheckContinuity.lean:102"
+      ],
+      "locator": "research/continuity/antimony.md#physical-tonnes-can-fall-as-payable-tonnes-rise",
+      "reason": "This companion check compares the two recovered and payable amounts with the data inputs."
+    },
+    {
+      "source": "q:capacity.acceptance",
+      "relation": "uses",
+      "targets": [
+        "claim:acceptance-window"
+      ],
+      "locator": "research/continuity/antimony.md#order-acceptance-and-calendar",
+      "reason": "Later dated schedules can distinguish possible lateness from the remaining balance."
+    }
+  ]
+}

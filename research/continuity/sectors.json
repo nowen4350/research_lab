@@ -1,0 +1,646 @@
+{
+  "coverage": {
+    "aligned": 172,
+    "internal_location_years": 1813,
+    "locations_2025": 32,
+    "matched": 84,
+    "members": 193,
+    "microstates": 21,
+    "multiple": 741,
+    "multiple_2025": 19,
+    "no_record": 109,
+    "original": 170,
+    "roles": {
+      "non-state secondary": 5,
+      "one-sided primary": 16,
+      "primary": 39,
+      "secondary": 63,
+      "state-based primary": 37,
+      "state-based secondary": 63
+    },
+    "secondary_only": 45,
+    "total": 193,
+    "union": 84,
+    "unmapped": 0,
+    "without_code": 0
+  },
+  "decision": "fail",
+  "fuels": {
+    "archive": {
+      "all rows": 262180,
+      "ambiguous rows": 74,
+      "explicit nil": 64,
+      "families": [
+        "crude petroleum",
+        "natural gas"
+      ],
+      "mine rows": 6487,
+      "no mapping": 190,
+      "positive": 6152,
+      "production": 91798,
+      "series": 192,
+      "unknown": 7
+    },
+    "checks": {
+      "aligned": {
+        "augmented": 0.080355678,
+        "baseline": 0.080256454,
+        "countries": [
+          92,
+          35
+        ],
+        "gain": -9.9224e-05,
+        "observed": [
+          1413,
+          473
+        ]
+      },
+      "cluster": {
+        "below_or_equal": 9177,
+        "blocks": 101,
+        "limits": [
+          -0.000212549,
+          3.4806e-05
+        ]
+      },
+      "equal_country": -0.000102094,
+      "multiple": {
+        "augmented": 0.075010338,
+        "baseline": 0.074502335,
+        "countries": [
+          97,
+          24
+        ],
+        "gain": -0.000508003,
+        "observed": [
+          1609,
+          238
+        ]
+      },
+      "omitted": {
+        "country": {
+          "blocks": 101,
+          "max": -6.8674e-05,
+          "min": -0.00010067,
+          "positive": 0
+        },
+        "table": {
+          "blocks": 2,
+          "max": -8.301e-05,
+          "min": -8.8335e-05,
+          "positive": 0
+        },
+        "year": {
+          "blocks": 10,
+          "max": -4.9681e-05,
+          "min": -0.000108152,
+          "positive": 0
+        }
+      },
+      "own_history": {
+        "100": {
+          "augmented": 0.073734403,
+          "baseline": 0.073690742,
+          "gain": -4.3661e-05
+        },
+        "20": {
+          "augmented": 0.071146779,
+          "baseline": 0.071134253,
+          "gain": -1.2526e-05
+        },
+        "5": {
+          "augmented": 0.07188143,
+          "baseline": 0.071876439,
+          "gain": -4.991e-06
+        }
+      },
+      "previous_year": {
+        "multiple": [
+          218,
+          20
+        ],
+        "no record": [
+          1258,
+          135
+        ],
+        "other recorded": [
+          211,
+          5
+        ]
+      },
+      "refit": {
+        "augmented": 0.075040977,
+        "baseline": 0.074502335,
+        "countries": [
+          91,
+          34
+        ],
+        "gain": -0.000538642,
+        "observed": [
+          1393,
+          454
+        ]
+      }
+    },
+    "primary": {
+      "augmented": 0.078992086,
+      "baseline": 0.078906487,
+      "countries": [
+        91,
+        34
+      ],
+      "counts": {
+        "test": {
+          "00": [
+            1174,
+            92,
+            2
+          ],
+          "01": [
+            408,
+            17,
+            0
+          ],
+          "10": [
+            84,
+            43,
+            1
+          ],
+          "11": [
+            21,
+            8,
+            0
+          ]
+        },
+        "train": {
+          "00": [
+            2832,
+            137,
+            9
+          ],
+          "01": [
+            688,
+            20,
+            3
+          ],
+          "10": [
+            135,
+            41,
+            2
+          ],
+          "11": [
+            27,
+            18,
+            1
+          ]
+        }
+      },
+      "decision": "fail",
+      "exact_gain": "-55353102132952441968197929797388799/646654801486524946445783498229106034112",
+      "gain": -8.5599e-05,
+      "missing_bounds": [
+        -8.8661e-05,
+        -8.2394e-05
+      ],
+      "models": {
+        "00": [
+          "1057/7631",
+          "826/6011"
+        ],
+        "01": [
+          "1057/7631",
+          "116/811"
+        ],
+        "10": [
+          "400/1359",
+          "317/1064"
+        ],
+        "11": [
+          "400/1359",
+          "28/99"
+        ]
+      },
+      "observed": [
+        1393,
+        454
+      ]
+    }
+  },
+  "metals": {
+    "archive": {
+      "all rows": 262180,
+      "ambiguous rows": 82,
+      "explicit nil": 699,
+      "families": [
+        "antimony",
+        "bismuth",
+        "cobalt",
+        "copper",
+        "gold",
+        "lead",
+        "molybdenum",
+        "nickel",
+        "silver",
+        "tin",
+        "tungsten",
+        "uranium",
+        "vanadium",
+        "zinc"
+      ],
+      "group excluded": 888,
+      "mine rows": 17431,
+      "no mapping": 681,
+      "positive": 15041,
+      "production": 91798,
+      "series": 618,
+      "unknown": 40
+    },
+    "checks": {
+      "aligned": {
+        "augmented": 0.137991857,
+        "baseline": 0.138043896,
+        "countries": [
+          109,
+          35
+        ],
+        "gain": 5.2039e-05,
+        "observed": [
+          3600,
+          1015
+        ]
+      },
+      "cluster": {
+        "below_or_equal": 1583,
+        "blocks": 116,
+        "limits": [
+          -4.63e-05,
+          0.000163317
+        ]
+      },
+      "equal_country": 9.9049e-05,
+      "multiple": {
+        "augmented": 0.138101916,
+        "baseline": 0.138042663,
+        "countries": [
+          112,
+          25
+        ],
+        "gain": -5.9253e-05,
+        "observed": [
+          4005,
+          525
+        ]
+      },
+      "omitted": {
+        "country": {
+          "blocks": 116,
+          "max": 6.7538e-05,
+          "min": 2.9069e-05,
+          "positive": 116
+        },
+        "table": {
+          "blocks": 14,
+          "max": 8.4495e-05,
+          "min": 3.6471e-05,
+          "positive": 14
+        },
+        "year": {
+          "blocks": 10,
+          "max": 7.2194e-05,
+          "min": 2.1827e-05,
+          "positive": 10
+        }
+      },
+      "own_history": {
+        "100": {
+          "augmented": 0.13531296,
+          "baseline": 0.135337619,
+          "gain": 2.4658e-05
+        },
+        "20": {
+          "augmented": 0.135203132,
+          "baseline": 0.135206533,
+          "gain": 3.401e-06
+        },
+        "5": {
+          "augmented": 0.135825426,
+          "baseline": 0.135823855,
+          "gain": -1.571e-06
+        }
+      },
+      "previous_year": {
+        "multiple": [
+          440,
+          85
+        ],
+        "no record": [
+          2934,
+          581
+        ],
+        "other recorded": [
+          396,
+          94
+        ]
+      },
+      "refit": {
+        "augmented": 0.137988375,
+        "baseline": 0.138042663,
+        "countries": [
+          108,
+          35
+        ],
+        "gain": 5.4288e-05,
+        "observed": [
+          3515,
+          1015
+        ]
+      }
+    },
+    "primary": {
+      "augmented": 0.137988375,
+      "baseline": 0.138042663,
+      "countries": [
+        108,
+        35
+      ],
+      "counts": {
+        "test": {
+          "00": [
+            2539,
+            431,
+            7
+          ],
+          "01": [
+            714,
+            141,
+            4
+          ],
+          "10": [
+            395,
+            150,
+            10
+          ],
+          "11": [
+            122,
+            38,
+            4
+          ]
+        },
+        "train": {
+          "00": [
+            5184,
+            825,
+            70
+          ],
+          "01": [
+            1389,
+            231,
+            17
+          ],
+          "10": [
+            746,
+            316,
+            78
+          ],
+          "11": [
+            212,
+            83,
+            19
+          ]
+        }
+      },
+      "decision": "pass",
+      "exact_gain": "86100555553513969997618552474408303/1586002301426073636924417567394613066880",
+      "gain": 5.4288e-05,
+      "missing_bounds": [
+        3.0905e-05,
+        7.8228e-05
+      ],
+      "models": {
+        "00": [
+          "1057/7631",
+          "826/6011"
+        ],
+        "01": [
+          "1057/7631",
+          "116/811"
+        ],
+        "10": [
+          "400/1359",
+          "317/1064"
+        ],
+        "11": [
+          "400/1359",
+          "28/99"
+        ]
+      },
+      "observed": [
+        3515,
+        1015
+      ]
+    }
+  },
+  "ores": {
+    "archive": {
+      "all rows": 262180,
+      "ambiguous rows": 4,
+      "explicit nil": 199,
+      "families": [
+        "bauxite",
+        "chromium ores and concentrates",
+        "iron ore",
+        "manganese ore"
+      ],
+      "mine rows": 4639,
+      "no mapping": 168,
+      "positive": 4244,
+      "production": 91798,
+      "series": 183,
+      "unknown": 24
+    },
+    "checks": {
+      "aligned": {
+        "augmented": 0.173300153,
+        "baseline": 0.173540742,
+        "countries": [
+          74,
+          23
+        ],
+        "gain": 0.000240589,
+        "observed": [
+          863,
+          364
+        ]
+      },
+      "cluster": {
+        "below_or_equal": 189,
+        "blocks": 84,
+        "limits": [
+          1.3327e-05,
+          0.000546552
+        ]
+      },
+      "equal_country": 0.000132484,
+      "multiple": {
+        "augmented": 0.172445566,
+        "baseline": 0.172743005,
+        "countries": [
+          79,
+          19
+        ],
+        "gain": 0.000297439,
+        "observed": [
+          990,
+          207
+        ]
+      },
+      "omitted": {
+        "country": {
+          "blocks": 84,
+          "max": 0.000296834,
+          "min": 0.000191626,
+          "positive": 84
+        },
+        "table": {
+          "blocks": 4,
+          "max": 0.000358213,
+          "min": 0.00018312,
+          "positive": 4
+        },
+        "year": {
+          "blocks": 10,
+          "max": 0.000321696,
+          "min": 0.000225584,
+          "positive": 10
+        }
+      },
+      "own_history": {
+        "100": {
+          "augmented": 0.170309238,
+          "baseline": 0.170490426,
+          "gain": 0.000181188
+        },
+        "20": {
+          "augmented": 0.166894331,
+          "baseline": 0.166980944,
+          "gain": 8.6613e-05
+        },
+        "5": {
+          "augmented": 0.166586189,
+          "baseline": 0.166615364,
+          "gain": 2.9175e-05
+        }
+      },
+      "previous_year": {
+        "multiple": [
+          157,
+          50
+        ],
+        "no record": [
+          657,
+          176
+        ],
+        "other recorded": [
+          116,
+          41
+        ]
+      },
+      "refit": {
+        "augmented": 0.172383577,
+        "baseline": 0.172743005,
+        "countries": [
+          73,
+          23
+        ],
+        "gain": 0.000359429,
+        "observed": [
+          833,
+          364
+        ]
+      }
+    },
+    "primary": {
+      "augmented": 0.174801971,
+      "baseline": 0.175067139,
+      "countries": [
+        73,
+        23
+      ],
+      "counts": {
+        "test": {
+          "00": [
+            550,
+            124,
+            3
+          ],
+          "01": [
+            204,
+            68,
+            2
+          ],
+          "10": [
+            107,
+            52,
+            5
+          ],
+          "11": [
+            69,
+            23,
+            1
+          ]
+        },
+        "train": {
+          "00": [
+            1366,
+            270,
+            23
+          ],
+          "01": [
+            412,
+            95,
+            6
+          ],
+          "10": [
+            246,
+            90,
+            22
+          ],
+          "11": [
+            96,
+            38,
+            5
+          ]
+        }
+      },
+      "decision": "pass",
+      "exact_gain": "12347465274352877640286157608474601/46564747481162868368862590830791067968",
+      "gain": 0.000265168,
+      "missing_bounds": [
+        0.000233567,
+        0.000302828
+      ],
+      "models": {
+        "00": [
+          "1057/7631",
+          "826/6011"
+        ],
+        "01": [
+          "1057/7631",
+          "116/811"
+        ],
+        "10": [
+          "400/1359",
+          "317/1064"
+        ],
+        "11": [
+          "400/1359",
+          "28/99"
+        ]
+      },
+      "observed": [
+        833,
+        364
+      ]
+    }
+  }
+}

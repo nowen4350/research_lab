@@ -100,6 +100,16 @@ For example, a team cuts its cost from 100 to 70 and pays 10 for automation. The
 
 [Crisis](ResearchLab/Economics/Crisis.lean) and [SupportRisk](ResearchLab/Economics/SupportRisk.lean) compare observed and uncertain support in [the Taiwan games](../research/leverage/taiwan.md). [Relief](ResearchLab/Economics/Relief.lean) and [its Strait application](Studies/Strait.lean) distinguish observed losses from incentives to change policy in [the sanctions study](../research/leverage/pressure.md). [RateComparison](ResearchLab/Economics/RateComparison.lean) checks [how much selective missing documentation could change the comparison](../research/leverage/roster.md#did-the-documentation-rate-fall). [Distribution](ResearchLab/Economics/Distribution.lean) derives [publisher responses](../research/leverage/weights.md). [CountTail](ResearchLab/Economics/CountTail.lean) gives the exact [probability range](../research/leverage/roster.md#how-confident-can-we-be-without-independence) from a count mean alone.
 
+## Service, alternatives and effective capital
+
+[Workstream](ResearchLab/Economics/Workstream.lean) and [Standby](ResearchLab/Economics/Standby.lean) give a reverse target calculation and a [limit to portfolio guarantees](../research/continuity/backups.md). [JointOutput](ResearchLab/Economics/JointOutput.lean) covers joint batches. [Claimants](ResearchLab/Economics/Claimants.lean), [OrderStatus](ResearchLab/Economics/OrderStatus.lean), [Reconciliation](ResearchLab/Economics/Reconciliation.lean) and [BundledCounts](ResearchLab/Economics/BundledCounts.lean) distinguish committed mass, units due, customs discrepancies and [repeated purchases](../research/continuity/vehicles.md).
+
+[Participation](ResearchLab/Economics/Participation.lean) and [Standing](ResearchLab/Economics/Standing.lean) separate [voluntary agreements](../research/continuity/conflict.md) from continuing membership. [WarningTest](ResearchLab/Economics/WarningTest.lean) bounds paired probability losses even with missing labels. [CapitalService](ResearchLab/Economics/CapitalService.lean) and [Serving](ResearchLab/Economics/Serving.lean) give [stage capacity](../research/continuity/science.md) and [active session](../research/continuity/serving.md) thresholds.
+
+[ReportedShares](ResearchLab/Economics/ReportedShares.lean) computes the smallest error compatible with one denominator across several reported percentages. [ShareAudit](Studies/ShareAudit.lean) applies this to [recovered germanium](../research/continuity/recycling.md).
+
+[CheckContinuity](CheckContinuity.lean) verifies selected constants from 13 aggregate files against nine numerical applications. See [the replay](../research/continuity/#replay) for the observations, illustrative inputs and coverage limits.
+
 ## Economics source pins
 
 The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.

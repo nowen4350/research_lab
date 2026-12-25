@@ -1,0 +1,206 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:tuning-stage",
+      "title": "Reported time saving in one beam tuning operation",
+      "status": "observed",
+      "test": "Match the instrument, baseline and portion of the tuning sequence measured by each source."
+    },
+    {
+      "id": "evidence:ecology-stage",
+      "title": "Camera trap automation under specified accuracy thresholds",
+      "status": "observed",
+      "test": "Re-estimate on a new site and measure human time per empty and occupied image, refusals and audits."
+    },
+    {
+      "id": "evidence:staff-counts",
+      "title": "Randomized comparison of readings, meetings and recalls",
+      "status": "observed",
+      "test": "Reconcile arm sizes and events in the paper and keep later follow-up outside the staffing counts."
+    },
+    {
+      "id": "assumption:priced-stage",
+      "title": "A service consumes a fixed amount of each required resource per accepted output",
+      "status": "scenario",
+      "test": "Observe use at higher volume and different quality gates, referral mix, utilization, audit and staffing. Check for shared resources."
+    },
+    {
+      "id": "model:stage-capital",
+      "title": "Effective service under effort, output quality and complementary capacity limits",
+      "status": "scenario",
+      "test": "Fix one target, then check both the own resource inequality and the downstream constraints in a separate period."
+    },
+    {
+      "id": "claim:task-ceiling",
+      "title": "A large step improvement can leave physical output unchanged or modestly higher",
+      "status": "conditional",
+      "test": "Measure full tuning schedules or annotation times and rerun the bottleneck test using observed task shares, audit rates and quality."
+    },
+    {
+      "id": "claim:staff-limit",
+      "title": "At fixed separate event budgets the recall budget binds before the reading budget",
+      "status": "conditional",
+      "test": "Allow substitution and different event costs, then measure actual staffed workloads and waiting times at the proposed volume."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:tuning-stage",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/doebes.html",
+        "research/continuity/files.json#/documents/phys.pdf",
+        "pmid:32281869",
+        "research/continuity/science.py",
+        "field:research/continuity/science.json#/physical/tuning/crowded/ratio"
+      ],
+      "locator": "research/continuity/science.md#instrument-physics",
+      "reason": "The DOE summary supplies the quoted 65 percent step saving. The article uses a different comparison."
+    },
+    {
+      "source": "evidence:ecology-stage",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/eco.pdf",
+        "research/continuity/files.json#/documents/ecoaway.pdf",
+        "pmid:29871948",
+        "research/continuity/science.py",
+        "research/continuity/science.json"
+      ],
+      "locator": "research/continuity/science.md#field-biology",
+      "reason": "The first paper supplies coverages by task. Cross-site results challenge transfer."
+    },
+    {
+      "source": "evidence:staff-counts",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/masai.pdf",
+        "research/continuity/files.json#/documents/masai3.json",
+        "pmid:39904652",
+        "pmid:41620232",
+        "research/continuity/science.py",
+        "field:research/continuity/science.json#/trial/limits/recalls/whole",
+        "field:research/continuity/science.json#/trial/limits/meetings/whole",
+        "field:research/continuity/science.json#/trial/limits/reads/whole"
+      ],
+      "locator": "research/continuity/science.md#when-one-budget-shrinks-and-another-grows",
+      "reason": "The staffing test uses event counts per participant and separate budgets."
+    },
+    {
+      "source": "model:stage-capital",
+      "relation": "assumes",
+      "targets": [
+        "assumption:priced-stage"
+      ],
+      "locator": "research/continuity/science.md#start-from-a-target",
+      "reason": "Equal completed units are valued at a chosen quality and charged to a single stage without silently reallocating other inputs."
+    },
+    {
+      "source": "model:stage-capital",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CapitalService.all_better",
+        "lean:ResearchLab.CapitalService.audit",
+        "lean:ResearchLab.CapitalService.break_even",
+        "lean:ResearchLab.CapitalService.ceiling",
+        "lean:ResearchLab.CapitalService.faster",
+        "lean:ResearchLab.CapitalService.feasible",
+        "lean:ResearchLab.CapitalService.free_fails",
+        "lean:ResearchLab.CapitalService.frontier",
+        "lean:ResearchLab.CapitalService.investment",
+        "lean:ResearchLab.CapitalService.monotone",
+        "lean:ResearchLab.CapitalService.reversal",
+        "lean:ResearchLab.CapitalService.review_budget",
+        "lean:ResearchLab.CapitalService.separate",
+        "lean:ResearchLab.CapitalService.strict_gain",
+        "lean:ResearchLab.CapitalService.tandem",
+        "lean:ResearchLab.CapitalService.target",
+        "lean:Studies.EffectiveCapital.tenfold"
+      ],
+      "locator": "research/continuity/science.md#proofs-and-evidence-boundary",
+      "reason": "Nonnegative shares, overhead, resources and target are scoped in the propositions. Upper and lower corners apply to the stipulated parameter box only."
+    },
+    {
+      "source": "research/continuity/science.md",
+      "relation": "reports",
+      "targets": [
+        "claim:task-ceiling"
+      ],
+      "locator": "research/continuity/science.md#start-from-a-target",
+      "reason": "A task multiplier alone lacks information on resource share and the next capacity limit."
+    },
+    {
+      "source": "claim:task-ceiling",
+      "relation": "uses",
+      "targets": [
+        "evidence:tuning-stage",
+        "evidence:ecology-stage",
+        "model:stage-capital"
+      ],
+      "locator": "research/continuity/science.md#proofs-and-evidence-boundary",
+      "reason": "The sample task values enter hypothetical work budgets. The remaining task shares and downstream capacities are scenarios."
+    },
+    {
+      "source": "claim:task-ceiling",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.EffectiveCapital.accelerator",
+        "lean:Studies.EffectiveCapital.field"
+      ],
+      "locator": "research/continuity/science.md#proofs-and-evidence-boundary",
+      "reason": "These substitutions check the exact fractions for a 20 percent tuning share and two different labeling tasks at a common illustrative time weight."
+    },
+    {
+      "source": "research/continuity/science.md",
+      "relation": "reports",
+      "targets": [
+        "claim:staff-limit"
+      ],
+      "locator": "research/continuity/science.md#when-one-budget-shrinks-and-another-grows",
+      "reason": "One task becomes less intensive and two others become more intensive."
+    },
+    {
+      "source": "claim:staff-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:staff-counts",
+        "model:stage-capital"
+      ],
+      "locator": "research/continuity/science.md#when-one-budget-shrinks-and-another-grows",
+      "reason": "Equal observed mean use is assumed to scale within each arm and staffing constraint."
+    },
+    {
+      "source": "claim:staff-limit",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.EffectiveCapital.ceilings",
+        "lean:Studies.EffectiveCapital.reads_and_meetings"
+      ],
+      "locator": "research/continuity/science.md#proofs-and-evidence-boundary",
+      "reason": "Each control count gives an integer budget. The result follows from exact positive rates without any claim about treatment or patient outcomes."
+    },
+    {
+      "source": "research/continuity/science.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/files.json#/documents/work.pdf",
+        "research/continuity/software.md",
+        "research/continuity/serving.md",
+        "research/continuity/backups.md",
+        "research/productive-capacity/capital.md"
+      ],
+      "locator": "research/continuity/science.md#how-to-use-this-in-a-larger-model",
+      "reason": "The service study, software measurements and other models motivate stage-specific accounting. None supplies an input share for these scenarios."
+    },
+    {
+      "source": "q:capacity.factory",
+      "relation": "uses",
+      "targets": [
+        "claim:task-ceiling",
+        "claim:staff-limit"
+      ],
+      "locator": "research/continuity/science.md#how-to-use-this-in-a-larger-model",
+      "reason": "Compare accepted volume at matched quality with full labor, review and downstream constraints."
+    }
+  ]
+}

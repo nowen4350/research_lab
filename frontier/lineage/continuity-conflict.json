@@ -1,0 +1,197 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:wartime-transfer",
+      "title": "Swedish procurement after the Monitor and separate drone populations in Ukraine",
+      "status": "observed",
+      "test": "Check adoption dates, translation and the time and agency covered by each report. Require physical content records before attributing components."
+    },
+    {
+      "id": "claim:disjoint-fleets",
+      "title": "Civil drone import counts and domestic agency procurement statements have different denominators",
+      "status": "observed",
+      "test": "Seek a common frame of equipment and service periods and separately dated component records."
+    },
+    {
+      "id": "evidence:civilian-effects",
+      "title": "Displacement concerns in conflict-mineral due diligence and civilian harms",
+      "status": "observed",
+      "test": "Recheck geographic overlap, time trends, identification and who bears the reported costs. Distinguish binding obligations from voluntary provision."
+    },
+    {
+      "id": "assumption:voluntary-contribution",
+      "title": "A fixed monotone service rule, known values and strictly positive participation costs describe voluntary provision",
+      "status": "scenario",
+      "test": "Look for coercion, legally mandatory provision, side payments, incomplete information, spillovers and membership changes. Do not infer values from organization labels."
+    },
+    {
+      "id": "model:service-team",
+      "title": "Finite voluntary participation game with a fixed service rule",
+      "status": "scenario",
+      "test": "Vary membership jointly with payoffs and compare possible service with a fixed team through time. Record failures of coordination separately."
+    },
+    {
+      "id": "claim:team-stability",
+      "title": "Renewable support at every date can coexist with no team able to remain throughout",
+      "status": "conditional",
+      "test": "Verify commitments, authority, local consent and membership directly in a lawful voluntary service over time."
+    },
+    {
+      "id": "claim:protected-days",
+      "title": "A buffer can reduce the incremental protected days from faster restoration",
+      "status": "conditional",
+      "test": "Compare verified service-days and civilian outcomes, jointly and separately, with each intervention and the overlap."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:wartime-transfer",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/hwatch.html",
+        "research/continuity/files.json#/documents/histmon.pdf",
+        "research/continuity/files.json#/documents/histnav.html",
+        "research/continuity/files.json#/documents/ukdef.html",
+        "research/continuity/files.json#/documents/droneeu.pdf",
+        "research/continuity/files.json#/documents/casualty.pdf",
+        "https://customs.gov.ua/news/zagalne-20/post/za-tri-misiatsi-2025-roku-v-ukrayinu-importuvali-1278-tis-tsivilnikh-bezpilotnikh-litalnikh-aparativ-zagalnoiu-vartistiu-3713-mln-dolariv-ssha-2124"
+      ],
+      "locator": "research/continuity/conflict.md#what-an-invention-changes",
+      "reason": "Distinguish design diffusion, commercial imports, agency acquisitions and reported harm. None is a count of the others."
+    },
+    {
+      "source": "research/continuity/conflict.md",
+      "relation": "reports",
+      "targets": [
+        "claim:disjoint-fleets"
+      ],
+      "locator": "research/continuity/conflict.md#what-an-invention-changes",
+      "reason": "These publications cannot be combined into a measure of the share of components from China."
+    },
+    {
+      "source": "claim:disjoint-fleets",
+      "relation": "uses",
+      "targets": [
+        "evidence:wartime-transfer"
+      ],
+      "locator": "research/continuity/conflict.md#what-an-invention-changes",
+      "reason": "Compare reporting populations and clocks before interpreting the two percentages."
+    },
+    {
+      "source": "evidence:civilian-effects",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/displacement.html",
+        "research/continuity/files.json#/documents/conflict.pdf",
+        "research/continuity/files.json#/documents/casualty.pdf",
+        "https://www.gao.gov/products/gao-25-107018"
+      ],
+      "locator": "research/continuity/conflict.md#two-different-incentives",
+      "reason": "The studies motivate tracking geographic spillovers. The guidance specifies the human rights and due diligence safeguards."
+    },
+    {
+      "source": "model:service-team",
+      "relation": "assumes",
+      "targets": [
+        "assumption:voluntary-contribution"
+      ],
+      "locator": "research/continuity/conflict.md#a-game-small-enough-to-challenge",
+      "reason": "The game studies voluntary service. It supplies neither preferences nor an equilibrium selection rule for the actors in the record."
+    },
+    {
+      "source": "model:service-team",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Participation.characterize",
+        "lean:ResearchLab.Participation.easier",
+        "lean:ResearchLab.Participation.existence",
+        "lean:ResearchLab.Participation.idle",
+        "lean:ResearchLab.Participation.robust",
+        "lean:ResearchLab.Participation.shift",
+        "lean:ResearchLab.Participation.smaller",
+        "lean:ResearchLab.Participation.threshold",
+        "lean:ResearchLab.Standing.member",
+        "lean:ResearchLab.Standing.renewable",
+        "lean:ResearchLab.Standing.renewable_of_same",
+        "lean:ResearchLab.Standing.throughout",
+        "lean:ResearchLab.Standing.varying",
+        "lean:Studies.CommonService.agreement",
+        "lean:Studies.CommonService.coordination",
+        "lean:Studies.CommonService.robust_investment",
+        "lean:Studies.Agreement.any",
+        "lean:Studies.Agreement.rotation"
+      ],
+      "locator": "research/continuity/conflict.md#renewing-an-agreement",
+      "reason": "Finite players, nonempty date horizon and positive effort costs under the specified service rule give equilibrium and continued-team tests."
+    },
+    {
+      "source": "research/continuity/conflict.md",
+      "relation": "reports",
+      "targets": [
+        "claim:team-stability"
+      ],
+      "locator": "research/continuity/conflict.md#renewing-an-agreement",
+      "reason": "A rotating participant can satisfy each period even if no original participant remains for every period."
+    },
+    {
+      "source": "claim:team-stability",
+      "relation": "uses",
+      "targets": [
+        "model:service-team",
+        "claim:roster-retention",
+        "research/continuity/roster.json"
+      ],
+      "locator": "research/continuity/conflict.md#renewing-an-agreement",
+      "reason": "The theoretical counterexample is synthetic. ID overlap supplies a separate illustration conditional on willingness and eligibility."
+    },
+    {
+      "source": "research/continuity/conflict.md",
+      "relation": "reports",
+      "targets": [
+        "claim:protected-days"
+      ],
+      "locator": "research/continuity/conflict.md#what-the-united-states-and-partners-can-measure",
+      "reason": "Defensive measures can cover the same days. Human-rights constraints remain independent of output."
+    },
+    {
+      "source": "claim:protected-days",
+      "relation": "uses",
+      "targets": [
+        "evidence:civilian-effects",
+        "claim:resource-warning"
+      ],
+      "locator": "research/continuity/conflict.md#two-different-incentives",
+      "reason": "These limits motivate separate tracking of civilian harms, displacements, stops and delivery service instead of a national output trigger."
+    },
+    {
+      "source": "claim:protected-days",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CommonService.days",
+        "lean:Studies.CommonService.overlap"
+      ],
+      "locator": "research/continuity/conflict.md#what-the-united-states-and-partners-can-measure",
+      "reason": "The day calculation assumes one outage, nonnegative whole days and a restoration time no larger than the original duration."
+    },
+    {
+      "source": "research/continuity/conflict.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/files.json#/documents/threshold.pdf"
+      ],
+      "locator": "research/continuity/conflict.md#a-game-small-enough-to-challenge",
+      "reason": "Bolle and Otto motivate the comparison with essential participants. The game uses no estimated frequencies from their experiments."
+    },
+    {
+      "source": "research/continuity/conflict.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/taiwan.md",
+        "research/continuity/backups.md",
+        "research/continuity/warnings.md"
+      ],
+      "locator": "research/continuity/conflict.md#what-the-united-states-and-partners-can-measure",
+      "reason": "Existing strategic scenarios, coverage assumptions and the distinct prediction study supply context only for the voluntary rule."
+    }
+  ]
+}

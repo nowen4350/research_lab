@@ -1,0 +1,138 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:developer-minutes",
+      "title": "METR completed task minutes and estimates in two releases",
+      "status": "observed",
+      "test": "Validate assignment columns and eligibility against each README. Check developer support, selection and review time on identical rows."
+    },
+    {
+      "id": "claim:coding-panels",
+      "title": "The two medians fall on opposite sides of one under the prespecified work proxy",
+      "status": "observed",
+      "test": "Rescore each wave with the same tasks, then vary support, weights, missing times and revision charges separately."
+    },
+    {
+      "id": "assumption:work-credit",
+      "title": "Equal estimated work deserves equal credit after completion",
+      "status": "hypothesis",
+      "test": "Compare against independent grading, accepted changes, defects and later reopenings by arm. Check whether reviewer labor has the same price."
+    },
+    {
+      "id": "claim:hidden-review",
+      "title": "The later pooled rate ordering depends on a small differential in unobserved staff time",
+      "status": "conditional",
+      "test": "Observe mean additional person-minutes in both arms and evaluate the exact boundary with independent work credit."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:developer-minutes",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/early.csv",
+        "research/continuity/files.json#/documents/early.txt",
+        "research/continuity/files.json#/documents/late.csv",
+        "research/continuity/files.json#/documents/late.txt",
+        "research/continuity/files.json#/documents/metr.pdf",
+        "research/continuity/files.json#/documents/metrf.html",
+        "research/continuity/coding-lock.json",
+        "research/continuity/coding-protocol.md",
+        "research/continuity/coding.py",
+        "research/continuity/coding.json",
+        "field:research/continuity/coding.json#/late/primary/developers",
+        "field:research/continuity/coding.json#/late/primary/median",
+        "field:research/continuity/coding.json#/late/paired_after/median"
+      ],
+      "locator": "research/continuity/software.md#unit-of-account",
+      "reason": "Use each released schema and condition on complete positive time and within-person support. Predictions concern the direction of two sample medians."
+    },
+    {
+      "source": "research/continuity/software.md",
+      "relation": "reports",
+      "targets": [
+        "claim:coding-panels"
+      ],
+      "locator": "research/continuity/software.md#follow-the-same-tasks",
+      "reason": "Track assignment and initial implementation minutes before charging the recorded changes."
+    },
+    {
+      "source": "claim:coding-panels",
+      "relation": "uses",
+      "targets": [
+        "evidence:developer-minutes"
+      ],
+      "locator": "research/continuity/software.md#unit-of-account",
+      "reason": "These are comparisons of recorded durations, estimates and completion status in separate samples."
+    },
+    {
+      "source": "research/continuity/software.md",
+      "relation": "reports",
+      "targets": [
+        "claim:hidden-review"
+      ],
+      "locator": "research/continuity/software.md#what-would-erase-the-gain",
+      "reason": "The omitted term needed to erase a measured advantage can be smaller than the advantage in the initial metric suggests."
+    },
+    {
+      "source": "claim:hidden-review",
+      "relation": "uses",
+      "targets": [
+        "evidence:developer-minutes"
+      ],
+      "locator": "research/continuity/software.md#follow-the-same-tasks",
+      "reason": "Pool the same 773 tasks. Do not substitute the median across developers."
+    },
+    {
+      "source": "claim:hidden-review",
+      "relation": "assumes",
+      "targets": [
+        "assumption:work-credit"
+      ],
+      "locator": "research/continuity/software.md#what-would-erase-the-gain",
+      "reason": "A rate comparison only values accepted work to the extent that the estimate represents work and person-time is fungible."
+    },
+    {
+      "source": "claim:hidden-review",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Serving.review",
+        "lean:Studies.EffectiveCapital.hidden_time",
+        "lean:Studies.EffectiveCapital.revisions"
+      ],
+      "locator": "research/continuity/software.md#what-would-erase-the-gain",
+      "reason": "The arm counts and positive measured work and time establish the inputs. Added average minutes in either arm must be nonnegative."
+    },
+    {
+      "source": "research/continuity/software.md",
+      "relation": "context",
+      "targets": [
+        "https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/tree/7ff2d7670235f531dff77eff58355bd77392f396",
+        "https://github.com/METR/Measuring-Late-2025-AI-on-OSS-Devs/tree/55f007216a26493f0a9b7650ab3191cad7fb9e7f"
+      ],
+      "locator": "research/continuity/software.md#unit-of-account",
+      "reason": "Repository pages describe the archived task files at the same revisions."
+    },
+    {
+      "source": "research/continuity/software.md",
+      "relation": "context",
+      "targets": [
+        "https://www.nber.org/papers/w35275",
+        "research/productive-capacity/production.md",
+        "research/delivery-frontier/README.md"
+      ],
+      "locator": "research/continuity/software.md#what-this-says-about-capital",
+      "reason": "Comparisons of different productivity measures motivate the design without supplying any task minutes."
+    },
+    {
+      "source": "q:worlds.review",
+      "relation": "uses",
+      "targets": [
+        "claim:coding-panels",
+        "claim:hidden-review"
+      ],
+      "locator": "research/continuity/software.md#what-would-erase-the-gain",
+      "reason": "The next check needs independent quality grading and labor outside the recorded implementation and revision minutes."
+    }
+  ]
+}

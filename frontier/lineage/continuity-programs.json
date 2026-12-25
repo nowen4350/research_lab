@@ -1,0 +1,136 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:round-plan",
+      "title": "Navy planned processing counts by work type, customer and window",
+      "status": "observed",
+      "test": "Recheck exhibit P-40 by delivery window and customer. Compare subsequent confirmed acceptances and confirm the scope of each issuer release."
+    },
+    {
+      "id": "assumption:mixed-work",
+      "title": "Each unit in the stated window is counted once as new or recertified",
+      "status": "scenario",
+      "test": "Reconcile round identifiers, work classifications, transfers and revisions with the same customer set."
+    },
+    {
+      "id": "claim:new-throughput",
+      "title": "The second window in the Navy plan includes 718 newly built rounds within 1,068 processed",
+      "status": "conditional",
+      "test": "Obtain two comparable windows of accepted counts by customer before inferring a sustained new-build rate."
+    },
+    {
+      "id": "evidence:class-deliveries",
+      "title": "GAO ship delivery comparisons, House report and shipbuilder workshare",
+      "status": "observed",
+      "test": "Review each plan vintage against actual delivery dates. Separate complementary work on one hull from independent deliveries."
+    },
+    {
+      "id": "claim:class-history",
+      "title": "Both ship classes missed the annual delivery plan in four of five reported years",
+      "status": "observed",
+      "test": "Reconcile individual hulls to the first recorded schedule, correcting rescheduling and overlaps between company accounts."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:round-plan",
+      "relation": "uses",
+      "targets": [
+        "https://www.secnav.navy.mil/fmc/fmb/Documents/27pres/WPN_Book.pdf#page=96",
+        "research/continuity/accounting.py",
+        "research/continuity/programs.json",
+        "field:research/continuity/programs.json#/rounds/new/1",
+        "field:research/continuity/programs.json#/rounds/recertified/1",
+        "research/continuity/files.json#/documents/rtx27.html",
+        "research/continuity/files.json#/documents/rtxmirror.html",
+        "https://www.sec.gov/Archives/edgar/data/101829/000010182926000031/rtx-20260930.htm"
+      ],
+      "locator": "research/continuity/programs.md#tomahawk",
+      "reason": "The primary planning source is a manually transcribed table. The issuer disclosures cover other windows and reporting units."
+    },
+    {
+      "source": "research/continuity/programs.md",
+      "relation": "reports",
+      "targets": [
+        "claim:new-throughput"
+      ],
+      "locator": "research/continuity/programs.md#tomahawk",
+      "reason": "A processed count overstates new production if the same total includes renewals."
+    },
+    {
+      "source": "claim:new-throughput",
+      "relation": "uses",
+      "targets": [
+        "evidence:round-plan"
+      ],
+      "locator": "research/continuity/programs.md#tomahawk",
+      "reason": "Separate the delivery windows from the annual procurement request."
+    },
+    {
+      "source": "claim:new-throughput",
+      "relation": "assumes",
+      "targets": [
+        "assumption:mixed-work"
+      ],
+      "locator": "research/continuity/programs.md#formal-limit",
+      "reason": "The accounting identity uses an exhaustive and disjoint partition."
+    },
+    {
+      "source": "claim:new-throughput",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.OrderStatus.mixture",
+        "lean:Studies.OrderBook.mixed"
+      ],
+      "locator": "research/continuity/programs.md#formal-limit",
+      "reason": "Under the recorded planning categories the recertification interval is a singleton at 350."
+    },
+    {
+      "source": "evidence:class-deliveries",
+      "relation": "uses",
+      "targets": [
+        "https://www.gao.gov/assets/gao-25-106286.pdf",
+        "https://www.navsea.navy.mil/Media/News/Article-View/Article/4360120/future-uss-idaho-delivered-to-us-navy/",
+        "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000006/hii-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/40533/000004053326000006/gd-20251231.htm",
+        "https://www.gao.gov/assets/gao-27-109418.pdf#page=7",
+        "research/continuity/files.json#/documents/house.pdf",
+        "research/continuity/files.json#/documents/gd.html",
+        "research/continuity/files.json#/documents/hii.html",
+        "research/continuity/accounting.py",
+        "research/continuity/programs.json"
+      ],
+      "locator": "research/continuity/programs.md#ships",
+      "reason": "Use the manually transcribed class histories and review later evidence on delivery, retention and industrial constraints separately."
+    },
+    {
+      "source": "research/continuity/programs.md",
+      "relation": "reports",
+      "targets": [
+        "claim:class-history"
+      ],
+      "locator": "research/continuity/programs.md#ships",
+      "reason": "Annual vintage comparisons measure a different outcome from cumulative undelivered distinct hulls."
+    },
+    {
+      "source": "claim:class-history",
+      "relation": "uses",
+      "targets": [
+        "evidence:class-deliveries"
+      ],
+      "locator": "research/continuity/programs.md#ships",
+      "reason": "No individual material constraint can be identified from the class-level totals."
+    },
+    {
+      "source": "research/continuity/programs.md",
+      "relation": "context",
+      "targets": [
+        "https://news.usni.org/2026/11/16/navy-weapons-division-to-make-tomahawk-components-in-2027",
+        "research/continuity/backups.md",
+        "research/continuity/antimony.md"
+      ],
+      "locator": "research/continuity/programs.md#tomahawk",
+      "reason": "Announced changes, complementary production and order deadlines are leads for separate checks."
+    }
+  ]
+}

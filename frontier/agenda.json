@@ -2724,5 +2724,143 @@
         "body": "Seven other producer accounts passed the historical listing screen. Distribution and license conditions can change independently."
       }
     ]
+  },
+  {
+    "id": "capacity.competition",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Can the number of recent suppliers predict bids when a purchase agreement expires?",
+    "reason": "Repeated orders can make a single initial competition look like many choices. The direction of the single-offer gap changed across fiscal periods.",
+    "next_step": "Use civilian supplies with dated expirations. Identify the next distinct solicitation, including cancellations, and group subsidiaries by dated parent records.",
+    "test": "Freeze the solicitation cohort, offer definitions, thresholds and volume bins before the next renewals. Compare probability errors with a volume-only forecast. Count each replacement once and show bounds for unlinked awards.",
+    "needs": [],
+    "related": [
+      "capacity.parents",
+      "capacity.origins"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/continuity/vehicles.md",
+        "body": "Repeated orders can make a single initial competition look like many choices. The direction of the single-offer gap changed across fiscal periods."
+      }
+    ]
+  },
+  {
+    "id": "capacity.acceptance",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Which stockpile orders have documentation of acceptance by their original deadlines?",
+    "reason": "A published balance can include units due in later years. A contract ceiling also leaves the requested quantities unknown.",
+    "next_step": "Freeze four issued orders and the September report vintage. Seek the delivery schedule effective before each reported acceptance and separate amendments.",
+    "test": "At each reported cutoff compute bounds on late units using the original and revised schedules separately. Require dated quantities due, cumulative acceptances and evidence of any rebasing. Keep missing due dates open.",
+    "needs": [],
+    "related": [
+      "capacity.cumulative",
+      "capacity.backup"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/continuity/antimony.md",
+        "body": "A published balance can include units due in later years. A contract ceiling also leaves the requested quantities unknown."
+      }
+    ]
+  },
+  {
+    "id": "capacity.mirrors",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Which origin and destination differences can reconcile customs mass in both directions?",
+    "reason": "Bilateral Belgian exports and US imports of the same oxide differed by more than the gap between two export publications.",
+    "next_step": "Freeze comparable reporting dates and a shipment sample with fields for origin, consignment, manufacturer, net weight and corrections. Obtain a documented concordance from each reporter.",
+    "test": "Set tolerances and timing offsets before matching declarations. Compare residual mass on later shipments using each definition, requiring any explanation to fit both country and regional totals. Keep unexplained flows separate.",
+    "needs": [],
+    "related": [
+      "capacity.origins",
+      "capacity.cumulative"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/continuity/weights.md",
+        "body": "Bilateral Belgian exports and US imports of the same oxide differed by more than the gap between two export publications."
+      }
+    ]
+  },
+  {
+    "id": "worlds.roster",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "Does organizational turnover add information about the continuity of public services?",
+    "reason": "A lagged indicator helped predict whether all recorded identities stay the same. The production result was much weaker and reversed in fuels.",
+    "next_step": "Choose a national civilian service with independent delivery records. Preserve previous vintages of the conflict data. Record territory changes, reporting gaps and prior declines.",
+    "test": "Compare predictions with and without turnover, within a common risk set. Hold out later years and entire countries. Cluster by country and require a gain over two historical baselines before using the signal.",
+    "needs": [],
+    "related": [
+      "capacity.resources",
+      "worlds.ensemble"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/continuity/warnings.md",
+        "body": "A lagged indicator helped predict whether all recorded identities stay the same. The production result was much weaker and reversed in fuels."
+      }
+    ]
+  },
+  {
+    "id": "worlds.review",
+    "track": "worlds",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "Do apparent savings on implementation survive the entire review process?",
+    "reason": "In one developer panel the pooled advantage after reported revisions can disappear with about two extra minutes per allowed task if comparison costs stay fixed.",
+    "next_step": "Pair implementation times with review, queueing, computation, reopenings and defect reports. Include abandoned assignments. Define acceptable completion and the observation window before grading.",
+    "test": "Estimate accepted work at fixed quality and total staff time by assignment. Compare pooled, developer-weighted and site-held-out results with uncertainty for selective reporting and censoring.",
+    "needs": [],
+    "related": [
+      "capacity.factory",
+      "worlds.capital"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/continuity/software.md",
+        "body": "In one developer panel the pooled advantage after reported revisions can disappear with about two extra minutes per allowed task if comparison costs stay fixed."
+      }
+    ]
+  },
+  {
+    "id": "capacity.sessions",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 4,
+    "minutes": 60,
+    "question": "How much cheaper is a completed session on repeatable work at a common latency target?",
+    "reason": "The resident-session price advantage assumes full utilization and comparable service. Compilation can also remove the work counted as an inference saving.",
+    "next_step": "Freeze model, quality, prompt histories and arrival traces for an idle-heavy load and a saturated load. Specify old-context probes and a compute budget before running.",
+    "test": "Compare bill per accepted job with time-to-first-token and inter-token deadlines. Require paired bills for each intermediate configuration and include build costs, misses, updates, repairs and fallbacks. Report the repetition count at break-even.",
+    "needs": [],
+    "related": [
+      "capacity.rentals",
+      "worlds.review"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/continuity/serving.md",
+        "body": "The resident-session price advantage assumes full utilization and comparable service. Compilation can also remove the work counted as an inference saving."
+      }
+    ]
   }
 ]

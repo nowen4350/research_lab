@@ -1,0 +1,179 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:recovery-history",
+      "title": "DLA reported germanium production, cumulative deliveries and expectations",
+      "status": "observed",
+      "test": "Verify the cited program paragraphs and dates against receipts. Confirm whether the production observations are disjoint and delivered under the same definition."
+    },
+    {
+      "id": "evidence:use-vintages",
+      "title": "2022 consumption observations in six USGS releases and the later Army account",
+      "status": "observed",
+      "test": "Recheck labels and issue years. Keep unavailable estimates distinct from zero and from imports entering domestic commerce."
+    },
+    {
+      "id": "claim:germanium-vintage",
+      "title": "The early 30,000 kg consumption estimate is unavailable in later releases",
+      "status": "observed",
+      "test": "Seek a newer observation under the same definition and separate revisions from the yearbook import figure."
+    },
+    {
+      "id": "assumption:shared-consumption",
+      "title": "The same national use denominator and exact mass underlie each reported percentage",
+      "status": "contested",
+      "test": "Question the reference period, fiscal boundaries, mass rounding, scope and precision directly. The common denominator already fails at ordinary percentage rounding."
+    },
+    {
+      "id": "claim:share-conflict",
+      "title": "One common total needs an allowance of at least 2.1201 percentage points at the displayed precision",
+      "status": "conditional",
+      "test": "Recompute with each reported margin and its original denominator, including rounding of mass if applicable."
+    },
+    {
+      "id": "claim:delivery-tally",
+      "title": "Cumulative deliveries equal two reported quantities added together and leave subsequent production undetermined",
+      "status": "conditional",
+      "test": "Verify opening inventory, matched receipt and production dates and closing work in process."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:recovery-history",
+      "relation": "uses",
+      "targets": [
+        "https://www.dla.mil/Portals/104/Documents/Headquarters/History/2023AnnualHistory.pdf#page=151",
+        "https://www.dla.mil/Portals/104/Documents/Headquarters/History/FY%202024%20History.pdf?ver=pFgqPR-fwQy7dUvSFY783A%3D%3D#page=190",
+        "https://www.dla.mil/Portals/104/Documents/Headquarters/History/FY%202025%20History.pdf#page=150",
+        "research/continuity/germanium.py",
+        "research/continuity/recycling.json",
+        "field:research/continuity/recycling.json#/program/2023/produced",
+        "field:research/continuity/recycling.json#/program/2024/produced",
+        "field:research/continuity/recycling.json#/program/2025/delivered_to_date",
+        "field:research/continuity/recycling.json#/program/2023/pct",
+        "field:research/continuity/recycling.json#/program/2024/pct"
+      ],
+      "locator": "research/continuity/recycling.md#which-quantities-can-we-add",
+      "reason": "Manual transcriptions distinguish annual accounts, quantities delivered to date and subsequent expectations."
+    },
+    {
+      "source": "evidence:use-vintages",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/gearmy.html",
+        "research/continuity/files.json#/documents/ge2023.pdf",
+        "research/continuity/files.json#/documents/ge2024.pdf",
+        "research/continuity/files.json#/documents/ge2025.pdf",
+        "research/continuity/files.json#/documents/usge22.pdf",
+        "research/continuity/files.json#/documents/usge23.pdf",
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/continuity/germanium.py",
+        "research/continuity/recycling.json",
+        "field:research/continuity/recycling.json#/dated_consumption_kg/ge2023.pdf/2022"
+      ],
+      "locator": "research/continuity/recycling.md#which-year-is-the-denominator",
+      "reason": "Successive releases differ for the same calendar-year consumption estimate."
+    },
+    {
+      "source": "research/continuity/recycling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:germanium-vintage"
+      ],
+      "locator": "research/continuity/recycling.md#which-year-is-the-denominator",
+      "reason": "An older published estimate is a possible source of the Army percentage. Its use cannot be confirmed."
+    },
+    {
+      "source": "claim:germanium-vintage",
+      "relation": "uses",
+      "targets": [
+        "evidence:use-vintages"
+      ],
+      "locator": "research/continuity/recycling.md#which-year-is-the-denominator",
+      "reason": "Compare only like consumption series and distinguish publication year from data year."
+    },
+    {
+      "source": "research/continuity/recycling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:share-conflict"
+      ],
+      "locator": "research/continuity/recycling.md#how-much-rounding-could-explain",
+      "reason": "The exact bound is 2330 over 1099 percentage points. A shared denominator is a testable premise."
+    },
+    {
+      "source": "claim:share-conflict",
+      "relation": "assumes",
+      "targets": [
+        "assumption:shared-consumption"
+      ],
+      "locator": "research/continuity/recycling.md#how-much-rounding-could-explain",
+      "reason": "The single-total interpretation is tested and contrasted with changing totals."
+    },
+    {
+      "source": "claim:share-conflict",
+      "relation": "uses",
+      "targets": [
+        "evidence:recovery-history"
+      ],
+      "locator": "research/continuity/recycling.md#which-quantities-can-we-add",
+      "reason": "The two reported percentages and weights come from the two earlier histories."
+    },
+    {
+      "source": "claim:share-conflict",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.ReportedShares.inverse",
+        "lean:ResearchLab.ReportedShares.cross",
+        "lean:ResearchLab.ReportedShares.threshold",
+        "lean:ResearchLab.ReportedShares.witness",
+        "lean:ResearchLab.ReportedShares.least",
+        "lean:ResearchLab.ReportedShares.interval",
+        "lean:Studies.ShareAudit.tolerance",
+        "lean:Studies.ShareAudit.rounding",
+        "lean:Studies.ShareAudit.attainable",
+        "lean:Studies.ShareAudit.moving"
+      ],
+      "locator": "research/continuity/recycling.md#how-much-rounding-could-explain",
+      "reason": "Positive masses and reported percentages, a nonempty finite set and nonnegative absolute error give an attained common bound. Inverting each share separately needs a positive lower endpoint."
+    },
+    {
+      "source": "research/continuity/recycling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delivery-tally"
+      ],
+      "locator": "research/continuity/recycling.md#which-quantities-can-we-add",
+      "reason": "Adding all the reports could double-count the same material."
+    },
+    {
+      "source": "claim:delivery-tally",
+      "relation": "uses",
+      "targets": [
+        "evidence:recovery-history"
+      ],
+      "locator": "research/continuity/recycling.md#which-quantities-can-we-add",
+      "reason": "A scenario with no starting stock or other sinks illustrates the ambiguity of the cumulative amount."
+    },
+    {
+      "source": "claim:delivery-tally",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ShareAudit.balance"
+      ],
+      "locator": "research/continuity/recycling.md#how-much-rounding-could-explain",
+      "reason": "With no upper limit on ending inventory, nonnegative later output can remain undelivered."
+    },
+    {
+      "source": "research/continuity/recycling.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/minerals.md",
+        "research/continuity/antimony.md",
+        "research/continuity/stages.md"
+      ],
+      "locator": "research/continuity/recycling.md#which-quantities-can-we-add",
+      "reason": "Program deliveries and nominal import reliance use different definitions."
+    }
+  ]
+}

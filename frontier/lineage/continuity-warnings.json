@@ -1,0 +1,274 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:coded-organizations",
+      "title": "Actor and conflict identities, countries and locations under UCDP version 26.1",
+      "status": "observed",
+      "test": "Check historical government names, missing secondary roles, coalition components and conflict thresholds against the codebooks. Audit every population separately."
+    },
+    {
+      "id": "evidence:annual-mines",
+      "title": "BGS national quantities and their recorded missing years",
+      "status": "observed",
+      "test": "Recount the periods, commodity definitions, revisions and unit exclusions and verify coverage under a second release."
+    },
+    {
+      "id": "assumption:fixed-brier",
+      "title": "The same cases and two probability tables remain fixed when missing outcomes are varied",
+      "status": "scenario",
+      "test": "Recompute eligibility or the fitted model after filling an absent history. Those changes require a new analysis."
+    },
+    {
+      "id": "model:binary-history",
+      "title": "Compare two frozen probability tables using paired squared probability loss",
+      "status": "scenario",
+      "test": "Use rational arithmetic, recompute both gains on the same cells and enumerate missing-label completions."
+    },
+    {
+      "id": "claim:roster-retention",
+      "title": "In the held-out years, prior stability improves forecasts of exact opposition-set persistence beyond the number of groups",
+      "status": "observed",
+      "test": "Check changes in coding, disappearance, new IDs and the conditional-on-continuation comparison. Repeat prospectively by place."
+    },
+    {
+      "id": "claim:resource-warning",
+      "title": "Prior internal conflict barely helps in metals and the directional improvement fails to transfer to fuels",
+      "status": "observed",
+      "test": "Verify later vintages, leave whole locations out and compare earlier and placebo dates. Include prices and other lagged predictors."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:coded-organizations",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/actor.zip",
+        "research/continuity/files.json#/documents/dyadic.zip",
+        "research/continuity/files.json#/documents/nonstate.zip",
+        "research/continuity/files.json#/documents/onesided.zip",
+        "research/continuity/files.json#/documents/prio-acd.zip",
+        "research/continuity/files.json#/documents/unmembers.js",
+        "research/continuity/files.json#/documents/actor.pdf",
+        "research/continuity/files.json#/documents/dyadic.pdf",
+        "research/continuity/files.json#/documents/gw.rda",
+        "research/continuity/files.json#/documents/gwmicro.html",
+        "research/continuity/files.json#/documents/m49.html",
+        "research/continuity/files.json#/documents/nonstate.pdf",
+        "research/continuity/files.json#/documents/onesided.pdf",
+        "research/continuity/files.json#/documents/panel.csv",
+        "research/continuity/files.json#/documents/prio-acd.pdf",
+        "research/continuity/files.json#/documents/ucdp.html",
+        "research/continuity/files.json#/documents/unfaq.html",
+        "research/continuity/files.json#/documents/unroll.csv",
+        "research/continuity/annual_mines.py",
+        "research/continuity/world.py",
+        "research/continuity/declines.json"
+      ],
+      "locator": "research/continuity/warnings.md#coverage-before-inference",
+      "reason": "Map the organization universe separately from current UN membership. One side and its location have different identities."
+    },
+    {
+      "source": "evidence:annual-mines",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/books1989.csv",
+        "research/continuity/files.json#/documents/books1990.csv",
+        "research/continuity/files.json#/documents/books1991.csv",
+        "research/continuity/files.json#/documents/books1992.csv",
+        "research/continuity/files.json#/documents/books1993.csv",
+        "research/continuity/files.json#/documents/books1994.csv",
+        "research/continuity/files.json#/documents/books1995.csv",
+        "research/continuity/files.json#/documents/books1996.csv",
+        "research/continuity/files.json#/documents/books1997.csv",
+        "research/continuity/files.json#/documents/books2003.csv",
+        "research/continuity/files.json#/documents/books2004.csv",
+        "research/continuity/files.json#/documents/books2005.csv",
+        "research/continuity/files.json#/documents/books2006.csv",
+        "research/continuity/files.json#/documents/books2007.csv",
+        "research/continuity/files.json#/documents/books2008.csv",
+        "research/continuity/files.json#/documents/books2009.csv",
+        "research/continuity/files.json#/documents/books2010.csv",
+        "research/continuity/files.json#/documents/books2011.csv",
+        "research/continuity/files.json#/documents/books2012.csv",
+        "research/continuity/files.json#/documents/books2013.csv",
+        "research/continuity/files.json#/documents/books2014.csv",
+        "research/continuity/files.json#/documents/books2015.csv",
+        "research/continuity/files.json#/documents/books2016.csv",
+        "research/continuity/files.json#/documents/books2017.csv",
+        "research/continuity/files.json#/documents/books2018.csv",
+        "research/continuity/files.json#/documents/books2019.csv",
+        "research/continuity/files.json#/documents/books2020.csv",
+        "research/continuity/files.json#/documents/books2021.csv",
+        "research/continuity/files.json#/documents/books2022.csv",
+        "research/continuity/files.json#/documents/books2023.csv",
+        "research/continuity/files.json#/documents/books2024.csv",
+        "research/continuity/files.json#/documents/count1989.json",
+        "research/continuity/files.json#/documents/count1990.json",
+        "research/continuity/files.json#/documents/count1991.json",
+        "research/continuity/files.json#/documents/count1992.json",
+        "research/continuity/files.json#/documents/count1993.json",
+        "research/continuity/files.json#/documents/count1994.json",
+        "research/continuity/files.json#/documents/count1995.json",
+        "research/continuity/files.json#/documents/count1996.json",
+        "research/continuity/files.json#/documents/count1997.json",
+        "research/continuity/files.json#/documents/count1998.json",
+        "research/continuity/files.json#/documents/count1999.json",
+        "research/continuity/files.json#/documents/count2000.json",
+        "research/continuity/files.json#/documents/count2001.json",
+        "research/continuity/files.json#/documents/count2002.json",
+        "research/continuity/files.json#/documents/count2003.json",
+        "research/continuity/files.json#/documents/count2004.json",
+        "research/continuity/files.json#/documents/count2005.json",
+        "research/continuity/files.json#/documents/count2006.json",
+        "research/continuity/files.json#/documents/count2007.json",
+        "research/continuity/files.json#/documents/count2008.json",
+        "research/continuity/files.json#/documents/count2009.json",
+        "research/continuity/files.json#/documents/count2010.json",
+        "research/continuity/files.json#/documents/count2011.json",
+        "research/continuity/files.json#/documents/count2012.json",
+        "research/continuity/files.json#/documents/count2013.json",
+        "research/continuity/files.json#/documents/count2014.json",
+        "research/continuity/files.json#/documents/count2015.json",
+        "research/continuity/files.json#/documents/count2016.json",
+        "research/continuity/files.json#/documents/count2017.json",
+        "research/continuity/files.json#/documents/count2018.json",
+        "research/continuity/files.json#/documents/count2019.json",
+        "research/continuity/files.json#/documents/count2020.json",
+        "research/continuity/files.json#/documents/count2021.json",
+        "research/continuity/files.json#/documents/count2022.json",
+        "research/continuity/files.json#/documents/count2023.json",
+        "research/continuity/files.json#/documents/count2024.json",
+        "research/continuity/files.json#/documents/count2025.json",
+        "research/continuity/files.json#/documents/whole1998.csv",
+        "research/continuity/files.json#/documents/whole1999.csv",
+        "research/continuity/files.json#/documents/whole2000.csv",
+        "research/continuity/files.json#/documents/whole2001.csv",
+        "research/continuity/files.json#/documents/whole2002.csv",
+        "research/continuity/files.json#/documents/bgs.html",
+        "research/continuity/annual_mines.py"
+      ],
+      "locator": "research/continuity/warnings.md#can-prior-conflict-predict-lost-production",
+      "reason": "Frozen output quantities define which national series enter each comparison. No unreported outcome is assigned zero."
+    },
+    {
+      "source": "model:binary-history",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fixed-brier"
+      ],
+      "locator": "research/continuity/warnings.md#what-lean-checks",
+      "reason": "Each observation supplies one binary outcome and equal weight within its test panel."
+    },
+    {
+      "source": "model:binary-history",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.WarningTest.always_better",
+        "lean:ResearchLab.WarningTest.always_worse",
+        "lean:ResearchLab.WarningTest.bounds",
+        "lean:ResearchLab.WarningTest.limits",
+        "lean:ResearchLab.WarningTest.optimum",
+        "lean:ResearchLab.WarningTest.sharp",
+        "lean:ResearchLab.WarningTest.slope",
+        "lean:ResearchLab.WarningTest.switch"
+      ],
+      "locator": "research/continuity/warnings.md#what-lean-checks",
+      "reason": "The aggregate gain is affine in each missing positive count. Both extreme completions are feasible on a fixed panel."
+    },
+    {
+      "source": "research/continuity/warnings.md",
+      "relation": "reports",
+      "targets": [
+        "claim:roster-retention"
+      ],
+      "locator": "research/continuity/warnings.md#will-the-same-organizations-reappear",
+      "reason": "Exact persistence, one common member and all original members are different tests."
+    },
+    {
+      "source": "claim:roster-retention",
+      "relation": "uses",
+      "targets": [
+        "evidence:coded-organizations",
+        "model:binary-history",
+        "research/continuity/roster-lock.json",
+        "research/continuity/roster-protocol.md",
+        "research/continuity/actor_roster.py",
+        "research/continuity/declines.py",
+        "research/continuity/sectors.py",
+        "research/continuity/roster.json"
+      ],
+      "locator": "research/continuity/warnings.md#will-the-same-organizations-reappear",
+      "reason": "Fix IDs and their locations under one release and score the same 374 transitions with both historical tables."
+    },
+    {
+      "source": "claim:roster-retention",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Agreement.interval"
+      ],
+      "locator": "research/continuity/warnings.md#what-lean-checks",
+      "reason": "The four training and four held-out cells supply exact inputs for the relative Brier reduction."
+    },
+    {
+      "source": "research/continuity/warnings.md",
+      "relation": "reports",
+      "targets": [
+        "claim:resource-warning"
+      ],
+      "locator": "research/continuity/warnings.md#can-prior-conflict-predict-lost-production",
+      "reason": "The second forecast uses production declines as its outcome and a separate risk set."
+    },
+    {
+      "source": "claim:resource-warning",
+      "relation": "uses",
+      "targets": [
+        "evidence:coded-organizations",
+        "evidence:annual-mines",
+        "model:binary-history",
+        "research/continuity/declines-lock.json",
+        "research/continuity/declines-protocol.md",
+        "research/continuity/sectors-lock.json",
+        "research/continuity/sectors-protocol.md",
+        "research/continuity/declines.py",
+        "research/continuity/sectors.py",
+        "research/continuity/declines.json",
+        "research/continuity/sectors.json",
+        "field:research/continuity/declines.json#/primary/baseline",
+        "field:research/continuity/declines.json#/primary/augmented"
+      ],
+      "locator": "research/continuity/warnings.md#how-much-could-be-spurious",
+      "reason": "Match previous recorded conflict and two positive prior production quantities. Sensitivities and clustered resampling describe fragility within this release."
+    },
+    {
+      "source": "claim:resource-warning",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ResourceWarnings.missing_fuels",
+        "lean:Studies.ResourceWarnings.missing_metals",
+        "lean:Studies.ResourceWarnings.missing_ores",
+        "lean:Studies.ResourceWarnings.observed"
+      ],
+      "locator": "research/continuity/warnings.md#what-lean-checks",
+      "reason": "Exact signs and all admissible label completions are verified for the fixed training and test cell counts, not for future populations."
+    },
+    {
+      "source": "q:worlds.roster",
+      "relation": "uses",
+      "targets": [
+        "claim:roster-retention",
+        "claim:resource-warning"
+      ],
+      "locator": "research/continuity/warnings.md#how-much-could-be-spurious",
+      "reason": "The next comparison asks whether identity changes help predict a separate physical service."
+    },
+    {
+      "source": "research/continuity/warnings.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.resources"
+      ],
+      "locator": "research/continuity/warnings.md#can-prior-conflict-predict-lost-production",
+      "reason": "The open mineral-demand question runs in the opposite direction and needs a distinct regional study."
+    }
+  ]
+}

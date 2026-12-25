@@ -1,0 +1,101 @@
+{
+  "nodes": [],
+  "links": [
+    {
+      "source": "research/continuity/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/procurement.md",
+        "research/continuity/vehicles.md",
+        "research/continuity/programs.md",
+        "research/continuity/antimony.md",
+        "research/continuity/minerals.md",
+        "research/continuity/capacity.md",
+        "research/continuity/weights.md",
+        "research/continuity/recycling.md",
+        "research/continuity/hosts.md",
+        "research/continuity/backups.md",
+        "research/continuity/conflict.md",
+        "research/continuity/warnings.md",
+        "research/continuity/software.md",
+        "research/continuity/science.md",
+        "research/continuity/serving.md"
+      ],
+      "locator": "research/continuity/README.md#findings",
+      "reason": "These companion notes carry separate dependence on physical measurements, disclosures, assumptions and model conclusions."
+    },
+    {
+      "source": "research/continuity/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/continuity_replay.py",
+        "research/continuity/files.json",
+        "research/continuity/test_continuity_buying.py",
+        "research/continuity/test_continuity_models.py",
+        "research/continuity/test_continuity_records.py",
+        "proofs/CheckContinuity.lean"
+      ],
+      "locator": "research/continuity/README.md#replay",
+      "reason": "Public replay checks decisions and tables. Full reproduction requires every listed object while Lean binds selected inputs in the published records."
+    },
+    {
+      "source": "research/continuity/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/offers-lock.json",
+        "research/continuity/offers-protocol.md",
+        "research/continuity/pairs-lock.json",
+        "research/continuity/pairs-protocol.md",
+        "research/continuity/transfer-lock.json",
+        "research/continuity/transfer-protocol.md",
+        "research/continuity/firms-lock.json",
+        "research/continuity/firms-protocol.md",
+        "research/continuity/renewal-lock.json",
+        "research/continuity/renewal-protocol.md",
+        "research/continuity/channel-lock.json",
+        "research/continuity/channel-protocol.md",
+        "research/continuity/sources-lock.json",
+        "research/continuity/sources-protocol.md",
+        "research/continuity/mirror-lock.json",
+        "research/continuity/mirror-protocol.md",
+        "research/continuity/corroboration-lock.json",
+        "research/continuity/corroboration-protocol.md",
+        "research/continuity/euro-lock.json",
+        "research/continuity/euro-protocol.md",
+        "research/continuity/reserve-lock.json",
+        "research/continuity/reserve-protocol.md",
+        "research/continuity/rounding-lock.json",
+        "research/continuity/rounding-protocol.md",
+        "research/continuity/declines-lock.json",
+        "research/continuity/declines-protocol.md",
+        "research/continuity/sectors-lock.json",
+        "research/continuity/sectors-protocol.md",
+        "research/continuity/roster-lock.json",
+        "research/continuity/roster-protocol.md",
+        "research/continuity/coding-lock.json",
+        "research/continuity/coding-protocol.md"
+      ],
+      "locator": "research/continuity/README.md#sixteen-registered-comparisons",
+      "reason": "Each stated prediction and design is digest-checked against its frozen comparison before reporting the outcome."
+    },
+    {
+      "source": "research/continuity/README.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/search.json"
+      ],
+      "locator": "research/continuity/README.md#evidence-trail",
+      "reason": "The search log documents coverage of the local catalogs. The presence of a result does not establish a premise."
+    },
+    {
+      "source": "research/continuity/README.md",
+      "relation": "context",
+      "targets": [
+        "research/constraint-tests/ownership.md",
+        "research/leverage/access.md"
+      ],
+      "locator": "research/continuity/README.md#which-assumptions-matter",
+      "reason": "National income and outside options would require additional models beyond a measured stage output."
+    }
+  ]
+}

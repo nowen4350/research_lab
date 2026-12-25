@@ -1,0 +1,148 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:official-coverage",
+      "title": "Interior final list, modeled processes, DOE categories, DLA scopes and GAO shortfall reporting",
+      "status": "observed",
+      "test": "Confirm final versus proposed status, effective fiscal year, product wording, specific defense grades and which shortfall tables have been published."
+    },
+    {
+      "id": "evidence:reliance-series",
+      "title": "Selected supply, net import and substitution series for sixty listed minerals plus two comparison metals",
+      "status": "observed",
+      "test": "Recheck the process definitions, group rates, censored values and time windows. Rebuild the crosswalk on a revised set of chapters."
+    },
+    {
+      "id": "claim:material-coverage",
+      "title": "Thirteen individual listings have a fully import reliant series and the additional heavy rare earth rate is shared",
+      "status": "observed",
+      "test": "Reconcile separated materials, feed, intermediate and metal grades before connecting any procurement need to country-level figures."
+    },
+    {
+      "id": "claim:pilot-to-scale",
+      "title": "Public separation milestones describe validation and proposed feed purchases at distinct stages",
+      "status": "observed",
+      "test": "Require repeated independently confirmed deliveries and total usable quantities for each required grade before assuming scale."
+    },
+    {
+      "id": "claim:different-streams",
+      "title": "Precious metals and energy commodities expose differences between domestic production and usable supply",
+      "status": "observed",
+      "test": "Check recovery, recycling, inventories and transformations in the units of the specific product rather than a broad series."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:official-coverage",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/fr.pdf",
+        "research/continuity/files.json#/documents/method.pdf",
+        "research/continuity/files.json#/documents/doe26.pdf",
+        "research/continuity/files.json#/documents/ampchanges.pdf",
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/continuity/series.json",
+        "research/continuity/materials.json",
+        "research/continuity/mineral_review.py",
+        "https://www.dla.mil/Portals/104/Documents/Strategic%20Materials/Announcements/3256%20FY24%20AMP_ACQ.pdf?ver=OIWiKRKy4OcCHuS0W3kpGw%3D%3D",
+        "https://www.gao.gov/products/gao-24-106959"
+      ],
+      "locator": "research/continuity/minerals.md#different-official-lists",
+      "reason": "The DLA fiscal 2025 labels were manually transcribed. Other lists, the proposed plan and the GAO findings have different coverage."
+    },
+    {
+      "source": "evidence:reliance-series",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/continuity/files.json#/documents/minerals.zip",
+        "data/collections/minerals-v1.json",
+        "research/continuity/mineral_review.py",
+        "research/continuity/series.json",
+        "research/continuity/stages.json",
+        "research/continuity/materials.json"
+      ],
+      "locator": "research/continuity/minerals.md#different-official-lists",
+      "reason": "Use the physical product definitions in the statistics and chapter notes. A shared estimate does not identify each constituent."
+    },
+    {
+      "source": "research/continuity/minerals.md",
+      "relation": "reports",
+      "targets": [
+        "claim:material-coverage"
+      ],
+      "locator": "research/continuity/minerals.md#difficult-to-replace",
+      "reason": "The selected definitions are disclosed for the entire population. The defense plans name products under a different definition."
+    },
+    {
+      "source": "claim:material-coverage",
+      "relation": "uses",
+      "targets": [
+        "evidence:official-coverage",
+        "evidence:reliance-series",
+        "research/continuity/files.json#/documents/isom.html",
+        "research/continuity/ledger.md",
+        "research/continuity/stages.md"
+      ],
+      "locator": "research/continuity/minerals.md#different-official-lists",
+      "reason": "Classification overlap alone cannot establish a common process or a shortage."
+    },
+    {
+      "source": "research/continuity/minerals.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pilot-to-scale"
+      ],
+      "locator": "research/continuity/minerals.md#rare-earths",
+      "reason": "Separate pilot lots, customer validation, contracts and prospective input flows."
+    },
+    {
+      "source": "claim:pilot-to-scale",
+      "relation": "uses",
+      "targets": [
+        "evidence:reliance-series",
+        "research/continuity/files.json#/documents/ef.html",
+        "research/continuity/files.json#/documents/efq.html",
+        "research/continuity/files.json#/documents/milestones.html",
+        "research/continuity/files.json#/documents/ef1221.html"
+      ],
+      "locator": "research/continuity/minerals.md#rare-earths",
+      "reason": "Company disclosures supplement the separate USGS rare-earth series."
+    },
+    {
+      "source": "research/continuity/minerals.md",
+      "relation": "reports",
+      "targets": [
+        "claim:different-streams"
+      ],
+      "locator": "research/continuity/minerals.md#precious-metals",
+      "reason": "Levels, physical stages and confidential series matter for precious metals and energy supply."
+    },
+    {
+      "source": "claim:different-streams",
+      "relation": "uses",
+      "targets": [
+        "evidence:reliance-series",
+        "research/continuity/files.json#/documents/marketing.html",
+        "research/continuity/files.json#/documents/coal.html",
+        "research/continuity/files.json#/documents/coal4.pdf",
+        "research/continuity/files.json#/documents/coke.html"
+      ],
+      "locator": "research/continuity/minerals.md#energy",
+      "reason": "EIA separates uranium processing, fuel delivery, coal categories and coke. USGS supplies the separate metals measures."
+    },
+    {
+      "source": "research/continuity/minerals.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/capacity.md",
+        "research/continuity/antimony.md",
+        "research/continuity/weights.md",
+        "research/continuity/recycling.md",
+        "research/continuity/hosts.md"
+      ],
+      "locator": "research/continuity/minerals.md#difficult-to-replace",
+      "reason": "Additional tests of capacity, physical weights and industrial routes are distinct from the review of official lists."
+    }
+  ]
+}

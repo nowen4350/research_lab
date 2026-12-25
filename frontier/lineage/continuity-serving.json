@@ -1,0 +1,183 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:resident-prices",
+      "title": "SafeBots prices, configured contexts and workload bills",
+      "status": "observed",
+      "test": "Verify the equipment, numerical precision, model, concurrency, transaction count and what is excluded from each invoice."
+    },
+    {
+      "id": "assumption:active-load",
+      "title": "Resident sessions can be served simultaneously at the same quality and delay",
+      "status": "hypothesis",
+      "test": "Replay a saturating trace on both devices. Count only accepted jobs meeting both latency targets. Measure total rate and cache misses."
+    },
+    {
+      "id": "assumption:linked-bills",
+      "title": "Three cost reductions apply to successive bills for identical accepted work",
+      "status": "hypothesis",
+      "test": "Record four nested bills including initial authoring, validation and updates. Require the intermediate cost in each adjacent pair to match."
+    },
+    {
+      "id": "model:host-budget",
+      "title": "Budget on simultaneous contexts and served tokens",
+      "status": "scenario",
+      "test": "Check heterogeneous request sizes, bursts, old-context probes and measured total throughput. Reject the equal rate model when batching changes that throughput."
+    },
+    {
+      "id": "claim:resident-hour",
+      "title": "The advertised 80-fold resident cost ratio needs 4,000 equally served CPU sessions to extend to active work at the given GPU load",
+      "status": "conditional",
+      "test": "Measure accepted concurrency and full costs with 200 comparable GPU clients. Break-even is a different threshold."
+    },
+    {
+      "id": "claim:repeat-bill",
+      "title": "At the fixed build cost, the composed headline cannot follow from the quoted baseline bill",
+      "status": "conditional",
+      "test": "Reproduce the cost of a thousand equal accepted repetitions, including the change in the build bill."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:resident-prices",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/speedup.html",
+        "research/continuity/files.json#/documents/s-grokking.html",
+        "research/continuity/files.json#/documents/s-grokonomics.html",
+        "research/continuity/files.json#/documents/s-costs.html",
+        "research/continuity/files.json#/documents/s-results.html",
+        "research/continuity/science.py",
+        "research/continuity/science.json",
+        "field:research/continuity/science.json#/hosting/slots/3",
+        "field:research/continuity/science.json#/hosting/hourly_cents/0",
+        "field:research/continuity/science.json#/hosting/bill_microdollars/0"
+      ],
+      "locator": "research/continuity/serving.md#resident-versus-active",
+      "reason": "The table supplies price and memory assumptions. Supporting pages describe the warm case and the count of repeat executions."
+    },
+    {
+      "source": "model:host-budget",
+      "relation": "uses",
+      "targets": [
+        "evidence:resident-prices"
+      ],
+      "locator": "research/continuity/serving.md#resident-versus-active",
+      "reason": "Take the stated figures as scenario inputs only."
+    },
+    {
+      "source": "research/continuity/serving.md",
+      "relation": "reports",
+      "targets": [
+        "claim:resident-hour"
+      ],
+      "locator": "research/continuity/serving.md#resident-versus-active",
+      "reason": "The memory limit and aggregate throughput limit must both hold."
+    },
+    {
+      "source": "claim:resident-hour",
+      "relation": "assumes",
+      "targets": [
+        "assumption:active-load"
+      ],
+      "locator": "research/continuity/serving.md#resident-versus-active",
+      "reason": "Pricing the same service requires equal active service throughout each paid hour."
+    },
+    {
+      "source": "claim:resident-hour",
+      "relation": "uses",
+      "targets": [
+        "model:host-budget"
+      ],
+      "locator": "research/continuity/serving.md#resident-versus-active",
+      "reason": "The price ratio and assumed active count set the required competing capacity."
+    },
+    {
+      "source": "claim:resident-hour",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Serving.frontier",
+        "lean:ResearchLab.Serving.full",
+        "lean:ResearchLab.Serving.tipping",
+        "lean:Studies.ResidentSessions.load",
+        "lean:Studies.ResidentSessions.residency"
+      ],
+      "locator": "research/continuity/serving.md#formal-claims-and-next-test",
+      "reason": "Positive per-session token rate, fixed prices per hour and homogeneous clients give an exact whole-session ceiling and rate test."
+    },
+    {
+      "source": "research/continuity/serving.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repeat-bill"
+      ],
+      "locator": "research/continuity/serving.md#what-the-savings-measure",
+      "reason": "Multiplication needs matching denominators and cannot remove the positive build charge."
+    },
+    {
+      "source": "claim:repeat-bill",
+      "relation": "uses",
+      "targets": [
+        "evidence:resident-prices"
+      ],
+      "locator": "research/continuity/serving.md#what-the-savings-measure",
+      "reason": "Both the claimed factors and the unchanged build floor come from the same publisher."
+    },
+    {
+      "source": "claim:repeat-bill",
+      "relation": "assumes",
+      "targets": [
+        "assumption:linked-bills"
+      ],
+      "locator": "research/continuity/serving.md#what-the-savings-measure",
+      "reason": "The proposed interpretation would require a chain on the same workload. Its necessity is tested here."
+    },
+    {
+      "source": "claim:repeat-bill",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Serving.cancel",
+        "lean:ResearchLab.Serving.cannot",
+        "lean:ResearchLab.Serving.cheaper",
+        "lean:ResearchLab.Serving.compound",
+        "lean:ResearchLab.Serving.floor",
+        "lean:Studies.ResidentSessions.fixed_build",
+        "lean:Studies.ResidentSessions.residual"
+      ],
+      "locator": "research/continuity/serving.md#formal-claims-and-next-test",
+      "reason": "These inequalities assume positive intermediate costs, nonnegative recurring cost in common units and a fixed repeat count."
+    },
+    {
+      "source": "research/continuity/serving.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/files.json#/documents/vllm.pdf",
+        "research/continuity/files.json#/documents/vdocs.html",
+        "research/continuity/files.json#/documents/sage.pdf",
+        "research/continuity/files.json#/documents/sink.pdf",
+        "research/continuity/files.json#/documents/flash.pdf"
+      ],
+      "locator": "research/continuity/serving.md#memory-retention-and-storage",
+      "reason": "Examples of context allocation, truncation, prefix reuse and weight storage motivate separate benchmarks. They supply no comparative latency measurements for this hardware pair."
+    },
+    {
+      "source": "research/continuity/serving.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/software.md"
+      ],
+      "locator": "research/continuity/serving.md#formal-claims-and-next-test",
+      "reason": "The same cost accounting can be used for review minutes with different evidence."
+    },
+    {
+      "source": "q:capacity.sessions",
+      "relation": "uses",
+      "targets": [
+        "claim:resident-hour",
+        "claim:repeat-bill"
+      ],
+      "locator": "research/continuity/serving.md#formal-claims-and-next-test",
+      "reason": "The new test requires paired bills and comparable active service."
+    }
+  ]
+}

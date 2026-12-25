@@ -1,0 +1,179 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:award-links",
+      "title": "Single and multiple award designations, dated vehicles and offers",
+      "status": "observed",
+      "test": "Check vehicle identifiers, agency, effective date, parent descriptions, nonpositive counts and clashes under the narrower grouping."
+    },
+    {
+      "id": "claim:missing-offers",
+      "title": "Orders against single-award vehicles account for nearly all records with unusable offer counts",
+      "status": "observed",
+      "test": "Check later changes to reporting requirements and rescore both fiscal periods with actual solicitation identifiers."
+    },
+    {
+      "id": "evidence:renewal-links",
+      "title": "New arrangements and linked parent competitions in two cohorts",
+      "status": "observed",
+      "test": "Reconcile the number of order records and the number of distinct parents, including unresolved links."
+    },
+    {
+      "id": "claim:parent-weight",
+      "title": "In the later linked subset the one-offer majority changes with order weighting",
+      "status": "observed",
+      "test": "Check all presently unresolved IDs and inspect an independent solicitation sample. Test multiple award vehicles separately."
+    },
+    {
+      "id": "assumption:one-parent-ballot",
+      "title": "Every unresolved parent has one common binary offer label on all its orders",
+      "status": "scenario",
+      "test": "Disprove with a parent mapped to several independent competitions or with ambiguous grouping. Allow that the field may never apply."
+    },
+    {
+      "id": "claim:bundled-threshold",
+      "title": "Seventeen unresolved parents could switch the order majority under the common-label rule",
+      "status": "conditional",
+      "test": "Resolve the full weighted subpopulation and recompute the partial sums. Reject the rule for unresolvable or mixed arrangements."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:award-links",
+      "relation": "uses",
+      "targets": [
+        "evidence:buying-actions",
+        "research/continuity/files.json#/documents/singleidv.html",
+        "research/continuity/files.json#/documents/dohelp.html",
+        "research/continuity/contracts.py",
+        "research/continuity/channel.json",
+        "research/continuity/channel-earlier.json",
+        "research/continuity/pairs-protocol.md",
+        "research/continuity/channel-lock.json",
+        "research/continuity/channel-protocol.md"
+      ],
+      "locator": "research/continuity/vehicles.md#what-was-missing",
+      "reason": "Use order-level reporting coverage and the vehicle type together. Match only a unique earlier arrangement where required."
+    },
+    {
+      "source": "research/continuity/vehicles.md",
+      "relation": "reports",
+      "targets": [
+        "claim:missing-offers"
+      ],
+      "locator": "research/continuity/vehicles.md#what-was-missing",
+      "reason": "The missingness pattern does not establish the number of offers received on the original competition."
+    },
+    {
+      "source": "claim:missing-offers",
+      "relation": "uses",
+      "targets": [
+        "evidence:award-links",
+        "claim:repeat-winners"
+      ],
+      "locator": "research/continuity/vehicles.md#what-the-earlier-winner-count-predicts",
+      "reason": "Compare previously concentrated classes to other codes using the same volume bands."
+    },
+    {
+      "source": "evidence:renewal-links",
+      "relation": "uses",
+      "targets": [
+        "evidence:award-links",
+        "research/continuity/renewal-lock.json",
+        "research/continuity/renewal-protocol.md",
+        "research/continuity/renewal.json",
+        "research/continuity/renewal-earlier.json",
+        "field:research/continuity/renewal.json#/weights/unresolved",
+        "field:research/continuity/renewal.json#/weights/need_orders",
+        "field:research/continuity/renewal.json#/weights/possible_by_weight"
+      ],
+      "locator": "research/continuity/vehicles.md#how-much-survives-removing-old-agreements",
+      "reason": "Removing old arrangements changes support. Reweighting parent offers by orders changes the estimand."
+    },
+    {
+      "source": "research/continuity/vehicles.md",
+      "relation": "reports",
+      "targets": [
+        "claim:parent-weight"
+      ],
+      "locator": "research/continuity/vehicles.md#a-reversal-when-orders-repeat",
+      "reason": "The same parent can govern many orders. Counting its competition repeatedly changes the observed share."
+    },
+    {
+      "source": "claim:parent-weight",
+      "relation": "uses",
+      "targets": [
+        "evidence:renewal-links"
+      ],
+      "locator": "research/continuity/vehicles.md#a-reversal-when-orders-repeat",
+      "reason": "The two counts differ by the observed multiplicities at fixed linked parents."
+    },
+    {
+      "source": "research/continuity/vehicles.md",
+      "relation": "reports",
+      "targets": [
+        "claim:bundled-threshold"
+      ],
+      "locator": "research/continuity/vehicles.md#how-many-missing-parents-could-change-the-answer",
+      "reason": "Lower and upper sums at a given number of missing labels bound all completions."
+    },
+    {
+      "source": "claim:bundled-threshold",
+      "relation": "uses",
+      "targets": [
+        "evidence:renewal-links"
+      ],
+      "locator": "research/continuity/vehicles.md#how-many-missing-parents-could-change-the-answer",
+      "reason": "Order weights, unresolved counts and both denominators are read from the same vintage."
+    },
+    {
+      "source": "claim:bundled-threshold",
+      "relation": "assumes",
+      "targets": [
+        "assumption:one-parent-ballot"
+      ],
+      "locator": "research/continuity/vehicles.md#how-many-missing-parents-could-change-the-answer",
+      "reason": "Attainability takes each parent label as free to vary once across its own orders."
+    },
+    {
+      "source": "claim:bundled-threshold",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.BundledCounts.exchange",
+        "lean:ResearchLab.BundledCounts.forced",
+        "lean:ResearchLab.BundledCounts.majority",
+        "lean:ResearchLab.BundledCounts.possible",
+        "lean:Studies.Vehicles.both",
+        "lean:Studies.Vehicles.directions",
+        "lean:Studies.Vehicles.enough",
+        "lean:Studies.Vehicles.few",
+        "lean:Studies.Vehicles.recent_targets",
+        "lean:Studies.Vehicles.witnesses"
+      ],
+      "locator": "research/continuity/vehicles.md#how-many-missing-parents-could-change-the-answer",
+      "reason": "Positive integer multiplicities, exhaustive accounting and independent choice of parent labels give sharp possible and forced cutoffs."
+    },
+    {
+      "source": "research/continuity/vehicles.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/procurement.md",
+        "research/continuity/antimony.md",
+        "research/continuity/backups.md"
+      ],
+      "locator": "research/continuity/vehicles.md#what-was-missing",
+      "reason": "The case suggested the reporting test. Qualified alternatives require separate verification."
+    },
+    {
+      "source": "q:capacity.competition",
+      "relation": "uses",
+      "targets": [
+        "claim:missing-offers",
+        "claim:parent-weight",
+        "claim:bundled-threshold"
+      ],
+      "locator": "research/continuity/vehicles.md#how-much-survives-removing-old-agreements",
+      "reason": "The next test should follow genuinely new solicitations and capture missing decisions."
+    }
+  ]
+}

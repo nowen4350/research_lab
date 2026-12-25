@@ -29,7 +29,7 @@ Across all 34 regional units in the mirror, all ten pairs from 2021–25 were pr
 
 ## Aluminum accounting
 
-The [USGS definition, aluminum footnote 2](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=44) includes primary production in apparent consumption. [Undoing the identity](metal.py) subtracts recovery from old scrap and net imports of crude and semi-fabricated products, then adds the change in reported industry and US LME warehouse stocks. We need 2021 for starting stocks.
+The [USGS definition, aluminum footnote 2](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=45) includes primary production in apparent consumption. [Undoing the identity](metal.py) subtracts recovery from old scrap and net imports of crude and semi-fabricated products, then adds the change in reported industry and US LME warehouse stocks. We need 2021 for starting stocks.
 
 | Year | Published primary | Ignoring stocks | Including stocks |
 |---|---:|---:|---:|

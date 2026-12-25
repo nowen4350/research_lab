@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (55)
+## Ready to investigate (61)
 
 <a id="search-review"></a>
 
@@ -99,6 +99,18 @@ Baseline production alone permits every gain from zero to the unit-equivalent sa
 
 `worlds.slack` · collect · about 50 min for the next step · Needs [worlds.breadth](#worlds-breadth) · [research/productive-capacity/capital.md](../research/productive-capacity/capital.md)
 
+<a id="capacity-acceptance"></a>
+
+### Which stockpile orders have documentation of acceptance by their original deadlines?
+
+A published balance can include units due in later years. A contract ceiling also leaves the requested quantities unknown.
+
+Freeze four issued orders and the September report vintage. Seek the delivery schedule effective before each reported acceptance and separate amendments.
+
+**Test**  At each reported cutoff compute bounds on late units using the original and revised schedules separately. Require dated quantities due, cumulative acceptances and evidence of any rebasing. Keep missing due dates open.
+
+`capacity.acceptance` · check · about 60 min for the next step · [research/continuity/antimony.md](../research/continuity/antimony.md)
+
 <a id="capacity-backup"></a>
 
 ### Do two production lines count the same backup supply twice?
@@ -123,6 +135,18 @@ Two wafer reports share a prime. The October–March FY2025 and FY2026 search fo
 
 `capacity.chips` · check · about 60 min for the next step · Needs [capacity.address](#capacity-address) · [research/company-evidence/correspondence.md](../research/company-evidence/correspondence.md)
 
+<a id="capacity-competition"></a>
+
+### Can the number of recent suppliers predict bids when a purchase agreement expires?
+
+Repeated orders can make a single initial competition look like many choices. The direction of the single-offer gap changed across fiscal periods.
+
+Use civilian supplies with dated expirations. Identify the next distinct solicitation, including cancellations, and group subsidiaries by dated parent records.
+
+**Test**  Freeze the solicitation cohort, offer definitions, thresholds and volume bins before the next renewals. Compare probability errors with a volume-only forecast. Count each replacement once and show bounds for unlinked awards.
+
+`capacity.competition` · check · about 60 min for the next step · [research/continuity/vehicles.md](../research/continuity/vehicles.md)
+
 <a id="capacity-cooling"></a>
 
 ### Does high refrigerant import concentration predict late civilian cooling service after accounting for blends and stock?
@@ -141,7 +165,7 @@ Find two matched civilian equipment cohorts and dated service orders with accept
 
 Coding studies disagree across settings and the fixed-input scenario misses process changes.
 
-Screening and cycle times give partial evidence. Measure review, escapes and rework per accepted unit at matched volume and quality across sites. [Continue here](../research/productive-capacity/production.md)
+Two developer cohorts reverse direction on estimated work per implementation minute. Link review and defects to the same tasks, then test accepted units per total staff hour in independent settings. For physical workflows count every required downstream service at matched quality. [Continue here](../research/continuity/science.md)
 
 **Test**  Compare total unit costs at equal quality and volume. Require replicated improvements and include null results and slower cases.
 
@@ -206,6 +230,18 @@ Within-state freight accounted for 38.93% of domestic electronics, electrical an
 **Test**  Measure held-out buyer recall at a fixed review budget and spatial blocking misses. Separate same-site services from goods and keep unknowns unlabeled.
 
 `worlds.geography` · check · about 60 min for the next step · Needs [worlds.feedback](#worlds-feedback) · [research/productive-capacity/worlds.md](../research/productive-capacity/worlds.md)
+
+<a id="worlds-review"></a>
+
+### Do apparent savings on implementation survive the entire review process?
+
+In one developer panel the pooled advantage after reported revisions can disappear with about two extra minutes per allowed task if comparison costs stay fixed.
+
+Pair implementation times with review, queueing, computation, reopenings and defect reports. Include abandoned assignments. Define acceptable completion and the observation window before grading.
+
+**Test**  Estimate accepted work at fixed quality and total staff time by assignment. Compare pooled, developer-weighted and site-held-out results with uncertainty for selective reporting and censoring.
+
+`worlds.review` · check · about 60 min for the next step · [research/continuity/software.md](../research/continuity/software.md)
 
 <a id="worlds-search"></a>
 
@@ -447,6 +483,18 @@ On 34 regional units the median difference between direct and chained 2021–25 
 
 `capacity.light` · check · about 60 min for the next step · [research/company-evidence/air.md](../research/company-evidence/air.md)
 
+<a id="capacity-mirrors"></a>
+
+### Which origin and destination differences can reconcile customs mass in both directions?
+
+Bilateral Belgian exports and US imports of the same oxide differed by more than the gap between two export publications.
+
+Freeze comparable reporting dates and a shipment sample with fields for origin, consignment, manufacturer, net weight and corrections. Obtain a documented concordance from each reporter.
+
+**Test**  Set tolerances and timing offsets before matching declarations. Compare residual mass on later shipments using each definition, requiring any explanation to fit both country and regional totals. Keep unexplained flows separate.
+
+`capacity.mirrors` · check · about 60 min for the next step · [research/continuity/weights.md](../research/continuity/weights.md)
+
 <a id="capacity-openings"></a>
 
 ### Do national construction starts and unfinished GW predict operating data centers in 2027?
@@ -531,6 +579,18 @@ None of five civilian robot cases provided whole-robot magnet mass and observed 
 
 `capacity.robots` · collect · about 60 min for the next step · [research/production-graph/robotics.md](../research/production-graph/robotics.md)
 
+<a id="capacity-sessions"></a>
+
+### How much cheaper is a completed session on repeatable work at a common latency target?
+
+The resident-session price advantage assumes full utilization and comparable service. Compilation can also remove the work counted as an inference saving.
+
+Freeze model, quality, prompt histories and arrival traces for an idle-heavy load and a saturated load. Specify old-context probes and a compute budget before running.
+
+**Test**  Compare bill per accepted job with time-to-first-token and inter-token deadlines. Require paired bills for each intermediate configuration and include build costs, misses, updates, repairs and fallbacks. Report the repetition count at break-even.
+
+`capacity.sessions` · check · about 60 min for the next step · [research/continuity/serving.md](../research/continuity/serving.md)
+
 <a id="capacity-signatures"></a>
 
 ### Can independent evidence distinguish industries with unfamiliar air release lists?
@@ -602,6 +662,18 @@ On 91 targets in 22 held-out people the far versus near scan log-score differenc
 **Test**  Hold out sites and later scans. Report interval coverage, threshold calibration, missing follow-up and net value at several loss ratios. Abstain outside support.
 
 `worlds.patient` · check · about 60 min for the next step · Needs [worlds.scans](#worlds-scans), [worlds.tail](#worlds-tail) · [research/growth-feasibility/README.md](../research/growth-feasibility/README.md)
+
+<a id="worlds-roster"></a>
+
+### Does organizational turnover add information about the continuity of public services?
+
+A lagged indicator helped predict whether all recorded identities stay the same. The production result was much weaker and reversed in fuels.
+
+Choose a national civilian service with independent delivery records. Preserve previous vintages of the conflict data. Record territory changes, reporting gaps and prior declines.
+
+**Test**  Compare predictions with and without turnover, within a common risk set. Hold out later years and entire countries. Cluster by country and require a gain over two historical baselines before using the signal.
+
+`worlds.roster` · check · about 60 min for the next step · [research/continuity/warnings.md](../research/continuity/warnings.md)
 
 <a id="worlds-status"></a>
 

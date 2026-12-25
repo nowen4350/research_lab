@@ -32,3 +32,15 @@ import Studies.Strait
 import Studies.Weights
 import Studies.Shipments
 import Studies.Publication
+import Studies.Backups
+import Studies.CommonService
+import Studies.ResourceWarnings
+import Studies.EffectiveCapital
+import Studies.ResidentSessions
+import Studies.Agreement
+import Studies.AnnualMass
+import Studies.Hosts
+import Studies.MirrorMass
+import Studies.OrderBook
+import Studies.Vehicles
+import Studies.ShareAudit

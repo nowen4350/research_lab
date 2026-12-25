@@ -1,0 +1,164 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:independent-branch",
+      "title": "Separate branches can use their full qualified budgets simultaneously",
+      "status": "scenario",
+      "test": "List common upstream service and prior reservations. Reject duplicate use, shared storage or an unmodeled common time limit. Test simultaneous orders."
+    },
+    {
+      "id": "model:integer-service",
+      "title": "Integer recipes with complements and disjoint alternative supplies",
+      "status": "scenario",
+      "test": "Compare achieved service with a feasible allocation, reverse the calculation against a fixed target and recheck timing after a common shock."
+    },
+    {
+      "id": "claim:backup-recipe",
+      "title": "Adding an alternative cannot overcome a binding common capacity limit",
+      "status": "conditional",
+      "test": "Show the target is achieved without increasing the shared service or lowering the recipe requirement."
+    },
+    {
+      "id": "assumption:additive-cover",
+      "title": "Available contributions add independently within each service window up to its need",
+      "status": "scenario",
+      "test": "Check whether activation costs or linked parts change the marginal gain. Reject if serving one window consumes another window's allocation."
+    },
+    {
+      "id": "model:capped-cover",
+      "title": "Greedy choice under one slot per added option and summed capped coverage",
+      "status": "scenario",
+      "test": "Compare against every equal-slot set and repeat with conditional kit completion and uninterrupted service requirements."
+    },
+    {
+      "id": "claim:backup-objective",
+      "title": "Two greedy choices guarantee three quarters on summed coverage and can be arbitrarily poor on the minimum",
+      "status": "conditional",
+      "test": "Enumerate the four needs and perturb ties. Test the specialist pair and balanced option as the requirement grows."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:integer-service",
+      "relation": "assumes",
+      "targets": [
+        "assumption:independent-branch"
+      ],
+      "locator": "research/continuity/backups.md#work-backwards-from-accepted-service",
+      "reason": "Each leaf already represents available supply in one window. The rectangular guarantee permits adjustment after each joint realization."
+    },
+    {
+      "source": "model:integer-service",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Workstream.attained",
+        "lean:ResearchLab.Workstream.exhausted",
+        "lean:ResearchLab.Workstream.feasible",
+        "lean:ResearchLab.Workstream.improve",
+        "lean:ResearchLab.Workstream.increment",
+        "lean:ResearchLab.Workstream.inverse",
+        "lean:ResearchLab.Workstream.robust"
+      ],
+      "locator": "research/continuity/backups.md#work-backwards-from-accepted-service",
+      "reason": "The forward and inverse maps have positive integer recipes and monotone branch operations. Inversion changes just one branch."
+    },
+    {
+      "source": "research/continuity/backups.md",
+      "relation": "reports",
+      "targets": [
+        "claim:backup-recipe"
+      ],
+      "locator": "research/continuity/backups.md#work-backwards-from-accepted-service",
+      "reason": "Separate an actual alternate from a complement and solve backwards for the missing input."
+    },
+    {
+      "source": "claim:backup-recipe",
+      "relation": "uses",
+      "targets": [
+        "model:integer-service"
+      ],
+      "locator": "research/continuity/backups.md#work-backwards-from-accepted-service",
+      "reason": "Apply the composed service and inverse target rules."
+    },
+    {
+      "source": "claim:backup-recipe",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Backups.common",
+        "lean:Studies.Backups.missing",
+        "lean:Studies.Backups.qualification"
+      ],
+      "locator": "research/continuity/backups.md#work-backwards-from-accepted-service",
+      "reason": "The example assumes a shared conversion limit and the stated whole units."
+    },
+    {
+      "source": "model:capped-cover",
+      "relation": "assumes",
+      "targets": [
+        "assumption:additive-cover"
+      ],
+      "locator": "research/continuity/backups.md#total-cover-across-service-periods",
+      "reason": "Diminishing gains require separability after capping. Candidate sets stay available across choices."
+    },
+    {
+      "source": "model:capped-cover",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Standby.certificate",
+        "lean:ResearchLab.Standby.contracts",
+        "lean:ResearchLab.Standby.diminishing",
+        "lean:ResearchLab.Standby.exact_service",
+        "lean:ResearchLab.Standby.extra",
+        "lean:ResearchLab.Standby.geometric",
+        "lean:ResearchLab.Standby.increase",
+        "lean:ResearchLab.Standby.more",
+        "lean:ResearchLab.Standby.shortfall"
+      ],
+      "locator": "research/continuity/backups.md#total-cover-across-service-periods",
+      "reason": "Finite comparisons, nonnegative integer supplies, and an actual maximum marginal improvement at each step are required."
+    },
+    {
+      "source": "research/continuity/backups.md",
+      "relation": "reports",
+      "targets": [
+        "claim:backup-objective"
+      ],
+      "locator": "research/continuity/backups.md#where-the-guarantee-stops",
+      "reason": "The choice of service criterion changes the possible guarantees."
+    },
+    {
+      "source": "claim:backup-objective",
+      "relation": "uses",
+      "targets": [
+        "model:capped-cover"
+      ],
+      "locator": "research/continuity/backups.md#total-cover-across-service-periods",
+      "reason": "The sum objective and individual shortfall certificates require the same needs and windows in every portfolio."
+    },
+    {
+      "source": "claim:backup-objective",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Backups.arbitrarily_poor",
+        "lean:Studies.Backups.blind_spot",
+        "lean:Studies.Backups.complements",
+        "lean:Studies.Backups.tight",
+        "lean:Studies.Backups.timing",
+        "lean:Studies.Backups.two_slots",
+        "lean:Studies.Backups.worst"
+      ],
+      "locator": "research/continuity/backups.md#where-the-guarantee-stops",
+      "reason": "Finite counterexamples keep quantities fixed while changing timing, complementarity or the criterion. No suppliers are identified."
+    },
+    {
+      "source": "research/continuity/backups.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/files.json#/documents/nwf.pdf",
+        "research/continuity/files.json#/documents/gen.pdf"
+      ],
+      "locator": "research/continuity/backups.md#total-cover-across-service-periods",
+      "reason": "Prior greedy guarantees and weaker assumptions motivate an independently checked special case."
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "bins": [
+    {
+      "bin": "10",
+      "few": 40,
+      "few_rate": 0.4797056,
+      "many": 267,
+      "many_rate": 0.4361964
+    },
+    {
+      "bin": "100",
+      "few": 4,
+      "few_rate": 0.0807699,
+      "many": 180,
+      "many_rate": 0.4302595
+    },
+    {
+      "bin": "20",
+      "few": 19,
+      "few_rate": 0.3934783,
+      "many": 341,
+      "many_rate": 0.4458535
+    },
+    {
+      "bin": "250",
+      "few": 1,
+      "few_rate": 0.0,
+      "many": 84,
+      "many_rate": 0.4502764
+    },
+    {
+      "bin": "50",
+      "few": 9,
+      "few_rate": 0.252691,
+      "many": 166,
+      "many_rate": 0.4161908
+    },
+    {
+      "bin": "500",
+      "few": 1,
+      "few_rate": 0.8,
+      "many": 146,
+      "many_rate": 0.4158366
+    }
+  ],
+  "diagnostics": {
+    "new_keys": {
+      "bounds": [
+        -0.142807309,
+        0.083616934
+      ],
+      "decision": "fail",
+      "difference": -0.020670401,
+      "eligible": 1245,
+      "few": 0.411016748,
+      "many": 0.431687148,
+      "retained": [
+        72,
+        1173
+      ]
+    },
+    "only_one": {
+      "bounds": [
+        -0.155818385,
+        -0.005123547
+      ],
+      "decision": "fail",
+      "difference": -0.079733519,
+      "eligible": 1258,
+      "few": 0.357101313,
+      "many": 0.436834833,
+      "retained": [
+        22,
+        1089
+      ]
+    },
+    "parents": {
+      "bounds": [
+        -0.145448785,
+        0.075969534
+      ],
+      "decision": "fail",
+      "difference": -0.027584426,
+      "eligible": 1258,
+      "few": 0.408266792,
+      "many": 0.435851218,
+      "retained": [
+        76,
+        1182
+      ]
+    },
+    "past_quartile": {
+      "bounds": [
+        -0.114346355,
+        0.028869295
+      ],
+      "decision": "fail",
+      "difference": -0.034277937,
+      "eligible": 1258,
+      "few": 0.370198152,
+      "many": 0.404476089,
+      "retained": [
+        67,
+        713
+      ]
+    },
+    "standalone": {
+      "bounds": [
+        -0.134904513,
+        0.186076882
+      ],
+      "decision": "pass",
+      "difference": 0.045625432,
+      "eligible": 1012,
+      "few": 0.423877031,
+      "many": 0.3782516,
+      "retained": [
+        20,
+        761
+      ]
+    },
+    "up_to_five": {
+      "bounds": [
+        -0.116312531,
+        0.15679315
+      ],
+      "decision": "pass",
+      "difference": 0.035491807,
+      "eligible": 1258,
+      "few": 0.461691696,
+      "many": 0.426199889,
+      "retained": [
+        163,
+        1095
+      ]
+    }
+  },
+  "groups": {
+    "all": {
+      "a_new_recipient": 3904,
+      "all_four_proxies": 2,
+      "any_import_code": 1626,
+      "awards": 1834985,
+      "awards_new_supplier": 79406,
+      "blank_origin": 0,
+      "both_periods": 0,
+      "codes": 9141,
+      "few_again": 3795,
+      "foreign_origin": 46795,
+      "later_awards": 1765258,
+      "later_offers": 204958,
+      "later_one": 65091,
+      "latest_observed": 5587,
+      "new_keys": 1763166,
+      "no_parent": 19,
+      "small": 958084,
+      "small_majority_codes": 5880,
+      "unknown_size": 1,
+      "via_us": 12142
+    },
+    "few": {
+      "a_new_recipient": 162,
+      "all_four_proxies": 2,
+      "any_import_code": 59,
+      "awards": 111448,
+      "awards_new_supplier": 804,
+      "blank_origin": 0,
+      "both_periods": 0,
+      "codes": 554,
+      "few_again": 470,
+      "foreign_origin": 550,
+      "later_awards": 93161,
+      "later_offers": 2240,
+      "later_one": 597,
+      "latest_observed": 505,
+      "new_keys": 92944,
+      "no_parent": 0,
+      "small": 92933,
+      "small_majority_codes": 243,
+      "unknown_size": 0,
+      "via_us": 198
+    },
+    "few_retained": {
+      "a_new_recipient": 29,
+      "all_four_proxies": 1,
+      "any_import_code": 21,
+      "awards": 25755,
+      "awards_new_supplier": 107,
+      "blank_origin": 0,
+      "both_periods": 0,
+      "codes": 74,
+      "few_again": 62,
+      "foreign_origin": 166,
+      "later_awards": 22435,
+      "later_offers": 2016,
+      "later_one": 476,
+      "latest_observed": 74,
+      "new_keys": 22246,
+      "no_parent": 0,
+      "small": 24515,
+      "small_majority_codes": 35,
+      "unknown_size": 0,
+      "via_us": 103
+    },
+    "flagged": {
+      "a_new_recipient": 1,
+      "all_four_proxies": 2,
+      "any_import_code": 2,
+      "awards": 26,
+      "awards_new_supplier": 4,
+      "blank_origin": 0,
+      "both_periods": 0,
+      "codes": 2,
+      "few_again": 1,
+      "foreign_origin": 12,
+      "later_awards": 23,
+      "later_offers": 23,
+      "later_one": 16,
+      "latest_observed": 2,
+      "new_keys": 23,
+      "no_parent": 0,
+      "small": 26,
+      "small_majority_codes": 2,
+      "unknown_size": 0,
+      "via_us": 12
+    },
+    "many_retained": {
+      "a_new_recipient": 1150,
+      "all_four_proxies": 0,
+      "any_import_code": 831,
+      "awards": 1598600,
+      "awards_new_supplier": 65892,
+      "blank_origin": 0,
+      "both_periods": 0,
+      "codes": 1184,
+      "few_again": 36,
+      "foreign_origin": 41151,
+      "later_awards": 1582730,
+      "later_offers": 193877,
+      "later_one": 60525,
+      "latest_observed": 1184,
+      "new_keys": 1581395,
+      "no_parent": 15,
+      "small": 788170,
+      "small_majority_codes": 901,
+      "unknown_size": 0,
+      "via_us": 11298
+    },
+    "prior_10": {
+      "a_new_recipient": 1481,
+      "all_four_proxies": 2,
+      "any_import_code": 985,
+      "awards": 1818696,
+      "awards_new_supplier": 69116,
+      "blank_origin": 0,
+      "both_periods": 0,
+      "codes": 1971,
+      "few_again": 599,
+      "foreign_origin": 45836,
+      "later_awards": 1749381,
+      "later_offers": 196572,
+      "later_one": 61363,
+      "latest_observed": 1914,
+      "new_keys": 1747756,
+      "no_parent": 15,
+      "small": 947816,
+      "small_majority_codes": 1255,
+      "unknown_size": 0,
+      "via_us": 11621
+    },
+    "single": {
+      "a_new_recipient": 52,
+      "all_four_proxies": 0,
+      "any_import_code": 18,
+      "awards": 47457,
+      "awards_new_supplier": 115,
+      "blank_origin": 0,
+      "both_periods": 0,
+      "codes": 278,
+      "few_again": 239,
+      "foreign_origin": 363,
+      "later_awards": 38502,
+      "later_offers": 1032,
+      "later_one": 141,
+      "latest_observed": 241,
+      "new_keys": 38485,
+      "no_parent": 0,
+      "small": 39603,
+      "small_majority_codes": 142,
+      "unknown_size": 0,
+      "via_us": 112
+    },
+    "stable_few": {
+      "a_new_recipient": 81,
+      "all_four_proxies": 0,
+      "any_import_code": 30,
+      "awards": 76976,
+      "awards_new_supplier": 172,
+      "blank_origin": 0,
+      "both_periods": 0,
+      "codes": 301,
+      "few_again": 301,
+      "foreign_origin": 282,
+      "later_awards": 69576,
+      "later_offers": 1769,
+      "later_one": 398,
+      "latest_observed": 301,
+      "new_keys": 69363,
+      "no_parent": 0,
+      "small": 63462,
+      "small_majority_codes": 146,
+      "unknown_size": 0,
+      "via_us": 109
+    }
+  },
+  "inputs": {
+    "2025": {
+      "actions": 1841172,
+      "ambiguous": 3,
+      "archive": 4489792,
+      "awards": 1834988,
+      "keys": 1834987,
+      "offers": 230298
+    },
+    "2026": {
+      "actions": 1776932,
+      "ambiguous": 0,
+      "archive": 2529673,
+      "awards": 1771056,
+      "keys": 1771054,
+      "offers": 208169
+    }
+  },
+  "persistence": {
+    "bins": [
+      {
+        "bin": "10",
+        "few": 77,
+        "few_rate": 0.8181818,
+        "many": 206,
+        "many_rate": 0.0776699
+      },
+      {
+        "bin": "100",
+        "few": 55,
+        "few_rate": 0.9272727,
+        "many": 185,
+        "many_rate": 0.0108108
+      },
+      {
+        "bin": "20",
+        "few": 88,
+        "few_rate": 0.9431818,
+        "many": 359,
+        "many_rate": 0.0417827
+      },
+      {
+        "bin": "250",
+        "few": 25,
+        "few_rate": 0.92,
+        "many": 93,
+        "many_rate": 0.0537634
+      },
+      {
+        "bin": "50",
+        "few": 66,
+        "few_rate": 0.9090909,
+        "many": 180,
+        "many_rate": 0.0333333
+      },
+      {
+        "bin": "500",
+        "few": 22,
+        "few_rate": 0.9545455,
+        "many": 159,
+        "many_rate": 0.0251572
+      }
+    ],
+    "result": {
+      "counts": [
+        301,
+        48
+      ],
+      "decision": "pass",
+      "difference": 0.860812005,
+      "eligible": 1515,
+      "few": 0.903903904,
+      "many": 0.043091899,
+      "retained": [
+        333,
+        1182
+      ]
+    }
+  },
+  "persistent_new_keys": {
+    "counts": [
+      295,
+      47
+    ],
+    "decision": "pass",
+    "difference": 0.858465328,
+    "eligible": 1490,
+    "few": 0.902140673,
+    "many": 0.043675345,
+    "retained": [
+      327,
+      1163
+    ]
+  },
+  "persistent_parents": {
+    "counts": [
+      300,
+      47
+    ],
+    "decision": "pass",
+    "difference": 0.847151412,
+    "eligible": 1515,
+    "few": 0.890207715,
+    "many": 0.043056303,
+    "retained": [
+      337,
+      1178
+    ]
+  },
+  "primary": {
+    "bounds": [
+      -0.146059108,
+      0.063633782
+    ],
+    "decision": "fail",
+    "difference": -0.029599074,
+    "eligible": 1258,
+    "few": 0.406237966,
+    "many": 0.435837041,
+    "retained": [
+      74,
+      1184
+    ]
+  },
+  "supplier_cells": {
+    "again_small_any": 0,
+    "again_small_majority": 0,
+    "any": 21,
+    "cells": 524,
+    "every": 3,
+    "loose": 1,
+    "majority": 5,
+    "pairs": 485,
+    "same_supplier": 1,
+    "small": 216,
+    "small_majority": 2
+  }
+}

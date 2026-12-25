@@ -209,6 +209,7 @@ verify-proofs:
     cd proofs && lake env lean CheckRentals.lean
     cd proofs && lake env lean CheckRemedy.lean
     cd proofs && lake env lean CheckLeverage.lean
+    cd proofs && lake env lean CheckContinuity.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -542,6 +543,15 @@ verify-brand-mentions root=".local":
 # Separate exploratory check on repeated wording, with the same locked ZIPs.
 verify-description-coverage root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/description_coverage.py {{quote(root)}}
+
+# Recheck the frozen decisions, published aggregates and synthetic boundary cases.
+verify-continuity:
+    PYTHONPATH=. uv run --locked --offline python research/continuity/continuity_replay.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/continuity
+
+# Rebuild both historical comparisons and the study tables from verified inputs.
+verify-continuity-data root=".local":
+    PYTHONPATH=.:research/production-graph uv run --locked --offline python research/continuity/continuity_replay.py --data {{quote(root)}}/continuity/v1
 
 # Public arithmetic, registered decisions, simulated games and generated checks.
 verify-leverage:

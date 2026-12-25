@@ -1,0 +1,197 @@
+{
+  "parent_lookup": {
+    "arrangements": 15781,
+    "found": 14003,
+    "linked": 1606783,
+    "multi_offer_parents": 7275,
+    "observed": 873970,
+    "one": 390332,
+    "orders": 1606783,
+    "present": 873970,
+    "several": 483638,
+    "single_offer_parents": 6728
+  },
+  "primary": {
+    "bins": [
+      {
+        "bin": "10",
+        "few": 8,
+        "few_rate": 0.375,
+        "many": 179,
+        "many_rate": 0.0223464
+      },
+      {
+        "bin": "100",
+        "few": 0,
+        "many": 152
+      },
+      {
+        "bin": "20",
+        "few": 7,
+        "few_rate": 1.0,
+        "many": 236,
+        "many_rate": 0.0127119
+      },
+      {
+        "bin": "250",
+        "few": 0,
+        "many": 80
+      },
+      {
+        "bin": "50",
+        "few": 1,
+        "few_rate": 1.0,
+        "many": 147,
+        "many_rate": 0.0
+      },
+      {
+        "bin": "500",
+        "few": 0,
+        "many": 120
+      }
+    ],
+    "few": {
+      "at_least": [
+        430,
+        423,
+        423,
+        24,
+        16
+      ],
+      "hits": 11,
+      "prior": 582,
+      "qualified": 16
+    },
+    "many": {
+      "at_least": [
+        1312,
+        1292,
+        1292,
+        985,
+        914
+      ],
+      "hits": 7,
+      "prior": 1498,
+      "qualified": 562
+    },
+    "score": {
+      "decision": "pass",
+      "difference": 0.670765375,
+      "eligible": 930,
+      "few": 0.6875,
+      "many": 0.016734625,
+      "retained": [
+        16,
+        562
+      ]
+    },
+    "threshold": 10
+  },
+  "sensitivity": {
+    "bins": [
+      {
+        "bin": "10",
+        "few": 14,
+        "few_rate": 0.2857143,
+        "many": 293,
+        "many_rate": 0.0614334
+      },
+      {
+        "bin": "100",
+        "few": 1,
+        "few_rate": 0.0,
+        "many": 162,
+        "many_rate": 0.0
+      },
+      {
+        "bin": "20",
+        "few": 10,
+        "few_rate": 0.8,
+        "many": 282,
+        "many_rate": 0.0248227
+      },
+      {
+        "bin": "250",
+        "few": 1,
+        "few_rate": 0.0,
+        "many": 87,
+        "many_rate": 0.0
+      },
+      {
+        "bin": "50",
+        "few": 2,
+        "few_rate": 1.0,
+        "many": 163,
+        "many_rate": 0.0
+      },
+      {
+        "bin": "500",
+        "few": 1,
+        "few_rate": 0.0,
+        "many": 136,
+        "many_rate": 0.0073529
+      }
+    ],
+    "few": {
+      "at_least": [
+        501,
+        498,
+        498,
+        41,
+        29
+      ],
+      "hits": 14,
+      "prior": 582,
+      "qualified": 29
+    },
+    "many": {
+      "at_least": [
+        1440,
+        1432,
+        1432,
+        1166,
+        1123
+      ],
+      "hits": 26,
+      "prior": 1498,
+      "qualified": 1123
+    },
+    "score": {
+      "decision": "pass",
+      "difference": 0.444287995,
+      "eligible": 1152,
+      "few": 0.482758621,
+      "many": 0.038470626,
+      "retained": [
+        29,
+        1123
+      ]
+    },
+    "threshold": 5
+  },
+  "weights": {
+    "ambiguous": true,
+    "at_parent_majority": [
+      20349,
+      730989
+    ],
+    "just_before": [
+      20251,
+      730980
+    ],
+    "lower_at_crossing": [
+      412373,
+      416497
+    ],
+    "necessary_by_weight": 1740,
+    "need_ids": 1163,
+    "need_orders": 413060,
+    "possible_by_weight": 68,
+    "unknown_weight": 732813,
+    "unresolved": 1778,
+    "upper_at_crossing": [
+      411512,
+      413953
+    ]
+  }
+}

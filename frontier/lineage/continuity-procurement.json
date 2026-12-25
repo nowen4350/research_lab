@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:buying-actions",
+      "title": "DoD positive actions and stable award by product recipient keys",
+      "status": "observed",
+      "test": "Reconcile action IDs, dates, classification, seller consistency and the two archive vintages. Vary parent consolidation and time windows."
+    },
+    {
+      "id": "claim:repeat-winners",
+      "title": "Few earlier award recipients predict few later recipients much better than a one-offer outcome",
+      "status": "observed",
+      "test": "Compare new arrangements, parent ownership and alternative reporting coverage by vintage."
+    },
+    {
+      "id": "claim:joint-indicators",
+      "title": "Within a concentrated category the small-recipient and foreign-origin clues seldom persist on the same winning firm",
+      "status": "exploratory",
+      "test": "Repeat by named product and dated owner with manufacturer records and evidence of reliance on foreign inputs."
+    },
+    {
+      "id": "evidence:employer-base",
+      "title": "Six-digit domestic employer numbers and size classes in unchanged manufacturing industries",
+      "status": "observed",
+      "test": "Verify both directions of the NAICS concordance, size brackets, suppression and firm versus establishment counts."
+    },
+    {
+      "id": "claim:industry-winners",
+      "title": "Most persistent few-winner categories still map to industries with many US employers",
+      "status": "observed",
+      "test": "Repeat using actual producers qualified for the relevant product, lot and time window."
+    },
+    {
+      "id": "assumption:winner-depth",
+      "title": "Few observed winners proxy a small set of qualified producers",
+      "status": "contested",
+      "test": "Compare counts to dated qualified sources, losing bids and on-time accepted substitution. Include nonbidders."
+    },
+    {
+      "id": "claim:screening-limit",
+      "title": "The conjunction of purchase fields can flag records for review only under a separately tested producer bridge",
+      "status": "conditional",
+      "test": "Audit independently dated capacity, substitute approvals and input origin on a complete product sample."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:buying-actions",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/contracts.py",
+        "research/continuity/earlier.json",
+        "research/production-graph/vintages.py",
+        "research/production-graph/treasury_inputs.py",
+        "research/continuity/files.json#/documents/dohelp.html",
+        "research/continuity/files.json#/documents/usfar.html",
+        "research/continuity/files.json#/documents/FY2023_097_Contracts_Full_20261206.zip",
+        "research/continuity/files.json#/documents/FY2024_097_Contracts_Full_20261206.zip",
+        "research/continuity/files.json#/documents/FY2025_097_Contracts_Full_20260806.zip",
+        "research/continuity/files.json#/documents/FY2026_097_Contracts_Full_20260806.zip"
+      ],
+      "locator": "research/continuity/procurement.md#who-was-counted",
+      "reason": "Separate the August 2026 and December 2026 postings. Assign the same six-month windows and coding rules to both cohorts."
+    },
+    {
+      "source": "research/continuity/procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repeat-winners"
+      ],
+      "locator": "research/continuity/procurement.md#two-predictions-that-came-apart",
+      "reason": "The two coarsenings, the minimum cell sizes and the earlier-period transfer give different results."
+    },
+    {
+      "source": "claim:repeat-winners",
+      "relation": "uses",
+      "targets": [
+        "evidence:buying-actions",
+        "research/continuity/offers.json",
+        "research/continuity/pairs.json",
+        "research/continuity/transfer.json",
+        "research/continuity/offers-lock.json",
+        "research/continuity/offers-protocol.md",
+        "research/continuity/pairs-lock.json",
+        "research/continuity/pairs-protocol.md",
+        "research/continuity/transfer-lock.json",
+        "research/continuity/transfer-protocol.md"
+      ],
+      "locator": "research/continuity/procurement.md#two-predictions-that-came-apart",
+      "reason": "Both prospective comparisons keep the winner count separate from valid reported offers. The coarse comparison lacks support."
+    },
+    {
+      "source": "research/continuity/procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:joint-indicators"
+      ],
+      "locator": "research/continuity/procurement.md#do-the-four-clues-describe-the-same-supplier",
+      "reason": "Recipient location, award size status and recorded end-product origin can refer to different businesses."
+    },
+    {
+      "source": "claim:joint-indicators",
+      "relation": "uses",
+      "targets": [
+        "evidence:buying-actions",
+        "research/continuity/pairs.json",
+        "research/continuity/transfer.json"
+      ],
+      "locator": "research/continuity/procurement.md#do-the-four-clues-describe-the-same-supplier",
+      "reason": "The repeated recipient test is a stricter exploratory cut on these same awards."
+    },
+    {
+      "source": "evidence:employer-base",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/codemap.xlsx",
+        "research/continuity/files.json#/documents/empdefs.html",
+        "research/continuity/files.json#/documents/sbmgov.html",
+        "research/continuity/files.json#/documents/sdata.html",
+        "research/continuity/files.json#/documents/susb.txt",
+        "research/continuity/firms.py",
+        "research/continuity/firms.json",
+        "research/continuity/earlier-firms.json",
+        "research/continuity/firms-lock.json",
+        "research/continuity/firms-protocol.md",
+        "evidence:buying-actions"
+      ],
+      "locator": "research/continuity/procurement.md#an-outside-count-of-firms",
+      "reason": "The design pairs stable classes and counts firms through the two-way unchanged part of the crosswalk."
+    },
+    {
+      "source": "research/continuity/procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:industry-winners"
+      ],
+      "locator": "research/continuity/procurement.md#an-outside-count-of-firms",
+      "reason": "Separate small enterprise prevalence from the number of enterprises."
+    },
+    {
+      "source": "claim:industry-winners",
+      "relation": "uses",
+      "targets": [
+        "evidence:employer-base"
+      ],
+      "locator": "research/continuity/procurement.md#an-outside-count-of-firms",
+      "reason": "The analysis depends on the national employer counts, identical industry codes and stable winner classes."
+    },
+    {
+      "source": "research/continuity/procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:screening-limit"
+      ],
+      "locator": "research/continuity/procurement.md#do-the-four-clues-describe-the-same-supplier",
+      "reason": "The proposed use as a selection tool requires a link from contracting entities to actual qualified capacity."
+    },
+    {
+      "source": "claim:screening-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:winner-depth"
+      ],
+      "locator": "research/continuity/procurement.md#do-the-four-clues-describe-the-same-supplier",
+      "reason": "A seller can be an intermediary and a necessary subcontractor may never appear among the winners."
+    },
+    {
+      "source": "claim:screening-limit",
+      "relation": "uses",
+      "targets": [
+        "claim:repeat-winners",
+        "claim:joint-indicators",
+        "claim:industry-winners"
+      ],
+      "locator": "research/continuity/procurement.md#an-outside-count-of-firms",
+      "reason": "Cross-check the stronger reading against recorded bidding, enterprise counts and supplier-specific overlaps."
+    },
+    {
+      "source": "research/continuity/procurement.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/companies.md",
+        "https://www.usaspending.gov/download_center/award_data_archive"
+      ],
+      "locator": "research/continuity/procurement.md#who-was-counted",
+      "reason": "The earlier case study and the archive portal explain the choice of public records."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "hosting": {
+    "aggregate_tok_s_at_10": [
+      2000,
+      40000
+    ],
+    "at_1000": {
+      "0": 2272.72727273,
+      "10": 1851.85185185,
+      "100": 694.44444444,
+      "1000": 95.78544061
+    },
+    "bill_microdollars": [
+      44000,
+      100000
+    ],
+    "compound_rounded_inputs": 1672928,
+    "cost_limit_microdollars": "10000/167",
+    "hourly_cents": [
+      200,
+      50
+    ],
+    "one_server_sensitivity": {
+      "100": 2.0,
+      "200": 4.0,
+      "4000": 80.0,
+      "50": 1.0
+    },
+    "slots": [
+      200,
+      380,
+      800,
+      4000
+    ],
+    "vs_fp16": 80.0,
+    "vs_q8": 42.10526316
+  },
+  "physical": {
+    "counting": {
+      "automatic": "6891/8000",
+      "cheap_empty": {
+        "effort": "276023/500000",
+        "max_service": "500000/276023",
+        "ratio": 1.81144325
+      },
+      "empty_share_by_count": "3/4",
+      "nonempty_automatic": "891/2000",
+      "same_weight": {
+        "effort": "167341/500000",
+        "max_service": "500000/167341",
+        "ratio": 2.98791091
+      }
+    },
+    "species": {
+      "automatic": "993/1000",
+      "cheap_empty": {
+        "effort": "7577/31250",
+        "max_service": "31250/7577",
+        "ratio": 4.12432361
+      },
+      "empty_share_by_count": "3/4",
+      "nonempty_automatic": "243/250",
+      "same_weight": {
+        "effort": "3617/15625",
+        "max_service": "15625/3617",
+        "ratio": 4.31987835
+      }
+    },
+    "tuning": {
+      "crowded": {
+        "effort": "9/10",
+        "max_service": "21/20",
+        "ratio": 1.05
+      },
+      "step_saved": "13/20",
+      "uncrowded": {
+        "effort": "9/10",
+        "max_service": "10/9",
+        "ratio": 1.11111111
+      }
+    }
+  },
+  "trial": {
+    "fixed_all": 49076,
+    "follow_up": "10.1016/s0140-6736(25)02464-x",
+    "limits": {
+      "meetings": {
+        "exact": "17309699/17826676",
+        "needed_for_standard": 2017,
+        "ratio": 0.97099981,
+        "uses": [
+          2023,
+          1958
+        ],
+        "whole": 51338
+      },
+      "reads": {
+        "exact": "14692911/8177536",
+        "needed_for_standard": 61051,
+        "ratio": 1.79674061,
+        "uses": [
+          61248,
+          109692
+        ],
+        "whole": 94997
+      },
+      "recalls": {
+        "exact": "18158387/19562640",
+        "needed_for_standard": 1107,
+        "ratio": 0.92821761,
+        "uses": [
+          1110,
+          1027
+        ],
+        "whole": 49076
+      }
+    },
+    "sample": [
+      53043,
+      52872
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:host-table",
+      "title": "Named Federal Register byproducts and co-products and the US tellurium production stages",
+      "status": "observed",
+      "test": "Compare the graph to the printed rows. Split graphite, vary broad family labels and verify whether the physical yields are actually simultaneous."
+    },
+    {
+      "id": "claim:host-possibilities",
+      "title": "The federal table names 97 host links and a US intermediate can still require foreign processing",
+      "status": "observed",
+      "test": "Check plant and product scope and separate domestic recovery from finished material and imports."
+    },
+    {
+      "id": "assumption:batch-coefficients",
+      "title": "Recipe yields and input uses are known simultaneous integer amounts within one window",
+      "status": "scenario",
+      "test": "Audit joint runs, batch divisibility, grade, loss, rejection and common time budgets before applying this model."
+    },
+    {
+      "id": "model:joint-yield",
+      "title": "Integer joint production under finite resources and weighted upper certificates",
+      "status": "scenario",
+      "test": "Supply a feasible plan at the bound or show a discrete gap. Test each recipe at the declared weights."
+    },
+    {
+      "id": "claim:host-gap",
+      "title": "The same host graph can support two different maxima and pass every linear weight test without an integer plan",
+      "status": "conditional",
+      "test": "Compare joint and separate production on a fixed input graph, then test the indivisible counterexample independently."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:host-table",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/fr.pdf",
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/continuity/series.json",
+        "research/continuity/hosts.py",
+        "research/continuity/hosts.json"
+      ],
+      "locator": "research/continuity/hosts.md#a-small-graph-of-possible-sources",
+      "reason": "Named potential hosts imply possible production paths and no quantitative yield."
+    },
+    {
+      "source": "research/continuity/hosts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:host-possibilities"
+      ],
+      "locator": "research/continuity/hosts.md#a-us-example-where-two-plants-still-need-another-stage",
+      "reason": "An intermediate is a separate stream from usable final output."
+    },
+    {
+      "source": "claim:host-possibilities",
+      "relation": "uses",
+      "targets": [
+        "evidence:host-table"
+      ],
+      "locator": "research/continuity/hosts.md#a-small-graph-of-possible-sources",
+      "reason": "Use the two USGS records at their distinct physical stages."
+    },
+    {
+      "source": "model:joint-yield",
+      "relation": "assumes",
+      "targets": [
+        "assumption:batch-coefficients"
+      ],
+      "locator": "research/continuity/hosts.md#certificate-for-joint-production",
+      "reason": "Each input has one budget and every batch count is a nonnegative integer."
+    },
+    {
+      "source": "model:joint-yield",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.JointOutput.bound",
+        "lean:ResearchLab.JointOutput.certificate",
+        "lean:ResearchLab.JointOutput.improve",
+        "lean:ResearchLab.JointOutput.optimum",
+        "lean:ResearchLab.JointOutput.reject",
+        "lean:ResearchLab.JointOutput.reorder"
+      ],
+      "locator": "research/continuity/hosts.md#certificate-for-joint-production",
+      "reason": "Each feasible recipe satisfies the stated weight inequality. Positive bundle weight is required for the maximum test."
+    },
+    {
+      "source": "research/continuity/hosts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:host-gap"
+      ],
+      "locator": "research/continuity/hosts.md#certificate-for-joint-production",
+      "reason": "Ten lots and two required products give different output under different feasible recipes."
+    },
+    {
+      "source": "claim:host-gap",
+      "relation": "uses",
+      "targets": [
+        "model:joint-yield"
+      ],
+      "locator": "research/continuity/hosts.md#certificate-for-joint-production",
+      "reason": "The coefficients are constructed to isolate a failure of inference from adjacency alone."
+    },
+    {
+      "source": "claim:host-gap",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Hosts.indivisible",
+        "lean:Studies.Hosts.joint",
+        "lean:Studies.Hosts.same",
+        "lean:Studies.Hosts.separate"
+      ],
+      "locator": "research/continuity/hosts.md#certificate-for-joint-production",
+      "reason": "The synthetic batch witnesses attain the exact upper limits. In the final instance no integer plan meets both components."
+    },
+    {
+      "source": "research/continuity/hosts.md",
+      "relation": "context",
+      "targets": [
+        "research/continuity/antimony.md",
+        "research/continuity/backups.md"
+      ],
+      "locator": "research/continuity/hosts.md#a-us-example-where-two-plants-still-need-another-stage",
+      "reason": "The processor case and the tree example motivate testing common budgets."
+    }
+  ]
+}

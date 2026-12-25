@@ -1,0 +1,198 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:world-capacity",
+      "title": "USGS 2025 production, estimated capacity and 2030 capacity outlook by commodity",
+      "status": "observed",
+      "test": "Recompare vintages and units. Check withheld production, idled capacity, country sums and actual output above capacity."
+    },
+    {
+      "id": "assumption:constant-target",
+      "title": "The target is unchanged and installed capacity outside the leader is an available ceiling",
+      "status": "scenario",
+      "test": "Check substitution, stocks, producer retention of local output, ramp times, common power and grade. Compare against subsequent realized flows."
+    },
+    {
+      "id": "claim:outside-capacity",
+      "title": "In six of eight primary balances outside capacity falls short of the 2025 production target",
+      "status": "conditional",
+      "test": "Use verified usable capacity, commitments and changed demand. Repeat the favorable growth scenario with realized additions."
+    },
+    {
+      "id": "evidence:canadian-alloy",
+      "title": "Canadian domestic versus total ferroniobium exports and alternative measures of US need",
+      "status": "observed",
+      "test": "Reconcile both product levels and reporting units, assay, domestic designation and country coding. Recheck against the US side."
+    },
+    {
+      "id": "assumption:ore-reservation",
+      "title": "A declared share of observed alloy exports would again need primary supply outside the leader",
+      "status": "scenario",
+      "test": "Measure assay, feed imports, contractual destinations, substitution, net stocks and scrap by buyer. Recompute the retained claim."
+    },
+    {
+      "id": "model:capacity-allocation",
+      "title": "Feasible shares with two nonoverlapping sources and an outside reservation",
+      "status": "scenario",
+      "test": "Check every buyer's attainable interval and whether existing assignments can be switched without duplication."
+    },
+    {
+      "id": "claim:niobium-margin",
+      "title": "A competing claim changes the answer for a broad US niobium target but a narrower demand measure can reverse it",
+      "status": "conditional",
+      "test": "Match the scope of US replacement need to net primary domestic alloy content with settled competing obligations."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:world-capacity",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/capdoi.html",
+        "research/continuity/files.json#/documents/cold.html",
+        "research/continuity/files.json#/documents/capacity.xml",
+        "research/continuity/files.json#/documents/capacities.csv",
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/continuity/outlook.py",
+        "research/continuity/outlook.json",
+        "field:research/continuity/outlook.json#/commodities/Niobium/outside",
+        "field:research/continuity/outlook.json#/niobium/apparent"
+      ],
+      "locator": "research/continuity/capacity.md#eight-materials-at-a-common-date",
+      "reason": "Use the same clock and physical quantities. The later scenario changes the distribution and utilization of additions."
+    },
+    {
+      "source": "research/continuity/capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:outside-capacity"
+      ],
+      "locator": "research/continuity/capacity.md#eight-materials-at-a-common-date",
+      "reason": "Each commodity has a separate comparison in its own physical unit."
+    },
+    {
+      "source": "claim:outside-capacity",
+      "relation": "uses",
+      "targets": [
+        "evidence:world-capacity"
+      ],
+      "locator": "research/continuity/capacity.md#eight-materials-at-a-common-date",
+      "reason": "The comparison holds demand at reported production and removes the entire leading country contribution."
+    },
+    {
+      "source": "claim:outside-capacity",
+      "relation": "assumes",
+      "targets": [
+        "assumption:constant-target"
+      ],
+      "locator": "research/continuity/capacity.md#eight-materials-at-a-common-date",
+      "reason": "No probability attaches to the removal or continued need."
+    },
+    {
+      "source": "claim:outside-capacity",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.AnnualMass.counts"
+      ],
+      "locator": "research/continuity/capacity.md#why-a-world-share-cannot-identify-a-customer",
+      "reason": "Use integer quantities in the resolution of the source, subtract the leading capacity and compare to two published scenarios."
+    },
+    {
+      "source": "evidence:canadian-alloy",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/files.json#/documents/caxd23.zip",
+        "research/continuity/files.json#/documents/caxd24.zip",
+        "research/continuity/files.json#/documents/caxd25.zip",
+        "research/continuity/files.json#/documents/caxd26.zip",
+        "research/continuity/files.json#/documents/caxt23.zip",
+        "research/continuity/files.json#/documents/caxt24.zip",
+        "research/continuity/files.json#/documents/caxt25.zip",
+        "research/continuity/files.json#/documents/caxt26.zip",
+        "research/continuity/files.json#/documents/gnb.html",
+        "research/continuity/files.json#/documents/cab.html",
+        "research/continuity/files.json#/documents/cadef.html",
+        "research/continuity/files.json#/documents/censca.html",
+        "research/continuity/files.json#/documents/nbmirror.html",
+        "research/continuity/files.json#/documents/u2025-720293.json",
+        "research/continuity/reserve.py",
+        "research/continuity/world.py",
+        "research/continuity/reserve.json",
+        "field:research/continuity/reserve.json#/2025/lower",
+        "https://www.sec.gov/Archives/edgar/data/1512228/000119312526402806/nb-ex96_1.htm",
+        "research/continuity/reserve-lock.json",
+        "research/continuity/reserve-protocol.md",
+        "research/continuity/rounding-lock.json",
+        "research/continuity/rounding-protocol.md"
+      ],
+      "locator": "research/continuity/capacity.md#a-customer-test-in-niobium",
+      "reason": "The first kilogram test is unresolved. The revised unit conversion rule and earlier-year checks are separate. The third-party share is not a commitment."
+    },
+    {
+      "source": "model:capacity-allocation",
+      "relation": "assumes",
+      "targets": [
+        "assumption:ore-reservation"
+      ],
+      "locator": "research/continuity/capacity.md#a-customer-test-in-niobium",
+      "reason": "The reservation and quality factor are explicitly varied rather than inferred from geography."
+    },
+    {
+      "source": "model:capacity-allocation",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Claimants.feasible",
+        "lean:ResearchLab.Claimants.forced",
+        "lean:ResearchLab.Claimants.needed",
+        "lean:ResearchLab.Claimants.optimistic",
+        "lean:ResearchLab.Claimants.reduce",
+        "lean:ResearchLab.Claimants.reservation",
+        "lean:ResearchLab.Claimants.sharp"
+      ],
+      "locator": "research/continuity/capacity.md#why-a-world-share-cannot-identify-a-customer",
+      "reason": "Use whole, fungible units at a stated usable fraction. The necessity result uses the optimistic residual capacity and an otherwise feasible interval."
+    },
+    {
+      "source": "research/continuity/capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:niobium-margin"
+      ],
+      "locator": "research/continuity/capacity.md#a-customer-test-in-niobium",
+      "reason": "Capacity left after previous buyers matters more than aggregate share alone."
+    },
+    {
+      "source": "claim:niobium-margin",
+      "relation": "uses",
+      "targets": [
+        "model:capacity-allocation",
+        "evidence:canadian-alloy",
+        "evidence:world-capacity"
+      ],
+      "locator": "research/continuity/capacity.md#a-customer-test-in-niobium",
+      "reason": "Use national output balances, a separate domestic trade series and two demand definitions to expose the sensitivity."
+    },
+    {
+      "source": "claim:niobium-margin",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.AnnualMass.accepted",
+        "lean:Studies.AnnualMass.both",
+        "lean:Studies.AnnualMass.distinction",
+        "lean:Studies.AnnualMass.repeated",
+        "lean:Studies.AnnualMass.threshold"
+      ],
+      "locator": "research/continuity/capacity.md#why-a-world-share-cannot-identify-a-customer",
+      "reason": "Check full and partial usability with kilograms of contained metal. The alloy conversion and fractions of repeat sales are scenario choices."
+    },
+    {
+      "source": "research/continuity/capacity.md",
+      "relation": "context",
+      "targets": [
+        "evidence:import-forms"
+      ],
+      "locator": "research/continuity/capacity.md#a-customer-test-in-niobium",
+      "reason": "The US trade figures assist reconciliation. The Canadian side has its own domestic export definition."
+    }
+  ]
+}
