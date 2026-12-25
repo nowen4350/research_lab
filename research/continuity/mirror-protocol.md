@@ -1,0 +1,9 @@
+# Does the partner report the same shipment mass?
+
+**Prediction.** Belgium’s reported 2025 antimony oxide exports to the US are within 10% of US imports attributed to Belgium.
+
+This is a historical accounting check selected after seeing [the US comparison](sources-protocol.md). We have seen both countries’ import totals and the Belgian firm’s discussion of capacity. We have not queried exports here. US 2025 imports of HS 282580 assigned to Belgium total 13,643,470 net kg in [UN Comtrade](https://comtradeplus.un.org/). Belgium’s 2025 imports of ore, metal and oxide sum to far less gross mass. That does not establish a reporting error, a feed origin or a shortage. Recycling, other forms, prior inventory, timing, re-exports and origin versus dispatch all matter.
+
+Fetch annual goods exports, reporter 56, partner 842, for HS 282580 from the same preview service, standard customs and transport totals, second partner world. Use the all-partners file once per year for 2021–25. Require one positive US row and one positive world row with reported net weights and no estimates on those two rows, correct code and flow, unique partners and fewer than 500 rows. Require these conditions for US imports from Belgium too. Leave open if that check fails on either side in 2025. On the frozen year only, pass if ten times the absolute difference is at most the US import amount, fail otherwise. Report the two directions and the difference. Retain the older years as diagnostics.
+
+A separate calculation asks what fraction of that gross product could be contained metal if all of Belgium’s same-year imports of the three forms were pure metal, all usable for this one flow. State the missing terms and report a conditional residual. Never use the result to attribute upstream supply to any country or connect an exporter to a specific buyer.
