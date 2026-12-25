@@ -612,40 +612,45 @@ def proper(rows, name, country):
 
 
 def interval(rows, first, second, metric, country=FOCUS, draws=2000):
-    """Bootstrap normalized firm clusters for a paired difference, second minus first."""
-    clusters = defaultdict(lambda: [Counter(), Counter()])
+    """Bootstrap normalized firm clusters for a paired difference, second minus first.
+
+    Each cluster packs its counts into one integer with 16 bits per cell, so a draw is one sum.
+    """
+    cells = ["tp", "fp", "tn", "fn", "up", "un"]
+    counts, losses, sizes = Counter(), Counter(), Counter()
     for r in rows:
+        key = r["cluster"]
+        sizes[key] += 1
         for i, name in enumerate((first, second)):
             if metric == "brier":
-                p = r["probability"][name][country]
-                clusters[r["cluster"]][i]["loss"] += (p - (country in r["truth"])) ** 2
-                clusters[r["cluster"]][i]["n"] += 1
+                error = r["probability"][name][country] - (country in r["truth"])
+                losses[key, i] += error**2
             else:
-                clusters[r["cluster"]][i][outcome(*tally(r, name, country))] += 1
-    cells = ["tp", "fp", "tn", "fn", "up", "un", "loss", "n"]
-    table = [[[c[i][k] for k in cells] for i in (0, 1)] for c in clusters.values()]
+                counts[key] += 1 << 16 * (6 * i + cells.index(outcome(*tally(r, name, country))))
+    keys = list(sizes)
+    size = [sizes[k] for k in keys]
+    packed = [counts[k] for k in keys]
+    change = [losses[k, 1] - losses[k, 0] for k in keys]
 
     def difference(sample):
-        values = []
-        for i in (0, 1):
-            total = dict(
-                zip(cells, map(sum, zip(*(s[i] for s in sample), strict=True)), strict=True)
-            )
-            if metric == "brier":
-                values.append(total["loss"] / total["n"])
-            else:
-                values.append(rates(total)[metric])
+        if metric == "brier":
+            return sum(map(change.__getitem__, sample)) / sum(map(size.__getitem__, sample))
+        total = sum(map(packed.__getitem__, sample))
+        values = [
+            rates({c: total >> 16 * (6 * i + j) & 0xFFFF for j, c in enumerate(cells)})[metric]
+            for i in (0, 1)
+        ]
         return None if None in values else values[1] - values[0]
 
-    rng = random.Random(20261225)
-    estimate = difference(table)
-    draws = [difference(rng.choices(table, k=len(table))) for _ in range(draws)]
-    draws = sorted(d for d in draws if d is not None)
+    rng, index = random.Random(20261225), range(len(keys))
+    estimate = difference(index)
+    values = [difference(rng.choices(index, k=len(keys))) for _ in range(draws)]
+    values = sorted(v for v in values if v is not None)
     return {
         "difference": round(estimate, 4),
-        "low": round(draws[int(0.025 * len(draws))], 4),
-        "high": round(draws[int(0.975 * len(draws)) - 1], 4),
-        "clusters": len(table),
+        "low": round(values[int(0.025 * len(values))], 4),
+        "high": round(values[int(0.975 * len(values)) - 1], 4),
+        "clusters": len(keys),
     }
 
 
@@ -766,6 +771,55 @@ def evaluate(out, reported):
     }
 
 
+def called_error(cell):
+    """Error among negatives that received a call. The main rate divides by all negatives."""
+    return ratio(cell["fp"], cell["fp"] + cell["tn"])
+
+
+def explore(rows):
+    """Comparisons added after the locked predictions were scored."""
+    for r in rows:
+        address, links = r["calls"]["address"], r["calls"]["links"]
+        abroad = [c for c in address if c != "United States"]
+        r["calls"]["foreign address, then links"] = abroad or links
+        r["calls"]["foreign address, then links, then address"] = abroad or links or address
+    linked = [r for r in rows if r["calls"]["links"]]
+    names = ("address", "links", "no manufacturer evidence", "full")
+    combined = ("foreign address, then links", "foreign address, then links, then address")
+    mistakes = [r for r in linked if FOCUS in r["calls"]["links"] and FOCUS not in r["truth"]]
+    return {
+        "note": "Added after scoring. Descriptive only.",
+        "linked": {
+            "n": len(linked),
+            "china": sum(FOCUS in r["truth"] for r in linked),
+            **{n: confusion(linked, n, FOCUS) for n in names},
+            "links minus address, correct of all": interval(
+                linked, "address", "links", "correct_of_all"
+            ),
+        },
+        "combined_rules": {n: confusion(rows, n, FOCUS) for n in combined},
+        "combined_minus_address_correct_of_all": interval(
+            rows, "address", combined[1], "correct_of_all"
+        ),
+        "called_false_positive_rate": {
+            n: called_error(confusion(rows, n, FOCUS))
+            for n in ("address", "maker address", "links", "manufacturer links", *combined)
+        },
+        "reported_country_when_links_wrongly_call_china": dict(
+            Counter("; ".join(r["truth"]) for r in mistakes).most_common()
+        ),
+        "manufacturer_field": {
+            y: {
+                "n": len(part),
+                "named": sum(r["maker_named"] for r in part),
+                "foreign address": sum(r["maker_foreign"] for r in part),
+            }
+            for y in ("2024", "2025", "2026")
+            for part in [[r for r in rows if r["date"][:4] == y]]
+        },
+    }
+
+
 def score(root):
     lock = json.loads(LOCK.read_text())
     paths = {
@@ -779,6 +833,7 @@ def score(root):
     out = json.loads(paths["predictions_sha256"].read_text())
     reported = load(root)[1]
     result = {"lock": lock, "source": URL} | evaluate(out, reported)
+    result["exploratory"] = explore([r for r in out if r["truth"]])
     dump(RESULT, result)
     print(json.dumps({k: result[k] for k in ("label_status", "primary", "methods")}, indent=1))
 

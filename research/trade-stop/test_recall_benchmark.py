@@ -148,3 +148,44 @@ def test_lock_blocks_changed_predictions_and_results_stay_aggregate(tmp_path, mo
     path.write_text(path.read_text().replace('"known": true', '"known": false', 1))
     with pytest.raises(SystemExit, match="differs"):
         bench.score(tmp_path)
+
+
+def test_combined_rule_uses_links_only_when_no_foreign_address_is_present():
+    def row(address, links, truth):
+        calls = {"address": address, "links": links}
+        estimate = {n: {"China": 0.6} for n in ("no manufacturer evidence", "full")}
+        return {
+            "date": "2024-01-01",
+            "cluster": truth[0] + links[0],
+            "truth": truth,
+            "calls": calls | {n: [] for n in ("maker address", "manufacturer links")},
+            "probability": estimate,
+            "maker_named": False,
+            "maker_foreign": False,
+        }
+
+    rows = [
+        row(["United States"], ["China"], ["China"]),
+        row(["Vietnam"], ["China"], ["Vietnam"]),
+    ]
+    got = bench.explore(rows)
+    combined = got["combined_rules"]["foreign address, then links"]
+    assert (combined["tp"], combined["fp"], combined["tn"]) == (1, 0, 1)
+    assert got["reported_country_when_links_wrongly_call_china"] == {"Vietnam": 1}
+
+
+def test_interval_matches_direct_counts():
+    rows = [
+        {
+            "cluster": str(i // 2),
+            "truth": ["China"] if i % 3 else ["Peru"],
+            "calls": {"a": ["China"], "b": ["China"] if i % 3 else ["Peru"]},
+            "probability": {"p": {"China": 0.5}, "q": {"China": 1.0 if i % 3 else 0.0}},
+        }
+        for i in range(30)
+    ]
+    share = [bench.confusion(rows, n, "China")["correct_of_all"] for n in ("a", "b")]
+    got = bench.interval(rows, "a", "b", "correct_of_all", draws=200)
+    assert got["difference"] == round(share[1] - share[0], 4)
+    assert got["low"] <= got["difference"] <= got["high"] and got["clusters"] == 15
+    assert bench.interval(rows, "p", "q", "brier", draws=50)["difference"] == -0.25
