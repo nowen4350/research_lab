@@ -1,0 +1,10 @@
+# Were more units exported, or did the customer change?
+
+December 25, 2026, historical test. The [US imports](../leverage/cooling.md) include a rise from 2,877,995 to 5,066,235 units from Thailand in HS 841510 over 2024 to 2025. We also know the 2025 and 2026 US monthly mix, Thai promotional material and search snippets from Thai ministry and industry reports. The team has observed other products with large mirror gaps. We have not read the corresponding Thai-reported 2024 and 2025 annual observations in this test.
+
+Use [UN Comtrade](https://comtradeplus.un.org/) annual goods, Thailand reporter 764, export flow X, product 841510, H6, partner 842 and world (0), second partner 0, C00 and total transport. Require one quantity per key, nonnegative integer, qtyUnitCode 5, no quantity estimate, and no partner above its reported world total. Do not switch to net mass, alternate measures or a different time window. Require both US rows for the first test and all four for the second. Use the same service's US count change of 2,188,240 for the first test. At most 24 annual origin and destination pulls for both this test and exploratory comparisons including parts and compressors.
+
+- **Mirror.** Predict a rise in Thai-reported exports to the US within 20% of the change reported by the US. The tolerance allows some timing and coverage slippage but less than a quarter of the signal.
+- **Growth.** If Thai-reported US sales by count rose, predict that growth in Thai exports worldwide covers at least half that rise. This tests whether the change in total exports is large enough for most of the apparent replacement. A decline elsewhere could reflect independent changes in other buyers.
+
+[Decisions](export_test.py) and [digests](export-lock.json). Missing support leaves a decision open. A contrary result with adequate support fails. Neither outcome identifies production, transshipment, content, a counterfactual without the tariff change or an effect on US service. Compare output and input records separately.
