@@ -1,0 +1,39 @@
+{
+  "nodes": [],
+  "links": [
+    {
+      "source": "research/reallocation/protocol.md",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/offset_rules.py",
+        "research/reallocation/trade_tape.py",
+        "research/reallocation/files.json#/documents/list.html"
+      ],
+      "locator": "research/reallocation/protocol.md#frame-and-timing",
+      "reason": "Use origin rather than unlading, keep unit and description fixed, screen the earlier windows only."
+    },
+    {
+      "source": "research/reallocation/protocol.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/files.json#/documents/prices.html",
+        "research/reallocation/files.json#/documents/ownership.html",
+        "research/trade-stop/cooling.md",
+        "research/leverage/trade.md",
+        "research/continuity/weights.md"
+      ],
+      "locator": "research/reallocation/protocol.md#what-is-known",
+      "reason": "Prior reporting and the named related studies inform exclusions. They provide no 2025 product outcomes to the rule."
+    },
+    {
+      "source": "research/reallocation/protocol.md",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/offset_lock.py",
+        "research/reallocation/forecasts.json"
+      ],
+      "locator": "research/reallocation/protocol.md#what-was-predicted",
+      "reason": "Executable forecasts and the serialized receipt are part of the commitment."
+    }
+  ]
+}

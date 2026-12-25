@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (65)
+## Ready to investigate (66)
 
 <a id="search-review"></a>
 
@@ -111,6 +111,18 @@ Freeze four issued orders and the September report vintage. Seek the delivery sc
 
 `capacity.acceptance` · check · about 60 min for the next step · [research/continuity/antimony.md](../research/continuity/antimony.md)
 
+<a id="capacity-alternatives"></a>
+
+### Do independently qualified producers predict replacement better than origin counts?
+
+Concentrated outside sourcing coincided with more shortfalls, but matching the product, share band and size left few comparisons. A country code cannot reveal common production or qualification.
+
+Use a dated civilian purchase panel to map origins to producing establishments, ownership, qualification and shared inputs. Retain lines without matches, failed orders and orders made before the interruption.
+
+**Test**  Freeze the screen before the next loss. Compare errors and calibration on all exposed lines and at matched coverage for origin counts, effective origins, qualified sites and independently supplied sites. Measure replacements delivered to specification by the order deadline and compare with earlier years.
+
+`capacity.alternatives` · check · about 60 min for the next step · [research/reallocation/alternatives.md](../research/reallocation/alternatives.md)
+
 <a id="capacity-backup"></a>
 
 ### Do two production lines count the same backup supply twice?
@@ -165,7 +177,7 @@ Cooling import deadlines diverge by product. A national breakdown survey gives d
 
 Thai exports and US arrivals can be reconciled by shipment lags even with the wrong year of factory sales. Matching totals alone does not identify new production.
 
-Pair monthly output, domestic deliveries, opening and closing stocks and shipments by destination for two equipment classes at the same plants. Require a matched physical unit and retain the reported origin of components.
+Many observed recoveries needed more than an earlier origin peak. Extra receipts can still be diverted shipments or stock. Check plants supplying both the growing and declining destinations and keep their component purchases separate. [Continue here](../research/reallocation/origins.md)
 
 **Test**  Lock baseline and lag bounds before two later quarters. Separate faster production, inventory draw and diversion from other customers. Report incremental purchases from the interrupted economy and coverage of missing plants. Compare with wrong-year and wrong-product controls.
 
@@ -201,7 +213,7 @@ In 1,295 later recalled products, location plus role helped the manufacturing la
 
 Keeping the same national recipe but changing buyer acceptance cuts the illustrative US ceiling by ten points. A cheaper part can be unusable without a complement.
 
-Find a dated panel of civilian orders, acceptance tests, buyer-specific stock and outcomes on rejected as well as approved substitutes. Identify when orders were allowed to change.
+Separate historical origin peaks failed to beat both comparison rules by one point across the two unit groups. Keep the unchanged order and pooled-year rules as controls when matching each alternative to a real buyer, qualification and deadline. [Continue here](../research/reallocation/origins.md)
 
 **Test**  Hold out the next interruption. Compare absolute errors for next-batch deliveries and missed deadlines under proportional orders, priority, measured qualification and free reassignment. Report incomplete inputs, abstentions and sensitivity to product aggregation.
 

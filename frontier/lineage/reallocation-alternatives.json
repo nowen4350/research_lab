@@ -1,0 +1,132 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:imports-concentration",
+      "title": "Classify positive outside volumes by an effective count of at most two recorded origins",
+      "status": "scenario",
+      "test": "Reclassify using common ownership, plant qualification and shared upstream inputs. Keep missing alternatives separate."
+    },
+    {
+      "id": "model:imports-concentration",
+      "title": "Within-product concentration of outside quantities",
+      "status": "scenario",
+      "test": "Recompute from each frozen base window. Disclose coverage before and after matching on quantity order of magnitude."
+    },
+    {
+      "id": "claim:imports-concentration",
+      "title": "Restricting to comparable products changes the shortfall gap more than adjusting size weights on the retained lines",
+      "status": "conditional",
+      "test": "Repeat on new windows and plant records. Reweight the two comparisons on the identical eligible population."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:imports-concentration",
+      "relation": "uses",
+      "targets": [
+        "model:imports-screen",
+        "evidence:imports-reference",
+        "research/reallocation/origin_history.py"
+      ],
+      "locator": "research/reallocation/alternatives.md#what-counts-as-an-alternative",
+      "reason": "Compare the sum of squared outside quantities to half the squared outside total with exact integers."
+    },
+    {
+      "source": "model:imports-concentration",
+      "relation": "assumes",
+      "targets": [
+        "assumption:imports-concentration"
+      ],
+      "locator": "research/reallocation/alternatives.md#what-counts-as-an-alternative",
+      "reason": "The cut is a descriptive grouping and records do not measure producer independence."
+    },
+    {
+      "source": "model:imports-concentration",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.OriginShares.combined",
+        "lean:ResearchLab.OriginShares.half",
+        "lean:ResearchLab.OriginShares.merge",
+        "lean:ResearchLab.OriginShares.relabel",
+        "lean:ResearchLab.OriginShares.two",
+        "lean:Studies.Reallocation.outside_half"
+      ],
+      "locator": "research/reallocation/alternatives.md#what-counts-as-an-alternative",
+      "reason": "The positive-total test guarantees one origin with at least half. Combining smaller origins can cross the cut."
+    },
+    {
+      "source": "model:imports-concentration",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.OriginShares.concentrated",
+        "lean:ResearchLab.OriginShares.squares",
+        "lean:ResearchLab.OriginShares.total"
+      ],
+      "locator": "research/reallocation/alternatives.md#what-counts-as-an-alternative",
+      "reason": "The positive-total test guarantees one origin with at least half. Combining smaller origins can cross the cut."
+    },
+    {
+      "source": "research/reallocation/alternatives.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/search.json"
+      ],
+      "locator": "research/reallocation/alternatives.md#what-counts-as-an-alternative",
+      "reason": "OECD describes the concentration calculation. This study chooses its own quantity weights and cutoff."
+    },
+    {
+      "source": "research/reallocation/alternatives.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-concentration"
+      ],
+      "locator": "research/reallocation/alternatives.md#how-comparable-are-these-products",
+      "reason": "The additional size restriction keeps only 449 counted lines and 244 kg lines. Negative and positive results both occur under heading deletions."
+    },
+    {
+      "source": "claim:imports-concentration",
+      "relation": "uses",
+      "targets": [
+        "model:imports-concentration",
+        "claim:imports-loss",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/alternatives/matched/difference_points",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/alternatives/matched/difference_points",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/alternatives/same_lines_without_size/difference_points",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/alternatives/same_lines_without_size/difference_points",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/alternatives/including_size/difference_points",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/alternatives/including_size/difference_points"
+      ],
+      "locator": "research/reallocation/alternatives.md#how-comparable-are-these-products",
+      "reason": "The additional size restriction keeps only 449 counted lines and 244 kg lines. Negative and positive results both occur under heading deletions."
+    },
+    {
+      "source": "claim:imports-concentration",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Reallocation.change_of_sample"
+      ],
+      "locator": "research/reallocation/alternatives.md#how-comparable-are-these-products",
+      "reason": "The exact differences are read from ratios in the comparison file."
+    },
+    {
+      "source": "q:capacity.alternatives",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-concentration",
+        "claim:imports-growth"
+      ],
+      "locator": "research/reallocation/alternatives.md#how-comparable-are-these-products",
+      "reason": "These results motivate a test against independent producers and actual delivery dates."
+    },
+    {
+      "source": "research/reallocation/alternatives.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/factories.md",
+        "research/trade-stop/chains.md"
+      ],
+      "locator": "research/reallocation/alternatives.md#what-would-count-as-evidence-of-a-dependable-alternative",
+      "reason": "The earlier cases explain alternative causes of changed origins."
+    }
+  ]
+}

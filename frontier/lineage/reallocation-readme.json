@@ -1,0 +1,399 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:imports-reference",
+      "title": "Origins, quantities and customs values in the two reference windows",
+      "status": "observed",
+      "test": "Reconcile all country and district records to both published quantity and value measures. Require the same unit and short description."
+    },
+    {
+      "id": "evidence:imports-outcome",
+      "title": "May–July 2025 general imports by tariff line and origin",
+      "status": "observed",
+      "test": "Check July less April for revisions, missing codes and negative contributions. Independently sum the three monthly columns."
+    },
+    {
+      "id": "assumption:imports-units",
+      "title": "The same ten-digit code, short description and unit give comparable volume over the window",
+      "status": "empirical",
+      "test": "Use full tariff concordances, model identifiers and the same quality or size bins. Recompute the comparison on like items."
+    },
+    {
+      "id": "assumption:imports-baseline",
+      "title": "The earlier same-season order is the reference requirement",
+      "status": "scenario",
+      "test": "Test buyer orders before the shock and vary both origin volumes on the comparison path. Retain the same decline screen."
+    },
+    {
+      "id": "model:imports-screen",
+      "title": "Frozen product frame, exposure bands and replacement thresholds",
+      "status": "scenario",
+      "test": "Check rule digests before supplying outcomes. Preserve unmatched products and both units."
+    },
+    {
+      "id": "claim:imports-loss",
+      "title": "After large declines, 801 of 1,077 item lines and 636 of 919 kg lines missed half replacement",
+      "status": "conditional",
+      "test": "Repeat with recorded orders and actual arrival deadlines. Keep the unconditional event and the conditional rate separate."
+    },
+    {
+      "id": "evidence:imports-calendar",
+      "title": "December totals, April baselines and directly reported monthly quantities",
+      "status": "observed",
+      "test": "Resolve mismatched definitions and distinguish gains before May from later shipments. Compare consumption and general imports."
+    },
+    {
+      "id": "claim:imports-year",
+      "title": "An annual deficit of at least half the original gap remained on 673 item and 485 kg lines",
+      "status": "conditional",
+      "test": "Recheck revisions to annual files and compare matched buyer stocks and service interruptions."
+    },
+    {
+      "id": "claim:imports-scaling",
+      "title": "The two conditional majorities survive scaling both earlier flows down to 80 percent",
+      "status": "conditional",
+      "test": "Allow different, item-specific counterfactual paths based on orders and retain missing records in worst-case bounds."
+    },
+    {
+      "id": "claim:imports-cooling",
+      "title": "Both publications put equipment below half and compressors above it despite different volumes",
+      "status": "conditional",
+      "test": "Seek the date and scope of revisions in the customs and UN files. The records overlap."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:imports-reference",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/files.json#/documents/IMDB2304.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2307.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2404.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2407.ZIP",
+        "research/reallocation/files.json#/documents/definitions.html",
+        "research/reallocation/files.json#/documents/list.html",
+        "research/reallocation/trade_tape.py"
+      ],
+      "locator": "research/reallocation/README.md#what-we-measured",
+      "reason": "The April and July files set eligibility, China shares, other origins and earlier maxima."
+    },
+    {
+      "source": "evidence:imports-outcome",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/files.json#/documents/IMDB2504.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2507.ZIP",
+        "research/reallocation/trade_tape.py",
+        "research/reallocation/results.json",
+        "field:research/reallocation/results.json#/primary/scored",
+        "field:research/reallocation/results.json#/primary/missing/NO_high",
+        "field:research/reallocation/results.json#/primary/missing/KG_high"
+      ],
+      "locator": "research/reallocation/README.md#what-we-measured",
+      "reason": "The later window supplies measurements for all eligible targets, including zero quantities on complete codes."
+    },
+    {
+      "source": "assumption:imports-units",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:imports-reference"
+      ],
+      "locator": "research/reallocation/README.md#what-we-measured",
+      "reason": "Stable reference labels and quantities motivate the screen. Product quality and interoperation remain unverified."
+    },
+    {
+      "source": "model:imports-screen",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/protocol.md",
+        "research/reallocation/forecasts.json",
+        "research/reallocation/offset_lock.py",
+        "research/reallocation/offset_rules.py",
+        "evidence:imports-reference"
+      ],
+      "locator": "research/reallocation/README.md#what-we-measured",
+      "reason": "The protocol fixes the one-quarter exposure, thirty percent decline and half-offset rules."
+    },
+    {
+      "source": "model:imports-screen",
+      "relation": "assumes",
+      "targets": [
+        "assumption:imports-units",
+        "assumption:imports-baseline"
+      ],
+      "locator": "research/reallocation/README.md#what-we-measured",
+      "reason": "These choices determine which measurements can be compared and which quantity is called a loss."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-loss"
+      ],
+      "locator": "research/reallocation/README.md#five-predictions",
+      "reason": "The conditional comparison passes while the heading test fails. Denominators come from the same measured products."
+    },
+    {
+      "source": "claim:imports-loss",
+      "relation": "uses",
+      "targets": [
+        "evidence:imports-outcome",
+        "model:imports-screen",
+        "field:research/reallocation/results.json#/primary/reports/NO/below_half/hits",
+        "field:research/reallocation/results.json#/primary/reports/KG/below_half/hits",
+        "field:research/reallocation/results.json#/primary/reports/NO/below_half/n",
+        "field:research/reallocation/results.json#/primary/reports/KG/below_half/n",
+        "field:research/reallocation/results.json#/primary/reports/NO/high",
+        "field:research/reallocation/results.json#/primary/reports/KG/high",
+        "field:research/reallocation/results.json#/primary/reports/NO/lower_headings/hits",
+        "field:research/reallocation/results.json#/primary/reports/KG/lower_headings/hits",
+        "field:research/reallocation/results.json#/primary/reports/NO/lower_headings/n",
+        "field:research/reallocation/results.json#/primary/reports/KG/lower_headings/n"
+      ],
+      "locator": "research/reallocation/README.md#five-predictions",
+      "reason": "The conditional comparison passes while the heading test fails. Denominators come from the same measured products."
+    },
+    {
+      "source": "claim:imports-loss",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Offset.balance",
+        "lean:ResearchLab.Offset.half_short",
+        "lean:ResearchLab.Offset.robust",
+        "lean:ResearchLab.Offset.excluded",
+        "lean:ResearchLab.FailureRate.floor",
+        "lean:ResearchLab.FailureRate.below_tenth_possible",
+        "lean:Studies.Reallocation.missed_half",
+        "lean:Studies.Reallocation.all_exposed"
+      ],
+      "locator": "research/reallocation/README.md#five-predictions",
+      "reason": "The half-gap equivalence and missing-vote bounds use exact quantities. The two screens force a strict lower bound on the total drop."
+    },
+    {
+      "source": "claim:imports-loss",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Reallocation.majority"
+      ],
+      "locator": "research/reallocation/README.md#five-predictions",
+      "reason": "The half-gap equivalence and missing-vote bounds use exact quantities. The two screens force a strict lower bound on the total drop."
+    },
+    {
+      "source": "evidence:imports-calendar",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/files.json#/documents/IMDB2312.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2412.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2512.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2405.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2406.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2505.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2506.ZIP",
+        "evidence:imports-outcome",
+        "evidence:imports-reference",
+        "research/reallocation/adjustment_panel.py",
+        "field:research/reallocation/results.json#/direct_months/scored",
+        "field:research/reallocation/results.json#/consumption/scored",
+        "field:research/reallocation/results.json#/fixed_frame/shared"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Three calendar years and the extra monthly columns test timing, annual persistence and preparation effects."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-year"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Annual comparisons combine earlier and later changes with the selected deficit."
+    },
+    {
+      "source": "claim:imports-year",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-loss",
+        "evidence:imports-calendar",
+        "field:research/reallocation/results.json#/primary/reports/NO/persists/hits",
+        "field:research/reallocation/results.json#/primary/reports/KG/persists/hits",
+        "field:research/reallocation/results.json#/primary/reports/NO/persists/n",
+        "field:research/reallocation/results.json#/primary/reports/KG/persists/n",
+        "field:research/reallocation/results.json#/by_unit/NO/timing/annual_caught_up",
+        "field:research/reallocation/results.json#/by_unit/KG/timing/annual_caught_up",
+        "field:research/reallocation/results.json#/by_unit/NO/timing/would_miss_without_pre_gain",
+        "field:research/reallocation/results.json#/by_unit/KG/timing/would_miss_without_pre_gain"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Annual comparisons combine earlier and later changes with the selected deficit."
+    },
+    {
+      "source": "claim:imports-year",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Offset.persistence",
+        "lean:Studies.Reallocation.persistent"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Cumulative changes before and after the window set the annual test."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-scaling"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Recompute the low endpoint on the same screened group. Every selected China loss remains positive on the interval."
+    },
+    {
+      "source": "claim:imports-scaling",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-loss",
+        "research/reallocation/adjustment_panel.py",
+        "field:research/reallocation/results.json#/by_unit/NO/quantities/demand_scaling/80/hits",
+        "field:research/reallocation/results.json#/by_unit/KG/quantities/demand_scaling/80/hits",
+        "field:research/reallocation/results.json#/by_unit/NO/quantities/demand_scaling/80/n",
+        "field:research/reallocation/results.json#/by_unit/KG/quantities/demand_scaling/80/n"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Recompute the low endpoint on the same screened group. Every selected China loss remains positive on the interval."
+    },
+    {
+      "source": "claim:imports-scaling",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Offset.threshold",
+        "lean:ResearchLab.Offset.interval",
+        "lean:Studies.Reallocation.low_path"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Positive denominators give a unique threshold for each line and an endpoint check for the interval."
+    },
+    {
+      "source": "claim:imports-scaling",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Offset.Window",
+        "lean:ResearchLab.Offset.loss",
+        "lean:ResearchLab.Offset.gain",
+        "lean:ResearchLab.Offset.deficit",
+        "lean:ResearchLab.Offset.above",
+        "lean:ResearchLab.Offset.boundary"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Positive denominators give a unique threshold for each line and an endpoint check for the interval."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/files.json#/documents/definitions.html"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "Physical arrival and customs release for consumption use different dates."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-cooling"
+      ],
+      "locator": "research/reallocation/README.md#cross-check-against-cooling",
+      "reason": "Use earlier products as reconciliation controls only."
+    },
+    {
+      "source": "claim:imports-cooling",
+      "relation": "uses",
+      "targets": [
+        "evidence:imports-calendar",
+        "claim:stop-offset",
+        "research/trade-stop/disruption.json",
+        "research/reallocation/replay_offsets.py",
+        "field:research/reallocation/results.json#/reference_differences/841510/census_offset_pct",
+        "field:research/reallocation/results.json#/reference_differences/841430/census_offset_pct"
+      ],
+      "locator": "research/reallocation/README.md#cross-check-against-cooling",
+      "reason": "Use earlier products as reconciliation controls only."
+    },
+    {
+      "source": "claim:imports-cooling",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Reallocation.two_sources"
+      ],
+      "locator": "research/reallocation/README.md#cross-check-against-cooling",
+      "reason": "The two sets of item totals give the same threshold decisions."
+    },
+    {
+      "source": "claim:imports-cooling",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Reallocation.met"
+      ],
+      "locator": "research/reallocation/README.md#cross-check-against-cooling",
+      "reason": "The two sets of item totals give the same threshold decisions."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "uses",
+      "targets": [
+        "proofs/CheckReallocation.lean"
+      ],
+      "locator": "research/reallocation/README.md#what-lean-checks",
+      "reason": "The input audit uses scaled integers and counts, separate from reconstruction of country totals."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/replay_offsets.py",
+        "research/reallocation/test_offsets.py",
+        "research/reallocation/files.json"
+      ],
+      "locator": "research/reallocation/README.md#replay",
+      "reason": "The complete replay starts with hashes, tests both prediction digests and reproduces public aggregates."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/audit_imports.py",
+        "research/reallocation/offset_panel.sql"
+      ],
+      "locator": "research/reallocation/README.md#replay",
+      "reason": "An independent reader and DuckDB query reconstruct the five original tests from eight of the same Census archives. This checks implementation and shares the underlying reports."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/search.json",
+        "research/reallocation/files.json#/documents/prices.html",
+        "research/reallocation/files.json#/documents/ownership.html"
+      ],
+      "locator": "research/reallocation/README.md#replay",
+      "reason": "The reading record explains the narrow abstract coverage and outside evidence."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-peaks",
+        "claim:imports-values",
+        "claim:imports-decade"
+      ],
+      "locator": "research/reallocation/README.md#five-predictions",
+      "reason": "The forecast miss, nominal sign reversal and earlier rates are analyzed separately."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-concentration"
+      ],
+      "locator": "research/reallocation/README.md#what-can-change-the-answer",
+      "reason": "The matched sample drops most products. Composition is a sensitivity of the shortcut."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "nodes": [
+    {
+      "id": "claim:imports-values",
+      "title": "Nominal value rose on 190 of 1,122 item lines and 106 of 847 kg lines with a physical decline of at least ten percent",
+      "status": "conditional",
+      "test": "Recheck import quantities and nominal customs value on stable quality grades and contract terms."
+    },
+    {
+      "id": "assumption:imports-revalue",
+      "title": "Continuing origins receive their earlier average value on the later quantity in a comparison bill",
+      "status": "scenario",
+      "test": "Compare like invoices and grades. Limit earlier unit values to demonstrated quantities and retain unpriced shipments."
+    },
+    {
+      "id": "model:imports-revalue",
+      "title": "Reprice continuing origins, separate entrants and cap extrapolation",
+      "status": "scenario",
+      "test": "Require exact reconciliation of new value, old averages at later quantities, entrant value and the within-origin difference."
+    },
+    {
+      "id": "claim:imports-value-cap",
+      "title": "Clipping each origin at twice the old volume removes over half of the value reversals explained by old averages alone",
+      "status": "conditional",
+      "test": "Repeat with validated batch sizes and stable products. Obtain contractual unit values before attributing the sign to mix alone."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/reallocation/values.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-values"
+      ],
+      "locator": "research/reallocation/values.md",
+      "reason": "Both unit groups clear the prespecified sign threshold."
+    },
+    {
+      "source": "claim:imports-values",
+      "relation": "uses",
+      "targets": [
+        "model:imports-screen",
+        "evidence:imports-outcome",
+        "field:research/reallocation/results.json#/primary/reports/NO/higher_value/hits",
+        "field:research/reallocation/results.json#/primary/reports/KG/higher_value/hits",
+        "field:research/reallocation/results.json#/primary/reports/NO/higher_value/n",
+        "field:research/reallocation/results.json#/primary/reports/KG/higher_value/n"
+      ],
+      "locator": "research/reallocation/values.md",
+      "reason": "Both unit groups clear the prespecified sign threshold."
+    },
+    {
+      "source": "research/reallocation/values.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/files.json#/documents/prices.html",
+        "research/reallocation/files.json#/documents/definitions.html"
+      ],
+      "locator": "research/reallocation/values.md#a-change-in-mix-can-reverse-the-sign",
+      "reason": "Customs values omit US duties. Changes in origins and within-origin changes both affect a line average."
+    },
+    {
+      "source": "claim:imports-values",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.UnitValues.unit_value",
+        "lean:ResearchLab.UnitValues.composition",
+        "lean:ResearchLab.UnitValues.prices",
+        "lean:ResearchLab.UnitValues.sign"
+      ],
+      "locator": "research/reallocation/values.md#a-change-in-mix-can-reverse-the-sign",
+      "reason": "A lower bound on the change in average nominal value does not isolate the price charged by a firm."
+    },
+    {
+      "source": "model:imports-revalue",
+      "relation": "uses",
+      "targets": [
+        "evidence:imports-reference",
+        "evidence:imports-outcome",
+        "research/reallocation/adjustment_panel.py"
+      ],
+      "locator": "research/reallocation/values.md#revalue-actual-quantities",
+      "reason": "Counterfactual bills are calculated separately for each tariff line with rational arithmetic."
+    },
+    {
+      "source": "model:imports-revalue",
+      "relation": "assumes",
+      "targets": [
+        "assumption:imports-revalue"
+      ],
+      "locator": "research/reallocation/values.md#revalue-actual-quantities",
+      "reason": "An earlier average is a valuation convention and could mix unlike products."
+    },
+    {
+      "source": "model:imports-revalue",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.UnitValues.repricing",
+        "lean:ResearchLab.UnitValues.required",
+        "lean:ResearchLab.UnitValues.increase",
+        "lean:ResearchLab.UnitValues.switch",
+        "lean:Studies.Reallocation.composition"
+      ],
+      "locator": "research/reallocation/values.md#revalue-actual-quantities",
+      "reason": "A strictly positive within-origin residual needs at least one higher average. If old averages suffice, a higher-valued origin gains while a lower-valued one loses."
+    },
+    {
+      "source": "research/reallocation/values.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-value-cap"
+      ],
+      "locator": "research/reallocation/values.md#how-fragile-are-the-earlier-averages",
+      "reason": "The coverage loss measures sensitivity to extrapolating an observed origin average."
+    },
+    {
+      "source": "claim:imports-value-cap",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-values",
+        "model:imports-revalue",
+        "field:research/reallocation/results.json#/by_unit/NO/valuation/prior_unit_values_suffice",
+        "field:research/reallocation/results.json#/by_unit/KG/valuation/prior_unit_values_suffice",
+        "field:research/reallocation/results.json#/by_unit/NO/valuation/prior_suffices_cap_200",
+        "field:research/reallocation/results.json#/by_unit/KG/valuation/prior_suffices_cap_200",
+        "field:research/reallocation/results.json#/by_unit/NO/valuation/requires_higher_within",
+        "field:research/reallocation/results.json#/by_unit/KG/valuation/requires_higher_within"
+      ],
+      "locator": "research/reallocation/values.md#how-fragile-are-the-earlier-averages",
+      "reason": "The coverage loss measures sensitivity to extrapolating an observed origin average."
+    },
+    {
+      "source": "claim:imports-value-cap",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.UnitValues.monotone",
+        "lean:ResearchLab.UnitValues.baseline",
+        "lean:Studies.Reallocation.value_ceiling"
+      ],
+      "locator": "research/reallocation/values.md#how-fragile-are-the-earlier-averages",
+      "reason": "The capped amount is monotone and cannot clear the earlier value without expanding at least one origin."
+    },
+    {
+      "source": "claim:imports-value-cap",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.UnitValues.clipped"
+      ],
+      "locator": "research/reallocation/values.md#how-fragile-are-the-earlier-averages",
+      "reason": "The capped amount is monotone and cannot clear the earlier value without expanding at least one origin."
+    },
+    {
+      "source": "research/reallocation/values.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/refiners.md"
+      ],
+      "locator": "research/reallocation/values.md#how-fragile-are-the-earlier-averages",
+      "reason": "The Korean fuel comparison is an independent illustration of opposite physical and nominal signs."
+    }
+  ]
+}

@@ -211,6 +211,7 @@ verify-proofs:
     cd proofs && lake env lean CheckLeverage.lean
     cd proofs && lake env lean CheckContinuity.lean
     cd proofs && lake env lean CheckTradeStop.lean
+    cd proofs && lake env lean CheckReallocation.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -561,6 +562,19 @@ verify-trade-stop-data root=".local":
 # Include national and joint allocations with the locked numerical dependencies.
 verify-trade-stop-market root=".local":
     PYTHONPATH=. uv run --locked --offline --script research/trade-stop/market.py --data {{quote(root)}}/trade-stop/v1
+
+# Check the frozen import tests and aggregate history, including synthetic reader failures.
+verify-reallocation:
+    PYTHONPATH=. uv run --locked --offline python research/reallocation/replay_offsets.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/reallocation
+
+# Rebuild the import panel from the pinned Census archives and four reference pages.
+verify-reallocation-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/reallocation/replay_offsets.py --data {{quote(root)}}/reallocation/v1
+
+# Recompute denominators and errors from the published layouts independently of the scorer.
+verify-reallocation-sql root=".local":
+    uv run --locked --offline python research/reallocation/audit_imports.py {{quote(root)}}/reallocation/v1
 
 # Recheck the frozen decisions, published aggregates and synthetic boundary cases.
 verify-continuity:

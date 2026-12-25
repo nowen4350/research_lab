@@ -1,0 +1,259 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:imports-history",
+      "title": "Rolling Census windows from the 2013 reference files through the 2025 outcomes",
+      "status": "observed",
+      "test": "Check period, origin, unit, label and aggregate reconciliations. Repeat with original labels, missing annual matches and control products."
+    },
+    {
+      "id": "assumption:imports-history",
+      "title": "The rolling reference windows give a useful scale for ordinary volatility and earlier shocks",
+      "status": "scenario",
+      "test": "Separate changes in tariff-line composition, earlier disruptions and seasonal exposure. Test with non-overlapping windows and actual orders."
+    },
+    {
+      "id": "model:imports-decade",
+      "title": "Compare the event frequency among exposed products and after a large decline",
+      "status": "scenario",
+      "test": "Recompute the conditional and joint rates, equal-split contribution identity and unfavorable missing-data ranking."
+    },
+    {
+      "id": "claim:imports-decade",
+      "title": "Large declines from China were most widespread in 2025 while the conditional miss rate was lower than in eight earlier comparisons",
+      "status": "conditional",
+      "test": "Repeat the comparisons on new periods and revisions, treating unmeasured outcomes adversarially."
+    },
+    {
+      "id": "claim:imports-paired",
+      "title": "The large decline remains more common in 2025 in all paired comparisons but the 2023 item shortfall ranking reverses",
+      "status": "conditional",
+      "test": "Keep a frame that includes successful exits and links product codes over time. Compare it to conditioning on repeated high exposure."
+    },
+    {
+      "id": "assumption:imports-controls",
+      "title": "Earlier share band and product heading can supply a comparison for an otherwise different primary origin",
+      "status": "scenario",
+      "test": "Check pretreatment outcomes and supply links outside the reported country, including overlapping Chinese inputs and common shocks."
+    },
+    {
+      "id": "model:imports-controls",
+      "title": "Exposure-weighted control lines with a different largest origin",
+      "status": "scenario",
+      "test": "Compare within unit, heading and exposure band, preserve ties and missing controls and measure actual common support."
+    },
+    {
+      "id": "claim:imports-controls",
+      "title": "Among comparable lines, the 2025 shortfall rate exceeded the reweighted controls in both units",
+      "status": "conditional",
+      "test": "Retain the unmatched lines separately. Check changes in matched products and controls rather than relying on a causal interpretation."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:imports-history",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/files.json#/documents/IMDB1304.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1307.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1404.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1407.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1412.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1504.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1507.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1512.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1604.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1607.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1612.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1704.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1707.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1712.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1804.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1807.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1812.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1904.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1907.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1912.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2004.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2007.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2012.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2104.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2107.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2112.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2204.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2207.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2212.ZIP",
+        "evidence:imports-calendar",
+        "research/reallocation/historical.json",
+        "research/reallocation/origin_history.py",
+        "field:research/reallocation/historical.json#/windows/2015/forecast_lines",
+        "field:research/reallocation/historical.json#/windows/2025/forecast_lines"
+      ],
+      "locator": "research/reallocation/history.md#annual-comparisons",
+      "reason": "Ten earlier comparisons use the same dates and source family as the selected window. Overlapping years share files."
+    },
+    {
+      "source": "model:imports-decade",
+      "relation": "uses",
+      "targets": [
+        "evidence:imports-history",
+        "model:imports-screen",
+        "research/reallocation/history-plan.md",
+        "research/reallocation/origin_history.py"
+      ],
+      "locator": "research/reallocation/history.md#annual-comparisons",
+      "reason": "Use the identical reference selection on each pair of prior years."
+    },
+    {
+      "source": "model:imports-decade",
+      "relation": "assumes",
+      "targets": [
+        "assumption:imports-history"
+      ],
+      "locator": "research/reallocation/history.md#annual-comparisons",
+      "reason": "The years benchmark volatility and include other disruptions."
+    },
+    {
+      "source": "research/reallocation/history.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-decade"
+      ],
+      "locator": "research/reallocation/history.md#annual-comparisons",
+      "reason": "The conditional rate and the frequency of a large decline are distinct contributions to the all-line event rate."
+    },
+    {
+      "source": "claim:imports-decade",
+      "relation": "uses",
+      "targets": [
+        "model:imports-decade",
+        "claim:imports-loss",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/high",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/high",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/joint",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/joint",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/shock",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/shock",
+        "field:research/reallocation/historical.json#/comparison/NO/joint/below_2025",
+        "field:research/reallocation/historical.json#/comparison/KG/joint/below_2025"
+      ],
+      "locator": "research/reallocation/history.md#annual-comparisons",
+      "reason": "The conditional rate and the frequency of a large decline are distinct contributions to the all-line event rate."
+    },
+    {
+      "source": "claim:imports-decade",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FailureRate.product",
+        "lean:ResearchLab.FailureRate.split",
+        "lean:ResearchLab.FailureRate.reversal",
+        "lean:ResearchLab.FailureRate.rank"
+      ],
+      "locator": "research/reallocation/history.md#annual-comparisons",
+      "reason": "The product and change identities use positive shock counts. The ranking uses all selected lines in the denominator."
+    },
+    {
+      "source": "claim:imports-decade",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Reallocation.adverse",
+        "lean:Studies.Reallocation.widest",
+        "lean:Studies.Reallocation.adverseJoint",
+        "lean:Studies.Reallocation.earlier_joint",
+        "lean:Studies.Reallocation.conditional_rank"
+      ],
+      "locator": "research/reallocation/history.md#annual-comparisons",
+      "reason": "All eleven sets of matched and missing counts feed the exact order comparison."
+    },
+    {
+      "source": "claim:imports-decade",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Reallocation.Counts",
+        "lean:Studies.Reallocation.items",
+        "lean:Studies.Reallocation.mass",
+        "lean:Studies.Reallocation.earlierItems",
+        "lean:Studies.Reallocation.earlierMass",
+        "lean:Studies.Reallocation.selected",
+        "lean:Studies.Reallocation.ahead"
+      ],
+      "locator": "research/reallocation/history.md#annual-comparisons",
+      "reason": "All eleven sets of matched and missing counts feed the exact order comparison."
+    },
+    {
+      "source": "research/reallocation/history.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-paired"
+      ],
+      "locator": "research/reallocation/history.md#same-products-across-years",
+      "reason": "The paired windows restrict code, description, quantity unit and earlier exposure. Continued exposure is a selection rule."
+    },
+    {
+      "source": "claim:imports-paired",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-decade",
+        "research/reallocation/historical.json",
+        "research/reallocation/origin_history.py",
+        "field:research/reallocation/historical.json#/paired/NO/2023/joint/difference_points",
+        "field:research/reallocation/historical.json#/paired/KG/2023/joint/difference_points"
+      ],
+      "locator": "research/reallocation/history.md#same-products-across-years",
+      "reason": "The paired windows restrict code, description, quantity unit and earlier exposure. Continued exposure is a selection rule."
+    },
+    {
+      "source": "research/reallocation/history.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/files.json#/documents/list.html"
+      ],
+      "locator": "research/reallocation/history.md#same-products-across-years",
+      "reason": "The archive lists earlier windows for these repeated product comparisons."
+    },
+    {
+      "source": "model:imports-controls",
+      "relation": "uses",
+      "targets": [
+        "evidence:imports-history",
+        "research/reallocation/origin_history.py",
+        "research/reallocation/history-plan.md"
+      ],
+      "locator": "research/reallocation/history.md#other-origin-comparison",
+      "reason": "Compute matched rates after applying the focal-origin decline and replacement rule to the largest non-China supplier of each eligible control."
+    },
+    {
+      "source": "model:imports-controls",
+      "relation": "assumes",
+      "targets": [
+        "assumption:imports-controls"
+      ],
+      "locator": "research/reallocation/history.md#other-origin-comparison",
+      "reason": "Similar origin shares need not imply similar products or independent shocks."
+    },
+    {
+      "source": "research/reallocation/history.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-controls"
+      ],
+      "locator": "research/reallocation/history.md#other-origin-comparison",
+      "reason": "This comparison targets the joint event. It uses different lines and a different outcome from the original heading test."
+    },
+    {
+      "source": "claim:imports-controls",
+      "relation": "uses",
+      "targets": [
+        "model:imports-controls",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/matched/difference_points",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/matched/difference_points",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/matched/high",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/matched/high",
+        "field:research/reallocation/historical.json#/windows/2025/units/NO/matched/controls",
+        "field:research/reallocation/historical.json#/windows/2025/units/KG/matched/controls"
+      ],
+      "locator": "research/reallocation/history.md#other-origin-comparison",
+      "reason": "This comparison targets the joint event. It uses different lines and a different outcome from the original heading test."
+    }
+  ]
+}

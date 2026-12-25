@@ -26,6 +26,10 @@ In the [joint experiment](economy.md#can-everyone-get-the-same-extra-supply), wi
 5. **[Doubling](doubling.md).** Doubling US final machinery orders during a stop requires at least 1.808 times baseline machinery activity under fixed coefficients. Emergency plant ceilings assume fully supplied factories and suppliers. Even so, only 17 of 90 US manufacturing categories clear a doubling at the 2026 Q3 point estimates.
 6. **[Households](households.md).** The preliminary 2024 US survey estimates 6.88 million households experienced loss of cooling after a breakdown they could not afford to fix. We still lack a matched panel linking missing imports to unfilled repairs and household days without cooling.
 
+### Did the cooling result generalize?
+
+A [follow-up comparison](../reallocation/) excluded the known products and scored 10,296 other tariff lines. Among highly exposed lines with a large decline from China, 74% measured in items and 69% in kg replaced less than half. The [sum of origins' old peaks](../reallocation/origins.md) failed its forecasting test. The [Census cross-check](../reallocation/#cross-check-against-cooling) also preserves the equipment and compressor conclusions despite different levels.
+
 ## How did the world adapt to the Iran disruption?
 
 | Evidence | What it changes |

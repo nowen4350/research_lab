@@ -118,6 +118,10 @@ The [trade study](../research/trade-stop/) separates what was bought, what could
 - [Order requirements](ResearchLab/Economics/OrderFloor.lean) and [their applications](Studies/OrderLimits.lean) bound expansion even with surplus imports or a missing domestic industry. [Replacement](ResearchLab/Economics/Replacement.lean) and [pooling](ResearchLab/Economics/Pooling.lean) apply to [monthly imports](Studies/ImportCalendar.lean). [Two dates](ResearchLab/Economics/TwoDates.lean) and [matching covers](ResearchLab/Economics/MatchCover.lean) constrain [Thai deliveries](Studies/ThaiClock.lean).
 - [Component combinations](ResearchLab/Economics/Combinations.lean) and [atom balances](ResearchLab/Economics/MaterialBalance.lean) constrain [cooling equipment](Studies/CoolingMix.lean). [Stock accounting](ResearchLab/Economics/Adjustment.lean) supports the [oil, gas and export comparisons](Studies/EnergyChanges.lean). [Reservation](ResearchLab/Economics/Reservation.lean) asks [who invests before pressure starts](Studies/CapacityChoice.lean).
 
+### Import replacement by product
+
+The [tariff-line comparison](../research/reallocation/) uses [two years of origin quantities](ResearchLab/Economics/Simultaneous.lean), the [threshold for replacement](ResearchLab/Economics/Offset.lean), [incidence and missing records](ResearchLab/Economics/FailureRate.lean), [origin concentration](ResearchLab/Economics/OriginShares.lean) and [unit values](ResearchLab/Economics/UnitValues.lean). Its [applications](Studies/Reallocation.lean) separate a conditional majority after a large decline from a majority of exposed products. [CheckReallocation](CheckReallocation.lean) reads the empirical inputs, including the two previously studied cooling products. Run `just verify-reallocation` for the public checks and `just verify-reallocation-data` to rerun the Census reader.
+
 ## Economics source pins
 
 The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.

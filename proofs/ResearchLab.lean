@@ -67,3 +67,8 @@ import ResearchLab.Economics.Rationing
 import ResearchLab.Economics.Replacement
 import ResearchLab.Economics.Reservation
 import ResearchLab.Economics.TwoDates
+import ResearchLab.Economics.FailureRate
+import ResearchLab.Economics.Offset
+import ResearchLab.Economics.OriginShares
+import ResearchLab.Economics.Simultaneous
+import ResearchLab.Economics.UnitValues

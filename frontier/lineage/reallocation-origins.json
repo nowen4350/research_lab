@@ -1,0 +1,303 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:imports-peak",
+      "title": "Retain half the earlier Chinese volume and allow all outside origin maxima at once",
+      "status": "scenario",
+      "test": "Test future orders against a common deadline and plant, supplier and customer constraints. Reject against the two fixed error controls."
+    },
+    {
+      "id": "model:imports-peaks",
+      "title": "Capped retention forecasts from prior windows",
+      "status": "scenario",
+      "test": "Require a one-point error improvement against both pooled supply and an unchanged order."
+    },
+    {
+      "id": "claim:imports-peaks",
+      "title": "The sum of origin peaks failed the two-control forecast test",
+      "status": "conditional",
+      "test": "Repeat with later months and active orders. Report error by heading and comparison as well as the overall mean."
+    },
+    {
+      "id": "claim:imports-growth",
+      "title": "For over two fifths of recoveries, even combining all old outside peaks would have left less than half the loss replaced",
+      "status": "conditional",
+      "test": "Identify the additional plant-level supply and rerouted shipments behind increases. Compare stocks, all destinations and common upstream inputs."
+    },
+    {
+      "id": "assumption:imports-access",
+      "title": "After a further loss of access the buyer and outside origins do not adjust again",
+      "status": "scenario",
+      "test": "Measure actual volumes by source, qualification, delivery window and stocks. Replace uniform reductions by dated disruptions."
+    },
+    {
+      "id": "model:imports-access",
+      "title": "A second outside loss applied to observed deliveries",
+      "status": "scenario",
+      "test": "Hold the primary frame fixed. Distinguish partial loss replacement from total outside coverage."
+    },
+    {
+      "id": "claim:imports-stress",
+      "title": "A further quarter loss preserves half-offset status for 111 of 276 item and 153 of 283 kg recoveries",
+      "status": "conditional",
+      "test": "Observe actual outside input availability, adaptation and buyer-specific lead times during a further shock."
+    },
+    {
+      "id": "claim:imports-twice",
+      "title": "Outside volumes covered a doubled reference order for fewer than five percent of exposed lines",
+      "status": "conditional",
+      "test": "Obtain actual inventories, purchase plans and qualified capacity under expansion. Preserve the demand denominator."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:imports-peaks",
+      "relation": "uses",
+      "targets": [
+        "model:imports-screen",
+        "research/reallocation/offset_lock.py",
+        "research/reallocation/forecasts.json",
+        "research/reallocation/offset_rules.py"
+      ],
+      "locator": "research/reallocation/origins.md#the-forecast-failed",
+      "reason": "Predictions use only 2023–24 data. Two other unchanged and expansion rules are additional comparators."
+    },
+    {
+      "source": "model:imports-peaks",
+      "relation": "assumes",
+      "targets": [
+        "assumption:imports-peak"
+      ],
+      "locator": "research/reallocation/origins.md#the-forecast-failed",
+      "reason": "The joint availability of separately observed quantities and the fixed decline are imposed."
+    },
+    {
+      "source": "research/reallocation/origins.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-peaks"
+      ],
+      "locator": "research/reallocation/origins.md#the-forecast-failed",
+      "reason": "The item comparison misses the required gain over pooled supply and kg loses narrowly to an unchanged order."
+    },
+    {
+      "source": "claim:imports-peaks",
+      "relation": "uses",
+      "targets": [
+        "model:imports-peaks",
+        "evidence:imports-outcome",
+        "field:research/reallocation/results.json#/primary/reports/NO/mae_points/individual",
+        "field:research/reallocation/results.json#/primary/reports/KG/mae_points/individual",
+        "field:research/reallocation/results.json#/primary/reports/NO/mae_points/pooled",
+        "field:research/reallocation/results.json#/primary/reports/KG/mae_points/pooled",
+        "field:research/reallocation/results.json#/primary/reports/NO/mae_points/unchanged",
+        "field:research/reallocation/results.json#/primary/reports/KG/mae_points/unchanged"
+      ],
+      "locator": "research/reallocation/origins.md#the-forecast-failed",
+      "reason": "The item comparison misses the required gain over pooled supply and kg loses narrowly to an unchanged order."
+    },
+    {
+      "source": "claim:imports-peaks",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Offset.midpoint",
+        "lean:Studies.Reallocation.peaks_fail"
+      ],
+      "locator": "research/reallocation/origins.md#the-forecast-failed",
+      "reason": "Higher forecasts help only above the midpoint. Exact comparison uses fixed rounded millionths of a point."
+    },
+    {
+      "source": "model:imports-peaks",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Simultaneous.from_earlier",
+        "lean:ResearchLab.Simultaneous.from_later",
+        "lean:ResearchLab.Simultaneous.nonnegative",
+        "lean:ResearchLab.Simultaneous.excess",
+        "lean:ResearchLab.Simultaneous.exact_iff"
+      ],
+      "locator": "research/reallocation/origins.md#why-the-best-years-can-mislead",
+      "reason": "The sum of peaks adds the smaller gross movement in either direction."
+    },
+    {
+      "source": "model:imports-peaks",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Simultaneous.amount",
+        "lean:ResearchLab.Simultaneous.separate",
+        "lean:ResearchLab.Simultaneous.rise"
+      ],
+      "locator": "research/reallocation/origins.md#why-the-best-years-can-mislead",
+      "reason": "The sum of peaks adds the smaller gross movement in either direction."
+    },
+    {
+      "source": "research/reallocation/origins.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-growth"
+      ],
+      "locator": "research/reallocation/origins.md#which-successes-depended-on-new-volumes",
+      "reason": "The China loss here is observed. Replaying the separate peaks and clipping new contributions test different allocations."
+    },
+    {
+      "source": "claim:imports-growth",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-loss",
+        "evidence:imports-reference",
+        "research/reallocation/adjustment_panel.py",
+        "field:research/reallocation/results.json#/by_unit/NO/origin/recoveries",
+        "field:research/reallocation/results.json#/by_unit/KG/origin/recoveries",
+        "field:research/reallocation/results.json#/by_unit/NO/origin/counts/above_sum_required",
+        "field:research/reallocation/results.json#/by_unit/KG/origin/counts/above_sum_required",
+        "field:research/reallocation/results.json#/by_unit/NO/origin/counts/observed_above_peak_required",
+        "field:research/reallocation/results.json#/by_unit/KG/origin/counts/observed_above_peak_required",
+        "field:research/reallocation/results.json#/by_unit/NO/origin/enough_at_separate_peaks",
+        "field:research/reallocation/results.json#/by_unit/KG/origin/enough_at_separate_peaks"
+      ],
+      "locator": "research/reallocation/origins.md#which-successes-depended-on-new-volumes",
+      "reason": "The China loss here is observed. Replaying the separate peaks and clipping new contributions test different allocations."
+    },
+    {
+      "source": "claim:imports-growth",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Simultaneous.using_no_more",
+        "lean:ResearchLab.Simultaneous.need_new",
+        "lean:ResearchLab.Simultaneous.capped_ceiling",
+        "lean:ResearchLab.Simultaneous.observed",
+        "lean:ResearchLab.Simultaneous.necessary",
+        "lean:ResearchLab.Simultaneous.stricter",
+        "lean:Studies.Reallocation.new_flow",
+        "lean:Studies.Reallocation.enough_is_not_delivery",
+        "lean:Studies.Reallocation.observed_growth"
+      ],
+      "locator": "research/reallocation/origins.md#which-successes-depended-on-new-volumes",
+      "reason": "Crossing the total ceiling forces an origin above both records. Capping each observed origin can remove additional recoveries."
+    },
+    {
+      "source": "claim:imports-growth",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Simultaneous.capped"
+      ],
+      "locator": "research/reallocation/origins.md#which-successes-depended-on-new-volumes",
+      "reason": "Crossing the total ceiling forces an origin above both records. Capping each observed origin can remove additional recoveries."
+    },
+    {
+      "source": "q:capacity.diversion",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-growth"
+      ],
+      "locator": "research/reallocation/origins.md#which-successes-depended-on-new-volumes",
+      "reason": "Beyond-peak arrivals need a source. The records cannot identify new world output."
+    },
+    {
+      "source": "q:capacity.redirect",
+      "relation": "uses",
+      "targets": [
+        "claim:imports-peaks"
+      ],
+      "locator": "research/reallocation/origins.md#which-successes-depended-on-new-volumes",
+      "reason": "Retain the failed forecast as a check against measured buyer qualifications."
+    },
+    {
+      "source": "model:imports-access",
+      "relation": "uses",
+      "targets": [
+        "evidence:imports-outcome",
+        "model:imports-screen",
+        "research/reallocation/adjustment_panel.py"
+      ],
+      "locator": "research/reallocation/origins.md#if-more-shipments-become-unavailable",
+      "reason": "The second calculation fixes the outside flows at realized volumes."
+    },
+    {
+      "source": "model:imports-access",
+      "relation": "assumes",
+      "targets": [
+        "assumption:imports-access"
+      ],
+      "locator": "research/reallocation/origins.md#if-more-shipments-become-unavailable",
+      "reason": "The shares removed are illustrations with no assigned probability."
+    },
+    {
+      "source": "research/reallocation/origins.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-stress"
+      ],
+      "locator": "research/reallocation/origins.md#if-more-shipments-become-unavailable",
+      "reason": "Apply a secondary shock to successful replacements with the original partial China decline."
+    },
+    {
+      "source": "claim:imports-stress",
+      "relation": "uses",
+      "targets": [
+        "model:imports-access",
+        "claim:imports-loss",
+        "field:research/reallocation/results.json#/by_unit/NO/origin/counts/still_half_if_quarter_interrupted",
+        "field:research/reallocation/results.json#/by_unit/KG/origin/counts/still_half_if_quarter_interrupted",
+        "field:research/reallocation/results.json#/by_unit/NO/origin/counts/still_half_if_tenth_interrupted",
+        "field:research/reallocation/results.json#/by_unit/KG/origin/counts/still_half_if_tenth_interrupted"
+      ],
+      "locator": "research/reallocation/origins.md#if-more-shipments-become-unavailable",
+      "reason": "Apply a secondary shock to successful replacements with the original partial China decline."
+    },
+    {
+      "source": "claim:imports-stress",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Offset.tolerance",
+        "lean:ResearchLab.Offset.quarter",
+        "lean:Studies.Reallocation.additional_loss"
+      ],
+      "locator": "research/reallocation/origins.md#if-more-shipments-become-unavailable",
+      "reason": "The tolerance inequality uses a positive surviving quantity."
+    },
+    {
+      "source": "research/reallocation/origins.md",
+      "relation": "reports",
+      "targets": [
+        "claim:imports-twice"
+      ],
+      "locator": "research/reallocation/origins.md#a-complete-stop-and-a-doubled-order",
+      "reason": "Every line must replace all Chinese supply and cover its own reference order. No pooling across products."
+    },
+    {
+      "source": "claim:imports-twice",
+      "relation": "uses",
+      "targets": [
+        "model:imports-access",
+        "field:research/reallocation/results.json#/by_unit/NO/stress/later_double/enough",
+        "field:research/reallocation/results.json#/by_unit/KG/stress/later_double/enough",
+        "field:research/reallocation/results.json#/by_unit/NO/stress/later_double/n",
+        "field:research/reallocation/results.json#/by_unit/KG/stress/later_double/n",
+        "field:research/reallocation/results.json#/by_unit/NO/stress/later_quarter_loss/mean_pct",
+        "field:research/reallocation/results.json#/by_unit/KG/stress/later_quarter_loss/mean_pct"
+      ],
+      "locator": "research/reallocation/origins.md#a-complete-stop-and-a-doubled-order",
+      "reason": "Every line must replace all Chinese supply and cover its own reference order. No pooling across products."
+    },
+    {
+      "source": "claim:imports-twice",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Reallocation.twice"
+      ],
+      "locator": "research/reallocation/origins.md#a-complete-stop-and-a-doubled-order",
+      "reason": "Check denominators and exact counts of full coverage."
+    },
+    {
+      "source": "research/reallocation/origins.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/files.json#/documents/ownership.html",
+        "research/trade-stop/economy.md"
+      ],
+      "locator": "research/reallocation/origins.md#a-complete-stop-and-a-doubled-order",
+      "reason": "New origins can share inputs. National scenarios include domestic production and additional sectors."
+    }
+  ]
+}
