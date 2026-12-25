@@ -394,6 +394,15 @@
       ],
       "locator": "research/reallocation/README.md#what-can-change-the-answer",
       "reason": "The matched sample drops most products. Composition is a sensitivity of the shortcut."
+    },
+    {
+      "source": "research/reallocation/README.md",
+      "relation": "uses",
+      "targets": [
+        "releases/reallocation-v1.json"
+      ],
+      "locator": "research/reallocation/README.md#replay",
+      "reason": "The release pins the tested tree, five recipes and 46 input hashes. The separate SQL implementation reuses eight Census archives."
     }
   ]
 }

@@ -92,6 +92,11 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay reallocation-v1 reallocation` | [Five historical predictions](../research/reallocation/#five-predictions), eleven rolling windows, public consistency checks and 29 tests. |
+| `just replay reallocation-v1 reallocation-data` | Check [46 input hashes](reallocation-v1.json) and eleven passages. Rebuild 100,009 product-year observations, the [two reference digests](../research/reallocation/forecasts.json) and all [matched comparisons](../research/reallocation/history.md). |
+| `just replay reallocation-v1 reallocation-sql` | [Independent calculation](../research/reallocation/offset_panel.sql) of the five original tests from eight of the same archives, with no calls to the scorer. |
+| `just replay reallocation-v1 knowledge` | Inspect links between the Census definitions, re-export and assembly papers, model assumptions and study claims. |
+| `just replay reallocation-v1 cached-proofs proofs/.lake/packages` | Compile the [origin, value and incidence proofs](../proofs/#import-replacement-by-product) and verify selected inputs from both trade studies. |
 | `just replay trade-stop-v1 trade-stop` | Check [17 historical decisions and the separate recall lock](../research/trade-stop/#what-was-tested-before-scoring), the public summaries and small tests. One test needs the private oil files. |
 | `just replay trade-stop-v1 trade-stop-examples` | [Small optimization examples](../research/trade-stop/examples_market.py), 60 generated economies and 60 directed order grids. The numerical runs use the separate [script lock](../research/trade-stop/market.py.lock). |
 | `just replay trade-stop-v1 trade-stop-data` | [274 inputs](trade-stop-v1.json) and 107 passages. Rebuild the empirical results including the [Iran balance](../research/trade-stop/iran.md) and [origin test](../research/trade-stop/recall.md). |
