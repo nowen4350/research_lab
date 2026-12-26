@@ -217,6 +217,7 @@ verify-proofs:
     cd proofs && lake env lean CheckSupplyReview.lean
     python3 research/reallocation/compile_monitor.py
     cd proofs && lake env lean CheckMonitor.lean
+    cd proofs && lake env lean CheckRedirect.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -556,6 +557,18 @@ verify-trade-stop:
     PYTHONPATH=. uv run --locked --offline python research/trade-stop/replay_trade.py
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop
 
+# Search under the isolated solver lock and check the integer certificates.
+verify-redirect:
+    OPENBLAS_NUM_THREADS=1 uv run --locked --offline --script research/trade-stop/redirect.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_redirect.py
+
+# Rebuild just the solver application and check its public inputs in a release archive.
+verify-cached-redirect packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Redirect && lake env lean CheckRedirect.lean
+
 # Run the separate, pinned numerical experiments. No archived data required.
 verify-trade-stop-examples:
     PYTHONPATH=. uv run --locked --offline --script research/trade-stop/market.py --examples
@@ -580,6 +593,13 @@ verify-reallocation-data root=".local":
 # Recompute denominators and errors from the published layouts independently of the scorer.
 verify-reallocation-sql root=".local":
     uv run --locked --offline python research/reallocation/audit_imports.py {{quote(root)}}/reallocation/v1
+
+# Check the mining risk scores and fractional insurance allocations.
+verify-pooled-reserve:
+    PYTHONPATH=. UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/continuity/test_pooled_reserve.py
+
+verify-pooled-reserve-data:
+    PYTHONPATH=. uv run --locked --offline python research/continuity/pooled_reserve.py .local/continuity/v1
 
 # Recheck the frozen decisions, published aggregates and synthetic boundary cases.
 verify-continuity:

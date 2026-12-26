@@ -1,0 +1,289 @@
+{
+  "nodes": [
+    {
+      "id": "model:linear-certificate",
+      "title": "Verify a whole-unit allocation against a matching sum of inequalities",
+      "test": "Reject an infeasible plan, duplicated price contribution or open duality gap. Not every LP admits a binary row certificate.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:cooling-slots",
+      "title": "A released extra slot can make one item in any class after a common delay",
+      "test": "Measure eligibility, conversion time and joint capacity in the same plants by month.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:cooling-delay",
+      "title": "The earliest achievable stock floor rises from 161,250 to 246,287 and 302,725 items as switching slows",
+      "test": "Rebuild each threshold from a feasible plan, a global floor and an exclusion one unit below the threshold.",
+      "status": "conditional"
+    },
+    {
+      "id": "assumption:slot-bids",
+      "title": "Four invented offers are paid as bid and the delay cannot react to the realized award",
+      "test": "Replace bids and timing with dated commitments. Check sensitivity to partial awards and public observation.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:slot-regret",
+      "title": "A partial award beats a mixed whole-block procurement rule in the illustrative regret game",
+      "test": "Compare both sides against all pure deviations using exact fractions. Vary the fixed comparison costs.",
+      "status": "conditional"
+    },
+    {
+      "id": "assumption:pool-peers",
+      "title": "Other countries within product and previous-drop groups inform a beta prior for local risk",
+      "test": "Vary prior strength, pooling groups, common shocks, missing labels and the budget. Hold out entire new locations.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:pooled-cover",
+      "title": "At weight ten a conflict split moved 87 coverage units and lost 11 recorded drops in the 10 percent allocation",
+      "test": "Refit in a new vintage. Check sparse histories and missing outcomes before choosing a weight.",
+      "status": "exploratory"
+    },
+    {
+      "id": "evidence:drone-count",
+      "title": "ACLED records 469 non-state groups using drones over five years in its 2025 review",
+      "test": "Verify coding, definition, coverage and first-use dates. Do not infer a price response from adoption counts.",
+      "status": "observed"
+    },
+    {
+      "id": "assumption:equipment-intensity",
+      "title": "Replacement demand may offset lower material intensity per unit",
+      "test": "Measure retirements, repair, transfers, material mass and recovery by equipment class. Reject the illustration as an estimate.",
+      "status": "scenario"
+    }
+  ],
+  "links": [
+    {
+      "source": "model:linear-certificate",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.LinearCertificate.primal",
+        "lean:ResearchLab.LinearCertificate.add_rows",
+        "lean:ResearchLab.LinearCertificate.same_value",
+        "lean:ResearchLab.LinearCertificate.dual",
+        "lean:ResearchLab.LinearCertificate.lower",
+        "lean:ResearchLab.LinearCertificate.relax",
+        "lean:ResearchLab.LinearCertificate.threshold"
+      ],
+      "locator": "research/trade-stop/redirect.md#what-lean-verifies",
+      "reason": "The candidate plan and two cuts must pass integer checks independently of the LP search."
+    },
+    {
+      "source": "model:linear-certificate",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.LinearCertificate.Row",
+        "lean:ResearchLab.LinearCertificate.Cut",
+        "lean:ResearchLab.LinearCertificate.value",
+        "lean:ResearchLab.LinearCertificate.holds",
+        "lean:ResearchLab.LinearCertificate.feasible",
+        "lean:ResearchLab.LinearCertificate.plan",
+        "lean:ResearchLab.LinearCertificate.accepts",
+        "lean:ResearchLab.LinearCertificate.select",
+        "lean:ResearchLab.LinearCertificate.balanced",
+        "lean:ResearchLab.LinearCertificate.proves",
+        "lean:ResearchLab.LinearCertificate.within",
+        "lean:ResearchLab.LinearCertificate.check",
+        "research/trade-stop/redirect.py",
+        "research/trade-stop/test_redirect.py"
+      ],
+      "locator": "research/trade-stop/redirect.md#what-lean-verifies",
+      "reason": "Sparse signed unit coefficients, nonnegative variables, one shared monthly allowance and exact equality."
+    },
+    {
+      "source": "claim:cooling-delay",
+      "relation": "uses",
+      "targets": [
+        "model:linear-certificate",
+        "evidence:stop-lines",
+        "proofs/CheckRedirect.lean",
+        "research/trade-stop/tariff.json",
+        "lean:Studies.Redirect.opening",
+        "lean:Studies.Redirect.calendarRows",
+        "lean:Studies.Redirect.importsByClass",
+        "lean:Studies.Redirect.allocation0",
+        "lean:Studies.Redirect.flat0",
+        "lean:Studies.Redirect.strict0",
+        "lean:Studies.Redirect.allocation1",
+        "lean:Studies.Redirect.flat1",
+        "lean:Studies.Redirect.strict1",
+        "lean:Studies.Redirect.allocation2",
+        "lean:Studies.Redirect.flat2",
+        "lean:Studies.Redirect.strict2",
+        "field:research/trade-stop/redirect.json#/0/pace",
+        "field:research/trade-stop/redirect.json#/0/floor",
+        "field:research/trade-stop/redirect.json#/1/pace",
+        "field:research/trade-stop/redirect.json#/1/floor",
+        "field:research/trade-stop/redirect.json#/2/pace",
+        "field:research/trade-stop/redirect.json#/2/floor"
+      ],
+      "locator": "research/trade-stop/redirect.md#what-lean-verifies",
+      "reason": "Rebuild all three systems from the five monthly series. Compare the two old endpoints independently."
+    },
+    {
+      "source": "claim:cooling-delay",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cooling-slots",
+        "assumption:stop-march"
+      ],
+      "locator": "research/trade-stop/redirect.md#one-shared-capacity",
+      "reason": "Only extra slots from March are eligible to move. Baseline surviving arrivals remain in class."
+    },
+    {
+      "source": "claim:cooling-delay",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Redirect.lag0",
+        "lean:Studies.Redirect.lag1",
+        "lean:Studies.Redirect.lag2"
+      ],
+      "locator": "research/trade-stop/redirect.md#what-lean-verifies",
+      "reason": "Each proof gives the minimum and the first shared monthly allowance attaining it."
+    },
+    {
+      "source": "claim:slot-regret",
+      "relation": "assumes",
+      "targets": [
+        "assumption:slot-bids",
+        "assumption:cooling-slots",
+        "assumption:stop-march"
+      ],
+      "locator": "research/trade-stop/redirect.md#flexibility-at-auction",
+      "reason": "The value uses a fixed comparator and simultaneous choices. Bids are hypothetical."
+    },
+    {
+      "source": "claim:slot-regret",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/reserve_game.py",
+        "research/trade-stop/reserve_game.json",
+        "research/trade-stop/redirect.json",
+        "research/trade-stop/test_redirect.py",
+        "research/trade-stop/redirect.py",
+        "evidence:stop-lines"
+      ],
+      "locator": "research/trade-stop/redirect.md#flexibility-at-auction",
+      "reason": "The game uses intermediate LP checks and has its own rational equilibrium verification."
+    },
+    {
+      "source": "research/trade-stop/redirect.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cooling-delay",
+        "claim:slot-regret"
+      ],
+      "locator": "research/trade-stop/redirect.md#one-shared-capacity",
+      "reason": "Separate the Lean results from the procurement game."
+    },
+    {
+      "source": "research/trade-stop/redirect.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/cooling.md",
+        "research/trade-stop/factories.md",
+        "research/trade-stop/redirect.py.lock"
+      ],
+      "locator": "research/trade-stop/redirect.md#replay",
+      "reason": "The lock isolates the numerical environment. Earlier tariff and calendar work define the baseline."
+    },
+    {
+      "source": "q:capacity.redirect",
+      "relation": "uses",
+      "targets": [
+        "claim:cooling-delay"
+      ],
+      "locator": "research/trade-stop/redirect.md#one-shared-capacity",
+      "reason": "Test how much of an aggregate surplus can arrive in the proper class."
+    },
+    {
+      "source": "claim:pooled-cover",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pool-peers"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#estimate-first-allocate-second",
+      "reason": "Equal coverage value, linear payoff and an estimated prior. No calibrated drone shock."
+    },
+    {
+      "source": "claim:pooled-cover",
+      "relation": "uses",
+      "targets": [
+        "evidence:coded-organizations",
+        "evidence:annual-mines",
+        "research/continuity/annual_mines.py",
+        "research/continuity/pooled_reserve.py",
+        "research/continuity/pooled_reserve.json",
+        "research/continuity/test_pooled_reserve.py",
+        "field:research/continuity/pooled_reserve.json#/scores/partial10/brier",
+        "field:research/continuity/pooled_reserve.json#/scores/partial10/covered10",
+        "field:research/continuity/pooled_reserve.json#/scores/partial10_flag/brier",
+        "field:research/continuity/pooled_reserve.json#/scores/partial10_flag/covered10"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#what-transferred",
+      "reason": "Independent allocation over annual risk sets with the training window fixed."
+    },
+    {
+      "source": "evidence:drone-count",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/pooling-inputs.json#/documents/nonstate.html"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#from-cheaper-machines-to-conflict-costs",
+      "reason": "Use the report for the documented scope of adoption only."
+    },
+    {
+      "source": "research/continuity/pooled-reserve.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pooled-cover"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#what-transferred",
+      "reason": "Compare partial and complete pooling across sparse and full samples."
+    },
+    {
+      "source": "research/continuity/pooled-reserve.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:drone-count",
+        "evidence:civilian-effects",
+        "research/continuity/warnings.md",
+        "research/continuity/conflict.md",
+        "research/production-graph/robotics.md",
+        "research/continuity/pooling-inputs.json"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#from-cheaper-machines-to-conflict-costs",
+      "reason": "The cost and materials discussion draws on independent work. It does not enter the allocation LP."
+    },
+    {
+      "source": "research/continuity/pooled-reserve.md",
+      "relation": "assumes",
+      "targets": [
+        "assumption:equipment-intensity"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#from-cheaper-machines-to-conflict-costs",
+      "reason": "The price, volume and mass example is arithmetic under illustrative ratios."
+    },
+    {
+      "source": "research/continuity/pooled-reserve.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/redirect.md"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#from-cheaper-machines-to-conflict-costs",
+      "reason": "A potential extension is a shared supply constraint."
+    },
+    {
+      "source": "q:capacity.resources",
+      "relation": "context",
+      "targets": [
+        "claim:pooled-cover"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#from-cheaper-machines-to-conflict-costs",
+      "reason": "This tests the reverse ordering of conflict and output. It does not close the regional question."
+    }
+  ]
+}
