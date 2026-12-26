@@ -284,6 +284,24 @@
       ],
       "locator": "research/continuity/pooled-reserve.md#from-cheaper-machines-to-conflict-costs",
       "reason": "This tests the reverse ordering of conflict and output. It does not close the regional question."
+    },
+    {
+      "source": "research/trade-stop/redirect.md",
+      "relation": "uses",
+      "targets": [
+        "releases/allocation-v1.json"
+      ],
+      "locator": "research/trade-stop/redirect.md#replay",
+      "reason": "The pinned solver search and fresh Lean replay share one version of the calendar."
+    },
+    {
+      "source": "research/continuity/pooled-reserve.md",
+      "relation": "uses",
+      "targets": [
+        "releases/allocation-v1.json"
+      ],
+      "locator": "research/continuity/pooled-reserve.md#replay",
+      "reason": "The replay uses the same 79 annual panel inputs and a separate report on adoption."
     }
   ]
 }

@@ -125,6 +125,11 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 | `just replay trade-stop-v1 trade-stop-market` | The archived FIGARO file for the [2022–24 allocations](../research/trade-stop/economy.md), orders, joint optimization and timing. Budget about half an hour on the lab CPU. |
 | `just replay trade-stop-v1 knowledge` | Rebuild the graph and check the [study links](../frontier/lineage/trade-stop-readme.json), including shared files and empty trade responses. |
 | `just replay trade-stop-v1 cached-proofs proofs/.lake/packages` | Rebuild [the proof library and trade applications](../proofs/#trade-interruptions-and-replacement) with the pinned Lean packages. |
+| `just replay allocation-v1 redirect` | Resolve the [shared production and bidding cases](../research/trade-stop/redirect.md) with the script lock and five tests. |
+| `just replay allocation-v1 cached-redirect proofs/.lake/packages` | Rebuild the [integer certificate proofs](../proofs/Studies/Redirect.lean) and match the 50 calendar records. |
+| `just replay allocation-v1 pooled-reserve` | Three tests of prior construction, low-information estimates and optimal coverage. |
+| `just replay allocation-v1 pooled-reserve-data` | Replay the [historical insurance comparison](../research/continuity/pooled-reserve.md) with [80 inputs](allocation-v1.json). |
+| `just replay allocation-v1 knowledge` | Trace the assumptions behind the LP, game and estimates. |
 | `just replay continuity-v1 continuity` | Recheck [sixteen comparisons](../research/continuity/#sixteen-registered-comparisons), the public ledgers and 24 tests from Git. |
 | `just replay continuity-v1 continuity-data` | Verify [467 saved inputs](continuity-v1.json) and 168 passages. Rebuild the 23 [aggregate results](../research/continuity/#replay), including the two Treasury comparisons and the [SafeBots calculations](../research/continuity/serving.md). |
 | `just replay continuity-v1 knowledge` | Check the pinned evidence, model, proof and question links. |
