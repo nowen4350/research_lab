@@ -92,6 +92,10 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay advantage-v1 advantage` | [Competing projects, qualification and bargaining](../research/advantage/#three-decisions), the locked solar pilot contrasts, physical quantities and 25 tests. |
+| `just replay advantage-v1 advantage-data` | Rebuild the pilot, factory and trade comparisons from [34 saved inputs](advantage-v1.json). Cross-check 144 portfolios and five import archives with [separate readers](../research/advantage/audit_inputs.py). |
+| `just replay advantage-v1 knowledge` | Trace the [industrial question](../frontier/questions.md#worlds-power) through its assumptions, primary sources and conditional conclusions. |
+| `just replay advantage-v1 cached-proofs proofs/.lake/packages` | Build the [share and refusal proofs](../research/advantage/power.md#proofs) and the full Lean library. Check selected game and source values against the published records. |
 | `just replay reallocation-v1 reallocation` | [Five historical predictions](../research/reallocation/#five-predictions), eleven rolling windows, public consistency checks and 29 tests. |
 | `just replay reallocation-v1 reallocation-data` | Check [46 input hashes](reallocation-v1.json) and eleven passages. Rebuild 100,009 product-year observations, the [two reference digests](../research/reallocation/forecasts.json) and all [matched comparisons](../research/reallocation/history.md). |
 | `just replay reallocation-v1 reallocation-sql` | [Independent calculation](../research/reallocation/offset_panel.sql) of the five original tests from eight of the same archives, with no calls to the scorer. |

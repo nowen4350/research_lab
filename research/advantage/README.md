@@ -29,7 +29,7 @@ A political test additionally needs a documented demand, the receiver's options,
 
 ## Replay
 
-Run from the repository root on the lab host with the locked environment. The checks run offline.
+Run from the repository root on the lab host with the locked environment. The checks run offline. The [named release](../../releases/advantage-v1.json) preserves [the tested commit](https://github.com/nowen4350/research_lab/commit/576a68f1c1a28710960804a2c148851688fc048b) and all 34 input digests. For the four pinned checks see [the release guide](../../releases/#factories-and-suppliers).
 
 | Command | Scope |
 | --- | --- |
