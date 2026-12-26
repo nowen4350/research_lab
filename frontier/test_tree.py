@@ -16,6 +16,8 @@ def test_index_gate(tmp_path):
     private = [
         ".local/notes.json",
         "research/study/inputs.duckdb.wal",
+        "research/reallocation/cn-vn-2025-10-00.json",
+        "research/reallocation/scope.html",
         "research/supply-review/snapshot.json",
         "research/supply-review/sample/queue-bids.json",
         "research/supply-review/reader.json",

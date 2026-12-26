@@ -643,3 +643,11 @@ verify-supply-review:
 
 verify-supply-review-data:
     just supply-review replay
+
+# Vietnam and five other origins, with a separate same-year shipment bound.
+verify-diversion:
+    PYTHONPATH=. uv run --locked --offline python research/reallocation/diversion.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/reallocation/test_diversion.py
+
+verify-diversion-data:
+    PYTHONPATH=. uv run --locked --offline python research/reallocation/diversion.py .local/reallocation/diversion

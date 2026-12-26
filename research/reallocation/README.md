@@ -6,7 +6,7 @@
 
 This tests one assumption in the [trade interruption study](../trade-stop/). The US still traded with China. Observed deliveries reflect both supply and buyers' choices. We cannot infer how much demand went unmet, which country controlled a supplier, or what would happen to GDP in a complete stop.
 
-[Results](results.json) · [Historical comparison](history.md) · [Alternative origins](alternatives.md) · [Peaks and additional losses](origins.md) · [Dollars versus quantities](values.md) · [Replay](#replay)
+[Vietnam and indirect dependence](diversion.md) · [Results](results.json) · [Historical comparison](history.md) · [Alternative origins](alternatives.md) · [Peaks and additional losses](origins.md) · [Dollars versus quantities](values.md) · [Replay](#replay)
 
 ## Five predictions
 

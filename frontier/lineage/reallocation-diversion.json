@@ -1,0 +1,167 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:diversion-trade",
+      "title": "Annual export counts reported by China for products sent to Vietnam",
+      "test": "Check both years, units, reported flags and all requested headings. Compare importer quantities and dates.",
+      "status": "observed"
+    },
+    {
+      "id": "claim:diversion-vietnam",
+      "title": "Vietnam gains changed 71 item and 20 kg half-replacement outcomes",
+      "test": "Compare other origins, the preceding year and consumption entries, then test similar products without a tariff change.",
+      "status": "exploratory"
+    },
+    {
+      "id": "assumption:diversion-units",
+      "title": "A forwarded unit is recorded in both customs systems under the same code and within the same year",
+      "test": "Trace serial numbers and individual shipments. Check other codes, carryover, components, origin declarations and third markets.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:diversion-limit",
+      "title": "Intact same-year forwarding cannot explain half the observed gain in 12 of 30 selected product groups under the stated accounting",
+      "test": "Check the matching route at the firm and shipment level. Obtain count data for the other 16 groups.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:diversion-gap",
+      "title": "The median gap against reference import volumes rises if six nearby origins also lose their gains",
+      "test": "Compare binding orders, inventories and uncommitted alternative production with the projected gaps by delivery date.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:diversion-trade",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/paired_exports.py",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2024-10-00.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2024-10-10.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2024-10-20.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2024-10-30.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2024-10-40.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2025-10-00.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2025-10-10.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2025-10-20.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2025-10-30.json",
+        "research/reallocation/diversion-files.json#/documents/cn-vn-2025-10-40.json"
+      ],
+      "locator": "research/reallocation/diversion.md#matching-the-annual-records",
+      "reason": "Pair reported counts for H6 commodity groups. Reject incompatible units, estimates and duplicate keys."
+    },
+    {
+      "source": "claim:diversion-vietnam",
+      "relation": "uses",
+      "targets": [
+        "model:imports-screen",
+        "evidence:imports-reference",
+        "evidence:imports-outcome",
+        "research/reallocation/diversion.py",
+        "research/reallocation/files.json#/documents/IMDB2312.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2412.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2512.ZIP",
+        "field:research/reallocation/diversion.json#/summer/NO/origins/Vietnam/pivotal",
+        "field:research/reallocation/diversion.json#/summer/KG/origins/Vietnam/pivotal",
+        "field:research/reallocation/diversion.json#/annual/NO/origins/Vietnam/pivotal"
+      ],
+      "locator": "research/reallocation/diversion.md#which-results-relied-on-vietnam",
+      "reason": "Recompute the contribution of a positive gain against actual net replacement. Annual windows select their own cases."
+    },
+    {
+      "source": "claim:diversion-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:diversion-trade",
+        "claim:diversion-vietnam",
+        "research/reallocation/test_diversion.py",
+        "field:research/reallocation/diversion.json#/annual/triangle/groups/all/counted",
+        "field:research/reallocation/diversion.json#/annual/triangle/groups/all/below_half",
+        "field:research/reallocation/diversion.json#/annual/triangle/groups/all/still_half",
+        "field:research/reallocation/diversion.json#/annual/triangle/examples/842123/gain",
+        "field:research/reallocation/diversion.json#/annual/triangle/examples/852852/gain"
+      ],
+      "locator": "research/reallocation/diversion.md#matching-the-annual-records",
+      "reason": "Count the upstream pool once across related US statistical lines. Only calculated for groups with supporting count data."
+    },
+    {
+      "source": "claim:diversion-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:diversion-units",
+        "assumption:imports-units"
+      ],
+      "locator": "research/reallocation/diversion.md#two-routes",
+      "reason": "The annual same-product ceiling excludes processing, inventory, unreported trade and other routes."
+    },
+    {
+      "source": "research/reallocation/diversion.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/files.json#/documents/ownership.html",
+        "research/reallocation/diversion-files.json#/documents/scope.html"
+      ],
+      "locator": "research/reallocation/diversion.md#matching-the-annual-records",
+      "reason": "Earlier research distinguishes ownership and potential forwarding. Neither estimate enters the 2025 bound."
+    },
+    {
+      "source": "claim:diversion-gap",
+      "relation": "uses",
+      "targets": [
+        "claim:diversion-vietnam",
+        "model:imports-access",
+        "field:research/reallocation/diversion.json#/summer/NO/no_china/as_observed/median_gap_pct",
+        "field:research/reallocation/diversion.json#/summer/NO/no_china/no_six_gain/median_gap_pct",
+        "field:research/reallocation/diversion.json#/summer/KG/no_china/as_observed/median_gap_pct",
+        "field:research/reallocation/diversion.json#/summer/KG/no_china/no_six_gain/median_gap_pct"
+      ],
+      "locator": "research/reallocation/diversion.md#what-if-chinese-supply-stops",
+      "reason": "Use all high-exposure lines. Change availability by origin while retaining declines."
+    },
+    {
+      "source": "claim:diversion-gap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:imports-baseline",
+        "assumption:imports-access"
+      ],
+      "locator": "research/reallocation/diversion.md#what-if-chinese-supply-stops",
+      "reason": "The earlier import flow is a reference requirement and no supplier adjusts again."
+    },
+    {
+      "source": "research/reallocation/diversion.md",
+      "relation": "reports",
+      "targets": [
+        "claim:diversion-limit",
+        "claim:diversion-vietnam",
+        "claim:diversion-gap"
+      ],
+      "locator": "research/reallocation/diversion.md#two-routes",
+      "reason": "Separate the observed replacement, a bound for unchanged products and the direct interruption scenario."
+    },
+    {
+      "source": "research/reallocation/diversion.md",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/diversion.json",
+        "research/reallocation/diversion-files.json",
+        "research/reallocation/trade_tape.py",
+        "research/reallocation/offset_rules.py",
+        "research/reallocation/offset_lock.py",
+        "research/reallocation/forecasts.json"
+      ],
+      "locator": "research/reallocation/diversion.md#replay",
+      "reason": "The earlier reference and rules are unchanged. The new calculations are exploratory."
+    },
+    {
+      "source": "q:capacity.diversion",
+      "relation": "uses",
+      "targets": [
+        "claim:diversion-limit"
+      ],
+      "locator": "research/reallocation/diversion.md#what-if-chinese-supply-stops",
+      "reason": "The next check needs producer data to distinguish components and inventory from new production."
+    }
+  ]
+}
