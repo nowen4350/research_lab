@@ -136,6 +136,17 @@
       ],
       "locator": "research/trade-stop/selection.md#what-to-record",
       "reason": "Offer announcement and dated conversion disclosures motivate the decision audit. Neither calibrates the supply scenario."
+    },
+    {
+      "source": "research/trade-stop/posterior.md",
+      "relation": "uses",
+      "targets": [
+        "releases/posterior-v1.json",
+        "releases/award-selection-v1.json",
+        "releases/trade-stop-v1.json"
+      ],
+      "locator": "research/trade-stop/posterior.md#replay",
+      "reason": "Trace the Monte Carlo run to the two earlier decision models and the tested sampler revision."
     }
   ]
 }
