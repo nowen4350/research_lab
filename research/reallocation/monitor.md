@@ -56,6 +56,8 @@ Sample US deliveries across manufacturers and months, including a random subset 
 
 ## Replay
 
+[Lean checks](monitor-proof.md) now cover the assembly path and what the two aggregate pools allow.
+
 Run `just verify-monitor` for the graph and bounds and `just verify-monitor-data` with the three files listed in [the manifest](monitor.json) under `.local/reallocation/monitor/`. The [previous replay](diversion.md#replay) supplies the US counts. The two UN responses repeat the earlier finished monitor series as a consistency check. They share a reporter. The ruling is preserved via CustomsMobile because the direct endpoint denied automated access.
 
 Exploratory follow-up. PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69` returned no results for `Vietnam monitor assembly`, `tariff evasion` or `customs misreporting` in abstract scope, no year restriction, limit five per query. This is a case study and an illustrative game, with no prevalence inference.

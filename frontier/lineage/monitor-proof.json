@@ -1,0 +1,151 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:monitor-bypass",
+      "title": "An assembly step uses at least one fresh input per unit outside its stated bypass allowance",
+      "test": "Verify the design, usable inventory and approved alternatives for one buyer by a specified deadline. A previously uncounted substitute can break the bound.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:monitor-cutoff",
+      "title": "A cutoff rules out serving the order when alternatives and both step allowances together fall short",
+      "test": "Check whether the two edges really apply to the order. Test constraints on where stock can be placed before applying the converse.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:monitor-classes",
+      "title": "At the scenario mass floor one LCD class permits every allocation and the other requires at least 5,861,329 units outside that pool",
+      "test": "Change the mass floor, identify other uses or attribute matched shipments. No current class is assigned to a specific order.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "claim:monitor-cutoff",
+      "relation": "uses",
+      "targets": [
+        "evidence:monitor-assembly",
+        "lean:Studies.Monitor.cellPath",
+        "lean:ResearchLab.DependencyPath.connects",
+        "lean:ResearchLab.DependencyPath.Valid"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#what-crosses-the-boundary",
+      "reason": "The stated design supplies two edges. The path check makes no claim that the buyer ordered this model."
+    },
+    {
+      "source": "claim:monitor-cutoff",
+      "relation": "assumes",
+      "targets": [
+        "assumption:monitor-bypass"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#the-delivery-theorem",
+      "reason": "Alternative designs have a common unit and deadline. Sufficiency lets finished inventory absorb the residual."
+    },
+    {
+      "source": "claim:monitor-cutoff",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DependencyPath.path_bound",
+        "lean:ResearchLab.DependencyPath.input_floor",
+        "lean:Studies.Monitor.cell_route",
+        "lean:Studies.Monitor.cells_needed",
+        "lean:Studies.Monitor.cutoff",
+        "lean:Studies.Monitor.cutoff_iff"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#the-delivery-theorem",
+      "reason": "Bound any network retaining the path and meeting its local inequalities. Construct a stock witness only in the relaxation."
+    },
+    {
+      "source": "claim:monitor-classes",
+      "relation": "uses",
+      "targets": [
+        "evidence:monitor-pool",
+        "field:research/reallocation/diversion.json#/annual/triangle/examples/852852/gain",
+        "field:research/reallocation/monitor.json#/us_gain",
+        "field:research/reallocation/monitor.json#/china_to_vietnam/2025/852491/units",
+        "field:research/reallocation/monitor.json#/china_to_vietnam/2025/852491/kg",
+        "field:research/reallocation/monitor.json#/china_to_vietnam/2025/852411/units",
+        "field:research/reallocation/monitor.json#/china_to_vietnam/2025/852411/kg",
+        "lean:Studies.Monitor.driverKg",
+        "lean:Studies.Monitor.driverUnits",
+        "lean:Studies.Monitor.plainKg",
+        "lean:Studies.Monitor.plainUnits",
+        "lean:Studies.Monitor.gain",
+        "lean:Studies.Monitor.room"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#what-the-trade-totals-cannot-identify",
+      "reason": "Use reported numbers in two independent allocation scenarios. No inference from the assembly example."
+    },
+    {
+      "source": "claim:monitor-classes",
+      "relation": "assumes",
+      "targets": [
+        "assumption:monitor-unit"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#what-the-trade-totals-cannot-identify",
+      "reason": "For the relaxed screen allow a module to serve one monitor and all units up to the computed ceiling to be compatible."
+    },
+    {
+      "source": "claim:monitor-classes",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Monitor.minimumGrams",
+        "field:research/reallocation/monitor.json#/stress/minimum_grams"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#what-the-trade-totals-cannot-identify",
+      "reason": "The scenario minimum is 500 grams. It does not calibrate the physical assembly theorem."
+    },
+    {
+      "source": "claim:monitor-classes",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Monitor.driver_range",
+        "lean:Studies.Monitor.outside_threshold"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#what-the-trade-totals-cannot-identify",
+      "reason": "Exposure.interval and Exposure.possible supply a complete range and the exact threshold respectively."
+    },
+    {
+      "source": "research/reallocation/monitor-proof.md",
+      "relation": "reports",
+      "targets": [
+        "claim:monitor-cutoff",
+        "claim:monitor-classes"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#replay-and-reuse",
+      "reason": "The proofs have distinct empirical premises and share the same projection check."
+    },
+    {
+      "source": "research/reallocation/monitor-proof.md",
+      "relation": "uses",
+      "targets": [
+        "proofs/CheckMonitor.lean",
+        "research/reallocation/compile_monitor.py",
+        "research/reallocation/test_compile_monitor.py",
+        "research/reallocation/monitor.md",
+        "research/reallocation/monitor.json",
+        "research/reallocation/diversion.json"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#what-crosses-the-boundary",
+      "reason": "Compare every emitted input with its public source. Require ordered, documented design edges."
+    },
+    {
+      "source": "q:capacity.graph",
+      "relation": "uses",
+      "targets": [
+        "claim:monitor-cutoff"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#the-delivery-theorem",
+      "reason": "Conditional path reasoning cannot replace testing the missing edges on held-out products."
+    },
+    {
+      "source": "q:capacity.diversion",
+      "relation": "uses",
+      "targets": [
+        "claim:monitor-classes"
+      ],
+      "locator": "research/reallocation/monitor-proof.md#what-the-trade-totals-cannot-identify",
+      "reason": "The range motivates seeking evidence that actually matches shipments."
+    }
+  ]
+}

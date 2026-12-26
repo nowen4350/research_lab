@@ -2052,6 +2052,39 @@
         "ResearchLab.Flow.total"
       ]
     },
+    "ResearchLab.DependencyPath.Valid": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/DependencyPath.lean",
+      "uses": []
+    },
+    "ResearchLab.DependencyPath.connects": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/DependencyPath.lean",
+      "uses": []
+    },
+    "ResearchLab.DependencyPath.input_floor": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/ResearchLab/Economics/DependencyPath.lean",
+      "uses": [
+        "ResearchLab.DependencyPath.Valid",
+        "ResearchLab.DependencyPath.connects",
+        "ResearchLab.DependencyPath.path_bound",
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.interval"
+      ]
+    },
+    "ResearchLab.DependencyPath.path_bound": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/DependencyPath.lean",
+      "uses": [
+        "ResearchLab.DependencyPath.Valid",
+        "ResearchLab.DependencyPath.connects"
+      ]
+    },
     "ResearchLab.Distribution.Firm": {
       "kind": "structure",
       "line": 18,
@@ -10065,6 +10098,126 @@
       "path": "proofs/Studies/MirrorMass.lean",
       "uses": []
     },
+    "Studies.Monitor.cellPath": {
+      "kind": "def",
+      "line": 8,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": []
+    },
+    "Studies.Monitor.cell_route": {
+      "kind": "theorem",
+      "line": 20,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": [
+        "ResearchLab.DependencyPath.connects",
+        "Studies.Monitor.cellPath"
+      ]
+    },
+    "Studies.Monitor.cells_needed": {
+      "kind": "theorem",
+      "line": 25,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": [
+        "ResearchLab.DependencyPath.Valid",
+        "ResearchLab.DependencyPath.input_floor",
+        "ResearchLab.Exposure.Fits",
+        "Studies.Monitor.cellPath",
+        "Studies.Monitor.cell_route"
+      ]
+    },
+    "Studies.Monitor.cutoff": {
+      "kind": "theorem",
+      "line": 33,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": [
+        "ResearchLab.DependencyPath.Valid",
+        "ResearchLab.Exposure.Fits",
+        "Studies.Monitor.cellPath",
+        "Studies.Monitor.cells_needed"
+      ]
+    },
+    "Studies.Monitor.cutoff_iff": {
+      "kind": "theorem",
+      "line": 45,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": [
+        "ResearchLab.DependencyPath.Valid",
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.interval",
+        "Studies.Monitor.cellPath",
+        "Studies.Monitor.cutoff"
+      ]
+    },
+    "Studies.Monitor.driverKg": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": []
+    },
+    "Studies.Monitor.driverUnits": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": []
+    },
+    "Studies.Monitor.driver_range": {
+      "kind": "theorem",
+      "line": 71,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.interval",
+        "Studies.Monitor.driverKg",
+        "Studies.Monitor.driverUnits",
+        "Studies.Monitor.gain",
+        "Studies.Monitor.room"
+      ]
+    },
+    "Studies.Monitor.gain": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": []
+    },
+    "Studies.Monitor.minimumGrams": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": []
+    },
+    "Studies.Monitor.outside_threshold": {
+      "kind": "theorem",
+      "line": 79,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.possible",
+        "Studies.Monitor.gain",
+        "Studies.Monitor.plainKg",
+        "Studies.Monitor.plainUnits",
+        "Studies.Monitor.room"
+      ]
+    },
+    "Studies.Monitor.plainKg": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": []
+    },
+    "Studies.Monitor.plainUnits": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": []
+    },
+    "Studies.Monitor.room": {
+      "kind": "def",
+      "line": 67,
+      "path": "proofs/Studies/Monitor.lean",
+      "uses": [
+        "Studies.Monitor.minimumGrams"
+      ]
+    },
     "Studies.OrderBook.accepted": {
       "kind": "def",
       "line": 12,
@@ -12555,6 +12708,7 @@
     "proofs/ResearchLab/Economics/CurtailedStorage.lean": "cefb3db98ec43b306183cd7e6c8b9eb4554d9ca45435c18521faac362a95e5e8",
     "proofs/ResearchLab/Economics/DatedSupply.lean": "3a761d65e9c09ca585c98ad5310b6e591dab36cf72f7a02355d0217222a7231e",
     "proofs/ResearchLab/Economics/DeliveryWindow.lean": "ebd0c8aaca36554a73a0c850f4f2d90eb1fb9bdb754df55946ccd6b901f4b4b5",
+    "proofs/ResearchLab/Economics/DependencyPath.lean": "81b60cc822cffa446ac687e04362f63fcf213364afc9a5451c91147128461eee",
     "proofs/ResearchLab/Economics/Distribution.lean": "8535a7e632cc4cbd1d9bb0e73557adb38e7a935306932320010cf823864ea63e",
     "proofs/ResearchLab/Economics/ExclusiveOffer.lean": "ab5f69c1ed38b9e3890597db1ba66c5c90bf476473eecbafcb429d02d5baaadb",
     "proofs/ResearchLab/Economics/Expansion.lean": "a653cbcdfb74c9aa94d658e467325208917383c7db47a149aec8b2a4664f5bfe",
@@ -12645,6 +12799,7 @@
     "proofs/Studies/MandateComparison.lean": "81ac8fa8e12c45181e0aa448906504c7f63f198ed25c8f5783e1f9bf64676cc2",
     "proofs/Studies/Meter.lean": "da5422eba40678a52bbfe07d3813cbfea51885c8b540f6c16a96ae01bab50126",
     "proofs/Studies/MirrorMass.lean": "2f4523c71cc076f7f4b2e000f8ad6ecc04067f3138e29b0203a023854388c276",
+    "proofs/Studies/Monitor.lean": "4b5ad2a232e5dc157d74f509975856f9c7069bee365a3438d418f9d4163164e1",
     "proofs/Studies/OrderBook.lean": "a57e0d42b2473fc2b9d8db4c38e00d6ce59114e25b8ffb44efb4710df104dfd4",
     "proofs/Studies/OrderLimits.lean": "34a87d8aeee68eabca57f30808041e7006e6ff435bbd5e205cca2f7ae272b878",
     "proofs/Studies/OrderRules.lean": "26bd713b5332c67054a66997c5081f698a9ac808ade09f06b7894a17cba41130",

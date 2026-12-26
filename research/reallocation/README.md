@@ -74,6 +74,7 @@ The difference in levels remains unresolved. A revision or a difference in repor
 
 ## What Lean checks
 
+- [From assembly records to Lean](monitor-proof.md) uses [Studies.Monitor](../../proofs/Studies/Monitor.lean). With one unit per step, explicit stock limits and alternative capacity by the same deadline, `cells_needed` gives the necessary fresh input count. `cutoff_iff` tests flexible stock. Run `just verify-monitor-path` for the selected edges, integer quantities and proof signatures.
 - [Offset](../../proofs/ResearchLab/Economics/Offset.lean) proves the balance, the exact scaling threshold with positive denominator, the interval endpoint test, persistence and the missing-vote conditions. [FailureRate](../../proofs/ResearchLab/Economics/FailureRate.lean) proves the physical floor and gives an example below the 10% screen.
 - [Studies.Reallocation](../../proofs/Studies/Reallocation.lean) applies these comparisons in `missed_half`, `persistent`, `low_path`, `all_exposed` and `two_sources`. [CheckReallocation](../../proofs/CheckReallocation.lean) checks the counts and scaled errors against JSON. [Origins](origins.md) and [values](values.md) give the remaining applications. The proofs take the extracted quantities and the reporting conventions as premises.
 

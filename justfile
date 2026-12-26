@@ -215,6 +215,8 @@ verify-proofs:
     cd proofs && lake env lean CheckAdvantage.lean
     cd proofs && lake env lean CheckSummer.lean
     cd proofs && lake env lean CheckSupplyReview.lean
+    python3 research/reallocation/compile_monitor.py
+    cd proofs && lake env lean CheckMonitor.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -651,6 +653,23 @@ verify-monitor:
 
 verify-monitor-data:
     PYTHONPATH=. uv run --locked --offline python research/reallocation/monitor.py .local/reallocation/monitor
+
+# Check the exact graph projection and print the checked theorem signatures.
+verify-monitor-path:
+    python3 research/reallocation/compile_monitor.py
+    cd proofs && lake build Studies.Monitor && lake env lean CheckMonitor.lean
+
+# In a release archive only, with the existing cache of pinned packages.
+verify-cached-monitor packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    just verify-monitor-path
+
+# Check the compiler against malformed, incomplete and surplus evidence.
+verify-monitor-projection:
+    python3 research/reallocation/compile_monitor.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/reallocation/test_compile_monitor.py
 
 # Vietnam and five other origins, with a separate same-year shipment bound.
 verify-diversion:
