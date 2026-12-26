@@ -1,0 +1,515 @@
+{
+  "nodes": [
+    {
+      "id": "claim:adv-refused",
+      "title": "Gasum refused the payment change and Gasgrid reported zero Imatra entry through the end of August from 21 May",
+      "status": "observed",
+      "test": "Compare the issuer’s dispute terms, operator notice, final positive day and all following days. Separate the purchase commitment from the currency dispute."
+    },
+    {
+      "id": "assumption:adv-summer",
+      "title": "Treat each dated transport limit as available to serve the same observed order. Exclude storage and alternative supply in the main test.",
+      "status": "scenario",
+      "test": "Compare the later technical rates, curtailment, available gas and customer rights. Recompute with the earlier demand and a store."
+    },
+    {
+      "id": "evidence:adv-load",
+      "title": "Seven summers of Gasgrid usage on a gross calorific basis and two full years",
+      "status": "observed",
+      "test": "Check the date columns, workbook labels, annual rounding and a different demand year. Do not equate observed use with all wanted service."
+    },
+    {
+      "id": "claim:adv-calendar",
+      "title": "A smaller contingency schedule covers all 2022 summer dates and the published calendar misses 31. The contingency misses 82 dates using the prior year.",
+      "status": "conditional",
+      "test": "Compare observed service with the same orders and the original schedules. Allow inventory, other supply and a changed schedule in separate checks."
+    },
+    {
+      "id": "evidence:adv-physical",
+      "title": "Gasgrid physical entry at Balticconnector. July is a provisional series in kWh per day.",
+      "status": "observed",
+      "test": "Compare indicators, endpoint, operator, gas date, overlapping extractions and flow status. Keep capacities separate."
+    },
+    {
+      "id": "claim:adv-entry",
+      "title": "All 31 July entries exceeded 12 GWh. The later rate record and Estonia’s exits provide separate consistency checks.",
+      "status": "observed",
+      "test": "A rate is not a delivery. Review all observations and any revisions on each side of the connection."
+    },
+    {
+      "id": "claim:adv-precut",
+      "title": "Use was already about 48 percent below the prior year during April through 20 May",
+      "status": "exploratory",
+      "test": "Require comparable dates, scope and vintages. Demand, weather, price and substitution have no causal separation here."
+    },
+    {
+      "id": "assumption:adv-store",
+      "title": "One interchangeable good can be held without loss. Supply is adjustable up to dated limits. Orders expire and carry equal penalties.",
+      "status": "scenario",
+      "test": "Check storage rights, losses, withdrawal limits, quality, other commitments and priority classes. Any of these can invalidate the single tank calculation."
+    },
+    {
+      "id": "model:adv-dated",
+      "title": "Maximum timely service and the least initial inventory and storage space on a daily schedule",
+      "status": "scenario",
+      "test": "Enumerate all attainable next stocks and amounts served. Compare a forward allocation, a backward recursion and every interval deficit."
+    },
+    {
+      "id": "claim:adv-gas-stock",
+      "title": "The July deficit of the first schedule in 2022 could be covered by 363.9 GWh of storage space with no opening gas",
+      "status": "conditional",
+      "test": "Verify the June surplus, daily cumulative deficit, available storage and the reverse calculation of opening inventory."
+    },
+    {
+      "id": "evidence:adv-regional",
+      "title": "A missing Luhamaa entry from Elering refers to Conexus. The latter reports a positive July total.",
+      "status": "observed",
+      "test": "Inspect missing-value flags and remarks for both operators. Verify the point and direction with the annual assessment."
+    },
+    {
+      "id": "assumption:adv-allocation",
+      "title": "As an extreme assignment, allow all upstream entry to serve Finland instantly with no other obligations or transit losses.",
+      "status": "scenario",
+      "test": "Check dated transit, upstream storage, other customers and a complete mass balance. Move the gas date in both directions."
+    },
+    {
+      "id": "claim:adv-gas-origin",
+      "title": "Despite the larger July upstream total, matching daily Finnish receipts from that point alone would need at least 202.529 GWh on hand at the start, rounded",
+      "status": "conditional",
+      "test": "Find the maximum cumulative shortfall and the inventory vintage. Repeat on both sides of the connection. Origin remains unidentified."
+    },
+    {
+      "id": "assumption:adv-known",
+      "title": "Both players know the summer order and have credible access to the stated alternative before the demand. Total uncovered units alone govern the response at a common marginal cost.",
+      "status": "scenario",
+      "test": "Obtain the actual negotiation horizon, prior access, valuations and remedies. Withdraw the strategic inference if the relief or timing premise fails."
+    },
+    {
+      "id": "claim:adv-gas-game",
+      "title": "The 2022 calendars change initiation on a particular tolerance interval under the bargaining rule. The observed refusal and cutoff cannot be counted as deterrence.",
+      "status": "conditional",
+      "test": "Check the service and entry cutoffs. With a real demand and cutoff, reject the joint interpretation that gives certain adequate coverage and zero net incentive to enter at full coverage."
+    }
+  ],
+  "links": [
+    {
+      "source": "claim:adv-refused",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/summer-files.json#/documents/annual-gasum.pdf",
+        "research/advantage/summer-files.json#/documents/yle.html",
+        "research/advantage/summer-files.json#/documents/halt.html",
+        "research/advantage/summer-files.json#/documents/imatra.csv",
+        "research/advantage/summer-files.json#/documents/entsog-meta.json",
+        "research/advantage/gas_series.py",
+        "research/advantage/summer_report.py",
+        "field:research/advantage/summer-result.json#/entry/imatra_before/positive",
+        "field:research/advantage/summer-result.json#/entry/imatra_last",
+        "field:research/advantage/summer-result.json#/entry/imatra_after/positive",
+        "field:research/advantage/summer-result.json#/entry/imatra_after/days"
+      ],
+      "locator": "research/advantage/finland.md#the-dispute-and-the-dates",
+      "reason": "Gasum page 58 and contemporaneous accounts document the demand and response. Gasgrid records the interruption and the physical series supplies the dates and amounts."
+    },
+    {
+      "source": "research/advantage/finland.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-refused"
+      ],
+      "locator": "research/advantage/finland.md#the-dispute-and-the-dates",
+      "reason": "The parties disagreed about several provisions. No political objective is imputed."
+    },
+    {
+      "source": "evidence:adv-load",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/summer-files.json#/documents/load.xlsx",
+        "research/advantage/summer-files.json#/documents/data.html",
+        "research/advantage/gas_series.py"
+      ],
+      "locator": "research/advantage/finland.md#three-tests-fixed-before-opening-the-daily-records",
+      "reason": "The operator index identifies the workbook. Use B and C in the first two years and C and D subsequently. No imputation for a missing gas day."
+    },
+    {
+      "source": "claim:adv-calendar",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-load",
+        "research/advantage/summer-files.json#/documents/plan.html",
+        "research/advantage/summer-plan.md",
+        "research/advantage/summer-lock.json",
+        "research/advantage/summer.py",
+        "research/advantage/summer_report.py",
+        "field:research/advantage/summer-result.json#/loads/2022/P/order",
+        "field:research/advantage/summer-result.json#/loads/2022/P/available",
+        "field:research/advantage/summer-result.json#/loads/2022/S/available",
+        "field:research/advantage/summer-result.json#/loads/2022/july",
+        "field:research/advantage/summer-result.json#/loads/2022/july_low",
+        "field:research/advantage/summer-result.json#/loads/2022/peak",
+        "field:research/advantage/summer-result.json#/loads/2022/P/miss",
+        "field:research/advantage/summer-result.json#/loads/2022/S/miss",
+        "field:research/advantage/summer-result.json#/loads/2021/peak",
+        "field:research/advantage/summer-result.json#/loads/2021/S/failures"
+      ],
+      "locator": "research/advantage/finland.md#three-tests-fixed-before-opening-the-daily-records",
+      "reason": "The published 12 GWh per day in July was conditional. The alternate constant schedule is for a regional disruption. Actual flows do not define either ceiling."
+    },
+    {
+      "source": "claim:adv-calendar",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-summer"
+      ],
+      "locator": "research/advantage/finland.md#three-tests-fixed-before-opening-the-daily-records",
+      "reason": "Holding the same order across both calendars isolates the timing effect of the advertised limits."
+    },
+    {
+      "source": "claim:adv-calendar",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.GasCalendar.published",
+        "lean:Studies.GasCalendar.contingency",
+        "lean:Studies.GasCalendar.gap",
+        "lean:Studies.GasCalendar.july",
+        "lean:Studies.GasCalendar.paired"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "The unit is kWh, including all 31 July dates. Check dated loads before using the aggregate inequalities."
+    },
+    {
+      "source": "claim:adv-calendar",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GasCalendar.calendars",
+        "lean:Studies.GasCalendar.same_date"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "The unit is kWh, including all 31 July dates. Check dated loads before using the aggregate inequalities."
+    },
+    {
+      "source": "evidence:adv-physical",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/summer-files.json#/documents/api.pdf",
+        "research/advantage/summer-files.json#/documents/entsog-meta.json",
+        "research/advantage/summer-files.json#/documents/july.csv",
+        "research/advantage/summer-files.json#/documents/entry.json",
+        "research/advantage/summer-files.json#/documents/baltic.csv",
+        "research/advantage/gas_series.py",
+        "research/advantage/summer_report.py",
+        "field:research/advantage/summer-result.json#/entry/july/total",
+        "field:research/advantage/summer-result.json#/entry/july/min",
+        "field:research/advantage/summer-result.json#/entry/july/max"
+      ],
+      "locator": "research/advantage/finland.md#three-tests-fixed-before-opening-the-daily-records",
+      "reason": "The July JSON and the two overlapping CSV pulls refer to the same point and dates. No independent replications are counted."
+    },
+    {
+      "source": "claim:adv-entry",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-physical",
+        "research/advantage/summer-files.json#/documents/firm.csv",
+        "research/advantage/summer-files.json#/documents/exit.csv",
+        "research/advantage/summer-files.json#/documents/plan-en.html",
+        "research/advantage/summer.py",
+        "research/advantage/summer-lock.json",
+        "field:research/advantage/summer-result.json#/entry/over",
+        "field:research/advantage/summer-result.json#/entry/firm_july/min",
+        "field:research/advantage/summer-result.json#/entry/firm_july/max",
+        "field:research/advantage/summer-result.json#/entry/above_firm",
+        "field:research/advantage/summer-result.json#/upstream/exit_over"
+      ],
+      "locator": "research/advantage/finland.md#three-tests-fixed-before-opening-the-daily-records",
+      "reason": "The third prediction uses physical entry alone. The technical rates reflect later revisions. The Estonian side uses different clocks and units of precision."
+    },
+    {
+      "source": "research/advantage/finland.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-calendar",
+        "claim:adv-entry"
+      ],
+      "locator": "research/advantage/finland.md#three-tests-fixed-before-opening-the-daily-records",
+      "reason": "Two frozen consequences concern eligibility for delivery. One concerns physical entry. They share observations and have different evidentiary force."
+    },
+    {
+      "source": "claim:adv-precut",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-load",
+        "research/advantage/summer-files.json#/documents/annual-grid.pdf",
+        "research/advantage/summer-files.json#/documents/halt.html",
+        "research/advantage/summer_report.py",
+        "field:research/advantage/summer-result.json#/comparison/2021/april_to_cut",
+        "field:research/advantage/summer-result.json#/comparison/2022/april_to_cut",
+        "field:research/advantage/summer-result.json#/comparison/2021/first_quarter",
+        "field:research/advantage/summer-result.json#/comparison/2022/first_quarter",
+        "field:research/advantage/summer-result.json#/loads/2021/P/order",
+        "field:research/advantage/summer-result.json#/loads/2022/P/order"
+      ],
+      "locator": "research/advantage/finland.md#gas-use-fell-before-the-cutoff",
+      "reason": "Use the dated halt for the boundary. Match daily year sums with rounded annual consumption on pages 23 and 74. The annual report also describes switching fuels."
+    },
+    {
+      "source": "claim:adv-precut",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GasCalendar.earlier_decline"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "Use the actual date ranges. The earlier decline prevents a before and after attribution."
+    },
+    {
+      "source": "research/advantage/finland.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-precut"
+      ],
+      "locator": "research/advantage/finland.md#gas-use-fell-before-the-cutoff",
+      "reason": "The large change preceded the cut. The annual report and daily record are from the same operator."
+    },
+    {
+      "source": "model:adv-dated",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-store"
+      ],
+      "locator": "research/advantage/finland.md#how-much-storage-would-bridge-the-gap",
+      "reason": "Use the least inventory that still permits tomorrow’s order. Refusing available deliveries is allowed."
+    },
+    {
+      "source": "model:adv-dated",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/daily_cover.py",
+        "research/advantage/test_summer.py"
+      ],
+      "locator": "research/advantage/finland.md#how-much-storage-would-bridge-the-gap",
+      "reason": "Exhaustive small integer choices test stock conservation and the best attainable service."
+    },
+    {
+      "source": "model:adv-dated",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DatedSupply.attained",
+        "lean:ResearchLab.DatedSupply.feasible",
+        "lean:ResearchLab.DatedSupply.full",
+        "lean:ResearchLab.DatedSupply.marginal",
+        "lean:ResearchLab.DatedSupply.optimal",
+        "lean:ResearchLab.DatedSupply.peak",
+        "lean:ResearchLab.DatedSupply.tight",
+        "lean:ResearchLab.DatedSupply.within"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "The proof permits unused deliveries and establishes the sharp thresholds with no credit for serving missed demand later."
+    },
+    {
+      "source": "model:adv-dated",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.DatedSupply.Day",
+        "lean:ResearchLab.DatedSupply.Possible",
+        "lean:ResearchLab.DatedSupply.carry",
+        "lean:ResearchLab.DatedSupply.miss",
+        "lean:ResearchLab.DatedSupply.opening",
+        "lean:ResearchLab.DatedSupply.size",
+        "lean:ResearchLab.DatedSupply.total"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "The proof permits unused deliveries and establishes the sharp thresholds with no credit for serving missed demand later."
+    },
+    {
+      "source": "claim:adv-gas-stock",
+      "relation": "uses",
+      "targets": [
+        "model:adv-dated",
+        "evidence:adv-load",
+        "research/advantage/summer-files.json#/documents/plan.html",
+        "research/advantage/summer_report.py",
+        "research/advantage/summer_audit.py",
+        "field:research/advantage/summer-result.json#/loads/2022/P/capacity",
+        "field:research/advantage/summer-result.json#/loads/2022/P/opening",
+        "field:research/advantage/summer-result.json#/loads/2021/S/opening",
+        "field:research/advantage/summer-result.json#/loads/2021/S/capacity"
+      ],
+      "locator": "research/advantage/finland.md#how-much-storage-would-bridge-the-gap",
+      "reason": "Keep observed use and the calendars fixed. The alternative calculation permits storage in place of the no-storage shortcut."
+    },
+    {
+      "source": "research/advantage/finland.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-gas-stock"
+      ],
+      "locator": "research/advantage/finland.md#how-much-storage-would-bridge-the-gap",
+      "reason": "An admissible store is a hypothetical resource with distinct space and opening requirements."
+    },
+    {
+      "source": "evidence:adv-regional",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/summer-files.json#/documents/conexus.pdf",
+        "research/advantage/summer-files.json#/documents/luhamaa.csv",
+        "research/advantage/summer-files.json#/documents/conexus-entry.csv",
+        "research/advantage/summer-files.json#/documents/conexus-exit.csv",
+        "research/advantage/summer-files.json#/documents/varska.csv",
+        "research/advantage/summer-files.json#/documents/entsog-meta.json",
+        "research/advantage/gas_series.py",
+        "field:research/advantage/summer-result.json#/upstream/luhamaa_missing",
+        "field:research/advantage/summer-result.json#/upstream/luhamaa_entry/total",
+        "field:research/advantage/summer-result.json#/upstream/varska/total"
+      ],
+      "locator": "research/advantage/finland.md#did-a-different-route-mean-different-gas",
+      "reason": "Follow the explicit operator referral. Conexus page 13 ties Luhamaa to the Russian connection. A zero at Värska has a different meaning from a missing record."
+    },
+    {
+      "source": "claim:adv-gas-origin",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-physical",
+        "evidence:adv-regional",
+        "model:adv-dated",
+        "research/advantage/summer-files.json#/documents/exit.csv",
+        "research/advantage/summer-files.json#/documents/plan-en.html",
+        "research/advantage/summer_report.py",
+        "research/advantage/summer_audit.py",
+        "field:research/advantage/summer-result.json#/upstream/entry_0/miss",
+        "field:research/advantage/summer-result.json#/upstream/entry_0/opening",
+        "field:research/advantage/summer-result.json#/upstream/entry_0/capacity",
+        "field:research/advantage/summer-result.json#/upstream/exit_0/opening",
+        "field:research/advantage/summer-result.json#/upstream/entry_-1/opening",
+        "field:research/advantage/summer-result.json#/upstream/entry_1/opening"
+      ],
+      "locator": "research/advantage/finland.md#did-a-different-route-mean-different-gas",
+      "reason": "The comparison uses Wh for precision on the Estonian side and the summer tables for chronology. Positive regional entry alone does not establish a path to a buyer."
+    },
+    {
+      "source": "claim:adv-gas-origin",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-allocation"
+      ],
+      "locator": "research/advantage/finland.md#did-a-different-route-mean-different-gas",
+      "reason": "The hypothetical upstream allocation bounds the service those entries could explain under explicit inventory conditions."
+    },
+    {
+      "source": "claim:adv-gas-origin",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GasCalendar.july_entry"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "The comparison scales the Finnish kWh and Estonian Wh correctly. Full matching uses a hypothetical opening stock."
+    },
+    {
+      "source": "research/advantage/finland.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-gas-origin"
+      ],
+      "locator": "research/advantage/finland.md#did-a-different-route-mean-different-gas",
+      "reason": "Origin remains unresolved even though the two observed monthly quantities have a strict ordering."
+    },
+    {
+      "source": "claim:adv-gas-game",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-calendar",
+        "claim:adv-refused",
+        "model:adv-dated",
+        "model:relief-game"
+      ],
+      "locator": "research/advantage/finland.md#what-follows-for-bargaining",
+      "reason": "Keep the sender cutoff and receiver value rule fixed across plans. Actual firm choices test the interpretation but cannot select the payoffs."
+    },
+    {
+      "source": "claim:adv-gas-game",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-known"
+      ],
+      "locator": "research/advantage/finland.md#what-follows-for-bargaining",
+      "reason": "Using the service gap as the political loss is conditional. Technical ability and negotiated access are separate."
+    },
+    {
+      "source": "claim:adv-gas-game",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DatedSupply.deterrence"
+      ],
+      "locator": "research/advantage/finland.md#what-follows-for-bargaining",
+      "reason": "For a linear service loss, attainable coverage and the sender and receiver cutoffs imply an exact entry test."
+    },
+    {
+      "source": "claim:adv-gas-game",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.GasCalendar.pressure"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "Compare two calendars against the same order and continuation game in kWh. The aggregate shortfalls remain checked data."
+    },
+    {
+      "source": "claim:adv-gas-game",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GasCalendar.threshold",
+        "lean:Studies.GasCalendar.application",
+        "lean:Studies.GasCalendar.switch"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "Compare two calendars against the same order and continuation game in kWh. The aggregate shortfalls remain checked data."
+    },
+    {
+      "source": "research/advantage/finland.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-gas-game"
+      ],
+      "locator": "research/advantage/finland.md#what-follows-for-bargaining",
+      "reason": "The conditional entry comparison is not an estimate of the motive behind this contract dispute."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-gas-game",
+        "claim:adv-calendar",
+        "claim:adv-entry",
+        "claim:adv-precut",
+        "claim:adv-gas-origin",
+        "claim:adv-gas-stock"
+      ],
+      "locator": "research/advantage/finland.md#what-follows-for-bargaining",
+      "reason": "Distinguish the date of independent usable output from later market share. Test refusal and follow-through against the actual dated contract record."
+    },
+    {
+      "source": "research/advantage/finland.md",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/summer-result.json",
+        "research/advantage/summer-files.json",
+        "research/advantage/summer-search.json",
+        "research/advantage/summer_report.py",
+        "research/advantage/summer_audit.py",
+        "research/advantage/test_summer.py",
+        "proofs/CheckSummer.lean"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "The joint replay checks the public aggregates and pipes private calendars into proof definitions. The search register reports the limited abstract coverage."
+    },
+    {
+      "source": "research/advantage/finland.md",
+      "relation": "context",
+      "targets": [
+        "lean:ResearchLab.Economics.buffer_iff",
+        "lean:ResearchLab.Flow.deadline_iff",
+        "pmid:21563383"
+      ],
+      "locator": "research/advantage/finland.md#proofs-and-replay",
+      "reason": "Compare unrestricted waiting jobs and a tank with fixed net inflow. The single library hit on Polish industry supplies no gas observation."
+    }
+  ]
+}

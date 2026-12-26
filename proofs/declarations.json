@@ -1659,6 +1659,179 @@
         "ResearchLab.CurtailedStorage.necessary"
       ]
     },
+    "ResearchLab.DatedSupply.Day": {
+      "kind": "structure",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": []
+    },
+    "ResearchLab.DatedSupply.Possible": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day"
+      ]
+    },
+    "ResearchLab.DatedSupply.attained": {
+      "kind": "theorem",
+      "line": 44,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.miss"
+      ]
+    },
+    "ResearchLab.DatedSupply.carry": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day"
+      ]
+    },
+    "ResearchLab.DatedSupply.deterrence": {
+      "kind": "theorem",
+      "line": 122,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.attained",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.optimal",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.DatedSupply.within",
+        "ResearchLab.Refusal.Terms",
+        "ResearchLab.Refusal.absorb",
+        "ResearchLab.Refusal.contest",
+        "ResearchLab.Refusal.deter",
+        "ResearchLab.Refusal.necessary",
+        "ResearchLab.Relief.starts"
+      ]
+    },
+    "ResearchLab.DatedSupply.feasible": {
+      "kind": "theorem",
+      "line": 104,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.attained",
+        "ResearchLab.DatedSupply.full",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.DatedSupply.optimal",
+        "ResearchLab.DatedSupply.size"
+      ]
+    },
+    "ResearchLab.DatedSupply.full": {
+      "kind": "theorem",
+      "line": 93,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.DatedSupply.peak",
+        "ResearchLab.DatedSupply.size"
+      ]
+    },
+    "ResearchLab.DatedSupply.marginal": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.miss"
+      ]
+    },
+    "ResearchLab.DatedSupply.miss": {
+      "kind": "def",
+      "line": 29,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry"
+      ]
+    },
+    "ResearchLab.DatedSupply.opening": {
+      "kind": "def",
+      "line": 79,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.total"
+      ]
+    },
+    "ResearchLab.DatedSupply.optimal": {
+      "kind": "theorem",
+      "line": 56,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.marginal",
+        "ResearchLab.DatedSupply.miss"
+      ]
+    },
+    "ResearchLab.DatedSupply.peak": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.DatedSupply.size"
+      ]
+    },
+    "ResearchLab.DatedSupply.size": {
+      "kind": "def",
+      "line": 84,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.DatedSupply.total"
+      ]
+    },
+    "ResearchLab.DatedSupply.tight": {
+      "kind": "theorem",
+      "line": 115,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.feasible",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.DatedSupply.peak",
+        "ResearchLab.DatedSupply.size"
+      ]
+    },
+    "ResearchLab.DatedSupply.total": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day"
+      ]
+    },
+    "ResearchLab.DatedSupply.within": {
+      "kind": "theorem",
+      "line": 69,
+      "path": "proofs/ResearchLab/Economics/DatedSupply.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.total"
+      ]
+    },
     "ResearchLab.DeliveryWindow.accepted": {
       "kind": "def",
       "line": 12,
@@ -9253,6 +9426,135 @@
         "Studies.FiveClasses.ramp"
       ]
     },
+    "Studies.GasCalendar.application": {
+      "kind": "theorem",
+      "line": 63,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.Refusal.Terms",
+        "ResearchLab.Refusal.absorb",
+        "Studies.GasCalendar.gap",
+        "Studies.GasCalendar.pressure",
+        "Studies.GasCalendar.switch"
+      ]
+    },
+    "Studies.GasCalendar.calendars": {
+      "kind": "theorem",
+      "line": 54,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": [
+        "Studies.GasCalendar.contingency",
+        "Studies.GasCalendar.gap",
+        "Studies.GasCalendar.published"
+      ]
+    },
+    "Studies.GasCalendar.contingency": {
+      "kind": "def",
+      "line": 50,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": []
+    },
+    "Studies.GasCalendar.earlier_decline": {
+      "kind": "theorem",
+      "line": 73,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": []
+    },
+    "Studies.GasCalendar.gap": {
+      "kind": "def",
+      "line": 52,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": [
+        "Studies.GasCalendar.july"
+      ]
+    },
+    "Studies.GasCalendar.july": {
+      "kind": "def",
+      "line": 51,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": []
+    },
+    "Studies.GasCalendar.july_entry": {
+      "kind": "theorem",
+      "line": 79,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": []
+    },
+    "Studies.GasCalendar.paired": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day"
+      ]
+    },
+    "Studies.GasCalendar.pressure": {
+      "kind": "def",
+      "line": 23,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.Refusal.Terms",
+        "ResearchLab.Refusal.contest",
+        "ResearchLab.Relief.starts"
+      ]
+    },
+    "Studies.GasCalendar.published": {
+      "kind": "def",
+      "line": 49,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": []
+    },
+    "Studies.GasCalendar.same_date": {
+      "kind": "theorem",
+      "line": 14,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.total",
+        "Studies.GasCalendar.paired"
+      ]
+    },
+    "Studies.GasCalendar.switch": {
+      "kind": "theorem",
+      "line": 37,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.Refusal.Terms",
+        "ResearchLab.Refusal.absorb",
+        "Studies.GasCalendar.pressure",
+        "Studies.GasCalendar.threshold"
+      ]
+    },
+    "Studies.GasCalendar.threshold": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/Studies/GasCalendar.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.attained",
+        "ResearchLab.DatedSupply.deterrence",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.optimal",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.Refusal.Terms",
+        "ResearchLab.Refusal.absorb",
+        "ResearchLab.Refusal.contest",
+        "ResearchLab.Relief.starts",
+        "Studies.GasCalendar.pressure"
+      ]
+    },
     "Studies.Hosts.indivisible": {
       "kind": "theorem",
       "line": 51,
@@ -12078,6 +12380,7 @@
     "proofs/ResearchLab/Economics/CountTail.lean": "cb3cbb1b4b447be6a886d4b6d9d08ca3ae327eee2db2761b5a04129cbb0bcec3",
     "proofs/ResearchLab/Economics/Crisis.lean": "5d697702f58d3c7a4f319002f48cdd09ddc91402624ad84d4a1c9cef2bf750c4",
     "proofs/ResearchLab/Economics/CurtailedStorage.lean": "cefb3db98ec43b306183cd7e6c8b9eb4554d9ca45435c18521faac362a95e5e8",
+    "proofs/ResearchLab/Economics/DatedSupply.lean": "3a761d65e9c09ca585c98ad5310b6e591dab36cf72f7a02355d0217222a7231e",
     "proofs/ResearchLab/Economics/DeliveryWindow.lean": "ebd0c8aaca36554a73a0c850f4f2d90eb1fb9bdb754df55946ccd6b901f4b4b5",
     "proofs/ResearchLab/Economics/Distribution.lean": "8535a7e632cc4cbd1d9bb0e73557adb38e7a935306932320010cf823864ea63e",
     "proofs/ResearchLab/Economics/ExclusiveOffer.lean": "ab5f69c1ed38b9e3890597db1ba66c5c90bf476473eecbafcb429d02d5baaadb",
@@ -12159,6 +12462,7 @@
     "proofs/Studies/EnergyChanges.lean": "29efdd545c7988d8aa5c5ba383a261d7b324c90f1e8ae5beaadb5ee49d5545e4",
     "proofs/Studies/Expansion.lean": "0f0adeb2d675d649f28f5e3ce3337e611e1c04338f7e2307f29161c09e952cdf",
     "proofs/Studies/FactoryRamp.lean": "3ddf3efb520e06a4b7299ea5c331f48d598d8e1b8f9bd7c8cd569c2b6a31619c",
+    "proofs/Studies/GasCalendar.lean": "7a86b751036dfec11bb8ac9e250659633de92ccaa28c30b4b8ae4c3cc8c8673c",
     "proofs/Studies/GpuRentals.lean": "44206098736cb0b726fce305a35f223a8435f001574d3a40312b77f90acc473e",
     "proofs/Studies/Hosts.lean": "1d64404b9a2e26f89e80713f1154d079f6acf066a76d3c5c318423b4c90eda46",
     "proofs/Studies/ImportCalendar.lean": "d12ee9dc40bb51c5a75092703f7639583fe08fee62e3765ff76ad3269ea0634f",

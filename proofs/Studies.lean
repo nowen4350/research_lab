@@ -58,3 +58,4 @@ import Studies.Survival
 import Studies.CapitalShift
 import Studies.PermitPilot
 import Studies.SolarPower
+import Studies.GasCalendar

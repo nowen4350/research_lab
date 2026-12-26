@@ -326,6 +326,32 @@ def test_advantage_evidence_does_not_calibrate_the_games(lab):
     assert games <= lab.walk("q:worlds.power").keys()
 
 
+def test_dated_gas_records_have_distinct_roles(lab):
+    origin = "claim:adv-gas-origin"
+    refused = "claim:adv-refused"
+    calendar = "claim:adv-calendar"
+    premise = "claim:adv-gas-game"
+    border = "research/advantage/summer-files.json#/documents/"
+    regional = lab.affected([border + "conexus-entry.csv"])
+    assert origin in regional
+    assert {calendar, refused, premise, "claim:adv-entry"}.isdisjoint(regional)
+    load = lab.affected([border + "load.xlsx"])
+    assert {calendar, premise, "claim:adv-gas-stock", "claim:adv-precut"} <= load
+    assert {refused, origin, "claim:adv-entry"}.isdisjoint(load)
+    event = lab.affected([border + "imatra.csv"])
+    assert {refused, premise} <= event
+    assert {calendar, origin, "claim:adv-entry"}.isdisjoint(event)
+
+
+def test_political_expectations_are_separate_from_physical_feasibility(lab):
+    belief = lab.affected(["assumption:adv-known"])
+    assert "claim:adv-gas-game" in belief
+    assert {"claim:adv-calendar", "claim:adv-gas-stock", "claim:adv-refused"}.isdisjoint(belief)
+    assert "lean:ResearchLab.DatedSupply.deterrence" in lab.walk("claim:adv-gas-game")
+    assert "lean:ResearchLab.DatedSupply.deterrence" not in lab.walk("claim:adv-gas-stock")
+    assert "lean:ResearchLab.DatedSupply.feasible" in lab.walk("claim:adv-gas-stock")
+
+
 def test_graph_change_includes_removed_support():
     before, after = Knowledge(), Knowledge()
     for db in [before, after]:

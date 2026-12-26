@@ -78,3 +78,4 @@ import ResearchLab.Economics.ExclusiveOffer
 import ResearchLab.Economics.StageShare
 import ResearchLab.Economics.CapitalLead
 import ResearchLab.Economics.Refusal
+import ResearchLab.Economics.DatedSupply

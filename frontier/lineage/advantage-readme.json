@@ -61,6 +61,29 @@
       ],
       "locator": "research/advantage/README.md#replay",
       "reason": "The release pins the tested commit, four checks and all 34 source digests. The Lean packages are supplied separately."
+    },
+    {
+      "source": "research/advantage/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-calendar",
+        "claim:adv-refused",
+        "claim:adv-gas-game",
+        "claim:adv-precut",
+        "claim:adv-entry"
+      ],
+      "locator": "research/advantage/README.md#what-the-evidence-supports",
+      "reason": "The Finnish case compares the summer contingencies with use in two years. Earlier declines and the later revised route limit political interpretation."
+    },
+    {
+      "source": "research/advantage/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/summer-files.json",
+        "research/advantage/summer_report.py"
+      ],
+      "locator": "research/advantage/README.md#replay",
+      "reason": "The dated study has a separate set of operating records and a separate replay from the original release."
     }
   ]
 }

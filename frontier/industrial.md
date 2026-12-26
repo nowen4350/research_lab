@@ -2,7 +2,7 @@
 
 **[Top question for the lab](questions.md#worlds-power)**  When software gets cheaper, who can turn the saving into lasting bargaining power? Compare the incumbent’s extra accepted output with the challenger’s time to qualify. Trace where the income goes and what a buyer must pay to keep an independent alternative. Test each link separately before comparing countries.
 
-[First results](../research/advantage/) separate a gain in share, the right to refuse a demand, and the income retained by owners. The [observed installer result](../research/advantage/permits.md) shrinks under prior-watt weights. The [contract case](../research/advantage/contracts.md) identifies where an optional quantity can be mistaken for delivery.
+[First results](../research/advantage/) separate a gain in share, the right to refuse a demand, and the income retained by owners. [A documented refusal](../research/advantage/finland.md) illustrates why an alternative needs to work on the actual delivery dates. The [observed installer result](../research/advantage/permits.md) shrinks under prior-watt weights. The [contract case](../research/advantage/contracts.md) identifies where an optional quantity can be mistaken for delivery.
 
 **Start with a matched order.** Fix the product revision, acceptance test, destination, prior commitments and due dates. For each plant count units accepted on time by days 30, 90 and 365 after an interruption. These are proposed observation windows. Preserve original deadlines too. A late catch-up can clear a backlog without undoing a missed order.
 

@@ -130,6 +130,7 @@ The [tariff-line comparison](../research/reallocation/) uses [two years of origi
 - [Exclusive offers](ResearchLab/Economics/ExclusiveOffer.lean) price the best competing use. [The project menu](Studies/BackupMenu.lean) reuses the earlier pressure game to check [who pays a premium](../research/advantage/offers.md).
 - [Qualification time](ResearchLab/Economics/QualificationWait.lean) prices a commitment before the first cash shortfall. [Divisible durations](ResearchLab/Economics/ContinuousCover.lean) test the role of a whole period. [Survival](Studies/Survival.lean) applies both to [the timing example](../research/advantage/timing.md).
 - [PermitPilot](Studies/PermitPilot.lean) compares [equal-city and prior-watt weights](../research/advantage/permits.md). [SolarPower](Studies/SolarPower.lean) checks [stage constraints](../research/advantage/factories.md) and a [discrepancy across sources](../research/advantage/origin.md).
+- [Daily supply](ResearchLab/Economics/DatedSupply.lean) gives the optimal service and simultaneous minima for opening stock and storage space. [GasCalendar](Studies/GasCalendar.lean) joins both calendars to a common incentive threshold. [CheckSummer](CheckSummer.lean) checks 22 aggregates, and `just verify-summer-lean .local` evaluates the definitions on [24 private calendars](../research/advantage/finland.md#proofs-and-replay).
 
 ## Economics source pins
 

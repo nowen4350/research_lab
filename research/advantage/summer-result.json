@@ -1,0 +1,360 @@
+{
+  "unit": "kWh except upstream in Wh",
+  "decisions": {
+    "cover": true,
+    "reversal": true,
+    "use": true
+  },
+  "loads": {
+    "2020": {
+      "peak": 78700000,
+      "july": 1647300000,
+      "july_low": 44400000,
+      "P": {
+        "order": 5060400000,
+        "available": 4143600000,
+        "miss": 1368500000,
+        "failures": 48,
+        "opening": 1148300000,
+        "capacity": 1345500000,
+        "first": "2020-06-20"
+      },
+      "S": {
+        "order": 5060400000,
+        "available": 3731520000,
+        "miss": 1328880000,
+        "failures": 92,
+        "opening": 1328880000,
+        "capacity": 1328880000,
+        "first": "2020-06-01"
+      }
+    },
+    "2021": {
+      "peak": 65000000,
+      "july": 1428700000,
+      "july_low": 42400000,
+      "P": {
+        "order": 4260900000,
+        "available": 4143600000,
+        "miss": 1071300000,
+        "failures": 37,
+        "opening": 622800000,
+        "capacity": 1062700000,
+        "first": "2021-06-20"
+      },
+      "S": {
+        "order": 4260900000,
+        "available": 3731520000,
+        "miss": 573780000,
+        "failures": 82,
+        "opening": 529380000,
+        "capacity": 572460000,
+        "first": "2021-06-09"
+      },
+      "without_july": {
+        "order": 4260900000,
+        "available": 3771600000,
+        "miss": 1443300000,
+        "failures": 37,
+        "opening": 994800000,
+        "capacity": 1434700000,
+        "first": "2021-06-20"
+      },
+      "later_rates": {
+        "order": 4260900000,
+        "available": 5695599744,
+        "miss": 32500256,
+        "failures": 11,
+        "opening": 0,
+        "capacity": 13500000,
+        "first": "2021-06-20"
+      }
+    },
+    "2022": {
+      "peak": 31500000,
+      "july": 735900000,
+      "july_low": 19200000,
+      "P": {
+        "order": 2253500000,
+        "available": 4143600000,
+        "miss": 363900000,
+        "failures": 31,
+        "opening": 0,
+        "capacity": 363900000,
+        "first": "2022-07-01"
+      },
+      "S": {
+        "order": 2253500000,
+        "available": 3731520000,
+        "miss": 0,
+        "failures": 0,
+        "opening": 0,
+        "capacity": 0,
+        "first": null
+      },
+      "without_july": {
+        "order": 2253500000,
+        "available": 3771600000,
+        "miss": 735900000,
+        "failures": 31,
+        "opening": 0,
+        "capacity": 735900000,
+        "first": "2022-07-01"
+      },
+      "later_rates": {
+        "order": 2253500000,
+        "available": 5695599744,
+        "miss": 0,
+        "failures": 0,
+        "opening": 0,
+        "capacity": 0,
+        "first": null
+      }
+    },
+    "2023": {
+      "peak": 41300000,
+      "july": 908200000,
+      "july_low": 25400000,
+      "P": {
+        "order": 2817100000,
+        "available": 4143600000,
+        "miss": 536200000,
+        "failures": 31,
+        "opening": 0,
+        "capacity": 536200000,
+        "first": "2023-07-01"
+      },
+      "S": {
+        "order": 2817100000,
+        "available": 3731520000,
+        "miss": 1180000,
+        "failures": 2,
+        "opening": 0,
+        "capacity": 740000,
+        "first": "2023-08-18"
+      }
+    },
+    "2024": {
+      "peak": 41400000,
+      "july": 868700000,
+      "july_low": 25900000,
+      "P": {
+        "order": 2796900000,
+        "available": 4143600000,
+        "miss": 496700000,
+        "failures": 31,
+        "opening": 0,
+        "capacity": 496700000,
+        "first": "2024-07-01"
+      },
+      "S": {
+        "order": 2796900000,
+        "available": 3731520000,
+        "miss": 2320000,
+        "failures": 3,
+        "opening": 0,
+        "capacity": 1480000,
+        "first": "2024-06-03"
+      }
+    },
+    "2025": {
+      "peak": 40300000,
+      "july": 702400000,
+      "july_low": 19700000,
+      "P": {
+        "order": 2378000000,
+        "available": 4143600000,
+        "miss": 330400000,
+        "failures": 31,
+        "opening": 0,
+        "capacity": 330400000,
+        "first": "2025-07-01"
+      },
+      "S": {
+        "order": 2378000000,
+        "available": 3731520000,
+        "miss": 0,
+        "failures": 0,
+        "opening": 0,
+        "capacity": 0,
+        "first": null
+      }
+    },
+    "2026": {
+      "peak": 43500000,
+      "july": 598800000,
+      "july_low": 16000000,
+      "P": {
+        "order": 2035300000,
+        "available": 4143600000,
+        "miss": 226800000,
+        "failures": 31,
+        "opening": 0,
+        "capacity": 226800000,
+        "first": "2026-07-01"
+      },
+      "S": {
+        "order": 2035300000,
+        "available": 3731520000,
+        "miss": 2940000,
+        "failures": 1,
+        "opening": 2940000,
+        "capacity": 2940000,
+        "first": "2026-06-01"
+      }
+    }
+  },
+  "comparison": {
+    "2021": {
+      "first_quarter": 10518800000,
+      "april_to_cut": 2607700000,
+      "end_may": 364800000,
+      "full_year": 25090800000
+    },
+    "2022": {
+      "first_quarter": 4906200000,
+      "april_to_cut": 1367000000,
+      "end_may": 289700000,
+      "full_year": 11870300000
+    }
+  },
+  "entry": {
+    "imatra_before": {
+      "total": 784080855,
+      "days": 20,
+      "positive": 20,
+      "min": 27364115,
+      "max": 45912164
+    },
+    "imatra_after": {
+      "total": 0,
+      "days": 103,
+      "positive": 0,
+      "min": 0,
+      "max": 0
+    },
+    "imatra_last": 33769514,
+    "baltic": {
+      "total": 2255821367,
+      "days": 92,
+      "positive": 92,
+      "min": 16726505,
+      "max": 32478995
+    },
+    "july": {
+      "total": 727541351,
+      "days": 31,
+      "positive": 31,
+      "min": 19252701,
+      "max": 27380893
+    },
+    "over": 31,
+    "firm": {
+      "total": 5695599744,
+      "days": 92,
+      "positive": 92,
+      "min": 43200000,
+      "max": 65400000
+    },
+    "firm_july": {
+      "total": 2005200000,
+      "days": 31,
+      "positive": 31,
+      "min": 43200000,
+      "max": 65400000
+    },
+    "above_firm": 0
+  },
+  "upstream": {
+    "luhamaa_missing": 31,
+    "luhamaa_entry": {
+      "total": 910214682000,
+      "days": 31,
+      "positive": 31,
+      "min": 192000,
+      "max": 88815562000
+    },
+    "luhamaa_exit": {
+      "total": 0,
+      "days": 31,
+      "positive": 0,
+      "min": 0,
+      "max": 0
+    },
+    "varska": {
+      "total": 0,
+      "days": 31,
+      "positive": 0,
+      "min": 0,
+      "max": 0
+    },
+    "estonian_exit": {
+      "total": 728632559245,
+      "days": 31,
+      "positive": 31,
+      "min": 19414310036,
+      "max": 27272188365
+    },
+    "exit_over": 31,
+    "abs_difference": 6166866323,
+    "max_difference": 608040603,
+    "entry_-1": {
+      "order": 727541351000,
+      "available": 865998427000,
+      "miss": 394642889000,
+      "failures": 17,
+      "opening": 219993860000,
+      "capacity": 320834537000,
+      "first": "2022-07-06"
+    },
+    "entry_0": {
+      "order": 727541351000,
+      "available": 910214682000,
+      "miss": 378830683000,
+      "failures": 16,
+      "opening": 202528913000,
+      "capacity": 327371761000,
+      "first": "2022-07-07"
+    },
+    "entry_1": {
+      "order": 727541351000,
+      "available": 974683654000,
+      "miss": 359624064000,
+      "failures": 16,
+      "opening": 163777489000,
+      "capacity": 332791782000,
+      "first": "2022-07-04"
+    },
+    "exit_-1": {
+      "order": 728632559245,
+      "available": 865998427000,
+      "miss": 396340458351,
+      "failures": 17,
+      "opening": 220858888002,
+      "capacity": 321705024711,
+      "first": "2022-07-06"
+    },
+    "exit_0": {
+      "order": 728632559245,
+      "available": 910214682000,
+      "miss": 380276058363,
+      "failures": 16,
+      "opening": 203228013556,
+      "capacity": 328070874874,
+      "first": "2022-07-07"
+    },
+    "exit_1": {
+      "order": 728632559245,
+      "available": 974683654000,
+      "miss": 360833644384,
+      "failures": 16,
+      "opening": 164314829556,
+      "capacity": 333065634640,
+      "first": "2022-07-04"
+    }
+  },
+  "enumeration": {
+    "cases": 7290,
+    "choices": 194859
+  }
+}

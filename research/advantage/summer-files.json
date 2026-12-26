@@ -1,0 +1,278 @@
+{
+  "retrieved": "2026-12-26",
+  "inventory": "Calendar study, 2022 Finland. Encodings or periods that overlap are checks on the same data. PDF pages count from the cover. The longer operating records are exploratory.",
+  "documents": {
+    "annual-gasum.pdf": {
+      "format": "pdf",
+      "url": "https://www.gasum.com/globalassets/files/pdf/reporting/2022/gasum-financialreport-2022.pdf",
+      "bytes": 725030,
+      "sha256": "0c66d32ab1b484cbdb1d96d12d3fb0d20f87b9e1187efd5b8b67e298bd734daf",
+      "checks": [
+        {
+          "page": 58,
+          "text": "Gasum did not accept this demand"
+        },
+        {
+          "page": 58,
+          "text": "minimum purchase"
+        },
+        {
+          "page": 58,
+          "text": "Gazprom Export ceased gas supplies"
+        },
+        {
+          "page": 58,
+          "text": "not obligated to pay in rubles"
+        }
+      ]
+    },
+    "annual-grid.pdf": {
+      "format": "pdf",
+      "url": "https://gasgrid.fi/wp-content/uploads/Gasgrid_Finland_Annual-Report_2022.pdf",
+      "bytes": 6819004,
+      "sha256": "29b1ce0ca89886651de9da69a4e70183aeefbb8ba3587abe1470516c647d52a8",
+      "checks": [
+        {
+          "page": 23,
+          "text": "Balticconnector remained the only import channel"
+        },
+        {
+          "page": 23,
+          "text": "Hamina LNG terminal was connected"
+        },
+        {
+          "page": 74,
+          "text": "11.9 TWh"
+        },
+        {
+          "page": 23,
+          "text": "7.4 TWh (6.3 TWh)"
+        },
+        {
+          "page": 23,
+          "text": "4.7 TWh (18.8 TWh)"
+        },
+        {
+          "page": 23,
+          "text": "alternative fuels"
+        }
+      ]
+    },
+    "api.pdf": {
+      "format": "pdf",
+      "url": "https://transparency.entsog.eu/api/archiveDirectories/8/api-manual/ENTSOG_TP_API_UserManual_v3.0.pdf",
+      "bytes": 4558285,
+      "sha256": "77e5b09199c94816884dd81145381023274397854b07c5ff8580a99d848b009f",
+      "checks": [
+        {
+          "page": 15,
+          "text": "pointDirection"
+        },
+        {
+          "page": 14,
+          "text": "Physical Flow"
+        },
+        {
+          "page": 14,
+          "text": "Firm Technical"
+        }
+      ]
+    },
+    "baltic.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=FI-TSO-0003ITP-00550entry&from=2022-05-01&to=2022-09-02&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=155",
+      "bytes": 36564,
+      "sha256": "b2344527d4f3db03648eaf60b646aba3cf194ff53551c5ca4261879d5ca1051c"
+    },
+    "conexus-entry.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=LV-TSO-0001ITP-00493entry&from=2022-05-01&to=2022-09-02&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=155",
+      "bytes": 33647,
+      "sha256": "2983145c1fca65a33fb0aff26ead50437d616afe8d44db8ccb57aae9d5d2ba7a"
+    },
+    "conexus-exit.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=LV-TSO-0001ITP-00493exit&from=2022-05-01&to=2022-09-02&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=155",
+      "bytes": 32822,
+      "sha256": "6977f6c93e6d44b9f02a592c240359063d685e6558362fb6577b0922e19f58b4"
+    },
+    "conexus.pdf": {
+      "format": "pdf",
+      "url": "https://conexus.lv/uploads/filedir/Zinojumi/ENG_2022_TSO_annual_assessment_report_FINAL.pdf",
+      "bytes": 3458965,
+      "sha256": "f5f95d837e2eba1ed94b7d363af99ef5fc9cc6e5ad8af159339b59a680a7dbe7",
+      "checks": [
+        {
+          "page": 13,
+          "text": "Russia via the Luhamaa"
+        },
+        {
+          "page": 13,
+          "text": "5,112"
+        },
+        {
+          "page": 13,
+          "text": "Kiemenai"
+        },
+        {
+          "page": 17,
+          "text": "7.5 TWh"
+        }
+      ]
+    },
+    "data.html": {
+      "format": "html",
+      "url": "https://gasgrid.fi/en/gas-business/transparency-and-market-information/",
+      "bytes": 215580,
+      "sha256": "d8f81dceef9b0bcca032300bc51300d8f790e915c1bfc708e84c6a3b6c34de8a",
+      "checks": [
+        {
+          "text": "Gas-consumption-in-Finland 7.12.2026"
+        },
+        {
+          "text": "ENTSOG"
+        }
+      ]
+    },
+    "entry.json": {
+      "format": "json",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas?pointDirection=FI-TSO-0003ITP-00550entry&from=2022-07-01&to=2022-08-01&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=99",
+      "bytes": 32298,
+      "sha256": "218aaa026fe1fd81415eeae44e6446d7539db4d8601e2f301fada2c777afd403"
+    },
+    "entsog-meta.json": {
+      "format": "json",
+      "url": "https://transparency.entsog.eu/api/v1/operatorpointdirections?countryKey=FI&limit=-1",
+      "bytes": 5825130,
+      "sha256": "5cc595d990391d60b31e8fc2cfe6e515e85ebea801b84840d6325463b87504e5"
+    },
+    "exit.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=EE-TSO-0001ITP-00550exit&from=2022-05-01&to=2022-09-02&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=155",
+      "bytes": 35200,
+      "sha256": "7e14802c95b7cdaadcd63c2083121284cbb1a2da136ddd34e898f0e56a73117a"
+    },
+    "firm.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=FI-TSO-0003ITP-00550entry&from=2022-05-01&to=2022-09-02&indicator=Firm%20Technical&periodType=day&timeZone=CET&limit=155",
+      "bytes": 3582,
+      "sha256": "daac22ba572f92a1cde85e79085189d0ab953b77a57f86927f4d1e22a130ae8d"
+    },
+    "halt.html": {
+      "format": "html",
+      "url": "https://gasgrid.fi/en/bulletins/gas-supplies-through-the-imatra-entry-point-have-been-stopped/",
+      "bytes": 186645,
+      "sha256": "27c8b355cef2366444781a7812cdb98ac4871a1b2e6bd435777edcbd56d9aee5",
+      "checks": [
+        {
+          "text": "21.05.2022"
+        },
+        {
+          "text": "gas system is currently in balance"
+        },
+        {
+          "text": "Balticconnector"
+        }
+      ]
+    },
+    "imatra.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=FI-TSO-0003ITP-00024entry&from=2022-05-01&to=2022-09-02&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=155",
+      "bytes": 34587,
+      "sha256": "7ac97b71b8f0ea83c1219dca258fde72a00089a5d2286c358e2b3b1085487b7b"
+    },
+    "july.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=FI-TSO-0003ITP-00550entry&from=2022-06-29&to=2022-08-02&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=99",
+      "bytes": 10597,
+      "sha256": "d8592837c5d6ca691f36f00d27a8357a7407050b0d774ecc91658a2fbe97f495"
+    },
+    "load.xlsx": {
+      "format": "xlsx",
+      "url": "https://gasgrid.fi/wp-content/uploads/2026/12/Gas-consumption-in-Finland-7.12.2026-1.xlsx",
+      "bytes": 106149,
+      "sha256": "64111997482dadf396f1926e694a3d3a067b409791b5544e89dcd17a6ca66280"
+    },
+    "luhamaa.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=EE-TSO-0001ITP-00493entry&from=2022-05-01&to=2022-09-02&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=155",
+      "bytes": 46587,
+      "sha256": "fd3cccc77222652b7717a0e466e6f09e9daf245fc697aba517bfb3818bc33367"
+    },
+    "plan-en.html": {
+      "format": "html",
+      "url": "https://gasgrid.fi/en/bulletins/the-supplementary-document-on-technical-capacity-of-balticconnector-interconnection-point-in-the-summer-2022-4/",
+      "bytes": 210697,
+      "sha256": "310c33533a9341f49c7c3a62cacca42e458b81c4011e8abd9bfbd82a90eeae3a",
+      "checks": [
+        {
+          "text": "02.06.2022"
+        },
+        {
+          "text": "1.7.2022 31.7.2022 65,4"
+        },
+        {
+          "text": "Imatra, Värska and Luhamaa points"
+        },
+        {
+          "text": "40,56"
+        },
+        {
+          "text": "usage of Inčukalns"
+        }
+      ]
+    },
+    "plan.html": {
+      "format": "html",
+      "url": "https://gasgrid.fi/tiedotteet/the-supplementary-document-on-technical-capacity-of-balticconnector-interconnection-point-in-the-summer-2022/",
+      "bytes": 187847,
+      "sha256": "520f3d6d58fabdc09c0c42d2ff5f9bd255aa9b6fd0005002168076b74aa59935",
+      "checks": [
+        {
+          "text": "16.05.2022"
+        },
+        {
+          "text": "65,4"
+        },
+        {
+          "text": "45,6"
+        },
+        {
+          "text": "12,0"
+        },
+        {
+          "text": "40,56"
+        },
+        {
+          "text": "present in Värska"
+        },
+        {
+          "text": "postponing some maintenance"
+        }
+      ]
+    },
+    "varska.csv": {
+      "format": "csv",
+      "url": "https://transparency.entsog.eu/api/v1/operationaldatas.csv?pointDirection=EE-TSO-0001ITP-00187entry&from=2022-05-01&to=2022-09-02&indicator=Physical%20Flow&periodType=day&timeZone=CET&limit=155",
+      "bytes": 33079,
+      "sha256": "416f3b0ab91b1ff73b9ca0830b8e4716a7aa9f70c9879cc0110beda5c12d2410"
+    },
+    "yle.html": {
+      "format": "html",
+      "url": "https://yle.fi/a/3-12449447",
+      "bytes": 352417,
+      "sha256": "10c9f3b0fd3fef5d71c93e92465226f806434250dc1a10e7533a08308d966edf",
+      "checks": [
+        {
+          "text": "17.5.2022"
+        },
+        {
+          "text": "refusing to pay"
+        },
+        {
+          "text": "other \"significant\" issues"
+        }
+      ]
+    }
+  }
+}

@@ -14,6 +14,7 @@ This is the first study of [the lab's top question](../../frontier/questions.md#
 
 | Check | Result | Limit |
 | --- | --- | --- |
+| [Finland's gas dispute](finland.md) · [locked test](summer-plan.md) | The buyer refused and deliveries stopped. A smaller contingency plan covers every 2022 summer day, while the larger calendar fails throughout July without storage. | Consumption had already dropped. Actual rates changed. This is a refusal with follow-through. It cannot establish deterrence. |
 | [Automatic permitting](permits.md) · [locked test](protocol.md) | One of three predictions passed. Installers large elsewhere gained 9.78 points against peers on the equal-city calculation. Weighting by pre-period DC watts leaves 0.05 points. | The city driving the gain already averaged under one day for permit review. No individual usage link. |
 | [US and Chinese factories](factories.md) | Estimated US panel production rose from 23 to 42 GW. Outside mainland China, estimated panel output rose while wafer output fell. | Reported output, capacity and compatible deliveries are different quantities. |
 | [Imports and origins](origin.md) | US arrivals attributed to Indonesia exceeded a survey's entire Indonesian output by 4.73 GW. Switching to imports for consumption leaves 4.70 GW. | Stock, timing, product coverage, attribution and estimates remain unresolved. No misconduct inference. |
@@ -37,5 +38,7 @@ Run from the repository root on the lab host with the locked environment. The ch
 | `just verify-advantage-data .local` | Rebuild from all 34 saved [inputs](files.json) under `.local/advantage/v1/`, including the three California vintages and five Census archives. Checks 126 passages and the workbook definitions. The second pass uses [DuckDB](approval.sql) and [fixed byte positions](audit_inputs.py). |
 | `just verify-proofs` | Build the [Lean project](../../proofs/), audit declarations and [match numerical inputs](../../proofs/CheckAdvantage.lean). Lean checks implications, arithmetic and the indicated JSON values. The separate readers check source extraction. |
 | `just knowledge why q:worlds.power --kind assumption` | Trace the assumptions in [the dependency graph](../../frontier/knowledge.md). Use `just knowledge impact assumption:adv-time` for the effect of revisiting contract timing. |
+
+For the [Finnish case](finland.md#proofs-and-replay), run `just verify-summer` from Git or `just verify-summer-lean .local` with [21 further inputs](summer-files.json) and the Lean package cache. These later records are separate from the original 34.
 
 The [game record](bargain.json), [approval aggregates](pilot.json) and [production and flow record](stages-result.json) are public. Reproduction uses a private temporary directory for one application CSV at a time. No application, license list, individual forecast or full report is in Git. The [replay](replay_advantage.py) verifies locally archived files by name and digest. Mutable downloads may no longer match. Preserve earlier vintages.

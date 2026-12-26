@@ -213,6 +213,7 @@ verify-proofs:
     cd proofs && lake env lean CheckTradeStop.lean
     cd proofs && lake env lean CheckReallocation.lean
     cd proofs && lake env lean CheckAdvantage.lean
+    cd proofs && lake env lean CheckSummer.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -606,6 +607,20 @@ verify-leverage-collections root=".local":
 # Show only incident, sourced edges. Adjacent edges need not describe one purchase.
 leverage-firm term:
     PYTHONPATH=. uv run --locked --offline python research/leverage/leverage_replay.py --firm {{quote(term)}}
+
+# Daily support for a documented refusal and gas interruption.
+verify-summer:
+    PYTHONPATH=. uv run --locked --offline python research/advantage/summer_report.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/advantage/test_summer.py
+
+# Rebuild the three decisions, observations and calendar checks without downloads.
+verify-summer-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/advantage/summer_report.py --data {{quote(root)}}/advantage/finland/v1
+
+# Run the compiled Lean definitions on the same 24 private series.
+verify-summer-lean root=".local":
+    cd proofs && lake build Studies.GasCalendar
+    PYTHONPATH=. uv run --locked --offline python research/advantage/summer_report.py --data {{quote(root)}}/advantage/finland/v1 --lean
 
 # Check the commitment games, locked decisions and published physical quantities.
 verify-advantage:
