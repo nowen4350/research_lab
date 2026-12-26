@@ -1283,7 +1283,7 @@ Each row gives main inputs. 75 protocols and forms are listed separately from pa
 | [Does a known manufacturer reveal Chinese manufacture?](../research/trade-stop/recall.md) | [claim:stop-roles](../frontier/lineage/trade-stop-recall.json) |
 | [How much production must be flexible, and when?](../research/trade-stop/redirect.md) | [claim:cooling-delay](../frontier/lineage/linear-plans.json) · [claim:slot-regret](../frontier/lineage/linear-plans.json) · [allocation-v1.json](../releases/allocation-v1.json) · [cooling.md](../research/trade-stop/cooling.md) · [factories.md](../research/trade-stop/factories.md) · [redirect.py.lock](../research/trade-stop/redirect.py.lock) |
 | [When refineries slowed, who got less fuel?](../research/trade-stop/refiners.md) | [claim:stop-local](../frontier/lineage/trade-stop-refiners.json) · [claim:stop-value](../frontier/lineage/trade-stop-refiners.json) · [evidence:stop-lithuania](../frontier/lineage/trade-stop-refiners.json) |
-| [What does acceptance tell the buyer?](../research/trade-stop/selection.md) | [claim:award-response](../frontier/lineage/award-selection.json) · [claim:award-selection](../frontier/lineage/award-selection.json) |
+| [What does acceptance tell the buyer?](../research/trade-stop/selection.md) | [claim:award-response](../frontier/lineage/award-selection.json) · [claim:award-selection](../frontier/lineage/award-selection.json) · [allocation-v1.json](../releases/allocation-v1.json) · [award-selection-v1.json](../releases/award-selection-v1.json) |
 
 ### Transit
 

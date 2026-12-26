@@ -124,6 +124,16 @@
       ],
       "locator": "research/trade-stop/selection.md#what-to-record",
       "reason": "Motivation from home purchases and a further question for voluntary coverage. None sets a response or failure rate."
+    },
+    {
+      "source": "research/trade-stop/selection.md",
+      "relation": "uses",
+      "targets": [
+        "releases/award-selection-v1.json",
+        "releases/allocation-v1.json"
+      ],
+      "locator": "research/trade-stop/selection.md#proofs-and-replay",
+      "reason": "Reproduce the selection tests and trace the underlying auction to its original solver run."
     }
   ]
 }
