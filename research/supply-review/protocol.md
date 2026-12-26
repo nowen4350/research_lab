@@ -29,3 +29,5 @@ Two separate predictions, fixed before scoring.
 - Adding the material variables improves yield over the purchasing graph by at least **one percentage point** and reduces Brier score.
 
 Require at least 100 scorable pairs and 20 industries overall. Otherwise both remain open. Thresholds, sample rules and equal review costs are study choices. Success means a useful lead on this proxy within this comparison. Retain simpler alternatives, including history alone, and publish failures. Any follow-up after scoring is exploratory. Commit an ordered prediction digest before opening the FY2026 archive.
+
+Before scoring, a synthetic check with two different recipient IDs on one award exposed an ambiguity in the solicitation filter. Exclude a request if any of its base award keys names multiple recipients or appears under multiple office–solicitation pairs in that year. Multiple different award keys on one solicitation remain allowed. No FY2026 outcomes were opened.
