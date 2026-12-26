@@ -170,8 +170,15 @@ def projection(data, solutions):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--write", action="store_true")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--posterior-bounds", action="store_true", help="check the joint supply LP")
     args = ap.parse_args()
+    if args.posterior_bounds:
+        from posterior_fast import verify as verify_posterior
+
+        verify_posterior()
+        return
     data = calendar()
     solutions = [explore(data, lag) for lag in LAGS]
     start = "-- BEGIN solver data\n"

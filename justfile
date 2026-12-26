@@ -566,6 +566,22 @@ verify-redirect:
 verify-award-selection:
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_award_selection.py
 
+# Print scenario, true mass, false mass and probability. Optional args: sample N SEED.
+[positional-arguments]
+posterior *args:
+    @cd proofs && lake exe posterior "$@"
+
+verify-fast-posterior:
+    cd proofs && lake build posterior posterior-stream
+    OPENBLAS_NUM_THREADS=1 uv run --locked --offline --script research/trade-stop/redirect.py --posterior-bounds
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_posterior*.py
+
+verify-cached-fast-posterior packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    just verify-fast-posterior
+
 # Pass one simulated set of stocks and audited counts per line into Lean.
 verify-posterior:
     cd proofs && lake build Studies.CoolingMix Studies.AwardSelection

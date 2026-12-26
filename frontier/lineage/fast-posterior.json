@@ -1,0 +1,145 @@
+{
+  "nodes": [
+    {
+      "id": "model:native-posterior",
+      "title": "Finite weighted counting and native posterior sampling for material orders and supplier contracts",
+      "test": "Match the original draw digest, six tallies and six exact probabilities. Perturb seeds and check the decision thresholds.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:free-coupling",
+      "title": "Any joint table consistent with both qualified-lot margins is possible and the product mix can adjust after observation",
+      "test": "Obtain joint inspection data and the date of the irreversible production commitment. Exclude impossible pairings before applying the interval.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:posterior-range",
+      "title": "The million-unit order has sharp success bounds of 797/969 and one under the audit margins",
+      "test": "Produce two nonnegative joint tables, check every row and column and require exact equality with the matching cover bounds.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:posterior-speed",
+      "title": "The compiled counter processed identical posterior rows in 0.330 seconds versus 5.471 seconds via the interpreter",
+      "test": "Repeat the five-run timing on the same 100,000 draws, keep build time separate and check byte-for-byte equality.",
+      "status": "observed"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/fast-posterior.md",
+      "relation": "reports",
+      "targets": [
+        "claim:posterior-range",
+        "claim:posterior-speed"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#what-changed",
+      "reason": "Separate the timing comparison from the probability bounds."
+    },
+    {
+      "source": "model:native-posterior",
+      "relation": "uses",
+      "targets": [
+        "model:lean-draws",
+        "proofs/Posterior.lean",
+        "proofs/CountPosterior.lean",
+        "proofs/lakefile.toml",
+        "research/trade-stop/posterior_fast.py",
+        "research/trade-stop/test_posterior_fast.py",
+        "research/trade-stop/posterior.json",
+        "research/trade-stop/posterior.py"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#what-changed",
+      "reason": "Reuse the audited counts and probabilities and compile the previous counter unchanged."
+    },
+    {
+      "source": "model:native-posterior",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.lot_boundary",
+        "lean:Studies.CoolingMix.canComplete_iff",
+        "lean:Studies.AwardSelection.cheaper"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#what-changed",
+      "reason": "The two rules replace per-draw evaluation of the design and regret equations."
+    },
+    {
+      "source": "model:native-posterior",
+      "relation": "assumes",
+      "targets": [
+        "assumption:signer-audit",
+        "assumption:award-failure",
+        "assumption:lot-posterior",
+        "assumption:stop-wire"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#what-changed",
+      "reason": "The six cases retain their individual audit, payment and material hypotheses."
+    },
+    {
+      "source": "claim:posterior-speed",
+      "relation": "uses",
+      "targets": [
+        "model:native-posterior",
+        "research/trade-stop/posterior.md"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#timing",
+      "reason": "Both versions of the counter parse exactly the same generated input."
+    },
+    {
+      "source": "claim:posterior-range",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/redirect.py",
+        "research/trade-stop/redirect.py.lock",
+        "research/trade-stop/posterior_fast.py",
+        "research/trade-stop/test_posterior_fast.py",
+        "research/trade-stop/posterior.py",
+        "research/trade-stop/materials.md",
+        "proofs/Posterior.lean",
+        "evidence:stop-bill",
+        "model:stop-blend-plan"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#what-a-linear-program-adds",
+      "reason": "The two LP solutions supply feasible witnesses with the stipulated masses. Neither uses the supplier audit."
+    },
+    {
+      "source": "claim:posterior-range",
+      "relation": "assumes",
+      "targets": [
+        "assumption:free-coupling",
+        "assumption:lot-posterior",
+        "assumption:stop-wire"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#what-a-linear-program-adds",
+      "reason": "Only the marginal lot counts are fixed. Both designs can fill the same order."
+    },
+    {
+      "source": "claim:posterior-range",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.lot_boundary",
+        "lean:Studies.CoolingMix.canComplete_iff"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#what-a-linear-program-adds",
+      "reason": "The boundary determines which cells must be covered to limit the probability of failure."
+    },
+    {
+      "source": "research/trade-stop/fast-posterior.md",
+      "relation": "context",
+      "targets": [
+        "https://econ.washington.edu/sites/econ/files/documents/research/Quantifying-distributional-model-risk-in-marginal-problems-via-optimal-transport.pdf#page=11"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#what-a-linear-program-adds",
+      "reason": "Background on optimizing over joint distributions with fixed margins. The finite certificate is derived directly in the note."
+    },
+    {
+      "source": "research/trade-stop/fast-posterior.md",
+      "relation": "uses",
+      "targets": [
+        "releases/posterior-v1.json"
+      ],
+      "locator": "research/trade-stop/fast-posterior.md#replay",
+      "reason": "The old counts remain independently replayable."
+    }
+  ]
+}

@@ -142,4 +142,13 @@ theorem copper_only (cu : Nat) :
     canComplete cu 0 = true ↔ 10114320 ≤ cu := by
   rw [canComplete_iff, Nat.add_zero, extra_copper]
 
+/-- Additional lots of one tonne of copper and seven tonnes of steel.
+The equivalence holds for every pair of nonnegative whole counts. -/
+theorem lot_boundary (k j : Nat) :
+    canComplete (1000000 * k) (7000000 * j) = true ↔ 11 ≤ k + j := by
+  dsimp only [canComplete]
+  rw [decide_eq_true_eq]
+  unfold copper
+  omega
+
 end Studies.CoolingMix
