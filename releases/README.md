@@ -110,6 +110,10 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 | `just replay monitor-v1 monitor` | [Monitor components and inspection incentives](../research/reallocation/monitor.md), design trace and three tests. |
 | `just replay monitor-v1 monitor-data` | Check two export responses and the ruling text against [three digests](monitor-v1.json). |
 | `just replay monitor-v1 knowledge` | Follow the assumptions behind the allocation and audit examples. |
+| `just replay monitor-path-v1 cached-monitor proofs/.lake/packages` | Compile the [selected path](../research/reallocation/monitor-proof.md) and independently match it to the source graph with cached Lean packages. |
+| `just replay monitor-path-v1 monitor-projection` | Compare the literal definitions and run 12 Python tests, including 512 cutoff scenarios. |
+| `just replay monitor-path-v1 monitor-data` | Recheck the [three archived inputs](monitor-path-v1.json) reused from monitor-v1. |
+| `just replay monitor-path-v1 knowledge` | Trace the two claims to separate premises and compiled proof terms. |
 | `just replay reallocation-v1 reallocation` | [Five historical predictions](../research/reallocation/#five-predictions), eleven rolling windows, public consistency checks and 29 tests. |
 | `just replay reallocation-v1 reallocation-data` | Check [46 input hashes](reallocation-v1.json) and eleven passages. Rebuild 100,009 product-year observations, the [two reference digests](../research/reallocation/forecasts.json) and all [matched comparisons](../research/reallocation/history.md). |
 | `just replay reallocation-v1 reallocation-sql` | [Independent calculation](../research/reallocation/offset_panel.sql) of the five original tests from eight of the same archives, with no calls to the scorer. |
