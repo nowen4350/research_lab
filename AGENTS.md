@@ -32,6 +32,7 @@ Keep the research reproducible from Git. Keep the underlying collections private
 ## Record what changed
 
 - State the question, comparison, budget and success criterion. For a held-out test, commit the protocol and a digest of predictions before scoring. Label exploratory work and changes after seeing results.
+- For decisions that others can respond to, record who knows what before each commitment and whose outcomes become observable. [Test the recommendation](research/trade-stop/selection.md) under a plausible change in who accepts or who can react. If available evidence permits opposite decisions, report the ambiguity and the observation that would resolve it.
 - Record the input version, exclusions, denominators, uncertainty, failure cases, exact commands and next discriminating check. Distinguish retrieval relevance, decisions and patient outcomes.
 - Use [paper links](frontier/README.md#connect-papers) for citations and reading judgments. Review the reason and source locator. Add new public questions under fresh IDs in `frontier/agenda.json` and regenerate `frontier/questions.md` with `python3 frontier/render.py > frontier/questions.md`. Preserve existing seeded definitions and local notes.
 - When several papers reuse a dataset, [record the release](frontier/README.md#find-reports-using-the-same-data) only where the paper documents its use. Check the population, measure and period separately before combining estimates. Keep citations, shared sources and overlapping observations distinct.

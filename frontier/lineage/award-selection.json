@@ -1,0 +1,129 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:award-visible",
+      "title": "The adverse side independently learns the actual order before it can still choose a delay",
+      "test": "Compare time-stamped order disclosure with the last opportunity to alter delivery. Visibility alone is insufficient.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:award-failure",
+      "title": "A paid increment either delivers fully or fails before stocking and the supplier retains the payment",
+      "test": "Verify timing, refund terms, recourse and whether the base order remains usable. Record selection and fulfillment jointly.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:award-response",
+      "title": "If an independent chance of seeing and responding to the order exceeds 10.0416%, buying 50,000 minimizes whole-block regret",
+      "test": "Check both sides of the cutoff. Vary the ability to respond and test for disclosure correlated with order size.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:award-selection",
+      "title": "The paid increment strictly improves worst regret exactly below one failure in six signed additions",
+      "test": "Link actual signatures to outcomes before transferring a pool failure rate. Compare the same decisions after refunds or late discovery.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/selection.md",
+      "relation": "reports",
+      "targets": [
+        "claim:award-response",
+        "claim:award-selection"
+      ],
+      "locator": "research/trade-stop/selection.md#who-can-react",
+      "reason": "Separate a response to a revealed decision from the selection of willing suppliers."
+    },
+    {
+      "source": "claim:award-response",
+      "relation": "assumes",
+      "targets": [
+        "assumption:award-visible",
+        "assumption:cooling-slots",
+        "assumption:stop-march"
+      ],
+      "locator": "research/trade-stop/selection.md#who-can-react",
+      "reason": "The probability measures timely observation with the power to respond. Only extra slots can switch in the underlying supply scenario."
+    },
+    {
+      "source": "claim:award-selection",
+      "relation": "assumes",
+      "targets": [
+        "assumption:award-failure",
+        "assumption:cooling-slots",
+        "assumption:stop-march"
+      ],
+      "locator": "research/trade-stop/selection.md#who-accepts",
+      "reason": "A rejected offer costs nothing. Full payment for a failed increment changes the worst regret. Only extra slots can switch in the underlying supply scenario."
+    },
+    {
+      "source": "claim:award-response",
+      "relation": "uses",
+      "targets": [
+        "field:research/trade-stop/reserve_game.json#/whole/regret/2/0",
+        "field:research/trade-stop/reserve_game.json#/whole/regret/3/0",
+        "field:research/trade-stop/reserve_game.json#/whole/regret/3/1",
+        "field:research/trade-stop/reserve_game.json#/whole/regret/3/2",
+        "research/trade-stop/reserve_game.json",
+        "research/trade-stop/reserve_game.py",
+        "research/trade-stop/test_award_selection.py",
+        "research/trade-stop/redirect.md",
+        "research/trade-stop/redirect.json"
+      ],
+      "locator": "research/trade-stop/selection.md#who-can-react",
+      "reason": "Reuse fixed scenario costs and whole-block benchmarks. The original simultaneous information assumption is relaxed in the observation test."
+    },
+    {
+      "source": "claim:award-selection",
+      "relation": "uses",
+      "targets": [
+        "field:research/trade-stop/reserve_game.json#/partial/regret/2/0",
+        "field:research/trade-stop/reserve_game.json#/partial/regret/3/0",
+        "field:research/trade-stop/reserve_game.json#/partial/regret/3/1",
+        "field:research/trade-stop/reserve_game.json#/partial/regret/3/2",
+        "research/trade-stop/reserve_game.json",
+        "research/trade-stop/reserve_game.py",
+        "research/trade-stop/test_award_selection.py",
+        "research/trade-stop/redirect.md",
+        "research/trade-stop/redirect.json"
+      ],
+      "locator": "research/trade-stop/selection.md#who-accepts",
+      "reason": "Reuse fixed scenario costs and whole-block benchmarks. The original simultaneous information assumption is relaxed in the observation test."
+    },
+    {
+      "source": "claim:award-selection",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.AwardSelection.total",
+        "lean:Studies.AwardSelection.cheaper",
+        "lean:Studies.AwardSelection.guaranteed",
+        "lean:Studies.AwardSelection.reversal"
+      ],
+      "locator": "research/trade-stop/selection.md#proofs-and-replay",
+      "reason": "The auction rows give the coefficients for the bounds on signed orders and the two example tables."
+    },
+    {
+      "source": "claim:award-selection",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.AwardSelection.worst"
+      ],
+      "locator": "research/trade-stop/selection.md#proofs-and-replay",
+      "reason": "The maximum ranges over delays for the same set of signed additions."
+    },
+    {
+      "source": "research/trade-stop/selection.md",
+      "relation": "context",
+      "targets": [
+        "https://www.nobelprize.org/uploads/2020/09/advanced-economicsciencesprize2020.pdf#page=11",
+        "https://www.nber.org/papers/w28252",
+        "https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/q32021991.htm",
+        "research/continuity/pooled-reserve.md"
+      ],
+      "locator": "research/trade-stop/selection.md#what-to-record",
+      "reason": "Motivation from home purchases and a further question for voluntary coverage. None sets a response or failure rate."
+    }
+  ]
+}

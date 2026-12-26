@@ -21,6 +21,8 @@ In the [joint experiment](economy.md#can-everyone-get-the-same-extra-supply), wi
 
 [How much of the extra production can change class?](redirect.md) An LP searches the schedule. Lean checks the timing thresholds. A reverse auction tests whether allowing partial awards changes the best commitment.
 
+[Who sees the order and who signs?](selection.md) Observation can erase the advantage of mixing. For paid extras that can fail before stocking, [Studies.AwardSelection.cheaper](../../proofs/Studies/AwardSelection.lean) shows the order improves worst regret only below one failure in six signed additions. Run `just verify-award-selection` for the bid and cost checks.
+
 1. **[Replacement imports](cooling.md).** In May–July 2025 other suppliers covered 43.5% of the decline in Chinese equipment, against 97.0% for separately imported compressors. Both predictions failed. Under a separate expansion scenario the US receives more equipment than needed in ten months and still needs 161,250 items at the start. Keeping five classes separate raises that to 488,535.
 2. **[Factories](factories.md).** Thai equipment receipts in the US rose while Thai factories reported falling worldwide export sales of window units in 2026. A timing model can fit these series. It can also fit wrong-year controls, so it cannot authenticate the source.
 3. **[Origin and control](chains.md).** Five of seven selected rulings giving a non-China origin describe a Chinese compressor in every documented variant. Preserve origin, production location, parent, component and association as separate dated links. The [consumer recall test](recall.md) raises balanced accuracy from 0.718 to 0.751 but still calls 146 of 351 negatives positive. Do not promote a suspected link to an observed supplier.

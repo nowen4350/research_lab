@@ -562,6 +562,17 @@ verify-redirect:
     OPENBLAS_NUM_THREADS=1 uv run --locked --offline --script research/trade-stop/redirect.py
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_redirect.py
 
+# Allow the delay to respond to the award and vary who accepts the extra order.
+verify-award-selection:
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_award_selection.py
+
+# Rebuild the award proofs in a fresh release using the pinned package cache.
+verify-cached-award-selection packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.AwardSelection
+
 # Rebuild just the solver application and check its public inputs in a release archive.
 verify-cached-redirect packages:
     test -d {{quote(packages)}}/mathlib/.lake/build

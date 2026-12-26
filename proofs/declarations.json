@@ -7907,6 +7907,51 @@
         "ResearchLab.Reserves.required"
       ]
     },
+    "Studies.AwardSelection.cheaper": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/AwardSelection.lean",
+      "uses": [
+        "Studies.AwardSelection.total",
+        "Studies.AwardSelection.worst"
+      ]
+    },
+    "Studies.AwardSelection.guaranteed": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/Studies/AwardSelection.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.Table",
+        "ResearchLab.Exposure.interval",
+        "ResearchLab.Exposure.joint",
+        "Studies.AwardSelection.cheaper",
+        "Studies.AwardSelection.worst"
+      ]
+    },
+    "Studies.AwardSelection.reversal": {
+      "kind": "theorem",
+      "line": 44,
+      "path": "proofs/Studies/AwardSelection.lean",
+      "uses": [
+        "ResearchLab.Exposure.Table",
+        "Studies.AwardSelection.worst"
+      ]
+    },
+    "Studies.AwardSelection.total": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/AwardSelection.lean",
+      "uses": [
+        "Studies.AwardSelection.worst"
+      ]
+    },
+    "Studies.AwardSelection.worst": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/AwardSelection.lean",
+      "uses": []
+    },
     "Studies.BackupMenu.Project": {
       "kind": "inductive",
       "line": 10,
@@ -13109,6 +13154,7 @@
     "proofs/Studies/Agreement.lean": "42ccbc040a8286a9a72ac4c4a5ce8880073c1109e9777c9acd7233f81570c112",
     "proofs/Studies/AnnualMass.lean": "4b84076d6ee319c7cc19b9baa9ba186f9d989fb6825a16ab1e613b1d231e285b",
     "proofs/Studies/Assembly.lean": "3cbb56a1e257f8906de3ed390721df2ea2fbc8eaa2614980e5fe4c4479a74e5f",
+    "proofs/Studies/AwardSelection.lean": "9be2c12320c44a7823ee641a5ca182a5b5d2e23dd0122bebf35db51487825b8f",
     "proofs/Studies/BackupMenu.lean": "b70742760011aaa36e30485cec7c5986ba40f9216389e849bc79e55afabbbe69",
     "proofs/Studies/Backups.lean": "cc089605239eff5293c121ef9a5eec8088616bde78c21a1e863b949de8639b27",
     "proofs/Studies/CapacityChoice.lean": "2c595b6e656d51a8a5412569caa9a5757199130cf19a6b30f82ab1491b5e2b07",
