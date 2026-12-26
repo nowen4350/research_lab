@@ -1,6 +1,6 @@
 # How much of the shift to Vietnam could have passed through unchanged?
 
-**Vietnam mattered to the US recovery. A joint increase on the two trade routes is weak evidence of simple forwarding.** Among 30 selected product groups with compatible counts, Chinese exports to Vietnam also grew in 25. In 12 groups even the entire recorded Chinese flow to Vietnam could account for less than half the US increase from Vietnam under a one-for-one, same-year assumption. Production in Vietnam can still depend on Chinese components.
+**Vietnam mattered to the US recovery. A joint increase on the two trade routes is weak evidence of simple forwarding.** Among 30 selected product groups with compatible counts, Chinese exports to Vietnam also grew in 25. In 12 groups even the entire recorded Chinese flow to Vietnam could account for less than half the US increase from Vietnam under a one-for-one, same-year assumption. [A monitor assembly example](monitor.md) shows why correctly declared Vietnamese goods can still require Chinese components.
 
 [Results](diversion.json) · [US sample](README.md) · [Origin code comparison](diversion.py) · [Shipment bound](paired_exports.py) · [Replay](#replay)
 

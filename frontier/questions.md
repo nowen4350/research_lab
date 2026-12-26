@@ -189,7 +189,7 @@ Cooling import deadlines diverge by product. A national breakdown survey gives d
 
 Thai exports and US arrivals can be reconciled by shipment lags even with the wrong year of factory sales. Matching totals alone does not identify new production.
 
-Of 30 groups with comparable counts, 12 show too few Chinese exports to Vietnam to explain half the gain from Vietnam by same-year forwarding alone. Check plant-level component receipts, production, stocks and sales to other customers. [Continue here](../research/reallocation/diversion.md)
+One monitor design combines a Chinese LCD cell with Vietnamese board and module assembly. Trade classes allow zero to full allocation in one scenario. Match serials, material balances and alternative suppliers, including a random audit subset. [Continue here](../research/reallocation/monitor.md)
 
 **Test**  Lock baseline and lag bounds before two later quarters. Separate faster production, inventory draw and diversion from other customers. Report incremental purchases from the interrupted economy and coverage of missing plants. Compare with wrong-year and wrong-product controls.
 

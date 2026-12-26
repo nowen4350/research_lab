@@ -1,0 +1,147 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:monitor-assembly",
+      "title": "An Acer monitor ruling describes a Chinese open cell in a Vietnamese assembly",
+      "test": "Check lot-level part markings and production logs against the stated Vietnam configuration.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:monitor-pool",
+      "title": "China reported two classes of LCD modules exported to Vietnam",
+      "test": "Compare matched Vietnamese receipts by model, weight and shipment date.",
+      "status": "observed"
+    },
+    {
+      "id": "assumption:monitor-unit",
+      "title": "A candidate module serves one monitor and weighs at least the scenario minimum",
+      "test": "Obtain measured minimum weights and verify one-to-one compatibility before applying a cap.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:monitor-allocation",
+      "title": "Aggregate counts and mass for modules with drivers allow both zero and full allocation in the scenario",
+      "test": "Reconcile lots, other uses and inventory. Replace candidate classes with confirmed parts.",
+      "status": "conditional"
+    },
+    {
+      "id": "assumption:monitor-check",
+      "title": "Inspection and reporting choices are simultaneous with fixed losses and independent detection",
+      "test": "Check precommitment, correlated documents, detection rates and false positives in a random sample.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:monitor-inspection",
+      "title": "In the interior inspection game a higher sanction reduces the equilibrium audit rate at fixed detection",
+      "test": "Compare a committed audit policy or allow detection to vary with effort.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:monitor-assembly",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/monitor.json#/documents/mirror.html",
+        "research/reallocation/monitor.json",
+        "research/production-graph/components.md"
+      ],
+      "locator": "research/reallocation/monitor.md#a-documented-path",
+      "reason": "N349107 records a process. The earlier graph supplies the distinction between design and purchase."
+    },
+    {
+      "source": "evidence:monitor-pool",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/monitor.json#/documents/2024.json",
+        "research/reallocation/monitor.json#/documents/2025.json",
+        "research/reallocation/monitor.py"
+      ],
+      "locator": "research/reallocation/monitor.md#what-the-counts-permit",
+      "reason": "Pair count and net mass by code, keeping both candidate classes separate."
+    },
+    {
+      "source": "assumption:monitor-unit",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/monitor.json"
+      ],
+      "locator": "research/reallocation/monitor.md#what-the-counts-permit",
+      "reason": "The 500 gram floor is a sensitivity choice."
+    },
+    {
+      "source": "claim:monitor-allocation",
+      "relation": "uses",
+      "targets": [
+        "evidence:monitor-pool",
+        "evidence:monitor-assembly",
+        "research/reallocation/monitor.py",
+        "research/reallocation/test_monitor.py",
+        "field:research/reallocation/diversion.json#/annual/triangle/examples/852852/gain",
+        "claim:diversion-limit"
+      ],
+      "locator": "research/reallocation/monitor.md#what-the-counts-permit",
+      "reason": "Compare a component path against the same finished-product gain. The ruling supplies no shipment count."
+    },
+    {
+      "source": "claim:monitor-allocation",
+      "relation": "assumes",
+      "targets": [
+        "assumption:monitor-unit"
+      ],
+      "locator": "research/reallocation/monitor.md#what-the-counts-permit",
+      "reason": "The result depends on the stated scenario only."
+    },
+    {
+      "source": "assumption:monitor-check",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/test_monitor.py"
+      ],
+      "locator": "research/reallocation/monitor.md#when-evidence-is-strategic",
+      "reason": "These are hypothetical payoffs, with no calibration to a supplier."
+    },
+    {
+      "source": "claim:monitor-inspection",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/test_monitor.py"
+      ],
+      "locator": "research/reallocation/monitor.md#when-evidence-is-strategic",
+      "reason": "Set each player's return to switching actions to zero."
+    },
+    {
+      "source": "claim:monitor-inspection",
+      "relation": "assumes",
+      "targets": [
+        "assumption:monitor-check"
+      ],
+      "locator": "research/reallocation/monitor.md#when-evidence-is-strategic",
+      "reason": "The result depends on the stated scenario only."
+    },
+    {
+      "source": "research/reallocation/monitor.md",
+      "relation": "uses",
+      "targets": [
+        "claim:monitor-allocation",
+        "claim:monitor-inspection",
+        "research/reallocation/monitor.json",
+        "research/reallocation/monitor.py",
+        "research/reallocation/test_monitor.py",
+        "research/reallocation/diversion.md"
+      ],
+      "locator": "research/reallocation/monitor.md#replay",
+      "reason": "Run the physical allocation separately from the incentive example."
+    },
+    {
+      "source": "q:capacity.diversion",
+      "relation": "uses",
+      "targets": [
+        "claim:monitor-allocation",
+        "claim:monitor-inspection"
+      ],
+      "locator": "research/reallocation/monitor.md#next-check",
+      "reason": "A random sample can check dependence and selection into audits separately."
+    }
+  ]
+}

@@ -644,6 +644,14 @@ verify-supply-review:
 verify-supply-review-data:
     just supply-review replay
 
+# Trace a monitor assembly separately from candidate module flows.
+verify-monitor:
+    PYTHONPATH=. uv run --locked --offline python research/reallocation/monitor.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/reallocation/test_monitor.py
+
+verify-monitor-data:
+    PYTHONPATH=. uv run --locked --offline python research/reallocation/monitor.py .local/reallocation/monitor
+
 # Vietnam and five other origins, with a separate same-year shipment bound.
 verify-diversion:
     PYTHONPATH=. uv run --locked --offline python research/reallocation/diversion.py
