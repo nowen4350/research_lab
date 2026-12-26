@@ -1,0 +1,103 @@
+{
+  "funnel": {
+    "base_actions": 284977,
+    "dense": 1030,
+    "identified": 252495,
+    "missing": 9,
+    "observed": 111834,
+    "repeat": 11,
+    "requests": 251821,
+    "second_half": 111854,
+    "unique_eligible": 240231
+  },
+  "known": 107054,
+  "matched": 1651,
+  "materials_vs_purchasing": {
+    "brier_change": -1.192e-06,
+    "decision": "fail",
+    "goal": 0.01,
+    "omit_one_industry": [
+      -0.000201982,
+      0.003967841
+    ],
+    "overlap": 178,
+    "yield_change": 0.001857095
+  },
+  "models": {
+    "count": {
+      "all_missing_multiple": 0.320145828,
+      "all_missing_single": 0.320666661,
+      "brier": 0.223359074,
+      "early_bounds": [
+        0.001710522,
+        0.990701348
+      ],
+      "early_queue": 545,
+      "early_scorable": 6,
+      "early_scorable_yield": 0.155372405,
+      "mean_forecast": 0.352916098,
+      "reviewed": 192,
+      "yield": 0.320145828
+    },
+    "history": {
+      "all_missing_multiple": 0.547531652,
+      "all_missing_single": 0.547531652,
+      "brier": 0.203793984,
+      "early_bounds": [
+        0.178672224,
+        0.859406169
+      ],
+      "early_queue": 545,
+      "early_scorable": 174,
+      "early_scorable_yield": 0.559634266,
+      "mean_forecast": 0.347484535,
+      "reviewed": 192,
+      "yield": 0.547531652
+    },
+    "materials": {
+      "all_missing_multiple": 0.556095808,
+      "all_missing_single": 0.556095808,
+      "brier": 0.203892819,
+      "early_bounds": [
+        0.183388994,
+        0.856783489
+      ],
+      "early_queue": 545,
+      "early_scorable": 178,
+      "early_scorable_yield": 0.56150001,
+      "mean_forecast": 0.343235908,
+      "reviewed": 192,
+      "yield": 0.556095808
+    },
+    "purchasing": {
+      "all_missing_multiple": 0.554193117,
+      "all_missing_single": 0.554287814,
+      "brier": 0.203894011,
+      "early_bounds": [
+        0.183577876,
+        0.855137509
+      ],
+      "early_queue": 545,
+      "early_scorable": 179,
+      "early_scorable_yield": 0.558938227,
+      "mean_forecast": 0.342843172,
+      "reviewed": 192,
+      "yield": 0.554238712
+    }
+  },
+  "purchasing_vs_count": {
+    "brier_change": -0.019465063,
+    "decision": "pass",
+    "goal": 0.05,
+    "omit_one_industry": [
+      0.21650052,
+      0.237925291
+    ],
+    "overlap": 49,
+    "yield_change": 0.234092884
+  },
+  "scorable": 962,
+  "sectors": 208,
+  "target": 0.336421884,
+  "unknown": 5
+}
