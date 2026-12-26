@@ -8881,6 +8881,24 @@
         "Studies.CoolingMix.water"
       ]
     },
+    "Studies.CoolingMix.canComplete": {
+      "kind": "def",
+      "line": 122,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.copper"
+      ]
+    },
+    "Studies.CoolingMix.canComplete_iff": {
+      "kind": "theorem",
+      "line": 127,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.canComplete",
+        "Studies.CoolingMix.copper",
+        "Studies.CoolingMix.steel"
+      ]
+    },
     "Studies.CoolingMix.combined": {
       "kind": "theorem",
       "line": 109,
@@ -8921,6 +8939,18 @@
       "line": 8,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": []
+    },
+    "Studies.CoolingMix.copper_only": {
+      "kind": "theorem",
+      "line": 141,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.canComplete",
+        "Studies.CoolingMix.canComplete_iff",
+        "Studies.CoolingMix.copper",
+        "Studies.CoolingMix.extra_copper",
+        "Studies.CoolingMix.steel"
+      ]
     },
     "Studies.CoolingMix.doubled": {
       "kind": "theorem",
@@ -13161,7 +13191,7 @@
     "proofs/Studies/CapitalShift.lean": "4a36ea393c53bae565769c9c8d5d317f9498041b2d0ec8ae3ad4492dcc2c67a3",
     "proofs/Studies/CommonService.lean": "0b2e2cd8fecd9a59b10b523d04adfa82f6ad9ad5780ad88c87fe0940eca48128",
     "proofs/Studies/Construction.lean": "9f8294774205ab5e287bc0fe55ab0e3737ff224e027fc3a79d7c40e35820e7cc",
-    "proofs/Studies/CoolingMix.lean": "6f391ef6dca23fc7b46070336131d44c70dc5ca5ad805a98bad63e11367ce959",
+    "proofs/Studies/CoolingMix.lean": "ccffe2d769c96453980f882ee981ae05bb132c25c308578db4973414f5586192",
     "proofs/Studies/CurtailedStorage.lean": "3110a8aff9355ded7c3be0670d688c9684c88ee800086bb2fc5810a0c22ae66b",
     "proofs/Studies/DailyQueue.lean": "f71f0cba0455f814a901fc28032ccc89227696c23406f5ac54501bcf03ddd16a",
     "proofs/Studies/DataCenters.lean": "c0853964c2b94ebc6d796fbe2e3a50a8b937c5a9789d03db4d725402998a7651",

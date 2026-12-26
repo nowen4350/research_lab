@@ -566,6 +566,18 @@ verify-redirect:
 verify-award-selection:
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_award_selection.py
 
+# Pass one simulated set of stocks and audited counts per line into Lean.
+verify-posterior:
+    cd proofs && lake build Studies.CoolingMix Studies.AwardSelection
+    uv run --locked --offline python research/trade-stop/posterior.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_posterior.py
+
+verify-cached-posterior packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    just verify-posterior
+
 # Rebuild the award proofs in a fresh release using the pinned package cache.
 verify-cached-award-selection packages:
     test -d {{quote(packages)}}/mathlib/.lake/build

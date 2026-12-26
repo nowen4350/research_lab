@@ -117,4 +117,29 @@ theorem feed (grams : Nat) :
     3300000000 * 101961 ≤ grams * (2 * 26982) ↔ 6235106738 ≤ grams := by
   omega
 
+/-- Choose the greatest number of A units allowed by steel. This minimizes
+copper use among all steel-feasible million-unit orders. Inputs are grams. -/
+def canComplete (cu st : Nat) : Bool :=
+  let a := min 1000000 ((2770000000 + st) / 5250)
+  decide (copper a (1000000 - a) ≤ 6400000000 + cu)
+
+/-- A decision procedure for each pair of extra stocks, with integer quantities. -/
+theorem canComplete_iff (cu st : Nat) :
+    canComplete cu st = true ↔
+    ∃ a b, a + b = 1000000 ∧ copper a b ≤ 6400000000 + cu ∧
+      steel a b ≤ 10000000000 + st := by
+  dsimp only [canComplete]
+  rw [decide_eq_true_eq]
+  unfold copper steel
+  constructor
+  · intro h
+    let x := min 1000000 ((2770000000 + st) / 5250)
+    exact ⟨x, 1000000 - x, by omega, h, by omega⟩
+  · rintro ⟨a, b, order, hc, hs⟩
+    omega
+
+theorem copper_only (cu : Nat) :
+    canComplete cu 0 = true ↔ 10114320 ≤ cu := by
+  rw [canComplete_iff, Nat.add_zero, extra_copper]
+
 end Studies.CoolingMix

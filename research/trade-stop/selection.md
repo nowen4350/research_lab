@@ -52,6 +52,10 @@ For a real test, freeze the entire eligible set before bids. Record who can see 
 
 The same problem applies to [the mine reserve exercise](../continuity/pooled-reserve.md). National output was scored whether a series received hypothetical coverage or not, subject to 25 missing outcomes. A voluntary insurance offer could attract producers with private warnings. The historical score cannot establish selection under that offer.
 
+Zillow used the [Zestimate as a preliminary offer for some homes](https://zillow.mediaroom.com/2021-02-25-Zillow-Starts-Making-Cash-Offers-For-the-Zestimate), subject to eligibility and accuracy checks. In its [third-quarter 2021 shareholder letter](https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/exhibit993.htm), the company estimated that about 10% of serious sellers requesting an offer sold to Zillow. In the results section it associated higher third-quarter conversion with paying more than its updated estimates of resale prices. Those two statements cover different windows. They illustrate why acceptance belongs in the analysis. They cannot isolate seller information from changing price forecasts.
+
+The [posterior experiment](posterior.md#supplier-selection) tests how much two different beliefs about selection can still matter after a small random audit.
+
 ## Proofs and replay
 
 Run `just verify-award-selection` for the [three exact checks](test_award_selection.py). These read the published auction, check both strategies at five visibility probabilities, rebuild the payment and regret rows, check 5,150 combinations of signed and failed counts, and compare all 11 possible overlaps in the example. Run `just verify-redirect` to regenerate and compare the auction inputs.

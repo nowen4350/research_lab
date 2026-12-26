@@ -1,0 +1,141 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:lot-posterior",
+      "title": "Twenty lots have a uniform prior on qualified count with two of four passing a random audit",
+      "test": "Check the sampling design and joint qualifications. Keep marginals fixed while changing how copper and steel co-vary.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:signer-audit",
+      "title": "One of ten randomly audited signers fails with a uniform or deliberately tilted prior on total failures",
+      "test": "Audit nonresponse and estimate the selection process from independent records. Change the prior while keeping the audit fixed.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:lean-draws",
+      "title": "Sample finite populations and count decisions evaluated in Lean",
+      "test": "Compare independent tallies on the same draws against exact weighted enumeration. Reject malformed draws.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:posterior-mix",
+      "title": "For the illustrative cooling audit, changing only the joint distribution moves exact feasibility from 88.545% to 100%",
+      "test": "Check the exact copper cutoff, all count pairs and the decision time for design mix.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:posterior-accept",
+      "title": "The same small signer audit permits posterior chances of improvement of about 84% and 31% under different priors",
+      "test": "Test on signed contracts with measured selection, no post-signature exclusions and known refund terms.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/posterior.md",
+      "relation": "reports",
+      "targets": [
+        "claim:posterior-mix",
+        "claim:posterior-accept"
+      ],
+      "locator": "research/trade-stop/posterior.md#results",
+      "reason": "Conditional probabilities under hypothetical audits, compared with exact finite sums."
+    },
+    {
+      "source": "model:lean-draws",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/posterior.py",
+        "proofs/CountPosterior.lean",
+        "research/trade-stop/test_posterior.py",
+        "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch8/hyppdf.pdf#page=1",
+        "https://mc-stan.org/docs/2_25/stan-users-guide-2_25.pdf#page=300"
+      ],
+      "locator": "research/trade-stop/posterior.md#what-the-posterior-means",
+      "reason": "Random inspection without replacement gives the likelihood. The mean of an indicator estimates its probability."
+    },
+    {
+      "source": "claim:posterior-mix",
+      "relation": "assumes",
+      "targets": [
+        "assumption:lot-posterior",
+        "assumption:stop-wire"
+      ],
+      "locator": "research/trade-stop/posterior.md#physical-stocks",
+      "reason": "Qualified lots add to shared scenario budgets. Choose the mix after observing supplies."
+    },
+    {
+      "source": "claim:posterior-mix",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.canComplete_iff",
+        "lean:Studies.CoolingMix.copper_only"
+      ],
+      "locator": "research/trade-stop/posterior.md#physical-stocks",
+      "reason": "Each pair of stocks is mapped to a feasibility result. Steel fixed at baseline recovers the old threshold."
+    },
+    {
+      "source": "claim:posterior-mix",
+      "relation": "uses",
+      "targets": [
+        "model:lean-draws",
+        "research/trade-stop/materials.md",
+        "evidence:stop-bill",
+        "model:stop-blend-plan",
+        "lean:Studies.CoolingMix.canComplete",
+        "research/trade-stop/posterior.json",
+        "field:research/trade-stop/posterior.json#/cases/copper/true",
+        "field:research/trade-stop/posterior.json#/cases/together/true",
+        "field:research/trade-stop/posterior.json#/cases/independent/true",
+        "field:research/trade-stop/posterior.json#/cases/opposite/true"
+      ],
+      "locator": "research/trade-stop/posterior.md#physical-stocks",
+      "reason": "The same two bills, counts and budgets are used by the proved rule and the independent replay."
+    },
+    {
+      "source": "claim:posterior-accept",
+      "relation": "assumes",
+      "targets": [
+        "assumption:signer-audit",
+        "assumption:award-failure"
+      ],
+      "locator": "research/trade-stop/posterior.md#supplier-selection",
+      "reason": "Compare beliefs about acceptance under the earlier payment and failure timing."
+    },
+    {
+      "source": "claim:posterior-accept",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.AwardSelection.cheaper"
+      ],
+      "locator": "research/trade-stop/posterior.md#supplier-selection",
+      "reason": "Evaluate worst regret and compare to the equivalent threshold on failures."
+    },
+    {
+      "source": "claim:posterior-accept",
+      "relation": "uses",
+      "targets": [
+        "model:lean-draws",
+        "claim:award-selection",
+        "lean:Studies.AwardSelection.worst",
+        "research/trade-stop/selection.md",
+        "research/trade-stop/posterior.json",
+        "field:research/trade-stop/posterior.json#/cases/signers/true",
+        "field:research/trade-stop/posterior.json#/cases/tilted/true"
+      ],
+      "locator": "research/trade-stop/posterior.md#supplier-selection",
+      "reason": "Different priors put different weight on the same possible numbers of failed additions."
+    },
+    {
+      "source": "research/trade-stop/selection.md",
+      "relation": "context",
+      "targets": [
+        "https://zillow.mediaroom.com/2021-02-25-Zillow-Starts-Making-Cash-Offers-For-the-Zestimate",
+        "https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/exhibit993.htm"
+      ],
+      "locator": "research/trade-stop/selection.md#what-to-record",
+      "reason": "Offer announcement and dated conversion disclosures motivate the decision audit. Neither calibrates the supply scenario."
+    }
+  ]
+}
