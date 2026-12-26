@@ -92,6 +92,10 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay supply-review-v1 supply-review` | [Defense supply review](../research/supply-review/) from Git. Check annual coverage, both frozen comparisons and 26 tests. |
+| `just replay supply-review-v1 supply-review-data` | Rebuild the procurement graphs, physical trade, original agreements, 24 comparison cases and bidding tests from [40 private inputs](supply-review-v1.json). |
+| `just replay supply-review-v1 knowledge` | Rebuild the links among purchases, company records, material evidence, assumptions and questions. |
+| `just replay supply-review-v1 cached-proofs proofs/.lake/packages` | Check the [joint reserve and material bounds](../research/supply-review/reserve.md) and the full Lean library with the cached packages. |
 | `just replay summer-v1 summer` | [Finland's refusal and the summer orders](../research/advantage/finland.md), three frozen decisions, 7,290 small inventory problems and 19 tests. |
 | `just replay summer-v1 summer-data` | Rebuild the load and operating comparisons from [21 saved inputs](summer-v1.json). Check seven summers, both operator calendars and all 31 July entry readings. |
 | `just replay summer-v1 knowledge` | Trace the separate evidence for the refusal, operation of the replacement and unresolved upstream origin. |

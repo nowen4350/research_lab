@@ -263,6 +263,15 @@
       ],
       "locator": "research/supply-review/README.md#coverage",
       "reason": "The next test needs an audited physical production step, a control comparison and coverage bounds."
+    },
+    {
+      "source": "research/supply-review/README.md",
+      "relation": "uses",
+      "targets": [
+        "releases/supply-review-v1.json"
+      ],
+      "locator": "research/supply-review/README.md#replay",
+      "reason": "The release preserves the four checks and the digests for the procurement, agreement, trade, usage, waiver and specification inputs."
     }
   ]
 }
