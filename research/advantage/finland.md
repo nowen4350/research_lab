@@ -87,7 +87,7 @@ For a day with usable inflow limit `a` and order `d`, work backward from a final
 
 [DatedSupply](../../proofs/ResearchLab/Economics/DatedSupply.lean) proves `marginal`, `attained`, `optimal`, `within`, `peak`, `full`, `feasible`, `tight` and `deterrence`. [GasCalendar](../../proofs/Studies/GasCalendar.lean) proves `same_date`, `threshold`, `switch`, `calendars`, `application`, `earlier_decline` and `july_entry`. The [existing buffer result](../../proofs/ResearchLab/Economics/Buffer.lean) fixes net inflows. Here surplus deliveries can be declined. [Earlier waiting jobs](../../proofs/ResearchLab/Economics/Flow.lean) have no storage limit.
 
-Run from the repository root.
+Run from the repository root. The [release](../../releases/summer-v1.json) fixes the [tested source](https://github.com/nowen4350/research_lab/commit/3d6f8221803e1f5d15da4af118c86771b4703ca4) and 21 digests. [Four checks](../../releases/#factories-and-suppliers) replay in a clean tree. The joint check below uses both private inputs and the package cache.
 
 | Check | Contents |
 | --- | --- |

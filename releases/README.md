@@ -92,6 +92,10 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay summer-v1 summer` | [Finland's refusal and the summer orders](../research/advantage/finland.md), three frozen decisions, 7,290 small inventory problems and 19 tests. |
+| `just replay summer-v1 summer-data` | Rebuild the load and operating comparisons from [21 saved inputs](summer-v1.json). Check seven summers, both operator calendars and all 31 July entry readings. |
+| `just replay summer-v1 knowledge` | Trace the separate evidence for the refusal, operation of the replacement and unresolved upstream origin. |
+| `just replay summer-v1 cached-proofs proofs/.lake/packages` | Build the [daily delivery and bargaining results](../research/advantage/finland.md#proofs-and-replay) with the full library and match 22 public quantities. |
 | `just replay advantage-v1 advantage` | [Competing projects, qualification and bargaining](../research/advantage/#three-decisions), the locked solar pilot contrasts, physical quantities and 25 tests. |
 | `just replay advantage-v1 advantage-data` | Rebuild the pilot, factory and trade comparisons from [34 saved inputs](advantage-v1.json). Cross-check 144 portfolios and five import archives with [separate readers](../research/advantage/audit_inputs.py). |
 | `just replay advantage-v1 knowledge` | Trace the [industrial question](../frontier/questions.md#worlds-power) through its assumptions, primary sources and conditional conclusions. |
