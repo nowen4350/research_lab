@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (66)
+## Ready to investigate (67)
 
 <a id="search-review"></a>
 
@@ -74,6 +74,18 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 **Test**  A second reader should identify the same policy comparison and distinguish a prognostic association from a treatment effect. If no study qualifies, specify the missing evidence.
 
 `cca.policy` · reason · about 45 min for the next step · Needs [cca.reports](#cca-reports), [cca.provenance](#cca-provenance), [logic.bounds](#logic-bounds) · [pmid:15774793](https://pubmed.ncbi.nlm.nih.gov/15774793) · [research/early-warning/README.md](../research/early-warning/README.md)
+
+<a id="worlds-power"></a>
+
+### When does cheaper software shift economic and political leverage toward owners of hard-to-replace physical capital?
+
+A common improvement can raise returns on installed lines, speed entry, or do both. A competing use for a backup plant can change what a buyer has to pay to sustain it. Output, income and the credibility of refusing a demand can move in different directions.
+
+Compare the same engineering change at established and newly qualifying lines. Solve for the best alternative use of the investment. Record who pays for scarcity, who owns the gains and the date a replacement actually passes acceptance.
+
+**Test**  Before observing deliveries, fix the product, demand, shock, owners and horizon. Compare changes in physical share, net income and the cost of an independent fallback with fixed capital, entry and strategic response. Look for sign reversals. Require evidence of a demand, refusal and implementation before attributing political leverage. Replicate across matched Chinese and US operations before generalizing.
+
+`worlds.power` · reason · about 45 min for the next step · [research/trade-stop/game.md](../research/trade-stop/game.md) · [research/productive-capacity/expansion.md](../research/productive-capacity/expansion.md)
 
 <a id="worlds-publication"></a>
 
