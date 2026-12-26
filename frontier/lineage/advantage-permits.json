@@ -1,0 +1,230 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:adv-pilot",
+      "title": "NREL pilot invitations, dates, tracked inspections and time estimates",
+      "status": "observed",
+      "test": "Check pilot Tables 2, 3 and 5, the timing discussion and footnote 12 against the same communities."
+    },
+    {
+      "id": "evidence:adv-portfolios",
+      "title": "California training application vintage and the sealed forecast digest",
+      "status": "observed",
+      "test": "Rebuild 2017–18 license rankings, match order, local portfolios and all forecasts. Recompute the private digest before scoring."
+    },
+    {
+      "id": "assumption:adv-permits",
+      "title": "Service city, approval, normalized license and DC size measure the defined market activity",
+      "status": "empirical",
+      "test": "Test the service geography against actual authority, operation date, license succession, inactive approvals and alternate encodings. Do not infer software use."
+    },
+    {
+      "id": "evidence:adv-approvals",
+      "title": "Approved watts and counts from the December 2022 primary archive",
+      "status": "observed",
+      "test": "Cross-check every window with DuckDB. Verify 1,042,032 eligible rows and the omitted launch months."
+    },
+    {
+      "id": "evidence:adv-revisions",
+      "title": "A later reconstruction of the same underlying approval history",
+      "status": "observed",
+      "test": "Reconcile keys, application months, ratings and licenses, preserving every primary decision."
+    },
+    {
+      "id": "assumption:adv-weights",
+      "title": "The frozen question treats each pilot city equally and averages its two matched places",
+      "status": "scenario",
+      "test": "Compare prior-watt weights, omitted cities, each peer separately and pooled shares. Each comparison has a different population interpretation."
+    },
+    {
+      "id": "model:adv-distribution",
+      "title": "Leader share changes and total variation over the full set of licenses",
+      "status": "scenario",
+      "test": "Rebuild leader lists, unknown buckets and the union of training and later license memberships."
+    },
+    {
+      "id": "claim:adv-pilot",
+      "title": "Only the outside-leader contrast passes the three prespecified decisions",
+      "status": "observed",
+      "test": "Check all three means and city counts before refreshing any classification. An effect on adoption needs linked permits and a separate design."
+    },
+    {
+      "id": "claim:adv-weights",
+      "title": "A 9.78 point contrast becomes about 0.05 under prior-watt weights and reverses without Pleasant Hill",
+      "status": "exploratory",
+      "test": "Repeat at new authorities with both estimands fixed and include authority-specific treatment intensity, completion and denial rates."
+    },
+    {
+      "id": "claim:adv-revised",
+      "title": "The later utility vintage preserves the three decisions, despite an L mean sign change",
+      "status": "exploratory",
+      "test": "Compare additional and missing keys and the revised coding under the same training digest."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:adv-pilot",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json#/documents/pilot.pdf",
+        "research/advantage/files.json#/documents/review22.pdf"
+      ],
+      "locator": "research/advantage/permits.md#what-changed",
+      "reason": "Invitations on page 16, dates on page 18, small pilot cohorts on page 20, review and labor times on page 21 and different implementations on page 28."
+    },
+    {
+      "source": "evidence:adv-portfolios",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/protocol.md",
+        "research/advantage/pilot_screen.py",
+        "research/advantage/lock.json",
+        "research/advantage/files.json#/documents/before.zip",
+        "research/advantage/files.json#/documents/vintages.html",
+        "research/advantage/files.json#/documents/dgschema.xlsx",
+        "research/advantage/files.json#/documents/dgread.pdf"
+      ],
+      "locator": "research/advantage/permits.md#test-and-denominators",
+      "reason": "Training uses the August 2020 vintage in two utilities. Use the published field meanings for approved DC rating and installer ID."
+    },
+    {
+      "source": "assumption:adv-permits",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:adv-portfolios"
+      ],
+      "locator": "research/advantage/permits.md#test-and-denominators",
+      "reason": "Workbook column B and the matching vintage supply the field meanings. A later dictionary may hide earlier differences."
+    },
+    {
+      "source": "evidence:adv-approvals",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json#/documents/outcome.zip",
+        "research/advantage/pilot_panel.py",
+        "research/advantage/approval.sql",
+        "research/advantage/audit_inputs.py",
+        "research/advantage/pilot.json"
+      ],
+      "locator": "research/advantage/permits.md#predeclared-challenges",
+      "reason": "The original and independent readers use the same windows and definitions. The comparison includes pilot and peer places."
+    },
+    {
+      "source": "evidence:adv-revisions",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json#/documents/revision.zip",
+        "research/advantage/pilot_panel.py",
+        "research/advantage/approval.sql",
+        "research/advantage/audit_inputs.py",
+        "research/advantage/pilot.json"
+      ],
+      "locator": "research/advantage/permits.md#what-changes-after-scoring",
+      "reason": "The revision splits files and uses more detailed technology labels. It is not independent replication."
+    },
+    {
+      "source": "model:adv-distribution",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-pilot",
+        "evidence:adv-portfolios",
+        "research/advantage/pilot_panel.py",
+        "research/advantage/pilot_screen.py"
+      ],
+      "locator": "research/advantage/permits.md#frozen-decisions",
+      "reason": "Use three separately specified rules. Local and outside license lists may overlap."
+    },
+    {
+      "source": "model:adv-distribution",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-permits",
+        "assumption:adv-weights"
+      ],
+      "locator": "research/advantage/permits.md#frozen-decisions",
+      "reason": "Interpret the equal-city changes descriptively. No parallel-trends assumption is imposed."
+    },
+    {
+      "source": "claim:adv-pilot",
+      "relation": "uses",
+      "targets": [
+        "model:adv-distribution",
+        "evidence:adv-approvals",
+        "field:research/advantage/pilot.json#/2022/mean/L",
+        "field:research/advantage/pilot.json#/2022/mean/X",
+        "field:research/advantage/pilot.json#/2022/mean/M"
+      ],
+      "locator": "research/advantage/permits.md#frozen-decisions",
+      "reason": "Both the mean and at least two cities must exceed the respective cutoffs. The mixture is assessed on pilot places only."
+    },
+    {
+      "source": "claim:adv-pilot",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.PermitPilot.primary",
+        "lean:Studies.PermitPilot.mixed"
+      ],
+      "locator": "research/advantage/permits.md#checks-and-next-test",
+      "reason": "Exact rational primary X result and the Menifee sign reversal are checked from 36 public sums. The private data replay also recomputes M."
+    },
+    {
+      "source": "claim:adv-weights",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-pilot",
+        "evidence:adv-pilot",
+        "research/advantage/sensitivity.py",
+        "field:research/advantage/pilot.json#/2022/exploration/contrasts/X/weighted_by_pre_watts",
+        "field:research/advantage/pilot.json#/2022/exploration/contrasts/X/omit_city/0",
+        "field:research/advantage/pilot.json#/2022/exploration/contrasts/both/mean_points"
+      ],
+      "locator": "research/advantage/permits.md#what-changes-after-scoring",
+      "reason": "Reweight frozen original contrasts. The city driving the equal mean had little review time to save and the two leader sets overlap."
+    },
+    {
+      "source": "claim:adv-weights",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.PermitPilot.pre_watts"
+      ],
+      "locator": "research/advantage/permits.md#checks-and-next-test",
+      "reason": "Compare the exact volume-weighted result with the frozen equal-weight result before rounding."
+    },
+    {
+      "source": "claim:adv-revised",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-pilot",
+        "evidence:adv-revisions",
+        "field:research/advantage/pilot.json#/2025/mean/L",
+        "field:research/advantage/pilot.json#/2025/mean/X",
+        "field:research/advantage/pilot.json#/2025/mean/M",
+        "field:research/advantage/pilot.json#/revision_link/common"
+      ],
+      "locator": "research/advantage/permits.md#what-changes-after-scoring",
+      "reason": "Use the original thresholds. Revisions can update old observations without adding an independent market."
+    },
+    {
+      "source": "research/advantage/permits.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-pilot",
+        "claim:adv-weights",
+        "claim:adv-revised"
+      ],
+      "locator": "research/advantage/permits.md#frozen-decisions",
+      "reason": "Preserve the locked result, the additional weighting challenges and the revision as distinct claims."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-pilot",
+        "claim:adv-weights",
+        "claim:adv-revised"
+      ],
+      "locator": "research/advantage/permits.md#checks-and-next-test",
+      "reason": "Location rankings can move with the choice of comparison and weight. No installer result calibrates a production or political payoff."
+    }
+  ]
+}

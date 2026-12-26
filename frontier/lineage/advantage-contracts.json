@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:adv-issuer",
+      "title": "Maxeon FY2022 and FY2024 annual filings, pricing amendments and subsidiary relationships",
+      "status": "observed",
+      "test": "Verify the two fiscal years, cancellation clauses, subsequent disclosures and the legal entities in each relationship."
+    },
+    {
+      "id": "claim:adv-contract",
+      "title": "An optional purchase ceiling, actual wafer deliveries and subsequent voting control involve separate claims",
+      "status": "observed",
+      "test": "Verify the TZE entities, product series, dates, options and evidence tying any specific delivery to a customer."
+    },
+    {
+      "id": "claim:adv-price",
+      "title": "Fixed price, quarterly volume, monthly index and mutual review can coexist in related supply agreements",
+      "status": "observed",
+      "test": "Check each amended agreement against the date and product, especially the earliest unilaterally changeable price."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:adv-issuer",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json#/documents/max2022.pdf",
+        "research/advantage/files.json#/documents/max2024.pdf",
+        "https://www.sec.gov/Archives/edgar/data/1796898/000179689823000025/maxn-20230101.htm",
+        "https://www.sec.gov/Archives/edgar/data/1796898/000179689825000031/maxn-20241231.htm"
+      ],
+      "locator": "research/advantage/contracts.md#a-dated-chain",
+      "reason": "Compare saved copies with SEC disclosures from the same company. Distinguish former purchases from forward-looking plans."
+    },
+    {
+      "source": "claim:adv-contract",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-issuer"
+      ],
+      "locator": "research/advantage/contracts.md#a-dated-chain",
+      "reason": "2022 pages 58 and 105–106 and 2024 pages 4, 57, 98, 149 and 166 establish different links and dates."
+    },
+    {
+      "source": "claim:adv-price",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-issuer"
+      ],
+      "locator": "research/advantage/contracts.md#the-calendar-can-change-within-a-contract",
+      "reason": "Check FY2022 pages 104–106 and FY2024 pages 73, 161 and 164 for price rules, termination and quantities."
+    },
+    {
+      "source": "research/advantage/contracts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-contract",
+        "claim:adv-price"
+      ],
+      "locator": "research/advantage/contracts.md#a-dated-chain",
+      "reason": "One corporation supplies a counterexample to reading capacity rights as guaranteed deliveries or an active relationship."
+    },
+    {
+      "source": "research/advantage/contracts.md",
+      "relation": "context",
+      "targets": [
+        "research/advantage/files.json#/documents/valves.html",
+        "research/advantage/files.json#/documents/translation.html",
+        "research/advantage/files.json#/documents/scale.html",
+        "research/advantage/files.json#/documents/robot.html",
+        "research/advantage/files.json#/documents/columbia.pdf",
+        "research/advantage/files.json#/documents/fragmentation.html",
+        "pmid:40546961",
+        "pmid:37289777",
+        "arxiv:2411.17700"
+      ],
+      "locator": "research/advantage/contracts.md#what-other-research-establishes",
+      "reason": "The literature motivates several competing mechanisms and documents the earlier external economies argument. No coefficient enters the games."
+    },
+    {
+      "source": "research/advantage/contracts.md",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/search.json"
+      ],
+      "locator": "research/advantage/contracts.md#what-other-research-establishes",
+      "reason": "The register carries snapshot identities, exact abstract queries, hit counts and identifiers. It has limited economics coverage."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-contract",
+        "claim:adv-price"
+      ],
+      "locator": "research/advantage/contracts.md#what-to-collect-next",
+      "reason": "Observe who controls the timing, who receives payment and who accepted units before assigning income or leverage."
+    }
+  ]
+}

@@ -212,6 +212,7 @@ verify-proofs:
     cd proofs && lake env lean CheckContinuity.lean
     cd proofs && lake env lean CheckTradeStop.lean
     cd proofs && lake env lean CheckReallocation.lean
+    cd proofs && lake env lean CheckAdvantage.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -605,3 +606,12 @@ verify-leverage-collections root=".local":
 # Show only incident, sourced edges. Adjacent edges need not describe one purchase.
 leverage-firm term:
     PYTHONPATH=. uv run --locked --offline python research/leverage/leverage_replay.py --firm {{quote(term)}}
+
+# Check the commitment games, locked decisions and published physical quantities.
+verify-advantage:
+    PYTHONPATH=. uv run --locked --offline python research/advantage/replay_advantage.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/advantage
+
+# Rebuild from all pinned inputs, including a second CSV and fixed-width reader.
+verify-advantage-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/advantage/replay_advantage.py --data {{quote(root)}}/advantage/v1

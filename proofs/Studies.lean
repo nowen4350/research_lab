@@ -53,3 +53,8 @@ import Studies.OrderRules
 import Studies.ThaiClock
 import Studies.TradeSpread
 import Studies.Reallocation
+import Studies.BackupMenu
+import Studies.Survival
+import Studies.CapitalShift
+import Studies.PermitPilot
+import Studies.SolarPower

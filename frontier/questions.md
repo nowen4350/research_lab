@@ -81,7 +81,7 @@ The rubric, first screen and two blank forms are ready. Have two independent rea
 
 A common improvement can raise returns on installed lines, speed entry, or do both. A competing use for a backup plant can change what a buyer has to pay to sustain it. Output, income and the credibility of refusing a demand can move in different directions.
 
-Compare the same engineering change at established and newly qualifying lines. Solve for the best alternative use of the investment. Record who pays for scarcity, who owns the gains and the date a replacement actually passes acceptance.
+In a solved example three extra accepted units allow refusal, four deter the attempt and 41 reverse the other producer’s share gain. These are hypothetical. Lock one real part, customer and independent replacement before measuring a common software change. Record price authority, credit, the supplier’s other bid, acceptance by date and retained margins. Replicate across comparable Chinese and US operations. [Continue here](../research/advantage/power.md)
 
 **Test**  Before observing deliveries, fix the product, demand, shock, owners and horizon. Compare changes in physical share, net income and the cost of an independent fallback with fixed capital, entry and strategic response. Look for sign reversals. Require evidence of a demand, refusal and implementation before attributing political leverage. Replicate across matched Chinese and US operations before generalizing.
 

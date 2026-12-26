@@ -1,0 +1,57 @@
+{
+  "nodes": [],
+  "links": [
+    {
+      "source": "research/advantage/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-share",
+        "claim:adv-cutoffs",
+        "claim:adv-join",
+        "claim:adv-coexist",
+        "claim:adv-menu",
+        "claim:adv-time",
+        "claim:adv-credit"
+      ],
+      "locator": "research/advantage/README.md#three-decisions",
+      "reason": "The worked example, the competing project menu and the alternative financing game answer distinct decisions."
+    },
+    {
+      "source": "research/advantage/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-pilot",
+        "claim:adv-weights",
+        "claim:adv-revised",
+        "claim:adv-volumes",
+        "claim:adv-route",
+        "claim:adv-origin",
+        "claim:adv-scope",
+        "claim:adv-contract",
+        "claim:adv-price"
+      ],
+      "locator": "research/advantage/README.md#what-the-evidence-supports",
+      "reason": "The empirical results check feasibility and measurement. They do not estimate any strategic utility or probability."
+    },
+    {
+      "source": "research/advantage/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json",
+        "research/advantage/replay_advantage.py"
+      ],
+      "locator": "research/advantage/README.md#replay",
+      "reason": "The full offline replay checks the complete source inventory, aggregate records and the numerical games."
+    },
+    {
+      "source": "research/advantage/README.md",
+      "relation": "context",
+      "targets": [
+        "research/advantage/contracts.md",
+        "research/advantage/search.json"
+      ],
+      "locator": "research/advantage/README.md#what-the-evidence-supports",
+      "reason": "The search register and the earlier literature indicate missing measurements and limits on novelty."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:adv-time",
+      "title": "A discount costs one whole contractual period before the incumbent can change price again",
+      "status": "scenario",
+      "test": "Find the shortest irrevocable net loss under the contract. Compare divisible time and periods of a quarter and a month."
+    },
+    {
+      "id": "assumption:adv-cash",
+      "title": "The entrant cannot borrow and exits on negative cash before qualification",
+      "status": "scenario",
+      "test": "Check working capital, lender recourse, other cash flow, exit reversibility and the possibility of a secured credit line."
+    },
+    {
+      "id": "assumption:adv-prize",
+      "title": "The incumbent gains a fixed commercial prize and internalizes the sender’s political return",
+      "status": "scenario",
+      "test": "Compare identical total rewards with a zero political component. A government and an independent firm can have different objectives."
+    },
+    {
+      "id": "assumption:adv-payoff",
+      "title": "Use a common terminal date, no discounting and a buyer who values only survival",
+      "status": "scenario",
+      "test": "Reprice earlier deliveries, interim discounts, delay and recoverable collateral. Check competing uses of credit."
+    },
+    {
+      "id": "model:adv-wait",
+      "title": "Optimizing a fixed-cost discount path up to qualification",
+      "status": "scenario",
+      "test": "Compare the earliest affordable closing date and the minimum grant with every price path in small games."
+    },
+    {
+      "id": "claim:adv-time",
+      "title": "Increasing the dispute weight can undo and restore protection with indivisible years",
+      "status": "conditional",
+      "test": "Check the fifth-year tie, fractional durations and the shortest enforceable commitment. A continuous example eliminates the middle interval."
+    },
+    {
+      "id": "assumption:adv-loan",
+      "title": "A secured line is available before every shortfall at a total cost of one tenth of face value",
+      "status": "scenario",
+      "test": "Price expected calls, collateral and counterparty risk. Check whether withdrawal or repricing precedes the first shortfall."
+    },
+    {
+      "id": "claim:adv-credit",
+      "title": "The same face commitment can be worthwhile as a line when a cash subsidy is declined",
+      "status": "conditional",
+      "test": "Obtain a binding quote, covenants and a credit decision in a low-price period."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:adv-wait",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-cash",
+        "assumption:adv-prize",
+        "assumption:adv-payoff"
+      ],
+      "locator": "research/advantage/timing.md#a-sequential-game",
+      "reason": "A committed grant enters the buffer before the first price. Cash is weakly increasing in normal periods."
+    },
+    {
+      "source": "model:adv-wait",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.ContinuousCover.protected_iff",
+        "lean:ResearchLab.ContinuousCover.rounding",
+        "lean:ResearchLab.QualificationWait.affordable_iff",
+        "lean:ResearchLab.QualificationWait.buyer_best",
+        "lean:ResearchLab.QualificationWait.continuous",
+        "lean:ResearchLab.QualificationWait.dearer",
+        "lean:ResearchLab.QualificationWait.earlier",
+        "lean:ResearchLab.QualificationWait.first_best",
+        "lean:ResearchLab.QualificationWait.first_iff",
+        "lean:ResearchLab.QualificationWait.funded",
+        "lean:ResearchLab.QualificationWait.last_covered",
+        "lean:ResearchLab.QualificationWait.late",
+        "lean:ResearchLab.QualificationWait.line",
+        "lean:ResearchLab.QualificationWait.low_le",
+        "lean:ResearchLab.QualificationWait.outcome",
+        "lean:ResearchLab.QualificationWait.prefix_iff",
+        "lean:ResearchLab.QualificationWait.same_prize",
+        "lean:ResearchLab.QualificationWait.uncalled"
+      ],
+      "locator": "research/advantage/timing.md#proofs",
+      "reason": "Compare strict closure and profit in whole periods with all affordable real durations. A limiting break-even duration need not be attainable."
+    },
+    {
+      "source": "model:adv-wait",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.ContinuousCover.exposure",
+        "lean:ResearchLab.ContinuousCover.need",
+        "lean:ResearchLab.ContinuousCover.vulnerable",
+        "lean:ResearchLab.QualificationWait.Market",
+        "lean:ResearchLab.QualificationWait.Profitable",
+        "lean:ResearchLab.QualificationWait.closes",
+        "lean:ResearchLab.QualificationWait.draw",
+        "lean:ResearchLab.QualificationWait.first",
+        "lean:ResearchLab.QualificationWait.grant",
+        "lean:ResearchLab.QualificationWait.limit",
+        "lean:ResearchLab.QualificationWait.low",
+        "lean:ResearchLab.QualificationWait.minimum",
+        "lean:ResearchLab.QualificationWait.net"
+      ],
+      "locator": "research/advantage/timing.md#proofs",
+      "reason": "Compare strict closure and profit in whole periods with all affordable real durations. A limiting break-even duration need not be attainable."
+    },
+    {
+      "source": "model:adv-wait",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/bargain.py",
+        "research/advantage/bargain.json"
+      ],
+      "locator": "research/advantage/timing.md#work-backward",
+      "reason": "The path simulator stops at first missed payment and checks the analytical threshold against enumeration."
+    },
+    {
+      "source": "claim:adv-time",
+      "relation": "uses",
+      "targets": [
+        "model:adv-wait",
+        "model:relief-game",
+        "field:research/advantage/bargain.json#/steps/7/buyer_value",
+        "field:research/advantage/bargain.json#/steps/7/market/prize",
+        "field:research/advantage/bargain.json#/steps/6/limit",
+        "field:research/advantage/bargain.json#/steps/7/limit"
+      ],
+      "locator": "research/advantage/timing.md#a-reversal-and-its-limits",
+      "reason": "The two endpoint games imply a 3-unit sender difference and a 5-unit buyer difference. The remaining prize and cash amounts are scenarios."
+    },
+    {
+      "source": "claim:adv-time",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-time"
+      ],
+      "locator": "research/advantage/timing.md#time-and-financing",
+      "reason": "The intermediate range of protection hinges on a binding duration. No filing selects the annual model."
+    },
+    {
+      "source": "claim:adv-time",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Survival.budget",
+        "lean:Studies.Survival.credit",
+        "lean:Studies.Survival.divisible",
+        "lean:Studies.Survival.gap",
+        "lean:Studies.Survival.intervals",
+        "lean:Studies.Survival.pass_through",
+        "lean:Studies.Survival.prices",
+        "lean:Studies.Survival.stakes"
+      ],
+      "locator": "research/advantage/timing.md#proofs",
+      "reason": "Check the dispute payoffs, timing intervals, pass-through, divisibility and credit example at the stated scales."
+    },
+    {
+      "source": "claim:adv-time",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Survival.caseAt",
+        "lean:Studies.Survival.exposed",
+        "lean:Studies.Survival.mixed",
+        "lean:Studies.Survival.opportunity",
+        "lean:Studies.Survival.secure"
+      ],
+      "locator": "research/advantage/timing.md#proofs",
+      "reason": "Check the dispute payoffs, timing intervals, pass-through, divisibility and credit example at the stated scales."
+    },
+    {
+      "source": "claim:adv-credit",
+      "relation": "uses",
+      "targets": [
+        "model:adv-wait",
+        "model:relief-game"
+      ],
+      "locator": "research/advantage/timing.md#time-and-financing",
+      "reason": "Liquidity coverage is the same if the line is drawable on time. The calculation charges its assumed all-in cost."
+    },
+    {
+      "source": "claim:adv-credit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-loan",
+        "assumption:adv-time"
+      ],
+      "locator": "research/advantage/timing.md#time-and-financing",
+      "reason": "This comparison uses the whole-period cash example and a specified price of commitment."
+    },
+    {
+      "source": "claim:adv-credit",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Survival.credit",
+        "lean:ResearchLab.QualificationWait.line",
+        "lean:ResearchLab.QualificationWait.last_covered"
+      ],
+      "locator": "research/advantage/timing.md#time-and-financing",
+      "reason": "The secured amount bounds every profitable draw. There is no draw along the normal-price path."
+    },
+    {
+      "source": "research/advantage/timing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-time",
+        "claim:adv-credit"
+      ],
+      "locator": "research/advantage/timing.md#a-reversal-and-its-limits",
+      "reason": "The duration and financing checks separate two causes of a different equilibrium."
+    },
+    {
+      "source": "research/advantage/timing.md",
+      "relation": "context",
+      "targets": [
+        "research/advantage/contracts.md"
+      ],
+      "locator": "research/advantage/timing.md#time-and-financing",
+      "reason": "A pricing formula does not establish unilateral control of a discount."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-time",
+        "claim:adv-credit"
+      ],
+      "locator": "research/advantage/timing.md#intent-cannot-be-read-from-price",
+      "reason": "Record credit and a separate measure of willingness to initiate. Total prizes alone cannot identify motives."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:adv-tape",
+      "title": "Census rated watts for cells and panels, annual and midyear",
+      "status": "observed",
+      "test": "Reconcile item counts and watts, both flows and country sums to the commodity table and the independent byte offsets."
+    },
+    {
+      "id": "evidence:adv-mirror",
+      "title": "Partner reports, estimated quantities, historical export schedules and timing of Indonesian shipments",
+      "status": "observed",
+      "test": "Compare net kg and items only with the same units and estimation flags. Check revisions before reconciling different vintages."
+    },
+    {
+      "id": "evidence:adv-customs",
+      "title": "Two rulings with distinct wafer, cell and assembly locations",
+      "status": "observed",
+      "test": "Review the facts, product, scope, date and governing measure separately for each new shipment."
+    },
+    {
+      "id": "claim:adv-origin",
+      "title": "General US module arrivals coded to Indonesia exceed one estimate of total Indonesian output by 4.73 GW",
+      "status": "exploratory",
+      "test": "Reconcile units by cell origin, assembly site, inventory vintage, claim scope, customs treatment and reporting date before making a claim about the cause."
+    },
+    {
+      "id": "claim:adv-scope",
+      "title": "These customs and counterparty files leave the source of the Indonesian difference unresolved",
+      "status": "exploratory",
+      "test": "Match cohort records or obtain compatible measured power and audited plant balances for both reporters."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:adv-tape",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json#/documents/IMDB2312.ZIP",
+        "research/advantage/files.json#/documents/IMDB2406.ZIP",
+        "research/advantage/files.json#/documents/IMDB2412.ZIP",
+        "research/advantage/files.json#/documents/IMDB2506.ZIP",
+        "research/advantage/files.json#/documents/IMDB2512.ZIP",
+        "research/advantage/files.json#/documents/definitions.html",
+        "research/reallocation/trade_tape.py",
+        "research/advantage/pv.py",
+        "research/advantage/audit_inputs.py",
+        "research/advantage/stages-result.json"
+      ],
+      "locator": "research/advantage/origin.md#two-different-goods",
+      "reason": "Five import tapes use the second quantity. Confirm the layout and definitions separately at each date."
+    },
+    {
+      "source": "research/advantage/origin.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/files.json#/documents/list.html"
+      ],
+      "locator": "research/advantage/origin.md#two-different-goods",
+      "reason": "The Census index supplies the archive listing. Five actual digests define this calculation."
+    },
+    {
+      "source": "evidence:adv-mirror",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json#/documents/us-id.json",
+        "research/advantage/files.json#/documents/id-to-us.json",
+        "research/advantage/files.json#/documents/sched23.pdf",
+        "research/advantage/files.json#/documents/sched24.pdf",
+        "research/advantage/files.json#/documents/sched25.pdf",
+        "research/advantage/files.json#/documents/iesr.pdf",
+        "research/advantage/pv.py",
+        "research/advantage/stages-result.json"
+      ],
+      "locator": "research/advantage/origin.md#chase-the-discrepancy",
+      "reason": "No common independent watt total appears. IESR page 49 also uses US trade data. Export schedules supply counts only."
+    },
+    {
+      "source": "evidence:adv-customs",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json#/documents/H298653.html",
+        "research/advantage/files.json#/documents/H328752.html",
+        "https://rulings.cbp.gov/ruling/H298653",
+        "https://rulings.cbp.gov/ruling/H328752"
+      ],
+      "locator": "research/advantage/origin.md#test-the-origin-rule",
+      "reason": "The CBP pages and archived text copies describe the same two decisions. They are not observations about Indonesia."
+    },
+    {
+      "source": "claim:adv-origin",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-tape",
+        "research/advantage/files.json#/documents/iea26.pdf",
+        "field:research/advantage/stages.json#/2025/indonesia_module",
+        "field:research/advantage/stages.json#/2025/laos_module",
+        "field:research/advantage/stages-result.json#/imports/202512/arrivals/INDONESIA/watts",
+        "field:research/advantage/stages-result.json#/comparison/INDONESIA/excess_over_output_w",
+        "field:research/advantage/stages-result.json#/comparison/INDONESIA/consumption_excess_w"
+      ],
+      "locator": "research/advantage/origin.md#chase-the-discrepancy",
+      "reason": "Trends 2026 page 50 supplies both country outputs. This compares two reported series. A different answer for Laos provides a comparison with identical rules."
+    },
+    {
+      "source": "claim:adv-origin",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.SolarPower.us"
+      ],
+      "locator": "research/advantage/origin.md#how-to-close-the-balance",
+      "reason": "Check the signs of cell and module changes, the US rate stress and the discrepancy in watts."
+    },
+    {
+      "source": "claim:adv-scope",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-origin",
+        "evidence:adv-mirror",
+        "evidence:adv-customs"
+      ],
+      "locator": "research/advantage/origin.md#test-the-origin-rule",
+      "reason": "Several mechanisms could generate a discrepancy. Do not identify misconduct or upstream provenance from the residual."
+    },
+    {
+      "source": "research/advantage/origin.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-origin",
+        "claim:adv-scope"
+      ],
+      "locator": "research/advantage/origin.md#chase-the-discrepancy",
+      "reason": "The calculation and its evidentiary limits are separate findings."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-scope"
+      ],
+      "locator": "research/advantage/origin.md#how-to-close-the-balance",
+      "reason": "Keep assembly, customs origin, component supply and income ownership separate."
+    }
+  ]
+}

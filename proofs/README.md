@@ -122,6 +122,15 @@ The [trade study](../research/trade-stop/) separates what was bought, what could
 
 The [tariff-line comparison](../research/reallocation/) uses [two years of origin quantities](ResearchLab/Economics/Simultaneous.lean), the [threshold for replacement](ResearchLab/Economics/Offset.lean), [incidence and missing records](ResearchLab/Economics/FailureRate.lean), [origin concentration](ResearchLab/Economics/OriginShares.lean) and [unit values](ResearchLab/Economics/UnitValues.lean). Its [applications](Studies/Reallocation.lean) separate a conditional majority after a large decline from a majority of exposed products. [CheckReallocation](CheckReallocation.lean) reads the empirical inputs, including the two previously studied cooling products. Run `just verify-reallocation` for the public checks and `just verify-reallocation-data` to rerun the Census reader.
 
+## Physical capital and bargaining
+
+[Who gains power when software gets cheaper?](../research/advantage/) tests links between three kinds of evidence. [CheckAdvantage](CheckAdvantage.lean) matches nine city inputs, production and trade quantities, incentive examples and the starting continuation games. See [the replay](../research/advantage/#replay) for the independent raw data checks.
+
+- [Capital per team](ResearchLab/Economics/CapitalLead.lean) and [stage accounting](ResearchLab/Economics/StageShare.lean) separate output growth from share changes. [Refusal](ResearchLab/Economics/Refusal.lean) bounds output permitting both a share gain and deterrence. [The example](Studies/CapitalShift.lean) connects qualification to [policy choices](../research/advantage/power.md) and separates those from the income calculation.
+- [Exclusive offers](ResearchLab/Economics/ExclusiveOffer.lean) price the best competing use. [The project menu](Studies/BackupMenu.lean) reuses the earlier pressure game to check [who pays a premium](../research/advantage/offers.md).
+- [Qualification time](ResearchLab/Economics/QualificationWait.lean) prices a commitment before the first cash shortfall. [Divisible durations](ResearchLab/Economics/ContinuousCover.lean) test the role of a whole period. [Survival](Studies/Survival.lean) applies both to [the timing example](../research/advantage/timing.md).
+- [PermitPilot](Studies/PermitPilot.lean) compares [equal-city and prior-watt weights](../research/advantage/permits.md). [SolarPower](Studies/SolarPower.lean) checks [stage constraints](../research/advantage/factories.md) and a [discrepancy across sources](../research/advantage/origin.md).
+
 ## Economics source pins
 
 The [Lake configuration](lakefile.toml) builds three unchanged source modules against our existing Mathlib pin. This keeps one Lean environment and avoids importing the projects’ incompatible toolchain pins. Other modules have not been tested.

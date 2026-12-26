@@ -300,6 +300,32 @@ def test_quarterly_coverage_is_separate_from_a_makers_story(lab):
     assert "lean:ResearchLab.Rework.absent" in lab.walk("claim:ocean-reconcile")
 
 
+def test_pressure_payoffs_and_scarcity_payment_are_separate(lab):
+    premium = lab.affected(["assumption:stop-premium"])
+    assert "claim:adv-menu" in premium
+    assert {"claim:adv-cutoffs", "claim:adv-time", "claim:adv-join"}.isdisjoint(premium)
+    timing = lab.affected(["assumption:adv-time"])
+    assert {"claim:adv-credit", "claim:adv-time", "claim:adv-join"} <= timing
+    assert "claim:adv-join" not in lab.affected(["assumption:adv-loan"])
+
+
+def test_advantage_evidence_does_not_calibrate_the_games(lab):
+    source = "research/advantage/files.json#/documents/"
+    china = lab.affected([source + "china25.pdf"])
+    assert {"claim:adv-route", "claim:adv-volumes"} <= china
+    assert {"claim:adv-origin", "claim:adv-scope"}.isdisjoint(china)
+    survey = lab.affected([source + "iea26.pdf"])
+    assert {"claim:adv-origin", "claim:adv-volumes"} <= survey
+    revision = lab.affected([source + "revision.zip"])
+    assert "claim:adv-revised" in revision
+    assert {"claim:adv-pilot", "claim:adv-weights"}.isdisjoint(revision)
+    outcomes = lab.affected([source + "outcome.zip"])
+    assert {"claim:adv-pilot", "claim:adv-weights", "claim:adv-revised"} <= outcomes
+    games = {"claim:adv-menu", "claim:adv-cutoffs", "claim:adv-join", "claim:adv-coexist"}
+    assert games.isdisjoint(china | survey | outcomes | revision)
+    assert games <= lab.walk("q:worlds.power").keys()
+
+
 def test_graph_change_includes_removed_support():
     before, after = Knowledge(), Knowledge()
     for db in [before, after]:

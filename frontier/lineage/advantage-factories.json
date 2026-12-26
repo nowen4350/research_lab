@@ -1,0 +1,207 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:adv-solar",
+      "title": "World, mainland and US manufacturing estimates for 2024 and 2025",
+      "status": "observed",
+      "test": "Compare table units, production versus rates, reporting precision, thin-film inclusion and overlapping survey sources."
+    },
+    {
+      "id": "assumption:adv-scope",
+      "title": "World and mainland totals use compatible year, geography and wattage at each stage",
+      "status": "empirical",
+      "test": "Reconcile survey scope, weights, year-end cutoffs and the contradictory printed wafer percentage."
+    },
+    {
+      "id": "assumption:adv-conversion",
+      "title": "One usable unit per stage, complete substitutability, no carry except as specified and one year at a stated rate",
+      "status": "scenario",
+      "test": "Check actual yields, cell technology, work in process, genuine spare capacity, monthly timing and qualification with the buyer."
+    },
+    {
+      "id": "assumption:adv-bypass",
+      "title": "Allocate two percent of world module output to bypass outside mainland China, rounded down to MW",
+      "status": "scenario",
+      "test": "Test other bypass amounts and inventories. Obtain actual production and allocation of technologies that omit silicon wafers."
+    },
+    {
+      "id": "model:adv-stages",
+      "title": "Largest compatible joint run with a bypass at the wafer stage",
+      "status": "scenario",
+      "test": "Enumerate small input splits, introduce cell inventory and recompute the tight upstream requirement."
+    },
+    {
+      "id": "claim:adv-volumes",
+      "title": "Reported module output outside mainland China increased as wafer output fell",
+      "status": "exploratory",
+      "test": "Check alternate vintages, rounding, US technology coverage and the geographical residual at the same stage."
+    },
+    {
+      "id": "claim:adv-route",
+      "title": "An absolute cell gap can grow as its relative size shrinks, and doubling wafer rates can still leave a deficit",
+      "status": "conditional",
+      "test": "Test inventories, conversion factors, qualifications and a 51.967 GW bypass or equivalent stock at double the end-year rate."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:adv-solar",
+      "relation": "uses",
+      "targets": [
+        "research/advantage/files.json#/documents/iea25.pdf",
+        "research/advantage/files.json#/documents/iea26.pdf",
+        "research/advantage/files.json#/documents/china24.pdf",
+        "research/advantage/files.json#/documents/china25.pdf",
+        "research/advantage/stages.json"
+      ],
+      "locator": "research/advantage/factories.md#output-in-rated-gigawatts",
+      "reason": "Trends 2025 pages 58–60, Trends 2026 pages 47–52 and the national reports on pages 34 and 31–33 supply the transcribed quantities."
+    },
+    {
+      "source": "assumption:adv-scope",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:adv-solar"
+      ],
+      "locator": "research/advantage/factories.md#output-in-rated-gigawatts",
+      "reason": "The reported national rows are subtracted by stage. Digits in the small residuals inherit rounding and source uncertainty."
+    },
+    {
+      "source": "assumption:adv-bypass",
+      "relation": "context",
+      "targets": [
+        "research/advantage/files.json#/documents/iea26.pdf"
+      ],
+      "locator": "research/advantage/factories.md#two-different-shortfalls",
+      "reason": "The approximate 2025 global thin-film share motivates an allowance. It cannot identify the allocation or the 2024 value."
+    },
+    {
+      "source": "model:adv-stages",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-conversion"
+      ],
+      "locator": "research/advantage/factories.md#two-different-shortfalls",
+      "reason": "The two possible routes share downstream limits. One imported cell relaxes both original constraints."
+    },
+    {
+      "source": "model:adv-stages",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.StageShare.attain",
+        "lean:ResearchLab.StageShare.exact_max",
+        "lean:ResearchLab.StageShare.expand_first",
+        "lean:ResearchLab.StageShare.extra_line",
+        "lean:ResearchLab.StageShare.missing",
+        "lean:ResearchLab.StageShare.surplus",
+        "lean:ResearchLab.StageShare.widens"
+      ],
+      "locator": "research/advantage/factories.md#proofs-and-failure-tests",
+      "reason": "The allocation threshold and max deficit follow from the same compatible route. The signed gap allows independent supply changes."
+    },
+    {
+      "source": "model:adv-stages",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.StageShare.Fits",
+        "lean:ResearchLab.StageShare.Route",
+        "lean:ResearchLab.StageShare.deliver",
+        "lean:ResearchLab.StageShare.short"
+      ],
+      "locator": "research/advantage/factories.md#proofs-and-failure-tests",
+      "reason": "The allocation threshold and max deficit follow from the same compatible route. The signed gap allows independent supply changes."
+    },
+    {
+      "source": "claim:adv-volumes",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-scope"
+      ],
+      "locator": "research/advantage/factories.md#output-in-rated-gigawatts",
+      "reason": "Output is rated power of goods produced. These quantities do not identify ownership or end uses."
+    },
+    {
+      "source": "claim:adv-volumes",
+      "relation": "uses",
+      "targets": [
+        "evidence:adv-solar",
+        "research/advantage/pv.py",
+        "research/advantage/stages-result.json",
+        "field:research/advantage/stages-result.json#/balance/change_modules_mw",
+        "field:research/advantage/stages-result.json#/balance/change_wafer_mw",
+        "field:research/advantage/stages-result.json#/balance/change_cells_mw"
+      ],
+      "locator": "research/advantage/factories.md#output-in-rated-gigawatts",
+      "reason": "Subtract mainland from world output. Compare year-to-year changes in each stage separately."
+    },
+    {
+      "source": "claim:adv-route",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-volumes",
+        "model:adv-stages",
+        "field:research/advantage/stages-result.json#/year/2024/cell_gap_mw",
+        "field:research/advantage/stages-result.json#/year/2025/cell_gap_mw",
+        "field:research/advantage/stages-result.json#/rates_2025/double_wafer_gap_mw",
+        "field:research/advantage/stages-result.json#/rates_2025/bypass_needed_mw"
+      ],
+      "locator": "research/advantage/factories.md#what-doubling-could-do",
+      "reason": "Use one-for-one compatible goods first and show the change needed to remove each result."
+    },
+    {
+      "source": "claim:adv-route",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-bypass"
+      ],
+      "locator": "research/advantage/factories.md#two-different-shortfalls",
+      "reason": "The assumed 14.449 GW allowance is conditional. The separate cell-gap arithmetic has no bypass deduction."
+    },
+    {
+      "source": "claim:adv-route",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.SolarPower.bypass",
+        "lean:Studies.SolarPower.carry",
+        "lean:Studies.SolarPower.deficit",
+        "lean:Studies.SolarPower.double",
+        "lean:Studies.SolarPower.elasticity",
+        "lean:Studies.SolarPower.fixed_rates",
+        "lean:Studies.SolarPower.output"
+      ],
+      "locator": "research/advantage/factories.md#proofs-and-failure-tests",
+      "reason": "Check printed quantities and the output, inventory and doubling calculations at integer MW. No measured import dependence is inferred."
+    },
+    {
+      "source": "claim:adv-route",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.SolarPower.earlier",
+        "lean:Studies.SolarPower.later",
+        "lean:Studies.SolarPower.rates"
+      ],
+      "locator": "research/advantage/factories.md#proofs-and-failure-tests",
+      "reason": "Check printed quantities and the output, inventory and doubling calculations at integer MW. No measured import dependence is inferred."
+    },
+    {
+      "source": "research/advantage/factories.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-volumes",
+        "claim:adv-route"
+      ],
+      "locator": "research/advantage/factories.md#two-different-shortfalls",
+      "reason": "Separate the accounting observations from the compatibility and doubling scenario."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-volumes",
+        "claim:adv-route"
+      ],
+      "locator": "research/advantage/factories.md#proofs-and-failure-tests",
+      "reason": "Measure accepted units across stages before using national assembly as an independent capacity measure."
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:adv-slots",
+      "title": "Common accepted instructions increase uniformly while compatible physical slots stay fixed before entry",
+      "status": "scenario",
+      "test": "Test against time logs, rework, binding demand and qualified material. If equipment can be reassigned across sites the formula changes."
+    },
+    {
+      "id": "assumption:adv-margins",
+      "title": "Only the leading plant’s unit margin falls, while the rival keeps its old margin",
+      "status": "scenario",
+      "test": "Obtain both price schedules and cost changes. Recompute fees and beneficial ownership before comparing national income."
+    },
+    {
+      "id": "assumption:adv-order",
+      "title": "Only B can supply an order of 67 after disruption and the sender’s continued payoff rises with the uncovered amount",
+      "status": "scenario",
+      "test": "Check other sources, inventories, allocation rights, the political demand and the cost of redirection. Vary the sender's payoff and ties independently."
+    },
+    {
+      "id": "model:adv-teams",
+      "title": "Accepted output by team, physical slots, new entry and operating margin",
+      "status": "scenario",
+      "test": "Vary installed slots and identical preparation rates. Test the share result against unequal scaling and additions."
+    },
+    {
+      "id": "claim:adv-share",
+      "title": "Identical software improvements can raise the leader’s physical share while reducing its operating share",
+      "status": "conditional",
+      "test": "Compare realizable output and the contribution on old and new units at common dates."
+    },
+    {
+      "id": "claim:adv-cutoffs",
+      "title": "Three extra units avert concession, four deter initiation and 41 reverse the leader’s share gain in one example",
+      "status": "conditional",
+      "test": "Estimate actual service demand and the sender's continuation value. A country comparison requires evidence of an actual demand and decisions."
+    },
+    {
+      "id": "claim:adv-join",
+      "title": "A six-unit line can remove leverage even though the leading producer gains share",
+      "status": "conditional",
+      "test": "Verify funding, delivery independent of the affected producer and acceptance of those six units by the deadline."
+    },
+    {
+      "id": "assumption:adv-tolerance",
+      "title": "There is a cutoff in avoidable shortage below which the sender stays out against resistance",
+      "status": "scenario",
+      "test": "Estimate an interval for tolerable loss using plausible outside options. Check independent access to the volume and incentives to start even at full coverage."
+    },
+    {
+      "id": "claim:adv-coexist",
+      "title": "For a specified independent order, deterrence can coexist with the rival gaining share over an exact interval",
+      "status": "conditional",
+      "test": "Convert the order into feasible independent quantities and intersect with the strict share ceiling. Reject the example if the resulting interval is empty."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:adv-teams",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-slots"
+      ],
+      "locator": "research/advantage/power.md#when-equipment-changes-shares",
+      "reason": "A common improvement changes share only as relative capacity per team becomes binding."
+    },
+    {
+      "source": "model:adv-teams",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CapitalLead.operating",
+        "lean:ResearchLab.CapitalLead.overtake",
+        "lean:ResearchLab.CapitalLead.owner",
+        "lean:ResearchLab.CapitalLead.relative",
+        "lean:ResearchLab.CapitalLead.route",
+        "lean:ResearchLab.CapitalLead.share_iff"
+      ],
+      "locator": "research/advantage/power.md#proofs",
+      "reason": "Natural units and positive team counts give share and entry conditions. Operating income uses signed margins and fixed charges."
+    },
+    {
+      "source": "model:adv-teams",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.CapitalLead.run"
+      ],
+      "locator": "research/advantage/power.md#proofs",
+      "reason": "Natural units and positive team counts give share and entry conditions. Operating income uses signed margins and fixed charges."
+    },
+    {
+      "source": "model:adv-teams",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.StageShare.share",
+        "lean:ResearchLab.StageShare.uniform"
+      ],
+      "locator": "research/advantage/power.md#when-equipment-changes-shares",
+      "reason": "Common percentage scaling cancels. Unequal physical gains use the cross product of initial quantities and increments."
+    },
+    {
+      "source": "claim:adv-share",
+      "relation": "uses",
+      "targets": [
+        "model:adv-teams",
+        "research/advantage/bargain.py",
+        "research/advantage/bargain.json"
+      ],
+      "locator": "research/advantage/power.md#allow-a-new-line",
+      "reason": "The numerical example gives A more physical room per team, but a smaller retained margin."
+    },
+    {
+      "source": "claim:adv-share",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-margins"
+      ],
+      "locator": "research/advantage/power.md#allow-a-new-line",
+      "reason": "Stable ownership and no change in separate fixed costs isolate the price mechanism."
+    },
+    {
+      "source": "claim:adv-share",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CapitalShift.common",
+        "lean:Studies.CapitalShift.catch_up",
+        "lean:Studies.CapitalShift.income"
+      ],
+      "locator": "research/advantage/power.md#proofs",
+      "reason": "Compare production shares, entry threshold and operating income at given margins."
+    },
+    {
+      "source": "claim:adv-cutoffs",
+      "relation": "uses",
+      "targets": [
+        "model:adv-teams",
+        "model:relief-game",
+        "research/advantage/bargain.py",
+        "research/advantage/bargain.json",
+        "research/leverage/games.py",
+        "field:research/advantage/bargain.json#/shift/cutoffs/0",
+        "field:research/advantage/bargain.json#/shift/cutoffs/1",
+        "field:research/advantage/bargain.json#/shift/cutoffs/2"
+      ],
+      "locator": "research/advantage/power.md#an-order-for-67",
+      "reason": "The earlier pressure game uses contingent continuation. Here the avoided loss is computed from physical coverage."
+    },
+    {
+      "source": "claim:adv-cutoffs",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-order"
+      ],
+      "locator": "research/advantage/power.md#an-order-for-67",
+      "reason": "The demand threshold and reward function are illustrative. They are not parameters for either country."
+    },
+    {
+      "source": "claim:adv-cutoffs",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CapitalShift.concession",
+        "lean:Studies.CapitalShift.pressure",
+        "lean:Studies.CapitalShift.margin",
+        "lean:Studies.CapitalShift.catch_up"
+      ],
+      "locator": "research/advantage/power.md#proofs",
+      "reason": "Recompute the equilibrium as deliveries increase and distinguish change of policy from non-entry."
+    },
+    {
+      "source": "claim:adv-cutoffs",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.CapitalShift.a₀",
+        "lean:Studies.CapitalShift.a₁",
+        "lean:Studies.CapitalShift.b₀",
+        "lean:Studies.CapitalShift.b₁",
+        "lean:Studies.CapitalShift.contest",
+        "lean:Studies.CapitalShift.loss",
+        "lean:Studies.CapitalShift.order"
+      ],
+      "locator": "research/advantage/power.md#proofs",
+      "reason": "Use exactly the two initial capacities, delivered amount and uncovered loss in the application."
+    },
+    {
+      "source": "claim:adv-join",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-cutoffs",
+        "claim:adv-time",
+        "example:proofs/CheckAdvantage.lean:97",
+        "example:proofs/CheckAdvantage.lean:98",
+        "example:proofs/CheckAdvantage.lean:99"
+      ],
+      "locator": "research/advantage/power.md#an-order-for-67",
+      "reason": "Check both continuation games and the qualification market against the separately developed model."
+    },
+    {
+      "source": "claim:adv-join",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CapitalShift.support"
+      ],
+      "locator": "research/advantage/power.md#proofs",
+      "reason": "At weight seven tenths a commitment of 40 tenths covers the profitable paths and qualifies the extra slots."
+    },
+    {
+      "source": "research/advantage/power.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-share",
+        "claim:adv-cutoffs",
+        "claim:adv-join"
+      ],
+      "locator": "research/advantage/power.md#an-order-for-67",
+      "reason": "Physical share, retained margin and the leverage of an interruption can point in different directions."
+    },
+    {
+      "source": "research/advantage/power.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/expansion.md",
+        "research/constraint-tests/ownership.md",
+        "research/continuity/README.md"
+      ],
+      "locator": "research/advantage/power.md#when-equipment-changes-shares",
+      "reason": "The prior notes motivate allowing entry and tracing returns separately. No empirical calibration is transferred."
+    },
+    {
+      "source": "claim:adv-coexist",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-tolerance"
+      ],
+      "locator": "research/advantage/power.md#when-both-can-happen",
+      "reason": "The threat of continuation is credible, entry is costly, and the buyer keeps its policy on a tie. Test both endpoints of a tolerance interval."
+    },
+    {
+      "source": "claim:adv-coexist",
+      "relation": "uses",
+      "targets": [
+        "model:relief-game",
+        "research/advantage/bargain.py",
+        "research/advantage/bargain.json",
+        "field:research/advantage/bargain.json#/region/examples/67/0",
+        "field:research/advantage/bargain.json#/region/examples/67/1",
+        "field:research/advantage/bargain.json#/region/examples/102/0",
+        "field:research/advantage/bargain.json#/region/decisions"
+      ],
+      "locator": "research/advantage/power.md#when-both-can-happen",
+      "reason": "Use the original game and compare all available quantities at each order. The illustrative endpoints are counts of accepted units."
+    },
+    {
+      "source": "claim:adv-coexist",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Refusal.bounds",
+        "lean:ResearchLab.Refusal.deter",
+        "lean:ResearchLab.Refusal.exists_iff",
+        "lean:ResearchLab.Refusal.no_start",
+        "lean:ResearchLab.Refusal.range_iff",
+        "lean:ResearchLab.Refusal.refuse"
+      ],
+      "locator": "research/advantage/power.md#when-both-can-happen",
+      "reason": "Relate profitable entry and credible continuation to a bounded physical loss. The arithmetic intersection assumes a feasible interval of independent quantities."
+    },
+    {
+      "source": "claim:adv-coexist",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Refusal.Terms",
+        "lean:ResearchLab.Refusal.absorb",
+        "lean:ResearchLab.Refusal.compatible",
+        "lean:ResearchLab.Refusal.contest",
+        "lean:ResearchLab.Refusal.necessary"
+      ],
+      "locator": "research/advantage/power.md#when-both-can-happen",
+      "reason": "Relate profitable entry and credible continuation to a bounded physical loss. The arithmetic intersection assumes a feasible interval of independent quantities."
+    },
+    {
+      "source": "claim:adv-coexist",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CapitalShift.same_contest",
+        "lean:Studies.CapitalShift.safe_order",
+        "lean:Studies.CapitalShift.region",
+        "lean:Studies.CapitalShift.joint_possible",
+        "lean:Studies.CapitalShift.uncertain"
+      ],
+      "locator": "research/advantage/power.md#when-both-can-happen",
+      "reason": "The 67-unit order has a 64–99 overlap under the fixed incentives. At a demand of 103 the overlap is empty."
+    },
+    {
+      "source": "research/advantage/power.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-coexist"
+      ],
+      "locator": "research/advantage/power.md#when-both-can-happen",
+      "reason": "The intersection is testable before choosing a probability distribution over tolerances."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-coexist"
+      ],
+      "locator": "research/advantage/power.md#when-both-can-happen",
+      "reason": "Use an order-specific range in place of a fixed market-share target."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-share",
+        "claim:adv-cutoffs",
+        "claim:adv-join"
+      ],
+      "locator": "research/advantage/power.md#how-to-test-it",
+      "reason": "Measure independent accepted units, economic returns and political decisions on the same comparison."
+    }
+  ]
+}

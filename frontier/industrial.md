@@ -2,6 +2,8 @@
 
 **[Top question for the lab](questions.md#worlds-power)**  When software gets cheaper, who can turn the saving into lasting bargaining power? Compare the incumbent’s extra accepted output with the challenger’s time to qualify. Trace where the income goes and what a buyer must pay to keep an independent alternative. Test each link separately before comparing countries.
 
+[First results](../research/advantage/) separate a gain in share, the right to refuse a demand, and the income retained by owners. The [observed installer result](../research/advantage/permits.md) shrinks under prior-watt weights. The [contract case](../research/advantage/contracts.md) identifies where an optional quantity can be mistaken for delivery.
+
 **Start with a matched order.** Fix the product revision, acceptance test, destination, prior commitments and due dates. For each plant count units accepted on time by days 30, 90 and 365 after an interruption. These are proposed observation windows. Preserve original deadlines too. A late catch-up can clear a backlog without undoing a missed order.
 
 The [assembly study](../research/domestic-output/assembly.md) found two ways to get the direction wrong. Different versions of the same car have different major component origins. Aggregate aluminum shipments rose while rolled shipments fell. For China and the US, compare the same operation at the same stage. Keep domestic manufacture, foreign sourcing, ownership of income and ability to replace a supplier as separate questions.

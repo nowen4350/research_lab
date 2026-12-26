@@ -1,0 +1,184 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:adv-exclusive",
+      "title": "One supplier can choose just one project and accepts the requested one at equal profit",
+      "status": "scenario",
+      "test": "Check actual competing uses, exclusivity, budget, enforceable fee and supplier tie behavior. Two unrelated plants require a new comparison."
+    },
+    {
+      "id": "assumption:adv-burden",
+      "title": "Only continued pressure creates four units of premium, with a stated split of who pays",
+      "status": "scenario",
+      "test": "Trace the invoice, test whether concession eliminates the premium and recompute the buyer response. Count only payments inside the chosen welfare boundary."
+    },
+    {
+      "id": "assumption:adv-savings",
+      "title": "The partial build saves twice as much as the full one from the common change",
+      "status": "scenario",
+      "test": "Obtain labor, acceptance and supplier cost records for both bids. Compare equal and reversed savings."
+    },
+    {
+      "id": "model:adv-menu",
+      "title": "Minimum inducement under mutually exclusive alternatives",
+      "status": "scenario",
+      "test": "Enumerate alternative fee schedules including simultaneous payments to several offers and supplier ties."
+    },
+    {
+      "id": "claim:adv-menu",
+      "title": "A cost decline on both projects can raise the minimum fee for full protection",
+      "status": "conditional",
+      "test": "Observe the best competing job. If its profit gain is no larger than the target gain and options are fixed, the fee cannot increase."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:adv-menu",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-exclusive"
+      ],
+      "locator": "research/advantage/offers.md#one-plant-and-several-possible-uses",
+      "reason": "Compare all nonnegative transfers with the best private use. Fees are paid for completion even in quiet states."
+    },
+    {
+      "source": "model:adv-menu",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.ExclusiveOffer.affordable",
+        "lean:ResearchLab.ExclusiveOffer.bill",
+        "lean:ResearchLab.ExclusiveOffer.change",
+        "lean:ResearchLab.ExclusiveOffer.comparison",
+        "lean:ResearchLab.ExclusiveOffer.induces",
+        "lean:ResearchLab.ExclusiveOffer.internal",
+        "lean:ResearchLab.ExclusiveOffer.necessary",
+        "lean:ResearchLab.ExclusiveOffer.nonneg",
+        "lean:ResearchLab.ExclusiveOffer.optimal",
+        "lean:ResearchLab.ExclusiveOffer.premium",
+        "lean:ResearchLab.ExclusiveOffer.strict",
+        "lean:ResearchLab.ExclusiveOffer.switches"
+      ],
+      "locator": "research/advantage/offers.md#proofs",
+      "reason": "Optimality uses a best available private return, a nonnegative price and integer-scaled transfers."
+    },
+    {
+      "source": "model:adv-menu",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.ExclusiveOffer.Best",
+        "lean:ResearchLab.ExclusiveOffer.Chooses",
+        "lean:ResearchLab.ExclusiveOffer.fee",
+        "lean:ResearchLab.ExclusiveOffer.merit",
+        "lean:ResearchLab.ExclusiveOffer.offer",
+        "lean:ResearchLab.ExclusiveOffer.payoff"
+      ],
+      "locator": "research/advantage/offers.md#proofs",
+      "reason": "Optimality uses a best available private return, a nonnegative price and integer-scaled transfers."
+    },
+    {
+      "source": "claim:adv-menu",
+      "relation": "uses",
+      "targets": [
+        "model:adv-menu",
+        "model:stop-underwriting",
+        "research/leverage/games.py",
+        "research/advantage/bargain.py",
+        "research/advantage/bargain.json",
+        "field:research/advantage/bargain.json#/automation/0/fees/2",
+        "field:research/advantage/bargain.json#/automation/5/fees/2"
+      ],
+      "locator": "research/advantage/offers.md#when-both-projects-get-cheaper",
+      "reason": "The earlier continuation game fixes payoffs. In the new menu a fee of 16 or 21 uses four ticks per unit."
+    },
+    {
+      "source": "claim:adv-menu",
+      "relation": "assumes",
+      "targets": [
+        "assumption:adv-burden",
+        "assumption:adv-savings"
+      ],
+      "locator": "research/advantage/offers.md#who-pays-the-premium",
+      "reason": "Whose burden changes determines the response. For the switch one of four units is charged to the receiver."
+    },
+    {
+      "source": "claim:adv-menu",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.BackupMenu.baseline",
+        "lean:Studies.BackupMenu.concession",
+        "lean:Studies.BackupMenu.fallback",
+        "lean:Studies.BackupMenu.indifference",
+        "lean:Studies.BackupMenu.payer",
+        "lean:Studies.BackupMenu.payoffs",
+        "lean:Studies.BackupMenu.same_rank",
+        "lean:Studies.BackupMenu.switch",
+        "lean:Studies.BackupMenu.threshold"
+      ],
+      "locator": "research/advantage/offers.md#proofs",
+      "reason": "Preserve the three earlier continuation games, then allow the buyer burden and savings to vary."
+    },
+    {
+      "source": "claim:adv-menu",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.BackupMenu.Project",
+        "lean:Studies.BackupMenu.gain",
+        "lean:Studies.BackupMenu.game",
+        "lean:Studies.BackupMenu.income",
+        "lean:Studies.BackupMenu.plan",
+        "lean:Studies.BackupMenu.rank",
+        "lean:Studies.BackupMenu.uses"
+      ],
+      "locator": "research/advantage/offers.md#proofs",
+      "reason": "Preserve the three earlier continuation games, then allow the buyer burden and savings to vary."
+    },
+    {
+      "source": "claim:adv-menu",
+      "relation": "uses",
+      "targets": [
+        "example:proofs/CheckAdvantage.lean:94",
+        "example:proofs/CheckAdvantage.lean:95",
+        "example:proofs/CheckAdvantage.lean:96"
+      ],
+      "locator": "research/advantage/offers.md#proofs",
+      "reason": "Definitionally check all three games against the earlier study."
+    },
+    {
+      "source": "research/advantage/offers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:adv-menu"
+      ],
+      "locator": "research/advantage/offers.md#when-both-projects-get-cheaper",
+      "reason": "The original premium case ties both builds. Differential cost savings can change the preferred one."
+    },
+    {
+      "source": "research/advantage/offers.md",
+      "relation": "context",
+      "targets": [
+        "evidence:stop-jare",
+        "research/advantage/contracts.md"
+      ],
+      "locator": "research/advantage/offers.md#one-plant-and-several-possible-uses",
+      "reason": "Real purchase terms motivate the comparison without supplying the payoff levels."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-menu"
+      ],
+      "locator": "research/advantage/offers.md#what-could-overturn-this-explanation",
+      "reason": "Collect the actual alternative use of the investment before pricing the backup."
+    },
+    {
+      "source": "q:worlds.reservation",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-menu"
+      ],
+      "locator": "research/advantage/offers.md#what-could-overturn-this-explanation",
+      "reason": "A competing project can change the commitment needed even if the original full project is unchanged."
+    }
+  ]
+}

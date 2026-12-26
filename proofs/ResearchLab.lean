@@ -72,3 +72,9 @@ import ResearchLab.Economics.Offset
 import ResearchLab.Economics.OriginShares
 import ResearchLab.Economics.Simultaneous
 import ResearchLab.Economics.UnitValues
+import ResearchLab.Economics.QualificationWait
+import ResearchLab.Economics.ContinuousCover
+import ResearchLab.Economics.ExclusiveOffer
+import ResearchLab.Economics.StageShare
+import ResearchLab.Economics.CapitalLead
+import ResearchLab.Economics.Refusal

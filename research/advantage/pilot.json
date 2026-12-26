@@ -1,0 +1,1815 @@
+{
+  "2022": {
+    "decisions": {
+      "L": false,
+      "M": false,
+      "X": true
+    },
+    "effects": {
+      "MENIFEE": {
+        "L": {
+          "count": -8.58559,
+          "detrended": -4.64475,
+          "lag": -2.83941,
+          "own": -17.57869,
+          "placebo": 1.93265,
+          "relative": -2.7121,
+          "vs_first": -14.56604,
+          "vs_second": 9.14184
+        },
+        "X": {
+          "count": 4.79494,
+          "detrended": 2.89994,
+          "lag": 7.19671,
+          "own": -5.04561,
+          "placebo": 0.55281,
+          "relative": 3.45275,
+          "vs_first": -8.07759,
+          "vs_second": 14.98309
+        }
+      },
+      "PLEASANT HILL": {
+        "L": {
+          "count": 8.34925,
+          "detrended": 15.21367,
+          "lag": -4.43029,
+          "own": 13.90055,
+          "placebo": -6.38937,
+          "relative": 8.8243,
+          "vs_first": 17.61773,
+          "vs_second": 0.03087
+        },
+        "X": {
+          "count": 29.23142,
+          "detrended": 32.80207,
+          "lag": 28.98926,
+          "own": 17.61603,
+          "placebo": -2.07098,
+          "relative": 30.7311,
+          "vs_first": 16.09467,
+          "vs_second": 45.36752
+        }
+      },
+      "STOCKTON": {
+        "L": {
+          "count": -8.70593,
+          "detrended": -6.3338,
+          "lag": -9.59901,
+          "own": 5.78497,
+          "placebo": -0.63063,
+          "relative": -6.96443,
+          "vs_first": -4.11495,
+          "vs_second": -9.81391
+        },
+        "X": {
+          "count": -6.44682,
+          "detrended": 7.29792,
+          "lag": -5.52251,
+          "own": 5.17525,
+          "placebo": -12.1335,
+          "relative": -4.83557,
+          "vs_first": -6.07527,
+          "vs_second": -3.59588
+        }
+      }
+    },
+    "exploration": {
+      "before_share_pct": [
+        4.92366,
+        37.7739,
+        57.30244
+      ],
+      "contrasts": {
+        "L": {
+          "city_points": [
+            8.8243,
+            -2.7121,
+            -6.96443
+          ],
+          "mean_points": -0.28408,
+          "omit_city": [
+            -4.83826,
+            0.92994,
+            3.0561
+          ],
+          "one_peer_means": [
+            -0.35442,
+            -2.25407,
+            7.54821,
+            5.64856,
+            -6.21671,
+            -8.11636,
+            1.68592,
+            -0.21373
+          ],
+          "one_peer_pass": 3,
+          "pool_peer_change": -2.47022,
+          "pool_pilot_change": -2.10893,
+          "unresolved_city_bounds": [
+            [
+              8.8243,
+              8.8243
+            ],
+            [
+              -2.7121,
+              -2.7121
+            ],
+            [
+              -6.96443,
+              -6.9359
+            ]
+          ],
+          "unresolved_mean_bounds": [
+            -0.28408,
+            -0.27457
+          ],
+          "weighted_by_pre_watts": -4.58077
+        },
+        "X": {
+          "city_points": [
+            30.7311,
+            3.45275,
+            -4.83557
+          ],
+          "mean_points": 9.78276,
+          "omit_city": [
+            -0.69141,
+            12.94776,
+            17.09192
+          ],
+          "one_peer_means": [
+            0.64727,
+            1.47373,
+            8.33417,
+            9.16063,
+            10.40489,
+            11.23135,
+            18.09178,
+            18.91824
+          ],
+          "one_peer_pass": 4,
+          "pool_peer_change": 1.36873,
+          "pool_pilot_change": 2.71668,
+          "unresolved_city_bounds": [
+            [
+              30.7311,
+              30.7311
+            ],
+            [
+              3.45275,
+              3.45275
+            ],
+            [
+              -4.83557,
+              -4.80704
+            ]
+          ],
+          "unresolved_mean_bounds": [
+            9.78276,
+            9.79227
+          ],
+          "weighted_by_pre_watts": 0.04643
+        },
+        "both": {
+          "city_points": [
+            24.23817,
+            9.07213,
+            -6.14807
+          ],
+          "mean_points": 9.05407,
+          "omit_city": [
+            1.46203,
+            9.04505,
+            16.65515
+          ],
+          "one_peer_means": [
+            4.32306,
+            2.42341,
+            13.02393,
+            11.12428,
+            6.98387,
+            5.08422,
+            15.68474,
+            13.78509
+          ],
+          "one_peer_pass": 4,
+          "pool_peer_change": -2.1974,
+          "pool_pilot_change": 2.96469,
+          "unresolved_city_bounds": [
+            [
+              24.23817,
+              24.23817
+            ],
+            [
+              9.07213,
+              9.07213
+            ],
+            [
+              -6.14807,
+              -6.11954
+            ]
+          ],
+          "unresolved_mean_bounds": [
+            9.05407,
+            9.06358
+          ],
+          "weighted_by_pre_watts": 1.09731
+        }
+      },
+      "order": [
+        "PLEASANT HILL",
+        "MENIFEE",
+        "STOCKTON"
+      ],
+      "pilot_applications": [
+        3621,
+        4447
+      ],
+      "pilot_watts": [
+        18147726,
+        23223676
+      ],
+      "pilots_pre_watts": [
+        893533,
+        6855104,
+        10399089
+      ]
+    },
+    "in_windows": 23487,
+    "launch_month_excluded": 582,
+    "markets": {
+      "BYRON": {
+        "absent_in_training": 54831,
+        "applications": [
+          {
+            "L": 40,
+            "X": 55,
+            "both": 25,
+            "total": 101,
+            "unknown": 0
+          },
+          {
+            "L": 12,
+            "X": 15,
+            "both": 7,
+            "total": 42,
+            "unknown": 0
+          },
+          {
+            "L": 5,
+            "X": 1,
+            "both": 1,
+            "total": 12,
+            "unknown": 0
+          },
+          {
+            "L": 4,
+            "X": 1,
+            "both": 1,
+            "total": 7,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 3,
+        "tv": [
+          69.81619,
+          92.99327,
+          80.87853
+        ],
+        "watts": [
+          {
+            "L": 260170,
+            "X": 332716,
+            "both": 158073,
+            "total": 628867,
+            "unknown": 0
+          },
+          {
+            "L": 76440,
+            "X": 102150,
+            "both": 46788,
+            "total": 284655,
+            "unknown": 0
+          },
+          {
+            "L": 37669,
+            "X": 7524,
+            "both": 7524,
+            "total": 92500,
+            "unknown": 0
+          },
+          {
+            "L": 30953,
+            "X": 7524,
+            "both": 7524,
+            "total": 54911,
+            "unknown": 0
+          }
+        ]
+      },
+      "LAFAYETTE": {
+        "absent_in_training": 327696,
+        "applications": [
+          {
+            "L": 13,
+            "X": 18,
+            "both": 7,
+            "total": 79,
+            "unknown": 0
+          },
+          {
+            "L": 15,
+            "X": 22,
+            "both": 7,
+            "total": 137,
+            "unknown": 0
+          },
+          {
+            "L": 8,
+            "X": 21,
+            "both": 6,
+            "total": 111,
+            "unknown": 0
+          },
+          {
+            "L": 7,
+            "X": 26,
+            "both": 7,
+            "total": 110,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 2,
+        "tv": [
+          70.41715,
+          79.64591,
+          70.99364
+        ],
+        "watts": [
+          {
+            "L": 75803,
+            "X": 127286,
+            "both": 44439,
+            "total": 488676,
+            "unknown": 0
+          },
+          {
+            "L": 89553,
+            "X": 133859,
+            "both": 44994,
+            "total": 839743,
+            "unknown": 0
+          },
+          {
+            "L": 50430,
+            "X": 126757,
+            "both": 36570,
+            "total": 725909,
+            "unknown": 0
+          },
+          {
+            "L": 46110,
+            "X": 142080,
+            "both": 46110,
+            "total": 702771,
+            "unknown": 0
+          }
+        ]
+      },
+      "LAKE ELSINORE": {
+        "absent_in_training": 1568891,
+        "applications": [
+          {
+            "L": 344,
+            "X": 358,
+            "both": 301,
+            "total": 560,
+            "unknown": 0
+          },
+          {
+            "L": 444,
+            "X": 443,
+            "both": 405,
+            "total": 669,
+            "unknown": 0
+          },
+          {
+            "L": 291,
+            "X": 342,
+            "both": 242,
+            "total": 747,
+            "unknown": 0
+          },
+          {
+            "L": 268,
+            "X": 354,
+            "both": 221,
+            "total": 804,
+            "unknown": 1
+          }
+        ],
+        "shared_licenses": 4,
+        "tv": [
+          57.49527,
+          66.14865,
+          52.85271
+        ],
+        "watts": [
+          {
+            "L": 1585458,
+            "X": 1710829,
+            "both": 1364924,
+            "total": 2944266,
+            "unknown": 0
+          },
+          {
+            "L": 1836197,
+            "X": 1888926,
+            "both": 1634451,
+            "total": 3201515,
+            "unknown": 0
+          },
+          {
+            "L": 1351943,
+            "X": 1719960,
+            "both": 1034719,
+            "total": 4413288,
+            "unknown": 0
+          },
+          {
+            "L": 1246318,
+            "X": 1851381,
+            "both": 946437,
+            "total": 4851378,
+            "unknown": 9720
+          }
+        ]
+      },
+      "LATHROP": {
+        "absent_in_training": 615182,
+        "applications": [
+          {
+            "L": 59,
+            "X": 69,
+            "both": 57,
+            "total": 162,
+            "unknown": 0
+          },
+          {
+            "L": 97,
+            "X": 156,
+            "both": 97,
+            "total": 241,
+            "unknown": 0
+          },
+          {
+            "L": 225,
+            "X": 280,
+            "both": 225,
+            "total": 367,
+            "unknown": 0
+          },
+          {
+            "L": 291,
+            "X": 356,
+            "both": 291,
+            "total": 436,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 4,
+        "tv": [
+          74.01483,
+          72.39739,
+          72.57158
+        ],
+        "watts": [
+          {
+            "L": 351418,
+            "X": 417958,
+            "both": 342966,
+            "total": 911951,
+            "unknown": 0
+          },
+          {
+            "L": 451781,
+            "X": 688073,
+            "both": 451781,
+            "total": 1147172,
+            "unknown": 0
+          },
+          {
+            "L": 929556,
+            "X": 1162364,
+            "both": 929556,
+            "total": 1690685,
+            "unknown": 0
+          },
+          {
+            "L": 1198547,
+            "X": 1469095,
+            "both": 1198547,
+            "total": 1958383,
+            "unknown": 0
+          }
+        ]
+      },
+      "MANTECA": {
+        "absent_in_training": 1495510,
+        "applications": [
+          {
+            "L": 440,
+            "X": 448,
+            "both": 420,
+            "total": 894,
+            "unknown": 0
+          },
+          {
+            "L": 501,
+            "X": 520,
+            "both": 501,
+            "total": 989,
+            "unknown": 0
+          },
+          {
+            "L": 784,
+            "X": 820,
+            "both": 784,
+            "total": 1293,
+            "unknown": 0
+          },
+          {
+            "L": 793,
+            "X": 830,
+            "both": 793,
+            "total": 1401,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 4,
+        "tv": [
+          56.56452,
+          70.02653,
+          61.55534
+        ],
+        "watts": [
+          {
+            "L": 2265149,
+            "X": 2309950,
+            "both": 2137237,
+            "total": 4780929,
+            "unknown": 0
+          },
+          {
+            "L": 2246896,
+            "X": 2352796,
+            "both": 2246896,
+            "total": 5066716,
+            "unknown": 0
+          },
+          {
+            "L": 3483526,
+            "X": 3704478,
+            "both": 3483526,
+            "total": 6421705,
+            "unknown": 0
+          },
+          {
+            "L": 3576139,
+            "X": 3810189,
+            "both": 3576139,
+            "total": 6895889,
+            "unknown": 0
+          }
+        ]
+      },
+      "MENIFEE": {
+        "absent_in_training": 2828060,
+        "applications": [
+          {
+            "L": 1009,
+            "X": 786,
+            "both": 680,
+            "total": 1339,
+            "unknown": 5
+          },
+          {
+            "L": 1152,
+            "X": 944,
+            "both": 742,
+            "total": 1541,
+            "unknown": 0
+          },
+          {
+            "L": 1081,
+            "X": 1213,
+            "both": 924,
+            "total": 2069,
+            "unknown": 0
+          },
+          {
+            "L": 1055,
+            "X": 1402,
+            "both": 984,
+            "total": 2222,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 3,
+        "tv": [
+          65.01747,
+          73.79117,
+          64.12903
+        ],
+        "watts": [
+          {
+            "L": 3975710,
+            "X": 3610916,
+            "both": 2939118,
+            "total": 5891425,
+            "unknown": 13115
+          },
+          {
+            "L": 4441473,
+            "X": 4260888,
+            "both": 3121682,
+            "total": 6855104,
+            "unknown": 0
+          },
+          {
+            "L": 4637949,
+            "X": 5610370,
+            "both": 3934827,
+            "total": 9823655,
+            "unknown": 0
+          },
+          {
+            "L": 4681862,
+            "X": 6587275,
+            "both": 4230860,
+            "total": 10988189,
+            "unknown": 0
+          }
+        ]
+      },
+      "PLEASANT HILL": {
+        "absent_in_training": 408598,
+        "applications": [
+          {
+            "L": 42,
+            "X": 53,
+            "both": 24,
+            "total": 150,
+            "unknown": 0
+          },
+          {
+            "L": 25,
+            "X": 34,
+            "both": 11,
+            "total": 168,
+            "unknown": 0
+          },
+          {
+            "L": 48,
+            "X": 64,
+            "both": 42,
+            "total": 172,
+            "unknown": 0
+          },
+          {
+            "L": 40,
+            "X": 67,
+            "both": 37,
+            "total": 166,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 2,
+        "tv": [
+          56.24256,
+          63.34377,
+          56.58749
+        ],
+        "watts": [
+          {
+            "L": 235129,
+            "X": 266832,
+            "both": 128212,
+            "total": 761548,
+            "unknown": 0
+          },
+          {
+            "L": 132271,
+            "X": 173372,
+            "both": 43744,
+            "total": 893533,
+            "unknown": 0
+          },
+          {
+            "L": 304928,
+            "X": 393264,
+            "both": 263695,
+            "total": 1062330,
+            "unknown": 0
+          },
+          {
+            "L": 240329,
+            "X": 410686,
+            "both": 223376,
+            "total": 1041323,
+            "unknown": 0
+          }
+        ]
+      },
+      "STOCKTON": {
+        "absent_in_training": 3350079,
+        "applications": [
+          {
+            "L": 545,
+            "X": 763,
+            "both": 492,
+            "total": 1817,
+            "unknown": 0
+          },
+          {
+            "L": 525,
+            "X": 664,
+            "both": 485,
+            "total": 1912,
+            "unknown": 0
+          },
+          {
+            "L": 756,
+            "X": 871,
+            "both": 733,
+            "total": 2206,
+            "unknown": 1
+          },
+          {
+            "L": 881,
+            "X": 1071,
+            "both": 864,
+            "total": 2593,
+            "unknown": 1
+          }
+        ],
+        "shared_licenses": 4,
+        "tv": [
+          57.15685,
+          68.24754,
+          60.49658
+        ],
+        "watts": [
+          {
+            "L": 3068594,
+            "X": 3908038,
+            "both": 2790573,
+            "total": 9600031,
+            "unknown": 0
+          },
+          {
+            "L": 3144806,
+            "X": 3609489,
+            "both": 2933718,
+            "total": 10399089,
+            "unknown": 0
+          },
+          {
+            "L": 4444794,
+            "X": 4920878,
+            "both": 4295074,
+            "total": 12337691,
+            "unknown": 3520
+          },
+          {
+            "L": 5134027,
+            "X": 5978190,
+            "both": 5021733,
+            "total": 14540727,
+            "unknown": 3520
+          }
+        ]
+      },
+      "TEMECULA": {
+        "absent_in_training": 1867239,
+        "applications": [
+          {
+            "L": 216,
+            "X": 237,
+            "both": 133,
+            "total": 638,
+            "unknown": 0
+          },
+          {
+            "L": 134,
+            "X": 284,
+            "both": 98,
+            "total": 671,
+            "unknown": 0
+          },
+          {
+            "L": 210,
+            "X": 515,
+            "both": 170,
+            "total": 1075,
+            "unknown": 0
+          },
+          {
+            "L": 183,
+            "X": 549,
+            "both": 137,
+            "total": 1197,
+            "unknown": 1
+          }
+        ],
+        "shared_licenses": 3,
+        "tv": [
+          60.31566,
+          66.01097,
+          59.37201
+        ],
+        "watts": [
+          {
+            "L": 1250771,
+            "X": 1365825,
+            "both": 823275,
+            "total": 3590223,
+            "unknown": 0
+          },
+          {
+            "L": 847266,
+            "X": 1449265,
+            "both": 630904,
+            "total": 3836653,
+            "unknown": 0
+          },
+          {
+            "L": 1155414,
+            "X": 2472261,
+            "both": 905137,
+            "total": 6058545,
+            "unknown": 0
+          },
+          {
+            "L": 1037571,
+            "X": 2742155,
+            "both": 728365,
+            "total": 6889088,
+            "unknown": 6840
+          }
+        ]
+      }
+    },
+    "mean": {
+      "L": -0.28408,
+      "M": -0.93207,
+      "X": 9.78276
+    },
+    "points": {
+      "MENIFEE": {
+        "L": -2.7121,
+        "M": 0.88844,
+        "X": 3.45275
+      },
+      "PLEASANT HILL": {
+        "L": 8.8243,
+        "M": -0.34492,
+        "X": 30.7311
+      },
+      "STOCKTON": {
+        "L": -6.96443,
+        "M": -3.33973,
+        "X": -4.83557
+      }
+    },
+    "rows": {
+      "eligible": 1042032,
+      "footer": 2,
+      "geography": 18,
+      "installer": 18577,
+      "prior": 38992,
+      "rows": 1329291,
+      "sector": 32602,
+      "size": 118235,
+      "technology": 78835
+    }
+  },
+  "2025": {
+    "decisions": {
+      "L": false,
+      "M": false,
+      "X": true
+    },
+    "effects": {
+      "MENIFEE": {
+        "L": {
+          "count": -8.54593,
+          "detrended": -4.75678,
+          "lag": -2.71901,
+          "own": -17.798,
+          "placebo": 2.13744,
+          "relative": -2.61934,
+          "vs_first": -14.2279,
+          "vs_second": 8.98922
+        },
+        "X": {
+          "count": 5.01787,
+          "detrended": 3.22096,
+          "lag": 7.52221,
+          "own": -5.21186,
+          "placebo": 0.58962,
+          "relative": 3.81058,
+          "vs_first": -7.95267,
+          "vs_second": 15.57383
+        }
+      },
+      "PLEASANT HILL": {
+        "L": {
+          "count": 8.91622,
+          "detrended": 13.94549,
+          "lag": -4.08288,
+          "own": 14.09187,
+          "placebo": -4.52231,
+          "relative": 9.42318,
+          "vs_first": 17.76008,
+          "vs_second": 1.08627
+        },
+        "X": {
+          "count": 27.875,
+          "detrended": 30.96072,
+          "lag": 28.18234,
+          "own": 15.51322,
+          "placebo": -1.16782,
+          "relative": 29.7929,
+          "vs_first": 15.16637,
+          "vs_second": 44.41942
+        }
+      },
+      "STOCKTON": {
+        "L": {
+          "count": -7.87716,
+          "detrended": -6.64714,
+          "lag": -9.58628,
+          "own": 5.8433,
+          "placebo": 0.10428,
+          "relative": -6.54286,
+          "vs_first": -4.22345,
+          "vs_second": -8.86227
+        },
+        "X": {
+          "count": -5.79274,
+          "detrended": 6.83846,
+          "lag": -5.58851,
+          "own": 5.13349,
+          "placebo": -11.30246,
+          "relative": -4.464,
+          "vs_first": -6.05879,
+          "vs_second": -2.86922
+        }
+      }
+    },
+    "exploration": {
+      "before_share_pct": [
+        5.21686,
+        37.07517,
+        57.70797
+      ],
+      "contrasts": {
+        "L": {
+          "city_points": [
+            9.42318,
+            -2.61934,
+            -6.54286
+          ],
+          "mean_points": 0.08699,
+          "omit_city": [
+            -4.5811,
+            1.44016,
+            3.40192
+          ],
+          "one_peer_means": [
+            -0.23042,
+            -1.7767,
+            7.50862,
+            5.96234,
+            -5.78836,
+            -7.33463,
+            1.95068,
+            0.40441
+          ],
+          "one_peer_pass": 4,
+          "pool_peer_change": -2.3822,
+          "pool_pilot_change": -1.97469,
+          "unresolved_city_bounds": [
+            [
+              9.42318,
+              9.42318
+            ],
+            [
+              -2.61934,
+              -2.61934
+            ],
+            [
+              -6.54286,
+              -6.51489
+            ]
+          ],
+          "unresolved_mean_bounds": [
+            0.08699,
+            0.09632
+          ],
+          "weighted_by_pre_watts": -4.25528
+        },
+        "X": {
+          "city_points": [
+            29.7929,
+            3.81058,
+            -4.464
+          ],
+          "mean_points": 9.71316,
+          "omit_city": [
+            -0.32671,
+            12.66445,
+            16.80174
+          ],
+          "one_peer_means": [
+            0.38497,
+            1.44816,
+            8.22714,
+            9.29033,
+            10.13599,
+            11.19918,
+            17.97816,
+            19.04135
+          ],
+          "one_peer_pass": 4,
+          "pool_peer_change": 1.12623,
+          "pool_pilot_change": 2.59017,
+          "unresolved_city_bounds": [
+            [
+              29.7929,
+              29.7929
+            ],
+            [
+              3.81058,
+              3.81058
+            ],
+            [
+              -4.464,
+              -4.43603
+            ]
+          ],
+          "unresolved_mean_bounds": [
+            9.71316,
+            9.72248
+          ],
+          "weighted_by_pre_watts": 0.39095
+        },
+        "both": {
+          "city_points": [
+            24.19334,
+            9.23285,
+            -5.74385
+          ],
+          "mean_points": 9.22745,
+          "omit_city": [
+            1.7445,
+            9.22475,
+            16.7131
+          ],
+          "one_peer_means": [
+            4.31578,
+            2.7695,
+            12.89148,
+            11.3452,
+            7.1097,
+            5.56342,
+            15.6854,
+            14.13912
+          ],
+          "one_peer_pass": 4,
+          "pool_peer_change": -2.083,
+          "pool_pilot_change": 3.0169,
+          "unresolved_city_bounds": [
+            [
+              24.19334,
+              24.19334
+            ],
+            [
+              9.23285,
+              9.23285
+            ],
+            [
+              -5.74385,
+              -5.71587
+            ]
+          ],
+          "unresolved_mean_bounds": [
+            9.22745,
+            9.23677
+          ],
+          "weighted_by_pre_watts": 1.37057
+        }
+      },
+      "order": [
+        "PLEASANT HILL",
+        "MENIFEE",
+        "STOCKTON"
+      ],
+      "pilot_applications": [
+        3660,
+        4483
+      ],
+      "pilot_watts": [
+        18392105,
+        23446186
+      ],
+      "pilots_pre_watts": [
+        959490,
+        6818904,
+        10613711
+      ]
+    },
+    "in_windows": 23729,
+    "launch_month_excluded": 580,
+    "markets": {
+      "BYRON": {
+        "absent_in_training": 54831,
+        "applications": [
+          {
+            "L": 41,
+            "X": 56,
+            "both": 26,
+            "total": 103,
+            "unknown": 0
+          },
+          {
+            "L": 12,
+            "X": 15,
+            "both": 7,
+            "total": 41,
+            "unknown": 0
+          },
+          {
+            "L": 5,
+            "X": 1,
+            "both": 1,
+            "total": 12,
+            "unknown": 0
+          },
+          {
+            "L": 4,
+            "X": 1,
+            "both": 1,
+            "total": 7,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 3,
+        "tv": [
+          69.81619,
+          92.99327,
+          80.87853
+        ],
+        "watts": [
+          {
+            "L": 266541,
+            "X": 339087,
+            "both": 164444,
+            "total": 640054,
+            "unknown": 0
+          },
+          {
+            "L": 76440,
+            "X": 102150,
+            "both": 46788,
+            "total": 275781,
+            "unknown": 0
+          },
+          {
+            "L": 37669,
+            "X": 7524,
+            "both": 7524,
+            "total": 92500,
+            "unknown": 0
+          },
+          {
+            "L": 30953,
+            "X": 7524,
+            "both": 7524,
+            "total": 54911,
+            "unknown": 0
+          }
+        ]
+      },
+      "LAFAYETTE": {
+        "absent_in_training": 370859,
+        "applications": [
+          {
+            "L": 14,
+            "X": 20,
+            "both": 8,
+            "total": 82,
+            "unknown": 0
+          },
+          {
+            "L": 15,
+            "X": 25,
+            "both": 7,
+            "total": 147,
+            "unknown": 0
+          },
+          {
+            "L": 8,
+            "X": 23,
+            "both": 6,
+            "total": 124,
+            "unknown": 0
+          },
+          {
+            "L": 7,
+            "X": 28,
+            "both": 7,
+            "total": 116,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 2,
+        "tv": [
+          69.86493,
+          79.52502,
+          71.58323
+        ],
+        "watts": [
+          {
+            "L": 78291,
+            "X": 133869,
+            "both": 46927,
+            "total": 500235,
+            "unknown": 0
+          },
+          {
+            "L": 89553,
+            "X": 149946,
+            "both": 44994,
+            "total": 902466,
+            "unknown": 0
+          },
+          {
+            "L": 50430,
+            "X": 136755,
+            "both": 36570,
+            "total": 806244,
+            "unknown": 0
+          },
+          {
+            "L": 46110,
+            "X": 152078,
+            "both": 46110,
+            "total": 739504,
+            "unknown": 0
+          }
+        ]
+      },
+      "LAKE ELSINORE": {
+        "absent_in_training": 1568891,
+        "applications": [
+          {
+            "L": 344,
+            "X": 358,
+            "both": 301,
+            "total": 561,
+            "unknown": 0
+          },
+          {
+            "L": 443,
+            "X": 441,
+            "both": 404,
+            "total": 666,
+            "unknown": 0
+          },
+          {
+            "L": 289,
+            "X": 334,
+            "both": 240,
+            "total": 738,
+            "unknown": 0
+          },
+          {
+            "L": 266,
+            "X": 347,
+            "both": 219,
+            "total": 796,
+            "unknown": 1
+          }
+        ],
+        "shared_licenses": 4,
+        "tv": [
+          57.3007,
+          66.34097,
+          52.69331
+        ],
+        "watts": [
+          {
+            "L": 1585458,
+            "X": 1710829,
+            "both": 1364924,
+            "total": 2948106,
+            "unknown": 0
+          },
+          {
+            "L": 1826912,
+            "X": 1871551,
+            "both": 1625166,
+            "total": 3174780,
+            "unknown": 0
+          },
+          {
+            "L": 1335583,
+            "X": 1657245,
+            "both": 1018359,
+            "total": 4342329,
+            "unknown": 0
+          },
+          {
+            "L": 1229958,
+            "X": 1792351,
+            "both": 930077,
+            "total": 4784104,
+            "unknown": 9720
+          }
+        ]
+      },
+      "LATHROP": {
+        "absent_in_training": 618702,
+        "applications": [
+          {
+            "L": 62,
+            "X": 72,
+            "both": 60,
+            "total": 166,
+            "unknown": 0
+          },
+          {
+            "L": 102,
+            "X": 161,
+            "both": 102,
+            "total": 246,
+            "unknown": 0
+          },
+          {
+            "L": 227,
+            "X": 282,
+            "both": 227,
+            "total": 371,
+            "unknown": 0
+          },
+          {
+            "L": 294,
+            "X": 359,
+            "both": 294,
+            "total": 440,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 4,
+        "tv": [
+          73.68495,
+          72.19504,
+          72.21767
+        ],
+        "watts": [
+          {
+            "L": 371766,
+            "X": 438306,
+            "both": 363314,
+            "total": 937633,
+            "unknown": 0
+          },
+          {
+            "L": 469222,
+            "X": 705514,
+            "both": 469222,
+            "total": 1164613,
+            "unknown": 0
+          },
+          {
+            "L": 942366,
+            "X": 1175174,
+            "both": 942366,
+            "total": 1713532,
+            "unknown": 0
+          },
+          {
+            "L": 1214707,
+            "X": 1485255,
+            "both": 1214707,
+            "total": 1981060,
+            "unknown": 0
+          }
+        ]
+      },
+      "MANTECA": {
+        "absent_in_training": 1512898,
+        "applications": [
+          {
+            "L": 472,
+            "X": 481,
+            "both": 452,
+            "total": 932,
+            "unknown": 0
+          },
+          {
+            "L": 514,
+            "X": 534,
+            "both": 514,
+            "total": 1006,
+            "unknown": 0
+          },
+          {
+            "L": 807,
+            "X": 843,
+            "both": 807,
+            "total": 1325,
+            "unknown": 0
+          },
+          {
+            "L": 821,
+            "X": 858,
+            "both": 821,
+            "total": 1440,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 4,
+        "tv": [
+          56.18772,
+          69.78969,
+          61.15948
+        ],
+        "watts": [
+          {
+            "L": 2452629,
+            "X": 2501894,
+            "both": 2324717,
+            "total": 4997551,
+            "unknown": 0
+          },
+          {
+            "L": 2306881,
+            "X": 2420503,
+            "both": 2306881,
+            "total": 5153485,
+            "unknown": 0
+          },
+          {
+            "L": 3637786,
+            "X": 3858738,
+            "both": 3637786,
+            "total": 6634631,
+            "unknown": 0
+          },
+          {
+            "L": 3777000,
+            "X": 4011050,
+            "both": 3777000,
+            "total": 7170918,
+            "unknown": 0
+          }
+        ]
+      },
+      "MENIFEE": {
+        "absent_in_training": 2828060,
+        "applications": [
+          {
+            "L": 1008,
+            "X": 784,
+            "both": 679,
+            "total": 1337,
+            "unknown": 5
+          },
+          {
+            "L": 1152,
+            "X": 940,
+            "both": 742,
+            "total": 1536,
+            "unknown": 0
+          },
+          {
+            "L": 1079,
+            "X": 1205,
+            "both": 922,
+            "total": 2061,
+            "unknown": 0
+          },
+          {
+            "L": 1053,
+            "X": 1391,
+            "both": 982,
+            "total": 2210,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 3,
+        "tv": [
+          65.08954,
+          74.27818,
+          64.41682
+        ],
+        "watts": [
+          {
+            "L": 3967670,
+            "X": 3599996,
+            "both": 2931078,
+            "total": 5880505,
+            "unknown": 13115
+          },
+          {
+            "L": 4441473,
+            "X": 4232968,
+            "both": 3121682,
+            "total": 6818904,
+            "unknown": 0
+          },
+          {
+            "L": 4623704,
+            "X": 5554409,
+            "both": 3920582,
+            "total": 9767694,
+            "unknown": 0
+          },
+          {
+            "L": 4667617,
+            "X": 6508128,
+            "both": 4216615,
+            "total": 10899922,
+            "unknown": 0
+          }
+        ]
+      },
+      "PLEASANT HILL": {
+        "absent_in_training": 420874,
+        "applications": [
+          {
+            "L": 41,
+            "X": 58,
+            "both": 23,
+            "total": 157,
+            "unknown": 0
+          },
+          {
+            "L": 26,
+            "X": 42,
+            "both": 12,
+            "total": 180,
+            "unknown": 0
+          },
+          {
+            "L": 49,
+            "X": 67,
+            "both": 43,
+            "total": 177,
+            "unknown": 0
+          },
+          {
+            "L": 41,
+            "X": 72,
+            "both": 38,
+            "total": 173,
+            "unknown": 0
+          }
+        ],
+        "shared_licenses": 2,
+        "tv": [
+          57.01563,
+          62.72673,
+          56.88174
+        ],
+        "watts": [
+          {
+            "L": 230665,
+            "X": 291398,
+            "both": 123748,
+            "total": 798977,
+            "unknown": 0
+          },
+          {
+            "L": 139327,
+            "X": 213599,
+            "both": 50800,
+            "total": 959490,
+            "unknown": 0
+          },
+          {
+            "L": 313300,
+            "X": 413622,
+            "both": 272067,
+            "total": 1094964,
+            "unknown": 0
+          },
+          {
+            "L": 248701,
+            "X": 442170,
+            "both": 231748,
+            "total": 1085083,
+            "unknown": 0
+          }
+        ]
+      },
+      "STOCKTON": {
+        "absent_in_training": 3350079,
+        "applications": [
+          {
+            "L": 578,
+            "X": 798,
+            "both": 525,
+            "total": 1859,
+            "unknown": 0
+          },
+          {
+            "L": 551,
+            "X": 692,
+            "both": 511,
+            "total": 1944,
+            "unknown": 0
+          },
+          {
+            "L": 791,
+            "X": 906,
+            "both": 768,
+            "total": 2245,
+            "unknown": 1
+          },
+          {
+            "L": 914,
+            "X": 1104,
+            "both": 897,
+            "total": 2634,
+            "unknown": 1
+          }
+        ],
+        "shared_licenses": 4,
+        "tv": [
+          56.87264,
+          68.29007,
+          60.27925
+        ],
+        "watts": [
+          {
+            "L": 3238842,
+            "X": 4093073,
+            "both": 2960821,
+            "total": 9825408,
+            "unknown": 0
+          },
+          {
+            "L": 3314868,
+            "X": 3791764,
+            "both": 3103780,
+            "total": 10613711,
+            "unknown": 0
+          },
+          {
+            "L": 4665374,
+            "X": 5141458,
+            "both": 4515654,
+            "total": 12583528,
+            "unknown": 3520
+          },
+          {
+            "L": 5344239,
+            "X": 6188402,
+            "both": 5231945,
+            "total": 14798871,
+            "unknown": 3520
+          }
+        ]
+      },
+      "TEMECULA": {
+        "absent_in_training": 1858279,
+        "applications": [
+          {
+            "L": 216,
+            "X": 237,
+            "both": 133,
+            "total": 638,
+            "unknown": 0
+          },
+          {
+            "L": 134,
+            "X": 283,
+            "both": 98,
+            "total": 670,
+            "unknown": 0
+          },
+          {
+            "L": 204,
+            "X": 508,
+            "both": 165,
+            "total": 1065,
+            "unknown": 0
+          },
+          {
+            "L": 179,
+            "X": 541,
+            "both": 133,
+            "total": 1186,
+            "unknown": 1
+          }
+        ],
+        "shared_licenses": 3,
+        "tv": [
+          60.74392,
+          66.49395,
+          59.84023
+        ],
+        "watts": [
+          {
+            "L": 1250771,
+            "X": 1365825,
+            "both": 823275,
+            "total": 3590223,
+            "unknown": 0
+          },
+          {
+            "L": 847266,
+            "X": 1442245,
+            "both": 630904,
+            "total": 3829633,
+            "unknown": 0
+          },
+          {
+            "L": 1109719,
+            "X": 2416411,
+            "both": 865067,
+            "total": 5981075,
+            "unknown": 0
+          },
+          {
+            "L": 1004401,
+            "X": 2676339,
+            "both": 695195,
+            "total": 6799001,
+            "unknown": 6840
+          }
+        ]
+      }
+    },
+    "mean": {
+      "L": 0.08699,
+      "M": -0.86666,
+      "X": 9.71316
+    },
+    "points": {
+      "MENIFEE": {
+        "L": -2.61934,
+        "M": 0.67273,
+        "X": 3.81058
+      },
+      "PLEASANT HILL": {
+        "L": 9.42318,
+        "M": 0.13389,
+        "X": 29.7929
+      },
+      "STOCKTON": {
+        "L": -6.54286,
+        "M": -3.40661,
+        "X": -4.464
+      }
+    },
+    "rows": {
+      "eligible": 1312465,
+      "footer": 4,
+      "geography": 5,
+      "installer": 28270,
+      "prior": 65790,
+      "rows": 1871476,
+      "sector": 44158,
+      "size": 167423,
+      "technology": 253365
+    }
+  },
+  "peers": {
+    "MENIFEE": [
+      "TEMECULA",
+      "LAKE ELSINORE"
+    ],
+    "PLEASANT HILL": [
+      "LAFAYETTE",
+      "BYRON"
+    ],
+    "STOCKTON": [
+      "MANTECA",
+      "LATHROP"
+    ]
+  },
+  "revision_link": {
+    "city": 0,
+    "common": 23429,
+    "firm": 0,
+    "only_2022": 58,
+    "only_2025": 300,
+    "period": 0,
+    "watts": 1
+  }
+}
