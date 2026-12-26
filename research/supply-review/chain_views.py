@@ -37,7 +37,7 @@ def materials():
     return entries
 
 
-def contexts(db, raw, cache, periods):
+def contexts(db, raw, cache, periods, snapshot=None):
     crosswalk(db, raw)
     ledger = materials()
     db.from_arrow(pa.Table.from_pylist(list(ledger.values()))).create("minerals_map")
@@ -46,11 +46,19 @@ def contexts(db, raw, cache, periods):
         country VARCHAR,country_label VARCHAR,general BIGINT,consumption BIGINT)""")
     details = {}
     for p in periods:
-        t = slice_trade(raw, cache, p)
+        if snapshot is None or p == "202412":
+            t = slice_trade(raw, cache, p)
+        else:
+            folder, files = snapshot
+            t = slice_trade(folder, cache, p, files[f"IMDB{p[2:]}.ZIP"])
         db.executemany("INSERT INTO flows VALUES (?,?,?,?,?,?,?,?,?)", t["rows"])
         details[p] = t["checks"]
     if "202412" not in details:
         raise ValueError("Missing reference edition")
+    db.execute(
+        "CREATE TEMP TABLE comparison AS SELECT ? AS previous,? AS current_period",
+        periods[-2:] if snapshot else ["202510", "202610"],
+    )
     sql(db, "evidence")
     return details
 
@@ -74,7 +82,7 @@ def name_terms(db):
         list_distinct(regexp_extract_all(upper(d),'{regex}',1));""")
 
 
-def activity(db, year):
+def activity(db, year, period=None):
     name_terms(db)
     db.execute("""CREATE OR REPLACE TEMP TABLE mentions AS
         WITH found AS (
@@ -86,7 +94,8 @@ def activity(db, year):
         FROM found f JOIN minerals_map m ON upper(m.material)=f.token
         SEMI JOIN awards USING(psc,industry,award,uei)""")
     db.execute(
-        "CREATE OR REPLACE TEMP TABLE window_dates AS SELECT ? AS comparison", [f"{year - 1}12"]
+        "CREATE OR REPLACE TEMP TABLE window_dates AS SELECT ? AS comparison",
+        [period or f"{year - 1}12"],
     )
     sql(db, "features")
     features = results(db, "SELECT * FROM features ORDER BY psc,industry")
@@ -119,5 +128,11 @@ def links(db, file, previous):
 
 
 def file_for(db, root, year):
-    name = {2024: "contracts24", 2025: "contracts", 2026: "contracts26"}[year]
+    name = {
+        2022: "contracts22",
+        2023: "contracts23",
+        2024: "contracts24",
+        2025: "contracts",
+        2026: "contracts26",
+    }[year]
     return projection(db, root / "raw", root / "cache", f"{name}.zip")

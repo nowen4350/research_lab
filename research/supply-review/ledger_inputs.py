@@ -47,7 +47,11 @@ def sources():
         lock = read(data / f"{key}-v1.json")
         (entry,) = lock["sources"].values()
         records[key + ".zip"] = dict(entry, rows=lock["counts"].get(key))
-    records["contracts24.zip"] = read(HERE.parent / "continuity/earlier.json")["2024"]
+    years = read(HERE.parent / "production-graph/years.json")
+    for year in ("2024", "2026"):
+        records[f"subawards{year[2:]}.zip"] = dict(years["years"][year], url=years["endpoint"])
+    for y in ("2023", "2024"):
+        records[f"contracts{y[2:]}.zip"] = read(HERE.parent / "continuity/earlier.json")[y]
     trade = read(HERE.parent / "reallocation/files.json")["documents"]
     for m in ("2312", "2412", "2512"):
         k = f"IMDB{m}.ZIP"
@@ -77,17 +81,26 @@ def connect(scratch):
 
 def projection(db, raw, cache, name):
     record = sources()[name]
-    path = raw / name
+    keys = {"contracts.zip": 2025, "subawards.zip": 2025}
+    keys.update(
+        {
+            f"{prefix}{str(y)[-2:]}.zip": y
+            for prefix in ("contracts", "subawards")
+            for y in (2022, 2023, 2024, 2026)
+        }
+    )
+    return fiscal_archive(db, raw / name, cache, record, keys[name], name.startswith("subawards"))
+
+
+def fiscal_archive(db, path, cache, record, year, sub):
     verify(path, record)
-    if name == "subawards.zip":
-        fields, year, agency, action = (
+    if sub:
+        fields, agency, action = (
             SUB,
-            2025,
             "prime_award_awarding_agency_code",
             "subaward_action_date",
         )
     else:
-        year = {"contracts.zip": 2025, "contracts24.zip": 2024, "contracts26.zip": 2026}[name]
         fields, agency, action = PRIME, "awarding_agency_code", "action_date"
     where = (
         f"{agency}='097' AND {action}::DATE >= DATE '{year - 1}-10-01' "
@@ -103,7 +116,7 @@ def projection(db, raw, cache, name):
     )
     key = hashlib.sha256(repr(recipe).encode()).hexdigest()
     cache.mkdir(exist_ok=True, parents=True)
-    target = cache / f"{name[:-4]}-{key}.parquet"
+    target = cache / f"{path.stem}-{key}.parquet"
     receipt = target.with_suffix(".sha256")
     expected = record["rows"]
     if target.is_file():

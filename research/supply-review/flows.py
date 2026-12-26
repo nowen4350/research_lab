@@ -25,9 +25,9 @@ def form_codes():
     return codes
 
 
-def slice_trade(raw, cache, period):
+def slice_trade(raw, cache, period, source=None):
     name = f"IMDB{period[2:]}.ZIP"
-    source = sources()[name]
+    source = source or sources()[name]
     verify(raw / name, source)
     recipe = [
         source["sha256"],
