@@ -6008,6 +6008,90 @@
         "ResearchLab.Serving.live"
       ]
     },
+    "ResearchLab.SharedReserve.BothOrders": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": []
+    },
+    "ResearchLab.SharedReserve.EitherOrder": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": []
+    },
+    "ResearchLab.SharedReserve.OneForm": {
+      "kind": "def",
+      "line": 61,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits"
+      ]
+    },
+    "ResearchLab.SharedReserve.both_iff": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": [
+        "ResearchLab.SharedReserve.BothOrders"
+      ]
+    },
+    "ResearchLab.SharedReserve.either_iff": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": [
+        "ResearchLab.SharedReserve.EitherOrder",
+        "ResearchLab.SharedReserve.saved"
+      ]
+    },
+    "ResearchLab.SharedReserve.false_cover": {
+      "kind": "theorem",
+      "line": 53,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": [
+        "ResearchLab.SharedReserve.BothOrders",
+        "ResearchLab.SharedReserve.EitherOrder",
+        "ResearchLab.SharedReserve.both_iff",
+        "ResearchLab.SharedReserve.either_iff",
+        "ResearchLab.SharedReserve.saved"
+      ]
+    },
+    "ResearchLab.SharedReserve.forced": {
+      "kind": "theorem",
+      "line": 70,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.possible",
+        "ResearchLab.SharedReserve.OneForm",
+        "ResearchLab.SharedReserve.zero_possible"
+      ]
+    },
+    "ResearchLab.SharedReserve.next_unit": {
+      "kind": "theorem",
+      "line": 46,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": [
+        "ResearchLab.SharedReserve.saved"
+      ]
+    },
+    "ResearchLab.SharedReserve.saved": {
+      "kind": "def",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": []
+    },
+    "ResearchLab.SharedReserve.zero_possible": {
+      "kind": "theorem",
+      "line": 63,
+      "path": "proofs/ResearchLab/Economics/SharedReserve.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.interval",
+        "ResearchLab.SharedReserve.OneForm"
+      ]
+    },
     "ResearchLab.Shiftable.Feasible": {
       "kind": "def",
       "line": 9,
@@ -11634,6 +11718,95 @@
         "ResearchLab.Information.slot_threshold"
       ]
     },
+    "Studies.SupplyReview.ManganeseSample": {
+      "kind": "def",
+      "line": 65,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": []
+    },
+    "Studies.SupplyReview.StrictLine": {
+      "kind": "def",
+      "line": 47,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": []
+    },
+    "Studies.SupplyReview.ThreeMaxima": {
+      "kind": "def",
+      "line": 44,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": []
+    },
+    "Studies.SupplyReview.boundary": {
+      "kind": "theorem",
+      "line": 49,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": [
+        "Studies.SupplyReview.StrictLine",
+        "Studies.SupplyReview.ThreeMaxima"
+      ]
+    },
+    "Studies.SupplyReview.ceiling_kg": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": []
+    },
+    "Studies.SupplyReview.different_tests": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": [
+        "Studies.SupplyReview.StrictLine",
+        "Studies.SupplyReview.ThreeMaxima"
+      ]
+    },
+    "Studies.SupplyReview.example_budget": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": [
+        "ResearchLab.SharedReserve.BothOrders",
+        "ResearchLab.SharedReserve.EitherOrder",
+        "ResearchLab.SharedReserve.both_iff",
+        "ResearchLab.SharedReserve.either_iff",
+        "ResearchLab.SharedReserve.saved"
+      ]
+    },
+    "Studies.SupplyReview.ferro_ambiguity": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.SharedReserve.OneForm",
+        "ResearchLab.SharedReserve.zero_possible"
+      ]
+    },
+    "Studies.SupplyReview.ferro_interval": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": [
+        "ResearchLab.SharedReserve.OneForm",
+        "ResearchLab.SharedReserve.forced"
+      ]
+    },
+    "Studies.SupplyReview.mass_threshold": {
+      "kind": "theorem",
+      "line": 72,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": [
+        "Studies.SupplyReview.ManganeseSample"
+      ]
+    },
+    "Studies.SupplyReview.two_samples": {
+      "kind": "theorem",
+      "line": 80,
+      "path": "proofs/Studies/SupplyReview.lean",
+      "uses": [
+        "Studies.SupplyReview.ManganeseSample"
+      ]
+    },
     "Studies.Survival.budget": {
       "kind": "theorem",
       "line": 28,
@@ -12423,6 +12596,7 @@
     "proofs/ResearchLab/Economics/Reserves.lean": "60f65e909218132db95f37fb1db1f6586217afd221a3baf83f1e92a1a50d044e",
     "proofs/ResearchLab/Economics/Rework.lean": "a1927e6f7b7645248b1ae529b63d3179819800d83fcb3dec7cfd17e1cff4c86a",
     "proofs/ResearchLab/Economics/Serving.lean": "474c3b3d259825ebd20219d7f4b9a5484eb3e45f387e7faed4489be4c7e8f241",
+    "proofs/ResearchLab/Economics/SharedReserve.lean": "dcc3fcbd7ec7fb295fe8db8d6c02de995622c4d616abd0da33fbf44c8369c94a",
     "proofs/ResearchLab/Economics/Shiftable.lean": "0ebedc5498030a3ebe32251c6f2573d752e63e3ef9f79a7e22a6b5d3d660abce",
     "proofs/ResearchLab/Economics/Simultaneous.lean": "b4cfb5bc8a530eca0c2080a718e4f610201fa7a8b0ab792ccfa0ef3c715f0f8c",
     "proofs/ResearchLab/Economics/StageShare.lean": "a2ed10beb1e55e2e4c8b0570b935c29d200c31d12543f9aee1c6be8bb9d442ea",
@@ -12494,6 +12668,7 @@
     "proofs/Studies/SolarPower.lean": "b6c3f35aa8d50f9e5e2420218df22992f44e766637c69eef1a6b91af314ac55e",
     "proofs/Studies/Strait.lean": "957cc765e606ec4ceb53093a5c114c085cd8ca4215ef456ee80aae109908eb9e",
     "proofs/Studies/Supply.lean": "53e02228c73b986d89d2e8a5e664b6f691e59d7b75b4f13dcea3772fe6277a7a",
+    "proofs/Studies/SupplyReview.lean": "f41d11a80494f59a9bfd83a041186bfa386eea164eef1513cdfd827351648797",
     "proofs/Studies/Survival.lean": "0b77d1e6a4720f21f7c63492fe2505da93ab92132c2e7cb95c8728eedb7dd121",
     "proofs/Studies/ThaiClock.lean": "b30bd3ac7c576a25e94e454640869991f691f8df86e9874362b380716aff2311",
     "proofs/Studies/Trade.lean": "41c03628b9f3d01a610f579c3f99682054de93a106bb7e7bce0c24494708727a",

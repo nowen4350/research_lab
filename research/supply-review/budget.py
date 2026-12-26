@@ -71,21 +71,23 @@ def grade(keys, observations):
     }
 
 
-def measure(targets, observed):
-    observations = index(observed)
-    grades = {m: grade(keys, observations) for m, keys in targets.items()}
+def decisions(grades):
     hits = {m: g["hits"] for m, g in grades.items()}
     tests = {
         "vs_few_and_volume": hits["repeat"] >= 10 + max(hits["few"], hits["volume"]),
         "vs_fraction": hits["repeat"] >= 5 + hits["fraction"],
     }
-    supported = all(len(keys) == BUDGET for keys in targets.values())
+    supported = all(g["budget"] == BUDGET for g in grades.values())
+    return {k: ("pass" if ok else "fail") if supported else "open" for k, ok in tests.items()}
+
+
+def measure(targets, observed):
+    observations = index(observed)
+    grades = {m: grade(keys, observations) for m, keys in targets.items()}
     return {
         "rules": grades,
         "overlap": {m: len(set(targets["repeat"]) & set(targets[m])) for m in targets},
-        "decisions": {
-            k: ("pass" if ok else "fail") if supported else "open" for k, ok in tests.items()
-        },
+        "decisions": decisions(grades),
     }
 
 
@@ -114,3 +116,35 @@ def check_year(db, root, year):
             FROM recent WHERE NOT seen_key AND NOT seen_request GROUP BY 1 ORDER BY 1""",
         ),
     }
+
+
+def validate_budget(receipt, report):
+    if (
+        receipt["protocol"] != file_digest(HERE / "budget-protocol.md")
+        or receipt["budget"] != BUDGET
+        or receipt["pairs"] < BUDGET
+        or receipt["year"] != 2022
+        or set(report) != {"2023", "2024", "2025", "2026"}
+    ):
+        raise ValueError("Check the fixed queue experiment")
+    for row in report.values():
+        n = sum(m["selections"] for m in row["by_month"])
+        funnel = row["solicitations"]
+        if n != funnel["observed"] + funnel["missing"] or n <= 0:
+            raise ValueError("Missing outcome records")
+        for window in ("full", "without_september"):
+            rules = row[window]["rules"]
+            if set(rules) != {"repeat", "volume", "few", "fraction"}:
+                raise ValueError("Missing comparison")
+            for name, score in rules.items():
+                if (
+                    score["budget"] != receipt["counts"][name]
+                    or score["budget"] != BUDGET
+                    or score["absent"] + score["sparse"] + score["scorable"] != BUDGET
+                    or not 0 <= score["hits"] <= score["scorable"] <= BUDGET
+                    or not 0 <= score["all_multi"] <= score["all_one"] <= BUDGET
+                ):
+                    raise ValueError("Check review coverage")
+            if decisions(rules) != row[window]["decisions"]:
+                raise ValueError("Check the comparison decisions")
+    return {k: v["hits"] for k, v in report["2023"]["full"]["rules"].items()}

@@ -1,0 +1,149 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:supply-budget",
+      "title": "Each group costs one review and the specified one-offer majority is valuable to find",
+      "status": "scenario",
+      "test": "Measure staff hours, missed orders and subsequent capacity. Vary the minimum known selections and the cost of auditing rare cases."
+    },
+    {
+      "id": "model:supply-history",
+      "title": "Equal-market forecasts fitted on the prior transition using counts, bidding, purchasing and material features",
+      "status": "calibrated",
+      "test": "Refit only on the locked window. Check ridge coefficients, order, missing coverage, prior-only eligibility and prediction digest."
+    },
+    {
+      "id": "claim:supply-material",
+      "title": "Purchasing histories beat counts on observable later bids but material features miss their incremental target",
+      "status": "observed",
+      "test": "Change the prediction window or test directly documented grade and supplier information. Include markets with no later observed purchases."
+    },
+    {
+      "id": "claim:supply-budget",
+      "title": "The repeat-bidding list found 53 hits per 100 earlier choices, with 31 on the raw fraction list",
+      "status": "observed",
+      "test": "Repeat on a fresh archive with unobserved groups charged to the budget, then compare at matched coverage and measured costs."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:supply-history",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-actions",
+        "evidence:supply-uses",
+        "research/supply-review/protocol.md",
+        "research/supply-review/offer_models.py",
+        "research/supply-review/offer_check.py",
+        "research/supply-review/offer-lock.json",
+        "research/supply-review/features.sql",
+        "research/supply-review/later.sql"
+      ],
+      "locator": "research/supply-review/bids.md#why-we-changed-the-test",
+      "reason": "The ridge fits use the FY2024 and FY2025 records. Only the previous calendar December trade edition supplies features for each fiscal year."
+    },
+    {
+      "source": "model:supply-history",
+      "relation": "assumes",
+      "targets": [
+        "assumption:supply-budget"
+      ],
+      "locator": "research/supply-review/bids.md#why-we-changed-the-test",
+      "reason": "Each market has one vote. The test among later-observable markets is not an earlier-only decision."
+    },
+    {
+      "source": "claim:supply-material",
+      "relation": "uses",
+      "targets": [
+        "model:supply-history",
+        "research/supply-review/offer-results.json",
+        "field:research/supply-review/offer-results.json#/scorable",
+        "field:research/supply-review/offer-results.json#/models/count/early_scorable",
+        "field:research/supply-review/offer-results.json#/models/purchasing/early_scorable",
+        "field:research/supply-review/offer-results.json#/materials_vs_purchasing/yield_change",
+        "field:research/supply-review/offer-results.json#/purchasing_vs_count/yield_change"
+      ],
+      "locator": "research/supply-review/bids.md#why-we-changed-the-test",
+      "reason": "The April–September comparison omits markets with insufficient later offers. Attribute most of the improvement to earlier bids."
+    },
+    {
+      "source": "claim:supply-budget",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/earlier.json#/2023",
+        "research/supply-review/inputs.json#/contracts22.zip",
+        "research/supply-review/budget.py",
+        "research/supply-review/budget-protocol.md",
+        "research/supply-review/budget-lock.json",
+        "research/supply-review/budget-results.json",
+        "research/supply-review/ledger_inputs.py",
+        "research/supply-review/chain_views.py",
+        "research/supply-review/build.sql",
+        "research/supply-review/later.sql",
+        "research/supply-review/offer_models.py",
+        "field:research/supply-review/budget-results.json#/2023/full/rules/repeat/hits",
+        "field:research/supply-review/budget-results.json#/2023/full/rules/few/hits",
+        "field:research/supply-review/budget-results.json#/2023/full/rules/fraction/hits",
+        "field:research/supply-review/budget-results.json#/2023/full/rules/volume/hits"
+      ],
+      "locator": "research/supply-review/bids.md#the-fixed-budget",
+      "reason": "For the registered 2022 to 2023 transfer, the later record affects only scoring. The 2024–26 comparisons are descriptive."
+    },
+    {
+      "source": "claim:supply-budget",
+      "relation": "assumes",
+      "targets": [
+        "assumption:supply-budget"
+      ],
+      "locator": "research/supply-review/bids.md#the-fixed-budget",
+      "reason": "Keep sparse and absent markets in the denominator. The hit definition requires a strict majority."
+    },
+    {
+      "source": "claim:supply-budget",
+      "relation": "context",
+      "targets": [
+        "claim:supply-material"
+      ],
+      "locator": "research/supply-review/bids.md#the-fixed-budget",
+      "reason": "The earlier loss of coverage led to the fixed-budget question. FY2026 outcomes do not label FY2023 groups."
+    },
+    {
+      "source": "research/supply-review/bids.md",
+      "relation": "reports",
+      "targets": [
+        "claim:supply-budget",
+        "claim:supply-material"
+      ],
+      "locator": "research/supply-review/bids.md#the-fixed-budget",
+      "reason": "The outcome and population differ across the two experiments."
+    },
+    {
+      "source": "research/supply-review/protocol.md",
+      "relation": "uses",
+      "targets": [
+        "research/supply-review/forms.json"
+      ],
+      "locator": "research/supply-review/protocol.md#forecasts-and-action",
+      "reason": "Freeze the set of eligible lines before testing a material increment."
+    },
+    {
+      "source": "research/supply-review/budget-protocol.md",
+      "relation": "context",
+      "targets": [
+        "research/supply-review/protocol.md",
+        "research/supply-review/offer-results.json"
+      ],
+      "locator": "research/supply-review/budget-protocol.md#seen-and-unseen",
+      "reason": "The motivating results and prior windows were known before the new historical test."
+    },
+    {
+      "source": "q:capacity.competition",
+      "relation": "context",
+      "targets": [
+        "claim:supply-budget"
+      ],
+      "locator": "research/supply-review/bids.md#what-would-change-the-decision",
+      "reason": "A case yield for later standalone bids leaves the actual expiration and cancellation question open."
+    }
+  ]
+}

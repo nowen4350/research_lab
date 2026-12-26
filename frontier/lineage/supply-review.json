@@ -1,0 +1,268 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:supply-actions",
+      "title": "Positive Defense awards by fiscal year, product and industry with consistent recipients",
+      "status": "observed",
+      "test": "Reconcile agency, date, product and unique award keys and expose later archive revisions."
+    },
+    {
+      "id": "evidence:supply-bases",
+      "title": "Dated original selections matched through the agency and agreement identifier",
+      "status": "observed",
+      "test": "Require a consistent base, matching codes and recipient and an original signature no later than the first order action."
+    },
+    {
+      "id": "claim:supply-bases",
+      "title": "Sparse standalone coverage coexists with both single and multiple offers on earlier agreements",
+      "status": "observed",
+      "test": "Repeat with a new procurement vintage. Investigate different classifications separately before using agreement terms as item-level evidence."
+    },
+    {
+      "id": "evidence:supply-subcontracts",
+      "title": "Reported subcontract records linked to prior positive prime actions and reported parent groups",
+      "status": "observed",
+      "test": "Reconcile every positive keyed row to a report key, date and recipient. Compare missing and conflicting parents and confirm which reports share a product."
+    },
+    {
+      "id": "claim:supply-common",
+      "title": "Shared subcontractors recur on other award keys in eight of the 42 earlier markets",
+      "status": "exploratory",
+      "test": "Compare matched nonrepeats. Obtain the particular part, production site, process and evidence that multiple buyers can draw on it."
+    },
+    {
+      "id": "assumption:supply-independence",
+      "title": "Repeated common supplier IDs may help find a common physical production line",
+      "status": "hypothesis",
+      "test": "Retain missing audits, compare independent producers under the same distributor and measure extra discoveries per hour against controls."
+    },
+    {
+      "id": "claim:supply-review",
+      "title": "Three separate observable patterns trigger an investigation of qualification or sourcing",
+      "status": "exploratory",
+      "test": "Compare against a blinded review of controls and test whether the extra flags improve verified independent deliveries at equal effort."
+    },
+    {
+      "id": "evidence:supply-sample",
+      "title": "Twelve recurring supplier links matched to twelve other links with continued reporting",
+      "status": "observed",
+      "test": "Regenerate the concealed assignments. Keep unreturned reviews in both denominators. Reassess apparent common production with a second reader."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:supply-actions",
+      "relation": "uses",
+      "targets": [
+        "research/supply-review/ledger_inputs.py",
+        "research/supply-review/build.sql",
+        "research/supply-review/chain_views.py",
+        "research/supply-review/inputs.json#/contracts26.zip",
+        "research/production-graph/treasury_inputs.py",
+        "research/continuity/earlier.json#/2024",
+        "data/collections/contracts-v1.json"
+      ],
+      "locator": "research/supply-review/README.md#coverage",
+      "reason": "Use the December archive series for FY2024–26 and the common Treasury ZIP loader. Counting is by award within product and industry."
+    },
+    {
+      "source": "evidence:supply-bases",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-actions",
+        "research/continuity/earlier.json#/2023",
+        "research/supply-review/inputs.json#/contracts22.zip",
+        "research/supply-review/agreements.py",
+        "research/supply-review/agreements.sql",
+        "research/supply-review/prior_agreements.py",
+        "research/supply-review/base-files.json"
+      ],
+      "locator": "research/supply-review/README.md#coverage",
+      "reason": "Supplement the prime files with dated IDVs. Compare the same orders before and after adding earlier history and GSA records."
+    },
+    {
+      "source": "claim:supply-bases",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-bases",
+        "field:research/supply-review/results.json#/2026/vehicles/few_without_bids/full_one",
+        "field:research/supply-review/results.json#/2026/vehicles/few_without_bids/full_multiple",
+        "field:research/supply-review/results.json#/2026/vehicles/defense_since_2022/few_without_bids/observed"
+      ],
+      "locator": "research/supply-review/README.md#coverage",
+      "reason": "Count an agreement once. Complete coverage requires every eligible order in the pair to link to a corresponding base with a known offer count."
+    },
+    {
+      "source": "claim:supply-bases",
+      "relation": "context",
+      "targets": [
+        "claim:missing-offers",
+        "claim:parent-weight"
+      ],
+      "locator": "research/supply-review/README.md#coverage",
+      "reason": "The earlier cross-year order tests motivated looking back to the original competition."
+    },
+    {
+      "source": "evidence:supply-subcontracts",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-actions",
+        "data/collections/subawards-v1.json",
+        "field:research/production-graph/years.json#/years/2024/rows",
+        "field:research/production-graph/years.json#/years/2026/rows",
+        "sha256:cb0c8d780eb49998efbee2a714ca9f0f643f1a04f04d6f5c9fba083152c5faf2",
+        "sha256:fdb1a275f717d2b5f60547a957c7d99d53bc7006103fdafff73a51e3926c81c7",
+        "research/supply-review/subcontract.sql",
+        "research/supply-review/safeguards.sql",
+        "research/supply-review/crosscheck.sql",
+        "research/supply-review/supply_market.py"
+      ],
+      "locator": "research/supply-review/README.md#coverage",
+      "reason": "FY2024–26 report years use prime anchors from FY2024 through the report year. The parent filter excludes unstable buyer parents and visible related firms."
+    },
+    {
+      "source": "claim:supply-common",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-subcontracts",
+        "research/supply-review/overlap.sql",
+        "research/supply-review/repeat_reviews.sql",
+        "field:research/supply-review/results.json#/2025/reviews/shared_stable",
+        "field:research/supply-review/results.json#/2026/retention/same_supplier",
+        "field:research/supply-review/results.json#/2026/retention/other_award_keys",
+        "field:research/supply-review/results.json#/2026/retention/paths_on_other_keys",
+        "field:research/supply-review/results.json#/2026/followup/shared_description",
+        "field:research/supply-review/results.json#/2026/followup/shared_material_word",
+        "field:research/supply-review/results.json#/2026/sectors/336/repeated",
+        "field:research/supply-review/results.json#/2026/sectors/336/prior_shared"
+      ],
+      "locator": "research/supply-review/README.md#coverage",
+      "reason": "Hold the earlier markets fixed. A different key is absent from the preceding manufacturing award file. The two prime groups may change."
+    },
+    {
+      "source": "claim:supply-review",
+      "relation": "uses",
+      "targets": [
+        "claim:supply-common",
+        "claim:supply-bases",
+        "evidence:supply-actions",
+        "research/supply-review/referrals.sql",
+        "research/supply-review/follow.py",
+        "research/supply-review/review_graph.py",
+        "research/supply-review/graph.sql",
+        "field:research/supply-review/results.json#/2026/referrals/distinct_pairs",
+        "field:research/supply-review/results.json#/2026/referrals/check_bidders",
+        "field:research/supply-review/results.json#/2026/referrals/check_sub",
+        "field:research/supply-review/results.json#/2026/referrals/check_base",
+        "field:research/supply-review/results.json#/2026/followup/repeated_reviews",
+        "field:research/supply-review/results.json#/2026/followup/same_base"
+      ],
+      "locator": "research/supply-review/README.md#which-review-comes-first",
+      "reason": "Count the union without scores. Small-firm flags and customs concentration alone cannot determine entry."
+    },
+    {
+      "source": "claim:supply-review",
+      "relation": "assumes",
+      "targets": [
+        "assumption:supply-independence"
+      ],
+      "locator": "research/supply-review/README.md#which-review-comes-first",
+      "reason": "A repeated firm is worth investigating as a lead. No treated or untreated risk is estimated."
+    },
+    {
+      "source": "research/supply-review/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:supply-common",
+        "claim:supply-review",
+        "claim:supply-bases"
+      ],
+      "locator": "research/supply-review/README.md#which-review-comes-first",
+      "reason": "Separate repeated firms from identical products and original competitions from later orders."
+    },
+    {
+      "source": "research/supply-review/README.md",
+      "relation": "uses",
+      "targets": [
+        "claim:supply-budget",
+        "claim:supply-material",
+        "claim:supply-niobium",
+        "claim:supply-manganese",
+        "claim:supply-antimony"
+      ],
+      "locator": "research/supply-review/README.md#the-graph",
+      "reason": "The short review guide uses the companion comparisons and documented orders. The proof bounds enter the separate reserve paper."
+    },
+    {
+      "source": "research/supply-review/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/supply-review/review.py",
+        "research/supply-review/results.json",
+        "research/supply-review/inputs.json",
+        "research/supply-review/exhibits.json",
+        "research/supply-review/waivers.json",
+        "research/supply-review/test_supply_screen.py",
+        "research/supply-review/test_graph_rules.py",
+        "research/supply-review/test_supply_offers.py"
+      ],
+      "locator": "research/supply-review/README.md#replay",
+      "reason": "This is the complete replay, including both positive and negative cases and the frozen source inventory."
+    },
+    {
+      "source": "research/supply-review/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/supply-review/supply_collect.py",
+        "research/supply-review/annual_scan.py"
+      ],
+      "locator": "research/supply-review/README.md#refresh",
+      "reason": "New receipts support a single fiscal slice or explicit carry-over from the archived history."
+    },
+    {
+      "source": "research/supply-review/README.md",
+      "relation": "context",
+      "targets": [
+        "research/production-graph/README.md",
+        "research/continuity/vehicles.md",
+        "research/continuity/ledger.md"
+      ],
+      "locator": "research/supply-review/README.md#sources-and-boundaries",
+      "reason": "The previous studies motivate the distinctions between parent, product, market and material."
+    },
+    {
+      "source": "evidence:supply-sample",
+      "relation": "uses",
+      "targets": [
+        "claim:supply-common",
+        "research/supply-review/supply_trace.py",
+        "research/supply-review/test_supply_trace.py",
+        "field:research/supply-review/results.json#/2026/sample/markets",
+        "field:research/supply-review/results.json#/2026/sample/per_arm",
+        "field:research/supply-review/results.json#/2026/sample/equal_parents",
+        "field:research/supply-review/results.json#/2026/sample/minutes_per_case"
+      ],
+      "locator": "research/supply-review/README.md#comparison-sample",
+      "reason": "Match within market, then prefer closer parent and report counts. Review the same earlier year with one hour allocated to each case."
+    },
+    {
+      "source": "research/supply-review/README.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-sample"
+      ],
+      "locator": "research/supply-review/README.md#comparison-sample",
+      "reason": "This is the plan for a physical outcomes test. No reading results are available."
+    },
+    {
+      "source": "q:capacity.trace",
+      "relation": "uses",
+      "targets": [
+        "claim:supply-common",
+        "evidence:supply-sample"
+      ],
+      "locator": "research/supply-review/README.md#coverage",
+      "reason": "The next test needs an audited physical production step, a control comparison and coverage bounds."
+    }
+  ]
+}

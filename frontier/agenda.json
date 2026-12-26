@@ -3016,5 +3016,30 @@
         "body": "Identical investment options can reverse the ranking of gains by deadline while the larger plant retains the higher output level."
       }
     ]
+  },
+  {
+    "id": "capacity.trace",
+    "track": "capacity",
+    "kind": "check",
+    "priority": 5,
+    "minutes": 60,
+    "question": "When two prime contractors report the same supplier, how often do they need the same production line?",
+    "reason": "Company links can recur on different award keys even when the work differs. Public filings seldom say which lot, factory or process was shared.",
+    "next_step": "Freeze a sample of repeated supplier links and matched nonrepeats. Blind a second reader to the screen. Ask for specifications, producing sites, dated certifications and delivered quantities. Separate resellers, administrative services and shared materials.",
+    "test": "At equal review hours, compare the fraction with an independently documented common production step and no separate accepted source by the due date. Count unreadable and unreturned records against review yield. Report bounds if every unresolved link were shared or separate.",
+    "needs": [],
+    "related": [
+      "capacity.alternatives",
+      "capacity.competition",
+      "capacity.acceptance",
+      "capacity.parents"
+    ],
+    "sources": [
+      {
+        "kind": "lead",
+        "ref": "repo:research/supply-review/README.md",
+        "body": "Eight FY2025 markets again showed a common reported supplier on other award keys. That does not establish a shared product or line."
+      }
+    ]
   }
 ]

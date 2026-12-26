@@ -214,6 +214,7 @@ verify-proofs:
     cd proofs && lake env lean CheckReallocation.lean
     cd proofs && lake env lean CheckAdvantage.lean
     cd proofs && lake env lean CheckSummer.lean
+    cd proofs && lake env lean CheckSupplyReview.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -630,3 +631,15 @@ verify-advantage:
 # Rebuild from all pinned inputs, including a second CSV and fixed-width reader.
 verify-advantage-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/advantage/replay_advantage.py --data {{quote(root)}}/advantage/v1
+
+# Procurement review. Leave case-level leads on the compute host.
+[positional-arguments]
+supply-review *args="check":
+    PYTHONPATH=. uv run --locked --offline python research/supply-review/review.py "$@"
+
+verify-supply-review:
+    just supply-review check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/supply-review
+
+verify-supply-review-data:
+    just supply-review replay

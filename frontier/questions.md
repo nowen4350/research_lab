@@ -13,7 +13,7 @@ This page shows the public questions and checks. [Create a local notebook](READM
 
 Run `python3 frontier next --goal lab.challenge` after `init`.
 
-## Ready to investigate (67)
+## Ready to investigate (68)
 
 <a id="search-review"></a>
 
@@ -242,6 +242,18 @@ Obtain an anonymized aggregate from one completed campaign. Request eligible cou
 **Test**  Freeze the eligible cohorts, receipt dates and a prediction on another matched pair before obtaining its day 180 counts. Compare new verified installations per eligible machine against physical service on the same clock. Record any ten-point lead supported by closures but lost on verified counts. Retain all unknown baselines as intervals.
 
 `capacity.remedies` · collect · about 60 min for the next step · [research/remedy-time/field.md](../research/remedy-time/field.md)
+
+<a id="capacity-trace"></a>
+
+### When two prime contractors report the same supplier, how often do they need the same production line?
+
+Company links can recur on different award keys even when the work differs. Public filings seldom say which lot, factory or process was shared.
+
+The private sample fixes 12 recurring supplier links and 12 comparison links in the same eight product and industry markets. Give only the FY2025 records to an independent reader. Check actual production and dated alternatives at one hour per case. Preserve all unresolved cases in the comparison. [Continue here](../research/supply-review/README.md)
+
+**Test**  At equal review hours, compare the fraction with an independently documented common production step and no separate accepted source by the due date. Count unreadable and unreturned records against review yield. Report bounds if every unresolved link were shared or separate.
+
+`capacity.trace` · check · about 60 min for the next step · [research/supply-review/README.md](../research/supply-review/README.md)
 
 <a id="worlds-access"></a>
 

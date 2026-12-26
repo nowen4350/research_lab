@@ -1,0 +1,2842 @@
+{
+  "2024": {
+    "actions": {
+      "cerium carbonate": {
+        "awards": 1,
+        "checks": [
+          "Check each producer and feed separately across this recipient's materials",
+          "Resolve the customs form or code revision before inferring exposure",
+          "Find the original competition before counting offers",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Cerium",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "electrolytic manganese": {
+        "awards": 1,
+        "checks": [
+          "Verify the recorded product origin against the accepted lot",
+          "Check an independently qualified source and its dated available quantity",
+          "Verify grade and customs classification on the invoice",
+          "Find the original competition before counting offers",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Manganese",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "possible forms"
+      },
+      "germanium wafer": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Germanium",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "neodymium and praseodymium oxides": {
+        "awards": 2,
+        "checks": [
+          "Check each producer and feed separately across this recipient's materials",
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Neodymium",
+        "observed_recipient_ids": 2,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "titanium ingot": {
+        "awards": 1,
+        "checks": [
+          "Check an independently qualified source and its dated available quantity",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Titanium",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "same form"
+      }
+    },
+    "edges": {
+      "US general imports by origin": 5742,
+      "agreement identifier": 22474,
+      "amended solicitation": 1,
+      "base recipient": 22474,
+      "base solicitation": 21063,
+      "broader": 3,
+      "classified in": 2476521,
+      "historical use only": 312,
+      "industry code": 11771,
+      "instrument and codes": 16,
+      "instrument only": 12,
+      "instrument, codes and signed day": 2,
+      "mentions": 6173,
+      "named purchase form": 6,
+      "national reliance series": 55,
+      "national series only": 103,
+      "possible forms": 6,
+      "prime classification": 37466,
+      "references agreement": 2155587,
+      "reported parent": 748938,
+      "reported prime on subcontract": 37466,
+      "reported recipient": 2476521,
+      "reported request": 6,
+      "reported subrecipient": 37466,
+      "reports subcontract": 37466,
+      "same form": 2,
+      "solicitation and codes": 39,
+      "solicitation only": 17,
+      "specification in agreement": 1,
+      "specification in solicitation": 2
+    },
+    "office": {
+      "forms": {
+        "cerium carbonate": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 0,
+          "crosswalk": "unmapped",
+          "material": "Cerium",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": []
+        },
+        "electrolytic manganese": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 0,
+          "crosswalk": "possible forms",
+          "material": "Manganese",
+          "orders": 0,
+          "origin_fields": {
+            "CHN": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": [
+            "8111004700",
+            "8111004990"
+          ]
+        },
+        "germanium wafer": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Germanium",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 0,
+          "trade_codes": []
+        },
+        "neodymium and praseodymium oxides": {
+          "actions": 2,
+          "award_keys": 2,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Neodymium",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 2
+          },
+          "recipients": 2,
+          "separate_base": 1,
+          "small": 2,
+          "trade_codes": []
+        },
+        "titanium ingot": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "same form",
+          "material": "Titanium",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 1,
+          "small": 0,
+          "trade_codes": [
+            "8108200030"
+          ]
+        }
+      },
+      "outside": {
+        "service or other scope": 4
+      },
+      "positive_actions": 10
+    },
+    "prompts": {
+      "Check competition on the next solicitation": 326,
+      "Check prime independence and the shared subcontract scope": 15,
+      "Check the specification and source named on the order": 278,
+      "Confirm current ownership from dated filings": 1780,
+      "Separate repeat agreements from fresh competition": 675
+    },
+    "purchases": {
+      "awards": 2476520,
+      "included_actions": 2491332,
+      "keys": 2476521,
+      "keys_before_check": 2476531,
+      "named_awards": 5792,
+      "prime_ids": 14692,
+      "rows": 4420868
+    },
+    "queues": {
+      "bids": 809,
+      "qualify": 30,
+      "renewals": 675,
+      "shared": 15,
+      "sources": 278
+    },
+    "recipients": {
+      "award_recipient_pairs": 6,
+      "cross_material_pairs": 2,
+      "identified_actions": 6,
+      "recipients": 5,
+      "several_forms": 1,
+      "several_materials": 1
+    },
+    "referrals": {
+      "check_base": 14,
+      "check_bidders": 16,
+      "check_sub": 0,
+      "distinct_pairs": 30,
+      "overlap": 0,
+      "small_majority": 21
+    },
+    "reviews": {
+      "added_by_subs": 16,
+      "all_three": 12,
+      "any_check": 2182,
+      "any_sub": 461,
+      "both": 16,
+      "common_description": 1,
+      "common_word": 0,
+      "consolidated": 5,
+      "enough_offers": 1471,
+      "few": 731,
+      "few_unobserved": 699,
+      "majority": 1452,
+      "mapped": 1452,
+      "mapped_and_named": 25,
+      "named": 262,
+      "named_below": 30,
+      "pairs": 2814,
+      "parent_changes": 1775,
+      "reused": 675,
+      "shared_checked": 36,
+      "shared_stable": 15,
+      "shared_sub": 43,
+      "split": 136,
+      "thin": 326,
+      "two_primes": 163
+    },
+    "sectors": {
+      "311": {
+        "check_base": 3,
+        "check_bidders": 0,
+        "markets": 84,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 3,
+        "shared": 0
+      },
+      "312": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 10,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "313": {
+        "check_base": 0,
+        "check_bidders": 1,
+        "markets": 20,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 1,
+        "shared": 0
+      },
+      "314": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 48,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "315": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 36,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "316": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 10,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "321": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 16,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "322": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 27,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "323": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 11,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "324": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 12,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "325": {
+        "check_base": 1,
+        "check_bidders": 1,
+        "markets": 74,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 1,
+        "reviews": 2,
+        "shared": 0
+      },
+      "326": {
+        "check_base": 0,
+        "check_bidders": 2,
+        "markets": 61,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 1,
+        "reviews": 2,
+        "shared": 0
+      },
+      "327": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 19,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "331": {
+        "check_base": 0,
+        "check_bidders": 1,
+        "markets": 51,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 1,
+        "shared": 0
+      },
+      "332": {
+        "check_base": 0,
+        "check_bidders": 4,
+        "markets": 570,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 16,
+        "reviews": 4,
+        "shared": 3
+      },
+      "333": {
+        "check_base": 4,
+        "check_bidders": 2,
+        "markets": 508,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 15,
+        "reviews": 6,
+        "shared": 0
+      },
+      "334": {
+        "check_base": 3,
+        "check_bidders": 2,
+        "markets": 432,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 40,
+        "reviews": 5,
+        "shared": 6
+      },
+      "335": {
+        "check_base": 1,
+        "check_bidders": 1,
+        "markets": 164,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 5,
+        "reviews": 2,
+        "shared": 0
+      },
+      "336": {
+        "check_base": 1,
+        "check_bidders": 2,
+        "markets": 503,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 81,
+        "reviews": 3,
+        "shared": 6
+      },
+      "337": {
+        "check_base": 1,
+        "check_bidders": 0,
+        "markets": 29,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 1,
+        "shared": 0
+      },
+      "339": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 129,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 4,
+        "reviews": 0,
+        "shared": 0
+      }
+    },
+    "subawards": {
+      "accounted": 176161,
+      "contracts": 6323,
+      "keyed": 176161,
+      "positive": 176161,
+      "primes": 293,
+      "report_keys": 117700,
+      "reports": 185150,
+      "shared_after_labels": 128,
+      "shared_suppliers": 696,
+      "status": {
+        "eligible": 37466,
+        "missing or disputed entity": 232,
+        "no positive prime action": 20428,
+        "outside or mixed pair": 41446,
+        "prime discrepancy": 881,
+        "prime observed later": 17133,
+        "same entity": 114
+      },
+      "suppliers": 6623
+    },
+    "vehicles": {
+      "agreements": 23485,
+      "defense_since_2022": {
+        "agreements": 23485,
+        "few_without_bids": {
+          "any_multiple": 24,
+          "any_one": 31,
+          "any_reference": 695,
+          "both": 3,
+          "full": 11,
+          "full_multiple": 3,
+          "full_one": 7,
+          "observed": 52,
+          "pairs": 699,
+          "single_multiple": 2,
+          "single_one": 6
+        },
+        "orders": 2155587,
+        "orders_in_those_pairs": {
+          "classification differs": 11241,
+          "multiple": 1327,
+          "no base in window": 131748,
+          "no count": 13,
+          "one": 1042,
+          "recipient discrepancy": 47
+        },
+        "status": {
+          "classification differs": 572814,
+          "multiple": 193331,
+          "no base in window": 1016210,
+          "no count": 3355,
+          "one": 369730,
+          "recipient discrepancy": 147
+        }
+      },
+      "few_without_bids": {
+        "any_multiple": 56,
+        "any_one": 60,
+        "any_reference": 695,
+        "both": 10,
+        "full": 35,
+        "full_multiple": 15,
+        "full_one": 14,
+        "observed": 106,
+        "pairs": 699,
+        "single_multiple": 6,
+        "single_one": 12
+      },
+      "orders": 2155587,
+      "orders_in_those_pairs": {
+        "classification differs": 128344,
+        "multiple": 9772,
+        "no base in window": 2278,
+        "no count": 94,
+        "one": 3058,
+        "recipient discrepancy": 1872
+      },
+      "status": {
+        "classification differs": 1177727,
+        "multiple": 406090,
+        "no base in window": 133788,
+        "no count": 7740,
+        "one": 427587,
+        "recipient discrepancy": 2655
+      }
+    },
+    "waiver": {
+      "coverage": [
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Non-availability",
+          "listings": 23,
+          "status": "Active",
+          "usable": 7
+        },
+        {
+          "candidate": 1,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Non-availability",
+          "listings": 24,
+          "status": "Denied",
+          "usable": 17
+        },
+        {
+          "candidate": 34,
+          "coded": 26,
+          "dated": 0,
+          "instrument": 10,
+          "kind": "Non-availability",
+          "listings": 178,
+          "status": "Expired",
+          "usable": 113
+        },
+        {
+          "candidate": 1,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Non-availability",
+          "listings": 6,
+          "status": "Under Consideration",
+          "usable": 4
+        },
+        {
+          "candidate": 33,
+          "coded": 23,
+          "dated": 0,
+          "instrument": 6,
+          "kind": "Non-availability",
+          "listings": 117,
+          "status": "Withdrawn",
+          "usable": 75
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Public Interest",
+          "listings": 1,
+          "status": "Active",
+          "usable": 1
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Public Interest",
+          "listings": 1,
+          "status": "Withdrawn",
+          "usable": 0
+        },
+        {
+          "candidate": 3,
+          "coded": 2,
+          "dated": 2,
+          "instrument": 2,
+          "kind": "Urgent",
+          "listings": 12,
+          "status": "Urgent Requirement Waiver Published",
+          "usable": 12
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Urgent",
+          "listings": 2,
+          "status": "Withdrawn",
+          "usable": 2
+        }
+      ],
+      "dated_materials": []
+    }
+  },
+  "2025": {
+    "actions": {
+      "antimony compound": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Antimony",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "antimony ingot": {
+        "awards": 1,
+        "checks": [
+          "Obtain lot-level feed certificates and a second-feed acceptance trial",
+          "Verify grade and customs classification on the invoice",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Antimony",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "broader"
+      },
+      "electrolytic manganese": {
+        "awards": 2,
+        "checks": [
+          "Verify the recorded product origin against the accepted lot",
+          "Check an independently qualified source and its dated available quantity",
+          "Verify grade and customs classification on the invoice",
+          "Find the original competition before counting offers",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Manganese",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "possible forms"
+      },
+      "graphite, molded": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Graphite",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "niobium metal": {
+        "awards": 1,
+        "checks": [
+          "Check each producer and feed separately across this recipient's materials",
+          "Check an independently qualified source and its dated available quantity",
+          "Verify grade and customs classification on the invoice",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Niobium",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "broader"
+      },
+      "scandium metal": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Scandium",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "tantalum ingot": {
+        "awards": 1,
+        "checks": [
+          "Check each producer and feed separately across this recipient's materials",
+          "Verify grade and customs classification on the invoice",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Tantalum",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "broader"
+      },
+      "titanium ingot": {
+        "awards": 1,
+        "checks": [
+          "Check an independently qualified source and its dated available quantity",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Titanium",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "same form"
+      }
+    },
+    "edges": {
+      "US general imports by origin": 5742,
+      "agreement identifier": 21460,
+      "amended solicitation": 1,
+      "base recipient": 21460,
+      "base solicitation": 19859,
+      "broader": 3,
+      "classified in": 2459168,
+      "filed agreement": 1,
+      "historical use only": 312,
+      "industry code": 11449,
+      "instrument and codes": 19,
+      "instrument only": 16,
+      "instrument, codes and signed day": 1,
+      "mentions": 6136,
+      "named purchase form": 9,
+      "national reliance series": 55,
+      "national series only": 103,
+      "possible forms": 6,
+      "prime classification": 52430,
+      "references agreement": 2124080,
+      "reported parent": 496639,
+      "reported prime on subcontract": 52430,
+      "reported recipient": 2459168,
+      "reported request": 5,
+      "reported subrecipient": 52430,
+      "reports subcontract": 52430,
+      "same form": 2,
+      "solicitation and codes": 27,
+      "solicitation only": 10,
+      "specification in agreement": 1,
+      "specification in solicitation": 2
+    },
+    "followup": {
+      "additional_base": 1,
+      "repeated_base_reviews": 7,
+      "repeated_reviews": 9,
+      "same_base": 7,
+      "shared_description": 0,
+      "shared_material_word": 0,
+      "supplier_links": 1,
+      "suppliers": 1
+    },
+    "office": {
+      "forms": {
+        "antimony compound": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Antimony",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 1,
+          "small": 1,
+          "trade_codes": []
+        },
+        "antimony ingot": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "broader",
+          "material": "Antimony",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": [
+            "8110100000"
+          ]
+        },
+        "electrolytic manganese": {
+          "actions": 2,
+          "award_keys": 2,
+          "base": 0,
+          "crosswalk": "possible forms",
+          "material": "Manganese",
+          "orders": 0,
+          "origin_fields": {
+            "CHN": 2
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 2,
+          "trade_codes": [
+            "8111004700",
+            "8111004990"
+          ]
+        },
+        "graphite, molded": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Graphite",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 1,
+          "small": 1,
+          "trade_codes": []
+        },
+        "niobium metal": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "broader",
+          "material": "Niobium",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": [
+            "8112924000"
+          ]
+        },
+        "scandium metal": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Scandium",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": []
+        },
+        "tantalum ingot": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "broader",
+          "material": "Tantalum",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": [
+            "8103200090"
+          ]
+        },
+        "titanium ingot": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "same form",
+          "material": "Titanium",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 1,
+          "small": 0,
+          "trade_codes": [
+            "8108200030"
+          ]
+        }
+      },
+      "outside": {
+        "review separately": 1,
+        "service or other scope": 3
+      },
+      "positive_actions": 13
+    },
+    "order_checks": [
+      {
+        "action": "2024-10-31",
+        "amended_specification": false,
+        "offers": 5,
+        "origin": "CHN",
+        "signed": "2022-09-22"
+      },
+      {
+        "action": "2025-08-27",
+        "amended_specification": true,
+        "offers": 3,
+        "origin": "CHN",
+        "signed": "2023-09-26"
+      }
+    ],
+    "prompts": {
+      "Check competition on the next solicitation": 319,
+      "Check prime independence and the shared subcontract scope": 42,
+      "Check the specification and source named on the order": 307,
+      "Confirm current ownership from dated filings": 372,
+      "Separate repeat agreements from fresh competition": 666
+    },
+    "purchases": {
+      "awards": 2459167,
+      "included_actions": 2474082,
+      "keys": 2459168,
+      "keys_before_check": 2459198,
+      "named_awards": 5579,
+      "prime_ids": 14246,
+      "rows": 4490292
+    },
+    "queues": {
+      "bids": 778,
+      "qualify": 28,
+      "renewals": 666,
+      "shared": 42,
+      "sources": 307
+    },
+    "recipients": {
+      "award_recipient_pairs": 9,
+      "cross_material_pairs": 2,
+      "identified_actions": 9,
+      "recipients": 7,
+      "several_forms": 1,
+      "several_materials": 1
+    },
+    "referrals": {
+      "check_base": 18,
+      "check_bidders": 9,
+      "check_sub": 1,
+      "distinct_pairs": 28,
+      "overlap": 0,
+      "small_majority": 16
+    },
+    "retention": {
+      "other_award_keys": 1,
+      "pairs": 15,
+      "pairs_again": 13,
+      "paths": 73,
+      "paths_on_other_keys": 1,
+      "paths_repeated": 44,
+      "same_supplier": 9,
+      "two_reporting": 12
+    },
+    "reviews": {
+      "added_by_subs": 32,
+      "all_three": 8,
+      "any_check": 1438,
+      "any_sub": 569,
+      "both": 9,
+      "common_description": 4,
+      "common_word": 1,
+      "consolidated": 6,
+      "enough_offers": 1409,
+      "few": 704,
+      "few_unobserved": 682,
+      "majority": 1433,
+      "mapped": 1433,
+      "mapped_and_named": 35,
+      "named": 275,
+      "named_below": 46,
+      "pairs": 2729,
+      "parent_changes": 367,
+      "reused": 666,
+      "shared_checked": 48,
+      "shared_stable": 42,
+      "shared_sub": 59,
+      "split": 9,
+      "thin": 319,
+      "two_primes": 230
+    },
+    "sectors": {
+      "311": {
+        "check_base": 2,
+        "check_bidders": 0,
+        "markets": 80,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 2,
+        "shared": 0
+      },
+      "312": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 10,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "313": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 20,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "314": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 40,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "315": {
+        "check_base": 1,
+        "check_bidders": 2,
+        "markets": 39,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 2,
+        "reviews": 3,
+        "shared": 0
+      },
+      "316": {
+        "check_base": 1,
+        "check_bidders": 0,
+        "markets": 14,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 1,
+        "shared": 0
+      },
+      "321": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 15,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "322": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 23,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "323": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 9,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "324": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 10,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "325": {
+        "check_base": 1,
+        "check_bidders": 1,
+        "markets": 74,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 2,
+        "reviews": 2,
+        "shared": 0
+      },
+      "326": {
+        "check_base": 0,
+        "check_bidders": 2,
+        "markets": 58,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 2,
+        "reviews": 2,
+        "shared": 1
+      },
+      "327": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 19,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "331": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 47,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "332": {
+        "check_base": 2,
+        "check_bidders": 1,
+        "markets": 535,
+        "prior_observable": 2,
+        "prior_shared": 3,
+        "repeated": 1,
+        "reporting": 24,
+        "reviews": 4,
+        "shared": 4
+      },
+      "333": {
+        "check_base": 2,
+        "check_bidders": 0,
+        "markets": 502,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 15,
+        "reviews": 2,
+        "shared": 2
+      },
+      "334": {
+        "check_base": 3,
+        "check_bidders": 1,
+        "markets": 399,
+        "prior_observable": 4,
+        "prior_shared": 6,
+        "repeated": 0,
+        "reporting": 61,
+        "reviews": 4,
+        "shared": 11
+      },
+      "335": {
+        "check_base": 2,
+        "check_bidders": 0,
+        "markets": 160,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 11,
+        "reviews": 2,
+        "shared": 0
+      },
+      "336": {
+        "check_base": 1,
+        "check_bidders": 1,
+        "markets": 523,
+        "prior_observable": 6,
+        "prior_shared": 6,
+        "repeated": 0,
+        "reporting": 111,
+        "reviews": 2,
+        "shared": 24
+      },
+      "337": {
+        "check_base": 1,
+        "check_bidders": 0,
+        "markets": 25,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 1,
+        "shared": 0
+      },
+      "339": {
+        "check_base": 2,
+        "check_bidders": 1,
+        "markets": 127,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 2,
+        "reviews": 3,
+        "shared": 0
+      }
+    },
+    "subawards": {
+      "accounted": 138785,
+      "contracts": 6036,
+      "keyed": 138785,
+      "positive": 138785,
+      "primes": 341,
+      "report_keys": 120202,
+      "reports": 146094,
+      "shared_after_labels": 267,
+      "shared_suppliers": 988,
+      "status": {
+        "eligible": 52430,
+        "missing or disputed entity": 275,
+        "no positive prime action": 8183,
+        "outside or mixed pair": 56479,
+        "prime discrepancy": 1312,
+        "prime observed later": 1500,
+        "same entity": 23
+      },
+      "suppliers": 7589
+    },
+    "vehicles": {
+      "agreements": 22270,
+      "defense_since_2022": {
+        "agreements": 22270,
+        "few_without_bids": {
+          "any_multiple": 34,
+          "any_one": 32,
+          "any_reference": 680,
+          "both": 4,
+          "full": 17,
+          "full_multiple": 6,
+          "full_one": 10,
+          "observed": 62,
+          "pairs": 682,
+          "single_multiple": 5,
+          "single_one": 10
+        },
+        "orders": 2124080,
+        "orders_in_those_pairs": {
+          "classification differs": 14165,
+          "multiple": 829,
+          "no base in window": 86178,
+          "no count": 24,
+          "one": 983,
+          "recipient discrepancy": 3
+        },
+        "status": {
+          "classification differs": 859507,
+          "multiple": 198809,
+          "no base in window": 738834,
+          "no count": 5097,
+          "one": 320716,
+          "recipient discrepancy": 1117
+        }
+      },
+      "few_without_bids": {
+        "any_multiple": 51,
+        "any_one": 50,
+        "any_reference": 680,
+        "both": 8,
+        "full": 32,
+        "full_multiple": 12,
+        "full_one": 18,
+        "observed": 93,
+        "pairs": 682,
+        "single_multiple": 10,
+        "single_one": 14
+      },
+      "orders": 2124080,
+      "orders_in_those_pairs": {
+        "classification differs": 88187,
+        "multiple": 7478,
+        "no base in window": 1704,
+        "no count": 70,
+        "one": 3932,
+        "recipient discrepancy": 811
+      },
+      "status": {
+        "classification differs": 1330116,
+        "multiple": 350709,
+        "no base in window": 70433,
+        "no count": 8257,
+        "one": 361992,
+        "recipient discrepancy": 2573
+      }
+    },
+    "waiver": {
+      "coverage": [
+        {
+          "candidate": 1,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Non-availability",
+          "listings": 23,
+          "status": "Active",
+          "usable": 7
+        },
+        {
+          "candidate": 9,
+          "coded": 7,
+          "dated": 0,
+          "instrument": 5,
+          "kind": "Non-availability",
+          "listings": 24,
+          "status": "Denied",
+          "usable": 17
+        },
+        {
+          "candidate": 28,
+          "coded": 17,
+          "dated": 0,
+          "instrument": 8,
+          "kind": "Non-availability",
+          "listings": 178,
+          "status": "Expired",
+          "usable": 113
+        },
+        {
+          "candidate": 1,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Non-availability",
+          "listings": 6,
+          "status": "Under Consideration",
+          "usable": 4
+        },
+        {
+          "candidate": 18,
+          "coded": 12,
+          "dated": 0,
+          "instrument": 4,
+          "kind": "Non-availability",
+          "listings": 117,
+          "status": "Withdrawn",
+          "usable": 75
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Public Interest",
+          "listings": 1,
+          "status": "Active",
+          "usable": 1
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Public Interest",
+          "listings": 1,
+          "status": "Withdrawn",
+          "usable": 0
+        },
+        {
+          "candidate": 5,
+          "coded": 3,
+          "dated": 1,
+          "instrument": 3,
+          "kind": "Urgent",
+          "listings": 12,
+          "status": "Urgent Requirement Waiver Published",
+          "usable": 12
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Urgent",
+          "listings": 2,
+          "status": "Withdrawn",
+          "usable": 2
+        }
+      ],
+      "dated_materials": [
+        {
+          "agreements": 1,
+          "first_origin": "USA",
+          "item": "Tantalum Ingots",
+          "last_origin": "USA",
+          "orders": 1,
+          "recipients": 1,
+          "signed": "2025-09-05",
+          "unknown_origin": 0,
+          "urgency": "Uncertain"
+        }
+      ]
+    }
+  },
+  "2026": {
+    "actions": {
+      "aluminum": {
+        "awards": 2,
+        "checks": [
+          "Check each producer and feed separately across this recipient's materials",
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Aluminum",
+        "observed_recipient_ids": 2,
+        "persistent_line": false,
+        "scope": "possible forms"
+      },
+      "antimony ingot": {
+        "awards": 4,
+        "checks": [
+          "Obtain lot-level feed certificates and a second-feed acceptance trial",
+          "Verify grade and customs classification on the invoice",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Antimony",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "broader"
+      },
+      "bismuth": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Bismuth",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "boron carbide": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Boron",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "cobalt": {
+        "awards": 2,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Cobalt",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "electrolytic manganese": {
+        "awards": 1,
+        "checks": [
+          "Verify the recorded product origin against the accepted lot",
+          "Check an independently qualified source and its dated available quantity",
+          "Verify grade and customs classification on the invoice",
+          "Find the original competition before counting offers",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Manganese",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "possible forms"
+      },
+      "ferroniobium": {
+        "awards": 2,
+        "checks": [
+          "Check a second producer against prior lot certificates and assay limits",
+          "Verify the recorded product origin against the accepted lot",
+          "Check an independently qualified source and its dated available quantity",
+          "Verify grade and customs classification on the invoice",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Niobium",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "possible forms"
+      },
+      "fluorspar": {
+        "awards": 1,
+        "checks": [
+          "Check an independently qualified source and its dated available quantity",
+          "Verify grade and customs classification on the invoice",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Fluorspar",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "possible forms"
+      },
+      "graphite, molded": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Graphite",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "magnet block": {
+        "awards": 2,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Neodymium",
+        "observed_recipient_ids": 2,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "neodymium and praseodymium oxides": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Find the original competition before counting offers",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Neodymium",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "nickel niobium": {
+        "awards": 1,
+        "checks": [
+          "Verify the recorded product origin against the accepted lot",
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Niobium",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "niobium metal": {
+        "awards": 1,
+        "checks": [
+          "Check each producer and feed separately across this recipient's materials",
+          "Check an independently qualified source and its dated available quantity",
+          "Verify grade and customs classification on the invoice",
+          "Find the original competition before counting offers",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Niobium",
+        "observed_recipient_ids": 1,
+        "persistent_line": true,
+        "scope": "broader"
+      },
+      "scandium metal": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Scandium",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "scandium oxide": {
+        "awards": 3,
+        "checks": [
+          "Check each producer and feed separately across this recipient's materials",
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Scandium",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "sodium tungstate": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Tungsten",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "tantalum ingot": {
+        "awards": 1,
+        "checks": [
+          "Check each producer and feed separately across this recipient's materials",
+          "Verify grade and customs classification on the invoice",
+          "Find the original competition before counting offers",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Tantalum",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "broader"
+      },
+      "tin": {
+        "awards": 1,
+        "checks": [
+          "Resolve the customs form or code revision before inferring exposure",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Tin",
+        "observed_recipient_ids": 1,
+        "persistent_line": false,
+        "scope": "unmapped"
+      },
+      "vanadium pentoxide": {
+        "awards": 2,
+        "checks": [
+          "Verify the recorded product origin against the accepted lot",
+          "Verify receipts against the order schedule"
+        ],
+        "material": "Vanadium",
+        "observed_recipient_ids": 2,
+        "persistent_line": false,
+        "scope": "same form"
+      }
+    },
+    "edges": {
+      "US general imports by origin": 5742,
+      "agreement identifier": 21666,
+      "amended solicitation": 1,
+      "base recipient": 21666,
+      "base solicitation": 20052,
+      "broader": 3,
+      "classified in": 2079236,
+      "filed agreement": 1,
+      "historical use only": 312,
+      "industry code": 10172,
+      "instrument and codes": 11,
+      "instrument only": 11,
+      "instrument, codes and signed day": 1,
+      "mentions": 4809,
+      "named purchase form": 33,
+      "national reliance series": 55,
+      "national series only": 103,
+      "possible forms": 6,
+      "prime classification": 38595,
+      "public solicitation": 1,
+      "references agreement": 1815043,
+      "reported parent": 592622,
+      "reported prime on subcontract": 38595,
+      "reported recipient": 2079236,
+      "reported request": 8,
+      "reported subrecipient": 38595,
+      "reports subcontract": 38595,
+      "same form": 2,
+      "solicitation and codes": 13,
+      "solicitation only": 6,
+      "specification in agreement": 1,
+      "specification in solicitation": 2
+    },
+    "followup": {
+      "additional_base": 1,
+      "repeated_base_reviews": 7,
+      "repeated_reviews": 7,
+      "same_base": 6,
+      "shared_description": 0,
+      "shared_material_word": 0,
+      "supplier_links": 12,
+      "suppliers": 11
+    },
+    "grade_check": {
+      "bids": 5,
+      "day": "2026-04-03",
+      "filings": 1,
+      "five_year_estimate_kg": "584264.1489906452",
+      "five_year_estimate_lb": "1288081.96",
+      "linked_orders": 2,
+      "origin": "BRA",
+      "origins": 1,
+      "solicitation": "SP800026R0001",
+      "three_maxima_ppm": {
+        "phosphorus": 200,
+        "silicon": 4000,
+        "sulfur": 200
+      },
+      "unknown_origin": 0
+    },
+    "office": {
+      "forms": {
+        "aluminum": {
+          "actions": 2,
+          "award_keys": 2,
+          "base": 2,
+          "crosswalk": "possible forms",
+          "material": "Aluminum",
+          "orders": 2,
+          "origin_fields": {
+            "USA": 2
+          },
+          "recipients": 2,
+          "separate_base": 0,
+          "small": 0,
+          "trade_codes": [
+            "7601106030"
+          ]
+        },
+        "antimony ingot": {
+          "actions": 5,
+          "award_keys": 4,
+          "base": 3,
+          "crosswalk": "broader",
+          "material": "Antimony",
+          "orders": 5,
+          "origin_fields": {
+            "USA": 5
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 5,
+          "trade_codes": [
+            "8110100000"
+          ]
+        },
+        "bismuth": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Bismuth",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 1,
+          "small": 1,
+          "trade_codes": []
+        },
+        "boron carbide": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Boron",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 1,
+          "small": 1,
+          "trade_codes": []
+        },
+        "cobalt": {
+          "actions": 3,
+          "award_keys": 2,
+          "base": 2,
+          "crosswalk": "unmapped",
+          "material": "Cobalt",
+          "orders": 3,
+          "origin_fields": {
+            "USA": 3
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 0,
+          "trade_codes": []
+        },
+        "electrolytic manganese": {
+          "actions": 2,
+          "award_keys": 1,
+          "base": 0,
+          "crosswalk": "possible forms",
+          "material": "Manganese",
+          "orders": 0,
+          "origin_fields": {
+            "CHN": 2
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 2,
+          "trade_codes": [
+            "8111004700",
+            "8111004990"
+          ]
+        },
+        "ferroniobium": {
+          "actions": 2,
+          "award_keys": 2,
+          "base": 2,
+          "crosswalk": "possible forms",
+          "material": "Niobium",
+          "orders": 2,
+          "origin_fields": {
+            "BRA": 2
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 0,
+          "trade_codes": [
+            "7202934000",
+            "7202938000"
+          ]
+        },
+        "fluorspar": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "possible forms",
+          "material": "Fluorspar",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": [
+            "2529220000"
+          ]
+        },
+        "graphite, molded": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Graphite",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 1,
+          "small": 1,
+          "trade_codes": []
+        },
+        "magnet block": {
+          "actions": 2,
+          "award_keys": 2,
+          "base": 2,
+          "crosswalk": "unmapped",
+          "material": "Neodymium",
+          "orders": 2,
+          "origin_fields": {
+            "USA": 2
+          },
+          "recipients": 2,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": []
+        },
+        "neodymium and praseodymium oxides": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 0,
+          "crosswalk": "unmapped",
+          "material": "Neodymium",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": []
+        },
+        "nickel niobium": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Niobium",
+          "orders": 1,
+          "origin_fields": {
+            "BRA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 0,
+          "trade_codes": []
+        },
+        "niobium metal": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 0,
+          "crosswalk": "broader",
+          "material": "Niobium",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": [
+            "8112924000"
+          ]
+        },
+        "scandium metal": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Scandium",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": []
+        },
+        "scandium oxide": {
+          "actions": 3,
+          "award_keys": 3,
+          "base": 3,
+          "crosswalk": "unmapped",
+          "material": "Scandium",
+          "orders": 3,
+          "origin_fields": {
+            "USA": 3
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 0,
+          "trade_codes": []
+        },
+        "sodium tungstate": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Tungsten",
+          "orders": 1,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 1,
+          "trade_codes": []
+        },
+        "tantalum ingot": {
+          "actions": 2,
+          "award_keys": 1,
+          "base": 0,
+          "crosswalk": "broader",
+          "material": "Tantalum",
+          "orders": 2,
+          "origin_fields": {
+            "USA": 2
+          },
+          "recipients": 1,
+          "separate_base": 0,
+          "small": 2,
+          "trade_codes": [
+            "8103200090"
+          ]
+        },
+        "tin": {
+          "actions": 1,
+          "award_keys": 1,
+          "base": 1,
+          "crosswalk": "unmapped",
+          "material": "Tin",
+          "orders": 0,
+          "origin_fields": {
+            "USA": 1
+          },
+          "recipients": 1,
+          "separate_base": 1,
+          "small": 0,
+          "trade_codes": []
+        },
+        "vanadium pentoxide": {
+          "actions": 2,
+          "award_keys": 2,
+          "base": 2,
+          "crosswalk": "same form",
+          "material": "Vanadium",
+          "orders": 2,
+          "origin_fields": {
+            "BRA": 2
+          },
+          "recipients": 2,
+          "separate_base": 0,
+          "small": 2,
+          "trade_codes": [
+            "2825300010"
+          ]
+        }
+      },
+      "outside": {
+        "review separately": 11,
+        "service or other scope": 9
+      },
+      "positive_actions": 53
+    },
+    "prompts": {
+      "Check competition on the next solicitation": 263,
+      "Check prime independence and the shared subcontract scope": 30,
+      "Check the specification and source named on the order": 261,
+      "Confirm current ownership from dated filings": 467,
+      "Separate repeat agreements from fresh competition": 528
+    },
+    "purchases": {
+      "awards": 2079235,
+      "included_actions": 2091500,
+      "keys": 2079236,
+      "keys_before_check": 2079237,
+      "named_awards": 4363,
+      "prime_ids": 12266,
+      "rows": 3875265
+    },
+    "queues": {
+      "bids": 687,
+      "qualify": 33,
+      "renewals": 528,
+      "shared": 30,
+      "sources": 261
+    },
+    "recipients": {
+      "award_recipient_pairs": 29,
+      "cross_material_pairs": 6,
+      "identified_actions": 33,
+      "recipients": 19,
+      "several_forms": 3,
+      "several_materials": 2
+    },
+    "referrals": {
+      "check_base": 15,
+      "check_bidders": 10,
+      "check_sub": 8,
+      "distinct_pairs": 33,
+      "overlap": 0,
+      "small_majority": 17
+    },
+    "retention": {
+      "other_award_keys": 8,
+      "pairs": 42,
+      "pairs_again": 42,
+      "paths": 491,
+      "paths_on_other_keys": 12,
+      "paths_repeated": 101,
+      "same_supplier": 14,
+      "two_reporting": 39
+    },
+    "reviews": {
+      "added_by_subs": 23,
+      "all_three": 8,
+      "any_check": 1282,
+      "any_sub": 484,
+      "both": 10,
+      "common_description": 2,
+      "common_word": 0,
+      "consolidated": 8,
+      "enough_offers": 1226,
+      "few": 582,
+      "few_unobserved": 551,
+      "majority": 1204,
+      "mapped": 1208,
+      "mapped_and_named": 20,
+      "named": 238,
+      "named_below": 38,
+      "pairs": 2353,
+      "parent_changes": 460,
+      "reused": 528,
+      "shared_checked": 47,
+      "shared_stable": 30,
+      "shared_sub": 59,
+      "split": 15,
+      "thin": 263,
+      "two_primes": 202
+    },
+    "sample": {
+      "digest": "02136f5da9dc7728cfdbb1d0a38b3cb97d9ed75bec98ddc58ad7f7dcfc8abd7b",
+      "earlier_reports": [
+        109,
+        93
+      ],
+      "equal_parents": 11,
+      "markets": 8,
+      "minutes_per_case": 60,
+      "per_arm": 12
+    },
+    "sectors": {
+      "311": {
+        "check_base": 3,
+        "check_bidders": 0,
+        "markets": 75,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 3,
+        "shared": 0
+      },
+      "312": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 8,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "313": {
+        "check_base": 0,
+        "check_bidders": 1,
+        "markets": 14,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 1,
+        "shared": 0
+      },
+      "314": {
+        "check_base": 1,
+        "check_bidders": 0,
+        "markets": 19,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 1,
+        "shared": 0
+      },
+      "315": {
+        "check_base": 1,
+        "check_bidders": 0,
+        "markets": 38,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 1,
+        "shared": 0
+      },
+      "316": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 10,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "321": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 12,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "322": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 17,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "323": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 7,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "324": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 11,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "325": {
+        "check_base": 0,
+        "check_bidders": 1,
+        "markets": 67,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 2,
+        "reviews": 1,
+        "shared": 1
+      },
+      "326": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 52,
+        "prior_observable": 0,
+        "prior_shared": 1,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "327": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 12,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "331": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 43,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "332": {
+        "check_base": 0,
+        "check_bidders": 2,
+        "markets": 492,
+        "prior_observable": 4,
+        "prior_shared": 4,
+        "repeated": 0,
+        "reporting": 20,
+        "reviews": 2,
+        "shared": 3
+      },
+      "333": {
+        "check_base": 3,
+        "check_bidders": 1,
+        "markets": 423,
+        "prior_observable": 2,
+        "prior_shared": 2,
+        "repeated": 0,
+        "reporting": 14,
+        "reviews": 4,
+        "shared": 0
+      },
+      "334": {
+        "check_base": 1,
+        "check_bidders": 2,
+        "markets": 348,
+        "prior_observable": 11,
+        "prior_shared": 11,
+        "repeated": 1,
+        "reporting": 57,
+        "reviews": 4,
+        "shared": 8
+      },
+      "335": {
+        "check_base": 2,
+        "check_bidders": 0,
+        "markets": 147,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 10,
+        "reviews": 2,
+        "shared": 1
+      },
+      "336": {
+        "check_base": 2,
+        "check_bidders": 2,
+        "markets": 438,
+        "prior_observable": 22,
+        "prior_shared": 24,
+        "repeated": 7,
+        "reporting": 98,
+        "reviews": 11,
+        "shared": 17
+      },
+      "337": {
+        "check_base": 0,
+        "check_bidders": 0,
+        "markets": 17,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 0,
+        "reviews": 0,
+        "shared": 0
+      },
+      "339": {
+        "check_base": 2,
+        "check_bidders": 1,
+        "markets": 103,
+        "prior_observable": 0,
+        "prior_shared": 0,
+        "repeated": 0,
+        "reporting": 1,
+        "reviews": 3,
+        "shared": 0
+      }
+    },
+    "subawards": {
+      "accounted": 92577,
+      "contracts": 4339,
+      "keyed": 92577,
+      "positive": 92577,
+      "primes": 308,
+      "report_keys": 87727,
+      "reports": 96376,
+      "shared_after_labels": 223,
+      "shared_suppliers": 724,
+      "status": {
+        "eligible": 38595,
+        "missing or disputed entity": 171,
+        "no positive prime action": 4816,
+        "outside or mixed pair": 42785,
+        "prime discrepancy": 703,
+        "prime observed later": 657
+      },
+      "suppliers": 6297
+    },
+    "vehicles": {
+      "agreements": 22147,
+      "defense_since_2022": {
+        "agreements": 22147,
+        "few_without_bids": {
+          "any_multiple": 25,
+          "any_one": 42,
+          "any_reference": 549,
+          "both": 5,
+          "full": 19,
+          "full_multiple": 6,
+          "full_one": 11,
+          "observed": 62,
+          "pairs": 551,
+          "single_multiple": 3,
+          "single_one": 8
+        },
+        "orders": 1815043,
+        "orders_in_those_pairs": {
+          "classification differs": 17405,
+          "multiple": 732,
+          "no base in window": 99197,
+          "no count": 36,
+          "one": 2772
+        },
+        "status": {
+          "classification differs": 867718,
+          "multiple": 199277,
+          "no base in window": 359818,
+          "no count": 4463,
+          "one": 381788,
+          "recipient discrepancy": 1979
+        }
+      },
+      "few_without_bids": {
+        "any_multiple": 33,
+        "any_one": 49,
+        "any_reference": 549,
+        "both": 5,
+        "full": 26,
+        "full_multiple": 9,
+        "full_one": 15,
+        "observed": 77,
+        "pairs": 551,
+        "single_multiple": 4,
+        "single_one": 11
+      },
+      "orders": 1815043,
+      "orders_in_those_pairs": {
+        "classification differs": 107998,
+        "multiple": 6139,
+        "no base in window": 832,
+        "no count": 42,
+        "one": 5131
+      },
+      "status": {
+        "classification differs": 1101819,
+        "multiple": 305989,
+        "no base in window": 4474,
+        "no count": 5177,
+        "one": 395173,
+        "recipient discrepancy": 2411
+      }
+    },
+    "waiver": {
+      "coverage": [
+        {
+          "candidate": 5,
+          "coded": 4,
+          "dated": 0,
+          "instrument": 3,
+          "kind": "Non-availability",
+          "listings": 23,
+          "status": "Active",
+          "usable": 7
+        },
+        {
+          "candidate": 2,
+          "coded": 1,
+          "dated": 0,
+          "instrument": 1,
+          "kind": "Non-availability",
+          "listings": 24,
+          "status": "Denied",
+          "usable": 17
+        },
+        {
+          "candidate": 11,
+          "coded": 5,
+          "dated": 0,
+          "instrument": 3,
+          "kind": "Non-availability",
+          "listings": 178,
+          "status": "Expired",
+          "usable": 113
+        },
+        {
+          "candidate": 1,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Non-availability",
+          "listings": 6,
+          "status": "Under Consideration",
+          "usable": 4
+        },
+        {
+          "candidate": 8,
+          "coded": 4,
+          "dated": 0,
+          "instrument": 2,
+          "kind": "Non-availability",
+          "listings": 117,
+          "status": "Withdrawn",
+          "usable": 75
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Public Interest",
+          "listings": 1,
+          "status": "Active",
+          "usable": 1
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Public Interest",
+          "listings": 1,
+          "status": "Withdrawn",
+          "usable": 0
+        },
+        {
+          "candidate": 3,
+          "coded": 2,
+          "dated": 1,
+          "instrument": 2,
+          "kind": "Urgent",
+          "listings": 12,
+          "status": "Urgent Requirement Waiver Published",
+          "usable": 12
+        },
+        {
+          "candidate": 0,
+          "coded": 0,
+          "dated": 0,
+          "instrument": 0,
+          "kind": "Urgent",
+          "listings": 2,
+          "status": "Withdrawn",
+          "usable": 2
+        }
+      ],
+      "dated_materials": [
+        {
+          "agreements": 1,
+          "first_origin": "BRA",
+          "item": "Vacuum-Grade Ferroniobium",
+          "last_origin": "BRA",
+          "orders": 2,
+          "recipients": 1,
+          "signed": "2026-04-03",
+          "unknown_origin": 0,
+          "urgency": "Uncertain"
+        }
+      ]
+    }
+  },
+  "forms": 103,
+  "manganese_ppm": {
+    "C": 400,
+    "Fe_Si_Se": 2050,
+    "P": 50,
+    "S": 500,
+    "calculated": 997000,
+    "flake_line": 995000,
+    "minimum_mass": 990000,
+    "oxygen_no_discount": 4000
+  },
+  "mapped_materials": 44,
+  "supplement": {
+    "government-2016to2016.zip": {
+      "actions": 206867,
+      "bases": 31600
+    },
+    "government-2017to2019.zip": {
+      "actions": 426801,
+      "bases": 47801
+    },
+    "government-2020to2021.zip": {
+      "actions": 495341,
+      "bases": 75798
+    },
+    "government-2022to2024.zip": {
+      "actions": 327493,
+      "bases": 8007
+    },
+    "government-2025to2026.zip": {
+      "actions": 294469,
+      "bases": 7175
+    }
+  },
+  "trade": {
+    "both_majorities": 54,
+    "calendar": [
+      {
+        "codes": 103,
+        "majority": 69,
+        "majority_cleared": 69,
+        "nine_tenths": 22,
+        "period": "202312"
+      },
+      {
+        "codes": 103,
+        "majority": 75,
+        "majority_cleared": 75,
+        "nine_tenths": 20,
+        "period": "202412"
+      },
+      {
+        "codes": 103,
+        "majority": 73,
+        "majority_cleared": 72,
+        "nine_tenths": 19,
+        "period": "202510"
+      },
+      {
+        "codes": 103,
+        "majority": 71,
+        "majority_cleared": 72,
+        "nine_tenths": 20,
+        "period": "202512"
+      },
+      {
+        "codes": 101,
+        "majority": 68,
+        "majority_cleared": 67,
+        "nine_tenths": 19,
+        "period": "202610"
+      }
+    ],
+    "covered_forms": {
+      "2529220000": {
+        "cleared": 340988,
+        "code": "2529220000",
+        "earlier": 292615,
+        "largest_cleared": 222341,
+        "later": 340988,
+        "leader": "MEXICO",
+        "material": "Fluorspar",
+        "previous": "MEXICO",
+        "previous_top": 212255,
+        "top_amount": 222341,
+        "unit": "T"
+      },
+      "2825300010": {
+        "cleared": 2623093,
+        "code": "2825300010",
+        "earlier": 2208789,
+        "largest_cleared": 1983542,
+        "later": 2330301,
+        "leader": "SOUTH AFRICA",
+        "material": "Vanadium",
+        "previous": "BRAZIL",
+        "previous_top": 1252108,
+        "top_amount": 1890750,
+        "unit": "KG"
+      },
+      "7202934000": {
+        "cleared": 1427224,
+        "code": "7202934000",
+        "earlier": 236894,
+        "largest_cleared": 1427224,
+        "later": 1386224,
+        "leader": "BRAZIL",
+        "material": "Niobium",
+        "previous": "BRAZIL",
+        "previous_top": 236894,
+        "top_amount": 1386224,
+        "unit": "KG"
+      },
+      "7202938000": {
+        "cleared": 9885031,
+        "code": "7202938000",
+        "earlier": 9296060,
+        "largest_cleared": 7236876,
+        "later": 9606624,
+        "leader": "BRAZIL",
+        "material": "Niobium",
+        "previous": "BRAZIL",
+        "previous_top": 6456280,
+        "top_amount": 6958469,
+        "unit": "KG"
+      },
+      "8103200090": {
+        "cleared": 168783,
+        "code": "8103200090",
+        "earlier": 208913,
+        "largest_cleared": 69399,
+        "later": 373049,
+        "leader": "CHINA",
+        "material": "Tantalum",
+        "previous": "THAILAND",
+        "previous_top": 63735,
+        "top_amount": 103614,
+        "unit": "KG"
+      },
+      "8108200030": {
+        "cleared": 687762,
+        "code": "8108200030",
+        "earlier": 1588175,
+        "largest_cleared": 687450,
+        "later": 687762,
+        "leader": "KAZAKHSTAN",
+        "material": "Titanium",
+        "previous": "KAZAKHSTAN",
+        "previous_top": 1246450,
+        "top_amount": 687450,
+        "unit": "KG"
+      },
+      "8110100000": {
+        "cleared": 1885912,
+        "code": "8110100000",
+        "earlier": 3358098,
+        "largest_cleared": 587352,
+        "later": 1865032,
+        "leader": "KOREA, SOUTH",
+        "material": "Antimony",
+        "previous": "THAILAND",
+        "previous_top": 1514928,
+        "top_amount": 587352,
+        "unit": "KG"
+      },
+      "8111004700": {
+        "cleared": 11808932,
+        "code": "8111004700",
+        "earlier": 14552656,
+        "largest_cleared": 4670003,
+        "later": 13509448,
+        "leader": "INDONESIA",
+        "material": "Manganese",
+        "previous": "SOUTH AFRICA",
+        "previous_top": 6422675,
+        "top_amount": 8188983,
+        "unit": "KG"
+      },
+      "8111004990": {
+        "cleared": 32760947,
+        "code": "8111004990",
+        "earlier": 22077158,
+        "largest_cleared": 31867734,
+        "later": 31996200,
+        "leader": "CHINA",
+        "material": "Manganese",
+        "previous": "CHINA",
+        "previous_top": 20657374,
+        "top_amount": 31293653,
+        "unit": "KG"
+      },
+      "8112924000": {
+        "cleared": 809362,
+        "code": "8112924000",
+        "earlier": 1547324,
+        "largest_cleared": 650704,
+        "later": 809362,
+        "leader": "BRAZIL",
+        "material": "Niobium",
+        "previous": "BRAZIL",
+        "previous_top": 1328311,
+        "top_amount": 650704,
+        "unit": "KG"
+      }
+    },
+    "matched": 101,
+    "outside_paired_lines": [
+      "7601106030"
+    ],
+    "same_leading_country": 49
+  },
+  "trade_checks": {
+    "202312": {
+      "codes": 18577,
+      "count_codes": 5128,
+      "country_product_rows": 338887,
+      "detail_rows": 2437989,
+      "kg_codes": 8032,
+      "reconciled_cells": 74308
+    },
+    "202412": {
+      "codes": 18697,
+      "count_codes": 5150,
+      "country_product_rows": 338487,
+      "detail_rows": 2564302,
+      "kg_codes": 8135,
+      "reconciled_cells": 74788
+    },
+    "202510": {
+      "codes": 18761,
+      "count_codes": 5166,
+      "country_product_rows": 332106,
+      "detail_rows": 3354052,
+      "kg_codes": 8131,
+      "reconciled_cells": 75044
+    },
+    "202512": {
+      "codes": 18850,
+      "count_codes": 5179,
+      "country_product_rows": 351937,
+      "detail_rows": 3672925,
+      "kg_codes": 8174,
+      "reconciled_cells": 75400
+    },
+    "202610": {
+      "codes": 19047,
+      "count_codes": 5197,
+      "country_product_rows": 354837,
+      "detail_rows": 3004006,
+      "kg_codes": 8371,
+      "reconciled_cells": 76188
+    }
+  },
+  "use_coverage": {
+    "historical": 237,
+    "industries": 168,
+    "materials": 16
+  },
+  "verified_net_series": 51
+}

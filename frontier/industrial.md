@@ -4,6 +4,8 @@
 
 [First results](../research/advantage/) separate a gain in share, the right to refuse a demand, and the income retained by owners. [A documented refusal](../research/advantage/finland.md) illustrates why an alternative needs to work on the actual delivery dates. The [observed installer result](../research/advantage/permits.md) shrinks under prior-watt weights. The [contract case](../research/advantage/contracts.md) identifies where an optional quantity can be mistaken for delivery.
 
+The [defense supply review](../research/supply-review/) connects purchases to initial competitions, reported subcontractors, candidate material forms and national physical flows. [Five offers on one agreement](../research/supply-review/physical.md#ferroniobium) leave the number of eligible producers open. The [next check](questions.md#capacity-trace) asks when two prime contractors actually share a line.
+
 **Start with a matched order.** Fix the product revision, acceptance test, destination, prior commitments and due dates. For each plant count units accepted on time by days 30, 90 and 365 after an interruption. These are proposed observation windows. Preserve original deadlines too. A late catch-up can clear a backlog without undoing a missed order.
 
 The [assembly study](../research/domestic-output/assembly.md) found two ways to get the direction wrong. Different versions of the same car have different major component origins. Aggregate aluminum shipments rose while rolled shipments fell. For China and the US, compare the same operation at the same stage. Keep domestic manufacture, foreign sourcing, ownership of income and ability to replace a supplier as separate questions.

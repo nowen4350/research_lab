@@ -1,0 +1,181 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:supply-pool",
+      "title": "Dual-qualified stock is assignable once at equal cost, with dedicated stock available",
+      "status": "scenario",
+      "test": "Measure available quantities net of commitments, the cost of each option and whether the calls can coincide."
+    },
+    {
+      "id": "model:supply-pool",
+      "title": "Minimum committed reserve with exclusive and simultaneous calls",
+      "status": "scenario",
+      "test": "Enumerate feasible assignments. Retry with dated delivery constraints, quantity caps and different costs."
+    },
+    {
+      "id": "claim:supply-pool",
+      "title": "The maximum flexibility credit is the smallest of the two gaps and the dual-qualified stock limit",
+      "status": "conditional",
+      "test": "Compare a budget feasible for either order with one that must cover both."
+    },
+    {
+      "id": "assumption:supply-availability",
+      "title": "All units in a selected import line are eligible, uncommitted and interchangeable within that line",
+      "status": "scenario",
+      "test": "Obtain actual committed quantities, receipts, grade certificates and timing before considering this an available pool."
+    },
+    {
+      "id": "claim:supply-bound",
+      "title": "A nominated source is forced only above both alternative pools and within an available full line",
+      "status": "conditional",
+      "test": "Vary stocks and exclusions. Require feasibility before declaring an origin necessary."
+    },
+    {
+      "id": "assumption:supply-assays",
+      "title": "Integer ppm are read as exact limits and the illustrative manganese balance has no unlisted mass",
+      "status": "scenario",
+      "test": "Inspect reporting precision, assay errors, measurement bases and final executed specifications."
+    },
+    {
+      "id": "claim:supply-assays",
+      "title": "The stated assay inequalities cannot uniquely determine the reported customs line",
+      "status": "conditional",
+      "test": "Check the original assays and grade schedule on an identified lot and audit additional conditions."
+    }
+  ],
+  "links": [
+    {
+      "source": "model:supply-pool",
+      "relation": "assumes",
+      "targets": [
+        "assumption:supply-pool"
+      ],
+      "locator": "research/supply-review/reserve.md#one-reserve",
+      "reason": "This scenario chooses the reserve before learning which shortfall occurs."
+    },
+    {
+      "source": "model:supply-pool",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.SharedReserve.either_iff",
+        "lean:ResearchLab.SharedReserve.both_iff",
+        "lean:ResearchLab.SharedReserve.next_unit",
+        "lean:ResearchLab.SharedReserve.false_cover"
+      ],
+      "locator": "research/supply-review/reserve.md#one-reserve",
+      "reason": "Both exact minima follow from assigning each reserve unit to at most one active need."
+    },
+    {
+      "source": "model:supply-pool",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.SharedReserve.EitherOrder",
+        "lean:ResearchLab.SharedReserve.BothOrders",
+        "lean:ResearchLab.SharedReserve.saved",
+        "research/supply-review/test_graph_rules.py"
+      ],
+      "locator": "research/supply-review/reserve.md#one-reserve",
+      "reason": "Enumeration over the smaller integer instances provides an independent check."
+    },
+    {
+      "source": "claim:supply-pool",
+      "relation": "uses",
+      "targets": [
+        "model:supply-pool"
+      ],
+      "locator": "research/supply-review/reserve.md#one-reserve",
+      "reason": "The illustrative quantities have no empirical calibration."
+    },
+    {
+      "source": "claim:supply-pool",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.SupplyReview.example_budget"
+      ],
+      "locator": "research/supply-review/reserve.md#one-reserve",
+      "reason": "The numerical example checks both integer thresholds."
+    },
+    {
+      "source": "claim:supply-bound",
+      "relation": "assumes",
+      "targets": [
+        "assumption:supply-availability"
+      ],
+      "locator": "research/supply-review/reserve.md#what-import-mass-can-force",
+      "reason": "Whole-order alternatives and a ten-month gross mass comparison deliberately omit timing."
+    },
+    {
+      "source": "claim:supply-bound",
+      "relation": "uses",
+      "targets": [
+        "claim:supply-niobium",
+        "proofs/CheckSupplyReview.lean",
+        "lean:ResearchLab.SharedReserve.OneForm"
+      ],
+      "locator": "research/supply-review/reserve.md#what-import-mass-can-force",
+      "reason": "Mass is measured in kilograms of product. The five-year example is a scale comparison only."
+    },
+    {
+      "source": "claim:supply-bound",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.SharedReserve.zero_possible",
+        "lean:ResearchLab.SharedReserve.forced",
+        "lean:Studies.SupplyReview.ceiling_kg",
+        "lean:Studies.SupplyReview.ferro_interval",
+        "lean:Studies.SupplyReview.ferro_ambiguity"
+      ],
+      "locator": "research/supply-review/reserve.md#what-import-mass-can-force",
+      "reason": "Check feasibility and both witness allocations with the separately verified tariff-line inputs."
+    },
+    {
+      "source": "claim:supply-assays",
+      "relation": "assumes",
+      "targets": [
+        "assumption:supply-assays"
+      ],
+      "locator": "research/supply-review/reserve.md#assays",
+      "reason": "This is a logical comparison at specified thresholds without rounding or physical prevalence assumptions."
+    },
+    {
+      "source": "claim:supply-assays",
+      "relation": "uses",
+      "targets": [
+        "claim:supply-niobium",
+        "claim:supply-manganese",
+        "proofs/CheckSupplyReview.lean",
+        "lean:Studies.SupplyReview.ThreeMaxima",
+        "lean:Studies.SupplyReview.StrictLine",
+        "lean:Studies.SupplyReview.ManganeseSample",
+        "field:research/supply-review/results.json#/manganese_ppm/calculated",
+        "field:research/supply-review/results.json#/manganese_ppm/flake_line",
+        "field:research/supply-review/results.json#/2026/grade_check/three_maxima_ppm/silicon"
+      ],
+      "locator": "research/supply-review/reserve.md#assays",
+      "reason": "Review the two definitions of manganese grade and the strict tariff inequalities independently of the Lean proofs."
+    },
+    {
+      "source": "claim:supply-assays",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.SupplyReview.boundary",
+        "lean:Studies.SupplyReview.different_tests",
+        "lean:Studies.SupplyReview.mass_threshold",
+        "lean:Studies.SupplyReview.two_samples"
+      ],
+      "locator": "research/supply-review/reserve.md#assays",
+      "reason": "Check the equality boundary and the paired manganese examples with the same calculated grade."
+    },
+    {
+      "source": "research/supply-review/reserve.md",
+      "relation": "reports",
+      "targets": [
+        "claim:supply-pool",
+        "claim:supply-bound",
+        "claim:supply-assays"
+      ],
+      "locator": "research/supply-review/reserve.md#one-reserve",
+      "reason": "Each application keeps the assumptions separate from administrative and physical evidence."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:supply-uses",
+      "title": "Historical material uses at the six-digit industry level and December trade features",
+      "status": "observed",
+      "test": "Reproduce the historical worksheet mapping and grade-specific trade units. Check named products independently."
+    },
+    {
+      "id": "evidence:supply-trade",
+      "title": "Physical US general imports by statistical form, year to date, and origin",
+      "status": "observed",
+      "test": "Reconcile country and national totals, units and line descriptions. Exclude absent or revised forms and check consumption entries separately."
+    },
+    {
+      "id": "evidence:supply-forms",
+      "title": "Reviewed wording, agency procurement records and instrument-specific waiver matches",
+      "status": "observed",
+      "test": "Recheck ambiguous and excluded descriptions, status, original day, purchase type and both codes. Keep unmatched notices."
+    },
+    {
+      "id": "claim:supply-niobium",
+      "title": "Five reported offers and one agreement coexist with two Brazil-coded orders",
+      "status": "observed",
+      "test": "Match producer labels, independent laboratory results, entry classification and committed capacity on actual accepted lots."
+    },
+    {
+      "id": "claim:supply-manganese",
+      "title": "The 2023 amended solicitation distinguishes a calculated grade from the mass threshold on a customs line",
+      "status": "observed",
+      "test": "Check the final terms, entry code and measured lot assays. Separate packaging and final production."
+    },
+    {
+      "id": "claim:supply-antimony",
+      "title": "Domestic antimony product codes coexist with a producer disclosure of imported feed",
+      "status": "observed",
+      "test": "Use input certificates on the actual order and an alternative-feed acceptance run before inferring physical dependence."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:supply-uses",
+      "relation": "uses",
+      "targets": [
+        "data/collections/enduses-v1.json",
+        "research/continuity/series.json",
+        "research/continuity/materials.json",
+        "research/reallocation/trade_tape.py",
+        "research/reallocation/files.json#/documents/IMDB2312.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2412.ZIP",
+        "research/supply-review/forms.json",
+        "research/supply-review/flows.py",
+        "research/supply-review/evidence.sql"
+      ],
+      "locator": "research/supply-review/physical.md#coverage",
+      "reason": "Exact industry matches and label-compatible prior-year physical series are possible uses only. No mapping establishes a component in a purchased product."
+    },
+    {
+      "source": "evidence:supply-trade",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/trade_tape.py",
+        "research/reallocation/files.json#/documents/IMDB2412.ZIP",
+        "research/reallocation/files.json#/documents/IMDB2512.ZIP",
+        "data/collections/minerals-v1.json",
+        "research/continuity/ledger.md",
+        "research/supply-review/forms.json",
+        "research/supply-review/flows.py",
+        "research/supply-review/forms_review.py",
+        "research/supply-review/evidence.sql",
+        "research/supply-review/inputs.json#/IMDB2510.ZIP",
+        "research/supply-review/inputs.json#/IMDB2610.ZIP",
+        "field:research/supply-review/results.json#/trade/matched",
+        "field:research/supply-review/results.json#/trade/both_majorities",
+        "field:research/supply-review/results.json#/trade/same_leading_country"
+      ],
+      "locator": "research/supply-review/physical.md#coverage",
+      "reason": "January–October windows use quantity one and the December 2024 reference. Recheck the 2025 net series and keep separate the wider coverage of the inventory."
+    },
+    {
+      "source": "evidence:supply-forms",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-actions",
+        "research/supply-review/forms_review.py",
+        "research/supply-review/matches.json",
+        "research/supply-review/source_checks.py",
+        "research/supply-review/waivers.py",
+        "research/supply-review/waivers.sql",
+        "research/supply-review/graph.sql",
+        "research/supply-review/follow.py",
+        "field:research/supply-review/results.json#/2026/recipients/recipients",
+        "field:research/supply-review/results.json#/2026/recipients/several_forms",
+        "field:research/supply-review/results.json#/2026/recipients/several_materials",
+        "field:research/supply-review/results.json#/2026/recipients/cross_material_pairs",
+        "research/supply-review/waivers.json#/procurement-waivers.csv",
+        "research/supply-review/waivers.json#/urgent-report-waivers.csv",
+        "research/supply-review/waivers.json#/tantalum.html"
+      ],
+      "locator": "research/supply-review/physical.md#coverage",
+      "reason": "Preserve withdrawn and pending records alongside published urgent reports. Recipient consistency and day checks apply to the stronger order chain."
+    },
+    {
+      "source": "claim:supply-niobium",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-forms",
+        "evidence:supply-bases",
+        "evidence:supply-trade",
+        "research/supply-review/exhibits.json#/nb-idv.json",
+        "research/supply-review/exhibits.json#/nb.pdf",
+        "research/supply-review/exhibits.json#/ch72.pdf",
+        "research/supply-review/exhibits.json#/measure.pdf",
+        "research/supply-review/waivers.json#/niobium.html",
+        "field:research/supply-review/results.json#/2026/grade_check/bids",
+        "field:research/supply-review/results.json#/2026/grade_check/linked_orders",
+        "field:research/supply-review/results.json#/trade/covered_forms/7202934000/later",
+        "field:research/supply-review/results.json#/trade/covered_forms/7202938000/top_amount",
+        "field:research/supply-review/results.json#/trade/covered_forms/7202938000/later"
+      ],
+      "locator": "research/supply-review/physical.md#ferroniobium",
+      "reason": "The dated solicitation, award summary and base agreement link to orders. The grade and national volumes separately constrain the interpretation."
+    },
+    {
+      "source": "claim:supply-niobium",
+      "relation": "context",
+      "targets": [
+        "research/continuity/capacity.md"
+      ],
+      "locator": "research/supply-review/physical.md#ferroniobium",
+      "reason": "Canadian exports motivate checking availability and the distinction between gross and contained mass."
+    },
+    {
+      "source": "claim:supply-manganese",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-forms",
+        "evidence:supply-trade",
+        "research/continuity/earlier.json#/2023",
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/supply-review/inputs.json#/contracts22.zip",
+        "research/supply-review/exhibits.json#/SP800022C0009.json",
+        "research/supply-review/exhibits.json#/SP800023C0011.json",
+        "research/supply-review/exhibits.json#/emm-list.json",
+        "research/supply-review/exhibits.json#/emm-sf1.pdf",
+        "research/supply-review/exhibits.json#/emm-sf2.pdf",
+        "research/supply-review/exhibits.json#/emm-sf3.pdf",
+        "research/supply-review/exhibits.json#/emm-sow2.pdf",
+        "field:research/supply-review/results.json#/2025/order_checks/0/offers",
+        "field:research/supply-review/results.json#/2025/order_checks/1/offers",
+        "field:research/supply-review/results.json#/trade/covered_forms/8111004700/later",
+        "field:research/supply-review/results.json#/trade/covered_forms/8111004990/later"
+      ],
+      "locator": "research/supply-review/physical.md#manganese",
+      "reason": "Two later changes trace to earlier competitions. The three amendments and current Attachment A belong only to the 2023 solicitation."
+    },
+    {
+      "source": "claim:supply-antimony",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-actions",
+        "evidence:supply-forms",
+        "claim:feed-visibility",
+        "research/continuity/files.json#/documents/mcs2026.pdf",
+        "research/continuity/files.json#/documents/acdeal.html",
+        "research/continuity/files.json#/documents/ac3.html",
+        "research/continuity/files.json#/documents/usac-k.html",
+        "research/supply-review/matches.json",
+        "research/supply-review/source_checks.py",
+        "field:research/supply-review/results.json#/2026/office/forms/antimony ingot/award_keys"
+      ],
+      "locator": "research/supply-review/physical.md#antimony",
+      "reason": "The filed agreement, issuer reporting and USGS chapter support a feed audit. No particular lot is attributed."
+    },
+    {
+      "source": "research/supply-review/physical.md",
+      "relation": "reports",
+      "targets": [
+        "claim:supply-niobium",
+        "claim:supply-manganese",
+        "claim:supply-antimony"
+      ],
+      "locator": "research/supply-review/physical.md#coverage",
+      "reason": "These selected stockpile cases show different problems in tracing material from purchase to supply."
+    },
+    {
+      "source": "research/supply-review/physical.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:supply-uses",
+        "evidence:supply-trade",
+        "evidence:supply-forms"
+      ],
+      "locator": "research/supply-review/physical.md#coverage",
+      "reason": "Use the complete frame denominators separately from purposive case selection."
+    },
+    {
+      "source": "q:capacity.acceptance",
+      "relation": "context",
+      "targets": [
+        "claim:supply-antimony"
+      ],
+      "locator": "research/supply-review/physical.md#antimony",
+      "reason": "Origin of feed and accepted quantities require separate observations."
+    },
+    {
+      "source": "q:capacity.alternatives",
+      "relation": "context",
+      "targets": [
+        "claim:supply-niobium"
+      ],
+      "locator": "research/supply-review/physical.md#ferroniobium",
+      "reason": "The agreement supplies an example of why country shares and bidder counts are insufficient."
+    },
+    {
+      "source": "research/supply-review/physical.md",
+      "relation": "context",
+      "targets": [
+        "research/reallocation/files.json#/documents/list.html"
+      ],
+      "locator": "research/supply-review/physical.md#coverage",
+      "reason": "The Census directory describes file availability. The matched tape bytes are pinned separately for each year."
+    }
+  ]
+}
