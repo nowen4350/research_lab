@@ -135,6 +135,8 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 | `just replay award-selection-v1 knowledge` | Trace the supplier selection and timing assumptions separately. |
 | `just replay posterior-v1 cached-posterior proofs/.lake/packages` | Count [six decisions per draw](../research/trade-stop/posterior.md) in Lean, compare exact fractions and run three tests. |
 | `just replay posterior-v1 knowledge` | Trace each audit assumption separately from the material bills. |
+| `just replay fast-posterior-v1 cached-fast-posterior proofs/.lake/packages` | Rebuild the [native counters and both LP checks](../research/trade-stop/fast-posterior.md) against the cached Lean packages and solver lock. |
+| `just replay fast-posterior-v1 knowledge` | Check the links from the lot rule and dependence assumptions to the probability bounds. |
 | `just replay continuity-v1 continuity` | Recheck [sixteen comparisons](../research/continuity/#sixteen-registered-comparisons), the public ledgers and 24 tests from Git. |
 | `just replay continuity-v1 continuity-data` | Verify [467 saved inputs](continuity-v1.json) and 168 passages. Rebuild the 23 [aggregate results](../research/continuity/#replay), including the two Treasury comparisons and the [SafeBots calculations](../research/continuity/serving.md). |
 | `just replay continuity-v1 knowledge` | Check the pinned evidence, model, proof and question links. |
