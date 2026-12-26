@@ -42,12 +42,19 @@
       "source": "evidence:monitor-assembly",
       "relation": "uses",
       "targets": [
-        "research/reallocation/monitor.json#/documents/mirror.html",
-        "research/reallocation/monitor.json",
+        "research/reallocation/monitor.json#/documents/mirror.html"
+      ],
+      "locator": "research/reallocation/monitor.md#a-documented-path",
+      "reason": "N349107 describes the Vietnam assembly. Its process description is independent of the aggregate trade records."
+    },
+    {
+      "source": "evidence:monitor-assembly",
+      "relation": "context",
+      "targets": [
         "research/production-graph/components.md"
       ],
       "locator": "research/reallocation/monitor.md#a-documented-path",
-      "reason": "N349107 records a process. The earlier graph supplies the distinction between design and purchase."
+      "reason": "The earlier robot study illustrates the distinction between a design and a purchase. No robot evidence enters the monitor path."
     },
     {
       "source": "evidence:monitor-pool",
@@ -64,7 +71,7 @@
       "source": "assumption:monitor-unit",
       "relation": "uses",
       "targets": [
-        "research/reallocation/monitor.json"
+        "field:research/reallocation/monitor.json#/stress/minimum_grams"
       ],
       "locator": "research/reallocation/monitor.md#what-the-counts-permit",
       "reason": "The 500 gram floor is a sensitivity choice."

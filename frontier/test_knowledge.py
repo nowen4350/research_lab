@@ -589,3 +589,35 @@ def test_source_tables_and_withdrawal(lab):
         db.validate()
     db.nodes["a"]["status"] = "withdrawn"
     db.validate()
+
+
+def test_monitor_path_keeps_background_and_pool_assumptions_separate(lab):
+    cutoff = lab.walk("claim:monitor-cutoff")
+    trade = lab.walk("claim:monitor-classes")
+    ruling = "research/reallocation/monitor.json#/documents/mirror.html"
+    context = "research/production-graph/components.md"
+    assert {
+        "lean:ResearchLab.DependencyPath.path_bound",
+        "lean:ResearchLab.Exposure.interval",
+        "assumption:monitor-bypass",
+        "evidence:monitor-assembly",
+        ruling,
+    } <= cutoff.keys()
+    assert context in lab.walk("evidence:monitor-assembly", references=True)
+    assert (
+        not {
+            context,
+            "lean:Studies.RobotParts.assembly_limit",
+            "assumption:monitor-unit",
+            "evidence:monitor-pool",
+            "research/reallocation/monitor.json#/documents/2025.json",
+        }
+        & cutoff.keys()
+    )
+    assert {"assumption:monitor-unit", "evidence:monitor-pool"} <= trade.keys()
+    assert not {"assumption:monitor-bypass", "evidence:monitor-assembly"} & trade.keys()
+    # A whole-file withdrawal can affect every field. A comparison of two
+    # snapshots tests each pinned scalar separately.
+    changed = lab.consumers([ruling], comparing=True)
+    assert "claim:monitor-cutoff" in changed
+    assert "claim:monitor-classes" not in changed
