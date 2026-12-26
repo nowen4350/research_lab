@@ -107,6 +107,9 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 | `just replay diversion-v1 diversion` | [Vietnam and the US import gap](../research/reallocation/diversion.md), eight scenarios and three tests, including exhaustive small allocations. |
 | `just replay diversion-v1 diversion-data` | Rebuild the seasonal and annual counts, country comparisons and pass-through limits from [21 inputs](diversion-v1.json). |
 | `just replay diversion-v1 knowledge` | Follow the links from shipment ceilings and scenario gaps to evidence and assumptions. |
+| `just replay monitor-v1 monitor` | [Monitor components and inspection incentives](../research/reallocation/monitor.md), design trace and three tests. |
+| `just replay monitor-v1 monitor-data` | Check two export responses and the ruling text against [three digests](monitor-v1.json). |
+| `just replay monitor-v1 knowledge` | Follow the assumptions behind the allocation and audit examples. |
 | `just replay reallocation-v1 reallocation` | [Five historical predictions](../research/reallocation/#five-predictions), eleven rolling windows, public consistency checks and 29 tests. |
 | `just replay reallocation-v1 reallocation-data` | Check [46 input hashes](reallocation-v1.json) and eleven passages. Rebuild 100,009 product-year observations, the [two reference digests](../research/reallocation/forecasts.json) and all [matched comparisons](../research/reallocation/history.md). |
 | `just replay reallocation-v1 reallocation-sql` | [Independent calculation](../research/reallocation/offset_panel.sql) of the five original tests from eight of the same archives, with no calls to the scorer. |
