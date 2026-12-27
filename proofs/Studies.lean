@@ -85,3 +85,9 @@ import Studies.LicenseDemand
 import Studies.CrisisWindow
 import Studies.Repricing
 import Studies.Staging
+import Studies.ServiceList
+import Studies.QuotaOffers
+import Studies.RouteLoads
+import Studies.TradeScale
+import Studies.RevenuePact
+import Studies.ScopeSignals

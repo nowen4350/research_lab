@@ -107,3 +107,8 @@ import ResearchLab.Economics.PriorOrders
 import ResearchLab.Economics.AccessDeal
 import ResearchLab.Economics.InvestmentShare
 import ResearchLab.Economics.StagedCapital
+import ResearchLab.Economics.ServiceMenus
+import ResearchLab.Economics.QuotaContest
+import ResearchLab.Economics.RealTerms
+import ResearchLab.Economics.NationalSupply
+import ResearchLab.Economics.DividedSupply

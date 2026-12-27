@@ -230,6 +230,7 @@ verify-proofs:
     cd proofs && lake env lean CheckGridService.lean
     cd proofs && lake env lean CheckBargain.lean
     cd proofs && lake env lean CheckRepricing.lean
+    cd proofs && lake env lean CheckHostPanels.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -767,6 +768,33 @@ verify-cached-repricing packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.Repricing Studies.Staging && lake env lean CheckRepricing.lean
+
+verify-hosts:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_records.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_slots.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/priority_rents.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_load.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_capacity.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_follow.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/service_trade.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/scope_signals.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_host_slots.py research/capital-worlds/test_host_load.py research/capital-worlds/test_host_follow.py research/capital-worlds/test_service_trade.py
+
+verify-hosts-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_records.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_slots.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/priority_rents.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_load.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_capacity.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/host_follow.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/service_trade.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/scope_signals.py --root {{quote(root)}}
+
+verify-cached-hosts packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.ServiceList Studies.QuotaOffers Studies.RouteLoads Studies.TradeScale Studies.RevenuePact Studies.ScopeSignals && lake env lean CheckHostPanels.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

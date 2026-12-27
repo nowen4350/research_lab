@@ -2747,6 +2747,129 @@
         "ResearchLab.Distribution.publicWeights"
       ]
     },
+    "ResearchLab.DividedSupply.curtail": {
+      "kind": "theorem",
+      "line": 107,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.level",
+        "ResearchLab.DividedSupply.take"
+      ]
+    },
+    "ResearchLab.DividedSupply.curve": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": []
+    },
+    "ResearchLab.DividedSupply.difference": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.curve",
+        "ResearchLab.DividedSupply.share",
+        "ResearchLab.DividedSupply.slope",
+        "ResearchLab.DividedSupply.take"
+      ]
+    },
+    "ResearchLab.DividedSupply.level": {
+      "kind": "def",
+      "line": 70,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.take"
+      ]
+    },
+    "ResearchLab.DividedSupply.optimum": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.take"
+      ]
+    },
+    "ResearchLab.DividedSupply.receipts": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.curve",
+        "ResearchLab.DividedSupply.share",
+        "ResearchLab.DividedSupply.take",
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "ResearchLab.DividedSupply.scaled": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.share",
+        "ResearchLab.DividedSupply.slope",
+        "ResearchLab.DividedSupply.take"
+      ]
+    },
+    "ResearchLab.DividedSupply.share": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": []
+    },
+    "ResearchLab.DividedSupply.slope": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.share",
+        "ResearchLab.DividedSupply.take"
+      ]
+    },
+    "ResearchLab.DividedSupply.stable": {
+      "kind": "theorem",
+      "line": 75,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.level",
+        "ResearchLab.DividedSupply.optimum",
+        "ResearchLab.DividedSupply.scaled",
+        "ResearchLab.DividedSupply.slope",
+        "ResearchLab.DividedSupply.sufficient",
+        "ResearchLab.DividedSupply.take",
+        "ResearchLab.DividedSupply.upper"
+      ]
+    },
+    "ResearchLab.DividedSupply.sufficient": {
+      "kind": "theorem",
+      "line": 33,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.difference",
+        "ResearchLab.DividedSupply.optimum",
+        "ResearchLab.DividedSupply.share",
+        "ResearchLab.DividedSupply.slope",
+        "ResearchLab.DividedSupply.take"
+      ]
+    },
+    "ResearchLab.DividedSupply.take": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.curve",
+        "ResearchLab.DividedSupply.share"
+      ]
+    },
+    "ResearchLab.DividedSupply.upper": {
+      "kind": "theorem",
+      "line": 64,
+      "path": "proofs/ResearchLab/Economics/DividedSupply.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.scaled",
+        "ResearchLab.DividedSupply.slope"
+      ]
+    },
     "ResearchLab.Economics.buffer_iff": {
       "kind": "theorem",
       "line": 9,
@@ -5108,6 +5231,95 @@
         "ResearchLab.MaterialBalance.batch"
       ]
     },
+    "ResearchLab.NationalSupply.best": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income"
+      ]
+    },
+    "ResearchLab.NationalSupply.choice": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.best",
+        "ResearchLab.NationalSupply.earlier",
+        "ResearchLab.NationalSupply.income",
+        "ResearchLab.NationalSupply.later"
+      ]
+    },
+    "ResearchLab.NationalSupply.difference": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income"
+      ]
+    },
+    "ResearchLab.NationalSupply.earlier": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.difference",
+        "ResearchLab.NationalSupply.income"
+      ]
+    },
+    "ResearchLab.NationalSupply.equilibrium": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.best"
+      ]
+    },
+    "ResearchLab.NationalSupply.home": {
+      "kind": "theorem",
+      "line": 82,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.best",
+        "ResearchLab.NationalSupply.choice",
+        "ResearchLab.NationalSupply.equilibrium"
+      ]
+    },
+    "ResearchLab.NationalSupply.income": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": []
+    },
+    "ResearchLab.NationalSupply.later": {
+      "kind": "theorem",
+      "line": 41,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.difference",
+        "ResearchLab.NationalSupply.income"
+      ]
+    },
+    "ResearchLab.NationalSupply.reciprocal": {
+      "kind": "theorem",
+      "line": 96,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.best",
+        "ResearchLab.NationalSupply.choice",
+        "ResearchLab.NationalSupply.equilibrium"
+      ]
+    },
+    "ResearchLab.NationalSupply.units": {
+      "kind": "theorem",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/NationalSupply.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income",
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
     "ResearchLab.Offset.Window": {
       "kind": "structure",
       "line": 12,
@@ -6358,6 +6570,102 @@
         "ResearchLab.QueueDecision.risk"
       ]
     },
+    "ResearchLab.QuotaContest.any_order": {
+      "kind": "theorem",
+      "line": 110,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.ordered",
+        "ResearchLab.QuotaContest.quota",
+        "ResearchLab.QuotaContest.swap"
+      ]
+    },
+    "ResearchLab.QuotaContest.best": {
+      "kind": "theorem",
+      "line": 33,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.effort",
+        "ResearchLab.QuotaContest.gap",
+        "ResearchLab.QuotaContest.payoff",
+        "ResearchLab.QuotaContest.share"
+      ]
+    },
+    "ResearchLab.QuotaContest.cost": {
+      "kind": "theorem",
+      "line": 47,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.effort"
+      ]
+    },
+    "ResearchLab.QuotaContest.effort": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": []
+    },
+    "ResearchLab.QuotaContest.gap": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.effort",
+        "ResearchLab.QuotaContest.payoff",
+        "ResearchLab.QuotaContest.share"
+      ]
+    },
+    "ResearchLab.QuotaContest.lottery": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.share"
+      ]
+    },
+    "ResearchLab.QuotaContest.one": {
+      "kind": "theorem",
+      "line": 119,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.any_order",
+        "ResearchLab.QuotaContest.quota"
+      ]
+    },
+    "ResearchLab.QuotaContest.ordered": {
+      "kind": "theorem",
+      "line": 78,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.quota"
+      ]
+    },
+    "ResearchLab.QuotaContest.payoff": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": []
+    },
+    "ResearchLab.QuotaContest.quota": {
+      "kind": "def",
+      "line": 70,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": []
+    },
+    "ResearchLab.QuotaContest.share": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": []
+    },
+    "ResearchLab.QuotaContest.swap": {
+      "kind": "theorem",
+      "line": 73,
+      "path": "proofs/ResearchLab/Economics/QuotaContest.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.quota"
+      ]
+    },
     "ResearchLab.RateAudit.CanErase": {
       "kind": "def",
       "line": 8,
@@ -6490,6 +6798,134 @@
       "uses": [
         "ResearchLab.Rationing.Plan",
         "ResearchLab.Rationing.cost"
+      ]
+    },
+    "ResearchLab.RealTerms.bill": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": []
+    },
+    "ResearchLab.RealTerms.budget": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bill",
+        "ResearchLab.RealTerms.receipts",
+        "ResearchLab.RealTerms.stake"
+      ]
+    },
+    "ResearchLab.RealTerms.bundle": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": []
+    },
+    "ResearchLab.RealTerms.change": {
+      "kind": "theorem",
+      "line": 73,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "ResearchLab.RealTerms.clearing": {
+      "kind": "theorem",
+      "line": 61,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome",
+        "ResearchLab.RealTerms.stake"
+      ]
+    },
+    "ResearchLab.RealTerms.demand": {
+      "kind": "theorem",
+      "line": 37,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome",
+        "ResearchLab.RealTerms.stake"
+      ]
+    },
+    "ResearchLab.RealTerms.expanding": {
+      "kind": "theorem",
+      "line": 109,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "ResearchLab.RealTerms.gains": {
+      "kind": "theorem",
+      "line": 80,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.change",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "ResearchLab.RealTerms.loss": {
+      "kind": "theorem",
+      "line": 89,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "ResearchLab.RealTerms.optimal": {
+      "kind": "theorem",
+      "line": 52,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bill",
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome",
+        "ResearchLab.RealTerms.receipts",
+        "ResearchLab.RealTerms.support"
+      ]
+    },
+    "ResearchLab.RealTerms.peak": {
+      "kind": "theorem",
+      "line": 97,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.loss",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "ResearchLab.RealTerms.realIncome": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bundle"
+      ]
+    },
+    "ResearchLab.RealTerms.receipts": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": []
+    },
+    "ResearchLab.RealTerms.stake": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": []
+    },
+    "ResearchLab.RealTerms.support": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/RealTerms.lean",
+      "uses": [
+        "ResearchLab.RealTerms.bill",
+        "ResearchLab.RealTerms.bundle"
       ]
     },
     "ResearchLab.Reclassification.fits": {
@@ -7915,6 +8351,159 @@
       "uses": [
         "ResearchLab.ScoreBlend.blend",
         "ResearchLab.ScoreBlend.slope"
+      ]
+    },
+    "ResearchLab.ServiceMenus.Best": {
+      "kind": "def",
+      "line": 98,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.fits",
+        "ResearchLab.ServiceMenus.served"
+      ]
+    },
+    "ResearchLab.ServiceMenus.Menus": {
+      "kind": "abbrev",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": []
+    },
+    "ResearchLab.ServiceMenus.add_vendor": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.inside"
+      ]
+    },
+    "ResearchLab.ServiceMenus.agreed": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus"
+      ]
+    },
+    "ResearchLab.ServiceMenus.book": {
+      "kind": "theorem",
+      "line": 25,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.agreed",
+        "ResearchLab.ServiceMenus.fits"
+      ]
+    },
+    "ResearchLab.ServiceMenus.bound": {
+      "kind": "def",
+      "line": 90,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.outside"
+      ]
+    },
+    "ResearchLab.ServiceMenus.certificate": {
+      "kind": "def",
+      "line": 102,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.bound",
+        "ResearchLab.ServiceMenus.fits",
+        "ResearchLab.ServiceMenus.served"
+      ]
+    },
+    "ResearchLab.ServiceMenus.certified": {
+      "kind": "theorem",
+      "line": 105,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.bound",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.fits",
+        "ResearchLab.ServiceMenus.served",
+        "ResearchLab.ServiceMenus.upper"
+      ]
+    },
+    "ResearchLab.ServiceMenus.charge": {
+      "kind": "theorem",
+      "line": 74,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.add_vendor",
+        "ResearchLab.ServiceMenus.book",
+        "ResearchLab.ServiceMenus.fits",
+        "ResearchLab.ServiceMenus.inside"
+      ]
+    },
+    "ResearchLab.ServiceMenus.escapes": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": []
+    },
+    "ResearchLab.ServiceMenus.fits": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.agreed"
+      ]
+    },
+    "ResearchLab.ServiceMenus.inside": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": []
+    },
+    "ResearchLab.ServiceMenus.outside": {
+      "kind": "def",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.escapes"
+      ]
+    },
+    "ResearchLab.ServiceMenus.served": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": []
+    },
+    "ResearchLab.ServiceMenus.split": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.agreed",
+        "ResearchLab.ServiceMenus.escapes",
+        "ResearchLab.ServiceMenus.inside",
+        "ResearchLab.ServiceMenus.outside",
+        "ResearchLab.ServiceMenus.served"
+      ]
+    },
+    "ResearchLab.ServiceMenus.upper": {
+      "kind": "theorem",
+      "line": 93,
+      "path": "proofs/ResearchLab/Economics/ServiceMenus.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.agreed",
+        "ResearchLab.ServiceMenus.bound",
+        "ResearchLab.ServiceMenus.charge",
+        "ResearchLab.ServiceMenus.fits",
+        "ResearchLab.ServiceMenus.inside",
+        "ResearchLab.ServiceMenus.outside",
+        "ResearchLab.ServiceMenus.served",
+        "ResearchLab.ServiceMenus.split"
       ]
     },
     "ResearchLab.ServiceMix.bundles": {
@@ -14875,6 +15464,47 @@
       "path": "proofs/Studies/Publication.lean",
       "uses": []
     },
+    "Studies.QuotaOffers.comparison": {
+      "kind": "def",
+      "line": 6,
+      "path": "proofs/Studies/QuotaOffers.lean",
+      "uses": []
+    },
+    "Studies.QuotaOffers.disputed": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/QuotaOffers.lean",
+      "uses": []
+    },
+    "Studies.QuotaOffers.equal": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/QuotaOffers.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.any_order",
+        "ResearchLab.QuotaContest.quota"
+      ]
+    },
+    "Studies.QuotaOffers.odds": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/Studies/QuotaOffers.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.any_order",
+        "ResearchLab.QuotaContest.quota"
+      ]
+    },
+    "Studies.QuotaOffers.payment": {
+      "kind": "theorem",
+      "line": 48,
+      "path": "proofs/Studies/QuotaOffers.lean",
+      "uses": [
+        "ResearchLab.QuotaContest.best",
+        "ResearchLab.QuotaContest.effort",
+        "ResearchLab.QuotaContest.payoff",
+        "ResearchLab.QuotaContest.share"
+      ]
+    },
     "Studies.Reallocation.Counts": {
       "kind": "structure",
       "line": 129,
@@ -15710,6 +16340,218 @@
         "ResearchLab.WarningTest.Counts"
       ]
     },
+    "Studies.RevenuePact.binding": {
+      "kind": "theorem",
+      "line": 50,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income",
+        "ResearchLab.NationalSupply.units",
+        "ResearchLab.RealTerms.loss",
+        "ResearchLab.RealTerms.realIncome",
+        "Studies.RevenuePact.interior",
+        "Studies.RevenuePact.interval",
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.patience",
+        "Studies.RevenuePact.rate",
+        "Studies.RevenuePact.right",
+        "Studies.RevenuePact.temptation",
+        "Studies.RevenuePact.trial"
+      ]
+    },
+    "Studies.RevenuePact.checked": {
+      "kind": "def",
+      "line": 152,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income",
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.pact",
+        "Studies.RevenuePact.right",
+        "Studies.RevenuePact.temptation"
+      ]
+    },
+    "Studies.RevenuePact.conditional": {
+      "kind": "theorem",
+      "line": 156,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.best",
+        "ResearchLab.NationalSupply.choice",
+        "ResearchLab.NationalSupply.equilibrium",
+        "ResearchLab.NationalSupply.income",
+        "Studies.RevenuePact.checked",
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.pact",
+        "Studies.RevenuePact.right",
+        "Studies.RevenuePact.temptation",
+        "Studies.RevenuePact.values"
+      ]
+    },
+    "Studies.RevenuePact.enough": {
+      "kind": "theorem",
+      "line": 74,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.best",
+        "ResearchLab.NationalSupply.choice",
+        "ResearchLab.NationalSupply.income",
+        "ResearchLab.NationalSupply.units",
+        "ResearchLab.RealTerms.peak",
+        "ResearchLab.RealTerms.realIncome",
+        "Studies.RevenuePact.binding",
+        "Studies.RevenuePact.interior",
+        "Studies.RevenuePact.interval",
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.pact",
+        "Studies.RevenuePact.patience",
+        "Studies.RevenuePact.rate",
+        "Studies.RevenuePact.right",
+        "Studies.RevenuePact.temptation",
+        "Studies.RevenuePact.trial"
+      ]
+    },
+    "Studies.RevenuePact.interior": {
+      "kind": "theorem",
+      "line": 45,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "Studies.RevenuePact.interval",
+        "Studies.RevenuePact.patience",
+        "Studies.RevenuePact.rate",
+        "Studies.RevenuePact.temptation",
+        "Studies.RevenuePact.trial"
+      ]
+    },
+    "Studies.RevenuePact.interval": {
+      "kind": "theorem",
+      "line": 34,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.patience",
+        "Studies.RevenuePact.rate"
+      ]
+    },
+    "Studies.RevenuePact.left": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": []
+    },
+    "Studies.RevenuePact.minimum": {
+      "kind": "theorem",
+      "line": 140,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "Studies.RevenuePact.enough",
+        "Studies.RevenuePact.interval",
+        "Studies.RevenuePact.necessary",
+        "Studies.RevenuePact.pact",
+        "Studies.RevenuePact.patience",
+        "Studies.RevenuePact.rate"
+      ]
+    },
+    "Studies.RevenuePact.necessary": {
+      "kind": "theorem",
+      "line": 112,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income",
+        "Studies.RevenuePact.binding",
+        "Studies.RevenuePact.interior",
+        "Studies.RevenuePact.interval",
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.pact",
+        "Studies.RevenuePact.patience",
+        "Studies.RevenuePact.rate",
+        "Studies.RevenuePact.right",
+        "Studies.RevenuePact.slope",
+        "Studies.RevenuePact.temptation",
+        "Studies.RevenuePact.trial"
+      ]
+    },
+    "Studies.RevenuePact.pact": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income",
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.right",
+        "Studies.RevenuePact.temptation"
+      ]
+    },
+    "Studies.RevenuePact.patience": {
+      "kind": "def",
+      "line": 31,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "Studies.RevenuePact.rate"
+      ]
+    },
+    "Studies.RevenuePact.rate": {
+      "kind": "def",
+      "line": 30,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "Studies.RevenuePact.left"
+      ]
+    },
+    "Studies.RevenuePact.right": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "Studies.RevenuePact.left"
+      ]
+    },
+    "Studies.RevenuePact.saving": {
+      "kind": "theorem",
+      "line": 182,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "Studies.RevenuePact.interval",
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.patience",
+        "Studies.RevenuePact.rate"
+      ]
+    },
+    "Studies.RevenuePact.slope": {
+      "kind": "theorem",
+      "line": 104,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income"
+      ]
+    },
+    "Studies.RevenuePact.temptation": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": []
+    },
+    "Studies.RevenuePact.trial": {
+      "kind": "def",
+      "line": 32,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "Studies.RevenuePact.rate",
+        "Studies.RevenuePact.temptation"
+      ]
+    },
+    "Studies.RevenuePact.values": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/Studies/RevenuePact.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.equilibrium",
+        "ResearchLab.NationalSupply.home",
+        "ResearchLab.NationalSupply.income",
+        "Studies.RevenuePact.left",
+        "Studies.RevenuePact.right"
+      ]
+    },
     "Studies.RobotDeadline.Curve": {
       "kind": "structure",
       "line": 9,
@@ -15944,6 +16786,64 @@
         "ResearchLab.Economics.stock_ceiling"
       ]
     },
+    "Studies.RouteLoads.adjacent": {
+      "kind": "theorem",
+      "line": 51,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": []
+    },
+    "Studies.RouteLoads.ceilings": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": []
+    },
+    "Studies.RouteLoads.comparison": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": []
+    },
+    "Studies.RouteLoads.cut": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": []
+    },
+    "Studies.RouteLoads.directed": {
+      "kind": "theorem",
+      "line": 68,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": [
+        "Studies.RouteLoads.flexible"
+      ]
+    },
+    "Studies.RouteLoads.faster": {
+      "kind": "theorem",
+      "line": 47,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": []
+    },
+    "Studies.RouteLoads.first": {
+      "kind": "theorem",
+      "line": 34,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": []
+    },
+    "Studies.RouteLoads.flexible": {
+      "kind": "theorem",
+      "line": 60,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": []
+    },
+    "Studies.RouteLoads.minimum": {
+      "kind": "theorem",
+      "line": 39,
+      "path": "proofs/Studies/RouteLoads.lean",
+      "uses": [
+        "Studies.RouteLoads.cut"
+      ]
+    },
     "Studies.ScarceInputs.best": {
       "kind": "def",
       "line": 32,
@@ -16021,6 +16921,99 @@
       "path": "proofs/Studies/ScarceInputs.lean",
       "uses": []
     },
+    "Studies.ScopeSignals.adopt": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": []
+    },
+    "Studies.ScopeSignals.belief": {
+      "kind": "def",
+      "line": 25,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": []
+    },
+    "Studies.ScopeSignals.bounds": {
+      "kind": "theorem",
+      "line": 27,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": [
+        "Studies.ScopeSignals.adopt",
+        "Studies.ScopeSignals.belief",
+        "Studies.ScopeSignals.sales"
+      ]
+    },
+    "Studies.ScopeSignals.comparison": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": []
+    },
+    "Studies.ScopeSignals.interaction": {
+      "kind": "theorem",
+      "line": 68,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": []
+    },
+    "Studies.ScopeSignals.labor": {
+      "kind": "def",
+      "line": 23,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": [
+        "Studies.ScopeSignals.adopt"
+      ]
+    },
+    "Studies.ScopeSignals.probability": {
+      "kind": "theorem",
+      "line": 51,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": [
+        "Studies.ScopeSignals.adopt",
+        "Studies.ScopeSignals.belief",
+        "Studies.ScopeSignals.labor",
+        "Studies.ScopeSignals.sales"
+      ]
+    },
+    "Studies.ScopeSignals.recover": {
+      "kind": "theorem",
+      "line": 59,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": [
+        "Studies.ScopeSignals.adopt",
+        "Studies.ScopeSignals.belief",
+        "Studies.ScopeSignals.labor",
+        "Studies.ScopeSignals.sales"
+      ]
+    },
+    "Studies.ScopeSignals.rounded": {
+      "kind": "theorem",
+      "line": 85,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": []
+    },
+    "Studies.ScopeSignals.sales": {
+      "kind": "def",
+      "line": 24,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": []
+    },
+    "Studies.ScopeSignals.sensitivity": {
+      "kind": "theorem",
+      "line": 74,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": []
+    },
+    "Studies.ScopeSignals.sharp": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/Studies/ScopeSignals.lean",
+      "uses": [
+        "Studies.ScopeSignals.adopt",
+        "Studies.ScopeSignals.belief",
+        "Studies.ScopeSignals.bounds",
+        "Studies.ScopeSignals.sales"
+      ]
+    },
     "Studies.SecondRead.displaced_review": {
       "kind": "theorem",
       "line": 7,
@@ -16028,6 +17021,369 @@
       "uses": [
         "ResearchLab.Information.slot_threshold",
         "ResearchLab.fee_threshold"
+      ]
+    },
+    "Studies.ServiceList.areas": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.basePlan": {
+      "kind": "def",
+      "line": 162,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.cFirstCut": {
+      "kind": "def",
+      "line": 57,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.cFirstPlan": {
+      "kind": "def",
+      "line": 52,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.cFirst_best": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.certified",
+        "Studies.ServiceList.cFirstCut",
+        "Studies.ServiceList.cFirstPlan",
+        "Studies.ServiceList.together"
+      ]
+    },
+    "Studies.ServiceList.comparison": {
+      "kind": "def",
+      "line": 130,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "Studies.ServiceList.cFirstCut",
+        "Studies.ServiceList.cFirstPlan",
+        "Studies.ServiceList.describe",
+        "Studies.ServiceList.excluding",
+        "Studies.ServiceList.fullCut",
+        "Studies.ServiceList.fullPlan",
+        "Studies.ServiceList.menusC",
+        "Studies.ServiceList.menusU",
+        "Studies.ServiceList.onlyCCut",
+        "Studies.ServiceList.onlyCPlan",
+        "Studies.ServiceList.onlyUCut",
+        "Studies.ServiceList.onlyUPlan",
+        "Studies.ServiceList.tightCut",
+        "Studies.ServiceList.tightPlan",
+        "Studies.ServiceList.together",
+        "Studies.ServiceList.uFirstCut",
+        "Studies.ServiceList.uFirstPlan",
+        "Studies.ServiceList.withoutCSCut",
+        "Studies.ServiceList.withoutCSPlan",
+        "Studies.ServiceList.withoutUSCut",
+        "Studies.ServiceList.withoutUSPlan"
+      ]
+    },
+    "Studies.ServiceList.describe": {
+      "kind": "def",
+      "line": 49,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "ResearchLab.ServiceMenus.served"
+      ]
+    },
+    "Studies.ServiceList.excluding": {
+      "kind": "def",
+      "line": 44,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "Studies.ServiceList.areas",
+        "Studies.ServiceList.together"
+      ]
+    },
+    "Studies.ServiceList.fullCut": {
+      "kind": "def",
+      "line": 98,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.fullPlan": {
+      "kind": "def",
+      "line": 93,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.full_best": {
+      "kind": "theorem",
+      "line": 99,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.certified",
+        "Studies.ServiceList.fullCut",
+        "Studies.ServiceList.fullPlan",
+        "Studies.ServiceList.together"
+      ]
+    },
+    "Studies.ServiceList.independent": {
+      "kind": "def",
+      "line": 160,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "Studies.ServiceList.together"
+      ]
+    },
+    "Studies.ServiceList.menusC": {
+      "kind": "def",
+      "line": 19,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus"
+      ]
+    },
+    "Studies.ServiceList.menusU": {
+      "kind": "def",
+      "line": 35,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus"
+      ]
+    },
+    "Studies.ServiceList.onlyCCut": {
+      "kind": "def",
+      "line": 74,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.onlyCPlan": {
+      "kind": "def",
+      "line": 70,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.onlyC_best": {
+      "kind": "theorem",
+      "line": 75,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.certified",
+        "Studies.ServiceList.menusC",
+        "Studies.ServiceList.onlyCCut",
+        "Studies.ServiceList.onlyCPlan"
+      ]
+    },
+    "Studies.ServiceList.onlyUCut": {
+      "kind": "def",
+      "line": 80,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.onlyUPlan": {
+      "kind": "def",
+      "line": 78,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.onlyU_best": {
+      "kind": "theorem",
+      "line": 81,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.certified",
+        "Studies.ServiceList.menusU",
+        "Studies.ServiceList.onlyUCut",
+        "Studies.ServiceList.onlyUPlan"
+      ]
+    },
+    "Studies.ServiceList.remaining": {
+      "kind": "theorem",
+      "line": 176,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.requires_seventeen": {
+      "kind": "theorem",
+      "line": 150,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.bound",
+        "ResearchLab.ServiceMenus.fits",
+        "ResearchLab.ServiceMenus.outside",
+        "ResearchLab.ServiceMenus.served",
+        "ResearchLab.ServiceMenus.upper",
+        "Studies.ServiceList.tightCut",
+        "Studies.ServiceList.together"
+      ]
+    },
+    "Studies.ServiceList.rivalry": {
+      "kind": "theorem",
+      "line": 142,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.fits",
+        "ResearchLab.ServiceMenus.served",
+        "Studies.ServiceList.cFirstPlan",
+        "Studies.ServiceList.onlyCPlan",
+        "Studies.ServiceList.onlyUPlan",
+        "Studies.ServiceList.together",
+        "Studies.ServiceList.uFirstPlan"
+      ]
+    },
+    "Studies.ServiceList.schedules": {
+      "kind": "def",
+      "line": 120,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "Studies.ServiceList.cFirstCut",
+        "Studies.ServiceList.cFirstPlan",
+        "Studies.ServiceList.fullCut",
+        "Studies.ServiceList.fullPlan",
+        "Studies.ServiceList.onlyCCut",
+        "Studies.ServiceList.onlyCPlan",
+        "Studies.ServiceList.onlyUCut",
+        "Studies.ServiceList.onlyUPlan",
+        "Studies.ServiceList.tightCut",
+        "Studies.ServiceList.tightPlan",
+        "Studies.ServiceList.uFirstCut",
+        "Studies.ServiceList.uFirstPlan",
+        "Studies.ServiceList.withoutCSCut",
+        "Studies.ServiceList.withoutCSPlan",
+        "Studies.ServiceList.withoutUSCut",
+        "Studies.ServiceList.withoutUSPlan"
+      ]
+    },
+    "Studies.ServiceList.separate": {
+      "kind": "theorem",
+      "line": 167,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.fits",
+        "ResearchLab.ServiceMenus.served",
+        "Studies.ServiceList.basePlan",
+        "Studies.ServiceList.independent",
+        "Studies.ServiceList.menusC",
+        "Studies.ServiceList.menusU"
+      ]
+    },
+    "Studies.ServiceList.tightCut": {
+      "kind": "def",
+      "line": 89,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.tightPlan": {
+      "kind": "def",
+      "line": 84,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.tight_best": {
+      "kind": "theorem",
+      "line": 90,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.certified",
+        "Studies.ServiceList.tightCut",
+        "Studies.ServiceList.tightPlan",
+        "Studies.ServiceList.together"
+      ]
+    },
+    "Studies.ServiceList.together": {
+      "kind": "def",
+      "line": 42,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Menus",
+        "Studies.ServiceList.menusC",
+        "Studies.ServiceList.menusU"
+      ]
+    },
+    "Studies.ServiceList.uFirstCut": {
+      "kind": "def",
+      "line": 66,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.uFirstPlan": {
+      "kind": "def",
+      "line": 61,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.uFirst_best": {
+      "kind": "theorem",
+      "line": 67,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.certified",
+        "Studies.ServiceList.together",
+        "Studies.ServiceList.uFirstCut",
+        "Studies.ServiceList.uFirstPlan"
+      ]
+    },
+    "Studies.ServiceList.withoutCSCut": {
+      "kind": "def",
+      "line": 107,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.withoutCSPlan": {
+      "kind": "def",
+      "line": 102,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.withoutCS_best": {
+      "kind": "theorem",
+      "line": 108,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.certified",
+        "Studies.ServiceList.excluding",
+        "Studies.ServiceList.withoutCSCut",
+        "Studies.ServiceList.withoutCSPlan"
+      ]
+    },
+    "Studies.ServiceList.withoutUSCut": {
+      "kind": "def",
+      "line": 116,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.withoutUSPlan": {
+      "kind": "def",
+      "line": 111,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": []
+    },
+    "Studies.ServiceList.withoutUS_best": {
+      "kind": "theorem",
+      "line": 117,
+      "path": "proofs/Studies/ServiceList.lean",
+      "uses": [
+        "ResearchLab.ServiceMenus.Best",
+        "ResearchLab.ServiceMenus.certificate",
+        "ResearchLab.ServiceMenus.certified",
+        "Studies.ServiceList.excluding",
+        "Studies.ServiceList.withoutUSCut",
+        "Studies.ServiceList.withoutUSPlan"
       ]
     },
     "Studies.ShareAudit.attainable": {
@@ -17030,6 +18386,70 @@
         "ResearchLab.Exposure.route_bounds"
       ]
     },
+    "Studies.TradeScale.comparison": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/TradeScale.lean",
+      "uses": []
+    },
+    "Studies.TradeScale.compute": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/Studies/TradeScale.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.curve",
+        "ResearchLab.DividedSupply.level",
+        "ResearchLab.DividedSupply.share",
+        "ResearchLab.DividedSupply.take",
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "Studies.TradeScale.first": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/TradeScale.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.income",
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "Studies.TradeScale.machine": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/Studies/TradeScale.lean",
+      "uses": [
+        "ResearchLab.DividedSupply.curve",
+        "ResearchLab.DividedSupply.level",
+        "ResearchLab.DividedSupply.share",
+        "ResearchLab.DividedSupply.take",
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "Studies.TradeScale.split": {
+      "kind": "theorem",
+      "line": 34,
+      "path": "proofs/Studies/TradeScale.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.equilibrium",
+        "ResearchLab.NationalSupply.reciprocal",
+        "ResearchLab.RealTerms.bundle",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
+    "Studies.TradeScale.twoMargins": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/Studies/TradeScale.lean",
+      "uses": [
+        "ResearchLab.NationalSupply.equilibrium",
+        "ResearchLab.NationalSupply.reciprocal",
+        "ResearchLab.RealTerms.gains",
+        "ResearchLab.RealTerms.realIncome"
+      ]
+    },
     "Studies.TradeSpread.Checked": {
       "kind": "def",
       "line": 17,
@@ -17934,6 +19354,7 @@
     "proofs/ResearchLab/Economics/DeliveryWindow.lean": "ebd0c8aaca36554a73a0c850f4f2d90eb1fb9bdb754df55946ccd6b901f4b4b5",
     "proofs/ResearchLab/Economics/DependencyPath.lean": "81b60cc822cffa446ac687e04362f63fcf213364afc9a5451c91147128461eee",
     "proofs/ResearchLab/Economics/Distribution.lean": "8535a7e632cc4cbd1d9bb0e73557adb38e7a935306932320010cf823864ea63e",
+    "proofs/ResearchLab/Economics/DividedSupply.lean": "63bd8c5d2fa97a6243c39b03e8e033b34afbe9730c4073995fb8237e05819913",
     "proofs/ResearchLab/Economics/ExclusiveOffer.lean": "ab5f69c1ed38b9e3890597db1ba66c5c90bf476473eecbafcb429d02d5baaadb",
     "proofs/ResearchLab/Economics/Expansion.lean": "a653cbcdfb74c9aa94d658e467325208917383c7db47a149aec8b2a4664f5bfe",
     "proofs/ResearchLab/Economics/Exposure.lean": "e865a65cec93d5ee682626b8438a7293d000c03698534a3506023600fd3976e5",
@@ -17955,6 +19376,7 @@
     "proofs/ResearchLab/Economics/MatchCover.lean": "c37be3a1d42234349d63a3b298ec866185e41692f7b81b99eb7894129a1071b0",
     "proofs/ResearchLab/Economics/MaterialBalance.lean": "de0ef84555953509e1ab7300a822fdba986ec7d339ddba025c15117576b62d45",
     "proofs/ResearchLab/Economics/Mixtures.lean": "b55182be8e2a24de83202592ca0fe85e560607afc6fe6d35b0d4ab1a489384e7",
+    "proofs/ResearchLab/Economics/NationalSupply.lean": "1faa66953188612fbad4803a22fa6a36432affa785bb616914bd5d84615f70a8",
     "proofs/ResearchLab/Economics/Offset.lean": "4c7c08ab40c6aa538a03b8c8cb0ed5e41169f3a904f6e2f8bfaa3f277a0f4df2",
     "proofs/ResearchLab/Economics/OrderFloor.lean": "b6a65500403eec828d69d1608ca05c6698ab2158cae06fbc7a38202e20e3ebf0",
     "proofs/ResearchLab/Economics/OrderStatus.lean": "28948113323fefb92e3c06032059c85aa130b1116fcd523891cf9127b22ac22e",
@@ -17970,8 +19392,10 @@
     "proofs/ResearchLab/Economics/QualifiedFlow.lean": "5a678f86a9047d4d39c2200ea4dd778472e1bfd9498ed5cd3cb9e86788aa0019",
     "proofs/ResearchLab/Economics/QueueBounds.lean": "ef6177a35d5c0bc8806545b315b0351ea179557a16cd590e751ad7d456f6d607",
     "proofs/ResearchLab/Economics/QueueDecision.lean": "7b25b9d885f4e2358cdc0cb0ed478565865e06679346a930240f5821288b4224",
+    "proofs/ResearchLab/Economics/QuotaContest.lean": "00832edd825c3676c52a59dada4ef8eb567f9b3234ba354af4bbc5de8dd5005c",
     "proofs/ResearchLab/Economics/RateComparison.lean": "e4e1fef925db7f6be296ad6417875dd9b3dd47e58fb310b15446328c290ca351",
     "proofs/ResearchLab/Economics/Rationing.lean": "6b5c5703190c935ae94995382eec4600c3e1989ae9bb76b532174e584e9be223",
+    "proofs/ResearchLab/Economics/RealTerms.lean": "965377f89d899034c5ae6b459dd770c15d157e4254fae06c7ef7183c95bf5337",
     "proofs/ResearchLab/Economics/Reclassification.lean": "e397431a92abaa954d01a7b7e405e352b8a5edc4cc09460a350cab2bf7bb8e3f",
     "proofs/ResearchLab/Economics/Reconciliation.lean": "12678685675f0cfb14fbb1571b03996a489f5a07a55f1e42d9e505dd79554847",
     "proofs/ResearchLab/Economics/Recurring.lean": "67eb0d2280125dc99c5b3aa4794466e0c596dffe8dac308874f09a8f1099f6c8",
@@ -17987,6 +19411,7 @@
     "proofs/ResearchLab/Economics/Saving.lean": "c6ff98d7ac6bb8f381c8ddb38c8e638131db4f414785ae33c1ae59dfe9f4426c",
     "proofs/ResearchLab/Economics/Scarcity.lean": "c8b1b99e3206fe79a5782a076ec7f9beb5efd6a8a2720f819de55640b0deb87b",
     "proofs/ResearchLab/Economics/ScoreBlend.lean": "8554be7048dd1c01f7ffd055468eb45541fa18ad51b6c25fd8398f710ece6a2e",
+    "proofs/ResearchLab/Economics/ServiceMenus.lean": "fba6905eb61ac917c04338f541199df1a8eb3f70df8e89631b1f99bec63d47ab",
     "proofs/ResearchLab/Economics/ServiceMix.lean": "5c8b9a262e5acab70276d3bd9723304912be3ab3820ef3f6f118067462d6fa24",
     "proofs/ResearchLab/Economics/Serving.lean": "474c3b3d259825ebd20219d7f4b9a5484eb3e45f387e7faed4489be4c7e8f241",
     "proofs/ResearchLab/Economics/SharedReserve.lean": "dcc3fcbd7ec7fb295fe8db8d6c02de995622c4d616abd0da33fbf44c8369c94a",
@@ -18066,6 +19491,7 @@
     "proofs/Studies/Production.lean": "a289285ddb15096d642914f159c4429cbf6c03d7201dbd0132a63e76f973cb9c",
     "proofs/Studies/Project2025.lean": "2627c80eab4e7c3be93105a73f8ad5878150a3511890eaef9d1ee32e1f35d258",
     "proofs/Studies/Publication.lean": "ae0b6f42955c5068bfc9c1962c11d6ee52a6c9e2477a376c1a7a6aee5f4a2fbf",
+    "proofs/Studies/QuotaOffers.lean": "27b45edc6de32d8d74f6d7f329b1da1c31a703bcc03b9fc3faa6fa595d00775f",
     "proofs/Studies/Reallocation.lean": "74ba00ff95cae746a95f2de1021e1ff1aceea3655546c0e943842cbeba7abf9c",
     "proofs/Studies/Recall.lean": "f84872c0a42d7bed4ec9a46f79cbca1bbf379430e45eb2187c6a53f40a48c41c",
     "proofs/Studies/Redirect.lean": "cdd00cdcf53a22c90c588199338ae5de4f3787c5931c9265cce1ebc74ae00a26",
@@ -18074,12 +19500,16 @@
     "proofs/Studies/Repricing.lean": "808a96d5411d839ace8ae157a8f7213fe94e9e1e73f4ecf663c9bb00be1318db",
     "proofs/Studies/ResidentSessions.lean": "d53fc9ea89b263b4177fde7522a1a51a933deabd85a8ce3ccf99b46d85644692",
     "proofs/Studies/ResourceWarnings.lean": "6c3a853b29eb2479b9e842b2f3deda96dfaf02be296077b3521790250ba6386f",
+    "proofs/Studies/RevenuePact.lean": "23ad6c8ab90b97975ae3be481ad955836c89e51cb76df4d1efe9be9c20b401c5",
     "proofs/Studies/RobotDeadline.lean": "c781d8a54c52283641185633355bb6c22b8a78f2ed117797cc08bbc358245e1c",
     "proofs/Studies/RobotParts.lean": "5a304f1fbaf8802fe80922682a07651b0c418eaf8b9fd9cbd7d2ddaa7385a219",
     "proofs/Studies/RobotTrade.lean": "5a023536d96db82e0859aa12f3abdd3718ea3fed299eb2f662f49ece55e81e61",
     "proofs/Studies/Robotics.lean": "5a9d447eb31a33a5e5ad4fb55eb262e25a0a80f64529e23aa3d7ee277234585f",
+    "proofs/Studies/RouteLoads.lean": "0dcaeb9bae3f04976d6be2f8411bfaa6ed28e5353b0a0fb2c2efeee9602b7b10",
     "proofs/Studies/ScarceInputs.lean": "affde1a076a73f83727133572350913119a946cbab048cb6767810854744d3b8",
+    "proofs/Studies/ScopeSignals.lean": "d35b9a66ca85f1e4486a9982a74abc576db816e2f87d3e270a04666d84a31cbb",
     "proofs/Studies/SecondRead.lean": "dab1434cfae4bb7d4e6ce58c84f043a6eef9c3c62d80ecd7981e823932505966",
+    "proofs/Studies/ServiceList.lean": "02b2f0af48d8f9618277aa7717dee7817f9adad3c51479b8a9dbdccf1180b9ca",
     "proofs/Studies/ShareAudit.lean": "fd5ce377e635f1b9930a0c1ddd31b49a8c24c517ee6dcab4e7c47d4bccd4b7f2",
     "proofs/Studies/Shipments.lean": "97dd91a5898a5b00751069d413cd54c676490b4bc3cfde25a2e5e9ff831a010a",
     "proofs/Studies/Software.lean": "ee702e487ed78fbc9fd0e7e04732558960ccef8ac9797da7455d569746e3d46f",
@@ -18093,6 +19523,7 @@
     "proofs/Studies/ThreatRanking.lean": "980f6ebea2227e6d661943de89160b9ff8a7a8c0b646bdd0d0db94b5d6573645",
     "proofs/Studies/Trade.lean": "41c03628b9f3d01a610f579c3f99682054de93a106bb7e7bce0c24494708727a",
     "proofs/Studies/TradeExposure.lean": "b3e158ed57da6b64661ad2073334b452ef5dbb888dcece89c6087da69d06f824",
+    "proofs/Studies/TradeScale.lean": "ceda6855e71062ff62a90688fc0e6bcc92de7c3540b892d78b3136517d2af5e2",
     "proofs/Studies/TradeSpread.lean": "0cf1f5c67885da2d039aaec894caa310950806b1b5106331e69f17ceea28409e",
     "proofs/Studies/Validation.lean": "2c35cc43bee651b68fa47728be00944b03014eb1e7e2b7dea7d6027394489570",
     "proofs/Studies/Vehicles.lean": "d62910d8d4c13e52c03bfc94cc0e75353c59019984c0b2a615d8c8b637000f27",
