@@ -83,6 +83,12 @@
       "title": "Moving a single kit from round one to two halves output at the six-round deadline under the stated constraints.",
       "status": "conditional",
       "test": "Compare with a missed later delivery, external crews or faster reproduction."
+    },
+    {
+      "id": "claim:factory-consolidation",
+      "title": "The sector plan pairs adoption goals with tighter entry, consolidation and the retirement of inefficient capacity.",
+      "status": "observed",
+      "test": "Check tasks 13 to 16. Use plant exits and utilization to distinguish direction from delivery."
     }
   ],
   "links": [
@@ -97,7 +103,8 @@
         "claim:factory-euv",
         "claim:factory-learning",
         "claim:factory-parts",
-        "claim:factory-dates"
+        "claim:factory-dates",
+        "claim:factory-consolidation"
       ],
       "locator": "research/leverage/factoryloop.md#replay",
       "reason": "Separate physical counts, corporate scope, unverified milestones and conditional bounds."
@@ -343,6 +350,24 @@
       ],
       "locator": "research/leverage/factoryloop.md#a-factory-that-makes-another-factory",
       "reason": "Robot component claims provide no magnet inventory or replacement rate."
+    },
+    {
+      "source": "research/leverage/factoryloop.md",
+      "relation": "uses",
+      "targets": [
+        "releases/factoryloop-v1.json"
+      ],
+      "locator": "research/leverage/factoryloop.md#replay",
+      "reason": "Recover the tested code, checks and corresponding input files."
+    },
+    {
+      "source": "claim:factory-consolidation",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop-files.json#/sector"
+      ],
+      "locator": "research/leverage/factoryloop.md#what-the-state-wants",
+      "reason": "Tasks 13 to 16 address entry, merger, exit and foreign market support."
     }
   ]
 }

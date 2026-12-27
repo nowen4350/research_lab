@@ -82,6 +82,7 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay factoryloop-v1 factoryloop` | [Vehicle stocks and replication dates](../research/leverage/factoryloop.md). Use `factoryloop-data` to verify [23 inputs](factoryloop-v1.json) or `cached-factoryloop proofs/.lake/packages` for the nine Lean results. |
 | `just replay race-v1 race` | [US–China comparison and matched forecasts](../research/leverage/race.md). Use `race-data` in place of `race` for the 15 source files. The [manifest](race-v1.json) also lists separate Git and archive checks for the nine companion papers. |
 | `just replay race-v1 cached-race proofs/.lake/packages` | Build the six [index results](../proofs/CheckAsiaIndex.lean) with cached packages. |
 | `just replay outside-v1 outside` | [Worker, institution and sponsor choices](../research/leverage/outside.md) across 23 disputes. Use `just replay outside-v1 cached-outside proofs/.lake/packages` for both Lean applications. |

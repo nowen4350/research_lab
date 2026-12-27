@@ -19,7 +19,7 @@ Use January–November in both years. The China Association of Automobile Manufa
 | Domestic passenger NEVs | 11.715 | 10.247 | −1.468 |
 | Domestic commercial NEVs | 0.750 | 1.040 | +0.290 |
 
-[2025 industry figures](https://finance.sina.com.cn/roll/2025-12-11/doc-inhamhsh7991259.shtml) · [2026 industry figures](https://www.itdcw.com/news/hangyeshuju/121015a442026.html) · [2026 ministry bulletin](https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html). The first two publications relay CAAM, as does the ministry. Exports plus domestic sales exceed each published total by 1,000 vehicles, consistent with rounding. Both years have the same discrepancy. Subtracting the changes gives 2.859 − 1.178 = 1.681 million. The increase in exports was **170% of net growth**. Some export orders might have been sold elsewhere if foreign buyers had withdrawn. This accounting does not estimate that substitution.
+[2025 industry figures](https://finance.sina.com.cn/roll/2025-12-11/doc-inhamhsh7991259.shtml) · [2026 industry figures](https://www.itdcw.com/news/hangyeshuju/121015a442026.html) · [2026 ministry bulletin](https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html). All three publications relay CAAM. Exports plus domestic sales exceed each published total by 1,000 vehicles, consistent with rounding. Both years have the same discrepancy. Subtracting the changes gives 2.859 − 1.178 = 1.681 million. The increase in exports was **170% of net growth**. Some export orders might have been sold elsewhere if foreign buyers had withdrawn. This accounting does not estimate that substitution.
 
 The domestic NEV share rose from 50.3% to 59.2% because [the domestic market](https://www.ithome.com/1/039/881.htm) fell 23% while NEV volume fell 9.4%. Domestic passenger NEVs fell 12.5% while commercial NEVs grew 38.6%. [A separate passenger series through 20 December](https://www.cnfin.com/kx/detail/20261223/4512881_1.html) has cumulative new-energy retail down 12% and manufacturer wholesale up 10%. Different dates and coverage preclude adding the observations.
 
@@ -28,6 +28,8 @@ The domestic NEV share rose from 50.3% to 59.2% because [the domestic market](ht
 ## What the state wants
 
 The [earlier plan](../mandate-comparison/#the-same-industry-in-both-countries) aimed at about 20% of new sales by 2025. The [sector plan, goals and tasks 2–4](https://sww.sh.gov.cn/zxzxrdxw/20260915/2fb90c02f75340acb12d942dd7925b5d.html), and [ministry explanation of 11 September 2026](https://www.miit.gov.cn/xwfb/xwfbh/bxwfbh/art/2026/art_05c4683ad9ee4c3c880485f7a8873601.html) now split the domestic market. The plan calls for simulation software, automotive chips, AI across automotive production and wider use of smart factories. It also targets labor productivity 15% above 2025 by 2030. The document alone gives no measured AI contribution.
+
+**Beijing also wants consolidation.** Tasks 13–16 of the same plan call for tighter conditions on new independent producers, mergers, retirement of inefficient capacity and monitoring of battery capacity. They also support export credit insurance. This combination can raise adoption and output per worker while reducing the number of producers. To test that interpretation, track closures, plant utilization and delivered units per worker across continuing and exiting firms.
 
 | Domestic share of new sales | Jan–Nov 2025 | Jan–Nov 2026 | November 2026 alone | 2030 goal | Remaining from 2026 YTD |
 |---|---:|---:|---:|---:|---:|
