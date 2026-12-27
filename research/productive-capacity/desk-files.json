@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "directory": "desk-work/v1",
+  "aggregate_columns": {
+    "bea": ["compensation", "intermediates", "gross output, all in millions USD"],
+    "oews": "Pairs [jobs, annual mean USD] for total, 15-1252, then major groups 13,15,23,43,11,17,19,25,27,41. Null for unavailable pairs. Last pair is total minus all available major groups [jobs, annualized USD].",
+    "activity": ["priced codes", "jobs", "annualized USD"],
+    "ratings.probes": ["computer", "handling", "public"],
+    "cps.months": "Earnings sample sizes January through December",
+    "cps.occupation": ["n", "workers", "weekly USD", "positive usual hours n", "weekly hours", "weekly USD on positive hours", "allocated n", "topcoded n"],
+    "cps.split": ["n", "worker-months", "sum weekly USD", "core sum weekly USD", "wide sum weekly USD"],
+    "cps.bands": ["n", "workers", "core workers", "wide workers", "weekly USD", "core weekly USD", "wide weekly USD"]
+  },
+  "documents": {
+    "oesm23nat.zip": {
+      "url": "https://blsmon1.bls.gov/oes/special-requests/oesm23nat.zip",
+      "bytes": 271583,
+      "sha256": "8ce5e8277c3ba68a19f468fec9b4da21170593d5ad9693a813f1afc04c80efa2",
+      "locator": "oesm23nat/national_M2023_dl.xlsx, 000000 total, major groups and 15-1252. TOT_EMP and A_MEAN.",
+      "probe": [151853870, 65470]
+    },
+    "oesm23in4.zip": {
+      "url": "https://blsmon1.bls.gov/oes/special-requests/oesm23in4.zip",
+      "bytes": 31801148,
+      "sha256": "2da9b5426eba1a3a58aa9eab26accbd3b81c3b48b1a6084dd1a0b73c60a49c06",
+      "locator": "oesm23in4/{natsector,nat3d,nat3d_owner,nat4d}_M2023_dl.xlsx. All sectors, private 334,524,611,622,5411,5415. Same columns. Probe 541500 total.",
+      "probe": [2530820, 117100]
+    },
+    "oews-methods.html": {
+      "url": "https://blsmon1.bls.gov/oes/2023/may/oes_tec.htm",
+      "bytes": 63588,
+      "sha256": "4badb23ad0d9d3ac5bc5d59a55863f4232b165092d122a14d02688f59aa677fd",
+      "format": "html",
+      "locator": "May 2023 technical notes, scope and concepts",
+      "checks": [
+        {"text": "2022 NAICS"},
+        {"text": "2,080 hours"},
+        {"text": "employer cost for supplementary benefits"}
+      ]
+    },
+    "cps23-layout.txt": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/2023_Basic_CPS_Public_Use_Record_Layout_plus_IO_Code_list.txt",
+      "bytes": 166444,
+      "sha256": "4895273cf2aa25db259a2f1432c130da3e10212dc92fad1aea96c728fc41d071",
+      "format": "excerpt",
+      "locator": "Attachment 6. PEHRUSL1 218–219, PEIO1COW 432–433, PRDTOCC1 476–477, PRERELG 498–499, PTERNWA 527–534, PTWK 535, PWORWGT 603–612, PRWERNAL 639–640, PEIO1ICD 856–859 and industry crosswalk.",
+      "checks": [
+        {"text": "PRDTOCC1"},
+        {"text": "PTERNWA 8 WEEKLY EARNINGS RECODE 527 - 534"},
+        {"text": "PWORWGT 10 OUTGOING ROTATION WEIGHT 603 - 612"},
+        {"text": "7270 5411"},
+        {"text": "7380 5415"}
+      ]
+    },
+    "cps-changes.html": {
+      "url": "https://www.census.gov/programs-surveys/cps/technical-documentation/user-notes/cps_2023_01.html",
+      "bytes": 344493,
+      "sha256": "33ae20f13c633a29648ace04e9a3870ed996825d656fa1fadf5e8fd95a0bfab7",
+      "format": "html",
+      "locator": "2023 user note, earnings disclosure changes",
+      "checks": [
+        {"text": "April 2023 when MIS 4 cases are first phased in"},
+        {"text": "dynamic topcode of 3 percent"}
+      ]
+    }
+  },
+  "reuse": {
+    "release": "bottlenecks-v1",
+    "onet.zip": "research/productive-capacity/bottleneck-files.json#/documents/onet.zip. O*NET 31.1 work_activities.csv. IM, 4.A.3.b.1, 4.A.3.a.2 and 4.A.4.a.8. Suppression flag, date and data value.",
+    "AllTablesSUP.zip": "data/collections/production-v1.json#/sources/bea. Use_Tables_Supply-Use_Framework_1997-2023_Summary.xlsx, sheet 2023. T005, V001, VABAS, T018.",
+    "months": "research/productive-capacity/bottleneck-files.json#/documents, jan23pub.zip through dec23pub.zip. Single fixed-width file per month."
+  }
+}
