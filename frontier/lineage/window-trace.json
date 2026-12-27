@@ -402,6 +402,15 @@
       ],
       "locator": "research/decision-cases/suppliers.md#checks",
       "reason": "The archived evidence, manual leads, computed scenarios and tests have separate checks."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "uses",
+      "targets": [
+        "releases/window-trace-v1.json"
+      ],
+      "locator": "research/decision-cases/suppliers.md#checks",
+      "reason": "Pin the public timing study, the 67 source files, the proof application and the reviewed graph at one revision."
     }
   ]
 }

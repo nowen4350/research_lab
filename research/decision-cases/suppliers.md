@@ -85,3 +85,5 @@ The decisive question for the March comparison is whether at least **97,043 unit
 ## Checks
 
 Run `just verify-window-trace` for public arithmetic, eight tests and 8,194 small loss schedules. Run `just verify-window-trace-data .local` to rebuild from the 67 files in `.local/window-trace/v1/`. The [input ledger](window-inputs.json) lists the local literature search, exact Census, UN and compressor requests, hashes and 69 passage checks. The [prior tariff method](../trade-stop/tariff.py) explains the separate requests for August through October 2025. The [manual leads](window-leads.json) require human rechecking. Run `just verify-proofs` for Lean and `just knowledge why claim:window-stock` for the [evidence links](../../frontier/lineage/window-trace.json).
+
+[Release window-trace-v1](../../releases/window-trace-v1.json) pins the tested revision. Use `just replay window-trace-v1 window-trace` and `just replay window-trace-v1 knowledge` with the locked tools. The private archive supports `just replay window-trace-v1 window-trace-data`. With the pinned Lake package cache, run `just replay window-trace-v1 cached-window-trace proofs/.lake/packages`.
