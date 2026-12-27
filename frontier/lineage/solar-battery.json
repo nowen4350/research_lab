@@ -1,0 +1,210 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:physical180-pv",
+      "title": "US crystalline module production, cell shipments, inventories, processing stages and alternative facilities",
+      "status": "observed",
+      "test": "Reconcile the two panels by facility, inventory holder, grade, inclusion rule and shipment date. Check module watts and imports for consumption separately."
+    },
+    {
+      "id": "evidence:physical180-anode",
+      "title": "Sparks daily rate, comparison cell, anode shipments, specifications and supplier commitments",
+      "status": "observed",
+      "test": "Reconcile the two shipment totals. Match admitted and rejected lots to the current plant bill, competing allocations and qualified start."
+    },
+    {
+      "id": "assumption:physical180-deliveries",
+      "title": "Flat production schedule for 180 days, no catch-up, no other interruptions or carry beyond stated allowances",
+      "status": "scenario",
+      "test": "Replace the constant flows with accepted daily orders, usable in-transit lots, scrap, outages and overtime. Test arrival before stock exhaustion."
+    },
+    {
+      "id": "assumption:physical180-pv-access",
+      "title": "One usable module watt per wafer watt, no extra wafer stocks and stated access to imported cell inventories",
+      "status": "scenario",
+      "test": "Obtain wafer area, grade, yield, plant inventories and supplier priority. Change the date of reassignment and allow competing bids to respond."
+    },
+    {
+      "id": "assumption:physical180-aam-access",
+      "title": "Proxy cell mass and graphite share with perfect yield, 30 days in stock and stated shares of alternative flow",
+      "status": "scenario",
+      "test": "Measure current grams per good cell, proprietary blend and processing origin. Check the 90-day acceptance date and diversion rights."
+    },
+    {
+      "id": "model:physical180-slots",
+      "title": "Largest cumulative shortfall at the start, flow change or end of the 180-day order",
+      "status": "scenario",
+      "test": "Compare exact arithmetic to a daily stock ledger including excess late receipts and no viable switch."
+    },
+    {
+      "id": "claim:physical180-pv",
+      "title": "Proportional wafer allocation leaves 7.22 GW unmade while a priority switch after 40 days can still fill the 2025-rate sample order",
+      "status": "conditional",
+      "test": "Test the adjacent day, the faster Q1 rate, the printed wafer fraction and whether higher outside output or buyer priority actually reaches these producers."
+    },
+    {
+      "id": "claim:physical180-aam",
+      "title": "Half the alternative flow after 90 days leaves 594 million cells unmade at the Sparks rate and proxy loading",
+      "status": "conditional",
+      "test": "Recompute with the alternative shipment total. Check half-loss against 11.54 g per cell and compare with immediate access."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/solar_battery.md",
+      "relation": "reports",
+      "targets": [
+        "claim:physical180-pv"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#who-gets-the-wafers",
+      "reason": "Compare the same module order under rival allocation and delay rules."
+    },
+    {
+      "source": "research/trade-stop/solar_battery.md",
+      "relation": "reports",
+      "targets": [
+        "claim:physical180-aam"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#can-one-battery-factory-absorb-the-alternatives",
+      "reason": "Compare one US production benchmark under different anode qualifications and delivery dates."
+    },
+    {
+      "source": "model:physical180-slots",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/solar_battery.py",
+        "research/trade-stop/test_solar_battery.py"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#check-the-deadlines",
+      "reason": "The ledger comparison and threshold checks apply to both orders."
+    },
+    {
+      "source": "model:physical180-slots",
+      "relation": "assumes",
+      "targets": [
+        "assumption:physical180-deliveries"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#check-the-deadlines",
+      "reason": "Without overtime an earlier shortfall remains even when later supply exceeds demand."
+    },
+    {
+      "source": "research/trade-stop/solar_battery.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/solar_battery_inputs.json",
+        "research/trade-stop/solar_battery_replay.py",
+        "research/advantage/files.json#/documents/iea26.pdf",
+        "research/advantage/files.json#/documents/china25.pdf"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#check-the-deadlines",
+      "reason": "Verify the complete evidence package and identify the two previously saved PV reports by digest."
+    },
+    {
+      "source": "evidence:physical180-pv",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/solar_battery_inputs.json#/files/solar.pdf",
+        "research/trade-stop/solar_battery_inputs.json#/files/protect.pdf",
+        "research/trade-stop/solar_battery_inputs.json#/files/wafers.pdf",
+        "research/trade-stop/solar_battery_inputs.json#/files/qstart.htm",
+        "research/trade-stop/solar_battery_inputs.json#/files/qrestart.htm"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#where-the-solar-balance-breaks",
+      "reason": "Distinguish US orders, inventories and reported entries. Check producer statements against the dated sourcing and disruption examples."
+    },
+    {
+      "source": "evidence:physical180-pv",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/solar_battery_inputs.json#/files/trends.pdf",
+        "research/trade-stop/solar_battery_inputs.json#/files/china.pdf",
+        "evidence:adv-solar",
+        "evidence:adv-tape",
+        "research/advantage/stages-result.json"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#who-gets-the-wafers",
+      "reason": "Repeat the earlier outside production and capacity residuals and use the earlier Census cell series for the direct comparison only."
+    },
+    {
+      "source": "evidence:physical180-anode",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/solar_battery_inputs.json#/files/aam.pdf",
+        "research/trade-stop/solar_battery_inputs.json#/files/pan.htm",
+        "research/trade-stop/solar_battery_inputs.json#/files/cell.pdf",
+        "research/trade-stop/solar_battery_inputs.json#/files/posco3.htm",
+        "research/trade-stop/solar_battery_inputs.json#/files/posco.htm",
+        "research/trade-stop/solar_battery_inputs.json#/files/nvxasx.pdf"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#can-one-battery-factory-absorb-the-alternatives",
+      "reason": "The measured factory rate, older cell and US shipment pool cover different populations. Named alternatives have competing offtake or outstanding qualification."
+    },
+    {
+      "source": "claim:physical180-pv",
+      "relation": "uses",
+      "targets": [
+        "evidence:physical180-pv",
+        "model:physical180-slots",
+        "research/trade-stop/solar_battery_results.json",
+        "field:research/trade-stop/solar_battery_results.json#/solar/last_delay_days",
+        "field:research/trade-stop/solar_battery_results.json#/solar/priority_loss_gw_by_delay/180",
+        "field:research/trade-stop/solar_battery_results.json#/solar/q1_unexplained_gw",
+        "field:research/trade-stop/solar_battery_results.json#/solar/loss_if_separate_opening_stock_gw"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#who-gets-the-wafers",
+      "reason": "Use the USITC sample and PVPS wafer pool. Test whether the Q1 residual is a separate opening stock or omitted receipts."
+    },
+    {
+      "source": "claim:physical180-pv",
+      "relation": "assumes",
+      "targets": [
+        "assumption:physical180-pv-access",
+        "assumption:adv-scope",
+        "assumption:adv-bypass"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#who-gets-the-wafers",
+      "reason": "Use the earlier geography and thin-film convention. Test access to finished cells separately from new wafer supply."
+    },
+    {
+      "source": "claim:physical180-aam",
+      "relation": "uses",
+      "targets": [
+        "evidence:physical180-anode",
+        "model:physical180-slots",
+        "research/trade-stop/solar_battery_results.json",
+        "field:research/trade-stop/solar_battery_results.json#/battery/loss_million_by_usable_pct/50/90"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#can-one-battery-factory-absorb-the-alternatives",
+      "reason": "Scale mass to cells with one tonne per million cells per gram of loading."
+    },
+    {
+      "source": "claim:physical180-aam",
+      "relation": "assumes",
+      "targets": [
+        "assumption:physical180-aam-access"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#can-one-battery-factory-absorb-the-alternatives",
+      "reason": "No actual grade or plant inventory is assigned to Sparks."
+    },
+    {
+      "source": "q:capacity.redirect",
+      "relation": "context",
+      "targets": [
+        "claim:physical180-pv",
+        "claim:physical180-aam"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#check-the-deadlines",
+      "reason": "These tests identify thresholds for prospective order-level checks. They provide no held-out comparison."
+    },
+    {
+      "source": "q:capacity.diversion",
+      "relation": "context",
+      "targets": [
+        "claim:physical180-pv",
+        "claim:physical180-aam"
+      ],
+      "locator": "research/trade-stop/solar_battery.md#check-the-deadlines",
+      "reason": "Extra awards may come from rival buyers or inventory. A matched production and delivery panel remains necessary."
+    }
+  ]
+}

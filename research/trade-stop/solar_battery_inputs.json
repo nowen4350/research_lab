@@ -1,0 +1,364 @@
+{
+  "retrieved": "2026-12-26",
+  "search": {
+    "command": "lab-papers --json search QUERY --scope abstract --limit 10 (both sources, newest, no date filters)",
+    "snapshots": {
+      "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+      "arxiv": "reading-04566c8439fd6f69"
+    },
+    "queries": [
+      {
+        "query": "graphite \"anode\" \"supply chain\"",
+        "total": 12
+      },
+      {
+        "query": "photovoltaic* wafer* \"supply chain\"",
+        "total": 2
+      },
+      {
+        "query": "\"active anode material\" inventories",
+        "total": 0
+      },
+      {
+        "query": "\"solar module*\" production inventories",
+        "total": 0
+      },
+      {
+        "query": "graphite \"United States\" \"supply chain\"",
+        "total": 3
+      },
+      {
+        "query": "battery anode qualification supplier",
+        "total": 0
+      }
+    ],
+    "abstracts_read": {
+      "pmid:40482333": "PV networks through 2022",
+      "pmid:36791333": "2018 graphite flows across uses",
+      "pmid:39122732": "Longer-term EV supply constraints"
+    },
+    "gaps": "No current matched factory stocks, orders and supplier approvals. No papers used as numerical inputs.",
+    "live": "USITC AAM and CSPV final reports and safeguard evaluation, wafer output, Qcells Georgia interruptions, Panasonic daily US production, cell mass and alternative qualification.",
+    "misses": [
+      "SEC T1 2026 Q3 filing and exhibits, T1 investor materials and syndication returned HTTP 403 on the compute host. No T1 stock estimate. USITC 5773 was under safeguards, not other (404).",
+      "IEA EV Outlook chapter and NOVONIX October investor PDF returned 403. No verified national US cell output series from these searches. Used the ASX interim report for the dated qualification update.",
+      "No measured graphite grams per current Sparks cell found. Do not interpret cell mass or a generic graphite percentage as that measurement.",
+      "Korean official-source and supplier searches did not verify the precursor origin of any specific delivery to Sparks. A Korean production site alone does not identify that chain."
+    ]
+  },
+  "files": {
+    "solar.pdf": {
+      "title": "USITC 5804, Crystalline Silicon Photovoltaic Cells, November 2026",
+      "url": "https://www.usitc.gov/publications/701_731/pub5804.pdf",
+      "anchor": "PDF pp. 15, 119, 133–134, 161, 170–171 and 369–370. Part 2 and tables 3.12, 3.19–20 and C.2. Quantities in kW, cell capacity estimate in GW, lead times in calendar days. Q1 is January–March.",
+      "bytes": 6564673,
+      "sha256": "e758febfaae8725ce80f6ed723ece70649ed260115dc90bdabc362a26b59e0c3",
+      "facts": {
+        "modules_kw": 22779446,
+        "q1_kw": 7377432,
+        "shipped_kw": 23624253,
+        "prior_kw": 3024423,
+        "stock_kw": 2104158,
+        "march_kw": 1027414,
+        "order_days": 126,
+        "q1_shipped_kw": 3265867,
+        "cell_capacity_gw": 3.2
+      },
+      "probes": {
+        "15": [
+          "15 domestic CSPV module producers"
+        ],
+        "119": [
+          "{cell_capacity_gw} GW for cells"
+        ],
+        "133": [
+          "83.5 percent",
+          "{order_days} days"
+        ],
+        "134": [
+          "6 of 8",
+          "90 to 180 days"
+        ],
+        "161": [
+          "Table 3.12",
+          "All firms 3,188,820 10,552,020 {modules_kw:,} 5,000,512 {q1_kw:,}"
+        ],
+        "170": [
+          "Table 3.19",
+          "End-of-period inventory quantity *** *** *** *** ***"
+        ],
+        "171": [
+          "258,382 992,051 604,712 1,752,886 1,982,519"
+        ],
+        "369": [
+          "Table C.2",
+          "3,657,078 11,425,866 {shipped_kw:,} 4,834,305 {q1_shipped_kw:,}",
+          "1,069,504 {prior_kw:,} {stock_kw:,} 2,429,684 {march_kw:,}"
+        ],
+        "370": [
+          "8541.42.0010 and 8541.43.0010"
+        ]
+      }
+    },
+    "protect.pdf": {
+      "title": "USITC 5773, CSPV safeguard evaluation, August 2026",
+      "url": "https://www.usitc.gov/publications/safeguards/pub5773.pdf",
+      "anchor": "PDF pp. 142–143, table 5.1, 2025 consumption entries. The April 2025 access date printed beneath the full-year table is suspect.",
+      "bytes": 8425381,
+      "sha256": "d8589a830fbcbc86a9b4f1f814bd107390520c4f382f586d07956ad73b1c8b4a",
+      "facts": {
+        "other_kw": 81546,
+        "entry_kw": 21749461
+      },
+      "probes": {
+        "142": [
+          "Table 5.1",
+          "All other sources Quantity 139,598 176,156 {other_kw:,}",
+          "All import sources Quantity 3,853,714 14,361,902 {entry_kw:,}"
+        ],
+        "143": [
+          "8541.42.0010 and 8541.42.0080",
+          "April 30, 2025"
+        ]
+      }
+    },
+    "trends.pdf": {
+      "title": "IEA PVPS Trends in Photovoltaic Applications 2026",
+      "url": "https://iea-pvps.org/wp-content/uploads/2026/09/Trends-In-PV-Applications-2026.pdf",
+      "anchor": "PDF pp. 47–52. World, China and US 2025 output and nameplate rates. Table 4.2 gives MW. Same object as advantage/iea26.pdf.",
+      "bytes": 11286819,
+      "sha256": "7c2470b6ee1e698de8ec78b22b7dbb74c4ef24cd69349cd106dfd022fe148c8c",
+      "facts": {
+        "wafer_gw": 742,
+        "share": 96.6
+      },
+      "probes": {
+        "47": [
+          "{wafer_gw} GW",
+          "{share}%",
+          "1 319 GW/year",
+          "1 271 GW/year"
+        ],
+        "48": [
+          "130 μm",
+          "110 μm",
+          "779 GW"
+        ],
+        "49": [
+          "689 GW"
+        ],
+        "50": [
+          "42 GW"
+        ],
+        "51": [
+          "678 624 43 843 722 467"
+        ],
+        "52": [
+          "98%",
+          "2%"
+        ]
+      }
+    },
+    "china.pdf": {
+      "title": "IEA PVPS China national survey 2025",
+      "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf",
+      "anchor": "PDF pp. 31–33, tables 14–15 and text, GW or thousands of MW. Same object as advantage/china25.pdf.",
+      "bytes": 2624572,
+      "sha256": "70088a7636359e191970015f46bd42dd0b2d04ddf3a2a0acdf4a11535e9e237f",
+      "probes": {
+        "31": [
+          "719.3*103"
+        ],
+        "32": [
+          "689 GW"
+        ],
+        "33": [
+          "1 089.4 GW and 574.5"
+        ]
+      }
+    },
+    "wafers.pdf": {
+      "title": "US Department of Commerce, 89 FR 53388, June 26, 2024",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-06-26/pdf/2024-14033.pdf",
+      "anchor": "PDF p. 2, p. 53389, Preliminary Results of CCR, earlier Hanwha Malaysia sourcing.",
+      "bytes": 241961,
+      "sha256": "10a7b0ebb08c7b510e2db1b1ab511e65687ad22c3bb831baf281dec8c3d57e54",
+      "probes": {
+        "2": [
+          "53389",
+          "Hanwha reported that it purchased Chinese-origin wafers"
+        ]
+      }
+    },
+    "qrestart.htm": {
+      "title": "Qcells, Georgia restart, March 6, 2026",
+      "url": "https://us.qcells.com/blog/qcells-workforce-resumes-solar-panel-production-at-georgia-factories/",
+      "anchor": "First paragraph, prior interruption.",
+      "bytes": 408308,
+      "sha256": "29c28a6e1a12502b5ed6c9b409a6f7ced2414121ecb2606afbc5983316c01559",
+      "probes": {
+        "0": [
+          "March 6, 2026",
+          "temporary pause due to a customs clearance process"
+        ]
+      }
+    },
+    "qstart.htm": {
+      "title": "Qcells, Cartersville, June 9, 2026",
+      "url": "https://us.qcells.com/blog/qcells-begins-solar-cell-manufacturing-at-americas-first-and-only-vertically-integrated-solar-factory-in-cartersville-georgia/",
+      "anchor": "Opening and ramp paragraphs. GW per year when fully operational.",
+      "bytes": 414388,
+      "sha256": "dff4ba9273972c27a78e14f6947eef89da9ad48a8099d991392aee413c60bcbf",
+      "facts": {
+        "new_gw": 3.3
+      },
+      "probes": {
+        "0": [
+          "June 9, 2026",
+          "begun manufacturing solar cells",
+          "{new_gw} GW each of ingots, wafers, cells"
+        ]
+      }
+    },
+    "aam.pdf": {
+      "title": "USITC 5719, Active Anode Material from China, March 2026",
+      "url": "https://www.usitc.gov/publications/701_731/pub5719.pdf",
+      "anchor": "PDF pp. 52 n. 204, 81–82, 104, 118, 126, 153, 155, 158, 163, 165, 238 and 257. Tables 1.5, 4.2, 4.8, 4.10, 7.13 and C.1. NCA mass percent and H1 2024 and H1 2025 thousand lb.",
+      "bytes": 3588073,
+      "sha256": "903c68d9f605f8600b904d44423c80084b02cb61cfa978aa94ad85a9e6bc5e8c",
+      "facts": {
+        "graphite_pct": 22.1,
+        "imports_klb": 37929,
+        "forms_klb": 35006,
+        "market_klb": 34071,
+        "prior_forms_klb": 7817
+      },
+      "probes": {
+        "52": [
+          "artificial graphite in current cell production"
+        ],
+        "81": [
+          "NCA Share across {graphite_pct} 77.9 100.0"
+        ],
+        "82": [
+          "particle size, shape"
+        ],
+        "104": [
+          "3 months to a year"
+        ],
+        "118": [
+          "10,000 metric tons"
+        ],
+        "126": [
+          "2025 to 2028"
+        ],
+        "153": [
+          "Panasonic, Samsung"
+        ],
+        "155": [
+          "4,845 7,231 13,290 7,439 {imports_klb:,}"
+        ],
+        "158": [
+          "substantial majority in interim 2025"
+        ],
+        "163": [
+          "synthetic graphite AAM",
+          "{prior_forms_klb:,} 5,955 {forms_klb:,}"
+        ],
+        "165": [
+          "3,926 6,835 12,583 7,768 {market_klb:,}"
+        ],
+        "238": [
+          "Table 7.13",
+          "Inventories quantity China *** *** *** *** ***"
+        ],
+        "257": [
+          "3,926 6,835 12,583 7,768 {market_klb:,}"
+        ]
+      }
+    },
+    "pan.htm": {
+      "title": "Panasonic Energy, Powering progress, July 14, 2025",
+      "url": "https://energy.na.panasonic.com/news/powering-progress-panasonics-new-ev-battery-facility",
+      "anchor": "By the numbers, Sparks only. Approximate daily cell count in millions.",
+      "bytes": 270984,
+      "sha256": "82e8e74cfea301b92fb06f5101e63faf310ea96546c4a2fa75092bb5e27ae5ae",
+      "facts": {
+        "million": 5.7
+      },
+      "probes": {
+        "0": [
+          "July 14, 2025",
+          "{million} million",
+          "produce a day at the Sparks, Nevada facility"
+        ]
+      }
+    },
+    "cell.pdf": {
+      "title": "Frenander, Dynamic Battery Usage and its Effect on Degradation, Chalmers, 2025",
+      "url": "https://research.chalmers.se/publication/546602/file/546602_Fulltext.pdf",
+      "anchor": "PDF pp. 51, 133–134. Table 3.1 and cell description, older sample from a 2018 Model 3, grams.",
+      "bytes": 7213684,
+      "sha256": "fb52b05d590c3c5a79904a67a239298d6cbf137f5c7184be032adb4bc5a875a2",
+      "facts": {
+        "grams": 68.45
+      },
+      "probes": {
+        "51": [
+          "Table 3.1",
+          "NCA/Si-Gr",
+          "Weight {grams} g"
+        ],
+        "133": [
+          "2018 Tesla Long Range Model 3"
+        ],
+        "134": [
+          "NCA/Gr-SiOx"
+        ]
+      }
+    },
+    "posco3.htm": {
+      "title": "POSCO Chemical, Ultium supply agreement, December 5, 2022",
+      "url": "https://www.poscofuturem.com/en/pr/view.do?num=644",
+      "anchor": "Opening paragraphs, named counterparty and plant.",
+      "bytes": 13946,
+      "sha256": "f585f977cc289b6b89fa7f8c69374f0599293daaf4bb0693f2798e3359671afa",
+      "probes": {
+        "0": [
+          "2022.12.05",
+          "six-year",
+          "Pohang plant to be supplied to Ultium Cells"
+        ]
+      }
+    },
+    "posco.htm": {
+      "title": "POSCO Future M, artificial graphite order, March 16, 2026",
+      "url": "https://www.poscofuturem.com/en/pr/view.do?num=1002",
+      "anchor": "Feedstocks and planned intermediate processing.",
+      "bytes": 20898,
+      "sha256": "6e53bbd0144079aaa69fb4cf13abdffda05fbbcc01e06c3672b642eb05203aa9",
+      "probes": {
+        "0": [
+          "2026.03.16",
+          "steelmaking process",
+          "spherical graphite plant",
+          "Saemangeum"
+        ]
+      }
+    },
+    "nvxasx.pdf": {
+      "title": "NOVONIX, interim report, August 31, 2026",
+      "url": "https://announcements.asx.com.au/asxpdf/20260831/pdf/073hx9ts9rktnv.pdf",
+      "anchor": "PDF p. 3, qualification sample and conditional expected start.",
+      "bytes": 2535866,
+      "sha256": "fb26710d02aa3432dfef4173b4f167f187a61a1353c60c32e09a946498eafe04",
+      "probes": {
+        "3": [
+          "Panasonic C-sample Delivered",
+          "second half of 2027",
+          "qualification process"
+        ]
+      }
+    }
+  }
+}
