@@ -1,0 +1,118 @@
+{
+  "sources": {
+    "ledger": "workerfood-files.json",
+    "input_sheets": "wheat.xlsx",
+    "population_and_wheat_units": "ers.html",
+    "customary_units": "nist.pdf"
+  },
+  "scope": "2025 US residents plus Armed Forces overseas, all ages, no occupation filter.",
+  "units": "k = thousand. Table14 amounts in thousand grain-equivalent bushels.",
+  "conversions": {
+    "lb_per_cwt": 100,
+    "wheat_lb_per_bu": 60,
+    "oz_per_lb": 16,
+    "ft2_per_acre": 43560
+  },
+  "inputs": {
+    "Table29": {
+      "output_kcwt": 418590,
+      "imports_kcwt": 20995.4145516586,
+      "supply_kcwt": 439585.414551659,
+      "flour_exports_kcwt": 4932.3144651392,
+      "product_exports_kcwt": 2630.20993535764,
+      "domestic_kcwt": 432022.890151162,
+      "population_thousands": 341890,
+      "lb_per_person": 126.363125610916
+    },
+    "Table28": {
+      "ground_kbu": 907207,
+      "extraction_pct": 76.9008616556089,
+      "output_kcwt": 418590,
+      "millfeed_ktons": 6471.472
+    },
+    "Table14": {
+      "months": 12,
+      "ground": 907207.0,
+      "imports": 49695.147298184,
+      "nonmilled": 24000.0,
+      "exports": 17486.103315358,
+      "food": 963416.043982826
+    },
+    "Table01": {
+      "harvested_million_acres": 37.345,
+      "million_bu": 1989.176,
+      "bu_per_acre": 53.2649
+    }
+  },
+  "grain_check": {
+    "trade_adjusted_kbu": 939416.043982826,
+    "uniform_mill_ratio_kbu": 936320.003118482,
+    "shortcut_error_pct": -0.329571
+  },
+  "basis": "Disappearance includes some traded products at product weight. Use Table14 grain equivalents less nonmilled use, no millfeed credit and 2025/26 US yield.",
+  "person_year": {
+    "flour_lb": 126.363125610916,
+    "flour_oz": 2021.810009774662,
+    "wheat_bu": 2.747714305721,
+    "wheat_lb": 164.862858343238,
+    "wheat_oz": 2637.805733491804,
+    "harvested_acres_equivalent": 0.051585834306,
+    "harvested_ft2_equivalent": 2247.078942365247
+  },
+  "person_day": {
+    "flour_lb": 0.346200344139,
+    "flour_oz": 5.539205506232,
+    "wheat_bu": 0.007527984399,
+    "wheat_lb": 0.451679063954,
+    "wheat_oz": 7.226865023265,
+    "harvested_acres_equivalent": 0.000141331053,
+    "harvested_ft2_equivalent": 6.156380664014
+  },
+  "allocation_only": {
+    "work_hour_of_8": {
+      "flour_lb": 0.043275043017,
+      "flour_oz": 0.692400688279,
+      "wheat_bu": 0.00094099805,
+      "wheat_lb": 0.056459882994,
+      "wheat_oz": 0.903358127908,
+      "harvested_acres_equivalent": 1.7666382e-05,
+      "harvested_ft2_equivalent": 0.769547583002
+    },
+    "work_hour_of_7": {
+      "flour_lb": 0.04945719202,
+      "flour_oz": 0.791315072319,
+      "wheat_bu": 0.001075426343,
+      "wheat_lb": 0.064525580565,
+      "wheat_oz": 1.032409289038,
+      "harvested_acres_equivalent": 2.019015e-05,
+      "harvested_ft2_equivalent": 0.879482952002
+    }
+  },
+  "one_coding_hour_saved": {
+    "actual_incremental_kcal": null,
+    "observed_food_change": null,
+    "fixed_meals_waste_and_restocks_delta": {
+      "flour_lb": 0,
+      "flour_oz": 0,
+      "wheat_bu": 0,
+      "wheat_lb": 0,
+      "wheat_oz": 0,
+      "harvested_acres_equivalent": 0.0,
+      "harvested_ft2_equivalent": 0.0
+    },
+    "spending_change_alone_delta": null,
+    "caveat": "Null means unidentified. Leisure or reassignment can leave orders unchanged. Calorie differences depend on the replacement activity."
+  },
+  "separate_mill_scenario": {
+    "condition": "One additional pound of output at the US mill mix, independent of hours.",
+    "quantity_delta": {
+      "flour_lb": 1,
+      "flour_oz": 16,
+      "wheat_bu": 0.021672925775,
+      "wheat_lb": 1.300375546477,
+      "wheat_oz": 20.806008743639,
+      "harvested_acres_equivalent": 0.000406889448,
+      "harvested_ft2_equivalent": 17.724104367841
+    }
+  }
+}
