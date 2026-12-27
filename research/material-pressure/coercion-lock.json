@@ -1,0 +1,58 @@
+{
+  "protocol": "645e0cabec81ad4a2958c56d7cfe1bc10c9eba791cce7d95bf68cfa8c2901ec1",
+  "code": "404ea5f7519921977d9b640073045e7301f7784d09ae6eca18db8c364ab71ead",
+  "inputs": {
+    "ties.xls": "3ef2bc393e7a7d9681d5cd2f8549a9a1d99e5c1de19ef0cd75e5ea01325dd21a",
+    "csender.csv": "971209ffd40216a7bfe8050f486f5543c5934918ea780a3fddf007a5e8664cd1",
+    "ctarget.csv": "9db584178de523439605fe95a47aecf43e103383136118bfb99a7102a26f264e"
+  },
+  "rows": {
+    "ties.xls": {
+      "legacy": 52,
+      "noThreat": 359,
+      "excluded": 106,
+      "train": 325,
+      "world": 570
+    },
+    "csender.csv": {
+      "primary": 51,
+      "noThreat": 22,
+      "other": 54
+    },
+    "ctarget.csv": {
+      "target": 36,
+      "noThreat": 30
+    }
+  },
+  "training": {
+    "direct": [
+      128,
+      323
+    ],
+    "broad": [
+      186,
+      323
+    ],
+    "imposed": [
+      134,
+      325
+    ]
+  },
+  "models": [
+    "base",
+    "issue",
+    "context",
+    "coverage",
+    "pressure",
+    "commitment"
+  ],
+  "calls": [
+    "world direct coverage-pressure >= 0.001",
+    "world trade and other direct coverage-pressure > 0 in each",
+    "world imposed pressure-commitment >= 0.002",
+    "primary direct coverage-pressure > 0",
+    "target direct coverage-pressure > 0"
+  ],
+  "endpointRows": 2289,
+  "sha256": "b61d26e2f95594fcc5239e1faf9492b9fb66de2f13a1b9f2abfe4a7bb4a3b8b8"
+}
