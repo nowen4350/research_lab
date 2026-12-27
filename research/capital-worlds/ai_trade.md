@@ -141,3 +141,5 @@ PYTHONPATH=. .venv/bin/python research/capital-worlds/ai_trade.py --archive /srv
 ```
 
 Search on 27 December 2026 used lab-papers with PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69`, both sources, all years, abstract scope, newest first. Queries `"industrial robots" productivity` (23 hits, limit 4), `"trade war" retaliation` (2, limit 4) and `"robotic picking" "parcels"` (0, limit 5) supplied no matched bilateral cell accounts in the inspected results. Followed the earlier study to `lab-papers show arxiv:2506.09765` and checked v1. A follow-up abstract search for `"robotic" "induction" "amazon"` returned three arXiv hits (limit 4), including the same work. Live 2025 import data arrays matched both archived reports. Two empty Chinese monthly previews for January and December cannot establish monthly timing. No held-out outcomes scored.
+
+[Release ai-trade-v1](../../releases/ai-trade-v1.json) keeps the input hashes together. Run `just replay ai-trade-v1 ai-trade`, `just replay ai-trade-v1 ai-trade-data` and `just replay ai-trade-v1 knowledge` with the pinned tools and inputs.

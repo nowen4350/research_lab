@@ -47,7 +47,11 @@
     {
       "source": "research/capital-worlds/ai_trade.md",
       "relation": "reports",
-      "targets": ["claim:ai-trade-counts", "claim:ai-trade-parity", "claim:ai-trade-response"],
+      "targets": [
+        "claim:ai-trade-counts",
+        "claim:ai-trade-parity",
+        "claim:ai-trade-response"
+      ],
       "locator": "research/capital-worlds/ai_trade.md",
       "reason": "Separate customs observations from conditional operating gains and a strategic response."
     },
@@ -113,44 +117,68 @@
     {
       "source": "model:ai-trade",
       "relation": "assumes",
-      "targets": ["assumption:ai-trade-cohort", "assumption:ai-trade-execution"],
+      "targets": [
+        "assumption:ai-trade-cohort",
+        "assumption:ai-trade-execution"
+      ],
       "locator": "research/capital-worlds/ai_trade.md#who-keeps-the-gain",
       "reason": "The order population, post-qualification hours, pricing rule and assignment of income are essential to the comparison."
     },
     {
       "source": "claim:ai-trade-parity",
       "relation": "uses",
-      "targets": ["model:ai-trade", "research/capital-worlds/ai_trade.py"],
+      "targets": [
+        "model:ai-trade",
+        "research/capital-worlds/ai_trade.py"
+      ],
       "locator": "research/capital-worlds/ai_trade.md#where-the-ranking-turns",
       "reason": "Compare net gains with both channels open or both stopped at fixed prices and horizons."
     },
     {
       "source": "claim:ai-trade-response",
       "relation": "uses",
-      "targets": ["model:ai-trade", "research/capital-worlds/ai_trade.py"],
+      "targets": [
+        "model:ai-trade",
+        "research/capital-worlds/ai_trade.py"
+      ],
       "locator": "research/capital-worlds/ai_trade.md#a-backup-changes-the-offer",
       "reason": "The matching offer splits the difference between bilateral and alternative delivery into buyer exposure and exporter rent."
     },
     {
       "source": "claim:ai-trade-response",
       "relation": "assumes",
-      "targets": ["assumption:ai-trade-reopen"],
+      "targets": [
+        "assumption:ai-trade-reopen"
+      ],
       "locator": "research/capital-worlds/ai_trade.md#when-retaliation-pays",
       "reason": "The conditional probability threshold compares restoration against lost export earnings after a first cut."
     },
     {
       "source": "q:worlds.power",
       "relation": "uses",
-      "targets": ["claim:ai-trade-response"],
+      "targets": [
+        "claim:ai-trade-response"
+      ],
       "locator": "research/capital-worlds/ai_trade.md#what-would-settle-it",
       "reason": "Binding offers and measured acceptance delays could separate fallback income from the ability to impose losses."
     },
     {
       "source": "q:worlds.capital",
       "relation": "uses",
-      "targets": ["claim:ai-trade-parity"],
+      "targets": [
+        "claim:ai-trade-parity"
+      ],
       "locator": "research/capital-worlds/ai_trade.md#where-the-ranking-turns",
       "reason": "A specific import comparison identifies discriminating time and eligibility measurements without estimating aggregate national gains."
+    },
+    {
+      "source": "research/capital-worlds/ai_trade.md",
+      "relation": "uses",
+      "targets": [
+        "releases/ai-trade-v1.json"
+      ],
+      "locator": "research/capital-worlds/ai_trade.md#replay",
+      "reason": "Replay the physical import cohorts and upgrade scenarios from one set of thirteen inputs."
     }
   ]
 }
