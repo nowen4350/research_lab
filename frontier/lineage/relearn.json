@@ -1,0 +1,159 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:relearn-openings",
+      "title": "Five systems on two opening tasks in simulation and 500 physical attempts",
+      "status": "observed",
+      "test": "Check the two strict 80% endpoints, six columns and all 50 attempts per physical cell. Seek object identifiers and records of tuning."
+    },
+    {
+      "id": "assumption:relearn-restoration",
+      "title": "Four equally busy cells each lack one component and one equal-cost repair restores full performance",
+      "status": "scenario",
+      "test": "Compare eligible repairs, workloads, cycle times and measured gains after restoration. For the payback illustration charge one lost success per trial."
+    },
+    {
+      "id": "model:relearn-pilot",
+      "title": "Use the least successful variant on one job to prioritize a repair on the other",
+      "status": "scenario",
+      "test": "Enumerate all small subsets to check the exact without-replacement calculation and tie order. Reverse the direction and let one target controller improve."
+    },
+    {
+      "id": "claim:relearn-priority",
+      "title": "Simulation chooses both complete systems but misses the highest-value repair by 22 and 16 points",
+      "status": "exploratory",
+      "test": "Move every rate in opposite directions up to the seven-point deployment tie. Repeat all removal contrasts on new hardware, tracking stops and acceptance."
+    },
+    {
+      "id": "claim:relearn-transfer",
+      "title": "Twenty trials on the other job recover 11.18 and 6.35 points over simulation alone under the stated sampling rule",
+      "status": "conditional",
+      "test": "Repeat against a fixed impedance-first rule on new lines. Check the 179 and 315 volume cutoffs and the target-only recovery reversal."
+    },
+    {
+      "id": "claim:relearn-reward",
+      "title": "Removing a prompt improves simulated speed while breaking transfer. A hardware-selected design beats the human reference in three additional conditions.",
+      "status": "observed",
+      "test": "Recheck Table XVI without randomization, recover Figure 5 bars against Table I and test a single choice made before hardware access."
+    },
+    {
+      "id": "claim:relearn-delay",
+      "title": "The method with higher measured inference time leads on task throughput across tested delays",
+      "status": "observed",
+      "test": "Inspect the injected delays, stopped methods and per-episode denominator in Figure 6. Compare accepted work per scheduled hour independently."
+    },
+    {
+      "id": "claim:relearn-premium",
+      "title": "A portable repair rule may displace repeat diagnosis while identifying new transfer failures can still reward training",
+      "status": "exploratory",
+      "test": "Compare autonomy, apprenticeship and doctoral training at equal paid budgets on unfamiliar sites. Measure labor, rework, earnings and the incidence of gains."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/relearn.md",
+      "relation": "reports",
+      "targets": [
+        "claim:relearn-priority", "claim:relearn-transfer", "claim:relearn-reward",
+        "claim:relearn-delay", "claim:relearn-premium"
+      ],
+      "locator": "research/productive-capacity/relearn.md#replay",
+      "reason": "Keep the physical comparisons, hypothetical repair decision and labor hypothesis distinct."
+    },
+    {
+      "source": "research/productive-capacity/relearn.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/relearn.py", "research/productive-capacity/test_relearn.py",
+        "research/productive-capacity/relearn.json", "research/productive-capacity/relearn-files.json"
+      ],
+      "locator": "research/productive-capacity/relearn.md#replay",
+      "reason": "Verify the archived tables, vector bars, calculations and tests against the saved observations."
+    },
+    {
+      "source": "evidence:relearn-openings",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/relearn-files.json#/documents/watch.pdf"],
+      "locator": "research/productive-capacity/relearn.md#two-decisions-on-unfamiliar-objects",
+      "reason": "Pages 5–6, Table III and Fig. 3 give the endpoints, removals and unseen object setting. Keep failed grasps in the denominator."
+    },
+    {
+      "source": "claim:relearn-priority",
+      "relation": "assumes",
+      "targets": ["assumption:relearn-restoration"],
+      "locator": "research/productive-capacity/relearn.md#two-decisions-on-unfamiliar-objects",
+      "reason": "The one-slot decision applies the measured differences to hypothetical separate cells."
+    },
+    {
+      "source": "claim:relearn-priority",
+      "relation": "uses",
+      "targets": [
+        "evidence:relearn-openings", "research/productive-capacity/relearn.py",
+        "research/productive-capacity/relearn.json",
+        "field:research/productive-capacity/relearn.json#/door/regret_pp",
+        "field:research/productive-capacity/relearn.json#/drawer/regret_pp",
+        "field:research/productive-capacity/relearn.json#/door/strict_error_limit_pp/deploy",
+        "field:research/productive-capacity/relearn.json#/drawer/strict_error_limit_pp/deploy",
+        "field:research/productive-capacity/relearn.json#/drawer/extra_cycle_time_tie_pct"
+      ],
+      "locator": "research/productive-capacity/relearn.md#two-decisions-on-unfamiliar-objects",
+      "reason": "Use the best simulated system and the largest simulated omission loss separately. Compare each choice against hardware."
+    },
+    {
+      "source": "model:relearn-pilot",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/relearn.py", "research/productive-capacity/test_relearn.py"],
+      "locator": "research/productive-capacity/relearn.md#what-twenty-physical-trials-buy",
+      "reason": "Enumerate finite sampling probabilities, break ties by the target simulation and check which cell gets the repair."
+    },
+    {
+      "source": "claim:relearn-transfer",
+      "relation": "uses",
+      "targets": [
+        "claim:relearn-priority", "model:relearn-pilot",
+        "field:research/productive-capacity/relearn.json#/door/pilot20/gain_over_sim_pp",
+        "field:research/productive-capacity/relearn.json#/drawer/pilot20/gain_over_sim_pp",
+        "field:research/productive-capacity/relearn.json#/door/pilot20/gain_over_sim_after_recovery_pp",
+        "field:research/productive-capacity/relearn.json#/drawer/pilot20/gain_over_sim_after_recovery_pp"
+      ],
+      "locator": "research/productive-capacity/relearn.md#what-twenty-physical-trials-buy",
+      "reason": "Scale the gain over simulation by the number of later attempts per cell and change the target alone."
+    },
+    {
+      "source": "claim:relearn-reward",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/relearn-files.json#/documents/dreureka.pdf",
+        "research/productive-capacity/relearn.py", "research/productive-capacity/relearn.json",
+        "field:research/productive-capacity/relearn.json#/dreureka/average_minus_human_cm_s"
+      ],
+      "locator": "research/productive-capacity/relearn.md#what-the-machine-learned",
+      "reason": "Separate feedback and configuration selection on pp. 4–7 and 9 from Table XVI on p. 27. Compare both outcomes in Table II."
+    },
+    {
+      "source": "claim:relearn-delay",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/relearn-files.json#/documents/rtc.html"],
+      "locator": "research/productive-capacity/relearn.md#what-the-machine-learned",
+      "reason": "The real-world setup and Figure 6 define inference latency and the throughput measure across 480 episodes."
+    },
+    {
+      "source": "claim:relearn-premium",
+      "relation": "uses",
+      "targets": ["claim:relearn-transfer", "claim:relearn-reward", "claim:relearn-delay", "claim:doctoral-portability"],
+      "locator": "research/productive-capacity/relearn.md#who-keeps-the-premium",
+      "reason": "Require a transferable skill beyond a reusable rule, enough surplus after execution and a channel for the worker to earn it."
+    },
+    {
+      "source": "research/productive-capacity/relearn.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/doctoral.md", "research/productive-capacity/sim-choice.md",
+        "research/productive-capacity/robotics.md", "research/productive-capacity/autonomy.md",
+        "q:capacity.factory", "q:worlds.review", "q:worlds.capital"
+      ],
+      "locator": "research/productive-capacity/relearn.md#who-keeps-the-premium",
+      "reason": "Place the comparison alongside controller choice, paid execution and worker training. No existing question about unit cost or national gains closes here."
+    }
+  ]
+}
