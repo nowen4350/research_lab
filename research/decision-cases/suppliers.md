@@ -22,6 +22,8 @@ Other origins gained 375,789 in the one-year comparison, offsetting 31.8% of the
 
 ## The current lead
 
+[Follow-up in Chinese filings](honghai.md) identifies a supplier to Midea Refrigeration Equipment (Thailand) and the equipment delivered to its supplier. The specific US model remains open.
+
 | Evidence | Supported connection | Missing connection |
 |---|---|---|
 | [7 April 2025 description](https://www.zauba.com/5-10-exports-from-lazaro-cardenas-thailand-l0cnwsauvrhd), Savannah | Frigidaire FHWC063TC1, item B0CFYG2511, 3040 and a consolidator acting for Midea Refrigeration Equipment (Thailand). [Electrolux product sheet, p. 1](https://na2.electroluxmedia.com/Original/Electrolux/Electrolux%20Assets/Document/Product%20Specifications%20Sheet/English/FHWC063TC_EN.pdf#page=1) confirms 6,000 Btu/h. | No installed parts list. |

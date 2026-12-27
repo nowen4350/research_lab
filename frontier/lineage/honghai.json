@@ -1,0 +1,135 @@
+{
+  "nodes": [
+    {
+      "id": "claim:honghai-owner",
+      "title": "Wuhan Honghai reports 99% direct and 1% indirect ownership in the Thai company.",
+      "status": "conditional",
+      "test": "Check the two holding columns and the Thai entity name against both reporting dates."
+    },
+    {
+      "id": "claim:honghai-parts",
+      "title": "Honghai reports Thai component supply and identifies Midea Refrigeration Equipment (Thailand) in the AC pipe business.",
+      "status": "conditional",
+      "test": "Obtain the actual purchase order and check the end product before assigning any units."
+    },
+    {
+      "id": "claim:honghai-machines",
+      "title": "The equipment table names suppliers of molding, manipulation, controls and retrofits for Thai Honghai.",
+      "status": "conditional",
+      "test": "Check delivered equipment, commissioning and dependence on imported spares."
+    },
+    {
+      "id": "claim:honghai-orders",
+      "title": "Midea Group accounts for 84.64 percent by value of Thai Honghai raw material reserves for new orders in the inquiry.",
+      "status": "conditional",
+      "test": "Reconcile all fourteen entries. Do not infer buyer dependence or days of supply."
+    }
+  ],
+  "links": [
+    {
+      "source": "claim:honghai-owner",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/honghai.py",
+        "research/decision-cases/honghai.json#/documents/hh-annual",
+        "research/decision-cases/honghai.json#/documents/hh-h1"
+      ],
+      "locator": "research/decision-cases/honghai.md#what-the-chinese-filings-establish",
+      "reason": "Check the two holding columns and the Thai entity name against both reporting dates."
+    },
+    {
+      "source": "research/decision-cases/honghai.md",
+      "relation": "reports",
+      "targets": [
+        "claim:honghai-owner"
+      ],
+      "locator": "research/decision-cases/honghai.md#what-the-chinese-filings-establish",
+      "reason": "Preserve the evidence scope and failure test for this link."
+    },
+    {
+      "source": "claim:honghai-parts",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/honghai.py",
+        "research/decision-cases/honghai.json#/documents/hh-bse",
+        "research/decision-cases/honghai.json#/documents/hh-audit"
+      ],
+      "locator": "research/decision-cases/honghai.md#what-the-chinese-filings-establish",
+      "reason": "Obtain the actual purchase order and check the end product before assigning any units."
+    },
+    {
+      "source": "research/decision-cases/honghai.md",
+      "relation": "reports",
+      "targets": [
+        "claim:honghai-parts"
+      ],
+      "locator": "research/decision-cases/honghai.md#what-the-chinese-filings-establish",
+      "reason": "Preserve the evidence scope and failure test for this link."
+    },
+    {
+      "source": "claim:honghai-machines",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/honghai.py",
+        "research/decision-cases/honghai.json#/documents/hh-bse",
+        "research/decision-cases/honghai.json#/documents/hh-audit"
+      ],
+      "locator": "research/decision-cases/honghai.md#what-the-chinese-filings-establish",
+      "reason": "Check delivered equipment, commissioning and dependence on imported spares."
+    },
+    {
+      "source": "research/decision-cases/honghai.md",
+      "relation": "reports",
+      "targets": [
+        "claim:honghai-machines"
+      ],
+      "locator": "research/decision-cases/honghai.md#what-the-chinese-filings-establish",
+      "reason": "Preserve the evidence scope and failure test for this link."
+    },
+    {
+      "source": "claim:honghai-orders",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/honghai.py",
+        "research/decision-cases/honghai.json#/documents/hh-bse",
+        "research/decision-cases/honghai.json#/documents/hh-audit",
+        "field:research/decision-cases/honghai.json#/new_order_reserve/totals/all_customers",
+        "field:research/decision-cases/honghai.json#/new_order_reserve/totals/midea_group",
+        "field:research/decision-cases/honghai.json#/new_order_reserve/totals/group_basis_points"
+      ],
+      "locator": "research/decision-cases/honghai.md#the-denominator-trap",
+      "reason": "Reconcile all fourteen entries. Do not infer buyer dependence or days of supply."
+    },
+    {
+      "source": "research/decision-cases/honghai.md",
+      "relation": "reports",
+      "targets": [
+        "claim:honghai-orders"
+      ],
+      "locator": "research/decision-cases/honghai.md#the-denominator-trap",
+      "reason": "Preserve the evidence scope and failure test for this link."
+    },
+    {
+      "source": "research/decision-cases/honghai.md",
+      "relation": "context",
+      "targets": [
+        "claim:window-lead",
+        "claim:window-stock",
+        "q:capacity.graph",
+        "q:capacity.cooling"
+      ],
+      "locator": "research/decision-cases/honghai.md#what-would-change-the-decision",
+      "reason": "Company identity cannot assign components to a US shipment or a loss rate."
+    },
+    {
+      "source": "research/decision-cases/honghai.md",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/honghai.json",
+        "research/decision-cases/test_honghai.py"
+      ],
+      "locator": "research/decision-cases/honghai.md#checks",
+      "reason": "The ledger records each dated relationship and the four underlying disclosures."
+    }
+  ]
+}

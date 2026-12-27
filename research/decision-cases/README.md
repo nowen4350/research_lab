@@ -4,7 +4,7 @@
 
 The most useful finding came from a failure. **All three screens missed all three large declines among five types of air conditioners.** Looking inside that market changes what a buyer should investigate.
 
-[Supplier trace](suppliers.md) · [Cooling](#which-air-conditioners-would-fit) · [Import desk](#who-gets-a-supplier-review) · [Texas](#when-should-a-data-center-pause) · [Future test](#what-will-fail-in-2027) · [Checks](#checks)
+[Supplier trace](suppliers.md) · [Honghai filings](honghai.md) · [Cooling](#which-air-conditioners-would-fit) · [Import desk](#who-gets-a-supplier-review) · [Texas](#when-should-a-data-center-pause) · [Future test](#what-will-fail-in-2027) · [Checks](#checks)
 
 We committed the [plan](plan.md) in [3b9a9ad](https://github.com/nowen4350/research_lab/commit/3b9a9adf5884ec0ffe600077a49ae8ea93133099) and [decision digests](lock.json) in [33274bb](https://github.com/nowen4350/research_lab/commit/33274bb29d8454766f2d63383a2090d775abd2c5) before retrieving the July 2026 Census tape and scored ERCOT workbooks. Both tests are retrospective. The lab had already studied [hourly demand](../capital-worlds/power.md), [earlier import declines](../reallocation/) and [air conditioners through October 2026](../trade-stop/cooling.md). In particular, the five July 2026 AC quantities already appear in [earlier monthly series](../../proofs/Studies/ThaiClock.lean). The AC investigation below is exploratory. Removing those five lines leaves both primary budgets and every hit count unchanged. We compare explicit rules. Neither a manager's actual selections nor realized savings were observed.
 
