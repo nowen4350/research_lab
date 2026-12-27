@@ -1,0 +1,69 @@
+{
+  "plan": "9f1e371a860ef814925fbb860b9877fb632855a935befdafa2c86e0701ba0e5d",
+  "code": "4f1eaf5976507b200d6688288ffe64089d85e12796d71efdefe2e2eef59890a0",
+  "population": "ad23192577d2362d5a2e8c42ce82c190bb611d1c0c0ad64803805350b7757f71",
+  "counts": {
+    "C": 66,
+    "U": 23
+  },
+  "sources": {
+    "models.json": "5c66dd81b1121077db38489366f1a4dc798cbcc83f9564aae66575e02284db00",
+    "allproviders.json": "fffaf186abc2c487220a813b48fe8e7dba4df9f3f607fe512e3d80d0b611826c"
+  },
+  "providers": 137,
+  "calls": [
+    [
+      "C",
+      "US",
+      "uncapped",
+      ">",
+      1,
+      2
+    ],
+    [
+      "U",
+      "CN+SG",
+      "uncapped",
+      "<",
+      1,
+      2
+    ],
+    [
+      "C",
+      "outsideCN",
+      "affordable",
+      ">=",
+      9,
+      10
+    ],
+    [
+      "C",
+      "gap",
+      "affordable",
+      ">=",
+      1,
+      10
+    ],
+    [
+      "C",
+      "outsideUS",
+      "affordable",
+      ">",
+      "outsideCN+SG"
+    ],
+    [
+      "C",
+      "verifiedPair",
+      "affordable",
+      "<",
+      1,
+      2
+    ]
+  ],
+  "predictions": "07a6c57d4f4f20964f7faae18819939d79268348c9696441a2c38d594bf5ef53",
+  "timedCalls": [
+    "recent>cheap",
+    "pair>=cheap+2",
+    "cross>=pair"
+  ]
+}
