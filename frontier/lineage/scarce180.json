@@ -1,0 +1,534 @@
+{
+  "nodes": [
+    {
+      "id": "claim:scarce180-usage",
+      "title": "Task time, public commits and releases measure different gains and new app usage trails entry",
+      "status": "exploratory",
+      "test": "Compare completion and assignment denominators. Separate the two September accounts and replicate three-month consumption by cohort and platform."
+    },
+    {
+      "id": "claim:scarce180-accounts",
+      "title": "Removing all reported R&D leaves operating costs of 42.846% and 85.918% of sales in two 2025 statements",
+      "status": "conditional",
+      "test": "Reconcile cost of revenue, selling and administrative expenses independently. Check reporting periods, subsequent costs and prices."
+    },
+    {
+      "id": "assumption:scarce180-fixed",
+      "title": "Sales and other costs are unchanged when all R&D expense is removed",
+      "status": "scenario",
+      "test": "Trace operating changes and development costs outside R&D. Test a revised price and changed service volume."
+    },
+    {
+      "id": "claim:scarce180-bea",
+      "title": "Eliminating two industries’ value added yields under 1% of final demand in 384 of 402 BEA industries",
+      "status": "conditional",
+      "test": "Check the original six results and all 402 columns for each measure. Keep unreported purchases unknown. Separate direct purchases from value added."
+    },
+    {
+      "id": "assumption:scarce180-recipes",
+      "title": "Use 2017 input proportions, industry value-added shares and full pass-through with unchanged sourcing",
+      "status": "scenario",
+      "test": "Recalculate with changed sourcing, internal programming and measured contract pass-through."
+    },
+    {
+      "id": "model:scarce180-plans",
+      "title": "Best optional workloads under time, execution, review and deployment limits",
+      "status": "scenario",
+      "test": "Enumerate fills and feasible portfolios independently, including zero limits and ties."
+    },
+    {
+      "id": "assumption:scarce180-timing",
+      "title": "Same deadline, costs and quality except the stated change, independent optional jobs and no salvage",
+      "status": "scenario",
+      "test": "Require qualification before the deadline. Reprice migration and verify that the two uses can run together."
+    },
+    {
+      "id": "claim:scarce180-service",
+      "title": "Waiving creation permits 600 paid requests worth 3200 while one additional feasible request adds zero",
+      "status": "conditional",
+      "test": "Vary time, compute and deployment separately. Check the fourth and fifth feasible requests beyond a full batch."
+    },
+    {
+      "id": "claim:scarce180-time",
+      "title": "At two per minute a fixed supply of 1200 operator minutes clears and buyers keep 800",
+      "status": "conditional",
+      "test": "Change the two groups’ gross benefits, minute supply, operator outside earnings or allocation rule."
+    },
+    {
+      "id": "claim:scarce180-slot",
+      "title": "With switching, free creation cuts the second slot’s value from 10 to zero and raises the third’s from zero to 10",
+      "status": "conditional",
+      "test": "Enumerate the four portfolios with and without each slot. Check the sign against the gain in each access state."
+    },
+    {
+      "id": "claim:scarce180-physical",
+      "title": "A valuable local substitution can leave another input binding or displace a rival order",
+      "status": "exploratory",
+      "test": "Compare net accepted units across buyers at the same horizon. Repeat the transfer and incumbent tests on independent observations."
+    },
+    {
+      "id": "model:scarce180-game",
+      "title": "A controller chooses a demand anticipating refusal and its own subsequent willingness to deny",
+      "status": "scenario",
+      "test": "Solve every terminal payoff backward including ties and a worthless or costly threat."
+    },
+    {
+      "id": "assumption:scarce180-rules",
+      "title": "Public payoffs and fallback, fixed demand before denial, no commitment to act and access after concession",
+      "status": "scenario",
+      "test": "Allow direct denial, a revised demand or nonperformance after concession. Observe the actual sequence and who could still act."
+    },
+    {
+      "id": "claim:scarce180-leverage",
+      "title": "Concession, denial and silence depend separately on buyer loss and controller value",
+      "status": "conditional",
+      "test": "Check incentive compatibility at all three decisions. Hold buyer loss fixed and change the value of disruption or implementation cost."
+    },
+    {
+      "id": "claim:scarce180-backup",
+      "title": "A public backup costing 3 and cutting loss from 12 to 4 can increase the buyer’s burden from 6 to 7",
+      "status": "conditional",
+      "test": "Raise the concession cost to 14, deepen the backup or fix the controller’s choice before the investment."
+    },
+    {
+      "id": "assumption:scarce180-equal",
+      "title": "The controller values disruption one for one with residual loss after a visible backup, with no normal service change",
+      "status": "scenario",
+      "test": "Measure lost sales, independent objectives and alternative earnings. Compare with zero benefit and unchanged disruption value."
+    },
+    {
+      "id": "claim:scarce180-conflict",
+      "title": "Historical wage and rent responses and bargaining models leave the ordering of conflict incentives open",
+      "status": "exploratory",
+      "test": "Require held-out improvement against prior violence, governance and prices for each channel with reporting coverage and placebo leads."
+    },
+    {
+      "id": "claim:scarce180-award",
+      "title": "Earlier acceptance raises the extra cells from 252 to 420 million at constant output per delivery day",
+      "status": "conditional",
+      "test": "Compare the four loss cells under the same proxy loading and opening stock. Test the premium against both gains and measure the displaced orders."
+    },
+    {
+      "id": "assumption:scarce180-award",
+      "title": "A switch advances acceptance from 90 to 30 days with a fixed premium worth 300 million cells at a common unit contribution",
+      "status": "scenario",
+      "test": "Time the full qualification cycle, audit the plant recipe and obtain competing bids and margins. Reprice the extra flow if the delivery period changes."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:scarce180-usage"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-reached-users",
+      "reason": "Compare a randomized task, a matched event study and new marketplace cohorts at their own endpoints."
+    },
+    {
+      "source": "claim:scarce180-usage",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/google.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/shipping.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/mit.html"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-reached-users",
+      "reason": "Google pp. 7–8 and Table III. Demirer, Musolff and Yang, 6 September 2026, Fig. 1, Table 6, section 7.2 and note 30. Check the earlier MIT Sloan figures against that revision."
+    },
+    {
+      "source": "claim:scarce180-usage",
+      "relation": "context",
+      "targets": [
+        "https://www.nber.org/papers/w35275"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-reached-users",
+      "reason": "The NBER record identifies the September revision of working paper 35275."
+    },
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:scarce180-accounts",
+        "claim:scarce180-bea"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#how-large-is-the-existing-bill",
+      "reason": "Use two separate accounting comparisons to set scales for selected cost changes."
+    },
+    {
+      "source": "claim:scarce180-accounts",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/msft.html",
+        "research/productive-capacity/bottleneck-files.json#/documents/cloud.pdf",
+        "research/productive-capacity/scarcity.py",
+        "research/productive-capacity/test_scarce180.py",
+        "field:research/productive-capacity/scarce180.json#/companies/Microsoft/remaining_expenses_pct",
+        "field:research/productive-capacity/scarce180.json#/companies/Cloudflare/remaining_expenses_pct"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#how-large-is-the-existing-bill",
+      "reason": "Microsoft FY2025 Income Statements and Cloudflare CY2025 p. 5 supply the revenue, R&D, profit and expense lines. Reconcile the residual against the other costs."
+    },
+    {
+      "source": "claim:scarce180-accounts",
+      "relation": "assumes",
+      "targets": [
+        "assumption:scarce180-fixed"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#how-large-is-the-existing-bill",
+      "reason": "A change in remaining expenses or sales would reopen both pro forma margins."
+    },
+    {
+      "source": "claim:scarce180-bea",
+      "relation": "uses",
+      "targets": [
+        "data/collections/production-v1.json#/sources/bea",
+        "data/collections/inputs.py",
+        "research/productive-capacity/free_build.sql",
+        "research/productive-capacity/cost.sql",
+        "research/productive-capacity/bottleneck_data.py",
+        "research/productive-capacity/test_scarce180.py",
+        "research/productive-capacity/README.md",
+        "field:research/productive-capacity/scarce180.json#/production/software/under_1pct",
+        "field:research/productive-capacity/scarce180.json#/production/software/complete_embodied",
+        "field:research/productive-capacity/scarce180.json#/production/hosting/under_1pct"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#how-large-is-the-existing-bill",
+      "reason": "Use 2017 detailed industry requirements and use rows T005 and T018. Compare the existing six-sector calculation and check missing cells with a separate fixture."
+    },
+    {
+      "source": "claim:scarce180-bea",
+      "relation": "assumes",
+      "targets": [
+        "assumption:scarce180-recipes"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#how-large-is-the-existing-bill",
+      "reason": "The accounting exercise removes whole sector value added at constant technology."
+    },
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:scarce180-service",
+        "claim:scarce180-time"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-one-more-minute-buys",
+      "reason": "Compare fixed-price rationing with a separate price that clears a market for operator time."
+    },
+    {
+      "source": "model:scarce180-plans",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/scarcity.py",
+        "research/productive-capacity/test_scarce180.py",
+        "lean:ResearchLab.Scarcity.value",
+        "lean:ResearchLab.Scarcity.surplus",
+        "lean:Studies.ScarceInputs.worth",
+        "lean:Studies.ScarceInputs.best"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#proofs-and-replay",
+      "reason": "Compare an independent assignment enumeration with both Python optimizers and the exact nonnegative value definitions."
+    },
+    {
+      "source": "model:scarce180-plans",
+      "relation": "assumes",
+      "targets": [
+        "assumption:scarce180-timing"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#which-slot-matters",
+      "reason": "The comparisons permit switching by the deadline, with prior plans still feasible."
+    },
+    {
+      "source": "claim:scarce180-service",
+      "relation": "uses",
+      "targets": [
+        "model:scarce180-plans",
+        "field:research/productive-capacity/scarce180.json#/software/free/base/value",
+        "field:research/productive-capacity/scarce180.json#/software/free/one_extra_task/requests"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-one-more-minute-buys",
+      "reason": "Charge execution per request and adoption per opened tool. A partial last batch can be declined."
+    },
+    {
+      "source": "claim:scarce180-service",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Scarcity.expensive",
+        "lean:ResearchLab.Scarcity.adjacent",
+        "lean:Studies.ScarceInputs.no_purchase",
+        "lean:Studies.ScarceInputs.target"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#proofs-and-replay",
+      "reason": "At a margin of eight per request, twelve requests cannot cover 152. With fee 32 and 600 or 601 slots, both 50 and 51 tools are feasible."
+    },
+    {
+      "source": "claim:scarce180-time",
+      "relation": "uses",
+      "targets": [
+        "model:scarce180-plans"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-one-more-minute-buys",
+      "reason": "The time price adds four per request. Two groups of 50 tools have gross returns of ten and eight. Independently verify aggregate demand and payments."
+    },
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/sraffa1926.html"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-one-more-minute-buys",
+      "reason": "Sraffa, The Laws of Returns under Competitive Conditions, shared factor discussion and passage before note 4. A local approximation supplies no aggregate elasticity."
+    },
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:scarce180-slot"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#which-slot-matters",
+      "reason": "Compare marginal values at consecutive capacities under the same fee change."
+    },
+    {
+      "source": "claim:scarce180-slot",
+      "relation": "uses",
+      "targets": [
+        "model:scarce180-plans",
+        "field:research/productive-capacity/scarce180.json#/offers/displacement/priced/loss",
+        "field:research/productive-capacity/scarce180.json#/offers/both_fit/free/loss"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#which-slot-matters",
+      "reason": "Keep the incumbent job feasible where it fits. Review for both jobs is available in the numerical reversal."
+    },
+    {
+      "source": "claim:scarce180-slot",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Scarcity.saving",
+        "lean:ResearchLab.Scarcity.complement",
+        "lean:ResearchLab.Scarcity.incidence",
+        "lean:Studies.ScarceInputs.optimal",
+        "lean:Studies.ScarceInputs.reversal"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#proofs-and-replay",
+      "reason": "One use has a fixed margin and adoption charge. Across uses both the extra slot and fee relief weakly increase value. Enumerate the two Boolean decisions."
+    },
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:scarce180-physical",
+        "claim:scarce180-award"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-survives-a-global-stop",
+      "reason": "Challenge the interpretation of a single buyer's scarcity using observed outcomes and the physical scenarios."
+    },
+    {
+      "source": "claim:scarce180-physical",
+      "relation": "uses",
+      "targets": [
+        "claim:adv-pilot",
+        "claim:adv-weights"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#which-slot-matters",
+      "reason": "The sole positive permitting decision shrinks from 9.78 points to about 0.05 when cities are weighted by prior watts."
+    },
+    {
+      "source": "claim:scarce180-award",
+      "relation": "uses",
+      "targets": [
+        "claim:physical180-aam",
+        "research/trade-stop/solar_battery_inputs.json#/files/aam.pdf",
+        "research/productive-capacity/test_scarce180.py",
+        "field:research/trade-stop/solar_battery_results.json#/battery/loss_million_by_usable_pct/50/90",
+        "field:research/trade-stop/solar_battery_results.json#/battery/loss_million_by_usable_pct/100/90",
+        "field:research/trade-stop/solar_battery_results.json#/battery/loss_million_by_usable_pct/50/30",
+        "field:research/trade-stop/solar_battery_results.json#/battery/loss_million_by_usable_pct/100/30"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-survives-a-global-stop",
+      "reason": "Subtract full-flow losses from half-flow losses for the same Sparks order at each wait. Test the shorter wait against USITC 5719 PDF p. 104 on typical qualification times."
+    },
+    {
+      "source": "claim:scarce180-award",
+      "relation": "assumes",
+      "targets": [
+        "assumption:scarce180-award"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-survives-a-global-stop",
+      "reason": "A fixed premium between those two gains changes the award decision. A premium proportional to delivery days preserves rejection. The accelerated qualification is hypothetical."
+    },
+    {
+      "source": "claim:scarce180-physical",
+      "relation": "uses",
+      "targets": [
+        "claim:stop180-loss",
+        "claim:stop180-transfer",
+        "research/trade-stop/stop180.md",
+        "claim:scarce180-slot",
+        "claim:scarce180-award"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-survives-a-global-stop",
+      "reason": "Use the worldwide goods stop, vehicle electronics counterexample, conditional anode allocation and failed joint transfer test. Check each buyer’s remaining feasible plan."
+    },
+    {
+      "source": "claim:scarce180-physical",
+      "relation": "context",
+      "targets": [
+        "claim:adv-join",
+        "claim:domestic",
+        "claim:adv-menu"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-survives-a-global-stop",
+      "reason": "Keep share, ownership and competing bids distinct when comparing US and Chinese plants."
+    },
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:scarce180-leverage",
+        "claim:scarce180-backup"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-the-controller-can-capture",
+      "reason": "Follow the public response to a threatened loss through to a buyer's investment decision."
+    },
+    {
+      "source": "model:scarce180-game",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/scarcity.py",
+        "research/productive-capacity/test_scarce180.py",
+        "lean:ResearchLab.Scarcity.Outcome",
+        "lean:ResearchLab.Scarcity.outcome"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#proofs-and-replay",
+      "reason": "Check the encoded sequential rule independently with pairs of payoffs in 46656 games."
+    },
+    {
+      "source": "model:scarce180-game",
+      "relation": "assumes",
+      "targets": [
+        "assumption:scarce180-rules"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-the-controller-can-capture",
+      "reason": "The controller cannot bypass the demand or commit to carry out a costly threat."
+    },
+    {
+      "source": "claim:scarce180-leverage",
+      "relation": "uses",
+      "targets": [
+        "model:scarce180-game",
+        "model:scarce180-plans"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-the-controller-can-capture",
+      "reason": "Use the loss in reoptimized value as the buyer’s stake and vary the controller’s return separately."
+    },
+    {
+      "source": "claim:scarce180-leverage",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Scarcity.denial",
+        "lean:ResearchLab.Scarcity.concession",
+        "lean:Studies.ScarceInputs.three_responses"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#proofs-and-replay",
+      "reason": "Verify strict thresholds including loss 12 under altered concession costs and zero benefit from disruption."
+    },
+    {
+      "source": "claim:scarce180-backup",
+      "relation": "uses",
+      "targets": [
+        "claim:scarce180-leverage"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-the-controller-can-capture",
+      "reason": "Solve the game again before subtracting the certain backup fee. Compare the residual losses of four and three."
+    },
+    {
+      "source": "claim:scarce180-backup",
+      "relation": "assumes",
+      "targets": [
+        "assumption:scarce180-equal"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-the-controller-can-capture",
+      "reason": "This backup comparison and the interval for denial require the controller's benefit to move with buyer loss."
+    },
+    {
+      "source": "claim:scarce180-backup",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Scarcity.window"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-the-controller-can-capture",
+      "reason": "With a fixed concession cost of six and costs two and one, denial occurs above three through six inclusive."
+    },
+    {
+      "source": "claim:scarce180-backup",
+      "relation": "context",
+      "targets": [
+        "claim:award-response"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-the-controller-can-capture",
+      "reason": "Vary who can still respond after an observable commitment."
+    },
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:scarce180-conflict"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-would-predict-conflict",
+      "reason": "Check whether evidence on conflict supports ranking channels by scarcity alone."
+    },
+    {
+      "source": "claim:scarce180-conflict",
+      "relation": "uses",
+      "targets": [
+        "claim:scarce180-leverage",
+        "research/productive-capacity/bottleneck-files.json#/documents/dube2013.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/resource.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/fearon.pdf"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-would-predict-conflict",
+      "reason": "Dube and Vargas p. 1385 on coffee and oil. Acemoglu et al., July 2011, Propositions 3–4 on competitive equilibria. Fearon p. 381 on information and commitment. None estimates channel-specific payoffs."
+    },
+    {
+      "source": "research/productive-capacity/scarce180.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/scarce180.py",
+        "research/productive-capacity/scarce180.json",
+        "proofs/CheckScarceInputs.lean",
+        "lean:Studies.ScarceInputs.comparison"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#proofs-and-replay",
+      "reason": "The driver, saved aggregates and integer reader connect the two programs to the numerical comparison."
+    },
+    {
+      "source": "q:capacity.software",
+      "relation": "context",
+      "targets": [
+        "claim:scarce180-bea"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#how-large-is-the-existing-bill",
+      "reason": "Extend the six industry benchmark without changing its original test."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "context",
+      "targets": [
+        "claim:scarce180-physical",
+        "claim:scarce180-leverage",
+        "claim:scarce180-backup"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-the-controller-can-capture",
+      "reason": "These sign reversals identify measurements needed before comparing national leverage."
+    },
+    {
+      "source": "q:capacity.resources",
+      "relation": "context",
+      "targets": [
+        "claim:scarce180-conflict"
+      ],
+      "locator": "research/productive-capacity/scarce180.md#what-would-predict-conflict",
+      "reason": "A channel-specific held-out test of regional conflict remains open."
+    }
+  ]
+}
