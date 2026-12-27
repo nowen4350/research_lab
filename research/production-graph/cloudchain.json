@@ -1,0 +1,126 @@
+{
+  "sources": {
+    "cc_code": "https://aws.amazon.com/blogs/machine-learning/supercharge-your-development-with-claude-code-and-amazon-bedrock-prompt-caching/",
+    "cc_agreement": "https://www.anthropic.com/news/anthropic-amazon-compute",
+    "cc_rainier": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+    "cc_concrete": "https://www.concreteinnovations.com/2025winners/new-carlisle-data-center-campus",
+    "cc_utility": "https://www.indianamichiganpower.com/company/news/view?releaseID=10036",
+    "cc_order": "https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/2b48cf93-d9ee-ef11-be20-001dd80b8c52/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46097_021925.pdf",
+    "cc_coding": "https://arxiv.org/pdf/2602.05712v1"
+  },
+  "edges": [
+    ["service:Claude Code", "released_by", "company:Anthropic", "cc_code"],
+    ["service:Claude Code", "example_main_model", "model:Claude Sonnet 4", "cc_code"],
+    ["service:Claude Code", "example_endpoint", "service:Amazon Bedrock", "cc_code"],
+    ["model:Claude Sonnet 4", "offered_by", "company:Anthropic", "cc_code"],
+    ["service:Amazon Bedrock", "offered_by", "company:Amazon Web Services", "cc_agreement"],
+    ["company:Anthropic", "signed_compute_agreement_with", "company:Amazon", "cc_agreement"],
+    ["company:Anthropic", "primary_cloud_provider", "company:Amazon Web Services", "cc_agreement"],
+    ["company:Anthropic", "trains_and_serves_claude_on", "chip:Trainium2", "cc_agreement"],
+    ["company:Anthropic", "runs_workloads_on", "case:Project Rainier", "cc_rainier"],
+    ["company:Amazon Web Services", "deployed", "case:Project Rainier", "cc_rainier"],
+    ["case:Project Rainier", "uses_design", "design:Trainium2 UltraServer", "cc_rainier"],
+    ["design:Trainium2 UltraServer", "configured_with", "server:Trainium2 server", "cc_rainier", 4],
+    ["server:Trainium2 server", "specifies", "chip:Trainium2", "cc_rainier", 16],
+    ["chip:Trainium2", "designed_by", "company:Amazon Web Services", "cc_rainier"],
+    ["case:Project Rainier", "has_site_in", "case:AWS St. Joseph County", "cc_rainier"],
+    ["case:AWS St. Joseph County", "classified_as", "class:non-crypto data center", "cc_rainier"],
+    ["case:AWS St. Joseph County", "discussed_in", "tariff:I&M Cause 46097", "cc_order"],
+    ["tariff:I&M Cause 46097", "utility", "company:Indiana Michigan Power Company", "cc_order"],
+    ["tariff:I&M Cause 46097", "settling_party", "company:Amazon Data Services, Inc.", "cc_order"],
+    ["company:Indiana Michigan Power Company", "supplies", "flow:delivered electricity", "cc_order"],
+    ["company:Amazon Web Services", "announced", "case:AWS New Carlisle", "cc_utility"],
+    ["case:AWS New Carlisle", "contains", "material:concrete", "cc_concrete"],
+    ["case:AWS New Carlisle", "concrete_contractor", "company:Concrete Strategies", "cc_concrete"],
+    ["case:AWS New Carlisle", "uses_blend", "product:CarbonSense Cement", "cc_concrete"],
+    ["product:CarbonSense Cement", "developed_by", "company:Ozinga", "cc_concrete"],
+    ["case:AWS New Carlisle", "concrete_material_supplier", "company:Ozinga", "cc_concrete"]
+  ],
+  "unresolved": [
+    {
+      "from": "service:Amazon Bedrock",
+      "relation": "served_this_sonnet_4_request_on",
+      "to": "case:Project Rainier",
+      "sources": ["cc_code", "cc_agreement", "cc_rainier"],
+      "gap": "No model invocation to cluster mapping. The later fleet statement pools training and serving."
+    },
+    {
+      "from": "case:AWS St. Joseph County",
+      "relation": "same_building_as",
+      "to": "case:AWS New Carlisle",
+      "sources": ["cc_rainier", "cc_utility", "cc_order", "cc_concrete"],
+      "gap": "The 2024 USD 11 billion announcements match at project scale. No building ID joins the concrete work to a serving machine."
+    }
+  ],
+  "service": {
+    "example_main_profile": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+    "source": "cc_code",
+    "gpu_or_accelerator_j_per_request": null,
+    "meter_kwh_per_request": null,
+    "site_load_mw": null
+  },
+  "installation": {
+    "source": "cc_rainier",
+    "basis": "One UltraServer design. No count of units per site or per request."
+  },
+  "provider_report": {
+    "source": "cc_agreement",
+    "trainium2_chips_strictly_more_than": 1000000,
+    "new_capacity_up_to_gw": 5,
+    "basis": "Claude training and serving across the fleet. Anthropic reports an upper limit on new capacity. No site or inference allocation."
+  },
+  "tariff": {
+    "source": "cc_order",
+    "single_site_threshold_mw": 70,
+    "aggregated_threshold_mw": 150,
+    "basis": "Contract capacity for large load terms. No measured demand or bill."
+  },
+  "benchmark": {
+    "source": "cc_coding",
+    "scope": "HumanEval function generation. Qwen2.5-Coder, NVIDIA A10 24 GB, pyNVML at 10 Hz. GPU prefill and decode. No host, facility, training, construction or execution of generated code.",
+    "tasks_before_exclusions": 164,
+    "retained_per_cell": null,
+    "max_generated_tokens": {"0-shot": 300, "2-shot": 300, "0-shot CoT": 2000},
+    "limitations": "The paper reports outlier removal without cell counts. No paired errors or session totals. Pass@1 is the share of first attempts passing benchmark tests. User acceptance is unknown.",
+    "columns": ["model", "prompt", "mean_input_tokens", "mean_output_tokens", "pass_at_1_pct", "mean_gpu_j", "sd_gpu_j"],
+    "rows": [
+      ["Qwen2.5-Coder-3B", "0-shot", 137, 260, 63, 1021, 229],
+      ["Qwen2.5-Coder-3B", "2-shot", 505, 241, 65, 1000, 376],
+      ["Qwen2.5-Coder-3B", "0-shot CoT", 145, 82, 69, 334, 230],
+      ["Qwen2.5-Coder-7B", "0-shot", 137, 107, 69, 575, 391],
+      ["Qwen2.5-Coder-7B", "2-shot", 504, 97, 69, 541, 456],
+      ["Qwen2.5-Coder-7B", "0-shot CoT", 145, 107, 74, 576, 421]
+    ]
+  },
+  "scenario": {
+    "before_calls": 0,
+    "after_calls": 1000,
+    "assumption": "Scale each published mean at unchanged benchmark mix and setup. Added GPU energy only. No service attribution, user acceptance, displaced work or net economy-wide effect."
+  },
+  "results": {
+    "links": 26,
+    "joins": [
+      "class:non-crypto data center",
+      "flow:delivered electricity",
+      "material:concrete"
+    ],
+    "chips_per_ultraserver": 64,
+    "scenario": {
+      "0-shot": {
+        "added_gpu_kwh_3b": 0.283611,
+        "added_gpu_kwh_7b": 0.159722,
+        "gpu_j_3b_minus_7b_per_call": 446
+      },
+      "2-shot": {
+        "added_gpu_kwh_3b": 0.277778,
+        "added_gpu_kwh_7b": 0.150278,
+        "gpu_j_3b_minus_7b_per_call": 459
+      },
+      "0-shot CoT": {
+        "added_gpu_kwh_3b": 0.092778,
+        "added_gpu_kwh_7b": 0.16,
+        "gpu_j_3b_minus_7b_per_call": -242
+      }
+    }
+  }
+}

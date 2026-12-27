@@ -1,0 +1,143 @@
+{
+  "as_of": "2026-12-27",
+  "directory": "cloudchain/v1",
+  "library": {
+    "arxiv": "reading-04566c8439fd6f69",
+    "scope": "lab-papers search --source arxiv, all years, newest first. Scope, query, limit and hits before web verification.",
+    "searches": [
+      [
+        "title",
+        "energy \"code generation\"",
+        20,
+        9
+      ],
+      [
+        "title",
+        "energy coding LLM",
+        10,
+        0
+      ],
+      [
+        "abstract",
+        "\"code generation\" \"energy consumption\" inference",
+        10,
+        16
+      ]
+    ],
+    "screen": "Read abstracts 2508.08332, 2604.02776 and 2602.05712. Selected the last for GPU measurements during generation and a same-family comparison. Checked its local body and versioned PDF. No exhaustive review, commercial dispatch logs or firm contracts in this search."
+  },
+  "documents": {
+    "code.html": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/supercharge-your-development-with-claude-code-and-amazon-bedrock-prompt-caching/",
+      "date": "2025-06-04",
+      "bytes": 1607186,
+      "sha256": "7ea67bfd5764cff3bb7ba7e07d604b9394599a5c1fef55d46158d052c0f967c0",
+      "format": "html",
+      "locator": "AWS, What is Claude Code? and Setting up Claude Code with Claude Sonnet 4 on Amazon Bedrock. September 2025 edit.",
+      "checks": [
+        {"text": "04 JUN 2025"},
+        {"text": "Claude Code is Anthropic’s AI coding assistant"},
+        {"text": "CLAUDE_CODE_USE_BEDROCK=1"},
+        {"text": "us.anthropic.claude-sonnet-4-20250514-v1:0"},
+        {"text": "ANTHROPIC_SMALL_FAST_MODEL"}
+      ]
+    },
+    "agreement.html": {
+      "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+      "date": "2026-04-20",
+      "bytes": 145224,
+      "sha256": "b72dd226d4aae60cf80c3700b5b755970aec6df043a8416ec967db245edc1b46",
+      "format": "html",
+      "locator": "Anthropic, opening two paragraphs and Infrastructure at scale. Company announcement only.",
+      "checks": [
+        {"text": "Apr 20, 2026"},
+        {"text": "agreement with Amazon"},
+        {"text": "train and serve Claude"},
+        {"text": "primary training and cloud provider"},
+        {"text": "over one million Trainium2 chips"},
+        {"text": "up to 5GW"}
+      ]
+    },
+    "rainier.html": {
+      "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+      "date": "2025-10-29",
+      "bytes": 243298,
+      "sha256": "876e6b7a95adc7e4cc7c8f5d202adb93ee86f6b7903379ac076bfe9ebc279bb1",
+      "format": "html",
+      "locator": "Amazon, updated project report. Opening, UltraServer description and cooling discussion.",
+      "checks": [
+        {"text": "Updated: October 29, 2025"},
+        {"text": "Anthropic already running workloads"},
+        {"text": "custom-designed AWS AI chip"},
+        {"text": "St. Joseph County, Indiana—one of the Project Rainier sites"}
+      ]
+    },
+    "concrete.html": {
+      "url": "https://www.concreteinnovations.com/2025winners/new-carlisle-data-center-campus",
+      "date": "2025",
+      "bytes": 689453,
+      "sha256": "6b4062667c202df5549fad41ac2a04a96ccfbe45a1cf1774534ba7a34609d5b7",
+      "format": "html",
+      "locator": "NRMCA Concrete Innovations, AWS Data Center, Description and Evidence, final project credits. Award year only.",
+      "checks": [
+        {"text": "2025 Award"},
+        {"text": "New Carlisle, Indiana"},
+        {"text": "CarbonSense Cement"},
+        {"text": "concrete contracting by Concrete Strategies"},
+        {"text": "concrete material and mix designs by Ozinga"}
+      ]
+    },
+    "utility.html": {
+      "url": "https://www.indianamichiganpower.com/company/news/view?releaseID=10036",
+      "date": "2025-02-19",
+      "bytes": 168876,
+      "sha256": "98abfdfd1df8c298b692121340542f2f5a65edebe60132b4502c33c3bf4eba26",
+      "format": "html",
+      "locator": "Indiana Michigan Power, opening, joint settlement and 2024 investment paragraph. Dates the order, locates the announced campus.",
+      "checks": [
+        {"text": "February 19, 2025"},
+        {"text": "Indiana Michigan Power"},
+        {"text": "Amazon Web Services (AWS)"},
+        {"text": "$11 billion"},
+        {"text": "New Carlisle"},
+        {"text": "one modification"}
+      ]
+    },
+    "order.pdf": {
+      "url": "https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/2b48cf93-d9ee-ef11-be20-001dd80b8c52/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46097_021925.pdf",
+      "date": "2025-02-19",
+      "bytes": 4996194,
+      "sha256": "b30dff310d647604571a1c21378cd2223effdb90be9a3a4feeb3f930702656f0",
+      "format": "pdf",
+      "locator": "Indiana Utility Regulatory Commission, Cause 46097. PDF pp. 3, 7, 12–13, 31, 49 and attached settlement p. 52.",
+      "checks": [
+        {"page": 3, "text": "I&M supplies electric service"},
+        {"page": 7, "text": "AWS’ hyper-scaler project"},
+        {"page": 13, "text": "$11 billion"},
+        {"page": 13, "text": "St. Joseph County"},
+        {"page": 49, "text": "approved as modified"},
+        {"page": 52, "text": "Indiana Michigan Power Company"},
+        {"page": 52, "text": "Amazon Data Services, Inc."}
+      ]
+    },
+    "coding.pdf": {
+      "url": "https://arxiv.org/pdf/2602.05712v1",
+      "date": "2026-02-05",
+      "bytes": 4358515,
+      "sha256": "d7553364554aad51b3415dc54fc8b9b9c9e8cb4b4604961b75d936cede51d8a3",
+      "format": "pdf",
+      "locator": "Solovyeva and Castor, arXiv:2602.05712v1, pp. 4–6, Tables 1 and 3, sections 3.4 and 6 (p. 10).",
+      "checks": [
+        {"page": 1, "text": "2602.05712v1"},
+        {"page": 4, "text": "HumanEval includes 164"},
+        {"page": 4, "text": "300 tokens"},
+        {"page": 4, "text": "2000 tokens"},
+        {"page": 5, "text": "NVIDIA A10 GPU"},
+        {"page": 5, "text": "pyNVML"},
+        {"page": 5, "text": "10Hz"},
+        {"page": 5, "text": "per inference"},
+        {"page": 10, "text": "removed outliers"}
+      ]
+    }
+  }
+}
