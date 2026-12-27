@@ -1,0 +1,251 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:controlgame-debate",
+      "status": "observed",
+      "title": "US controls, China's consultations and equipment incentives frame two conflicting CSIS interpretations of AMEC sales.",
+      "test": "Verify scope, timing, the basis of the 32% and whether specific support was contingent on the controls."
+    },
+    {
+      "id": "evidence:controlgame-amec",
+      "status": "observed",
+      "title": "AMEC reports product volumes, inventory, payment and revenue recognition terms and separate geography and product totals.",
+      "test": "Recheck the chamber unit, missing 2025 etch split, inventory movements, payment timing and customer acceptance."
+    },
+    {
+      "id": "evidence:controlgame-lam",
+      "status": "observed",
+      "title": "Lam Research geographic revenue can be aligned to December fiscal weeks and compared with yuan sales at annual average rates.",
+      "test": "Reconcile seven geographic rows, overlapping reports and the extra week before using a matched product denominator."
+    },
+    {
+      "id": "assumption:controlgame-stock",
+      "status": "hypothesis",
+      "title": "Sales draw only on reported opening stock and production. Residual exits can come from either vintage.",
+      "test": "Audit transfers, returns, reclassification and production definitions. Check how many sales match the actual grade and user."
+    },
+    {
+      "id": "assumption:controlgame-scale",
+      "status": "hypothesis",
+      "title": "Mainland and etch revenue share a common company total, with at most one million yuan error in approximate etch sales.",
+      "test": "Obtain the cross-tabulation, product-matched Lam revenue and transaction exchange rates. Test a changing scope."
+    },
+    {
+      "id": "assumption:controlgame-timing",
+      "status": "scenario",
+      "title": "An open order is on time, an incomplete restricted order is one year late and the government can verify the performance grant.",
+      "test": "Compare dates, other bids, delayed final payments and response to a common software price change, including failed applications."
+    },
+    {
+      "id": "model:controlgame-reply",
+      "status": "scenario",
+      "title": "A government anticipates a performance grant and a supplier's paid choice of when to complete the order.",
+      "test": "Vary reserve eligibility, payment shares, physical costs and visibility of failures."
+    },
+    {
+      "id": "claim:controlgame-milestones",
+      "status": "observed",
+      "title": "In eight matching AMEC project rows the first small-volume and baseline production disclosures came 991 and 1,205 days after China's challenge.",
+      "test": "Check alternate titles, omitted interim disclosures, project scope, spending reconciliation, customer acceptance and the actual production dates."
+    },
+    {
+      "id": "claim:controlgame-vintage",
+      "status": "conditional",
+      "title": "AMEC could sell 1,121–1,335 chambers made after 2022 over the next two years. The first year alone fell short of 441 new units.",
+      "test": "Check vintage allocations and the growth thresholds against independently accepted equipment and unrestricted schedules."
+    },
+    {
+      "id": "claim:controlgame-ratio",
+      "status": "conditional",
+      "title": "AMEC mainland etch revenue rose relative to Lam China across four transitions. Acceleration after 2022 remains unresolved.",
+      "test": "Rebuild in comparable units and test whether any change survives the supplier mix and demand trend."
+    },
+    {
+      "id": "claim:controlgame-software",
+      "status": "conditional",
+      "title": "Cheap integration can remove the delay or increase the US net payoff. Selected successes can reverse the inferred restriction choice.",
+      "test": "Measure usable reserves, approval and failure coverage, competing costs and timing before applying either case."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/controlgame.md",
+      "relation": "reports",
+      "targets": [
+        "claim:controlgame-milestones",
+        "claim:controlgame-vintage",
+        "claim:controlgame-ratio",
+        "claim:controlgame-software"
+      ],
+      "locator": "research/leverage/controlgame.md",
+      "reason": "Separate stock accounting, commercial scale and a strategic counterfactual."
+    },
+    {
+      "source": "research/leverage/controlgame.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/controlgame.py",
+        "research/leverage/controlgame.json",
+        "research/leverage/controlgame-files.json",
+        "research/leverage/test_controlgame.py"
+      ],
+      "locator": "research/leverage/controlgame.md#replay",
+      "reason": "The public reconstruction and raw extraction share one ledger and aggregate record."
+    },
+    {
+      "source": "claim:controlgame-milestones",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/controlgame-files.json#/documents/wto.html",
+        "research/leverage/controlgame-files.json#/documents/amec20.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec21.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec22.pdf",
+        "research/leverage/controlgame-files.json#/documents/half23.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec23.pdf",
+        "research/leverage/controlgame-files.json#/documents/half24.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec24.pdf",
+        "research/leverage/controlgame-files.json#/documents/half25.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec25.pdf",
+        "research/leverage/controlgame.py",
+        "research/leverage/controlgame.json"
+      ],
+      "locator": "research/leverage/controlgame.md#what-reached-a-customer-line",
+      "reason": "Compare the challenge date with the progress column under an exact project title. Exclude the differently titled 2023 annual row."
+    },
+    {
+      "source": "claim:controlgame-vintage",
+      "relation": "uses",
+      "targets": [
+        "evidence:controlgame-debate",
+        "evidence:controlgame-amec",
+        "research/leverage/controlgame.py",
+        "research/leverage/controlgame.json"
+      ],
+      "locator": "research/leverage/controlgame.md#when-did-new-production-cover-sales",
+      "reason": "Check the sales inference against annual inventory constraints and the dated response."
+    },
+    {
+      "source": "claim:controlgame-vintage",
+      "relation": "assumes",
+      "targets": [
+        "assumption:controlgame-stock"
+      ],
+      "locator": "research/leverage/controlgame.md#when-did-new-production-cover-sales",
+      "reason": "Passing older stock forward must preserve unit identity."
+    },
+    {
+      "source": "claim:controlgame-ratio",
+      "relation": "uses",
+      "targets": [
+        "evidence:controlgame-amec",
+        "evidence:controlgame-lam",
+        "evidence:controlgame-debate",
+        "research/leverage/controlgame.py",
+        "research/leverage/controlgame.json"
+      ],
+      "locator": "research/leverage/controlgame.md#did-the-us-supplier-lose-sales",
+      "reason": "Bound the numerator from the two margins and compare with customer-location revenue."
+    },
+    {
+      "source": "claim:controlgame-ratio",
+      "relation": "assumes",
+      "targets": [
+        "assumption:controlgame-scale"
+      ],
+      "locator": "research/leverage/controlgame.md#did-the-us-supplier-lose-sales",
+      "reason": "Only overlapping sales can count toward mainland etch revenue."
+    },
+    {
+      "source": "claim:controlgame-software",
+      "relation": "uses",
+      "targets": [
+        "model:controlgame-reply",
+        "claim:controlgame-vintage"
+      ],
+      "locator": "research/leverage/controlgame.md#who-would-pay-to-finish-sooner",
+      "reason": "The physical scenario uses a feasible first-year allocation and closing stock as a ceiling."
+    },
+    {
+      "source": "model:controlgame-reply",
+      "relation": "assumes",
+      "targets": [
+        "assumption:controlgame-timing"
+      ],
+      "locator": "research/leverage/controlgame.md#who-would-pay-to-finish-sooner",
+      "reason": "Separate executable commitments, physical eligibility, reporting and payoffs."
+    },
+    {
+      "source": "model:controlgame-reply",
+      "relation": "uses",
+      "targets": [
+        "evidence:controlgame-amec",
+        "research/leverage/controlgame.py",
+        "research/leverage/controlgame.json"
+      ],
+      "locator": "research/leverage/controlgame.md#who-would-pay-to-finish-sooner",
+      "reason": "Payment terms bound the amount received early. Other parameters are illustrative."
+    },
+    {
+      "source": "evidence:controlgame-debate",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/controlgame-files.json#/documents/bis22.pdf",
+        "research/leverage/controlgame-files.json#/documents/wto.html",
+        "research/leverage/controlgame-files.json#/documents/tax.html",
+        "research/leverage/controlgame-files.json#/documents/reinsch.pdf",
+        "research/leverage/controlgame-files.json#/documents/allen.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec24.pdf"
+      ],
+      "locator": "research/leverage/controlgame.md#two-accounts-of-the-same-sale",
+      "reason": "Compare the policy clocks, disclosure of tax credits and the rival interpretations."
+    },
+    {
+      "source": "evidence:controlgame-amec",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/controlgame-files.json#/documents/amec19.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec20.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec21.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec22.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec23.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec24.pdf",
+        "research/leverage/controlgame-files.json#/documents/amec25.pdf"
+      ],
+      "locator": "research/leverage/controlgame.md#when-did-new-production-cover-sales",
+      "reason": "Annual reports supply the prior rates, revenue, dated volumes and scope changes."
+    },
+    {
+      "source": "evidence:controlgame-lam",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/controlgame-files.json#/documents/lam22.html",
+        "research/leverage/controlgame-files.json#/documents/lam24.html",
+        "research/leverage/controlgame-files.json#/documents/lam26.html",
+        "research/leverage/controlgame-files.json#/documents/dec21.html",
+        "research/leverage/controlgame-files.json#/documents/dec22.html",
+        "research/leverage/controlgame-files.json#/documents/dec24.html",
+        "research/leverage/controlgame-files.json#/documents/dec25.html",
+        "research/leverage/controlgame-files.json#/documents/fx23.html",
+        "research/leverage/controlgame-files.json#/documents/fx.html"
+      ],
+      "locator": "research/leverage/controlgame.md#did-the-us-supplier-lose-sales",
+      "reason": "Use the June annual and December half-year geographic tables and overlapping Federal Reserve rates."
+    },
+    {
+      "source": "research/leverage/controlgame.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "q:worlds.access",
+        "q:capacity.diversion",
+        "research/leverage/truces.md",
+        "research/leverage/shifting.md",
+        "research/material-pressure/license_demand.md",
+        "research/capital-worlds/reply.md",
+        "research/trade-stop/selection.md"
+      ],
+      "locator": "research/leverage/controlgame.md#what-would-decide-it",
+      "reason": "Compare observable commitments, stock timing, supplier alternatives and selected reports. No policy payoff is imported."
+    }
+  ]
+}
