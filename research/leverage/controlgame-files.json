@@ -1,0 +1,622 @@
+{
+  "version": "controlgame/v1",
+  "search": {
+    "date": "2026-12-27",
+    "snapshots": ["full-pubmed26n1767-e21942ab6af869c6", "reading-04566c8439fd6f69"],
+    "command": "lab-papers --json search QUERY --scope abstract --limit 4",
+    "filters": "Both sources, newest first, all dates, no availability restriction.",
+    "screen": "Title only. No empirical premise. The snapshots do not supply the filings, case record or policy texts.",
+    "queries": {
+      "\"export controls\" semiconductor China": ["arxiv:2604.08353", "pmid:39465280"],
+      "\"export controls\" \"rare earth\" China": [],
+      "\"export controls\" gallium": ["arxiv:2607.29572"],
+      "\"export controls\" Huawei": [],
+      "\"rare earth\" \"MP Materials\"": [],
+      "\"export controls\" antimony": [],
+      "\"export controls\" substitution China": ["arxiv:2605.02926"],
+      "\"semiconductor equipment\" \"export controls\"": []
+    }
+  },
+  "documents": {
+    "amec19.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2020-04-17/1207516425.PDF",
+      "dated": "2020-04-17",
+      "locator": "AMEC 2019 annual report, PDF pages for revenue, R&D and chamber counts in pages below",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:43+00:00",
+      "bytes": 3730384,
+      "sha256": "0c29784b591035434caf71a0a52aa0d0b76c0e941ac24e57d753c027d1e41882",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2019年年度报告"
+        },
+        {
+          "page": 33,
+          "text": "生产量销售量库存量"
+        },
+        {
+          "page": 34,
+          "text": "已交付未验收的设备确认为发出商品，包括于库存量中"
+        }
+      ],
+      "pages": {
+        "revenue": 11,
+        "rd": 22,
+        "chambers": 33
+      }
+    },
+    "amec20.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2021-03-31/1209496606.PDF",
+      "dated": "2021-03-31",
+      "locator": "AMEC 2020 annual report, PDF pages for revenue, R&D and chamber counts in pages below",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:43+00:00",
+      "bytes": 4097324,
+      "sha256": "8c9d8e1772f6c0446db3aaeb01a8bb3c22beedff5f0e06bd2f139720c7d910d6",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2020年年度报告"
+        },
+        {
+          "page": 33,
+          "text": "生产量销售量库存量"
+        },
+        {
+          "page": 20,
+          "text": "用于5-3纳米逻辑芯片制造的ICP刻蚀机"
+        }
+      ],
+      "pages": {
+        "revenue": 9,
+        "rd": 19,
+        "chambers": 33
+      },
+      "project_page": 20
+    },
+    "amec21.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2022-03-31/1212747275.PDF",
+      "dated": "2022-03-31",
+      "locator": "AMEC 2021 annual report, PDF pages for revenue, R&D, chamber counts, etch sales and mainland sales",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:43+00:00",
+      "bytes": 5146573,
+      "sha256": "8e1e5ff3a0cf72bd873cc1bc0bd20aa3337ae54ed0094253a2877ad917e3cfbd",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2021年年度报告"
+        },
+        {
+          "page": 44,
+          "text": "生产量销售量库存量"
+        },
+        {
+          "page": 34,
+          "text": "用于5-3纳米逻辑芯片制造的ICP刻蚀机"
+        }
+      ],
+      "pages": {
+        "revenue": 13,
+        "rd": 33,
+        "chambers": 44,
+        "etch": 42,
+        "mainland": 43
+      },
+      "project_page": 34
+    },
+    "amec22.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216280566.PDF",
+      "dated": "2023-03-31",
+      "locator": "AMEC 2022 annual report, PDF pages for revenue, R&D, chamber counts, etch sales and mainland sales",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:43+00:00",
+      "bytes": 10912463,
+      "sha256": "f034968293cd2bcd0c13225b372f8e28f3b88b4ef11cfd75f490f24355b3dfaa",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2022年年度报告"
+        },
+        {
+          "page": 61,
+          "text": "生产量销售量库存量"
+        },
+        {
+          "page": 141,
+          "text": "经客户确认后于当期确认销售收入"
+        },
+        {
+          "page": 214,
+          "text": "研发加计扣除 -88,515,587.50"
+        },
+        {
+          "page": 52,
+          "text": "用于5-3纳米逻辑芯片制造的ICP刻蚀机"
+        }
+      ],
+      "pages": {
+        "revenue": 20,
+        "rd": 51,
+        "chambers": 61,
+        "etch": 60,
+        "mainland": 61
+      },
+      "project_page": 52
+    },
+    "amec23.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-03-19/1219329946.PDF",
+      "dated": "2024-03-19",
+      "locator": "AMEC 2023 annual report, PDF pages for revenue, R&D, chamber counts, etch sales and mainland sales",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:43+00:00",
+      "bytes": 13168521,
+      "sha256": "db5239be68e8fa825ad49b5a8efdb45cc7b32eaf34512f8a6c818a093f402925",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2023年年度报告"
+        },
+        {
+          "page": 65,
+          "text": "生产量销售量库存量"
+        },
+        {
+          "page": 64,
+          "text": "发货后收取85%~90%货款，客户调试验收后收取剩余尾款"
+        },
+        {
+          "page": 64,
+          "text": "大部分新签的刻蚀设备仍在生产过程中尚未发货"
+        },
+        {
+          "page": 65,
+          "text": "生产洁净室搬迁"
+        },
+        {
+          "page": 65,
+          "text": "生产量和库存量均不含在产品"
+        },
+        {
+          "page": 132,
+          "text": "经客户确认后于当期确认销售收入"
+        },
+        {
+          "page": 217,
+          "text": "研发加计扣除 -106,642,988.14"
+        },
+        {
+          "page": 55,
+          "text": "用于先进逻辑芯片制造2.531.221.83客户端认证阶段"
+        }
+      ],
+      "pages": {
+        "revenue": 25,
+        "rd": 55,
+        "chambers": 65,
+        "etch": 63,
+        "mainland": 64
+      }
+    },
+    "amec24.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-18/1223127191.PDF",
+      "dated": "2025-04-18",
+      "locator": "AMEC 2024 annual report, PDF pages for revenue, R&D, chamber counts, etch sales and mainland sales",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:12+00:00",
+      "bytes": 14285291,
+      "sha256": "3273711fbb79fa6ee5e9a3b2f0eea7d5a1dfa0d305721c61e5af251f9addf399",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2024年年度报告"
+        },
+        {
+          "page": 67,
+          "text": "生产量销售量库存量"
+        },
+        {
+          "page": 67,
+          "text": "正式启用临港产业化基地"
+        },
+        {
+          "page": 67,
+          "text": "生产量和库存量均不含在产品"
+        },
+        {
+          "page": 143,
+          "text": "经客户确认后于当期确认销售收入"
+        },
+        {
+          "page": 229,
+          "text": "先进制造业加计抵减税额34,618,377.48"
+        },
+        {
+          "page": 58,
+          "text": "用于5-3纳米逻辑芯片制造的ICP刻蚀机"
+        }
+      ],
+      "pages": {
+        "revenue": 25,
+        "rd": 57,
+        "chambers": 67,
+        "etch": 65,
+        "mainland": 66
+      },
+      "project_page": 58
+    },
+    "amec25.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062431.PDF",
+      "dated": "2026-03-31",
+      "locator": "AMEC 2025 annual report, PDF pages for revenue, R&D, chamber counts, etch sales and mainland sales",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:12+00:00",
+      "bytes": 9165875,
+      "sha256": "d64c410832f22f5127277bad6dc357c664aede523561af99150c494857fd3aa5",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2025年年度报告"
+        },
+        {
+          "page": 65,
+          "text": "生产量销售量库存量"
+        },
+        {
+          "page": 136,
+          "text": "经客户确认验收后于当期确认销售收入"
+        },
+        {
+          "page": 221,
+          "text": "先进制造业加计抵减税额13,876,231.06"
+        },
+        {
+          "page": 58,
+          "text": "用于5-3纳米逻辑芯片制造的ICP刻蚀机"
+        }
+      ],
+      "pages": {
+        "revenue": 25,
+        "rd": 57,
+        "chambers": 65,
+        "etch": 64,
+        "mainland": 65
+      },
+      "project_page": 58
+    },
+    "bis22.pdf": {
+      "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf",
+      "dated": "2022-10-13",
+      "locator": "87 FR 62186, instructions 17 and 25",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:06+00:00",
+      "bytes": 579311,
+      "sha256": "a4d622d8c5578b38b8e2bedbcb9442d6f22385f91cdeeb373d46a299a8b8c52b",
+      "checks": [
+        {
+          "page": 1,
+          "text": "Effective on October 7, 2022"
+        },
+        {
+          "page": 15,
+          "text": "Semiconductor manufacturing end use"
+        },
+        {
+          "page": 24,
+          "text": "selective removal (etching)"
+        }
+      ]
+    },
+    "wto.html": {
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds615_e.htm",
+      "dated": "2022-12-12",
+      "locator": "DS615, consultations requested, subsequent revision",
+      "format": "html",
+      "retrieved": "2026-12-27T17:18:54+00:00",
+      "bytes": 20856,
+      "sha256": "27a9f51f95854a359bbf110e1e7b8c6498067b2049173c5c537bd730a9399aeb",
+      "checks": [
+        {
+          "text": "On 12 December 2022, China requested consultations"
+        },
+        {
+          "text": "semiconductor manufacturing items"
+        },
+        {
+          "text": "On 9 February 2023, China revised and replaced"
+        }
+      ],
+      "encoding": "iso-8859-1"
+    },
+    "tax.html": {
+      "url": "https://zhejiang.chinatax.gov.cn/art/2023/10/19/art_12793_601171.html",
+      "dated": "2023-10-19",
+      "locator": "Tax authority Q&A, IC VAT credit, circular 17",
+      "format": "html",
+      "retrieved": "2026-12-27T17:17:57+00:00",
+      "bytes": 9487,
+      "sha256": "3f2b4498705397b55c8a003d52992692e592de2975793737d5ffb89f377c7d01",
+      "checks": [
+        {
+          "text": "自2023年1月1日至2027年12月31日"
+        },
+        {
+          "text": "封测、装备、材料企业"
+        },
+        {
+          "text": "可抵扣进项税额加计15%抵减应纳增值税税额"
+        },
+        {
+          "text": "采取清单管理"
+        }
+      ]
+    },
+    "reinsch.pdf": {
+      "url": "https://csis-website-prod.s3.amazonaws.com/s3fs-public/2024-11/241119_Reinsch_Semiconductor_Exports.pdf?VersionId=aEKcy3rfoLcGduvb.J6AZHpLAzYImyqy",
+      "dated": "2024-11-19",
+      "locator": "CSIS, The Double-Edged Sword, Design-Out via Chinese Toolmakers, PDF pp. 20–21",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:17:19+00:00",
+      "bytes": 1354418,
+      "sha256": "35fd4fce7867eb61ac7cb80c966bd47911e007c7b2647de569c36b52e4fa2233",
+      "checks": [
+        {
+          "page": 4,
+          "text": "support from Applied Materials and Onto Innovation"
+        },
+        {
+          "page": 20,
+          "text": "October 7, 2022, accelerated"
+        },
+        {
+          "page": 21,
+          "text": "32 percent rise in sales in 2023"
+        }
+      ]
+    },
+    "allen.pdf": {
+      "url": "https://csis-website-prod.s3.amazonaws.com/s3fs-public/2024-11/241126_Allen_True_Impact.pdf?VersionId=sHGZwoaG58hB2VjcGtCK6kkHZ8Ri02q7",
+      "dated": "2024-11-26",
+      "locator": "CSIS, The True Impact, judgments 5 and 6, PDF pp. 5–8",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:16:42+00:00",
+      "bytes": 840123,
+      "sha256": "3f5b398ca745efd9fb147049a6b2cf1af7591ed03b8b63d697e5b65b40afea4d",
+      "checks": [
+        {
+          "page": 5,
+          "text": "growth occurred both before and after export controls"
+        },
+        {
+          "page": 7,
+          "text": "Relative growth rates of R&D"
+        },
+        {
+          "page": 8,
+          "text": "stockpile equipment"
+        }
+      ]
+    },
+    "fx23.html": {
+      "url": "https://www.federalreserve.gov/releases/g5a/20240201/",
+      "dated": "2024-02-01",
+      "locator": "Federal Reserve G.5A, annual averages for four years through 2023",
+      "format": "html",
+      "retrieved": "2026-12-27T17:24:53+00:00",
+      "bytes": 96999,
+      "sha256": "99232dde2043eab1fe0665c6b2ae01303af28f594b07781363335293334c8f21",
+      "checks": [
+        {
+          "text": "CHINA, P.R. YUAN"
+        },
+        {
+          "text": "COUNTRY CURRENCY 2023"
+        }
+      ]
+    },
+    "fx.html": {
+      "url": "https://www.federalreserve.gov/releases/g5a/20260105/",
+      "dated": "2026-01-05",
+      "locator": "Federal Reserve G.5A, annual averages for four years through 2025",
+      "format": "html",
+      "retrieved": "2026-12-27T17:24:19+00:00",
+      "bytes": 83539,
+      "sha256": "bf28a91b6096640eb8790d20865cafcba6112231c2ad70d20684351b02bc6163",
+      "checks": [
+        {
+          "text": "CHINA, P.R. YUAN"
+        },
+        {
+          "text": "COUNTRY CURRENCY 2025"
+        }
+      ]
+    },
+    "lam22.html": {
+      "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000707549/000070754922000107/lrcx-20220626.htm",
+      "dated": "2022-06-26",
+      "locator": "Lam Research 10-K geographic revenue, note 20 in 2022 or 19 thereafter, period end, issuer filing mirrored by Yahoo",
+      "format": "html",
+      "retrieved": "2026-12-27T17:24:53+00:00",
+      "bytes": 2821664,
+      "sha256": "56dd8d295f9a0a7fd8a13bcccfadf15e0324df16923a45582754b7b570df73bd",
+      "checks": [
+        {
+          "text": "revenue is attributed to the geographic location"
+        },
+        {
+          "text": "Revenues and long-lived assets by geographic region"
+        }
+      ],
+      "original": "https://www.sec.gov/Archives/edgar/data/707549/000070754922000107/lrcx-20220626.htm"
+    },
+    "dec21.html": {
+      "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000707549/000070754922000012/lrcx-20211226.htm",
+      "dated": "2021-12-26",
+      "locator": "Lam Research 10-Q, six months, geographic revenue, period end, issuer filing mirrored by Yahoo",
+      "format": "html",
+      "retrieved": "2026-12-27T17:25:11+00:00",
+      "bytes": 2042566,
+      "sha256": "53d400e30430f9a0d8a7559454a69cc57b61ee33959ad3e9e9d8ac204222bb69",
+      "checks": [
+        {
+          "text": "revenues disaggregated by geographic region"
+        },
+        {
+          "text": "Three Months Ended Six Months Ended"
+        }
+      ],
+      "original": "https://www.sec.gov/Archives/edgar/data/707549/000070754922000012/lrcx-20211226.htm"
+    },
+    "lam24.html": {
+      "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000707549/000070754924000106/lrcx-20240630.htm",
+      "dated": "2024-06-30",
+      "locator": "Lam Research 10-K geographic revenue, note 20 in 2022 or 19 thereafter, period end, issuer filing mirrored by Yahoo",
+      "format": "html",
+      "retrieved": "2026-12-27T17:20:06+00:00",
+      "bytes": 1970240,
+      "sha256": "c098e4a91215fd03abd19bdbdb304c35554db1bb1ccec1cb6167cff12c9c8ea5",
+      "checks": [
+        {
+          "text": "revenue is attributed to the geographic location"
+        },
+        {
+          "text": "Revenues and long-lived assets by geographic region"
+        }
+      ],
+      "original": "https://www.sec.gov/Archives/edgar/data/707549/000070754924000106/lrcx-20240630.htm"
+    },
+    "lam26.html": {
+      "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000707549/000070754926000037/lrcx-20260628.htm",
+      "dated": "2026-06-28",
+      "locator": "Lam Research 10-K geographic revenue, note 20 in 2022 or 19 thereafter, period end, issuer filing mirrored by Yahoo",
+      "format": "html",
+      "retrieved": "2026-12-27T17:20:06+00:00",
+      "bytes": 1920150,
+      "sha256": "1efe9ac795b5bcd16a163133d86dec15fcbb0be34c1ea5004bc912eda66658cc",
+      "checks": [
+        {
+          "text": "revenue is attributed to the geographic location"
+        },
+        {
+          "text": "Revenues and long-lived assets by geographic region"
+        }
+      ],
+      "original": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm"
+    },
+    "dec22.html": {
+      "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000707549/000070754923000008/lrcx-20221225.htm",
+      "dated": "2022-12-25",
+      "locator": "Lam Research 10-Q, six months, geographic revenue, period end, issuer filing mirrored by Yahoo",
+      "format": "html",
+      "retrieved": "2026-12-27T17:20:21+00:00",
+      "bytes": 1719579,
+      "sha256": "12648bedeb608841d963bcd181274bf56ff39836a1e864806c1556336dc01b13",
+      "checks": [
+        {
+          "text": "revenues disaggregated by geographic region"
+        },
+        {
+          "text": "Three Months Ended Six Months Ended"
+        }
+      ],
+      "original": "https://www.sec.gov/Archives/edgar/data/707549/000070754923000008/lrcx-20221225.htm"
+    },
+    "dec24.html": {
+      "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000707549/000070754925000014/lrcx-20241229.htm",
+      "dated": "2024-12-29",
+      "locator": "Lam Research 10-Q, six months, geographic revenue, period end, issuer filing mirrored by Yahoo",
+      "format": "html",
+      "retrieved": "2026-12-27T17:20:21+00:00",
+      "bytes": 1058946,
+      "sha256": "510cafa9c3627722385451cacbc7298f94877401653bab8024f3e3750d653289",
+      "checks": [
+        {
+          "text": "revenues disaggregated by geographic region"
+        },
+        {
+          "text": "Three Months Ended Six Months Ended"
+        }
+      ],
+      "original": "https://www.sec.gov/Archives/edgar/data/707549/000070754925000014/lrcx-20241229.htm"
+    },
+    "dec25.html": {
+      "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000707549/000070754926000009/lrcx-20251228.htm",
+      "dated": "2025-12-28",
+      "locator": "Lam Research 10-Q, six months, geographic revenue, period end, issuer filing mirrored by Yahoo",
+      "format": "html",
+      "retrieved": "2026-12-27T17:20:21+00:00",
+      "bytes": 1115316,
+      "sha256": "9c947fba009eb3441dee336178b2c6d04f17a5b74f22780c013fab98698e70f4",
+      "checks": [
+        {
+          "text": "revenues disaggregated by geographic region"
+        },
+        {
+          "text": "Three Months Ended Six Months Ended"
+        }
+      ],
+      "original": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000009/lrcx-20251228.htm"
+    },
+    "half23.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2023-08-25/1217637243.PDF",
+      "dated": "2023-08-25",
+      "locator": "AMEC 2023 half-year report, R&D project progress, PDF p. 28",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:32:08+00:00",
+      "bytes": 9440250,
+      "sha256": "29609018fb57d916a005980c357b184d95e889b6c35b9d94c0494f0338206633",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2023年半年度报告"
+        },
+        {
+          "page": 28,
+          "text": "用于5-3纳米逻辑芯片制造的ICP刻蚀机"
+        }
+      ],
+      "project_page": 28
+    },
+    "half24.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-08-23/1220950845.PDF",
+      "dated": "2024-08-23",
+      "locator": "AMEC 2024 half-year report, R&D project progress, PDF p. 26",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:32:08+00:00",
+      "bytes": 7547605,
+      "sha256": "9eb470ce8311c111d4311f9888807168f7e2e9b14143e7df184bc5ea02899347",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2024年半年度报告"
+        },
+        {
+          "page": 26,
+          "text": "用于5-3纳米逻辑芯片制造的ICP刻蚀机"
+        }
+      ],
+      "project_page": 26
+    },
+    "half25.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-29/1224606011.PDF",
+      "dated": "2025-08-29",
+      "locator": "AMEC 2025 half-year report, R&D project progress, PDF p. 40",
+      "format": "pdf",
+      "retrieved": "2026-12-27T17:32:07+00:00",
+      "bytes": 6361468,
+      "sha256": "91ae4978b694ef8361195e50a414e00d071c835d1d6e9f60bccc75dc22175cdd",
+      "checks": [
+        {
+          "page": 1,
+          "text": "2025年半年度报告"
+        },
+        {
+          "page": 40,
+          "text": "用于5-3纳米逻辑芯片制造的ICP刻蚀机"
+        }
+      ],
+      "project_page": 40
+    }
+  }
+}
