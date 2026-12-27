@@ -1,0 +1,136 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:desk-prices",
+      "title": "Orders use fixed intermediate quantities and employee compensation is assigned where the supplying activity takes place",
+      "status": "scenario",
+      "test": "Check whether input bundles, ownership, inventories, sourcing or quality change. Reconcile positive output columns and domestic versus foreign payroll."
+    },
+    {
+      "id": "assumption:desk-scope",
+      "title": "Selected task shares can be replaced at 0.1 percent of their earlier bill, with all execution costs included",
+      "status": "scenario",
+      "test": "Use matched task and occupation data within each country. Stress finance and insurance, task shares outside the selected group and recurrent costs."
+    },
+    {
+      "id": "model:desk-prices",
+      "title": "Solve the cost and quantity systems on gross output including changes in inventories",
+      "status": "scenario",
+      "test": "Require a contraction witness, primary cost reconstruction, equality of primal and dual bills and a zero world payment balance."
+    },
+    {
+      "id": "claim:desk-prices",
+      "title": "Office-intensive compensation forms a larger share of US final purchases. The electronics comparison changes sign with finance.",
+      "status": "conditional",
+      "test": "Compare the three scopes across all 19 manufacturing industries, three annual tables and matched baskets."
+    },
+    {
+      "id": "claim:desk-spill",
+      "title": "The wider automation scenario gives Chinese manufactured purchases a narrow lead, reversed under common industry weights and in 2022",
+      "status": "conditional",
+      "test": "Recover the crossover in each year and split manufacturing payroll from other out-of-scope payroll."
+    },
+    {
+      "id": "claim:desk-border",
+      "title": "The sign of foreign purchases less foreign receipts depends on which supplier compensation is exposed",
+      "status": "conditional",
+      "test": "Check all three annual vintages. Examine royalties, ownership, redeployment and replacement service flows before treating this as a change in income."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/desk_prices.md",
+      "relation": "reports",
+      "targets": [
+        "claim:desk-prices",
+        "claim:desk-spill",
+        "claim:desk-border"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#replay",
+      "reason": "Separate network accounting from assumptions about the tasks displaced and who bears the bill."
+    },
+    {
+      "source": "research/trade-stop/desk_prices.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/test_desk_prices.py",
+        "research/trade-stop/desk_prices.json"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#replay",
+      "reason": "Recheck the public basket arithmetic and cancellation identities."
+    },
+    {
+      "source": "model:desk-prices",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-accounts",
+        "research/trade-stop/files.json#/documents/io.tsv.gz",
+        "research/trade-stop/figaro.py",
+        "research/trade-stop/desk_prices.py"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#how-the-calculation-works",
+      "reason": "Keep inventory in column normalization and remove it from the final order basket. Read D1 separately."
+    },
+    {
+      "source": "model:desk-prices",
+      "relation": "assumes",
+      "targets": [
+        "assumption:desk-prices"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#what-we-counted",
+      "reason": "The input mix is a fixed reference point. The payroll sector is not a list of occupations."
+    },
+    {
+      "source": "claim:desk-prices",
+      "relation": "uses",
+      "targets": [
+        "model:desk-prices",
+        "research/trade-stop/desk_prices.json"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#where-the-bill-sits",
+      "reason": "Compare the two countries under matched accounting and exposure definitions."
+    },
+    {
+      "source": "claim:desk-spill",
+      "relation": "uses",
+      "targets": [
+        "model:desk-prices",
+        "research/trade-stop/desk_prices.json"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#one-shock-three-answers",
+      "reason": "Compare the two countries under matched accounting and exposure definitions."
+    },
+    {
+      "source": "claim:desk-border",
+      "relation": "uses",
+      "targets": [
+        "model:desk-prices",
+        "research/trade-stop/desk_prices.json"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#who-loses-sales-abroad",
+      "reason": "Compare the two countries under matched accounting and exposure definitions."
+    },
+    {
+      "source": "claim:desk-spill",
+      "relation": "assumes",
+      "targets": [
+        "assumption:desk-scope"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#one-shock-three-answers",
+      "reason": "Compare partial coverage of tasks with full penetration and the factory-only expansion."
+    },
+    {
+      "source": "research/trade-stop/desk_prices.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/economy.md",
+        "research/capital-worlds/incidence.md",
+        "research/productive-capacity/queue_entry.md",
+        "q:worlds.capital",
+        "q:worlds.power"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#who-loses-sales-abroad",
+      "reason": "Distinguish ownership and entry incentives from the fixed purchase basket."
+    }
+  ]
+}

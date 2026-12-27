@@ -4,6 +4,10 @@
 
 [Robot trade and retaliation](ai_trade.md) · [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+## Who can buy the extra output?
+
+[Office work and purchasing power](incidence.md) closes the household budgets. Nearly the same volume can leave workers richer or poorer. Compare [the US and Chinese cost shares through suppliers](../trade-stop/desk_prices.md) with [the two hypothetical countries](incidence.md#us-and-china).
+
 ## A trade dispute over free capital
 
 [Who starts a dispute?](reply.md) Connect the equipment accounts to the decision to initiate a restriction. In the model a credible response can deter every challenger willing to back down. [Check the example](reply.md#replay).

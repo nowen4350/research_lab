@@ -4,6 +4,10 @@
 
 This study separates three questions. What crossed a border, what could replace it by a deadline, and what service reached the customer? We can measure the first, bound parts of the second and still be missing the third.
 
+## If office labor becomes nearly free
+
+[Follow compensation through the same suppliers](desk_prices.md) for the US and China. The comparison for electronics reverses when finance and insurance join the eligible industries. [Replay](desk_prices.md#replay).
+
 ## Which US factories lose output in 180 days?
 
 [Vehicles lead the broad screen](stop180.md) in 2,752 of 3,888 cases. The historical transfer test falls short. [Check solar and battery quantities separately](solar_battery.md), where one day of qualification delay can lose a whole day of production. Run `just verify-stop180` before the [full replay](stop180.md#replay).

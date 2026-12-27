@@ -1110,3 +1110,17 @@ verify-cached-queue-entry packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.QueueEntry && lake env lean CheckQueueEntry.lean
+
+verify-desk-prices:
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/desk_prices.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_desk_prices.py
+
+verify-desk-prices-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. uv run --locked --offline --with numpy==2.5.5 python research/trade-stop/desk_prices.py --root {{quote(root)}}
+
+verify-incidence:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/incidence.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_incidence.py
+
+verify-incidence-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/incidence.py --root {{quote(root)}}
