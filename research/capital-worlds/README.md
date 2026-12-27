@@ -66,4 +66,6 @@ The [reusable comparison](../../proofs/ResearchLab/Economics/Vintage.lean) defin
 
 From the repository root with the locked environment, run `just verify-vintage` against Git first. This rebuilds the arithmetic and scores from reviewed aggregates and runs [age and decision tests](test_vintage.py) and [customs tests](test_robot_trade.py). For raw replay use `just verify-vintage-data .local` with [37 fleet and controller documents](fleet-evidence.json) under `.local/robot-worlds/work/` and [48 customs responses](customs-files.json) under `.local/robot-trade/work/`. The PDF check requires cached `cryptography==51.0.1`. All downloads are separate from replay.
 
+[Release vintage-v1](../../releases/vintage-v1.json) binds the 85 files to the tested code. With the restored [release archive](../../releases/) run `just replay vintage-v1 vintage`, `just replay vintage-v1 vintage-data`, `just replay vintage-v1 knowledge` and `just replay vintage-v1 cached-vintage proofs/.lake/packages`.
+
 Run `just verify-proofs` for the formal library and [reader](../../proofs/CheckVintage.lean), which checks 11 [fleet rows](vintage.json) and three [customs rows](robot-trade.json) against the applications. [The program](vintage.py) checks sensitivity and 11 age cutoffs separately. This is exploratory except for the [locked customs comparison](trade-plan.md).
