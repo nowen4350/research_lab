@@ -1,0 +1,142 @@
+{
+  "nodes": [
+    {
+      "id": "claim:climate-hydro",
+      "title": "California fossil generation increased in eight of twelve hydro declines and two of twelve increases.",
+      "status": "observed",
+      "test": "Check each adjacent change, annual scope, sign ties and rounding. Do not infer drought causes from signs."
+    },
+    {
+      "id": "evidence:climate-generation",
+      "title": "The October 2026 California series covers in-state generation by fuel and net imports from 2001 to 2025.",
+      "status": "observed",
+      "test": "Check units, revision date and section boundaries."
+    },
+    {
+      "id": "claim:climate-army",
+      "title": "The 2019 Army War College study considered coupled grid stress and potential competition for Arctic resources.",
+      "status": "observed",
+      "test": "Check publication status, year and scenario language."
+    },
+    {
+      "id": "evidence:climate-qiu",
+      "title": "The western US plant analysis estimates a cross-region response to drought.",
+      "status": "observed",
+      "test": "Check the estimation population and distinguish individual from regional magnitudes."
+    },
+    {
+      "id": "model:climate-residual",
+      "title": "A shortfall is met by extra clean relief then fossil backup then curtailment.",
+      "status": "scenario",
+      "test": "Check backup fuel, hourly deliverability and possible changes in ordering."
+    },
+    {
+      "id": "claim:climate-backup",
+      "title": "At 120 MWh of pressure with 30 of relief and 40 of backup, 50 MWh goes unserved.",
+      "status": "conditional",
+      "test": "Recompute with more relief or backup holding the same demand."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/climate.md",
+      "relation": "reports",
+      "targets": [
+        "claim:climate-hydro",
+        "claim:climate-army",
+        "claim:climate-backup"
+      ],
+      "locator": "research/leverage/climate.md#check-all-years",
+      "reason": "Keep publication, historical observations and counterfactual separate."
+    },
+    {
+      "source": "research/leverage/climate.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/climate.json",
+        "research/leverage/climate-files.json",
+        "research/leverage/climate.py",
+        "research/leverage/test_climate.py"
+      ],
+      "locator": "research/leverage/climate.md#replay",
+      "reason": "Recover source inputs and computed cases."
+    },
+    {
+      "source": "research/leverage/climate.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:climate-qiu"
+      ],
+      "locator": "research/leverage/climate.md#check-all-years",
+      "reason": "Interpret leakage across the state boundary."
+    },
+    {
+      "source": "claim:climate-hydro",
+      "relation": "uses",
+      "targets": [
+        "evidence:climate-generation",
+        "field:research/leverage/climate.json#/groups/hydro_down/n",
+        "field:research/leverage/climate.json#/groups/hydro_up/n",
+        "field:research/leverage/climate.json#/groups/hydro_down/fossil_up/7",
+        "field:research/leverage/climate.json#/groups/hydro_up/fossil_up/1",
+        "research/leverage/climate.py"
+      ],
+      "locator": "research/leverage/climate.md#check-all-years",
+      "reason": "Compute all 24 consecutive signs."
+    },
+    {
+      "source": "evidence:climate-generation",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/climate-files.json#/cec",
+        "research/leverage/climate-files.json#/series",
+        "research/leverage/climate-files.json#/ces",
+        "field:research/leverage/climate.json#/rounded_gwh/2021/2",
+        "field:research/leverage/climate.json#/rounded_gwh/2023/2",
+        "field:research/leverage/climate.json#/rounded_gwh/2025/2"
+      ],
+      "locator": "research/leverage/climate.md#check-all-years",
+      "reason": "Use the workbook for all levels and the commission retrospective for weather context."
+    },
+    {
+      "source": "claim:climate-army",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/climate-files.json#/army",
+        "research/leverage/climate-files.json#/cite"
+      ],
+      "locator": "research/leverage/climate.md#the-army-question",
+      "reason": "Verify the report and the issue year separately."
+    },
+    {
+      "source": "evidence:climate-qiu",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/climate-files.json#/qiu",
+        "pmid:37410866"
+      ],
+      "locator": "research/leverage/climate.md#check-all-years",
+      "reason": "Read the plant and cross-region estimates in the archived abstract."
+    },
+    {
+      "source": "claim:climate-backup",
+      "relation": "uses",
+      "targets": [
+        "model:climate-residual",
+        "field:research/leverage/climate.json#/hypothetical_fossil_and_unserved_mwh/1/0",
+        "field:research/leverage/climate.json#/hypothetical_fossil_and_unserved_mwh/1/1"
+      ],
+      "locator": "research/leverage/climate.md#a-conditional-rule",
+      "reason": "Hold the same period and units throughout."
+    },
+    {
+      "source": "model:climate-residual",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/climate.py"
+      ],
+      "locator": "research/leverage/climate.md#a-conditional-rule",
+      "reason": "Recompute the capacity constraint."
+    }
+  ]
+}

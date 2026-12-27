@@ -1,0 +1,119 @@
+{
+  "nodes": [
+    {
+      "id": "claim:metalfutures-path",
+      "title": "Lithium grows fastest of six physical series across three 2025–2040 IEA demand scenarios.",
+      "status": "observed",
+      "test": "Recalculate on the same elemental units and recheck after a material or scenario revision."
+    },
+    {
+      "id": "claim:metalfutures-stage",
+      "title": "Planned production covers less of 2035 demand outside China at the magnet stage than at refining or mining.",
+      "status": "observed",
+      "test": "Check the different exclusion of Myanmar at mining and test future actual qualified output."
+    },
+    {
+      "id": "claim:metalfutures-prices",
+      "title": "The World Bank October 2026 path has lower nominal copper and higher nominal nickel prices in 2028 than 2026.",
+      "status": "observed",
+      "test": "Compare annual averages in the original units at the horizon."
+    },
+    {
+      "id": "claim:metalfutures-copper",
+      "title": "The January 2026 S&P copper endpoint exceeds the IEA high-demand figure. Comparable scope is unresolved.",
+      "status": "observed",
+      "test": "Recheck figure 3 and direct scrap treatment before interpreting the difference."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/metalfutures.md",
+      "relation": "reports",
+      "targets": [
+        "claim:metalfutures-path",
+        "claim:metalfutures-stage",
+        "claim:metalfutures-copper",
+        "claim:metalfutures-prices"
+      ],
+      "locator": "research/leverage/metalfutures.md#physical-paths",
+      "reason": "Separate physical scenarios, stage coverage and prices."
+    },
+    {
+      "source": "research/leverage/metalfutures.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/metalfutures.json",
+        "research/leverage/metalfutures-files.json",
+        "research/leverage/metalfutures.py",
+        "research/leverage/test_metalfutures.py"
+      ],
+      "locator": "research/leverage/metalfutures.md#replay",
+      "reason": "Recompute the rates and check units."
+    },
+    {
+      "source": "research/leverage/metalfutures.md",
+      "relation": "context",
+      "targets": [
+        "research/material-pressure/README.md",
+        "pmid:26818182"
+      ],
+      "locator": "research/leverage/metalfutures.md#replay",
+      "reason": "Separate lab mine research and a library hit from these scenario inputs."
+    },
+    {
+      "source": "claim:metalfutures-path",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/metalfutures-files.json#/iea",
+        "field:research/leverage/metalfutures.json#/demand_kt/Rare earth elements/6",
+        "field:research/leverage/metalfutures.json#/demand_kt/Lithium/6",
+        "field:research/leverage/metalfutures.json#/demand_kt/Copper/6",
+        "field:research/leverage/metalfutures.json#/cagr_pct_2025_2040/Copper/STEPS",
+        "field:research/leverage/metalfutures.json#/cagr_pct_2025_2040/Lithium/STEPS",
+        "field:research/leverage/metalfutures.json#/cagr_pct_2025_2040/Nickel/STEPS",
+        "field:research/leverage/metalfutures.json#/cagr_pct_2025_2040/Cobalt/STEPS",
+        "field:research/leverage/metalfutures.json#/cagr_pct_2025_2040/Graphite/STEPS",
+        "field:research/leverage/metalfutures.json#/cagr_pct_2025_2040/Rare earth elements/STEPS",
+        "research/leverage/metalfutures.py"
+      ],
+      "locator": "research/leverage/metalfutures.md#physical-paths",
+      "reason": "Compare matched years for all six materials."
+    },
+    {
+      "source": "claim:metalfutures-stage",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/metalfutures-files.json#/iea"
+      ],
+      "locator": "research/leverage/metalfutures.md#physical-paths",
+      "reason": "Use pages 182 and 183 for two different denominators."
+    },
+    {
+      "source": "claim:metalfutures-copper",
+      "relation": "uses",
+      "targets": [
+        "field:research/leverage/metalfutures-files.json#/sp/copper_2025_mt",
+        "field:research/leverage/metalfutures-files.json#/sp/copper_2040_mt",
+        "field:research/leverage/metalfutures-files.json#/sp/china_growth_mt",
+        "research/leverage/metalfutures-files.json#/iea",
+        "field:research/leverage/metalfutures.json#/sp_copper_cagr_pct",
+        "https://www.spglobal.com/content/dam/spglobal/global-assets/en/special-reports/copper-in-the-age-of-ai/Copper%20in%20the%20Age%20of%20AI_Full%20Report_January%202026.pdf#page=20"
+      ],
+      "locator": "research/leverage/metalfutures.md#compare-independent-projections",
+      "reason": "S&P is a separate manual check."
+    },
+    {
+      "source": "claim:metalfutures-prices",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/metalfutures-files.json#/forecast",
+        "field:research/leverage/metalfutures.json#/unit_and_annual_prices/Copper/3",
+        "field:research/leverage/metalfutures.json#/unit_and_annual_prices/Nickel/3",
+        "field:research/leverage/metalfutures.json#/unit_and_annual_prices/Gold/2",
+        "research/leverage/metalfutures.py"
+      ],
+      "locator": "research/leverage/metalfutures.md#compare-independent-projections",
+      "reason": "Keep all thirty forecast cells separate from physical tonnage."
+    }
+  ]
+}

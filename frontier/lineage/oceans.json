@@ -1,0 +1,141 @@
+{
+  "nodes": [
+    {
+      "id": "claim:oceans-clock",
+      "title": "An AR6 assessment gives likely for at least one September with mean Arctic area below a million square kilometres before 2050.",
+      "status": "observed",
+      "test": "Read the event definition and calibrated vocabulary, especially before versus by 2050."
+    },
+    {
+      "id": "claim:oceans-amoc",
+      "title": "Onset fits vary by 33 percentage points across reanalyses. A weakening magnitude does not identify the probability of abrupt collapse.",
+      "status": "observed",
+      "test": "Check the preprint date, metric, model structure, SSP and reference period for each claim."
+    },
+    {
+      "id": "claim:oceans-impacts",
+      "title": "Abrupt collapse would affect multiple monsoons. Net temperature effects of weakening depend on the baseline.",
+      "status": "conditional",
+      "test": "Recheck the forcing path and distinguish regional anomalies from absolute cooling."
+    },
+    {
+      "id": "claim:oceans-ice",
+      "title": "Two area models imply different probability brackets through 2035 using published first-crossing quantiles.",
+      "status": "conditional",
+      "test": "Check discrete quantile rounding, equality, data revisions and survival since publication."
+    },
+    {
+      "id": "evidence:oceans-table",
+      "title": "Table 3 provides September near-ice-free quantiles under the cumulative emissions version of SSP2-4.5.",
+      "status": "observed",
+      "test": "Manually re-read the three paired series from the linked paper. Direct download did not yield a PDF."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/oceans.md",
+      "relation": "reports",
+      "targets": [
+        "claim:oceans-clock",
+        "claim:oceans-amoc",
+        "claim:oceans-ice",
+        "claim:oceans-impacts"
+      ],
+      "locator": "research/leverage/oceans.md#the-atlantic-clock",
+      "reason": "Separate timing, definition and physical outcome."
+    },
+    {
+      "source": "research/leverage/oceans.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/oceans.json",
+        "research/leverage/oceans-files.json",
+        "research/leverage/oceans.py",
+        "research/leverage/test_oceans.py"
+      ],
+      "locator": "research/leverage/oceans.md#replay",
+      "reason": "Check original source language and reconstruct bounds."
+    },
+    {
+      "source": "research/leverage/oceans.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/iceclock.md",
+        "research/leverage/climate.md",
+        "research/leverage/oceans-files.json#/daily",
+        "research/leverage/oceans-files.json#/freq",
+        "pmid:39627199"
+      ],
+      "locator": "research/leverage/oceans.md#the-arctic-clock",
+      "reason": "Keep daily risk and monthly extent distinct from area and stress tests."
+    },
+    {
+      "source": "claim:oceans-clock",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/oceans-files.json#/summary",
+        "field:research/leverage/oceans.json#/ar6_before_2050_september_area_strict_percent/0",
+        "field:research/leverage/oceans.json#/ar6_before_2050_september_area_strict_percent/1"
+      ],
+      "locator": "research/leverage/oceans.md#the-arctic-clock",
+      "reason": "Use B.2.5 and footnote 31."
+    },
+    {
+      "source": "claim:oceans-amoc",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/oceans-files.json#/summary",
+        "research/leverage/oceans-files.json#/weak",
+        "research/leverage/oceans-files.json#/am",
+        "research/leverage/oceans-files.json#/crit",
+        "research/leverage/oceans-files.json#/review",
+        "research/leverage/oceans-files.json#/baker",
+        "research/leverage/oceans-files.json#/rate",
+        "pmid:41984958",
+        "arxiv:2406.11738",
+        "pmid:39093979",
+        "pmid:40720806",
+        "pmid:40011721",
+        "pmid:42839970",
+        "field:research/leverage/oceans.json#/onset_sensitivity_points"
+      ],
+      "locator": "research/leverage/oceans.md#the-atlantic-clock",
+      "reason": "Retain distinct methods and the missing consolidation."
+    },
+    {
+      "source": "claim:oceans-impacts",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/oceans-files.json#/summary",
+        "research/leverage/oceans-files.json#/eu",
+        "pmid:43161317"
+      ],
+      "locator": "research/leverage/oceans.md#what-would-change",
+      "reason": "Compare a collapse scenario and a separate weakening study."
+    },
+    {
+      "source": "claim:oceans-ice",
+      "relation": "uses",
+      "targets": [
+        "evidence:oceans-table",
+        "research/leverage/oceans.py",
+        "field:research/leverage/oceans.json#/outer_brackets_percent/area_extent/2035/1",
+        "field:research/leverage/oceans.json#/outer_brackets_percent/area_thickness/2035/0"
+      ],
+      "locator": "research/leverage/oceans.md#the-arctic-clock",
+      "reason": "Invert only the printed quantiles."
+    },
+    {
+      "source": "evidence:oceans-table",
+      "relation": "uses",
+      "targets": [
+        "field:research/leverage/oceans.json#/manual_table3_ssp245_first_september_area_at_most_one/area_extent/2",
+        "field:research/leverage/oceans.json#/manual_table3_ssp245_first_september_area_at_most_one/area_thickness/2",
+        "field:research/leverage/oceans.json#/manual_table3_ssp245_first_september_area_at_most_one/area_volume/2",
+        "https://glennrudebusch.com/wp-content/uploads/Arctic-Sea-Ice-EATV_2023_Journal-of-Econometrics.pdf#page=12"
+      ],
+      "locator": "research/leverage/oceans.md#the-arctic-clock",
+      "reason": "Retain the manual values for all three models."
+    }
+  ]
+}

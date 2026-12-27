@@ -8752,6 +8752,49 @@
       "path": "proofs/ResearchLab/Economics/Reserves.lean",
       "uses": []
     },
+    "ResearchLab.Reweight.Move": {
+      "kind": "structure",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/Reweight.lean",
+      "uses": []
+    },
+    "ResearchLab.Reweight.bound": {
+      "kind": "theorem",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/Reweight.lean",
+      "uses": [
+        "ResearchLab.Reweight.Move",
+        "ResearchLab.Reweight.budget",
+        "ResearchLab.Reweight.loss"
+      ]
+    },
+    "ResearchLab.Reweight.budget": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/Reweight.lean",
+      "uses": [
+        "ResearchLab.Reweight.Move"
+      ]
+    },
+    "ResearchLab.Reweight.loss": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/Reweight.lean",
+      "uses": [
+        "ResearchLab.Reweight.Move"
+      ]
+    },
+    "ResearchLab.Reweight.stable": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/ResearchLab/Economics/Reweight.lean",
+      "uses": [
+        "ResearchLab.Reweight.Move",
+        "ResearchLab.Reweight.bound",
+        "ResearchLab.Reweight.budget",
+        "ResearchLab.Reweight.loss"
+      ]
+    },
     "ResearchLab.Rework.Table": {
       "kind": "def",
       "line": 34,
@@ -11579,6 +11622,73 @@
         "Studies.AnnualMass.outside",
         "Studies.AnnualMass.remainder"
       ]
+    },
+    "Studies.AsiaIndex.gap": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/AsiaIndex.lean",
+      "uses": []
+    },
+    "Studies.AsiaIndex.inputs": {
+      "kind": "theorem",
+      "line": 16,
+      "path": "proofs/Studies/AsiaIndex.lean",
+      "uses": [
+        "Studies.AsiaIndex.margin",
+        "Studies.AsiaIndex.weight"
+      ]
+    },
+    "Studies.AsiaIndex.margin": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/AsiaIndex.lean",
+      "uses": [
+        "Studies.AsiaIndex.gap",
+        "Studies.AsiaIndex.weight"
+      ]
+    },
+    "Studies.AsiaIndex.preserved": {
+      "kind": "theorem",
+      "line": 22,
+      "path": "proofs/Studies/AsiaIndex.lean",
+      "uses": [
+        "ResearchLab.Reweight.Move",
+        "ResearchLab.Reweight.budget",
+        "ResearchLab.Reweight.loss",
+        "ResearchLab.Reweight.stable",
+        "Studies.AsiaIndex.gap",
+        "Studies.AsiaIndex.inputs",
+        "Studies.AsiaIndex.margin",
+        "Studies.AsiaIndex.spread",
+        "Studies.AsiaIndex.weight"
+      ]
+    },
+    "Studies.AsiaIndex.reversal": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/Studies/AsiaIndex.lean",
+      "uses": [
+        "ResearchLab.Reweight.Move",
+        "ResearchLab.Reweight.budget",
+        "ResearchLab.Reweight.loss",
+        "Studies.AsiaIndex.gap",
+        "Studies.AsiaIndex.margin",
+        "Studies.AsiaIndex.weight"
+      ]
+    },
+    "Studies.AsiaIndex.spread": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/Studies/AsiaIndex.lean",
+      "uses": [
+        "Studies.AsiaIndex.gap"
+      ]
+    },
+    "Studies.AsiaIndex.weight": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/AsiaIndex.lean",
+      "uses": []
     },
     "Studies.Assembly.early_part": {
       "kind": "theorem",
@@ -20824,6 +20934,7 @@
     "proofs/ResearchLab/Economics/Reproduction.lean": "31e755cb920ede219a2103169178d72692735c872a65c9afc8126db29bfa45de",
     "proofs/ResearchLab/Economics/Reservation.lean": "8c9531b4535dfc3537399f645e62b2c863d05392cbaf56f142093f55195f879d",
     "proofs/ResearchLab/Economics/Reserves.lean": "60f65e909218132db95f37fb1db1f6586217afd221a3baf83f1e92a1a50d044e",
+    "proofs/ResearchLab/Economics/Reweight.lean": "441bc31b63eb0c8cc9002d57e26e41d94a7b17d9d17c7db618ac49dfc09ab2b8",
     "proofs/ResearchLab/Economics/Rework.lean": "a1927e6f7b7645248b1ae529b63d3179819800d83fcb3dec7cfd17e1cff4c86a",
     "proofs/ResearchLab/Economics/Saving.lean": "c6ff98d7ac6bb8f381c8ddb38c8e638131db4f414785ae33c1ae59dfe9f4426c",
     "proofs/ResearchLab/Economics/Scarcity.lean": "c8b1b99e3206fe79a5782a076ec7f9beb5efd6a8a2720f819de55640b0deb87b",
@@ -20863,6 +20974,7 @@
     "proofs/Studies/Agency.lean": "80cfe934df9548d106d3f84a46cb8fe310d00087f3c66c8b2c31b3896d1de93c",
     "proofs/Studies/Agreement.lean": "42ccbc040a8286a9a72ac4c4a5ce8880073c1109e9777c9acd7233f81570c112",
     "proofs/Studies/AnnualMass.lean": "4b84076d6ee319c7cc19b9baa9ba186f9d989fb6825a16ab1e613b1d231e285b",
+    "proofs/Studies/AsiaIndex.lean": "e2b79a12dbdd71bdc38bbd7960443cec7be70bca15dcfaff283b6cde264ce606",
     "proofs/Studies/Assembly.lean": "3cbb56a1e257f8906de3ed390721df2ea2fbc8eaa2614980e5fe4c4479a74e5f",
     "proofs/Studies/Autonomy.lean": "477560c2000ac1550350a992194816e99597c49db1ad8f06646abe4c4d3b3d5d",
     "proofs/Studies/AwardSelection.lean": "9be2c12320c44a7823ee641a5ca182a5b5d2e23dd0122bebf35db51487825b8f",

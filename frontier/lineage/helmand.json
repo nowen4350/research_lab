@@ -1,0 +1,71 @@
+{
+  "nodes": [
+    {
+      "id": "claim:helmand-reuse",
+      "title": "US joint doctrine reused the description of Helmand respondent accounts. The two texts supply one account of motives.",
+      "status": "observed",
+      "test": "Compare both pages and read the lead-in and field methods in context."
+    },
+    {
+      "id": "evidence:helmand-motives",
+      "title": "Gordon reports interviews about motives and grievance resolution in Helmand.",
+      "status": "observed",
+      "test": "Check the focus group selection and timing before generalizing."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/helmand.md",
+      "relation": "reports",
+      "targets": [
+        "claim:helmand-reuse"
+      ],
+      "locator": "research/leverage/helmand.md#what-changed",
+      "reason": "Separate adoption of an account from corroboration."
+    },
+    {
+      "source": "research/leverage/helmand.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/helmand-files.json",
+        "research/leverage/helmand.json",
+        "research/leverage/helmand.py",
+        "research/leverage/test_helmand.py"
+      ],
+      "locator": "research/leverage/helmand.md#replay",
+      "reason": "Pin the source pages and comparison."
+    },
+    {
+      "source": "research/leverage/helmand.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/outside.md",
+        "research/leverage/afghandoctrine.md",
+        "research/leverage/afghanchoices.md"
+      ],
+      "locator": "research/leverage/helmand.md#what-changed",
+      "reason": "Compare civilian choices, risks and alternative explanations."
+    },
+    {
+      "source": "claim:helmand-reuse",
+      "relation": "uses",
+      "targets": [
+        "evidence:helmand-motives",
+        "field:research/leverage/helmand.json#/tokens",
+        "research/leverage/helmand-files.json#/joint",
+        "research/leverage/helmand.py"
+      ],
+      "locator": "research/leverage/helmand.md#what-changed",
+      "reason": "Check the joint text against the independently identified report."
+    },
+    {
+      "source": "evidence:helmand-motives",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/helmand-files.json#/field"
+      ],
+      "locator": "research/leverage/helmand.md#what-changed",
+      "reason": "Locate the report and return to the interview description."
+    }
+  ]
+}

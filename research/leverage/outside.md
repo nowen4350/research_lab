@@ -77,6 +77,8 @@ Sum expected counts across matched games. No independence assumption is needed. 
 
 ## How this could fail
 
+The [Afghan studies](afghanchoices.md) measure earnings, stated support and reported motives. [US investigators](afghandoctrine.md) also describe risks in declining to cooperate. In [Helmand](helmand.md) even abstention could be dangerous. Those facts motivate changing the safe branch. They do not identify the worker payoff parameters.
+
 Before any change, record pending claims, genuine job offers, liquid resources, time until the next paycheck, verified backup orders and who sees each fact. Then record requests, withdrawals, employer substitutions, decisions by authorities, injuries and the eventual terms. Compare comparable changes to a safe exit separately from changes in resources available during a dispute. A union fund could affect both. Incidents alone cannot distinguish intimidation, deterrence and ordinary agreement. Transfers from labor disputes to insurgency evidence or government collapse require independent evidence on the actors, actions and payoffs.
 
 The [lab's previous queue forecast](../constraint-tests/composition.md) failed its primary comparison. The [larger forecast test](../../frontier/questions.md#worlds-ensemble) remains open. These counterexamples are useful for rejecting invalid combinations before a forecast is fitted.
@@ -97,3 +99,5 @@ uv run --locked --offline python "$p" --scenario research/leverage/outside-examp
 To build a population, use `population` on solved cases with positive integer counts. For a new dispute copy the example. The optional top-level `worker` takes `success`, `harm`, `safe`, `funds` and `need`. For a refit replace the state's `shift` with `"factory": {"plan":"refit","days":90,"post_days_per_lot":2000,"prior":0,"eligible":4}`. Use exact integers or fraction strings. State weights must sum to one. No individual-level data are required.
 
 Local abstract search across all years, newest five, PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69`, found zero results for `"outside option" "strike" "replacement"`, `"bargaining" "replacement workers"` and `"outside options" "labor" "risk"`. Of 16 hits for `"compositional game theory"`, [Composing games into complex institutions](https://pubmed.ncbi.nlm.nih.gov/36952434/) and its [preprint](https://arxiv.org/abs/2108.05318) give useful context for nesting decisions. [Obstructions to Compositionality](https://arxiv.org/abs/2307.14461) discusses limitations of composition. These are background readings. All numerical choices here are explicit scenarios.
+
+[Release outside-v1](../../releases/outside-v1.json) pins the code and inputs. Run `just replay outside-v1 outside` and `just replay outside-v1 knowledge`. Check the theorems with `just replay outside-v1 cached-outside proofs/.lake/packages`.

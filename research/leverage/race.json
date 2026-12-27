@@ -1,0 +1,916 @@
+{
+  "inputs": {
+    "pairs_tenths": [
+      [
+        867,
+        861
+      ],
+      [
+        874,
+        721
+      ],
+      [
+        843,
+        722
+      ],
+      [
+        768,
+        728
+      ],
+      [
+        580,
+        918
+      ],
+      [
+        773,
+        180
+      ],
+      [
+        767,
+        984
+      ],
+      [
+        826,
+        602
+      ]
+    ],
+    "weights_bp": [
+      1750,
+      1750,
+      1000,
+      1000,
+      1500,
+      1000,
+      1000,
+      1000
+    ],
+    "prices": {
+      "2023": {
+        "Aluminum": [
+          "$/mt",
+          2473,
+          2705,
+          2300,
+          2200,
+          2400
+        ],
+        "Copper": [
+          "$/mt",
+          9317,
+          8822,
+          8200,
+          7800,
+          8500
+        ],
+        "Iron ore": [
+          "$/dmt",
+          161.7,
+          121.3,
+          108,
+          105,
+          100
+        ],
+        "Lead": [
+          "$/mt",
+          2200,
+          2151,
+          2100,
+          2050,
+          2100
+        ],
+        "Nickel": [
+          "$/mt",
+          18465,
+          25834,
+          22350,
+          20000,
+          20500
+        ],
+        "Tin": [
+          "$/mt",
+          32384,
+          31335,
+          26000,
+          25000,
+          27000
+        ],
+        "Zinc": [
+          "$/mt",
+          3003,
+          3481,
+          2500,
+          2400,
+          2500
+        ],
+        "Gold": [
+          "$/toz",
+          1800,
+          1801,
+          1800,
+          1900,
+          1700
+        ],
+        "Silver": [
+          "$/toz",
+          25.2,
+          21.8,
+          23.5,
+          23.7,
+          22.5
+        ],
+        "Platinum": [
+          "$/toz",
+          1091,
+          962,
+          1000,
+          1050,
+          1150
+        ]
+      },
+      "2024": {
+        "Aluminum": [
+          "$/mt",
+          2705,
+          2256,
+          2475,
+          2500,
+          2600
+        ],
+        "Copper": [
+          "$/mt",
+          8822,
+          8490,
+          9250,
+          9300,
+          8500
+        ],
+        "Iron ore": [
+          "$/dmt",
+          121.30083333333,
+          120.57416666667,
+          108,
+          95,
+          90
+        ],
+        "Lead": [
+          "$/mt",
+          2151,
+          2136,
+          2100,
+          2050,
+          2100
+        ],
+        "Nickel": [
+          "$/mt",
+          25834,
+          21521,
+          17000,
+          17500,
+          18500
+        ],
+        "Tin": [
+          "$/mt",
+          31335,
+          25938,
+          30000,
+          32000,
+          34000
+        ],
+        "Zinc": [
+          "$/mt",
+          3481,
+          2653,
+          2700,
+          2600,
+          2500
+        ],
+        "Gold": [
+          "$/toz",
+          1801,
+          1943,
+          2350,
+          2325,
+          2250
+        ],
+        "Silver": [
+          "$/toz",
+          21.8,
+          23.4,
+          28,
+          30,
+          31
+        ],
+        "Platinum": [
+          "$/toz",
+          962,
+          966,
+          1000,
+          1050,
+          1100
+        ]
+      },
+      "2026": {
+        "Aluminum": [
+          "$/mt",
+          2419,
+          2632,
+          3250,
+          3100,
+          3000
+        ],
+        "Copper": [
+          "$/mt",
+          9142,
+          9947,
+          13200,
+          13000,
+          12500
+        ],
+        "Iron ore": [
+          "$/dmt",
+          109.4,
+          100.2,
+          98,
+          95,
+          92
+        ],
+        "Lead": [
+          "$/mt",
+          2069,
+          1962,
+          1910,
+          1925,
+          1950
+        ],
+        "Nickel": [
+          "$/mt",
+          16814,
+          15162,
+          17200,
+          17250,
+          17500
+        ],
+        "Tin": [
+          "$/mt",
+          30066,
+          34059,
+          51000,
+          45000,
+          39500
+        ],
+        "Zinc": [
+          "$/mt",
+          2776,
+          2868,
+          3500,
+          3100,
+          2800
+        ],
+        "Gold": [
+          "$/toz",
+          2388,
+          3442,
+          4600,
+          4250,
+          4000
+        ],
+        "Silver": [
+          "$/toz",
+          28.3,
+          39.8,
+          70,
+          62,
+          58
+        ],
+        "Platinum": [
+          "$/toz",
+          955,
+          1278,
+          1950,
+          1750,
+          1610
+        ]
+      }
+    }
+  },
+  "components": [
+    "Economic capability",
+    "Military capability",
+    "Resilience",
+    "Future resources",
+    "Economic relationships",
+    "Defence networks",
+    "Diplomatic influence",
+    "Cultural influence"
+  ],
+  "ranking": {
+    "scores": [
+      78.9375,
+      73.615
+    ],
+    "lead": 5.3225,
+    "gap_tenths": [
+      6,
+      153,
+      121,
+      40,
+      -338,
+      593,
+      -217,
+      224
+    ],
+    "smallest_strict_reversal_bp": 572,
+    "from": "Defence networks",
+    "to": "Economic relationships",
+    "after": -0.00282,
+    "before_last_step": 0.00649,
+    "robust_last_positive_bp": 560,
+    "robust_first_negative_bp": 583
+  },
+  "policy": {
+    "us_announcement_days": 90,
+    "china_robots_ratio": 9.2179,
+    "china_local_share_minus_advisory_pp": -15,
+    "vehicles": {
+      "year": 2025,
+      "china_target_pct": 20,
+      "china_manufacturer_sales_pct": 47.9,
+      "china_domestic_pct": 50.8,
+      "china_domestic_millions": 13.875,
+      "iea_car_share_approx_pct": {
+        "china": 55,
+        "us": 10
+      }
+    }
+  },
+  "price_cases": [
+    {
+      "year": 2024,
+      "commodity": "Aluminum",
+      "unit": "$/mt",
+      "flat": 2300,
+      "world_bank": 2200,
+      "actual": 2419,
+      "score": {
+        "status": "scored",
+        "lab": 0.05044511,
+        "outside": 0.09489687,
+        "improvement": 0.04445176
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Copper",
+      "unit": "$/mt",
+      "flat": 8200,
+      "world_bank": 7800,
+      "actual": 9142,
+      "score": {
+        "status": "scored",
+        "lab": 0.10874503,
+        "outside": 0.15875545,
+        "improvement": 0.05001042
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Iron ore",
+      "unit": "$/dmt",
+      "flat": 108,
+      "world_bank": 105,
+      "actual": 109.4,
+      "score": {
+        "status": "scored",
+        "lab": 0.01287966,
+        "outside": 0.04105054,
+        "improvement": 0.02817088
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Lead",
+      "unit": "$/mt",
+      "flat": 2100,
+      "world_bank": 2050,
+      "actual": 2069,
+      "score": {
+        "status": "scored",
+        "lab": 0.01487195,
+        "outside": 0.00922561,
+        "improvement": -0.00564634
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Nickel",
+      "unit": "$/mt",
+      "flat": 22350,
+      "world_bank": 20000,
+      "actual": 16814,
+      "score": {
+        "status": "scored",
+        "lab": 0.28461445,
+        "outside": 0.1735204,
+        "improvement": -0.11109405
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Tin",
+      "unit": "$/mt",
+      "flat": 26000,
+      "world_bank": 25000,
+      "actual": 30066,
+      "score": {
+        "status": "scored",
+        "lab": 0.14529843,
+        "outside": 0.18451914,
+        "improvement": 0.03922071
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Zinc",
+      "unit": "$/mt",
+      "flat": 2500,
+      "world_bank": 2400,
+      "actual": 2776,
+      "score": {
+        "status": "scored",
+        "lab": 0.10472031,
+        "outside": 0.14554231,
+        "improvement": 0.04082199
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Gold",
+      "unit": "$/toz",
+      "flat": 1800,
+      "world_bank": 1900,
+      "actual": 2388,
+      "score": {
+        "status": "scored",
+        "lab": 0.28266953,
+        "outside": 0.22860231,
+        "improvement": -0.05406722
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Silver",
+      "unit": "$/toz",
+      "flat": 23.5,
+      "world_bank": 23.7,
+      "actual": 28.3,
+      "score": {
+        "status": "scored",
+        "lab": 0.18586138,
+        "outside": 0.17738676,
+        "improvement": -0.00847463
+      }
+    },
+    {
+      "year": 2024,
+      "commodity": "Platinum",
+      "unit": "$/toz",
+      "flat": 1000,
+      "world_bank": 1050,
+      "actual": 955,
+      "score": {
+        "status": "scored",
+        "lab": 0.04604394,
+        "outside": 0.0948341,
+        "improvement": 0.04879016
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Aluminum",
+      "unit": "$/mt",
+      "flat": 2475,
+      "world_bank": 2500,
+      "actual": 2632,
+      "score": {
+        "status": "scored",
+        "lab": 0.06150362,
+        "outside": 0.05145328,
+        "improvement": -0.01005034
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Copper",
+      "unit": "$/mt",
+      "flat": 9250,
+      "world_bank": 9300,
+      "actual": 9947,
+      "score": {
+        "status": "scored",
+        "lab": 0.07264745,
+        "outside": 0.0672566,
+        "improvement": -0.00539085
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Iron ore",
+      "unit": "$/dmt",
+      "flat": 108,
+      "world_bank": 95,
+      "actual": 100.2,
+      "score": {
+        "status": "scored",
+        "lab": 0.07496304,
+        "outside": 0.0532913,
+        "improvement": -0.02167174
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Lead",
+      "unit": "$/mt",
+      "flat": 2100,
+      "world_bank": 2050,
+      "actual": 1962,
+      "score": {
+        "status": "scored",
+        "lab": 0.06797298,
+        "outside": 0.04387543,
+        "improvement": -0.02409755
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Nickel",
+      "unit": "$/mt",
+      "flat": 17000,
+      "world_bank": 17500,
+      "actual": 15162,
+      "score": {
+        "status": "scored",
+        "lab": 0.11442105,
+        "outside": 0.14340858,
+        "improvement": 0.02898754
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Tin",
+      "unit": "$/mt",
+      "flat": 30000,
+      "world_bank": 32000,
+      "actual": 34059,
+      "score": {
+        "status": "scored",
+        "lab": 0.12689693,
+        "outside": 0.06235841,
+        "improvement": -0.06453852
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Zinc",
+      "unit": "$/mt",
+      "flat": 2700,
+      "world_bank": 2600,
+      "actual": 2868,
+      "score": {
+        "status": "scored",
+        "lab": 0.06036315,
+        "outside": 0.09810348,
+        "improvement": 0.03774033
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Gold",
+      "unit": "$/toz",
+      "flat": 2350,
+      "world_bank": 2325,
+      "actual": 3442,
+      "score": {
+        "status": "scored",
+        "lab": 0.38163737,
+        "outside": 0.39233266,
+        "improvement": 0.01069529
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Silver",
+      "unit": "$/toz",
+      "flat": 28,
+      "world_bank": 30,
+      "actual": 39.8,
+      "score": {
+        "status": "scored",
+        "lab": 0.3516624,
+        "outside": 0.28266953,
+        "improvement": -0.06899287
+      }
+    },
+    {
+      "year": 2025,
+      "commodity": "Platinum",
+      "unit": "$/toz",
+      "flat": 1000,
+      "world_bank": 1050,
+      "actual": 1278,
+      "score": {
+        "status": "scored",
+        "lab": 0.24529636,
+        "outside": 0.19650619,
+        "improvement": -0.04879016
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Aluminum",
+      "unit": "$/mt",
+      "flat": 3250,
+      "world_bank": 3100,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Copper",
+      "unit": "$/mt",
+      "flat": 13200,
+      "world_bank": 13000,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Iron ore",
+      "unit": "$/dmt",
+      "flat": 98,
+      "world_bank": 95,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Lead",
+      "unit": "$/mt",
+      "flat": 1910,
+      "world_bank": 1925,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Nickel",
+      "unit": "$/mt",
+      "flat": 17200,
+      "world_bank": 17250,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Tin",
+      "unit": "$/mt",
+      "flat": 51000,
+      "world_bank": 45000,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Zinc",
+      "unit": "$/mt",
+      "flat": 3500,
+      "world_bank": 3100,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Gold",
+      "unit": "$/toz",
+      "flat": 4600,
+      "world_bank": 4250,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Silver",
+      "unit": "$/toz",
+      "flat": 70,
+      "world_bank": 62,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    },
+    {
+      "year": 2027,
+      "commodity": "Platinum",
+      "unit": "$/toz",
+      "flat": 1950,
+      "world_bank": 1750,
+      "actual": null,
+      "score": {
+        "status": "pending",
+        "improvement": null
+      }
+    }
+  ],
+  "price_test": {
+    "2024": {
+      "n": 10,
+      "flat_wins": 6,
+      "ties": 0,
+      "flat_error": 0.123615,
+      "bank_error": 0.130833
+    },
+    "2025": {
+      "n": 10,
+      "flat_wins": 3,
+      "ties": 0,
+      "flat_error": 0.155736,
+      "bank_error": 0.139126
+    },
+    "both": {
+      "n": 20,
+      "flat_wins": 9,
+      "ties": 0,
+      "flat_error": 0.139676,
+      "bank_error": 0.134979
+    }
+  },
+  "taiwan": {
+    "2027": {
+      "flat_hazard": 0.049376,
+      "crowd": 0.04,
+      "status": "pending"
+    },
+    "2029": {
+      "flat_hazard": 0.14,
+      "crowd": 0.14,
+      "status": "fitted"
+    },
+    "2030": {
+      "flat_hazard": 0.181963,
+      "crowd": null,
+      "status": "missing"
+    },
+    "2034": {
+      "flat_hazard": 0.330405,
+      "crowd": 0.247,
+      "status": "pending"
+    },
+    "2035": {
+      "flat_hazard": 0.363077,
+      "crowd": null,
+      "status": "missing"
+    }
+  },
+  "technology": {
+    "nano": {
+      "horizons": [
+        2030,
+        2035
+      ],
+      "outside": null,
+      "needed_for_one_in_ten": {
+        "0.05": null,
+        "0.1": 1.0,
+        "0.25": 0.4,
+        "0.5": 0.2
+      }
+    },
+    "labor": {
+      "horizons": [
+        2030,
+        2035
+      ],
+      "outside": null,
+      "needed_for_one_in_ten": {
+        "0.05": null,
+        "0.1": 1.0,
+        "0.25": 0.4,
+        "0.5": 0.2
+      }
+    },
+    "biped": {
+      "horizons": [
+        2030,
+        2035
+      ],
+      "outside": null,
+      "needed_for_one_in_ten": {
+        "0.05": null,
+        "0.1": 1.0,
+        "0.25": 0.4,
+        "0.5": 0.2
+      }
+    }
+  },
+  "industrial": {
+    "cases": [
+      {
+        "assessment": 2025,
+        "region": "world",
+        "flat": 541000,
+        "ifr": 555000,
+        "actual": 603307,
+        "score": {
+          "status": "scored",
+          "lab": 62307,
+          "outside": 48307,
+          "improvement": -14000
+        }
+      },
+      {
+        "assessment": 2025,
+        "region": "Europe",
+        "flat": 92000,
+        "ifr": 85000,
+        "actual": 73054,
+        "score": {
+          "status": "scored",
+          "lab": 18946,
+          "outside": 11946,
+          "improvement": -7000
+        }
+      },
+      {
+        "assessment": 2025,
+        "region": "Americas",
+        "flat": 55000,
+        "ifr": 63000,
+        "actual": 57044,
+        "score": {
+          "status": "scored",
+          "lab": 2044,
+          "outside": 5956,
+          "improvement": 3912
+        }
+      },
+      {
+        "assessment": 2026,
+        "region": "world",
+        "flat": 603307,
+        "ifr": 655000,
+        "actual": null,
+        "score": {
+          "status": "pending",
+          "improvement": null
+        }
+      }
+    ],
+    "two_vintages": {
+      "world": 61231,
+      "china": 59181,
+      "us": 4264,
+      "elsewhere": -2214,
+      "growth_share_china": 0.9665202266825628
+    },
+    "world_added": [
+      57328,
+      62224
+    ],
+    "china_added": [
+      57803,
+      60262
+    ],
+    "china_share_of_growth": [
+      0.9289502442787348,
+      1.0511791794585543
+    ],
+    "other_added": [
+      -2934,
+      4421
+    ]
+  }
+}

@@ -14,6 +14,16 @@
 
 [Put a worker inside the dispute](outside.md). Swap the production model, the worker's ability to wait or the timing of information. The [same solver](dispute.py) distinguishes a deterred demand from a quiet concession and an actual confrontation. [Run a new case](outside.md#replay).
 
+[US doctrine and the Taliban](afghandoctrine.md) separates service provision, coercion and dependence on outside support. Check [one reused field account](helmand.md) and [a randomized livelihood trial](afghanchoices.md) before applying the worker model.
+
+## Who is gaining ground?
+
+[Compare US and Chinese progress](race.md) across regional power, automation and self-declared goals. [Compare forecasts with results](race.md#where-the-reports-beat-us) before deciding which model to trust. [External forecasts](frontierodds.md) retain the exact event rules. Changing what counts as success can change both the estimate and who wins.
+
+- [Software](outlook.md) measures cost per passing issue and sensitivity to review.
+- [Metals](metalfutures.md) separates future tonnes, prices and geographic supply.
+- [The climate outlook](climate.md) tests one mechanism behind a move back to fossil generation. [Two ocean risks](oceans.md) separates sea ice from circulation. [Check the historical trend](iceclock.md) against a nearer event.
+
 ## If China changes leaders
 
 [Who could succeed Xi Jinping?](succession.md) A presidential vacancy has a named successor. Leadership of the Party and the military requires further decisions. A contested transition could prolong coercion even if rivals block costlier action. Run `just verify-succession` for the historical comparisons and `just verify-succession-data .local` for the saved evidence.

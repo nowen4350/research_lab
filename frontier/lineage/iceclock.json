@@ -1,0 +1,117 @@
+{
+  "nodes": [
+    {
+      "id": "claim:iceclock-area",
+      "title": "The long area trend gives 22.28% under independence and 5.09 to 24.83% allowing arbitrary dependence by 2050.",
+      "status": "conditional",
+      "test": "Change the fit window and check sensitivity to variance and the physical forcing path."
+    },
+    {
+      "id": "evidence:iceclock-september",
+      "title": "September northern area and extent have distinct definitions and 48 paired measurements through 2026.",
+      "status": "observed",
+      "test": "Check revisions, sensor and polar coverage, unit scale, months and missing codes."
+    },
+    {
+      "id": "claim:iceclock-backtest",
+      "title": "Both area trends scored worse than a constant half in five retrospective five-year proxy events.",
+      "status": "observed",
+      "test": "Recreate the five origins independently and preserve the next event thresholds."
+    },
+    {
+      "id": "assumption:iceclock-margins",
+      "title": "Annual latent values have a linear trend with fixed Gaussian marginal errors. One scenario adds independence.",
+      "status": "scenario",
+      "test": "Check heterogeneity, dependence, changes of slope and omitted forcing."
+    },
+    {
+      "id": "model:iceclock-trend",
+      "title": "Take first crossing of a common threshold under fitted yearly marginals.",
+      "status": "scenario",
+      "test": "Compare the maximum, independent probability and union bound with exact enumerations."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/iceclock.md",
+      "relation": "reports",
+      "targets": [
+        "claim:iceclock-area",
+        "claim:iceclock-backtest"
+      ],
+      "locator": "research/leverage/iceclock.md#how-likely-under-these-assumptions",
+      "reason": "Test extrapolation against a nearer event."
+    },
+    {
+      "source": "research/leverage/iceclock.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/iceclock.json",
+        "research/leverage/iceclock-files.json",
+        "research/leverage/iceclock.py",
+        "research/leverage/test_iceclock.py"
+      ],
+      "locator": "research/leverage/iceclock.md#replay",
+      "reason": "Read moments and resolve measurements under the archived definitions."
+    },
+    {
+      "source": "research/leverage/iceclock.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/oceans.md",
+        "pmid:37280196"
+      ],
+      "locator": "research/leverage/iceclock.md#replay",
+      "reason": "Compare externally published results separately."
+    },
+    {
+      "source": "claim:iceclock-area",
+      "relation": "uses",
+      "targets": [
+        "evidence:iceclock-september",
+        "model:iceclock-trend",
+        "field:research/leverage/iceclock.json#/projection/area/all/by/2050/low",
+        "field:research/leverage/iceclock.json#/projection/area/all/by/2050/independent",
+        "field:research/leverage/iceclock.json#/projection/area/all/by/2050/high"
+      ],
+      "locator": "research/leverage/iceclock.md#how-likely-under-these-assumptions",
+      "reason": "Read the long-period conditional projections."
+    },
+    {
+      "source": "evidence:iceclock-september",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/iceclock-files.json#/guide",
+        "research/leverage/iceclock-files.json#/september",
+        "field:research/leverage/iceclock.json#/stats/area/min",
+        "field:research/leverage/iceclock.json#/stats/extent/min",
+        "field:research/leverage/iceclock.json#/stats/area/last",
+        "field:research/leverage/iceclock.json#/stats/extent/last"
+      ],
+      "locator": "research/leverage/iceclock.md#two-measurable-events",
+      "reason": "Keep area distinct from extent and daily minima."
+    },
+    {
+      "source": "claim:iceclock-backtest",
+      "relation": "uses",
+      "targets": [
+        "evidence:iceclock-september",
+        "model:iceclock-trend",
+        "field:research/leverage/iceclock.json#/projection/area/all/brier",
+        "field:research/leverage/iceclock.json#/projection/area/20y/brier"
+      ],
+      "locator": "research/leverage/iceclock.md#a-test-that-can-fail-sooner",
+      "reason": "Score against disjoint five-year windows."
+    },
+    {
+      "source": "model:iceclock-trend",
+      "relation": "uses",
+      "targets": [
+        "assumption:iceclock-margins",
+        "research/leverage/iceclock.py"
+      ],
+      "locator": "research/leverage/iceclock.md#how-likely-under-these-assumptions",
+      "reason": "Compute the distribution given each window and assumption."
+    }
+  ]
+}

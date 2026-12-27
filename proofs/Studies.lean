@@ -103,3 +103,4 @@ import Studies.SoftwareInputs
 import Studies.Collective
 import Studies.OutsideOptions
 import Studies.Agency
+import Studies.AsiaIndex

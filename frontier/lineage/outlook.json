@@ -1,0 +1,124 @@
+{
+  "nodes": [
+    {
+      "id": "claim:outlook-price",
+      "title": "At a 70% floor the September to February improvement in benchmark passes per dollar falls from 8.18 to 1.13 with ten dollars per attempt.",
+      "status": "conditional",
+      "test": "Check dates, denominators, excluded runs, review costs and transfer to unseen work."
+    },
+    {
+      "id": "evidence:outlook-swe",
+      "title": "Thirty-four costed runs have 500 common issue identifiers and reproduce their reported pass counts and total costs.",
+      "status": "observed",
+      "test": "Re-extract the per-issue totals at the pinned revision."
+    },
+    {
+      "id": "claim:outlook-issues",
+      "title": "Two systems each pass 379 issues with only 351 in common.",
+      "status": "observed",
+      "test": "Rematch the task identifiers at the same date, settings and agent version."
+    },
+    {
+      "id": "assumption:outlook-review",
+      "title": "Review cost per attempt or per accepted change is fixed in a scenario with equal downstream quality.",
+      "status": "scenario",
+      "test": "Measure later repair, review time and false positives on fresh jobs."
+    },
+    {
+      "id": "claim:outlook-labor",
+      "title": "A twenty dollar charge per AI pass leaves the sign of unit savings ambiguous at sixty dollars an hour.",
+      "status": "conditional",
+      "test": "Check all starter times, fees and follow-up acceptance across both arms."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/outlook.md",
+      "relation": "reports",
+      "targets": [
+        "claim:outlook-price",
+        "claim:outlook-issues",
+        "claim:outlook-labor"
+      ],
+      "locator": "research/leverage/outlook.md#buy-a-passing-change",
+      "reason": "Distinguish reported prices, differing jobs and human cost."
+    },
+    {
+      "source": "research/leverage/outlook.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/outlook.json",
+        "research/leverage/outlook-files.json",
+        "research/leverage/outlook.py",
+        "research/leverage/test_outlook.py",
+        "research/production-graph/taskinputs.json"
+      ],
+      "locator": "research/leverage/outlook.md#replay",
+      "reason": "Recompute the price curves and the labor bridge."
+    },
+    {
+      "source": "research/leverage/outlook.md",
+      "relation": "context",
+      "targets": [
+        "research/production-graph/taskinputs.md",
+        "claim:taskinputs-active"
+      ],
+      "locator": "research/leverage/outlook.md#check-against-measured-labor",
+      "reason": "Keep active minutes on a different sample distinct."
+    },
+    {
+      "source": "claim:outlook-price",
+      "relation": "uses",
+      "targets": [
+        "evidence:outlook-swe",
+        "assumption:outlook-review",
+        "field:research/leverage/outlook.json#/passes_per_dollar_factor_70pct_floor/0",
+        "field:research/leverage/outlook.json#/passes_per_dollar_factor_70pct_floor/1",
+        "field:research/leverage/outlook.json#/passes_per_dollar_factor_70pct_floor/10",
+        "field:research/leverage/outlook.json#/passes_per_dollar_factor_70pct_floor/60",
+        "research/leverage/outlook.py"
+      ],
+      "locator": "research/leverage/outlook.md#buy-a-passing-change",
+      "reason": "Pay all failures and reselect at each fee."
+    },
+    {
+      "source": "evidence:outlook-swe",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/outlook-files.json#/swe",
+        "field:research/leverage/outlook.json#/ledger/excluded/missing_details",
+        "field:research/leverage/outlook.json#/ledger/excluded/inconsistent"
+      ],
+      "locator": "research/leverage/outlook.md#buy-a-passing-change",
+      "reason": "Filter detailed runs on a fixed set of issues."
+    },
+    {
+      "source": "claim:outlook-issues",
+      "relation": "uses",
+      "targets": [
+        "evidence:outlook-swe",
+        "field:research/leverage/outlook.json#/ledger/matched/both",
+        "field:research/leverage/outlook.json#/ledger/matched/left_only",
+        "field:research/leverage/outlook.json#/ledger/matched/right_only",
+        "field:research/leverage/outlook.json#/ledger/matched/neither"
+      ],
+      "locator": "research/leverage/outlook.md#do-the-same-jobs-pass",
+      "reason": "Use overlap of the same 500 issues."
+    },
+    {
+      "source": "claim:outlook-labor",
+      "relation": "uses",
+      "targets": [
+        "assumption:outlook-review",
+        "claim:taskinputs-logging",
+        "field:research/production-graph/taskinputs.json#/logging_change/if_mean_covers_all_starters/saved_min/0",
+        "field:research/production-graph/taskinputs.json#/logging_change/if_mean_covers_all_starters/saved_min/1",
+        "field:research/leverage/outlook.json#/labor/fees_per_pass/20/cost_ratio/0",
+        "field:research/leverage/outlook.json#/labor/fees_per_pass/20/cost_ratio/1",
+        "research/leverage/outlook.py"
+      ],
+      "locator": "research/leverage/outlook.md#check-against-measured-labor",
+      "reason": "Apply the scenario pay rate and fee after charging nonpasses."
+    }
+  ]
+}

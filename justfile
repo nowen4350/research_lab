@@ -243,6 +243,7 @@ verify-proofs:
     cd proofs && lake env lean CheckCollective.lean
     cd proofs && lake env lean CheckOutside.lean
     cd proofs && lake env lean CheckAgency.lean
+    cd proofs && lake env lean CheckAsiaIndex.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1299,3 +1300,79 @@ verify-cached-outside packages:
 verify-outside:
     PYTHONPATH=. uv run --locked --offline python research/leverage/outside.py
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_outside.py
+
+verify-cached-race packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.AsiaIndex && lake env lean CheckAsiaIndex.lean
+
+verify-race:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/race.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_race.py
+
+verify-race-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/race.py --root {{quote(root)}}
+
+verify-frontierodds:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/frontierodds.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_frontierodds.py
+
+verify-frontierodds-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/frontierodds.py --root {{quote(root)}}
+
+verify-outlook:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/outlook.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_outlook.py
+
+verify-outlook-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/outlook.py --root {{quote(root)}}
+
+verify-metalfutures:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/metalfutures.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_metalfutures.py
+
+verify-metalfutures-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/metalfutures.py --root {{quote(root)}}
+
+verify-oceans:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/oceans.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_oceans.py
+
+verify-oceans-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/oceans.py --root {{quote(root)}}
+
+verify-iceclock:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/iceclock.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_iceclock.py
+
+verify-iceclock-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/iceclock.py --root {{quote(root)}}
+
+verify-climate:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/climate.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_climate.py
+
+verify-climate-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/climate.py --root {{quote(root)}}
+
+verify-afghandoctrine:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/afghandoctrine.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_afghandoctrine.py
+
+verify-afghandoctrine-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/afghandoctrine.py --root {{quote(root)}}
+
+verify-afghanchoices:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/afghanchoices.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_afghanchoices.py
+
+verify-afghanchoices-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/afghanchoices.py --root {{quote(root)}}
+
+verify-helmand:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/helmand.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_helmand.py
+
+verify-helmand-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/helmand.py --root {{quote(root)}}

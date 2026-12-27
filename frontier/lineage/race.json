@@ -1,0 +1,267 @@
+{
+  "nodes": [
+    {
+      "id": "claim:race-ranking",
+      "title": "On Lowy's rounded components, 572 basis points of reweighting are sufficient to flip the US lead, and 571 are insufficient.",
+      "status": "conditional",
+      "test": "Check component rounding, maximum pairwise difference, tie and feasibility."
+    },
+    {
+      "id": "model:race-ranking",
+      "title": "A linear comparison shifts a fixed total weight among eight US and China component differences.",
+      "status": "scenario",
+      "test": "Apply only to fixed scores at the specified precision and measure each transfer once."
+    },
+    {
+      "id": "claim:race-robots",
+      "title": "China accounted for 96.65 percent of the change in reported world installations across the 2025 and 2026 reports.",
+      "status": "observed",
+      "test": "Compare the two annual vintages with a bound from 2025 levels and reported growth rates."
+    },
+    {
+      "id": "claim:race-software",
+      "title": "An equal-software scenario favors the larger machine base when machine access binds. Compute availability could change the ranking.",
+      "status": "conditional",
+      "test": "Measure eligibility, power and accepted units per scheduled hour in matched factories."
+    },
+    {
+      "id": "claim:race-policy",
+      "title": "The US AI export launch reached day 90. Chinese adoption remains open while vehicle sales and supplier goals differ.",
+      "status": "observed",
+      "test": "Check authority, order dates, adoption denominator, deliveries and the imperfect supplier proxy."
+    },
+    {
+      "id": "claim:race-prices",
+      "title": "World Bank forecasts beat a flat comparison on eleven of twenty next-year metal prices.",
+      "status": "observed",
+      "test": "Hold the vintage and price units fixed and score the next cohort using the same loss."
+    },
+    {
+      "id": "claim:race-hardware",
+      "title": "The 2024 IFR outlook beat holding 2023 installations flat worldwide and in Europe but lost in the Americas.",
+      "status": "observed",
+      "test": "Check annual releases, regional boundaries and forecast rounding."
+    },
+    {
+      "id": "claim:race-taiwan",
+      "title": "Using a constant hazard from the middle Taiwan forecast gives higher 2027 and 2034 probabilities than the same panel.",
+      "status": "conditional",
+      "test": "Score only aligned horizons with the original resolution rule. Exclude the fitted point."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/race.md",
+      "relation": "reports",
+      "targets": [
+        "claim:race-ranking",
+        "claim:race-robots",
+        "claim:race-software",
+        "claim:race-policy",
+        "claim:race-prices",
+        "claim:race-hardware",
+        "claim:race-taiwan"
+      ],
+      "locator": "research/leverage/race.md#which-lead-survives-a-different-objective",
+      "reason": "Separate the ranking, observed commitments and matched forecast tests."
+    },
+    {
+      "source": "research/leverage/race.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/race.json",
+        "research/leverage/race-files.json",
+        "research/leverage/race.py",
+        "research/leverage/forecast_scores.py",
+        "research/leverage/test_race.py",
+        "proofs/CheckAsiaIndex.lean",
+        "research/leverage/frontierodds.json",
+        "research/mandate-comparison/indicators.json"
+      ],
+      "locator": "research/leverage/race.md#replay",
+      "reason": "Retain the quantitative and proof dependencies."
+    },
+    {
+      "source": "research/leverage/race.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/truces.md",
+        "research/leverage/oceans.md",
+        "research/leverage/iceclock.md",
+        "research/leverage/climate.md",
+        "research/leverage/metalfutures.md",
+        "claim:frontierodds-coverage",
+        "claim:iceclock-backtest",
+        "claim:metalfutures-stage"
+      ],
+      "locator": "research/leverage/race.md#tests-awaiting-resolution",
+      "reason": "Distinguish a missing forecast from evidence on a different target."
+    },
+    {
+      "source": "claim:race-ranking",
+      "relation": "uses",
+      "targets": [
+        "model:race-ranking",
+        "research/leverage/race-files.json#/lowy",
+        "research/leverage/race-files.json#/defence",
+        "research/leverage/race-files.json#/usscore",
+        "research/leverage/race-files.json#/cnscore",
+        "field:research/leverage/race.json#/ranking/lead",
+        "field:research/leverage/race.json#/ranking/smallest_strict_reversal_bp",
+        "field:research/leverage/race.json#/ranking/before_last_step",
+        "field:research/leverage/race.json#/ranking/after",
+        "research/leverage/race.py"
+      ],
+      "locator": "research/leverage/race.md#which-lead-survives-a-different-objective",
+      "reason": "Recover the displayed scores and the ranking sensitivity."
+    },
+    {
+      "source": "claim:race-ranking",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Reweight.bound",
+        "lean:ResearchLab.Reweight.stable",
+        "lean:Studies.AsiaIndex.inputs",
+        "lean:Studies.AsiaIndex.spread",
+        "lean:Studies.AsiaIndex.preserved",
+        "lean:Studies.AsiaIndex.reversal"
+      ],
+      "locator": "research/leverage/race.md#which-lead-survives-a-different-objective",
+      "reason": "Check the sharp integer transfer bound on the printed scale."
+    },
+    {
+      "source": "model:race-ranking",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Reweight.Move",
+        "lean:ResearchLab.Reweight.budget",
+        "lean:ResearchLab.Reweight.loss",
+        "lean:Studies.AsiaIndex.gap",
+        "lean:Studies.AsiaIndex.weight",
+        "lean:Studies.AsiaIndex.margin",
+        "field:research/leverage/race.json#/inputs/weights_bp/0",
+        "field:research/leverage/race.json#/inputs/weights_bp/1",
+        "field:research/leverage/race.json#/inputs/weights_bp/2",
+        "field:research/leverage/race.json#/inputs/weights_bp/3",
+        "field:research/leverage/race.json#/inputs/weights_bp/4",
+        "field:research/leverage/race.json#/inputs/weights_bp/5",
+        "field:research/leverage/race.json#/inputs/weights_bp/6",
+        "field:research/leverage/race.json#/inputs/weights_bp/7",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/0/0",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/0/1",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/1/0",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/1/1",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/2/0",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/2/1",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/3/0",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/3/1",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/4/0",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/4/1",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/5/0",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/5/1",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/6/0",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/6/1",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/7/0",
+        "field:research/leverage/race.json#/inputs/pairs_tenths/7/1"
+      ],
+      "locator": "research/leverage/race.md#which-lead-survives-a-different-objective",
+      "reason": "Specify gap and transfer accounting."
+    },
+    {
+      "source": "claim:race-robots",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/race-files.json#/i25report",
+        "research/leverage/race-files.json#/i26",
+        "field:research/leverage/race.json#/industrial/two_vintages/world",
+        "field:research/leverage/race.json#/industrial/two_vintages/china",
+        "field:research/leverage/race.json#/industrial/two_vintages/growth_share_china",
+        "field:research/leverage/race.json#/industrial/china_share_of_growth/0",
+        "field:research/leverage/race.json#/industrial/china_share_of_growth/1",
+        "field:research/mandate-comparison/indicators.json#/industry/robots/china",
+        "field:research/mandate-comparison/indicators.json#/industry/robots/us",
+        "research/leverage/race.py"
+      ],
+      "locator": "research/leverage/race.md#can-cheap-software-change-the-ranking",
+      "reason": "Compare a flow in two reports and bound revisions."
+    },
+    {
+      "source": "claim:race-software",
+      "relation": "uses",
+      "targets": [
+        "claim:race-robots",
+        "research/leverage/race-files.json#/stanford",
+        "research/capital-worlds/execution.md",
+        "research/leverage/outlook.md",
+        "claim:outlook-issues"
+      ],
+      "locator": "research/leverage/race.md#can-cheap-software-change-the-ranking",
+      "reason": "Stress whether common capability yields common output."
+    },
+    {
+      "source": "claim:race-policy",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/race-files.json#/us",
+        "research/leverage/race-files.json#/china",
+        "research/leverage/race-files.json#/impl",
+        "research/leverage/race-files.json#/apps",
+        "field:research/leverage/race.json#/policy/us_announcement_days",
+        "field:research/leverage/race.json#/policy/china_local_share_minus_advisory_pp",
+        "research/mandate-comparison/README.md",
+        "field:research/mandate-comparison/indicators.json#/industry/vehicles/china_target_pct",
+        "field:research/mandate-comparison/indicators.json#/industry/vehicles/china_domestic_pct",
+        "field:research/mandate-comparison/indicators.json#/industry/robots/china_local_supplier_pct"
+      ],
+      "locator": "research/leverage/race.md#who-is-meeting-a-goal",
+      "reason": "Distinguish a service milestone, an adoption objective and measured results."
+    },
+    {
+      "source": "claim:race-prices",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/race-files.json#/v23",
+        "research/leverage/race-files.json#/v24",
+        "research/leverage/race-files.json#/v26",
+        "field:research/leverage/race.json#/price_test/both/flat_error",
+        "field:research/leverage/race.json#/price_test/both/bank_error",
+        "field:research/leverage/race.json#/price_test/both/flat_wins",
+        "research/leverage/race.py",
+        "research/leverage/forecast_scores.py"
+      ],
+      "locator": "research/leverage/race.md#where-the-reports-beat-us",
+      "reason": "Keep quoted units and historical annual outcomes fixed."
+    },
+    {
+      "source": "claim:race-hardware",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/race-files.json#/i24",
+        "research/leverage/race-files.json#/i26",
+        "field:research/leverage/race.json#/industrial/cases/0/score/improvement",
+        "field:research/leverage/race.json#/industrial/cases/1/score/improvement",
+        "field:research/leverage/race.json#/industrial/cases/2/score/improvement",
+        "research/leverage/race.py",
+        "research/leverage/forecast_scores.py"
+      ],
+      "locator": "research/leverage/race.md#where-the-reports-beat-us",
+      "reason": "Score the forecasts on the same physical series."
+    },
+    {
+      "source": "claim:race-taiwan",
+      "relation": "uses",
+      "targets": [
+        "claim:frontierodds-change",
+        "research/leverage/frontierodds.md",
+        "field:research/leverage/frontierodds.json#/crowd/0/p",
+        "field:research/leverage/frontierodds.json#/crowd/1/p",
+        "field:research/leverage/frontierodds.json#/crowd/2/p",
+        "field:research/leverage/race.json#/taiwan/2027/flat_hazard",
+        "field:research/leverage/race.json#/taiwan/2034/flat_hazard",
+        "research/leverage/race.py"
+      ],
+      "locator": "research/leverage/race.md#tests-awaiting-resolution",
+      "reason": "Condition the clock on the single middle horizon."
+    }
+  ]
+}

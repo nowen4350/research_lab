@@ -123,3 +123,4 @@ import ResearchLab.Economics.InputShift
 import ResearchLab.Economics.Authority
 import ResearchLab.Economics.Outside
 import ResearchLab.Economics.Agency
+import ResearchLab.Economics.Reweight
