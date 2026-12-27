@@ -94,3 +94,4 @@ import Studies.ScopeSignals
 import Studies.FirmIntent
 import Studies.ShopFloor
 import Studies.UpgradeOrder
+import Studies.WindowUnits

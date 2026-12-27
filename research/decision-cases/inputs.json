@@ -1,0 +1,223 @@
+{
+  "as_of": "2026-12-27",
+  "limits": [
+    "Historic files can be revised. Archive hashes fix this replay. The November ERCOT files supply the times, irrespective of any subsequent true-up.",
+    "Search for prior decision papers only. Neither search results nor auxiliary downloads determine actions or scores. Four-record screens miss other fields, sources and later results."
+  ],
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "command": "lab-papers search QUERY --scope abstract --limit 4. Both sources, all years. Total counts before limiting.",
+    "searches": [
+      {
+        "query": "\"coincident peak\" \"forecast*\"",
+        "total": 2,
+        "returned": [
+          "arxiv:2612.06888",
+          "arxiv:2407.04081"
+        ]
+      },
+      {
+        "query": "\"import*\" \"supply disruptions\" China",
+        "total": 5,
+        "returned": [
+          "arxiv:2501.08728",
+          "pmid:37789089",
+          "pmid:34888549",
+          "pmid:34075623"
+        ]
+      },
+      {
+        "query": "\"ERCOT\" \"peak\"",
+        "total": 11,
+        "returned": [
+          "arxiv:2611.39921",
+          "arxiv:2610.18385",
+          "arxiv:2605.16794",
+          "arxiv:2412.08505"
+        ]
+      }
+    ]
+  },
+  "documents": {
+    "EIA930_BALANCE_2023_Jan_Jun.csv": {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jan_Jun.csv",
+      "format": "csv",
+      "sha256": "a0e14e9c07ab4cc1de3e384c7be890b0c61d9de3fe04ad3ae5ec739f1f35ec1b",
+      "bytes": 41981693
+    },
+    "EIA930_BALANCE_2023_Jul_Dec.csv": {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jul_Dec.csv",
+      "format": "csv",
+      "sha256": "c719fc1b513eec8982ce209b6e3173fc64b2d0d243f83d3bf0d8d1adf6222de2",
+      "bytes": 42574041
+    },
+    "EIA930_BALANCE_2024_Jan_Jun.csv": {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jan_Jun.csv",
+      "format": "csv",
+      "sha256": "26768c495c3ba987e29d79df2e40d4e741f9dbcff086f53c12ff774465756a10",
+      "bytes": 41742812
+    },
+    "EIA930_BALANCE_2024_Jul_Dec.csv": {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jul_Dec.csv",
+      "format": "csv",
+      "sha256": "a602a8e577cfdd2fa3083413eaa4dd8ba7f0d2b26a2986f8f6d22917465ea49f",
+      "bytes": 47928993
+    },
+    "EIA930_BALANCE_2026_Jan_Jun.csv": {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jan_Jun.csv",
+      "format": "csv",
+      "sha256": "c4ee108252941b43117f6284bd2aa0d7f9a27cfdc9089ff4e2ba66d553b9beec",
+      "bytes": 47106615
+    },
+    "EIA930_BALANCE_2026_Jul_Dec.csv": {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jul_Dec.csv",
+      "format": "csv",
+      "sha256": "1025a0d53284bd43b59f29c96b73124b6da0026ea209d4fcd356e9630cc58c2f",
+      "bytes": 46731838
+    },
+    "IMDB2504.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2504.ZIP",
+      "format": "zip",
+      "sha256": "035acc164e919fefc45b7ca7b7d85b05a461f527f60da781b7d00ace58906503",
+      "bytes": 208290536
+    },
+    "IMDB2507.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2507.ZIP",
+      "format": "zip",
+      "sha256": "7d72cf07b9a1696fe8f054d8bbc25ce45bf6fb9ef0b5b8e893c6be9a10c1215a",
+      "bytes": 254137265
+    },
+    "IMDB2512.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2512.ZIP",
+      "format": "zip",
+      "sha256": "c6f1c92d5c6fc35ac1957db788276b6112a169545415338b3a0d045ed9125480",
+      "bytes": 292255561
+    },
+    "IMDB2604.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2604.ZIP",
+      "format": "zip",
+      "sha256": "7f2075efb381a5229e8ffc7e1e8a797ca886af5841a84f09cbb4250091b566fe",
+      "bytes": 182353228
+    },
+    "IMDB2607.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2607.ZIP",
+      "format": "zip",
+      "sha256": "55274118bcdbf4e2e6585322069d795d3f24d1b29ef8256d73c4058c2acf6997",
+      "bytes": 217007159
+    },
+    "IMDB2404.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2024/Merch/im_m/IMDB2404.ZIP",
+      "format": "zip",
+      "sha256": "5f53d13f1ca826404da78a38f30fb912d1345c55c6e8a88e9b0908378f7ee696",
+      "bytes": 116409767
+    },
+    "IMDB2407.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2024/Merch/im_m/IMDB2407.ZIP",
+      "format": "zip",
+      "sha256": "c31b90b724ba7f27ef9cb1cd1f8b13c412ce266b5e0131d9ab5d0d9e430e9d02",
+      "bytes": 142336027
+    },
+    "IMDB2506.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2506.ZIP",
+      "format": "zip",
+      "sha256": "4a55c8101bdb0810cfaa646da2d9c274d7033e22ab5a3b119c9efe24e270bf13",
+      "bytes": 240434788
+    },
+    "IMDB2606.ZIP": {
+      "url": "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2606.ZIP",
+      "format": "zip",
+      "sha256": "a074a5e31da8b005ffd65e2be756ee9d9888f68a4ad2f5c1a6e704160779012d",
+      "bytes": 204721869
+    },
+    "april-release.html": {
+      "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-april-2026",
+      "format": "html",
+      "sha256": "3cdcd2a407bfd046b1c714882bf52befee877cdf9ca802c6d1714191f6219f63",
+      "bytes": 100911,
+      "checks": [
+        {
+          "text": "Tuesday June 9, 2026"
+        },
+        {
+          "text": "April 2026"
+        }
+      ]
+    },
+    "definitions.html": {
+      "url": "https://www.census.gov/foreign-trade/reference/definitions/index.html",
+      "format": "html",
+      "sha256": "8ab1bcf6d7e70fa1d0e0b8823c76bf3f0d7b00f7c65d9c892fb5818bc9174225",
+      "bytes": 176464,
+      "checks": [
+        {
+          "text": "total physical arrivals"
+        },
+        {
+          "text": "withdrawal for consumption"
+        }
+      ]
+    },
+    "eiadoc.html": {
+      "url": "https://www.eia.gov/electricity/930-content/about.html",
+      "format": "html",
+      "sha256": "119f0aa776689224d4c1c98698b94f8750258076909c87be6c4f5c064eefb571",
+      "bytes": 45148,
+      "checks": [
+        {
+          "text": "typically available by 11:00 a.m. eastern time today"
+        },
+        {
+          "text": "intermittent revisions"
+        },
+        {
+          "text": "demand forecast for every hour of the next day"
+        }
+      ]
+    },
+    "ercot-rate.pdf": {
+      "url": "https://www.ercot.com/files/docs/2026/04/13/11.1-Strategic-Discussion-on-Resource-Adequacy-and-the-Role-of-Demand-Response.pdf",
+      "format": "pdf",
+      "sha256": "90518894575e7bdb905372be086a5f2cbecc2b32d332d90da6d49c1c98795469",
+      "bytes": 1307705,
+      "checks": [
+        {
+          "text": "15-minute gross load intervals",
+          "page": 27
+        },
+        {
+          "text": "their contribution to the 4CPs in the prior year",
+          "page": 27
+        },
+        {
+          "text": "$68.55/kW-year",
+          "page": 27
+        }
+      ]
+    },
+    "cp-list.json": {
+      "url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13037",
+      "format": "json",
+      "sha256": "761cf963f294636a426875da3049d77405a144671b7b007243661245ffdc7662",
+      "bytes": 1838
+    },
+    "4cp2026.xlsx": {
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1304948690",
+      "format": "xlsx",
+      "sha256": "cd7bd49652a92fb56a8f4cf60e039d5cc082835ef7c8cea5d62815c7395100dd",
+      "bytes": 30448
+    },
+    "4cp2024.xlsx": {
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1055377059",
+      "format": "xlsx",
+      "sha256": "5440d07ecfee0168f85bb175a54c743b4399b11a64f10e367778e34c5f68701e",
+      "bytes": 29812
+    },
+    "4cp2023.xlsx": {
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=961277079",
+      "format": "xlsx",
+      "sha256": "bf16df45fd6b2ad724f68e328a79b29575aab900af90fdc38a1770ca7cd2a5eb",
+      "bytes": 29673
+    }
+  }
+}

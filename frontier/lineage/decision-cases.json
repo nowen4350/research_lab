@@ -1,0 +1,444 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:cases-intervals",
+      "title": "The posted ERCOT intervals in three scored summers.",
+      "status": "observed",
+      "test": "Recheck D3 through G3 in each workbook and the download list."
+    },
+    {
+      "id": "evidence:cases-hours",
+      "title": "ERCO daily forecast paths reconstructed from six EIA-930 archives.",
+      "status": "observed",
+      "test": "Reconcile UTC hour ends, unique hours, reporting dates and the decision log."
+    },
+    {
+      "id": "evidence:cases-charge",
+      "title": "The common payment scale comes from the reported 2025 wholesale rate.",
+      "status": "observed",
+      "test": "Check page 27 and obtain an actual pass-through clause."
+    },
+    {
+      "id": "assumption:cases-small",
+      "title": "One MW can move at noon with full pass-through and a chosen interruption cost. The peak time stays fixed.",
+      "status": "scenario",
+      "test": "Check the tariff, move peak times, vary costs and remove credits if other users respond."
+    },
+    {
+      "id": "model:cases-records",
+      "title": "An online stopping rule optimizes selection of the highest forecast under random ordering.",
+      "status": "scenario",
+      "test": "Enumerate permutations, perturb future dates and compare with actual charged intervals."
+    },
+    {
+      "id": "claim:cases-pause",
+      "title": "Waiting five weekdays beat the rank optimizer with fewer hours displaced and two additional peaks.",
+      "status": "conditional",
+      "test": "Repeat on independent seasons with the actual cost of a delay."
+    },
+    {
+      "id": "model:cases-review",
+      "title": "Give the trend, exposure and mix rules the same number of supplier checks.",
+      "status": "scenario",
+      "test": "Regenerate all rankings before scoring. Reconcile overlaps and adversarial completions."
+    },
+    {
+      "id": "evidence:cases-census",
+      "title": "US Census general quantities for the input months and July 2026.",
+      "status": "observed",
+      "test": "Verify short descriptions and units. Reconcile detail by country with commodity totals."
+    },
+    {
+      "id": "assumption:cases-label",
+      "title": "An investigation earns one hit on a 20 percent national import decline. Preceding data are assumed available.",
+      "status": "scenario",
+      "test": "Vary events and budgets. Replace alert hits with accepted remedies and measure the historical data vintage."
+    },
+    {
+      "id": "claim:cases-triage",
+      "title": "The mix gained against China exposure and lost narrowly against trend across 344 inspections.",
+      "status": "conditional",
+      "test": "Separate items and kg, compare unmatched cases and repeat against an unseen file."
+    },
+    {
+      "id": "claim:cases-future",
+      "title": "The frozen April 2027 comparison has 366 reviews per method and awaits observations.",
+      "status": "conditional",
+      "test": "Verify rankings first and supply the new April 2027 tape. No prospective score is available yet."
+    },
+    {
+      "id": "evidence:cases-units",
+      "title": "Window and wall units by deadline, reported origin and product code.",
+      "status": "observed",
+      "test": "Reconcile detail by country and product with monthly and year-to-date totals, including consumption."
+    },
+    {
+      "id": "claim:cases-calendar",
+      "title": "The July decline and the cumulative gain coexist within the same five US AC codes.",
+      "status": "conditional",
+      "test": "Reconcile June data with July cumulative less July and check earlier periods."
+    },
+    {
+      "id": "assumption:cases-fit",
+      "title": "Replicate 2025 receipts at three deadlines with free carry and explicit sets of acceptable substitutes.",
+      "status": "scenario",
+      "test": "Obtain open orders, available stock and actual alternate model approvals by deadline."
+    },
+    {
+      "id": "model:cases-reserve",
+      "title": "Sum the maximum cumulative deficits of the allowed groups to obtain the least opening stock.",
+      "status": "scenario",
+      "test": "Match the thirty inputs and three answers to the Lean application and vary the group boundary."
+    },
+    {
+      "id": "claim:cases-sizes",
+      "title": "The three compatible sets imply minimum opening stocks of zero, 130746 or 719905 units.",
+      "status": "conditional",
+      "test": "Recompute the five cumulative paths and test the deadlines against actual installation requirements."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/decision-cases/plan.md",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/choose.py",
+        "research/decision-cases/lock.json",
+        "research/decision-cases/forward.json"
+      ],
+      "locator": "research/decision-cases/plan.md#a-fresh-decision",
+      "reason": "The retrospective policy and later comparison have separate prediction digests."
+    },
+    {
+      "source": "research/decision-cases/plan.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.hourly",
+        "q:capacity.alternatives"
+      ],
+      "locator": "research/decision-cases/plan.md#one-investigation-per-ten-import-lines",
+      "reason": "These tests use national import counts and billing times. Neither resolves contractual availability."
+    },
+    {
+      "source": "research/decision-cases/README.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/cooling.md",
+        "research/trade-stop/chains.md",
+        "research/capital-worlds/power.md",
+        "research/reallocation/README.md",
+        "proofs/Studies/ThaiClock.lean",
+        "research/reallocation/files.json#/documents/list.html"
+      ],
+      "locator": "research/decision-cases/README.md#which-air-conditioners-would-fit",
+      "reason": "Prior access to related dates limits the interpretation of the retrospective comparison."
+    },
+    {
+      "source": "research/decision-cases/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/plan.md",
+        "research/decision-cases/replay_cases.py",
+        "research/decision-cases/test_decision_cases.py",
+        "research/decision-cases/power_case.py",
+        "research/decision-cases/air_imports.py",
+        "research/decision-cases/import_case.py",
+        "research/decision-cases/choose.py",
+        "research/decision-cases/lock.json",
+        "research/decision-cases/forward.json",
+        "research/decision-cases/results.json",
+        "proofs/CheckWindowUnits.lean",
+        "research/decision-cases/inputs.json"
+      ],
+      "locator": "research/decision-cases/README.md#checks",
+      "reason": "Replay the two decisions and the exploratory capacity calculation from the locked programs."
+    },
+    {
+      "source": "evidence:cases-intervals",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/inputs.json#/documents/cp-list.json",
+        "research/decision-cases/inputs.json#/documents/4cp2023.xlsx",
+        "research/decision-cases/inputs.json#/documents/4cp2024.xlsx",
+        "research/decision-cases/inputs.json#/documents/4cp2026.xlsx"
+      ],
+      "locator": "research/decision-cases/README.md#when-should-a-data-center-pause",
+      "reason": "The posting identities and interval timestamps set the charge."
+    },
+    {
+      "source": "evidence:cases-hours",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/inputs.json#/documents/eiadoc.html",
+        "research/decision-cases/inputs.json#/documents/EIA930_BALANCE_2023_Jan_Jun.csv",
+        "research/decision-cases/inputs.json#/documents/EIA930_BALANCE_2023_Jul_Dec.csv",
+        "research/decision-cases/inputs.json#/documents/EIA930_BALANCE_2024_Jan_Jun.csv",
+        "research/decision-cases/inputs.json#/documents/EIA930_BALANCE_2024_Jul_Dec.csv",
+        "research/decision-cases/inputs.json#/documents/EIA930_BALANCE_2026_Jan_Jun.csv",
+        "research/decision-cases/inputs.json#/documents/EIA930_BALANCE_2026_Jul_Dec.csv"
+      ],
+      "locator": "research/decision-cases/README.md#when-should-a-data-center-pause",
+      "reason": "Use only the forecast column for the noon signals."
+    },
+    {
+      "source": "evidence:cases-charge",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/inputs.json#/documents/ercot-rate.pdf"
+      ],
+      "locator": "research/decision-cases/README.md#what-is-a-pause-worth",
+      "reason": "The reported reference rate sets a common dollar scale."
+    },
+    {
+      "source": "model:cases-records",
+      "relation": "uses",
+      "targets": [
+        "evidence:cases-hours",
+        "research/decision-cases/choose.py",
+        "research/decision-cases/lock.json"
+      ],
+      "locator": "research/decision-cases/README.md#when-should-a-data-center-pause",
+      "reason": "Select interrupted days without access to future loads."
+    },
+    {
+      "source": "claim:cases-pause",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cases-small"
+      ],
+      "locator": "research/decision-cases/README.md#what-is-a-pause-worth",
+      "reason": "Customer pass-through, opportunity cost and responses set the value of a saved interruption."
+    },
+    {
+      "source": "claim:cases-pause",
+      "relation": "uses",
+      "targets": [
+        "model:cases-records",
+        "evidence:cases-intervals",
+        "evidence:cases-charge",
+        "research/decision-cases/power_case.py",
+        "research/decision-cases/results.json",
+        "field:research/decision-cases/results.json#/texas/fees/wait_five/hits",
+        "field:research/decision-cases/results.json#/texas/fees/wait_five/mwh",
+        "field:research/decision-cases/results.json#/texas/fees/wait_five/net_cents/250",
+        "field:research/decision-cases/results.json#/texas/fees/optimal_rank/hits",
+        "field:research/decision-cases/results.json#/texas/fees/optimal_rank/mwh",
+        "field:research/decision-cases/results.json#/texas/fees/optimal_rank/net_cents/250"
+      ],
+      "locator": "research/decision-cases/README.md#what-is-a-pause-worth",
+      "reason": "Compare covered intervals and hours moved on fixed schedules."
+    },
+    {
+      "source": "evidence:cases-census",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/inputs.json#/documents/IMDB2504.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2507.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2512.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2604.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2607.ZIP",
+        "research/decision-cases/inputs.json#/documents/definitions.html",
+        "research/decision-cases/inputs.json#/documents/april-release.html",
+        "research/reallocation/trade_tape.py"
+      ],
+      "locator": "research/decision-cases/README.md#who-gets-a-supplier-review",
+      "reason": "Read physical quantities, check the April release date and score July."
+    },
+    {
+      "source": "model:cases-review",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/choose.py",
+        "research/decision-cases/import_case.py",
+        "research/decision-cases/lock.json"
+      ],
+      "locator": "research/decision-cases/README.md#who-gets-a-supplier-review",
+      "reason": "Fixed rankings and missing label bounds define each comparison."
+    },
+    {
+      "source": "claim:cases-triage",
+      "relation": "uses",
+      "targets": [
+        "model:cases-review",
+        "evidence:cases-census",
+        "research/decision-cases/results.json",
+        "field:research/decision-cases/results.json#/imports/NO/primary/hits/mix",
+        "field:research/decision-cases/results.json#/imports/NO/primary/hits/trend",
+        "field:research/decision-cases/results.json#/imports/NO/primary/hits/exposure",
+        "field:research/decision-cases/results.json#/imports/KG/primary/hits/mix",
+        "field:research/decision-cases/results.json#/imports/KG/primary/hits/trend",
+        "field:research/decision-cases/results.json#/imports/KG/primary/hits/exposure"
+      ],
+      "locator": "research/decision-cases/README.md#who-gets-a-supplier-review",
+      "reason": "Compare all-origin events on the same opportunity set."
+    },
+    {
+      "source": "claim:cases-triage",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cases-label"
+      ],
+      "locator": "research/decision-cases/README.md#who-gets-a-supplier-review",
+      "reason": "A hit is the scored benefit until a successful replacement can be observed."
+    },
+    {
+      "source": "claim:cases-future",
+      "relation": "uses",
+      "targets": [
+        "model:cases-review",
+        "research/decision-cases/forward.json",
+        "research/decision-cases/inputs.json#/documents/IMDB2507.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2512.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2604.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2607.ZIP"
+      ],
+      "locator": "research/decision-cases/README.md#what-will-fail-in-2027",
+      "reason": "The forward lock changes the base and signal months."
+    },
+    {
+      "source": "claim:cases-future",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cases-label"
+      ],
+      "locator": "research/decision-cases/README.md#what-will-fail-in-2027",
+      "reason": "Keep the same scoring rule for the unseen period."
+    },
+    {
+      "source": "evidence:cases-units",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/inputs.json#/documents/IMDB2404.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2407.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2504.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2506.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2507.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2604.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2606.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2607.ZIP",
+        "research/decision-cases/inputs.json#/documents/definitions.html",
+        "research/decision-cases/air_imports.py",
+        "research/reallocation/trade_tape.py"
+      ],
+      "locator": "research/decision-cases/README.md#which-air-conditioners-would-fit",
+      "reason": "Reconcile all periods and capture the observed origin changes."
+    },
+    {
+      "source": "claim:cases-calendar",
+      "relation": "uses",
+      "targets": [
+        "evidence:cases-units",
+        "research/decision-cases/results.json",
+        "field:research/decision-cases/results.json#/cooling/years/25/jan_jun_direct/total",
+        "field:research/decision-cases/results.json#/cooling/years/25/jul/total",
+        "field:research/decision-cases/results.json#/cooling/years/25/jan_jul/total",
+        "field:research/decision-cases/results.json#/cooling/years/26/jan_jun_direct/total",
+        "field:research/decision-cases/results.json#/cooling/years/26/jul/total",
+        "field:research/decision-cases/results.json#/cooling/years/26/jan_jul/total"
+      ],
+      "locator": "research/decision-cases/README.md#which-air-conditioners-would-fit",
+      "reason": "Compare the summer month to the cumulative import path."
+    },
+    {
+      "source": "model:cases-reserve",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/air_imports.py",
+        "proofs/CheckWindowUnits.lean",
+        "lean:Studies.WindowUnits.rows",
+        "lean:Studies.WindowUnits.series",
+        "lean:Studies.WindowUnits.pooled",
+        "lean:Studies.WindowUnits.sizes",
+        "lean:Studies.WindowUnits.separate",
+        "lean:Studies.WindowUnits.thresholds",
+        "lean:Studies.WindowUnits.canFill"
+      ],
+      "locator": "research/decision-cases/README.md#how-much-reserve-would-have-sufficed",
+      "reason": "Use chronological arrivals, a separate budget for each group and explicit pooling."
+    },
+    {
+      "source": "model:cases-reserve",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.WindowUnits.required",
+        "lean:Studies.WindowUnits.budget",
+        "lean:ResearchLab.Replacement.gap"
+      ],
+      "locator": "research/decision-cases/README.md#how-much-reserve-would-have-sufficed",
+      "reason": "Natural quantities and free carry make the group reserve both attainable and necessary."
+    },
+    {
+      "source": "claim:cases-sizes",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cases-fit"
+      ],
+      "locator": "research/decision-cases/README.md#how-much-reserve-would-have-sufficed",
+      "reason": "Interpret the thresholds only for the stated targets and acceptance sets."
+    },
+    {
+      "source": "claim:cases-sizes",
+      "relation": "uses",
+      "targets": [
+        "model:cases-reserve",
+        "research/decision-cases/inputs.json#/documents/IMDB2504.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2506.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2507.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2604.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2606.ZIP",
+        "research/decision-cases/inputs.json#/documents/IMDB2607.ZIP",
+        "research/decision-cases/results.json",
+        "field:research/decision-cases/results.json#/cooling/capacity/stock/0",
+        "field:research/decision-cases/results.json#/cooling/capacity/stock/1",
+        "field:research/decision-cases/results.json#/cooling/capacity/stock/2"
+      ],
+      "locator": "research/decision-cases/README.md#how-much-reserve-would-have-sufficed",
+      "reason": "The 2024 illustrative comparison is not needed to establish the 2025 to 2026 thresholds."
+    },
+    {
+      "source": "research/decision-cases/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cases-calendar"
+      ],
+      "locator": "research/decision-cases/README.md#which-air-conditioners-would-fit",
+      "reason": "Separate the scope, data and failure test for this result."
+    },
+    {
+      "source": "research/decision-cases/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cases-sizes"
+      ],
+      "locator": "research/decision-cases/README.md#how-much-reserve-would-have-sufficed",
+      "reason": "Separate the scope, data and failure test for this result."
+    },
+    {
+      "source": "research/decision-cases/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cases-pause"
+      ],
+      "locator": "research/decision-cases/README.md#what-is-a-pause-worth",
+      "reason": "Separate the scope, data and failure test for this result."
+    },
+    {
+      "source": "research/decision-cases/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cases-triage"
+      ],
+      "locator": "research/decision-cases/README.md#who-gets-a-supplier-review",
+      "reason": "Separate the scope, data and failure test for this result."
+    },
+    {
+      "source": "research/decision-cases/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cases-future"
+      ],
+      "locator": "research/decision-cases/README.md#what-will-fail-in-2027",
+      "reason": "Separate the scope, data and failure test for this result."
+    }
+  ]
+}

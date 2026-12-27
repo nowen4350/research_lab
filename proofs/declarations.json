@@ -19535,6 +19535,97 @@
       "path": "proofs/Studies/Weights.lean",
       "uses": []
     },
+    "Studies.WindowUnits.budget": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": [
+        "ResearchLab.Replacement.Period",
+        "ResearchLab.Replacement.gap",
+        "ResearchLab.Replacement.missed",
+        "ResearchLab.Replacement.reserve",
+        "Studies.WindowUnits.canFill"
+      ]
+    },
+    "Studies.WindowUnits.canFill": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": [
+        "ResearchLab.Replacement.Period",
+        "ResearchLab.Replacement.missed"
+      ]
+    },
+    "Studies.WindowUnits.pooled": {
+      "kind": "def",
+      "line": 38,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": [
+        "ResearchLab.Replacement.Period",
+        "Studies.WindowUnits.rows",
+        "Studies.WindowUnits.series"
+      ]
+    },
+    "Studies.WindowUnits.required": {
+      "kind": "theorem",
+      "line": 45,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": [
+        "ResearchLab.Replacement.Period",
+        "ResearchLab.Replacement.reserve",
+        "Studies.WindowUnits.budget",
+        "Studies.WindowUnits.canFill",
+        "Studies.WindowUnits.pooled",
+        "Studies.WindowUnits.separate",
+        "Studies.WindowUnits.sizes"
+      ]
+    },
+    "Studies.WindowUnits.rows": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": []
+    },
+    "Studies.WindowUnits.separate": {
+      "kind": "def",
+      "line": 40,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": [
+        "ResearchLab.Replacement.Period",
+        "Studies.WindowUnits.rows",
+        "Studies.WindowUnits.series"
+      ]
+    },
+    "Studies.WindowUnits.series": {
+      "kind": "def",
+      "line": 34,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": [
+        "ResearchLab.Replacement.Period"
+      ]
+    },
+    "Studies.WindowUnits.sizes": {
+      "kind": "def",
+      "line": 39,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": [
+        "ResearchLab.Replacement.Period",
+        "Studies.WindowUnits.rows",
+        "Studies.WindowUnits.series"
+      ]
+    },
+    "Studies.WindowUnits.thresholds": {
+      "kind": "def",
+      "line": 42,
+      "path": "proofs/Studies/WindowUnits.lean",
+      "uses": [
+        "ResearchLab.Replacement.Period",
+        "ResearchLab.Replacement.reserve",
+        "Studies.WindowUnits.pooled",
+        "Studies.WindowUnits.separate",
+        "Studies.WindowUnits.sizes"
+      ]
+    },
     "Studies.WorkPower.delay_iff": {
       "kind": "theorem",
       "line": 54,
@@ -19986,6 +20077,7 @@
     "proofs/Studies/Vintage.lean": "346286e67e32e1903915cc1e1a7af43f037b1c2055da036578029c6b755cf2e4",
     "proofs/Studies/WarningBlend.lean": "a35380bd73df79c3908a00ea9e1fe538e4c96759b9bd6c1f72b7ab8898117b06",
     "proofs/Studies/Weights.lean": "0d54f59e0fe4e90e8486a0cc1a88fd295fa3426635152c7af989676dddb33e10",
+    "proofs/Studies/WindowUnits.lean": "2abf3d96bad620ee5659aab49fc7091775330d8816bc7b498913e4bcd24c2522",
     "proofs/Studies/WorkPower.lean": "77b95805850a5186f7987ccebf032fbd4bd432886858941f08e86dcc7c988ab3",
     "research/early-warning/Warning.lean": "dca4800259351ebc8e0e952fd04865f43e68534c28642c0c3d4e3a047affc403",
     "research/procurement-locality/Pooling.lean": "cbc52314a90deca14c58e3d31cbaf955f41b5a83f6d8a699d7c4ff2652af39aa",

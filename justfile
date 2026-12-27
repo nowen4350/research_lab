@@ -233,6 +233,7 @@ verify-proofs:
     cd proofs && lake env lean CheckHostPanels.lean
     cd proofs && lake env lean CheckFirmEvidence.lean
     cd proofs && lake env lean CheckUpgrade.lean
+    cd proofs && lake env lean CheckWindowUnits.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1008,3 +1009,17 @@ verify-diversion:
 
 verify-diversion-data:
     PYTHONPATH=. uv run --locked --offline python research/reallocation/diversion.py .local/reallocation/diversion
+
+# Two retrospective choices, a cooling stock comparison and a prospective import lock.
+verify-decision-cases:
+    PYTHONPATH=. uv run --locked --offline python research/decision-cases/replay_cases.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/decision-cases
+
+verify-decision-cases-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/decision-cases/replay_cases.py --root {{quote(root)}}/decisions/v1
+
+verify-cached-decision-cases packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.WindowUnits && lake env lean CheckWindowUnits.lean
