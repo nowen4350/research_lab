@@ -20,6 +20,7 @@
 
 [Compare US and Chinese progress](race.md) across regional power, automation and self-declared goals. [Compare forecasts with results](race.md#where-the-reports-beat-us) before deciding which model to trust. [External forecasts](frontierodds.md) retain the exact event rules. Changing what counts as success can change both the estimate and who wins.
 
+- [China’s domestic vehicle targets, EUV and factory replication](factoryloop.md) compare a fleet goal with actual net additions and prove when a missing component caps expansion. [Replay](factoryloop.md#replay).
 - [Software](outlook.md) measures cost per passing issue and sensitivity to review.
 - [Metals](metalfutures.md) separates future tonnes, prices and geographic supply.
 - [The climate outlook](climate.md) tests one mechanism behind a move back to fossil generation. [Two ocean risks](oceans.md) separates sea ice from circulation. [Check the historical trend](iceclock.md) against a nearer event.

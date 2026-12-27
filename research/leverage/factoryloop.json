@@ -1,0 +1,220 @@
+{
+  "inputs": {
+    "jan_nov_thousand": [
+      {
+        "produced": 14907,
+        "sold": 14780,
+        "domestic": 12466,
+        "passenger": 11715,
+        "commercial": 750,
+        "export": 2315,
+        "share_pct": {
+          "all": 50.3,
+          "passenger": 53.6,
+          "commercial": 25.7
+        }
+      },
+      {
+        "produced": 16618,
+        "sold": 16461,
+        "domestic": 11288,
+        "passenger": 10247,
+        "commercial": 1040,
+        "export": 5174,
+        "share_pct": {
+          "all": 59.2,
+          "passenger": 62.7,
+          "commercial": 38.3
+        }
+      }
+    ],
+    "june_thousand": [
+      {
+        "autos": 359000,
+        "nev": 36890,
+        "battery_only": 25539
+      },
+      {
+        "autos": 371000,
+        "nev": 48970,
+        "battery_only": 33675
+      }
+    ],
+    "byd_world_passenger_units": {
+      "all": [
+        4130639,
+        4054756
+      ],
+      "bev": [
+        2066002,
+        2258220
+      ],
+      "phev": [
+        2064637,
+        1796536
+      ]
+    },
+    "domestic_goals_pct": {
+      "passenger": 70,
+      "commercial": 40
+    },
+    "fleet_goal_pct": 30
+  },
+  "change_units": {
+    "produced": 1711000,
+    "sold": 1681000,
+    "domestic": -1178000,
+    "passenger": -1468000,
+    "commercial": 290000,
+    "export": 2859000
+  },
+  "export_share_of_net_pct": 170.08,
+  "points_remaining": {
+    "passenger": 7.3,
+    "commercial": 1.7
+  },
+  "byd_change_units": {
+    "all": -75883,
+    "bev": 192218,
+    "phev": -268101
+  },
+  "fleet": {
+    "last_year_net_nev": 12080000,
+    "repeated_nev_2030": 103330000,
+    "scenarios": {
+      "flat": {
+        "end_autos": 371000000,
+        "required_net_nev": 62330000,
+        "mean_per_year": 13851111,
+        "pace_increase_pct": 14.66,
+        "share_if_repeat_pct": 27.85
+      },
+      "repeat": {
+        "end_autos": 425000000,
+        "required_net_nev": 78530000,
+        "mean_per_year": 17451111,
+        "pace_increase_pct": 44.46,
+        "share_if_repeat_pct": 24.31
+      }
+    }
+  },
+  "synthetic": {
+    "timely": {
+      "deliveries": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "lines": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "binding_dates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "one_late": {
+      "deliveries": [
+        0,
+        3,
+        4,
+        8,
+        16,
+        32
+      ],
+      "lines": [
+        1,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "binding_dates": [
+        1
+      ]
+    },
+    "fixed_supplier": {
+      "deliveries": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "binding_dates": [
+        6
+      ]
+    },
+    "early": {
+      "deliveries": [
+        63,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lines": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "binding_dates": [
+        0,
+        6
+      ]
+    },
+    "last": {
+      "deliveries": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63
+      ],
+      "lines": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "binding_dates": [
+        5
+      ]
+    }
+  }
+}

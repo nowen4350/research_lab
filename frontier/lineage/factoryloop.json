@@ -1,0 +1,348 @@
+{
+  "nodes": [
+    {
+      "id": "claim:factory-flow",
+      "title": "NEV export growth more than offset lower domestic sales through November 2026. Domestic passenger and commercial volumes moved in opposite directions.",
+      "status": "observed",
+      "test": "Compare the next vintage on the same domestic basis. Keep retail and manufacturer deliveries separate."
+    },
+    {
+      "id": "claim:factory-mix",
+      "title": "BYD battery-only passenger sales rose as plug-in hybrids and total passenger sales fell.",
+      "status": "observed",
+      "test": "Use both global cumulative sales columns. Check for a later audited revision."
+    },
+    {
+      "id": "claim:factory-state",
+      "title": "Both November NEV shares beat the 2030 targets while January–November averages remained below them.",
+      "status": "observed",
+      "test": "Recover the domestic shares for each vehicle class and score the full calendar year separately."
+    },
+    {
+      "id": "claim:factory-fleet",
+      "title": "Repeating the June-to-June NEV stock change misses the 2030 aspiration under two fleet paths.",
+      "status": "conditional",
+      "test": "Check the policy denominator, later police stocks, changes in retirement, and fleet growth."
+    },
+    {
+      "id": "model:factory-renewal",
+      "title": "Two terminal automobile stocks convert a registered share into a net annual change.",
+      "status": "scenario",
+      "test": "Repeat with a measured terminal fleet and dated registration flows."
+    },
+    {
+      "id": "assumption:factory-fleet",
+      "title": "Use the automobile stock definition and December 2030. Repeat one June interval or hold automobile numbers flat.",
+      "status": "scenario",
+      "test": "Replace the paths if the official metric changes, the fleet shrinks or stock growth accelerates."
+    },
+    {
+      "id": "evidence:factory-industry",
+      "title": "Two publications report the CAAM cumulative NEV series. The retail check uses a different population.",
+      "status": "observed",
+      "test": "Inspect publication dates and rounding. Do not count two CAAM reports for the same period twice."
+    },
+    {
+      "id": "claim:factory-euv",
+      "title": "An EUV light source was exhibited and a Chinese prototype was reported. Customer production remains unverified in this sample.",
+      "status": "observed",
+      "test": "Require a named customer, sustained wafer output and working die evidence tied to domestic EUV."
+    },
+    {
+      "id": "claim:factory-learning",
+      "title": "AI can contribute to a specific EUV measurement task while the end-to-end time effect remains open.",
+      "status": "conditional",
+      "test": "Time matched acceptance tests including discarded lots and fixed equipment budgets."
+    },
+    {
+      "id": "assumption:factory-serial",
+      "title": "The numerical speed illustration saves only time spent in a serial software step.",
+      "status": "scenario",
+      "test": "Separate saved physical trials and parallel tasks before applying it to a real schedule."
+    },
+    {
+      "id": "claim:factory-parts",
+      "title": "Taicang and RepRap provide component evidence for reproducing machines.",
+      "status": "observed",
+      "test": "Count supplied parts and people through two generations of qualified operating lines."
+    },
+    {
+      "id": "model:factory-dates",
+      "title": "Greedy installation uses the smaller of twice working stock and the seed plus cumulative kits.",
+      "status": "scenario",
+      "test": "Compare all feasible schedules including idling and carrying inventory."
+    },
+    {
+      "id": "assumption:factory-copy",
+      "title": "Lines survive, a line adds at most one per round, and each addition uses one interchangeable storable kit. Other inputs are slack.",
+      "status": "scenario",
+      "test": "Measure downtime, external crews, sales diversion and kit compatibility."
+    },
+    {
+      "id": "claim:factory-dates",
+      "title": "Moving a single kit from round one to two halves output at the six-round deadline under the stated constraints.",
+      "status": "conditional",
+      "test": "Compare with a missed later delivery, external crews or faster reproduction."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/factoryloop.md",
+      "relation": "reports",
+      "targets": [
+        "claim:factory-flow",
+        "claim:factory-mix",
+        "claim:factory-state",
+        "claim:factory-fleet",
+        "claim:factory-euv",
+        "claim:factory-learning",
+        "claim:factory-parts",
+        "claim:factory-dates"
+      ],
+      "locator": "research/leverage/factoryloop.md#replay",
+      "reason": "Separate physical counts, corporate scope, unverified milestones and conditional bounds."
+    },
+    {
+      "source": "research/leverage/factoryloop.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop.py",
+        "research/leverage/factoryloop.json",
+        "research/leverage/factoryloop-files.json",
+        "research/leverage/test_factoryloop.py",
+        "proofs/CheckFactoryLoop.lean"
+      ],
+      "locator": "research/leverage/factoryloop.md#replay",
+      "reason": "Verify extracted figures and source passages. Rebuild schedules independently of Lean."
+    },
+    {
+      "source": "research/leverage/factoryloop.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/race.md",
+        "research/mandate-comparison/README.md",
+        "research/leverage/controlgame.md",
+        "research/capital-worlds/reproduction.md",
+        "claim:race-policy",
+        "claim:growth-limits"
+      ],
+      "locator": "research/leverage/factoryloop.md#replay",
+      "reason": "Use earlier goal and acceptance comparisons as context for the new tests of delivery dates."
+    },
+    {
+      "source": "evidence:factory-industry",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop-files.json#/caam25",
+        "research/leverage/factoryloop-files.json#/caam26",
+        "research/leverage/factoryloop-files.json#/market",
+        "research/leverage/factoryloop-files.json#/retail"
+      ],
+      "locator": "research/leverage/factoryloop.md#china-at-home",
+      "reason": "Two matched CAAM periods. CPCA observations provide a separate directional check."
+    },
+    {
+      "source": "claim:factory-flow",
+      "relation": "uses",
+      "targets": [
+        "evidence:factory-industry",
+        "research/leverage/factoryloop.py",
+        "field:research/leverage/factoryloop.json#/change_units/domestic",
+        "field:research/leverage/factoryloop.json#/change_units/export",
+        "field:research/leverage/factoryloop.json#/change_units/sold",
+        "field:research/leverage/factoryloop.json#/change_units/produced",
+        "field:research/leverage/factoryloop.json#/change_units/passenger",
+        "field:research/leverage/factoryloop.json#/change_units/commercial",
+        "field:research/leverage/factoryloop.json#/export_share_of_net_pct",
+        "field:research/leverage/factoryloop.json#/inputs/jan_nov_thousand/0/share_pct/all",
+        "field:research/leverage/factoryloop.json#/inputs/jan_nov_thousand/1/share_pct/all"
+      ],
+      "locator": "research/leverage/factoryloop.md#china-at-home",
+      "reason": "Use the industry totals in thousands and a one-thousand tolerance for displayed rounding."
+    },
+    {
+      "source": "claim:factory-mix",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop-files.json#/byd",
+        "research/leverage/factoryloop.py",
+        "field:research/leverage/factoryloop.json#/byd_change_units/phev",
+        "field:research/leverage/factoryloop.json#/byd_change_units/bev",
+        "field:research/leverage/factoryloop.json#/byd_change_units/all"
+      ],
+      "locator": "research/leverage/factoryloop.md#china-at-home",
+      "reason": "Recover cumulative passenger sales by powertrain from the first page."
+    },
+    {
+      "source": "claim:factory-state",
+      "relation": "uses",
+      "targets": [
+        "evidence:factory-industry",
+        "research/leverage/factoryloop-files.json#/sector",
+        "research/leverage/factoryloop-files.json#/freight",
+        "research/leverage/factoryloop-files.json#/plugplan",
+        "research/leverage/factoryloop-files.json#/plugs",
+        "research/leverage/factoryloop-files.json#/grid",
+        "field:research/leverage/factoryloop.json#/points_remaining/passenger",
+        "field:research/leverage/factoryloop.json#/points_remaining/commercial",
+        "field:research/leverage/factoryloop.json#/inputs/domestic_goals_pct/passenger",
+        "field:research/leverage/factoryloop.json#/inputs/domestic_goals_pct/commercial"
+      ],
+      "locator": "research/leverage/factoryloop.md#what-the-state-wants",
+      "reason": "Keep domestic segment shares, heavy truck targets and charging infrastructure separate."
+    },
+    {
+      "source": "claim:factory-fleet",
+      "relation": "uses",
+      "targets": [
+        "model:factory-renewal",
+        "research/leverage/factoryloop-files.json#/stock",
+        "research/leverage/factoryloop-files.json#/june25",
+        "research/leverage/factoryloop-files.json#/june26",
+        "field:research/leverage/factoryloop.json#/fleet/last_year_net_nev",
+        "field:research/leverage/factoryloop.json#/fleet/repeated_nev_2030",
+        "field:research/leverage/factoryloop.json#/inputs/fleet_goal_pct",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/flat/end_autos",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/flat/required_net_nev",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/flat/mean_per_year",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/flat/pace_increase_pct",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/flat/share_if_repeat_pct",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/repeat/end_autos",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/repeat/required_net_nev",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/repeat/mean_per_year",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/repeat/pace_increase_pct",
+        "field:research/leverage/factoryloop.json#/fleet/scenarios/repeat/share_if_repeat_pct"
+      ],
+      "locator": "research/leverage/factoryloop.md#a-harder-test-for-2030",
+      "reason": "Use successive mid-year stocks for net additions to the automobile fleet."
+    },
+    {
+      "source": "model:factory-renewal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:factory-fleet"
+      ],
+      "locator": "research/leverage/factoryloop.md#a-harder-test-for-2030",
+      "reason": "The official aspiration has to be paired with a denominator and a horizon."
+    },
+    {
+      "source": "model:factory-renewal",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop.py",
+        "field:research/leverage/factoryloop.json#/inputs/june_thousand/0/autos",
+        "field:research/leverage/factoryloop.json#/inputs/june_thousand/0/nev",
+        "field:research/leverage/factoryloop.json#/inputs/june_thousand/0/battery_only",
+        "field:research/leverage/factoryloop.json#/inputs/june_thousand/1/autos",
+        "field:research/leverage/factoryloop.json#/inputs/june_thousand/1/nev",
+        "field:research/leverage/factoryloop.json#/inputs/june_thousand/1/battery_only"
+      ],
+      "locator": "research/leverage/factoryloop.md#a-harder-test-for-2030",
+      "reason": "Keep registrations in thousands apart from manufacturer sales."
+    },
+    {
+      "source": "claim:factory-euv",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop-files.json#/shenzhen",
+        "research/leverage/factoryloop-files.json#/source",
+        "research/leverage/factoryloop-files.json#/kirin",
+        "research/leverage/factoryloop-files.json#/commission",
+        "research/leverage/factoryloop-files.json#/asml"
+      ],
+      "locator": "research/leverage/factoryloop.md#could-ai-help-chinese-euv",
+      "reason": "Separate source, reported prototype and qualified processing. Two accounts describe the same Huawei chip."
+    },
+    {
+      "source": "claim:factory-learning",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop-files.json#/calibration",
+        "research/leverage/factoryloop-files.json#/metrology"
+      ],
+      "locator": "research/leverage/factoryloop.md#could-ai-help-chinese-euv",
+      "reason": "The paper studies measured features on patterned wafers. ASML identifies the calibration requirement."
+    },
+    {
+      "source": "claim:factory-learning",
+      "relation": "assumes",
+      "targets": [
+        "assumption:factory-serial"
+      ],
+      "locator": "research/leverage/factoryloop.md#could-ai-help-chinese-euv",
+      "reason": "A timing illustration depends on the share of serial work."
+    },
+    {
+      "source": "claim:factory-parts",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop-files.json#/lunar",
+        "research/leverage/factoryloop-files.json#/printer",
+        "research/leverage/factoryloop-files.json#/taicang"
+      ],
+      "locator": "research/leverage/factoryloop.md#a-factory-that-makes-another-factory",
+      "reason": "Separate proposed, printed and assembled capabilities."
+    },
+    {
+      "source": "claim:factory-dates",
+      "relation": "uses",
+      "targets": [
+        "model:factory-dates",
+        "field:research/leverage/factoryloop.json#/synthetic/timely/lines/6",
+        "field:research/leverage/factoryloop.json#/synthetic/one_late/lines/6",
+        "field:research/leverage/factoryloop.json#/synthetic/fixed_supplier/lines/6",
+        "field:research/leverage/factoryloop.json#/synthetic/early/lines/6",
+        "field:research/leverage/factoryloop.json#/synthetic/last/lines/6"
+      ],
+      "locator": "research/leverage/factoryloop.md#the-cost-of-one-late-kit",
+      "reason": "Compare paths and the binding date in an illustrative six-round case."
+    },
+    {
+      "source": "model:factory-dates",
+      "relation": "assumes",
+      "targets": [
+        "assumption:factory-copy"
+      ],
+      "locator": "research/leverage/factoryloop.md#the-cost-of-one-late-kit",
+      "reason": "Installations survive and become available next round."
+    },
+    {
+      "source": "model:factory-dates",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/factoryloop.py",
+        "lean:ResearchLab.CopyDeadline.installed",
+        "lean:Studies.FactoryLoop.punctual",
+        "lean:Studies.FactoryLoop.delayed"
+      ],
+      "locator": "research/leverage/factoryloop.md#the-cost-of-one-late-kit",
+      "reason": "Compare the rule and the two supply ceilings."
+    },
+    {
+      "source": "claim:factory-dates",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CopyDeadline.limited",
+        "lean:ResearchLab.CopyDeadline.survives",
+        "lean:ResearchLab.CopyDeadline.optimal",
+        "lean:ResearchLab.CopyDeadline.deadline",
+        "lean:ResearchLab.CopyDeadline.binding",
+        "lean:ResearchLab.CopyDeadline.reaches",
+        "lean:Studies.FactoryLoop.totals",
+        "lean:Studies.FactoryLoop.paths",
+        "lean:Studies.FactoryLoop.missing"
+      ],
+      "locator": "research/leverage/factoryloop.md#the-cost-of-one-late-kit",
+      "reason": "Prove the deadline test and certify that no late policy can do better."
+    },
+    {
+      "source": "q:capacity.robots",
+      "relation": "context",
+      "targets": [
+        "claim:factory-parts"
+      ],
+      "locator": "research/leverage/factoryloop.md#a-factory-that-makes-another-factory",
+      "reason": "Robot component claims provide no magnet inventory or replacement rate."
+    }
+  ]
+}
