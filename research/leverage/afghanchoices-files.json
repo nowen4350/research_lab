@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-27",
+  "directory": "afghanchoices/v1",
+  "search": {
+    "snapshots": ["full-pubmed26n1767-e21942ab6af869c6", "reading-04566c8439fd6f69"],
+    "command": "lab-papers search --scope abstract --limit 5 QUERY",
+    "filters": "Both collections, all years, newest first, no availability restriction",
+    "hits": {
+      "Kandahar livelihoods": 0,
+      "Taliban recruitment": 1,
+      "Afghanistan insurgency productivity": 0,
+      "\"Taliban\" \"vocational training\"": 0
+    },
+    "excluded": "pmid:25406133 is a BMJ news item about a video. No relevant local record.",
+    "gap": "Targeted web search for the Kandahar experiment and Helmand participant interviews. Neither index covers these journal articles reliably."
+  },
+  "documents": {
+    "trial": {
+      "title": "Lyall, Zhou and Imai, Can Economic Assistance Shape Combatant Support in Wartime? Experimental Evidence from Afghanistan, APSR, first-view PDF (2019), 10.1017/S0003055419000698",
+      "url": "https://www.jasonlyall.com/wp-content/uploads/2019/12/APSR_LyallZhouImai.pdf",
+      "retrieved": "2026-12-27T19:45:39Z",
+      "format": "pdf",
+      "bytes": 857391,
+      "sha256": "1c507ba177a3cfa361550ad6a5c0e33fec48a1c43e1d040c07136353ba181ba5",
+      "checks": [
+        {"page": 6, "text": "November 10 to December 5, 2016"},
+        {"page": 7, "text": "re-randomized"},
+        {"page": 9, "text": "weighted by assigned block size"},
+        {"page": 10, "text": "earned cash"},
+        {"page": 12, "text": "spinner"},
+        {"page": 13, "text": "TVET control"},
+        {"page": 15, "text": "attrition"}
+      ]
+    },
+    "interviews": {
+      "title": "Farrell and Giustozzi, The Taliban at war: inside the Helmand insurgency, 2004–2012, International Affairs 89 (2013), 845–871, 10.1111/1468-2346.12048",
+      "url": "https://foreignpolicy.com/wp-content/uploads/2015/01/27ba3-89_4_03_farrellgiustozzi.pdf",
+      "retrieved": "2026-12-27T19:45:39Z",
+      "format": "pdf",
+      "bytes": 208257,
+      "sha256": "8b050507468cb2d0f2a94aaa33654cbaf72da688d9b07ca63a2020c04ea24fdb",
+      "checks": [
+        {"page": 2, "text": "autumn 2011 to spring 2012"},
+        {"page": 2, "text": "independently assess"},
+        {"page": 9, "text": "social pressure"},
+        {"page": 9, "text": "resistance to foreign occupation"},
+        {"page": 10, "text": "As one elder observed"}
+      ]
+    }
+  }
+}
