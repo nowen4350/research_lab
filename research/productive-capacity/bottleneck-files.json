@@ -1,0 +1,1000 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "search": "lab-papers search QUERY --scope abstract --limit 6, both sources, newest, all years",
+    "columns": [
+      "query",
+      "pubmed",
+      "arxiv"
+    ],
+    "results": [
+      [
+        "\"fast food\" \"manufacturing\" \"training\"",
+        1,
+        0
+      ],
+      [
+        "\"assembly workers\" \"learning curve\"",
+        0,
+        0
+      ],
+      [
+        "\"assembly line\" \"novice\" \"training\"",
+        0,
+        0
+      ],
+      [
+        "\"manufacturing\" \"worker training\" \"productivity\"",
+        0,
+        0
+      ],
+      [
+        "\"retooling\" \"ventilator\"",
+        0,
+        0
+      ],
+      [
+        "\"restaurant\" \"food waste\" \"machine learning\"",
+        0,
+        1
+      ],
+      [
+        "\"food waste\" \"forecasting\" \"canteen\"",
+        0,
+        1
+      ],
+      [
+        "\"food processing\" \"machine learning\" \"yield\"",
+        4,
+        0
+      ],
+      [
+        "\"quick service restaurant\" \"automation\"",
+        0,
+        0
+      ],
+      [
+        "\"software development\" \"fixed costs\" \"entry\"",
+        0,
+        0
+      ],
+      [
+        "\"inference costs\" \"software\" \"economics\"",
+        0,
+        0
+      ],
+      [
+        "\"software\" \"open source\" \"entry costs\"",
+        0,
+        0
+      ],
+      [
+        "\"Piero Sraffa\" \"returns\"",
+        0,
+        0
+      ],
+      [
+        "\"non-substitution\" \"production\" \"prices\"",
+        0,
+        0
+      ],
+      [
+        "\"scarcity\" \"conflict\" \"bargaining\"",
+        2,
+        0
+      ],
+      [
+        "\"conflict\" \"resource rents\"",
+        3,
+        0
+      ],
+      [
+        "\"opportunity cost\" \"conflict\" \"prices\"",
+        0,
+        0
+      ],
+      [
+        "\"rebound\" \"artificial intelligence\" \"demand\"",
+        3,
+        3
+      ],
+      [
+        "\"bottleneck\" \"input-output\" \"substitution\"",
+        0,
+        1
+      ],
+      [
+        "\"scarcity\" \"bargaining\" \"trade\"",
+        2,
+        0
+      ],
+      [
+        "\"job-to-job\" \"manufacturing\" \"food services\"",
+        0,
+        0
+      ],
+      [
+        "\"occupational mobility\" \"restaurant\" \"manufacturing\"",
+        0,
+        0
+      ],
+      [
+        "\"writing code\" \"shipping code\"",
+        0,
+        0
+      ],
+      [
+        "\"smart-scale\" \"food-waste\"",
+        0,
+        0
+      ],
+      [
+        "\"reducing food waste\" \"HORECA\"",
+        1,
+        0
+      ]
+    ],
+    "coverage": "PMID 40024032 was identified in the expanded HORECA search after a web lead. arXiv 2005.12647 and 2609.08078 concern prediction. arXiv 2607.04016 and 2404.18137 concern energy and production. No screened abstract estimated US fast-food retraining under emergency reassignment or the zero-build counterfactual. Supplementary primary sources and the earlier studies supply the evidence below."
+  },
+  "gaps": [
+    "The Census J2JOD national file distributes sectors at one end per table. No simultaneous two-sector cells found. No origin-to-destination inference from marginal flows.",
+    "The July 2022 CPS occupation appendix still lists older split codes. Check the actual files for 4055, 4050 and 4060 rather than silently pooling.",
+    "Nu, Belavina and Girotra, SSRN 4826777, August 2026 revision, abstract only. The host denied the archival fetch. Use 30% as a sensitivity only.",
+    "No direct price or household pass-through effect, induction yields by previous occupation, service-equivalent buyer surplus, or channel-specific coercion payoff was recovered."
+  ],
+  "companies": {
+    "Cloudflare": {
+      "period": "CY2025",
+      "units": "USD thousands",
+      "source": "cloud.pdf",
+      "revenue": 2167937,
+      "cost_of_revenue": 552525,
+      "rd": 512489,
+      "operating_income": -207205
+    },
+    "Microsoft": {
+      "period": "FY ending June 2025",
+      "units": "USD millions",
+      "source": "msft.html",
+      "revenue": 281724,
+      "cost_of_revenue": 87831,
+      "rd": 32488,
+      "operating_income": 128528
+    }
+  },
+  "documents": {
+    "jan22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/jan22pub.zip",
+      "sha256": "541d4084e8fd73ecaf2fb8ff0a989867390815aa5d298552576a6416edf2f792",
+      "bytes": 10793823
+    },
+    "feb22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/feb22pub.zip",
+      "sha256": "a2059eb95b772945a5181c9ab46c8389ea4dc694dbf8c6771a32cf8683c4467d",
+      "bytes": 10804472
+    },
+    "mar22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/mar22pub.zip",
+      "sha256": "089ed6c57588927d725b9aaeefddc15fe45606a7743af0100d7b96e3d90d883f",
+      "bytes": 10602135
+    },
+    "apr22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/apr22pub.zip",
+      "sha256": "fd886b2a54114e3e4820dc5b145bab644a897640fa7fa0f45c1b61c20364b20b",
+      "bytes": 10848927
+    },
+    "may22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/may22pub.zip",
+      "sha256": "98a49d52aa19084f699f3437b215d35021756fd2f094c8db6e3a5747d5484518",
+      "bytes": 10956281
+    },
+    "jun22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/jun22pub.zip",
+      "sha256": "235dddea7ebe8a1ad8349df1a275d24e1c0e26a53deff40c345108c1a693e743",
+      "bytes": 10773700
+    },
+    "jul22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/jul22pub.zip",
+      "sha256": "56c0dd8987cf0aafbd719cf5c9a2cdd05e600f6a6aa4d98c79224e118c3ebf2b",
+      "bytes": 10717753
+    },
+    "aug22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/aug22pub.zip",
+      "sha256": "b1d4014c01dbda463f656fc69caee621bded02cc172c0be59d04d752b417b0a2",
+      "bytes": 10793610
+    },
+    "sep22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/sep22pub.zip",
+      "sha256": "497c0eb4869932547b1dea130206d20e1d5d522c32e347a299ff175eeee675a0",
+      "bytes": 10681366
+    },
+    "oct22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/oct22pub.zip",
+      "sha256": "1ed7d23e88f8cc29ed4f03896f177f301e20eb3d6f94238471f3df431e8889ab",
+      "bytes": 10622961
+    },
+    "nov22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/nov22pub.zip",
+      "sha256": "97fd511bde70ecb5133ce764291aeb1f62a6c2ecc3c85b4fa861e03020eb7795",
+      "bytes": 10526869
+    },
+    "dec22pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2022/basic/dec22pub.zip",
+      "sha256": "6c73d2fa4d1ecc3f16677e87f8475205cf83afbf2743eb7a8821c6d5da820487",
+      "bytes": 10418693
+    },
+    "jan23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/jan23pub.zip",
+      "sha256": "e987ed466d19a9a958650f19858091385130acd82996ecf3e2b11cb123273747",
+      "bytes": 9928914
+    },
+    "feb23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/feb23pub.zip",
+      "sha256": "0b827f07d6c94fe828d492d779bc7f8fc900a2a54bbd5f74f08980280680d849",
+      "bytes": 9758358
+    },
+    "mar23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/mar23pub.zip",
+      "sha256": "d126d7f1483cf2b32288eaf234c0051db6ce347a59058ee6b83406c85721dc7f",
+      "bytes": 9698484
+    },
+    "apr23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/apr23pub.zip",
+      "sha256": "be52165b2cbc508f09c6cce54d9cf1e34083260cc4e23f6801d5ab3c4a204d1f",
+      "bytes": 9927023
+    },
+    "may23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/may23pub.zip",
+      "sha256": "6838bdde7e2ad7c5f37d4895a2a291ecf14fa7698815fdaf3eabb1bd7df52359",
+      "bytes": 10015716
+    },
+    "jun23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/jun23pub.zip",
+      "sha256": "c2a1ebef7f9ef4c7bf46b613065ebc5978fc578effd0172e358d51cce1941716",
+      "bytes": 10032393
+    },
+    "jul23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/jul23pub.zip",
+      "sha256": "f3bf101584cc398e6903fcf081d2e676ab9704f48e9f7ae7ca372d5a6b5caa3d",
+      "bytes": 10089732
+    },
+    "aug23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/aug23pub.zip",
+      "sha256": "c434943cb7d4ea3a51645e21ae6027bfdbf8ca19a050a75e63d0092c4f313f1d",
+      "bytes": 10150794
+    },
+    "sep23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/sep23pub.zip",
+      "sha256": "0ee72447d5bb8ad3fd0312a1281e15108d5b8ab2c14f4ec7a063cb6aa41aa40a",
+      "bytes": 10009825
+    },
+    "oct23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/oct23pub.zip",
+      "sha256": "6d87e7c393fa374184598489dd5068a2af2b5f1e987c25519458c12fbf88b09d",
+      "bytes": 10155785
+    },
+    "nov23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/nov23pub.zip",
+      "sha256": "d4e06e7f27dead0a0cd5166433196be2dde8ddc07f7e43aeb52e3c3bad1141ac",
+      "bytes": 10019000
+    },
+    "dec23pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2023/basic/dec23pub.zip",
+      "sha256": "45520bf1e5fb6a3f0950b2c1649d9673c036734778bcc7a3a41bb86144231ecb",
+      "bytes": 9947069
+    },
+    "jan24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/jan24pub.zip",
+      "sha256": "3429f6f1265c3a5e6a72d18fa134e5adc670084f0454a117f09d7bd45ee51e54",
+      "bytes": 10494185
+    },
+    "feb24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/feb24pub.zip",
+      "sha256": "69855648c50cdadbd1cf35749435d2a35de7fa2727b58d5769d757b9026e81bd",
+      "bytes": 10488203
+    },
+    "mar24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/mar24pub.zip",
+      "sha256": "31da6ab601f9ce58abc4bba6016e449a3f571d7e43e15ef38477a4499fb53ef1",
+      "bytes": 10231860
+    },
+    "apr24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/apr24pub.zip",
+      "sha256": "448814c2a60227247b52c34971884b89724dfe5ada7c7dc2fde037725c3afa1e",
+      "bytes": 10437637
+    },
+    "may24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/may24pub.zip",
+      "sha256": "61ef229a58bf6d51ff513a513c64c03777512b95c9347ed245d05dd8662cf2c8",
+      "bytes": 10480985
+    },
+    "jun24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/jun24pub.zip",
+      "sha256": "026df8110d6dfd24722cbc4281b926b0632d595ee55a2a5282a2bf8fe3977721",
+      "bytes": 10518654
+    },
+    "jul24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/jul24pub.zip",
+      "sha256": "b1e0e8d1e7249724c92c4a774119296dd153e999cac59669b420e1a6cba5cb2d",
+      "bytes": 10601505
+    },
+    "aug24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/aug24pub.zip",
+      "sha256": "34b2d654d55d4d7ef8ec876f55886c83092aafb9695dfd468b1a7b1301263297",
+      "bytes": 10660712
+    },
+    "sep24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/sep24pub.zip",
+      "sha256": "1a3b4e107e03530577bfb3dba62b48ee7733eac68ef2f3f24f92024711aa2aa6",
+      "bytes": 10597677
+    },
+    "oct24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/oct24pub.zip",
+      "sha256": "cbc31df91a90aa6246c145f7ed4c6144e72519b48365c2b7568626b81b1fdf76",
+      "bytes": 10553649
+    },
+    "nov24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/nov24pub.zip",
+      "sha256": "52da422e5971e4b942088a6c7cad92ef47daaa59dfadb0e91c0a0e79c3b07841",
+      "bytes": 10546151
+    },
+    "dec24pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2024/basic/dec24pub.zip",
+      "sha256": "204c4044957f68c34f507130d2c93c664451618fd02ae8821ef6807d76ec63d5",
+      "bytes": 10526140
+    },
+    "jan25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/jan25pub.zip",
+      "sha256": "cdb338ac3b6b8ed1c21eb4a6bd4271848e93d5f7b63f8b141d80e45a149a1be9",
+      "bytes": 10479098
+    },
+    "feb25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/feb25pub.zip",
+      "sha256": "7c8b44665d5ec96cc2357dd6b42c7e4bd7e3017bf47ac21357355f8bda9c4515",
+      "bytes": 10414069
+    },
+    "mar25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/mar25pub.zip",
+      "sha256": "972db21bbe95f2373c63866ba9e34e3500136887e8cb06c4241244445ca761f3",
+      "bytes": 10202310
+    },
+    "apr25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/apr25pub.zip",
+      "sha256": "d98e2795b23477bbc77af02f41238df7b0b3859e5500d145f8a8d108c94488b9",
+      "bytes": 10234104
+    },
+    "may25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/may25pub.zip",
+      "sha256": "fcd1ecb10726c2a5eb0b4ee70e0a63c57a4c40d489b042732d7286891ef63e54",
+      "bytes": 10221138
+    },
+    "jun25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/jun25pub.zip",
+      "sha256": "4a668c0556a84ad4a7fc8c3f394dbf8f7d4324e4f5be57693bf2e2c80bb20864",
+      "bytes": 10182693
+    },
+    "jul25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/jul25pub.zip",
+      "sha256": "8aa086ef593e25d7cc3964a00c527fde489f17f94622e549b8a8d5680a1adc6b",
+      "bytes": 10126055
+    },
+    "aug25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/aug25pub.zip",
+      "sha256": "f8c0ccd066878c8bfae6c1c28c05bf1dfe2390cf02c464ac52634b0b9b09e304",
+      "bytes": 10022432
+    },
+    "sep25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/sep25pub.zip",
+      "sha256": "bb99b19ea30ad86934238c7660a45b6db23a966b97eddd94c9316be01e30e12c",
+      "bytes": 9936918
+    },
+    "nov25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/nov25pub.zip",
+      "sha256": "0cc0d2d69fd6e8f35ac580b24398a0c9071be99735ee613e7172eebc61d9910b",
+      "bytes": 9499778
+    },
+    "dec25pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2025/basic/dec25pub.zip",
+      "sha256": "143dc842a9cac93c7299d3deb40f1f45df345eaa920e862958e669a3b4149667",
+      "bytes": 9489559
+    },
+    "jan26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/jan26pub.zip",
+      "sha256": "91d11a2248671a9dae10595d42763bf6d4e9b645ba204a67331cb24ed740a143",
+      "bytes": 9469451
+    },
+    "feb26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/feb26pub.zip",
+      "sha256": "7dee00d43a58e1e7a85f2d209c492d860b09cd393bbbe588e542fec15e77b720",
+      "bytes": 9611240
+    },
+    "mar26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/mar26pub.zip",
+      "sha256": "bd6c8da5059168898b172d47a81c770f54679b705f72e4299a35f95ede0b71e2",
+      "bytes": 9388769
+    },
+    "apr26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/apr26pub.zip",
+      "sha256": "a33452a8dd608588f9b05eb688b73dc832926a13564a364f17ee9314d17e5ed8",
+      "bytes": 9590904
+    },
+    "may26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/may26pub.zip",
+      "sha256": "fa379f5184dce886db825cd4d953d8d72c2ed2918c8a29e67ebeda63d543c920",
+      "bytes": 9626340
+    },
+    "jun26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/jun26pub.zip",
+      "sha256": "942c775982b825c18b118e18ab308da189b9806b4757751954938fd6cbc7ecf5",
+      "bytes": 9559556
+    },
+    "jul26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/jul26pub.zip",
+      "sha256": "75a411524cd1fd1eff0a9d5c55a20ef3166db1fa51db1927f365a3a33403c9ec",
+      "bytes": 9502765
+    },
+    "aug26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/aug26pub.zip",
+      "sha256": "2b39b4825b03ead5ffb5c22afb3134d556c4b028b146127355f71a4d68632b2c",
+      "bytes": 9579712
+    },
+    "sep26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/sep26pub.zip",
+      "sha256": "97e1b7608506e0f3d9f9fa6a14d750c63412a805f3dc504f0e325e44b76224a8",
+      "bytes": 9564700
+    },
+    "oct26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/oct26pub.zip",
+      "sha256": "583edfed34a3758f1eb13d03276c199418ea5add2bcd9a874bf727f78c8306e8",
+      "bytes": 9433325
+    },
+    "nov26pub.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/nov26pub.zip",
+      "sha256": "c049e8b2bf8a8ef6e99e250a2b67edfed4aed97067e5b7cc0402079211e42645",
+      "bytes": 9437999
+    },
+    "ers.zip": {
+      "url": "https://www.ers.usda.gov/media/7052/food-dollar-nominal-data-in-machine-readable-format.zip?v=14037",
+      "sha256": "5db1b44c0b3215be4e65068f56a9775cc7a49a142391af193015878e1cd5ea70",
+      "bytes": 912732
+    },
+    "ers25.xlsx": {
+      "url": "https://www.ers.usda.gov/media/7051/food-dollar-nominal-data.xlsx?v=25223",
+      "sha256": "5054477d9b9afebe36fbbc96a0bfe9a8802e399b8b300ff1d06b84e742b02a34",
+      "bytes": 10826500
+    },
+    "onet.zip": {
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_1_csv.zip",
+      "sha256": "34cc83255d3b112094f404470b2b122dee955261c56fed4a5fc7271ec3edb9cf",
+      "bytes": 16239249
+    },
+    "j2j.gz": {
+      "url": "https://lehd.ces.census.gov/data/j2j/R2026Q4/us/j2jod/j2jod_us_all.csv.gz",
+      "sha256": "8c524f7f037a614631c72e8bef5fdeed5a05e54d601357a39d715d7010736424",
+      "bytes": 4828953
+    },
+    "cps22-guide.pdf": {
+      "url": "https://www2.census.gov/programs-surveys/cps/techdocs/cpsjul22.pdf",
+      "sha256": "e47611c303853590dbb19f5a2fb10d350d19be93c9ea00934929bf35723125d9",
+      "bytes": 4467701,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 100,
+          "text": "PXIO1ICD"
+        },
+        {
+          "page": 103,
+          "text": "Occupation code for primary job"
+        },
+        {
+          "page": 103,
+          "text": "860 - 863"
+        },
+        {
+          "page": 207,
+          "text": "4050"
+        },
+        {
+          "page": 207,
+          "text": "4060 counter attendants"
+        }
+      ]
+    },
+    "cps24-guide.pdf": {
+      "url": "https://www2.census.gov/programs-surveys/cps/techdocs/cpsdec24.pdf",
+      "sha256": "3a16593620999be69c77530769a38022ac7204fe2bb81d3790a01e2603296081",
+      "bytes": 2214460,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 209,
+          "text": "4055 Fast food and counter workers"
+        },
+        {
+          "page": 217,
+          "text": "Production occupations 7700-8990"
+        }
+      ]
+    },
+    "cps-guide.pdf": {
+      "url": "https://www2.census.gov/programs-surveys/cps/techdocs/cpsaug25.pdf",
+      "sha256": "311a2b4cf30766acb35aa71a7ffc8b605593189c296f8ddb6c8e31b1844f4e45",
+      "bytes": 1864612,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 29,
+          "text": "HRHHID2"
+        },
+        {
+          "page": 29,
+          "text": "71 - 75"
+        },
+        {
+          "page": 39,
+          "text": "PULINENO"
+        },
+        {
+          "page": 76,
+          "text": "PUIODP1"
+        },
+        {
+          "page": 84,
+          "text": "21 Production occupations"
+        },
+        {
+          "page": 85,
+          "text": "PRMJIND1"
+        },
+        {
+          "page": 86,
+          "text": "4 Manufacturing"
+        },
+        {
+          "page": 101,
+          "text": "PXIO1ICD"
+        },
+        {
+          "page": 101,
+          "text": "PXIO1OCD"
+        },
+        {
+          "page": 103,
+          "text": "860 - 863"
+        },
+        {
+          "page": 185,
+          "text": "4055 Fast food and counter workers"
+        }
+      ]
+    },
+    "cps26-guide.pdf": {
+      "url": "https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf",
+      "sha256": "8f6d4c10ae5e720449ae23fdf739bb7812aff8102218d7c013be8ce737125107",
+      "bytes": 2832930,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 175,
+          "text": "4055 Fast food and counter workers"
+        },
+        {
+          "page": 183,
+          "text": "production occupations 7700-8990"
+        }
+      ]
+    },
+    "cps-link.html": {
+      "url": "https://cps.ipums.org/cps/cps_linking_documentation.shtml",
+      "sha256": "f5e954e05aa7f4d0bc622e3abbf1963e9bf3b79b251f467bad6de3926bbfc612",
+      "bytes": 22279,
+      "format": "html",
+      "checks": [
+        {
+          "text": "CPSIDV"
+        },
+        {
+          "text": "consistent sex and race"
+        },
+        {
+          "text": "month-in-sample"
+        }
+      ]
+    },
+    "shutdown.html": {
+      "url": "https://blsmon1.bls.gov/cps/methods/2025-federal-government-shutdown-impact-cps.htm",
+      "sha256": "95b7cb8aca574528ef8d1f227a1c7115417cad692b3a6bda4e3613cc90fbda2d",
+      "bytes": 75663,
+      "format": "html",
+      "checks": [
+        {
+          "text": "no CPS estimates for October 2025"
+        }
+      ]
+    },
+    "soc.html": {
+      "url": "https://www.onetonline.org/link/localtrends/35-3023.00",
+      "sha256": "f1169d0fd4b143ba3b716b606bdf755fe96b1757c70c5494aecdfd147ae880f6",
+      "bytes": 38898,
+      "format": "html",
+      "checks": [
+        {
+          "text": "employment (2025) 3,855,900"
+        },
+        {
+          "text": "Fast Food and Counter Workers"
+        }
+      ]
+    },
+    "iise.pdf": {
+      "url": "https://www.iise.org/uploadedFiles/Webcasts/Public/Rapid_Agile_Development_Execution.pdf",
+      "sha256": "9005f7657dfcf3c36667b4291658b59da84e05cc9660c69fd796019c9c7d0879",
+      "bytes": 4164865,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 12,
+          "text": "March 20, 2020"
+        },
+        {
+          "page": 12,
+          "text": "1000+ person team"
+        },
+        {
+          "page": 12,
+          "text": "11 days from"
+        },
+        {
+          "page": 12,
+          "text": "non-saleable production"
+        },
+        {
+          "page": 12,
+          "text": "April 13, 2020"
+        }
+      ]
+    },
+    "iu.html": {
+      "url": "https://news.iu.edu/live/news/26861-iu-army-rotc-seniors-build-ventilators-at-general",
+      "sha256": "2aed5a41022fba8475999e0ea9de7c10e51ba98321661db082ade01ca65e5354",
+      "bytes": 44235,
+      "format": "html",
+      "checks": [
+        {
+          "text": "Factory work may be new"
+        },
+        {
+          "text": "sub assembly line"
+        }
+      ]
+    },
+    "gmt.html": {
+      "url": "https://www.supplychaindive.com/news/-gm-ventec-ventilator-production-coronavirus/581509/",
+      "sha256": "768e4be4d457fcf89bf19f50263cfdcb4f24fad011124f53b85d5298d6beba7d",
+      "bytes": 250550,
+      "format": "html",
+      "checks": [
+        {
+          "text": "141 test systems"
+        },
+        {
+          "text": "five weeks"
+        },
+        {
+          "text": "Within a month"
+        }
+      ]
+    },
+    "ventec.html": {
+      "url": "https://www.venteclife.com/news/ventec-life-systems-completes-historic-2020",
+      "sha256": "7ec8035319d0dfc979b2dc912181660f5b08a3adc2bf81d75cc74293c44f218b",
+      "bytes": 31015,
+      "format": "html",
+      "checks": [
+        {
+          "text": "rapid completion of 30,000"
+        }
+      ]
+    },
+    "pcc.html": {
+      "url": "https://www.pcc.edu/opportunity-center/jobs/manufacturing/",
+      "sha256": "c5e352e13e7fdd3435dbc73123a047be1d8b55b798e8627a97d9988ec2d7b1f5",
+      "bytes": 30114,
+      "format": "html",
+      "checks": [
+        {
+          "text": "10 days"
+        },
+        {
+          "text": "get hired"
+        }
+      ]
+    },
+    "hyundai.html": {
+      "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-motor-group-metaplant-america-celebrates-grand-opening-powering-us-economic-growth",
+      "sha256": "f69e5285651fe77d64bd36d501a10ef4ef4cfe3ae83a8f08f463007161a9c7ed",
+      "bytes": 229650,
+      "format": "html",
+      "checks": [
+        {
+          "text": "October 3, 2024"
+        },
+        {
+          "text": "less than two years"
+        },
+        {
+          "text": "first vehicle"
+        }
+      ]
+    },
+    "ers.html": {
+      "url": "https://ers.usda.gov/data-products/food-dollar/summary-findings",
+      "sha256": "ae802866c6752d35c514a43a0b13ede9b2eb5b3397ccb387fc25b41ebf599be7",
+      "bytes": 47502,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2025 Food Dollar data"
+        },
+        {
+          "text": "18.9 cents"
+        },
+        {
+          "text": "12.6 cents"
+        }
+      ]
+    },
+    "grocery.pdf": {
+      "url": "https://foodwastepact.refed.org/uploads/pcfwc-case-study-ai-final.pdf",
+      "sha256": "446206aa9650fa994bf7f594f274edd49cf57a439aa4389d2c825793bbe916ea",
+      "bytes": 11047036,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 2,
+          "text": "14.8% average reduction"
+        },
+        {
+          "page": 8,
+          "text": "1,300 stores"
+        },
+        {
+          "page": 8,
+          "text": "18 months"
+        },
+        {
+          "page": 8,
+          "text": "eight weeks"
+        },
+        {
+          "page": 8,
+          "text": "produce department"
+        },
+        {
+          "page": 9,
+          "text": "14.8% on average"
+        }
+      ]
+    },
+    "sigala.json": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Reducing%20food%20waste%20in%20the%20HORECA%20sector%22&format=json&resultType=core",
+      "sha256": "2d68e0338c556ec4ba3dcdcd0e6005aa0c8894132cd0c91a1cdfc442181c5a8c",
+      "bytes": 6808,
+      "format": "json",
+      "checks": [
+        {
+          "text": "40024032"
+        },
+        {
+          "text": "10.1016/j.wasman.2025.02.044"
+        },
+        {
+          "text": "23-51"
+        },
+        {
+          "text": "39"
+        }
+      ]
+    },
+    "apples.html": {
+      "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=331118",
+      "sha256": "52e3c43871ee9aa68b5bb9fbe7adbac5866e57a5b1f60e65313da17a424f38a9",
+      "bytes": 30019,
+      "format": "html",
+      "checks": [
+        {
+          "text": "-$3,381"
+        },
+        {
+          "text": "$149,934"
+        },
+        {
+          "text": "orchards"
+        }
+      ]
+    },
+    "cloud.pdf": {
+      "url": "https://www.cloudflare.net/files/doc_financials/2025/q4/Q4-25-Exhibit-99-1_FINAL.pdf",
+      "sha256": "fa98abee71ba4736c05bea5d7e60099221f4f83197cddd86d947aadb9a31e021",
+      "bytes": 241801,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 5,
+          "text": "2,167,937"
+        },
+        {
+          "page": 5,
+          "text": "552,525"
+        },
+        {
+          "page": 5,
+          "text": "512,489"
+        },
+        {
+          "page": 5,
+          "text": "(207,205)"
+        }
+      ]
+    },
+    "msft.html": {
+      "url": "https://www.microsoft.com/investor/reports/ar25/",
+      "sha256": "564154a15ac28c0f7f72f304ae26b74c29cfca9f3eafe8d59595776769d621ca",
+      "bytes": 601259,
+      "format": "html",
+      "checks": [
+        {
+          "text": "Total revenue $ 281,724"
+        },
+        {
+          "text": "total cost of revenue 87,831"
+        },
+        {
+          "text": "research and development $ 32,488"
+        },
+        {
+          "text": "operating income $ 128,528"
+        }
+      ]
+    },
+    "shipping.pdf": {
+      "url": "https://www.mertdemirer.com/Papers/Demirer_Writing_vs_shipping_code.pdf",
+      "sha256": "2e0cadd6e3d78a0ac2d12085d86d0b6ea0877ef3fb8ede365a2b7f238c2075df",
+      "bytes": 1633904,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "September 6, 2026"
+        },
+        {
+          "page": 1,
+          "text": "500,000 GitHub"
+        },
+        {
+          "page": 1,
+          "text": "240%"
+        },
+        {
+          "page": 1,
+          "text": "80% for the number"
+        },
+        {
+          "page": 1,
+          "text": "30% for actual releases"
+        },
+        {
+          "page": 1,
+          "text": "no increase in total usage"
+        }
+      ]
+    },
+    "mit.html": {
+      "url": "https://mitsloan.mit.edu/ideas-made-to-matter/ai-boosts-worker-productivity-does-translate-to-final-outputs",
+      "sha256": "cf09746f9d18431618803104feaecf2e5c9bc98a1d702405186ff5a3b15b85ff",
+      "bytes": 67109,
+      "format": "html",
+      "checks": [
+        {
+          "text": "50% more projects"
+        },
+        {
+          "text": "30% more actual releases"
+        }
+      ]
+    },
+    "google.pdf": {
+      "url": "https://arxiv.org/pdf/2410.12944",
+      "sha256": "13b576262c68be8f626a442a454b0e071c2290bedf2ca9eb9d317010d03cbb54",
+      "bytes": 875297,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "96 full-time Google"
+        },
+        {
+          "page": 1,
+          "text": "21%"
+        },
+        {
+          "page": 1,
+          "text": "confidence interval is large"
+        }
+      ]
+    },
+    "sraffa1926.html": {
+      "url": "https://www.hetwebsite.net/het/texts/sraffa/sraffa26.htm",
+      "sha256": "5fb3c054408c2f06305667ce14a3eb1512bc4aa82e605fc0165129cf9d261280",
+      "bytes": 48374,
+      "format": "html",
+      "checks": [
+        {
+          "text": "constant in respect of small variation"
+        },
+        {
+          "text": "constant factor"
+        }
+      ]
+    },
+    "resource.pdf": {
+      "url": "https://cowles.yale.edu/sites/default/files/2022-10/resourcewars.pdf",
+      "sha256": "3686c2f3e9d28782ed7139289ae88e635d19821e00b4c29f5e53292e58f92d5a",
+      "bytes": 303664,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "scarcity of resources"
+        },
+        {
+          "page": 1,
+          "text": "limited commitment"
+        },
+        {
+          "page": 1,
+          "text": "elasticity of demand"
+        }
+      ]
+    },
+    "dube2013.pdf": {
+      "url": "https://odube.net/papers/Dube_commodities_conflict.pdf",
+      "sha256": "7d6df986ca02b5bd93621f540316678efe285f29ac1d6a48f509c0bf5eb88d13",
+      "bytes": 5164149,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "fall in coffee prices"
+        },
+        {
+          "page": 1,
+          "text": "lowered wages"
+        },
+        {
+          "page": 1,
+          "text": "a rise in oil prices"
+        }
+      ]
+    },
+    "fearon.pdf": {
+      "url": "https://gamef21.classes.ryansafner.com/readings/Fearon-1995.pdf",
+      "sha256": "702010f93391e8e11c76785bcf201a5dd37474f8cee0fd402cae0554dfee6366",
+      "bytes": 11193766,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 4,
+          "text": "misrepresent"
+        },
+        {
+          "page": 4,
+          "text": "commitment problems"
+        }
+      ]
+    }
+  }
+}
