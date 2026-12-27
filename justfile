@@ -1138,3 +1138,10 @@ verify-desk:
 
 verify-desk-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/productive-capacity/desk.py --root {{quote(root)}}
+
+verify-doctoral:
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/doctoral.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity/test_doctoral.py
+
+verify-doctoral-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/doctoral.py --root {{quote(root)}}

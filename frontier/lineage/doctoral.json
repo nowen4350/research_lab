@@ -1,0 +1,197 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:doctoral-plans",
+      "title": "NCSES time to degree, plan status and US destinations of research doctorate recipients",
+      "status": "observed",
+      "test": "Reconcile all recipients, respondents, definite plans and the US subset with a reported type. Verify 2023 and 2025 independently."
+    },
+    {
+      "id": "evidence:doctoral-education",
+      "title": "O*NET 31.1 required education ratings for nine occupations",
+      "status": "observed",
+      "test": "Check the rating year, source, respondent count and scale labels. Separate first professional and doctoral categories."
+    },
+    {
+      "id": "model:doctoral-access",
+      "title": "Discounted income difference between study and employment with access to the same software",
+      "status": "scenario",
+      "test": "Compare the threshold to a year-by-year cash flow at varying costs and retention rates."
+    },
+    {
+      "id": "assumption:doctoral-premium",
+      "title": "Six years of forgone half pay, then a 75% chance of an advantage over the next fifteen years",
+      "status": "scenario",
+      "test": "Replace with entering cohort income histories, completion times, departures and comparable job offers. Recheck costs if competing wages change."
+    },
+    {
+      "id": "claim:doctoral-commitments",
+      "title": "Computing industry commitments grew despite a falling share. Physical science postdoc commitments rose by just 14 to 19.",
+      "status": "conditional",
+      "test": "Check integer counts against both denominators and the precision of each share. Replace ranges with published exact counts if available."
+    },
+    {
+      "id": "claim:doctoral-credential",
+      "title": "High doctoral requirements for physics research do not extend across all the technical occupations examined",
+      "status": "conditional",
+      "test": "Compare recent postings and actual hires by specialty with these small occupational samples."
+    },
+    {
+      "id": "claim:doctoral-hurdle",
+      "title": "A 36.1% premium breaks even if persistent, against 101.5% initially if the advantage shrinks by a fifth annually",
+      "status": "conditional",
+      "test": "Evaluate the net present value immediately on either side of each threshold. Vary the funded income gap."
+    },
+    {
+      "id": "claim:doctoral-portability",
+      "title": "Portable judgment that raises output per scarce test may reward training more than access that ends at graduation",
+      "status": "exploratory",
+      "test": "Match entrants near a funding cutoff. Give both groups the same tools and measure accepted results on unfamiliar tasks after they leave."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/doctoral.md",
+      "relation": "reports",
+      "targets": [
+        "claim:doctoral-commitments",
+        "claim:doctoral-credential",
+        "claim:doctoral-hurdle",
+        "claim:doctoral-portability"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#replay",
+      "reason": "Keep the two descriptive comparisons, the income exercise and the proposed field test separate."
+    },
+    {
+      "source": "research/productive-capacity/doctoral.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/doctoral.py",
+        "research/productive-capacity/test_doctoral.py",
+        "research/productive-capacity/doctoral.json",
+        "research/productive-capacity/doctoral-files.json"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#replay",
+      "reason": "Reproduce field rows, occupational distributions and income comparisons."
+    },
+    {
+      "source": "evidence:doctoral-plans",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/doctoral-files.json#/documents/sed-1-12.xlsx",
+        "research/productive-capacity/doctoral-files.json#/documents/sed-2-1.xlsx",
+        "research/productive-capacity/doctoral-files.json#/documents/sed-2-6.xlsx"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#the-first-jobs-differ-even-within-technical-fields",
+      "reason": "Use time from doctoral program start, the status response universe and the typed US plan subset separately."
+    },
+    {
+      "source": "evidence:doctoral-plans",
+      "relation": "context",
+      "targets": [
+        "https://ncses.nsf.gov/surveys/earned-doctorates/2025",
+        "https://ncses.nsf.gov/pubs/nsf26326/assets/data-tables/tables/nsf26326-tab001-012.pdf",
+        "https://ncses.nsf.gov/pubs/nsf26326/assets/data-tables/tables/nsf26326-tab002-001.pdf",
+        "https://ncses.nsf.gov/pubs/nsf26326/assets/data-tables/tables/nsf26326-tab002-006.pdf"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#the-first-jobs-differ-even-within-technical-fields",
+      "reason": "Survey overview and readable versions of the three archived workbooks."
+    },
+    {
+      "source": "evidence:doctoral-education",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/doctoral-files.json#/documents/onet.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/onet.zip"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#is-the-doctorate-necessary",
+      "reason": "The same release supplies occupational education responses here and task data in the earlier work."
+    },
+    {
+      "source": "claim:doctoral-commitments",
+      "relation": "uses",
+      "targets": [
+        "evidence:doctoral-plans",
+        "research/productive-capacity/doctoral.py"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#the-first-jobs-differ-even-within-technical-fields",
+      "reason": "Bound integer counts allowed by displayed percentages. The survey records plans before job outcomes are known."
+    },
+    {
+      "source": "claim:doctoral-credential",
+      "relation": "uses",
+      "targets": [
+        "evidence:doctoral-education",
+        "research/productive-capacity/doctoral.py"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#is-the-doctorate-necessary",
+      "reason": "Sum categories 11 and 12 on the required education scale."
+    },
+    {
+      "source": "claim:doctoral-credential",
+      "relation": "context",
+      "targets": [
+        "https://www.onetcenter.org/dictionary/31.1/csv/education.html",
+        "https://www.bls.gov/ooh/life-physical-and-social-science/physicists-and-astronomers.htm",
+        "https://www.bls.gov/ooh/computer-and-information-technology/computer-and-information-research-scientists.htm",
+        "https://www.bls.gov/ooh/life-physical-and-social-science/chemists-and-materials-scientists.htm"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#is-the-doctorate-necessary",
+      "reason": "Check education definitions and typical hiring routes with the occupational profiles."
+    },
+    {
+      "source": "claim:doctoral-hurdle",
+      "relation": "uses",
+      "targets": [
+        "model:doctoral-access",
+        "research/productive-capacity/doctoral.py"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#how-long-must-the-advantage-last",
+      "reason": "Solve for equal present values under each retained fraction."
+    },
+    {
+      "source": "model:doctoral-access",
+      "relation": "assumes",
+      "targets": [
+        "assumption:doctoral-premium"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#how-long-must-the-advantage-last",
+      "reason": "The chance of an advantage and its duration are illustrative and independent of the survey outcomes."
+    },
+    {
+      "source": "claim:doctoral-portability",
+      "relation": "uses",
+      "targets": [
+        "claim:doctoral-hurdle",
+        "claim:incidence-capacity",
+        "claim:intake-growth"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#which-work-might-stay-scarce",
+      "reason": "Use time to recover training costs, the distribution of scarcity income and changing workload to motivate separate comparisons."
+    },
+    {
+      "source": "claim:doctoral-portability",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/queue_entry.md",
+        "research/productive-capacity/intake.md",
+        "research/capital-worlds/incidence.md",
+        "claim:doctoral-commitments",
+        "claim:doctoral-credential"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#how-to-judge-a-program",
+      "reason": "Differentiate permission to enter a field from the value of the skill after leaving the program."
+    },
+    {
+      "source": "research/productive-capacity/doctoral.md",
+      "relation": "context",
+      "targets": [
+        "pmid:43053791",
+        "q:worlds.capital",
+        "q:worlds.review"
+      ],
+      "locator": "research/productive-capacity/doctoral.md#replay",
+      "reason": "The perspective motivates a question about judgment. Neither its abstract nor the lab questions yield a return estimate."
+    }
+  ]
+}

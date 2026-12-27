@@ -1,5 +1,7 @@
 # Which bottleneck would cheaper software actually remove?
 
+**[Which PhDs stay valuable?](doctoral.md)** Compare graduate destinations, requirements for specific jobs and how long an earnings advantage must last. [Check the inputs and calculations](doctoral.md#replay).
+
 **[How much office work can actually move?](desk.md)** Two screens covering a quarter of US pay agree on just 14% of total pay. [Audit the sectors and hours](desk.md#evidence-and-replay).
 
 **[What happens to the cases people still handle?](intake.md)** A Chinese supplier reported a large jump in automatic settlement while the implied volume on other routes barely changed. Compare the US example and [audit the cost test](intake.md#replay).
