@@ -10,7 +10,7 @@ from pathlib import Path
 from posterior import distributions
 from posterior_fast import certify
 
-OUT = Path(__file__).with_suffix(".json")
+OUT = Path(__file__).with_name("commitment.json")
 ORDER = 1_000_000
 WEIGHTS = distributions()[0]
 COUNTS = tuple(i for i, w in enumerate(WEIGHTS) if w)

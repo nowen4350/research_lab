@@ -2,7 +2,7 @@
 
 **One accurate count is enough to maximize the chance of completing the order. Which count you get matters if you care how many units go missing.** In this hypothetical million-unit order, learning steel availability alone leaves about five units unbuilt on average. Learning copper alone leaves about twenty. Both reports give the same chance of delivering every unit.
 
-Run `just verify-commitment` from Git. It reconstructs the three tables below from the [executable decisions](commitment.py) and checks the published wording in the tables. The [exact numbers](commitment.json) include fractions for each question. These exercises reuse two reference bills and a hypothetical audit. There is no observed factory forecast.
+Run `just verify-commitment` from Git. It reconstructs the three tables below from the [executable decisions](order_commitment.py) and checks the published wording in the tables. The [exact numbers](commitment.json) include fractions for each question. These exercises reuse two reference bills and a hypothetical audit. There is no observed factory forecast.
 
 ## Decisions
 
@@ -30,7 +30,7 @@ The second table minimizes expected missing units. After the assignment the fact
 
 ## A question that can run
 
-In each possible state s = (K,J), ask whether plan a completes the order. That is a proposition. Assign loss 0 on success and 1 on failure. With normalized weights its expected loss is the probability of a miss. With a quantity loss the very same calculation returns units. The [general risk function](../../proofs/ResearchLab/Information.lean) and the [decision program](commitment.py) use
+In each possible state s = (K,J), ask whether plan a completes the order. That is a proposition. Assign loss 0 on success and 1 on failure. With normalized weights its expected loss is the probability of a miss. With a quantity loss the very same calculation returns units. The [general risk function](../../proofs/ResearchLab/Information.lean) and the [decision program](order_commitment.py) use
 
 ```text
 risk(rule) = sum over states s of weight(s) × loss(s, rule(signal(s)))
@@ -74,7 +74,7 @@ The buyer publishes a deterministic rule. The sender sees that rule and both cou
 
 Trusting r and using min(r,9) guarantees just 11/17. When K < 9 the extra lot can trigger a plan that needs more copper than exists. Instead choose t = max(2,min(9,r−1)). This guarantees 395,711,658 / 414,081,801 under independence. The sender can tell the truth when that hurts more. For instance, with K = 5 and J = 6, the cautious rule needs a report of six to deliver, while the trusting rule needs five.
 
-The two actions at reports k and k+1 must **both** work for the order to be safe at k. The [program](commitment.py) searches those adjacent choices by dynamic programming, testing the bills directly. At each step keep the best cumulative success weight ending at each action. Lean checks a separate upper bound. `step_bound` charges any possible gain on the boundary cell (k,11−k) to the previous row that becomes vulnerable. The credits cancel along the path. `guarded_optimal` proves no deterministic rule over the eight splits beats this score and the cautious rule attains it. The pointwise reduction of mixes preserves successes against both reports. The proof assumes these weights and this reporting game. Larger errors, hidden rules or another loss require a new calculation.
+The two actions at reports k and k+1 must **both** work for the order to be safe at k. The [program](order_commitment.py) searches those adjacent choices by dynamic programming, testing the bills directly. At each step keep the best cumulative success weight ending at each action. Lean checks a separate upper bound. `step_bound` charges any possible gain on the boundary cell (k,11−k) to the previous row that becomes vulnerable. The credits cancel along the path. `guarded_optimal` proves no deterministic rule over the eight splits beats this score and the cautious rule attains it. The pointwise reduction of mixes preserves successes against both reports. The proof assumes these weights and this reporting game. Larger errors, hidden rules or another loss require a new calculation.
 
 ## Units left unbuilt
 

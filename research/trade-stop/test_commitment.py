@@ -4,7 +4,7 @@ import json
 from fractions import Fraction
 from itertools import combinations
 
-import commitment as model
+import order_commitment as model
 import pytest
 from posterior import exact, feasible
 

@@ -573,7 +573,7 @@ posterior *args:
     @cd proofs && lake exe posterior "$@"
 
 verify-commitment:
-    uv run --locked --offline python research/trade-stop/commitment.py
+    uv run --locked --offline python research/trade-stop/order_commitment.py
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_commitment.py
 
 verify-cached-commitment packages:
