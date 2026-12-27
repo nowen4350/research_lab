@@ -1,0 +1,373 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:lot-independence",
+      "title": "The two qualified counts are independent after the inspections",
+      "test": "Compare paired inspections with the product of the margins. Repeat under equal, opposite and least favorable pairings.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:early-report",
+      "title": "An accurate material count is available before choosing the design mix",
+      "test": "Check archived receipt times and revisions against the first irreversible assignment. Allow a supplier to change the message.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:fixed-mix",
+      "title": "The buyer assigns design slots before observing either count",
+      "test": "Check when designs become irreversible and whether the buyer can switch them later.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:full-order",
+      "title": "A shortfall of one unit counts as a failed order just like any larger shortfall",
+      "test": "Compare contract penalties for incomplete delivery with losses per unit.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:cancel-only",
+      "title": "After learning stocks the factory may cancel slots but cannot convert them and pays equal loss per missing unit",
+      "test": "Obtain change orders, cancellation rights and per-unit fees. Compare with a full-order penalty.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:any-pairing",
+      "title": "Every joint table with the two specified margins is admissible",
+      "test": "Exclude tables ruled out by paired observations or shared inspection constraints. Recompute the transport bound.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:extra-report",
+      "title": "The sender sees the deterministic rule and both stocks and can report the true copper count or one extra before the choice",
+      "test": "Check disclosure timing, independent verification and bounds on revisions. Test larger and two-sided errors.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:lot-support",
+      "title": "Each metal has at least two usable lots and each whole lot adds one tonne of copper or seven tonnes of steel respectively",
+      "test": "Verify the two positive audit counts, usable mass and lot sizes. Rerun the feasibility reduction for another support.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:order-risk",
+      "title": "Choose a single design plan for each distinguishable signal and sum weighted losses",
+      "test": "Recompute the bill constraints in each cell and test a change to timing, loss and joint weights separately.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:one-report",
+      "title": "One accurate count suffices to minimize complete-order misses for any weighting on the stated support",
+      "test": "Check all boundary pairs, then withhold the report, perturb it or charge per unit.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:commit-fixed",
+      "title": "Before either count is known the best fixed mix completes 82.97% under independence",
+      "test": "Enforce a single action across all 289 states and compare it with the informed rule.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:commit-gate",
+      "title": "With independent counts and a timely report four qualified mixes first reach 95% and eight reach 97.26%",
+      "test": "Check all 255 menus using both bills and compare the exact three-plan mass with the target.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:commit-floor",
+      "title": "Even a fixed mix guarantees 797/969 over all couplings and no informed buyer can guarantee more",
+      "test": "Verify the two marginal sums for the fixed plan and match the worst pairing to the full-information bound.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:commit-shortfall",
+      "title": "With independent counts the expected shortfall falls from 57.36 units fixed to 20.48 with copper, 5.38 with steel or 4.69 with both",
+      "test": "Recheck adjacent quantities against the bills and search all undominated slot counts after each signal.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:commit-game",
+      "title": "A one-lot allowance guarantees 95.56% completion against an informed sender versus 64.71% for trust",
+      "test": "Compare every pair of adjacent reported choices by both bills and verify the telescoping bound.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "model:order-risk",
+      "relation": "uses",
+      "targets": [
+        "model:stop-blend-plan",
+        "research/trade-stop/commitment.py",
+        "research/trade-stop/test_commitment.py",
+        "research/trade-stop/commitment.json",
+        "research/trade-stop/posterior.py",
+        "proofs/CheckCommitment.lean",
+        "lean:ResearchLab.risk"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-question-that-can-run",
+      "reason": "Use the bills and exact audit weights with the information restrictions in each row. The replay checks the published tables."
+    },
+    {
+      "source": "model:order-risk",
+      "relation": "assumes",
+      "targets": [
+        "assumption:lot-posterior",
+        "assumption:lot-support"
+      ],
+      "locator": "research/trade-stop/commitment.md#decisions",
+      "reason": "Only the numerical results need the hypothetical marginal weights and particular lot sizes."
+    },
+    {
+      "source": "research/trade-stop/commitment.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/posterior.md",
+        "research/trade-stop/fast-posterior.md",
+        "research/trade-stop/materials.md"
+      ],
+      "locator": "research/trade-stop/commitment.md#decisions",
+      "reason": "The cited studies include other scenarios. Reuse only the specified models, premises, proof results and checks below."
+    },
+    {
+      "source": "research/trade-stop/commitment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:one-report"
+      ],
+      "locator": "research/trade-stop/commitment.md#one-report",
+      "reason": "The two bills allow a copper-only choice in every feasible state. The rule uses no particular prior."
+    },
+    {
+      "source": "claim:one-report",
+      "relation": "assumes",
+      "targets": [
+        "assumption:lot-support",
+        "assumption:early-report",
+        "assumption:full-order"
+      ],
+      "locator": "research/trade-stop/commitment.md#one-report",
+      "reason": "The two bills allow a copper-only choice in every feasible state. The rule uses no particular prior."
+    },
+    {
+      "source": "claim:one-report",
+      "relation": "uses",
+      "targets": [
+        "model:stop-blend-plan",
+        "research/trade-stop/test_commitment.py"
+      ],
+      "locator": "research/trade-stop/commitment.md#one-report",
+      "reason": "The two bills allow a copper-only choice in every feasible state. The rule uses no particular prior."
+    },
+    {
+      "source": "claim:one-report",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.one_report",
+        "lean:Studies.CoolingMix.distinguish",
+        "lean:Studies.CoolingMix.menu_rule",
+        "lean:Studies.CoolingMix.copper_optimal",
+        "lean:Studies.CoolingMix.reduce_mix"
+      ],
+      "locator": "research/trade-stop/commitment.md#one-report",
+      "reason": "The two bills allow a copper-only choice in every feasible state. The rule uses no particular prior."
+    },
+    {
+      "source": "research/trade-stop/commitment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:commit-fixed"
+      ],
+      "locator": "research/trade-stop/commitment.md#how-many-plans-to-qualify",
+      "reason": "Compare eight representative actions under product weights before observing stocks."
+    },
+    {
+      "source": "claim:commit-fixed",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fixed-mix",
+        "assumption:full-order",
+        "assumption:lot-independence"
+      ],
+      "locator": "research/trade-stop/commitment.md#how-many-plans-to-qualify",
+      "reason": "Compare eight representative actions under product weights before observing stocks."
+    },
+    {
+      "source": "claim:commit-fixed",
+      "relation": "uses",
+      "targets": [
+        "model:order-risk"
+      ],
+      "locator": "research/trade-stop/commitment.md#how-many-plans-to-qualify",
+      "reason": "Compare eight representative actions under product weights before observing stocks."
+    },
+    {
+      "source": "claim:commit-fixed",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.mixAt_iff",
+        "lean:Studies.CoolingMix.reduce_mix"
+      ],
+      "locator": "research/trade-stop/commitment.md#how-many-plans-to-qualify",
+      "reason": "Compare eight representative actions under product weights before observing stocks."
+    },
+    {
+      "source": "research/trade-stop/commitment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:commit-gate"
+      ],
+      "locator": "research/trade-stop/commitment.md#how-many-plans-to-qualify",
+      "reason": "An accurate report selects a qualified mix. Add disjoint product weights and check the target before rounding."
+    },
+    {
+      "source": "claim:commit-gate",
+      "relation": "assumes",
+      "targets": [
+        "assumption:lot-independence"
+      ],
+      "locator": "research/trade-stop/commitment.md#how-many-plans-to-qualify",
+      "reason": "An accurate report selects a qualified mix. Add disjoint product weights and check the target before rounding."
+    },
+    {
+      "source": "claim:commit-gate",
+      "relation": "uses",
+      "targets": [
+        "model:order-risk",
+        "claim:one-report"
+      ],
+      "locator": "research/trade-stop/commitment.md#how-many-plans-to-qualify",
+      "reason": "An accurate report selects a qualified mix. Add disjoint product weights and check the target before rounding."
+    },
+    {
+      "source": "claim:commit-gate",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.three_bound",
+        "lean:Studies.CoolingMix.first_four",
+        "lean:Studies.CoolingMix.menu_rule"
+      ],
+      "locator": "research/trade-stop/commitment.md#how-many-plans-to-qualify",
+      "reason": "An accurate report selects a qualified mix. Add disjoint product weights and check the target before rounding."
+    },
+    {
+      "source": "research/trade-stop/commitment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:commit-floor"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-guarantee-with-no-early-information",
+      "reason": "The fixed plan reaches the union bound. The earlier feasible table caps even a buyer with full information."
+    },
+    {
+      "source": "claim:commit-floor",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fixed-mix",
+        "assumption:full-order",
+        "assumption:any-pairing"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-guarantee-with-no-early-information",
+      "reason": "The fixed plan reaches the union bound. The earlier feasible table caps even a buyer with full information."
+    },
+    {
+      "source": "claim:commit-floor",
+      "relation": "uses",
+      "targets": [
+        "model:order-risk",
+        "research/trade-stop/posterior_fast.py"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-guarantee-with-no-early-information",
+      "reason": "The fixed plan reaches the union bound. The earlier feasible table caps even a buyer with full information."
+    },
+    {
+      "source": "claim:commit-floor",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.mixAt_iff",
+        "lean:Studies.CoolingMix.lot_boundary",
+        "lean:Studies.CoolingMix.canComplete_iff"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-guarantee-with-no-early-information",
+      "reason": "The fixed plan reaches the union bound. The earlier feasible table caps even a buyer with full information."
+    },
+    {
+      "source": "research/trade-stop/commitment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:commit-shortfall"
+      ],
+      "locator": "research/trade-stop/commitment.md#units-left-unbuilt",
+      "reason": "Cancellations limit the two design counts separately. The action search minimizes expected missing units."
+    },
+    {
+      "source": "claim:commit-shortfall",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fixed-mix",
+        "assumption:early-report",
+        "assumption:cancel-only",
+        "assumption:lot-independence"
+      ],
+      "locator": "research/trade-stop/commitment.md#units-left-unbuilt",
+      "reason": "Cancellations limit the two design counts separately. The action search minimizes expected missing units."
+    },
+    {
+      "source": "claim:commit-shortfall",
+      "relation": "uses",
+      "targets": [
+        "model:order-risk"
+      ],
+      "locator": "research/trade-stop/commitment.md#units-left-unbuilt",
+      "reason": "Cancellations limit the two design counts separately. The action search minimizes expected missing units."
+    },
+    {
+      "source": "claim:commit-shortfall",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.cancellable"
+      ],
+      "locator": "research/trade-stop/commitment.md#units-left-unbuilt",
+      "reason": "Cancellations limit the two design counts separately. The action search minimizes expected missing units."
+    },
+    {
+      "source": "research/trade-stop/commitment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:commit-game"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-sender-who-can-react",
+      "reason": "The worse of the two messages determines completion for each state. A truthful early report is unnecessary."
+    },
+    {
+      "source": "claim:commit-game",
+      "relation": "assumes",
+      "targets": [
+        "assumption:lot-independence",
+        "assumption:full-order",
+        "assumption:extra-report"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-sender-who-can-react",
+      "reason": "The worse of the two messages determines completion for each state. A truthful early report is unnecessary."
+    },
+    {
+      "source": "claim:commit-game",
+      "relation": "uses",
+      "targets": [
+        "model:order-risk"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-sender-who-can-react",
+      "reason": "The worse of the two messages determines completion for each state. A truthful early report is unnecessary."
+    },
+    {
+      "source": "claim:commit-game",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.CoolingMix.mixAt_iff",
+        "lean:Studies.CoolingMix.reduce_mix",
+        "lean:Studies.CoolingMix.guarded_optimal"
+      ],
+      "locator": "research/trade-stop/commitment.md#a-sender-who-can-react",
+      "reason": "The worse of the two messages determines completion for each state. A truthful early report is unnecessary."
+    }
+  ]
+}

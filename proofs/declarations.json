@@ -6938,6 +6938,38 @@
         "ResearchLab.SupportRisk.peaceful"
       ]
     },
+    "ResearchLab.ThresholdMenu.available": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/ResearchLab/Information/ThresholdMenu.lean",
+      "uses": [
+        "ResearchLab.ThresholdMenu.pick"
+      ]
+    },
+    "ResearchLab.ThresholdMenu.enough": {
+      "kind": "theorem",
+      "line": 44,
+      "path": "proofs/ResearchLab/Information/ThresholdMenu.lean",
+      "uses": [
+        "ResearchLab.ThresholdMenu.available",
+        "ResearchLab.ThresholdMenu.largest",
+        "ResearchLab.ThresholdMenu.pick"
+      ]
+    },
+    "ResearchLab.ThresholdMenu.largest": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/ResearchLab/Information/ThresholdMenu.lean",
+      "uses": [
+        "ResearchLab.ThresholdMenu.pick"
+      ]
+    },
+    "ResearchLab.ThresholdMenu.pick": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/ResearchLab/Information/ThresholdMenu.lean",
+      "uses": []
+    },
     "ResearchLab.TwoDates.Period": {
       "kind": "structure",
       "line": 8,
@@ -8823,13 +8855,13 @@
     },
     "Studies.CoolingMix.Element": {
       "kind": "inductive",
-      "line": 82,
+      "line": 84,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": []
     },
     "Studies.CoolingMix.Fits": {
       "kind": "def",
-      "line": 11,
+      "line": 13,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.copper",
@@ -8838,7 +8870,7 @@
     },
     "Studies.CoolingMix.attainable": {
       "kind": "theorem",
-      "line": 28,
+      "line": 30,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.Fits",
@@ -8848,7 +8880,7 @@
     },
     "Studies.CoolingMix.best": {
       "kind": "theorem",
-      "line": 22,
+      "line": 24,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.Fits",
@@ -8858,7 +8890,7 @@
     },
     "Studies.CoolingMix.calcination": {
       "kind": "theorem",
-      "line": 99,
+      "line": 101,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Balanced",
@@ -8870,7 +8902,7 @@
     },
     "Studies.CoolingMix.calcine": {
       "kind": "def",
-      "line": 90,
+      "line": 92,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Conversion",
@@ -8883,7 +8915,7 @@
     },
     "Studies.CoolingMix.canComplete": {
       "kind": "def",
-      "line": 122,
+      "line": 124,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.copper"
@@ -8891,7 +8923,7 @@
     },
     "Studies.CoolingMix.canComplete_iff": {
       "kind": "theorem",
-      "line": 127,
+      "line": 129,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.canComplete",
@@ -8899,9 +8931,18 @@
         "Studies.CoolingMix.steel"
       ]
     },
+    "Studies.CoolingMix.cancellable": {
+      "kind": "theorem",
+      "line": 253,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.copper",
+        "Studies.CoolingMix.steel"
+      ]
+    },
     "Studies.CoolingMix.combined": {
       "kind": "theorem",
-      "line": 109,
+      "line": 111,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Balanced",
@@ -8926,7 +8967,7 @@
     },
     "Studies.CoolingMix.common_budget": {
       "kind": "theorem",
-      "line": 55,
+      "line": 57,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.copper",
@@ -8936,13 +8977,13 @@
     },
     "Studies.CoolingMix.copper": {
       "kind": "def",
-      "line": 8,
+      "line": 10,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": []
     },
     "Studies.CoolingMix.copper_only": {
       "kind": "theorem",
-      "line": 141,
+      "line": 143,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.canComplete",
@@ -8952,9 +8993,51 @@
         "Studies.CoolingMix.steel"
       ]
     },
+    "Studies.CoolingMix.copper_optimal": {
+      "kind": "theorem",
+      "line": 279,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "ResearchLab.oracle_bound",
+        "ResearchLab.risk",
+        "Studies.CoolingMix.canComplete",
+        "Studies.CoolingMix.canComplete_iff",
+        "Studies.CoolingMix.copper",
+        "Studies.CoolingMix.delivers",
+        "Studies.CoolingMix.miss",
+        "Studies.CoolingMix.mixAt",
+        "Studies.CoolingMix.one_report",
+        "Studies.CoolingMix.steel"
+      ]
+    },
+    "Studies.CoolingMix.credit": {
+      "kind": "def",
+      "line": 320,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.lotWeight"
+      ]
+    },
+    "Studies.CoolingMix.delivers": {
+      "kind": "def",
+      "line": 158,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.copper",
+        "Studies.CoolingMix.steel"
+      ]
+    },
+    "Studies.CoolingMix.distinguish": {
+      "kind": "theorem",
+      "line": 194,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.delivers"
+      ]
+    },
     "Studies.CoolingMix.doubled": {
       "kind": "theorem",
-      "line": 76,
+      "line": 78,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.Combinations.CanBuild",
@@ -8963,7 +9046,7 @@
     },
     "Studies.CoolingMix.electrolysis": {
       "kind": "theorem",
-      "line": 104,
+      "line": 106,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Balanced",
@@ -8975,7 +9058,7 @@
     },
     "Studies.CoolingMix.exhaust": {
       "kind": "def",
-      "line": 88,
+      "line": 90,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Stock",
@@ -8984,7 +9067,7 @@
     },
     "Studies.CoolingMix.extra_copper": {
       "kind": "theorem",
-      "line": 30,
+      "line": 32,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.copper",
@@ -8993,7 +9076,7 @@
     },
     "Studies.CoolingMix.extra_steel": {
       "kind": "theorem",
-      "line": 40,
+      "line": 42,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.copper",
@@ -9002,31 +9085,113 @@
     },
     "Studies.CoolingMix.feed": {
       "kind": "theorem",
-      "line": 116,
+      "line": 118,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": []
     },
+    "Studies.CoolingMix.first_four": {
+      "kind": "theorem",
+      "line": 244,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.stripMass"
+      ]
+    },
+    "Studies.CoolingMix.guaranteed": {
+      "kind": "def",
+      "line": 313,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.lotWeight",
+        "Studies.CoolingMix.tailMass"
+      ]
+    },
+    "Studies.CoolingMix.guarded": {
+      "kind": "def",
+      "line": 311,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": []
+    },
+    "Studies.CoolingMix.guarded_optimal": {
+      "kind": "theorem",
+      "line": 334,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.credit",
+        "Studies.CoolingMix.guaranteed",
+        "Studies.CoolingMix.guarded",
+        "Studies.CoolingMix.lotWeight",
+        "Studies.CoolingMix.score",
+        "Studies.CoolingMix.step_bound"
+      ]
+    },
     "Studies.CoolingMix.hydrate": {
       "kind": "def",
-      "line": 85,
+      "line": 87,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Stock",
         "Studies.CoolingMix.Element"
       ]
     },
+    "Studies.CoolingMix.lotWeight": {
+      "kind": "def",
+      "line": 304,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.tailMass"
+      ]
+    },
     "Studies.CoolingMix.lot_boundary": {
       "kind": "theorem",
-      "line": 147,
+      "line": 149,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.canComplete",
         "Studies.CoolingMix.copper"
       ]
     },
+    "Studies.CoolingMix.menu_rule": {
+      "kind": "theorem",
+      "line": 203,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "ResearchLab.ThresholdMenu.available",
+        "ResearchLab.ThresholdMenu.enough",
+        "ResearchLab.ThresholdMenu.pick",
+        "Studies.CoolingMix.delivers",
+        "Studies.CoolingMix.mixAt",
+        "Studies.CoolingMix.mixAt_iff"
+      ]
+    },
+    "Studies.CoolingMix.miss": {
+      "kind": "def",
+      "line": 273,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.delivers"
+      ]
+    },
+    "Studies.CoolingMix.mixAt": {
+      "kind": "def",
+      "line": 163,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": []
+    },
+    "Studies.CoolingMix.mixAt_iff": {
+      "kind": "theorem",
+      "line": 165,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.copper",
+        "Studies.CoolingMix.delivers",
+        "Studies.CoolingMix.mixAt",
+        "Studies.CoolingMix.steel"
+      ]
+    },
     "Studies.CoolingMix.net": {
       "kind": "def",
-      "line": 96,
+      "line": 98,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Conversion",
@@ -9037,9 +9202,21 @@
         "Studies.CoolingMix.water"
       ]
     },
+    "Studies.CoolingMix.one_report": {
+      "kind": "theorem",
+      "line": 187,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.canComplete",
+        "Studies.CoolingMix.delivers",
+        "Studies.CoolingMix.lot_boundary",
+        "Studies.CoolingMix.mixAt",
+        "Studies.CoolingMix.mixAt_iff"
+      ]
+    },
     "Studies.CoolingMix.oxide": {
       "kind": "def",
-      "line": 86,
+      "line": 88,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Stock",
@@ -9048,7 +9225,7 @@
     },
     "Studies.CoolingMix.reduce": {
       "kind": "def",
-      "line": 93,
+      "line": 95,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Conversion",
@@ -9058,18 +9235,36 @@
         "Studies.CoolingMix.oxide"
       ]
     },
+    "Studies.CoolingMix.reduce_mix": {
+      "kind": "theorem",
+      "line": 172,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.delivers",
+        "Studies.CoolingMix.mixAt",
+        "Studies.CoolingMix.mixAt_iff"
+      ]
+    },
     "Studies.CoolingMix.required": {
       "kind": "theorem",
-      "line": 67,
+      "line": 69,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.Combinations.CanBuild",
         "ResearchLab.Combinations.necessary"
       ]
     },
+    "Studies.CoolingMix.score": {
+      "kind": "def",
+      "line": 330,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.guaranteed"
+      ]
+    },
     "Studies.CoolingMix.single": {
       "kind": "theorem",
-      "line": 14,
+      "line": 16,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.copper",
@@ -9078,22 +9273,54 @@
     },
     "Studies.CoolingMix.steel": {
       "kind": "def",
-      "line": 9,
+      "line": 11,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": []
     },
+    "Studies.CoolingMix.step_bound": {
+      "kind": "theorem",
+      "line": 324,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.credit",
+        "Studies.CoolingMix.guaranteed",
+        "Studies.CoolingMix.guarded"
+      ]
+    },
     "Studies.CoolingMix.stopped": {
       "kind": "theorem",
-      "line": 71,
+      "line": 73,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.Combinations.CanBuild",
         "ResearchLab.Combinations.possible"
       ]
     },
+    "Studies.CoolingMix.stripMass": {
+      "kind": "def",
+      "line": 232,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.tailMass"
+      ]
+    },
+    "Studies.CoolingMix.tailMass": {
+      "kind": "def",
+      "line": 219,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": []
+    },
+    "Studies.CoolingMix.three_bound": {
+      "kind": "theorem",
+      "line": 239,
+      "path": "proofs/Studies/CoolingMix.lean",
+      "uses": [
+        "Studies.CoolingMix.stripMass"
+      ]
+    },
     "Studies.CoolingMix.water": {
       "kind": "def",
-      "line": 87,
+      "line": 89,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "ResearchLab.MaterialBalance.Stock",
@@ -9102,7 +9329,7 @@
     },
     "Studies.CoolingMix.wire_witness": {
       "kind": "theorem",
-      "line": 61,
+      "line": 63,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.copper",
@@ -9112,7 +9339,7 @@
     },
     "Studies.CoolingMix.wired": {
       "kind": "def",
-      "line": 52,
+      "line": 54,
       "path": "proofs/Studies/CoolingMix.lean",
       "uses": [
         "Studies.CoolingMix.copper",
@@ -13188,6 +13415,7 @@
     "proofs/ResearchLab/Information/Measurement.lean": "aa44d9b6e9edf34fd9af60963b48c20b3d4437ab348a03a12a52224a6427a8a3",
     "proofs/ResearchLab/Information/OpportunityCost.lean": "ad041a9f97b05ecc98768b041e33ce6f53edc4feb471cd5a5ab2fbc315cc2229",
     "proofs/ResearchLab/Information/RateAudit.lean": "fb975d77d8e59915953ae8887642558ac82aed935c018e12ed63fc9b9d218522",
+    "proofs/ResearchLab/Information/ThresholdMenu.lean": "793ea8f3be41b7d5bc0f21bb822d980f5ea6b65ef69894e29dda803db70cf8c2",
     "proofs/ResearchLab/Projection.lean": "d9c7302d6eff727afcd0aa87ac3b6645a3ac53c3b7fd2e9912a2fd320e9fa6bc",
     "proofs/Studies/Access.lean": "3898aca188aa51189c958f14d94cc769de8b80d622f5139ee4a97e22673eade5",
     "proofs/Studies/Agreement.lean": "42ccbc040a8286a9a72ac4c4a5ce8880073c1109e9777c9acd7233f81570c112",
@@ -13200,7 +13428,7 @@
     "proofs/Studies/CapitalShift.lean": "4a36ea393c53bae565769c9c8d5d317f9498041b2d0ec8ae3ad4492dcc2c67a3",
     "proofs/Studies/CommonService.lean": "0b2e2cd8fecd9a59b10b523d04adfa82f6ad9ad5780ad88c87fe0940eca48128",
     "proofs/Studies/Construction.lean": "9f8294774205ab5e287bc0fe55ab0e3737ff224e027fc3a79d7c40e35820e7cc",
-    "proofs/Studies/CoolingMix.lean": "4efbb753effb3a84e4d61b94c0d49d9e07032e695db374b4969bc2fcba901c8e",
+    "proofs/Studies/CoolingMix.lean": "bad165eadd2195bcdb2dc4939790428572e7b1717caa2ddd604311f1cfafa01e",
     "proofs/Studies/CurtailedStorage.lean": "3110a8aff9355ded7c3be0670d688c9684c88ee800086bb2fc5810a0c22ae66b",
     "proofs/Studies/DailyQueue.lean": "f71f0cba0455f814a901fc28032ccc89227696c23406f5ac54501bcf03ddd16a",
     "proofs/Studies/DataCenters.lean": "c0853964c2b94ebc6d796fbe2e3a50a8b937c5a9789d03db4d725402998a7651",

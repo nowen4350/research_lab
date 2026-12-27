@@ -218,6 +218,7 @@ verify-proofs:
     python3 research/reallocation/compile_monitor.py
     cd proofs && lake env lean CheckMonitor.lean
     cd proofs && lake env lean CheckRedirect.lean
+    cd proofs && lake env lean CheckCommitment.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -570,6 +571,16 @@ verify-award-selection:
 [positional-arguments]
 posterior *args:
     @cd proofs && lake exe posterior "$@"
+
+verify-commitment:
+    uv run --locked --offline python research/trade-stop/commitment.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_commitment.py
+
+verify-cached-commitment packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.CoolingMix && lake env lean CheckCommitment.lean
 
 verify-fast-posterior:
     cd proofs && lake build posterior posterior-stream

@@ -42,6 +42,13 @@ The default walk shows a shortest path to each recorded dependency or consumer. 
 
 A citation, import, preliminary reading, challenge or prerequisite for a research question can be useful context. Add `--references` to include them. `risks` lists contested or withdrawn entries and explicit challenges. An entry without a recorded challenge can still be wrong.
 
+## Compare the claims in a paper
+
+`just knowledge brief research/trade-stop/commitment.md --without assumption:lot-independence`
+lists shared assumptions once, then the extra premises, existing concerns, test and location for each reported claim. A shortest dependency path marks each result to recheck. Pass more papers or claim IDs to compare them. Repeat `--without` for several withdrawals. Use `--json` for a machine-readable review.
+
+In the [order study](../research/trade-stop/commitment.md), withdrawing independence reopens four calculations. The one-report rule has no path to independence. It still requires an accurate report before commitment and a particular definition of success. Changing the objective calls for a new comparison even when two numbers happen to match. The command never edits the graph. It considers directly reported claims and their recorded dependencies. Missing edges and omitted claims can hide a real effect. For an actual correction, compare the saved graph as well.
+
 ## Look for shared evidence
 
 The [export breadth calculation](../research/export-entry/breadth.md) uses three tables. The [entry forecast](../research/export-entry/forecast.md) uses two. The `shared` query above finds **one** common Atlas entry, the four-digit product table. The same source can enter a different analysis under a different name. Use `--kind input` for byte identity, `--kind article` for publication IDs, and `--kind assumption` for common premises. With `--references`, background citations also enter the comparison.

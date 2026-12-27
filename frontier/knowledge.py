@@ -237,6 +237,54 @@ class Knowledge:
         for key in sorted(common):
             yield key, {root: route[key] for root, route in paths.items()}
 
+    def brief(self, ids, without=()):
+        """Compare reported claims without promoting citations or deleting premises."""
+        unknown = sorted((set(ids) | set(without)) - self.nodes.keys())
+        if unknown:
+            raise ValueError(f"Unknown IDs {unknown}")
+        claims = set()
+        for key in ids:
+            if self.nodes[key]["kind"] == "claim":
+                claims.add(key)
+                continue
+            found = {
+                e.target
+                for e in self.outgoing.get(key, ())
+                if e.relation == "reports" and self.nodes[e.target]["kind"] == "claim"
+            }
+            if not found:
+                raise ValueError(f"No claims directly reported by {key}")
+            claims.update(found)
+        if not claims:
+            raise ValueError("Select at least one claim or report")
+        rows = {}
+        for key in sorted(claims):
+            paths = {key: (), **self.walk(key)}
+            item = self.nodes[key]
+            rows[key] = {
+                "title": item["title"],
+                "status": item["status"],
+                "test": item["test"],
+                "reports": sorted(
+                    {e.locator for e in self.incoming.get(key, ()) if e.relation == "reports"}
+                ),
+                "assumptions": sorted(k for k in paths if self.nodes[k]["kind"] == "assumption"),
+                "review": sorted(
+                    k
+                    for k in paths
+                    if self.nodes[k].get("status") in {"withdrawn", "contested"}
+                    or any(e.relation == "challenged_by" for e in self.outgoing.get(k, ()))
+                ),
+                "recheck": {
+                    k: [key, *(edge.target for edge in paths[k])]
+                    for k in sorted(set(without) & paths.keys())
+                },
+            }
+        common = set.intersection(*(set(row["assumptions"]) for row in rows.values()))
+        for row in rows.values():
+            row["assumptions"] = sorted(set(row["assumptions"]) - common)
+        return {"without": sorted(set(without)), "common": sorted(common), "claims": rows}
+
     def changes(self, previous, *, explanations=None):
         """Impact across revisions, including lost links and deleted nodes."""
         if previous.get("version") != 1 or not previous.get("nodes") or not previous.get("edges"):
@@ -420,6 +468,27 @@ def report(db, args):
     if args.action == "export":
         print(json.dumps(db.export(), ensure_ascii=False, sort_keys=True))
         return
+    if args.action == "brief":
+        brief = db.brief(args.ids, args.without)
+        if args.json:
+            print(json.dumps(brief, ensure_ascii=False, indent=2))
+            return
+        print("Shared premises · " + (", ".join(brief["common"]) or "none recorded"))
+        if brief["without"]:
+            print("If withdrawn · " + ", ".join(brief["without"]))
+        for key, row in brief["claims"].items():
+            print(describe(db, key))
+            if row["assumptions"]:
+                print("    Additional premises · " + ", ".join(row["assumptions"]))
+            if row["review"]:
+                print("    Existing concerns · " + ", ".join(row["review"]))
+            for route in row["recheck"].values():
+                print("    Recheck · " + " → ".join(route))
+            if brief["without"] and not row["recheck"]:
+                print("    No recorded dependency on the proposed withdrawals")
+            print("    Test · " + row["test"])
+            print("    " + ", ".join(row["reports"]))
+        return
     if args.action == "gaps":
         rows = list(db.gaps())
     elif args.action == "changes":
@@ -518,12 +587,17 @@ def main():
         "changes",
         "shared",
         "risks",
+        "brief",
     ):
         cmd = commands.add_parser(action)
-        if action not in ("check", "index", "export"):
+        if action not in ("check", "index", "export", "brief"):
             cmd.add_argument("--limit", type=int, default=30)
         if action in ("why", "impact", "find"):
             cmd.add_argument("id")
+        if action == "brief":
+            cmd.add_argument("ids", nargs="+", help="papers reporting claims or claim IDs")
+            cmd.add_argument("--without", action="append", default=[], help="premise to withdraw")
+            cmd.add_argument("--json", action="store_true")
         if action == "changes":
             cmd.add_argument("previous", help="previous graph export or @release-name")
             cmd.add_argument("--explain", action="store_true", help="show one reason per alert")

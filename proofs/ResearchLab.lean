@@ -3,6 +3,7 @@ import ResearchLab.Information
 import ResearchLab.Incentives
 import ResearchLab.Information.OpportunityCost
 import ResearchLab.Information.Measurement
+import ResearchLab.Information.ThresholdMenu
 import ResearchLab.Information.Binary
 import ResearchLab.Information.RateAudit
 import ResearchLab.Economics.Capacity

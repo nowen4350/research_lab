@@ -621,3 +621,47 @@ def test_monitor_path_keeps_background_and_pool_assumptions_separate(lab):
     changed = lab.consumers([ruling], comparing=True)
     assert "claim:monitor-cutoff" in changed
     assert "claim:monitor-classes" not in changed
+
+
+def test_brief_separates_decision_assumptions(lab):
+    note = "research/trade-stop/commitment.md"
+    iid = "assumption:lot-independence"
+    scope = "assumption:stop-wire"
+    summary = lab.brief([note], [iid])
+    assert scope in summary["common"]
+    claims = summary["claims"]
+    assert {k for k, v in claims.items() if v["recheck"]} == {
+        "claim:commit-fixed",
+        "claim:commit-gate",
+        "claim:commit-game",
+        "claim:commit-shortfall",
+    }
+    assert "assumption:lot-posterior" not in claims["claim:one-report"]["assumptions"]
+    assert "assumption:full-order" not in claims["claim:commit-shortfall"]["assumptions"]
+    assert "assumption:early-report" not in claims["claim:commit-fixed"]["assumptions"]
+    both = lab.brief([note, "claim:posterior-mix"], ["assumption:early-report", scope])
+    for key, row in both["claims"].items():
+        assert row["recheck"][scope][0] == key and row["recheck"][scope][-1] == scope
+    assert "assumption:early-report" in both["claims"]["claim:posterior-mix"]["recheck"]
+    assert lab.brief([note], [iid]) == summary
+
+
+def test_brief_detects_concerns_and_excludes_citations():
+    db = Knowledge()
+    db.node("claim:c", "claim", status="conditional", test="Repeat", title="Result")
+    db.node("a", "assumption", status="withdrawn")
+    db.node("m", "model")
+    db.node("citation", "paper")
+    db.link("claim:c", "uses", "m", "page")
+    db.link("m", "assumes", "a", "page")
+    db.link("m", "challenged_by", "citation", "page")
+    db.link("claim:c", "context", "citation", "page")
+    row = db.brief(["claim:c"], ["citation", "a"])["claims"]["claim:c"]
+    assert row["review"] == ["a", "m"]
+    assert row["recheck"] == {"a": ["claim:c", "m", "a"]}
+    with pytest.raises(ValueError, match="Unknown"):
+        db.brief(["claim:c"], ["typo"])
+    with pytest.raises(ValueError, match="No claims"):
+        db.brief(["citation"])
+    with pytest.raises(ValueError, match="at least one"):
+        db.brief([])
