@@ -90,3 +90,6 @@ import ResearchLab.Economics.Vintage
 import ResearchLab.Economics.Reclassification
 import ResearchLab.Economics.CrossBorder
 import ResearchLab.Economics.MarketOverlap
+import ResearchLab.Economics.ScoreBlend
+import ResearchLab.Economics.CapitalInputs
+import ResearchLab.Economics.Attribution

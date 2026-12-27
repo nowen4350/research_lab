@@ -1,5 +1,7 @@
 # Can we borrow information before allocating a reserve?
 
+> **27 December 2026 update.** The [country-code correction](../material-pressure/correction.md#what-moved-at-a-fixed-rule) replaces these numbers. At 10% the conflict flag costs six covered drops. The original release follows for replay.
+
 **Yes, in this retrospective exercise.** Across 1,132 cases with fewer than five local examples, borrowing from peers reduced mean squared probability error from 0.229 to 0.180. At a fixed allocation budget the central model covered 137 recorded drops, versus 117.15 using local history alone. Adding a conflict flag to that central model moved 87 units of coverage and reached 11 fewer recorded drops.
 
 [Underlying country panel](warnings.md#can-prior-conflict-predict-lost-production) · [Estimator and LP](pooled_reserve.py) · [Full results](pooled_reserve.json) · [Tests](test_pooled_reserve.py)

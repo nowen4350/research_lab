@@ -1,0 +1,389 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:cargo-landing",
+      "title": "Four distinct indexed rows and two accounts of the December 2026 direct bulk shipment",
+      "status": "observed",
+      "test": "Reconcile independent originals, gross and net weights, brands, route, date and eventual buyer."
+    },
+    {
+      "id": "assumption:cargo-match",
+      "title": "Brand aliases identify the corresponding producers and corporate links survive to the cargo date",
+      "status": "scenario",
+      "test": "Verify entity IDs and certificates of origin, changes of ownership and who directed the sale."
+    },
+    {
+      "id": "evidence:cargo-brother",
+      "title": "Chengtun documents 45 percent and explicit control at Brother plus an acting-in-concert disclosure for HK Kelixin",
+      "status": "observed",
+      "test": "Verify votes separately by legal entity and date. Reconcile first-half inventories, production and shipments."
+    },
+    {
+      "id": "claim:cargo-brands",
+      "title": "The control screen adds 6,895 gross tonnes on this arrival over a direct majority test",
+      "status": "conditional",
+      "test": "Lose one name at a time, confirm four separate bills, recheck actual production and compare among other cargos."
+    },
+    {
+      "id": "claim:cargo-sale",
+      "title": "Gécamines reports an independent purchase right at a CMOC majority venture and DFC reports shipping began",
+      "status": "observed",
+      "test": "Check contracts, actual deliveries and resale. Do not assign the separate landing to this arrangement."
+    },
+    {
+      "id": "assumption:cargo-bridge",
+      "title": "Retain ownership through 2025, group exact exporter names and count the consortium together",
+      "status": "scenario",
+      "test": "Distinguish effective and direct ownership, minority rights, consortium coordination and competing customers. Revisit Kaipeng."
+    },
+    {
+      "id": "claim:cargo-screen",
+      "title": "A selected exporter set crosses half of DRC exports under a disputed Kaipeng classification",
+      "status": "exploratory",
+      "test": "Audit all firms and registry matches. Remove Brother or the consortium and check smaller names independently."
+    },
+    {
+      "id": "evidence:cargo-trade",
+      "title": "UN annual import reports and the estimated export mirror are asymmetric for cathodes",
+      "status": "observed",
+      "test": "Check revisions, missing partners, estimated weights and comparable codes. Replace the November residual with a record where available."
+    },
+    {
+      "id": "assumption:cargo-interval",
+      "title": "Fungible cathodes, carry without loss and free reassignment within a declared exporter pool",
+      "status": "scenario",
+      "test": "Test measured lags and grades, opening stocks, title and competing sales. Exclude double use of the same firm."
+    },
+    {
+      "id": "model:cargo-calendar",
+      "title": "Each possible attribution must respect all cumulative export ceilings",
+      "status": "scenario",
+      "test": "Enumerate all integer assignments on small schedules and vary entry month and transit time."
+    },
+    {
+      "id": "claim:cargo-gap",
+      "title": "The Glencore pair alone cannot match 2025 US receipts by August from current exports",
+      "status": "conditional",
+      "test": "Replace aggregate deliveries with bills and independent export declarations. Check all lags and a continuous 18-month ledger."
+    },
+    {
+      "id": "claim:cargo-range",
+      "title": "Adding Metalkol permits every allocation to the two CMOC ventures under zero lag and free reassignment",
+      "status": "conditional",
+      "test": "Check membership, opening balances and date constraints, then demand an explicit assignment or cut at the claimed endpoint."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/material-pressure/cargo.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cargo-brands"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-actually-arrived",
+      "reason": "Keep evidence for this comparison separate from those for the other links."
+    },
+    {
+      "source": "research/material-pressure/cargo.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cargo-sale"
+      ],
+      "locator": "research/material-pressure/cargo.md#a-purchase-right-changes-the-game",
+      "reason": "Keep evidence for this comparison separate from those for the other links."
+    },
+    {
+      "source": "research/material-pressure/cargo.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cargo-screen"
+      ],
+      "locator": "research/material-pressure/cargo.md#how-far-can-the-company-graph-reach",
+      "reason": "Keep evidence for this comparison separate from those for the other links."
+    },
+    {
+      "source": "research/material-pressure/cargo.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cargo-gap",
+        "claim:cargo-range"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-can-be-proved-about-us-exposure",
+      "reason": "Keep evidence for this comparison separate from those for the other links."
+    },
+    {
+      "source": "research/material-pressure/cargo.md",
+      "relation": "context",
+      "targets": [
+        "research/material-pressure/cargo-evidence.json",
+        "research/material-pressure/copper.md",
+        "claim:copper-survey"
+      ],
+      "locator": "research/material-pressure/cargo.md#why-annual-balances-miss-a-binding-month",
+      "reason": "The broader USGS import concept is a cross-check."
+    },
+    {
+      "source": "evidence:cargo-landing",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/cargo-evidence.json#/documents/arrival.html",
+        "research/material-pressure/cargo-evidence.json#/documents/sema.html",
+        "research/material-pressure/cargo-evidence.json#/documents/arrival-records.csv",
+        "research/material-pressure/cargo-evidence.json#/documents/manifest.html",
+        "research/material-pressure/cargo.py",
+        "field:research/material-pressure/cargo.json#/inputs/arrival/bills",
+        "field:research/material-pressure/cargo.json#/inputs/arrival/bundles"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-actually-arrived",
+      "reason": "Match distinct indexed bills by date, HS, material origin, shipment weight and brand. Retain the source limitations."
+    },
+    {
+      "source": "evidence:cargo-brother",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/cargo-evidence.json#/documents/mid-stock.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/sept.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/k2024.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/official-h1.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/country.pdf",
+        "field:research/material-pressure/cargo.json#/bms_export_minus_production_kg"
+      ],
+      "locator": "research/material-pressure/cargo.md#why-the-extra-link-is-defensible",
+      "reason": "Use the direct control disclosure. The holding company votes and commodity partners have different roles."
+    },
+    {
+      "source": "claim:cargo-brands",
+      "relation": "uses",
+      "targets": [
+        "evidence:cargo-landing",
+        "evidence:cargo-brother",
+        "research/material-pressure/cargo.py",
+        "research/material-pressure/cargo.json",
+        "research/material-pressure/test_cargo.py",
+        "proofs/CheckPressure.lean",
+        "field:research/material-pressure/cargo.json#/arrival_screen_kg/subsidiaries_majority",
+        "field:research/material-pressure/cargo.json#/arrival_screen_kg/subsidiaries_reported_control"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-actually-arrived",
+      "reason": "Count gross weight once in each screen and check the parent-name sensitivity."
+    },
+    {
+      "source": "claim:cargo-brands",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cargo-match"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-actually-arrived",
+      "reason": "Company names can identify different entities."
+    },
+    {
+      "source": "claim:cargo-brands",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Cargo.controls"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-actually-arrived",
+      "reason": "Check the measured sensitivity without turning a percentage into a right to withhold."
+    },
+    {
+      "source": "claim:cargo-sale",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/cargo-evidence.json#/documents/contract.html",
+        "research/material-pressure/cargo-evidence.json#/documents/mines.html",
+        "research/material-pressure/cargo-evidence.json#/documents/country.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/dfc.html",
+        "research/material-pressure/cargo.py",
+        "field:research/material-pressure/cargo.json#/rights/purchase_2026_kg/2"
+      ],
+      "locator": "research/material-pressure/cargo.md#a-purchase-right-changes-the-game",
+      "reason": "A resale right can differ from who operates the mine."
+    },
+    {
+      "source": "claim:cargo-screen",
+      "relation": "uses",
+      "targets": [
+        "evidence:cargo-brother",
+        "research/material-pressure/cargo-evidence.json#/documents/annual-screen.csv",
+        "research/material-pressure/cargo-evidence.json#/documents/firm-exports.csv",
+        "research/material-pressure/cargo-evidence.json#/documents/scm-excerpt.txt",
+        "research/material-pressure/cargo-evidence.json#/documents/country.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/zijin.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/eitir.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/official-h1.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/mines.html",
+        "research/material-pressure/cargo-evidence.json#/documents/yite.html",
+        "research/material-pressure/cargo-evidence.json#/documents/gl-produce.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/orion.html",
+        "research/material-pressure/cargo.py",
+        "research/material-pressure/test_cargo.py",
+        "research/material-pressure/cargo.json",
+        "field:research/material-pressure/cargo.json#/inputs/export/national",
+        "field:research/material-pressure/cargo.json#/inputs/export/tagged",
+        "field:research/material-pressure/cargo.json#/inputs/export/kaipeng",
+        "proofs/CheckPressure.lean"
+      ],
+      "locator": "research/material-pressure/cargo.md#how-far-can-the-company-graph-reach",
+      "reason": "Check every exporter above the chosen threshold. Two smaller entities link this screen to the cargo. Keep the loose country label separate."
+    },
+    {
+      "source": "claim:cargo-screen",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cargo-bridge"
+      ],
+      "locator": "research/material-pressure/cargo.md#how-far-can-the-company-graph-reach",
+      "reason": "A gross association is only as good as date-specific identity and control."
+    },
+    {
+      "source": "claim:cargo-screen",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Cargo.controls"
+      ],
+      "locator": "research/material-pressure/cargo.md#how-far-can-the-company-graph-reach",
+      "reason": "Compare the two different changes to the screen with the published total."
+    },
+    {
+      "source": "evidence:cargo-trade",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/cargo-evidence.json#/documents/us25.json",
+        "research/material-pressure/cargo-evidence.json#/documents/cn25dr.json",
+        "research/material-pressure/cargo-evidence.json#/documents/dr-world.json",
+        "research/material-pressure/cargo-evidence.json#/documents/quantity.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/asymmetry.pdf",
+        "research/material-pressure/cargo.py",
+        "field:research/material-pressure/cargo.json#/inputs/trade/us",
+        "field:research/material-pressure/cargo.json#/mirror_difference_kg",
+        "research/material-pressure/cargo-evidence.json#/documents/c202501.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202502.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202503.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202504.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202505.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202506.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202507.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202508.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202509.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202510.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202511.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202512.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202601.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202602.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202603.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202604.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202605.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202606.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202607.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202608.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202609.json",
+        "research/material-pressure/cargo-evidence.json#/documents/c202610.json"
+      ],
+      "locator": "research/material-pressure/cargo.md#why-annual-balances-miss-a-binding-month",
+      "reason": "Compare annual reports, flag an estimated mirror, then match the monthly series with an exact annual residual."
+    },
+    {
+      "source": "model:cargo-calendar",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/cargo.py",
+        "research/material-pressure/test_cargo.py"
+      ],
+      "locator": "research/material-pressure/cargo.md#why-annual-balances-miss-a-binding-month",
+      "reason": "Generated integer schedules check both the minimum and all feasible quantities when one side is unrestricted."
+    },
+    {
+      "source": "claim:cargo-gap",
+      "relation": "uses",
+      "targets": [
+        "evidence:cargo-trade",
+        "model:cargo-calendar",
+        "research/material-pressure/cargo-evidence.json#/documents/firm-exports.csv",
+        "research/material-pressure/cargo-evidence.json#/documents/official-h1.pdf",
+        "research/material-pressure/cargo-evidence.json#/documents/gl-produce.pdf",
+        "research/material-pressure/cargo.json",
+        "proofs/CheckPressure.lean",
+        "field:research/material-pressure/cargo.json#/certificates/reserve/0",
+        "field:research/material-pressure/cargo.json#/certificates/next/0"
+      ],
+      "locator": "research/material-pressure/cargo.md#why-annual-balances-miss-a-binding-month",
+      "reason": "Use exports rather than production and check consistency across annual cutoffs."
+    },
+    {
+      "source": "claim:cargo-gap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cargo-interval"
+      ],
+      "locator": "research/material-pressure/cargo.md#why-annual-balances-miss-a-binding-month",
+      "reason": "The cut applies only within this opportunity set."
+    },
+    {
+      "source": "claim:cargo-gap",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Attribution.necessary",
+        "lean:Studies.Cargo.cumulative",
+        "lean:Studies.Cargo.timing"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-can-be-proved-about-us-exposure",
+      "reason": "Any assignment respects cumulative feasibility. The arithmetic changes at calendar resets."
+    },
+    {
+      "source": "claim:cargo-range",
+      "relation": "uses",
+      "targets": [
+        "claim:cargo-gap",
+        "research/material-pressure/cargo-evidence.json#/documents/metalkol.csv",
+        "research/material-pressure/cargo-evidence.json#/documents/mines.html",
+        "research/material-pressure/cargo-evidence.json#/documents/country.pdf",
+        "field:research/material-pressure/cargo.json#/certificates/cmoc/11",
+        "field:research/material-pressure/cargo.json#/certificates/trio/11"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-can-be-proved-about-us-exposure",
+      "reason": "Compare a two-group attribution before and after adding a third operation to the other pool."
+    },
+    {
+      "source": "claim:cargo-range",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cargo-interval"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-can-be-proved-about-us-exposure",
+      "reason": "At zero lag, export permissions and material equivalence are binding assumptions."
+    },
+    {
+      "source": "claim:cargo-range",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Attribution.attainable",
+        "lean:ResearchLab.Attribution.unidentified",
+        "lean:Studies.Cargo.gap",
+        "lean:Studies.Cargo.open_range"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-can-be-proved-about-us-exposure",
+      "reason": "A constructive allocation proves all intermediate integer quantities possible under the two scenarios."
+    },
+    {
+      "source": "q:capacity.resources",
+      "relation": "context",
+      "targets": [
+        "claim:cargo-range",
+        "claim:cargo-sale",
+        "claim:cargo-screen",
+        "claim:cargo-brands"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-can-be-proved-about-us-exposure",
+      "reason": "Observe title and binding commitments before attributing control or conflict leverage."
+    },
+    {
+      "source": "claim:cargo-range",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Cargo.comparison"
+      ],
+      "locator": "research/material-pressure/cargo.md#what-can-be-proved-about-us-exposure",
+      "reason": "Read the numerical rows for the claims in this paper."
+    }
+  ]
+}

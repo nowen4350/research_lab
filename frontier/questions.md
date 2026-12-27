@@ -753,7 +753,7 @@ Find a dated purchase floor and a comparable unprotected line. Record the commis
 
 A lagged indicator helped predict whether all recorded identities stay the same. The production result was much weaker and reversed in fuels.
 
-Choose a national civilian service with independent delivery records. Preserve previous vintages of the conflict data. Record territory changes, reporting gaps and prior declines.
+The corrected mine result remains weak and changes sign in fuels. Choose an independent civilian service, then compare identity turnover with prior disruptions across both time and held-out countries. [Continue here](../research/material-pressure/correction.md)
 
 **Test**  Compare predictions with and without turnover, within a common risk set. Hold out later years and entire countries. Cluster by country and require a gain over two historical baselines before using the signal.
 
@@ -825,7 +825,7 @@ Define an observable milestone, such as a public comparative report answering a 
 
 Resource exposure alone cannot distinguish demand shocks from existing instability.
 
-Build lagged regional material balances under low and high compute demand. Include recycling, substitution and reporting coverage.
+Fixed copper pressure loses on four held-out regions. Use measured incremental AI orders, dated supplier rights and substitution to build the two demand paths. Label threats and concessions independently of fighting. [Continue here](../research/material-pressure/risk.md)
 
 **Test**  Freeze time and region holdouts. Compare calibration and log loss against prior conflict, governance and prices. Run placebo leads and report missingness.
 

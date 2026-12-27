@@ -1,0 +1,687 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "limits": [
+    "CTCPM 2025 Table 4, printed p.9. Eight rows transcribed to firm-exports.csv from the public PDF in the web reader after the direct archive host failed. Blank TFM January retained. Annual and monthly lines reconciled separately.",
+    "arrival-records.csv is an analyst transcription of four Dec 9 rows from publicly indexed ImportGenius result snippets for the named shipper. Direct access returned HTTP 567. Date, units, names and country strings normalized. No bill images or net-weight observations. Both CSV digests pin the transcriptions only.",
+    "No deduplication across sources by quantity alone. HS 740311 both directions through October 2026 where indicated. UN export-side estimated weights and missing partners kept separate.",
+    "Chinese and French passages checked against source text. English paraphrases by the authors. Company names on commodities are candidate matches, without a registry identifier.",
+    "Annual screen retains 59 firm lines from CTCPM, PDF p.11. One extra monthly series (Metalkol) in the same table. SCM alias from indexed corporate statute section 2.1, excerpt only, direct archive DNS failure. The table text concatenates a second January figure with the Zhan Fei row. No assignment to TFM in the monthly lower supply case."
+  ],
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "search": "lab-papers search --scope abstract --limit LIMIT QUERY, both collections, all years, newest first. Record counts include results beyond the returned window.",
+    "columns": [
+      "query",
+      "limit",
+      "pubmed",
+      "arxiv"
+    ],
+    "results": [
+      [
+        "\"copper\" \"Congo\" \"exports\" \"China\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"copper\" \"ownership\" \"Democratic Republic of the Congo\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"Democratic Republic of Congo\" \"copper\" \"United States\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"CMOC\" \"copper\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"Kamoa\" \"copper\" \"US\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"copper\" \"Chinese\" \"DRC\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"copper\" \"US\" \"Zambia\" \"ownership\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"copper\" \"ownership\" \"Chilean\" \"China\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"copper\" \"trade diversion\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"COMMUS\" \"Congo\" copper",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"Sicomines\" \"SCM\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"Kaipeng\" \"Congo\"",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"Deziwa\" \"China\" copper",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"Metalkol\" \"Congo\" copper",
+        8,
+        0,
+        0
+      ]
+    ],
+    "local_examples": []
+  },
+  "documents": {
+    "mines.html": {
+      "url": "https://en.cmoc.com/html/Business/Congo-Cu-Co//",
+      "sha256": "4d4925a739eb76e8d4764d4726021f689432a71da9a5be1f5f6feb59218cf665",
+      "bytes": 27969,
+      "format": "html",
+      "checks": [
+        {
+          "text": "80% stake in the tfm"
+        },
+        {
+          "text": "71.25% stake in the kfm"
+        }
+      ]
+    },
+    "contract.html": {
+      "url": "https://gecamines.cd/gecamines-trading-formalise-sa-premiere-operation-de-100-000-tonnes-de-cuivre-a-destination-des-usa/",
+      "sha256": "a0318b8b4660c165fca7bb5e7199ba3d54103c805626455015b763f9df07a4cb",
+      "bytes": 348969,
+      "format": "html",
+      "checks": [
+        {
+          "text": "le 12 janvier 2026"
+        },
+        {
+          "text": "droit d’achat sur 100 000 tonnes de la production 2026 de tenke fungurume"
+        },
+        {
+          "text": "20% de la production de tfm"
+        },
+        {
+          "text": "destiné au marché américain"
+        },
+        {
+          "text": "mercuria"
+        }
+      ]
+    },
+    "country.pdf": {
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-congo-kinshasa.pdf",
+      "sha256": "85186ff21b14e9c3ab3240c233879e72f4b8153f5b92d8d36aaea0012989f5f5",
+      "bytes": 543452,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 4,
+          "text": "cmoc group ltd. of china held the majority ownership stake"
+        },
+        {
+          "page": 5,
+          "text": "erg also operated the metalkol"
+        },
+        {
+          "page": 16,
+          "text": "sicomines chinese consortium, 68%"
+        },
+        {
+          "page": 16,
+          "text": "société minière de deziwa (somidez) co., ltd. [china nonferrous metal mining (group) corp., ltd., 51%"
+        },
+        {
+          "page": 16,
+          "text": "mutanda mining sarl (mumi) [glencore plc, 95%"
+        },
+        {
+          "page": 16,
+          "text": "la compagnie minière de musonoie global sas [zijin mining (group) co. ltd. (zgc), 67%"
+        },
+        {
+          "page": 17,
+          "text": "shenzhen yite holdings group co. ltd., na%"
+        },
+        {
+          "page": 17,
+          "text": "kalongwe mining [nzuri copper ltd., 85%"
+        }
+      ]
+    },
+    "dfc.html": {
+      "url": "https://www.dfc.gov/media/press-releases/dfc-highlights-landmark-critical-minerals-investments-strengthen-us-national",
+      "sha256": "ea06104751a51f80330565c660bc65097e8e66babc772cd924f8eea07d126c7e",
+      "bytes": 41845,
+      "format": "html",
+      "checks": [
+        {
+          "text": "sold and started shipping approximately 100,000 tons"
+        },
+        {
+          "text": "committed to the united states"
+        }
+      ]
+    },
+    "orion.html": {
+      "url": "https://www.glencore.com/media-and-insights/news/proposed-acquisition-by-us-backed-orion-critical-mineral-consortium-of-a-strategic-stake-in-glencores-drc-assets",
+      "sha256": "c4d94659adf6a30ae45375d6a58a7d6fb34ba294ebfa80a5000b9720c3a24b69",
+      "bytes": 98961,
+      "format": "html",
+      "checks": [
+        {
+          "text": "non-binding memorandum of understanding"
+        },
+        {
+          "text": "potential acquisition"
+        }
+      ]
+    },
+    "gl-produce.pdf": {
+      "url": "https://www.glencore.com/.rest/api/v1/documents/static/a8114247-02e8-4bd8-bc04-81f411ba631c/GLEN_2025-FY-Production-Report.pdf",
+      "sha256": "cfbf6781c6af411fc0e706aa832fc48b920ee669860ed206e0cca2b7b95a7f16",
+      "bytes": 824424,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 4,
+          "text": "african copper (kcc, mutanda) copper metal kt 247.8"
+        },
+        {
+          "page": 10,
+          "text": "70.8 188.7 190.6"
+        },
+        {
+          "page": 10,
+          "text": "mutanda copper metal kt"
+        },
+        {
+          "page": 10,
+          "text": "23.1 59.1 33.9"
+        }
+      ]
+    },
+    "arrival.html": {
+      "url": "https://www.dfc.gov/media/press-releases/dfc-welcomes-us-first-bulk-vessel-delivery-copper-cathode-transported-lobito",
+      "sha256": "2aff80ad46548c445288b61a19e7e8f944e3334a3be8e6aa8b4b02998ef1fd4d",
+      "bytes": 42679,
+      "format": "html",
+      "checks": [
+        {
+          "text": "December 17, 2026"
+        },
+        {
+          "text": "first direct bulk vessel shipment of copper"
+        },
+        {
+          "text": "$553 million loan facility"
+        },
+        {
+          "text": "new orleans on december 9"
+        },
+        {
+          "text": "12,000 metric tons"
+        },
+        {
+          "text": "the majority of the shipment is expected to go to american manufacturers"
+        }
+      ]
+    },
+    "manifest.html": {
+      "url": "https://www.importinfo.com/trafigura-asia-trading-pte-ltd",
+      "sha256": "2dd8746fc32a2704915908b97f8f216cc07dc09eed47ea338a339e51bb7ee588",
+      "bytes": 60374,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2025-09-08 new orleans"
+        },
+        {
+          "text": "bahamas lobito 104 pkg 201,044 k"
+        },
+        {
+          "text": "copper cathodes"
+        }
+      ]
+    },
+    "sema.html": {
+      "url": "https://www.semafor.com/article/12/20/2026/chinese-miner-supplies-first-lobito-copper-shipload-to-us",
+      "sha256": "4f7eadec0a3e6c44541945e8b3d9ff0cbb019c11e12eaf2887f867c77a032831",
+      "bytes": 132319,
+      "format": "html",
+      "checks": [
+        {
+          "text": "12,143 tonnes of copper cathodes"
+        },
+        {
+          "text": "documents reviewed by semafor"
+        },
+        {
+          "text": "including brother mining and kalongwe mining"
+        }
+      ]
+    },
+    "mid-stock.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446751.PDF",
+      "sha256": "4c02c1893f38adb923391c81bd453ea8e282233085db7098617c72113db2308b",
+      "bytes": 1193451,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 5,
+          "text": "刚果资源、ccr 指 chengtuncongoressourcessarl"
+        },
+        {
+          "page": 5,
+          "text": "兄弟矿业、bms 指 brothermining sasu"
+        },
+        {
+          "page": 5,
+          "text": "kmsa 指 kalongweminingsa"
+        },
+        {
+          "page": 11,
+          "text": "bms 项目采购铜钴原矿通过电解工艺冶炼加工成阴极铜"
+        },
+        {
+          "page": 12,
+          "text": "铜产量达13.22 万金属吨"
+        },
+        {
+          "page": 12,
+          "text": "(bms)实现铜产量7.44 万金属吨"
+        },
+        {
+          "page": 40,
+          "text": "公司控股子公司 bms"
+        },
+        {
+          "page": 150,
+          "text": "刚果盛屯资源有限责任公司 刚果(金) 200 万美元 刚果(金) 铜钴冶炼 100"
+        },
+        {
+          "page": 151,
+          "text": "兄弟矿业有限公司 刚果(金) 100 万美元 刚果(金) 矿业 45 购买"
+        },
+        {
+          "page": 151,
+          "text": "kalongwemining sa 刚果(金) 20 万美元 刚果(金) 矿业 95 购买"
+        },
+        {
+          "page": 157,
+          "text": "本集团拥有香港科立鑫45%的表决权,本集团的一致行动人拥有15%的表决权,本集团对香港科立鑫拥有控制权"
+        }
+      ]
+    },
+    "k2024.pdf": {
+      "url": "https://www.600711.com/uploads/20240430/600711_%E7%9B%9B%E5%B1%AF%E7%9F%BF%E4%B8%9A_2024_04_23_%E7%9B%9B%E5%B1%AF%E7%9F%BF%E4%B8%9A_%E7%9B%9B%E5%B1%AF%E7%9F%BF%E4%B8%9A%E9%9B%86%E5%9B%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%85%B3%E4%BA%8E2024%E5%B9%B4%E4%B8%BA%E5%AD%90%E5%85%AC%E5%8F%B8%E6%8F%90%E4%BE%9B%E6%8B%85%E4%BF%9D%E9%A2%9D%E5%BA%A6%E7%9A%84%E5%85%AC%E5%91%8A_6630b34c02088.pdf",
+      "sha256": "7cb2f8c997cf8485b8d1a014921ecc974b8ab2294c894234f40c8cc321b0c497",
+      "bytes": 395769,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 20,
+          "text": "兄弟矿业"
+        },
+        {
+          "page": 20,
+          "text": "股权结构:盛屯矿业集团股份有限公司间接持股 45%"
+        }
+      ]
+    },
+    "sept.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-09-19/1225571277.PDF",
+      "sha256": "acba967658b7d689acaea12733a41a66ee74a7cc0af04a004e6213c999a9d35e",
+      "bytes": 145841,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "调剂 5亿元至控股子公司brother mining sasu"
+        },
+        {
+          "page": 5,
+          "text": "刚 果兄弟矿业有限公司) 7 5 12"
+        }
+      ]
+    },
+    "official-h1.pdf": {
+      "url": "https://ressourcesminieres.cd/bm-rdc/public/ressources/statistiques-minieres-provisoires-et-partielles-1er-semestre-2026-JUfVleYz/fichiers/1280/telecharger",
+      "sha256": "cd085be6388a5c017a598e63c73a01a50eefdceeb6018f695338d6f1908ee8a2",
+      "bytes": 9633976,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 4,
+          "text": "provisoires et partielles 1er semestre 2026"
+        },
+        {
+          "page": 15,
+          "text": "bms 14 706,34 15 008,56"
+        },
+        {
+          "page": 15,
+          "text": "8 232,94 74 872,68"
+        },
+        {
+          "page": 25,
+          "text": "brother mining sasu cath. cu 12371,6"
+        },
+        {
+          "page": 25,
+          "text": "58 681,5 99,98%"
+        },
+        {
+          "page": 34,
+          "text": "brother mining sasu hong kong kelixin metal materials co. limited"
+        },
+        {
+          "page": 34,
+          "text": "74 875,04 chine"
+        },
+        {
+          "page": 34,
+          "text": "32 392,04 chine"
+        },
+        {
+          "page": 36,
+          "text": "kalongwe mining s.a hongkong xu chen limited"
+        },
+        {
+          "page": 36,
+          "text": "26 274,27 chine"
+        },
+        {
+          "page": 15,
+          "text": "kcc 22 025,65 15 892,99"
+        },
+        {
+          "page": 15,
+          "text": "16 405,40 104 423,81"
+        },
+        {
+          "page": 15,
+          "text": "mumi 6 433,97 9 485,97"
+        },
+        {
+          "page": 15,
+          "text": "4 977,13 36 208,48"
+        },
+        {
+          "page": 25,
+          "text": "commus sas (compagnie miniere de musonoie global)"
+        }
+      ]
+    },
+    "quantity.pdf": {
+      "url": "https://comtradeapi.un.org/files/v1/app/wiki/MethodologyGuideforComtradePlus.pdf",
+      "sha256": "db2fd2e588f47311577bb3466e107873052464b99f1cbbdddc2c8c36015b8d71",
+      "bytes": 388894,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 10,
+          "text": "an estimation flag"
+        },
+        {
+          "page": 13,
+          "text": "estimation of quantity and net weight is the last resort"
+        }
+      ]
+    },
+    "asymmetry.pdf": {
+      "url": "https://comtradeapi.un.org/files/v1/app/wiki/Guidelines_on_Analyzing_and_Reducing_Bilateral_Asymmetry-23_Apr_2019.pdf",
+      "sha256": "622df2f3cc78e96efa83459568caba0145dd111a5a796702a1162282e032c0b4",
+      "bytes": 947033,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 2,
+          "text": "in the case of imports, the country of origin should be recorded"
+        },
+        {
+          "page": 2,
+          "text": "country of last known destination should be recorded"
+        }
+      ]
+    },
+    "yite.html": {
+      "url": "https://en.yiteholdings.com/KaiPeng.html",
+      "sha256": "7f23ce7d3166a5544d675570feb89deb3f307a550afed40711bde4eed871f123",
+      "bytes": 185706,
+      "format": "html",
+      "checks": [
+        {
+          "text": "KaiPeng Mining(KPM)"
+        },
+        {
+          "text": "Shenzhen Yite"
+        }
+      ]
+    },
+    "zijin.pdf": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700802.pdf",
+      "sha256": "ed4ff5ef424f4145404090abc004bbf927b5843b97d13dcedddb0efb2367c9e5",
+      "bytes": 9519795,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 79,
+          "text": "la compagnie minière de musonoie global sas kolwezi copper (cobalt) mine 67%"
+        },
+        {
+          "page": 291,
+          "text": "(“commus”), an overseas subsidiary of the group"
+        }
+      ]
+    },
+    "eitir.pdf": {
+      "url": "https://api.eiti.org/sites/default/files/EITI_Lobito%20Corridor%20Report%202026%20FR%20WEB.pdf",
+      "sha256": "c4f4118a69ec22cbbe631955c0e6955f8da5f011dc7b1b76ed6282535afeca3f",
+      "bytes": 9507009,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 44,
+          "text": "de china railway (sicomines), de zijin mining"
+        },
+        {
+          "page": 96,
+          "text": "china railway/ powerchina (68 %), gécamines (32 %) chine"
+        },
+        {
+          "page": 96,
+          "text": "kaipeng mining (propriété chinoise) chine"
+        },
+        {
+          "page": 96,
+          "text": "zijin mining (72 %)"
+        }
+      ]
+    },
+    "firm-exports.csv": {
+      "url": "https://ctcpm.cd/fr/wp-content/uploads/simple-file-list/statistiques/STATISTIQUES-MINIERES-EXERCISE-2025.pdf",
+      "sha256": "a1d7fa0e512ccfe7b914cb27ca716ba689e7ef56c394b53fc3a4894798a2f178",
+      "format": "csv"
+    },
+    "arrival-records.csv": {
+      "url": "https://www.importgenius.cn/importers/trafigura-maritime-logistics-pte-lt",
+      "sha256": "3c2aae091fbb3f2b0d0fa9b552485c0adc613b4542f320913b448b78d712f7e1",
+      "format": "csv"
+    },
+    "us25.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "b36c3c2f8225285a94cfe7f66a77c543e1157ab5ff55a32e0ffa16662cc9b207",
+      "format": "json"
+    },
+    "dr-world.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=180&cmdCode=740311&flowCode=X&includeDesc=true",
+      "sha256": "361c24e9667f91fbe1b7eb6e5f0e0446f858fd2414a9d6e14be9e40316fa3095",
+      "format": "json"
+    },
+    "cn25dr.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=156&cmdCode=740311&flowCode=M&partnerCode=180,0&includeDesc=true",
+      "sha256": "2500210a9e92b1cddb752effad8a544ab4bab63b9e985d79b6baf0dafaf05fc5",
+      "format": "json"
+    },
+    "c202501.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202501&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "e9a1ba880d6f1f8a393530307da9d995a8130177c98ca6630529c9902a87235b",
+      "format": "json"
+    },
+    "c202502.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202502&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "3cb21147c42989e177463e4fec4cea64a570902a7c26847eaefe800c3d0a0858",
+      "format": "json"
+    },
+    "c202503.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202503&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "3e809972bfa2b0bfa392859e9b955ae6b60d3c6da8352fb238ada84a3c3617ce",
+      "format": "json"
+    },
+    "c202504.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202504&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "6d6cb1630acae2678385d79bad87abd6d056f7050205d74c86e35d6bbf7bc306",
+      "format": "json"
+    },
+    "c202505.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202505&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "8ba5ba17ddf4b738205dd54d9885f92cba9e62172f7f5a191529b390a29db8ca",
+      "format": "json"
+    },
+    "c202506.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202506&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "13acbd9d09b3216669610cac97aae3878cb271698c6d296c473645f57cb4aaa8",
+      "format": "json"
+    },
+    "c202507.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202507&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "526d08a992f3bd61417e7b1f49bdce57ab8fe0b5048d96091a158267d4a4b3a5",
+      "format": "json"
+    },
+    "c202508.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202508&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "7491b2051b59aff5fdf22ffe3c3f3e5e3b4c4cab8a4190014fcb270f01fae74b",
+      "format": "json"
+    },
+    "c202509.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202509&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "13f34262d317e3f4d4cae856f16fb840ec00c64eed465eb93c022f7eb2d6e7d0",
+      "format": "json"
+    },
+    "c202510.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202510&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "99116fcc3671751bd6f2ca39a2a8b0eb20981409d0601ab15302d4e60f04cf09",
+      "format": "json"
+    },
+    "c202511.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202511&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "24ef05e2b7396396fc1eab259190a7331fcb9ef8c935e98cc06167c3abf14dcf",
+      "format": "json"
+    },
+    "c202512.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202512&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "4d751b01fe49e4e36fb7be734749e4f5168d9b588a64adb9cc3c02a19816d28e",
+      "format": "json"
+    },
+    "c202601.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202601&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "5a08266e531000cc05d0183705f386c4e799148d6a617c18443db6135c2db4f9",
+      "format": "json"
+    },
+    "c202602.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202602&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "aace66ed0663f8c64bb9956a996a45af42c54ddd0233fee80cebe60bc5dc9801",
+      "format": "json"
+    },
+    "c202603.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202603&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "700ebac509f41f664383288a9a475a402e875d20ce9ce173d9a737204e1804ce",
+      "format": "json"
+    },
+    "c202604.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202604&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "833a5b9dda47861a3e3f17a7593c893ae71d9aeee58f5b7b7f0683371b80fa35",
+      "format": "json"
+    },
+    "c202605.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202605&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "060f4f22acf3b5bda6f9abccfba106d92ed527a9305363f90a758a6996264c5d",
+      "format": "json"
+    },
+    "c202606.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202606&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "dbe1867e461e9d62cbfd55d6e627c1eb6a25c1b7be352ecefcc283f24105b3c3",
+      "format": "json"
+    },
+    "c202607.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202607&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "f12ac4b831ff7fad2372db04bcc918d8f2fe925ec57a6f780b22805ff0249597",
+      "format": "json"
+    },
+    "c202608.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202608&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "2bb0250cf74da93b4c95441b459cece7b364a9466946e6c23c4962b006cb9c33",
+      "format": "json"
+    },
+    "c202609.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202609&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "8630f9a3a96a250b8b8efd50df8efd8113985ef7612bc983fb06b364cc736e19",
+      "format": "json"
+    },
+    "c202610.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?period=202610&reporterCode=842&cmdCode=740311&flowCode=M&partnerCode=180,156,0&includeDesc=true",
+      "sha256": "2ba4e916833bd63e06ff454bf552a1b3f9245c609b858eb50800a02817efee6c",
+      "format": "json"
+    },
+    "scm-excerpt.txt": {
+      "url": "https://www.datawarehouse.ctcpm.cd/public/cadre/juridique/contrat/relatif/21/tc",
+      "sha256": "c8e2565f9c6b9f87684c4799b3732995751fd729085d1b981f8c586bf271a7d3",
+      "format": "txt"
+    },
+    "annual-screen.csv": {
+      "url": "https://ctcpm.cd/fr/wp-content/uploads/simple-file-list/statistiques/STATISTIQUES-MINIERES-EXERCISE-2025.pdf",
+      "sha256": "461371be894ebee8be7ea1d3449badd43c06c8da52ef85bf4bb39b0ad0c521ec",
+      "format": "csv"
+    },
+    "metalkol.csv": {
+      "url": "https://ctcpm.cd/fr/wp-content/uploads/simple-file-list/statistiques/STATISTIQUES-MINIERES-EXERCISE-2025.pdf",
+      "sha256": "eba66cc0d29d610c185f7603fed160b4018267ee38d080f0fc1b4cee537c33ac",
+      "format": "csv"
+    }
+  }
+}

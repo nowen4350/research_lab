@@ -1,0 +1,499 @@
+{
+  "china": {
+    "estimates": {
+      "industry": {
+        "refined": 13410000,
+        "mine": 1800000,
+        "only_mine_gap": 11610000,
+        "outside_if_all_secondary_here": 6251000,
+        "outside_if_us_excluded": 6314600,
+        "outside_if_aurubis_maps": 6455275,
+        "elsewhere_needed_for_strict_half": 454001
+      },
+      "usgs": {
+        "refined": 14000000,
+        "mine": 1800000,
+        "only_mine_gap": 12200000,
+        "outside_if_all_secondary_here": 6841000,
+        "outside_if_us_excluded": 6904600,
+        "outside_if_aurubis_maps": 7045275,
+        "elsewhere_needed_for_strict_half": 159001
+      },
+      "national": {
+        "refined": 14720000,
+        "mine": 1800000,
+        "only_mine_gap": 12920000,
+        "outside_if_all_secondary_here": 7561000,
+        "outside_if_us_excluded": 7624600,
+        "outside_if_aurubis_maps": 7765275,
+        "elsewhere_needed_for_strict_half": 0
+      }
+    },
+    "cross_calendar": [
+      1096000,
+      282000,
+      211200,
+      204275
+    ],
+    "ore_and_concentrates_gross": 30365000,
+    "concentrate_import_content": [
+      7500000,
+      7632000
+    ],
+    "estimated_feeds": [
+      9540000,
+      2610000,
+      750000,
+      900000
+    ],
+    "feed_less_industry_output": 390000,
+    "share_of_aurubis_lower_needed_for_usgs_ppm": 778363
+  },
+  "us": {
+    "mine": 1050000,
+    "ore_exports": 365000,
+    "ore_imports": 126,
+    "primary_refined": 826000,
+    "secondary_refined": 63600,
+    "total_refined": 889000,
+    "reported_consumption": 1640000,
+    "refined_imports": 1640000,
+    "refined_exports": 92600,
+    "net_after_reported_stock": 1179400,
+    "apparent_calc": 2157400,
+    "apparent_printed": 2150000,
+    "residual": 428400,
+    "stocks": {
+      "published": [
+        123000,
+        491000
+      ],
+      "plants": [
+        37810,
+        37540
+      ],
+      "comex": [
+        84700,
+        453000
+      ],
+      "lme_us": [
+        525,
+        0
+      ]
+    },
+    "named_refined_imports": {
+      "China": 20,
+      "DRC": 187000,
+      "Chile": 883000,
+      "Canada": 185000
+    },
+    "annual_reported_gap": 751000,
+    "latest_release_day": 18,
+    "access_tonnes_min": 332817,
+    "access_share_ppm": 734694,
+    "post_lag_rate_at_day_18": 2055,
+    "scenario_columns": [
+      "percent_access",
+      "full_days_wait",
+      "tonnes_per_day",
+      "missed_tonnes_times_365",
+      "missed_tonnes"
+    ],
+    "scenarios": [
+      [
+        0,
+        0,
+        0,
+        121477900,
+        332816.16
+      ],
+      [
+        50,
+        0,
+        5000,
+        38805400,
+        106316.16
+      ],
+      [
+        75,
+        0,
+        1800,
+        3217900,
+        8816.16
+      ],
+      [
+        75,
+        0,
+        2500,
+        0,
+        0.0
+      ],
+      [
+        100,
+        18,
+        2100,
+        0,
+        0.0
+      ],
+      [
+        100,
+        19,
+        3000,
+        566900,
+        1553.15
+      ],
+      [
+        100,
+        30,
+        3000,
+        8827900,
+        24186.03
+      ],
+      [
+        100,
+        60,
+        5000,
+        31357900,
+        85912.05
+      ]
+    ]
+  },
+  "world": {
+    "columns": [
+      "mine",
+      "refinery",
+      "use",
+      "refinery_minus_mine",
+      "use_minus_refinery"
+    ],
+    "flow": {
+      "Africa": [
+        4475900,
+        3110900,
+        193400,
+        -1365000,
+        -2917500
+      ],
+      "Americas": [
+        10973800,
+        3652200,
+        2616800,
+        -7321600,
+        -1035400
+      ],
+      "Asia": [
+        4567700,
+        17673500,
+        21461500,
+        13105800,
+        3788000
+      ],
+      "Europe": [
+        2337900,
+        3683300,
+        3878300,
+        1345400,
+        195000
+      ],
+      "Oceania": [
+        834900,
+        455200,
+        null,
+        -379700,
+        null
+      ],
+      "World": [
+        23190300,
+        28575100,
+        28150000,
+        5384800,
+        -425100
+      ]
+    },
+    "world_rounded_kt_columns": [
+      "mine",
+      "mine_capacity",
+      "primary",
+      "secondary",
+      "refined",
+      "refinery_capacity",
+      "use",
+      "balance",
+      "reported_stock_change",
+      "balance_adjusted_china_bonded"
+    ],
+    "world_rounded_kt": [
+      23190,
+      28807,
+      23216,
+      5359,
+      28575,
+      35646,
+      28150,
+      425,
+      413,
+      434
+    ],
+    "january_october": [
+      [
+        19244,
+        23703,
+        23550
+      ],
+      [
+        19156,
+        24031,
+        23773
+      ]
+    ],
+    "october_balance_kt": [
+      419,
+      104,
+      368
+    ]
+  },
+  "robots": {
+    "machines_per_year": 100000000,
+    "illustrative_kg": 8,
+    "tonnes": 800000,
+    "dc_2030_total_use_kt": [
+      250,
+      550
+    ],
+    "annual_machine_counts_matching_dc": [
+      31250000,
+      68750000
+    ],
+    "columns": [
+      "unit_growth_factor",
+      "intensity_factor",
+      "life_periods",
+      "recovered_fraction",
+      "tonnes_outside_own_retirements"
+    ],
+    "paths": [
+      [
+        "1",
+        "1",
+        2,
+        "1",
+        0.0
+      ],
+      [
+        "2",
+        "1",
+        2,
+        "1",
+        600000.0
+      ],
+      [
+        "2",
+        "1",
+        2,
+        "4/5",
+        640000.0
+      ],
+      [
+        "2",
+        "7/10",
+        2,
+        "1",
+        391836.735
+      ],
+      [
+        "2",
+        "1/2",
+        2,
+        "1",
+        0.0
+      ],
+      [
+        "2",
+        "1",
+        5,
+        "1",
+        775000.0
+      ],
+      [
+        "6/5",
+        "1",
+        12,
+        "9/10",
+        719247.209
+      ]
+    ]
+  },
+  "certificates": {
+    "china": [
+      1800000,
+      5359000,
+      13410000,
+      14000000,
+      14720000
+    ],
+    "overlap": [
+      1096000,
+      282000,
+      211200,
+      204275
+    ],
+    "us": [
+      180,
+      1640000,
+      889000,
+      37540,
+      453000,
+      332817,
+      18,
+      2055
+    ],
+    "turnover": [
+      800000,
+      600000,
+      775000
+    ],
+    "stock": [
+      37810,
+      37540,
+      84700,
+      453000,
+      123000,
+      491000
+    ]
+  },
+  "additional_columns": [
+    "headroom",
+    "extra_compute",
+    "uniform_cohort_substitution",
+    "robot_floor",
+    "uncovered_tonnes"
+  ],
+  "additional": [
+    [
+      100000,
+      0,
+      0,
+      600000,
+      500000
+    ],
+    [
+      100000,
+      0,
+      200000,
+      450000,
+      350000
+    ],
+    [
+      100000,
+      150000,
+      0,
+      600000,
+      650000
+    ],
+    [
+      100000,
+      150000,
+      200000,
+      450000,
+      500000
+    ],
+    [
+      100000,
+      300000,
+      0,
+      600000,
+      800000
+    ],
+    [
+      100000,
+      300000,
+      200000,
+      450000,
+      650000
+    ],
+    [
+      400000,
+      0,
+      0,
+      600000,
+      200000
+    ],
+    [
+      400000,
+      0,
+      200000,
+      450000,
+      50000
+    ],
+    [
+      400000,
+      150000,
+      0,
+      600000,
+      350000
+    ],
+    [
+      400000,
+      150000,
+      200000,
+      450000,
+      200000
+    ],
+    [
+      400000,
+      300000,
+      0,
+      600000,
+      500000
+    ],
+    [
+      400000,
+      300000,
+      200000,
+      450000,
+      350000
+    ],
+    [
+      1000000,
+      0,
+      0,
+      600000,
+      0
+    ],
+    [
+      1000000,
+      0,
+      200000,
+      450000,
+      0
+    ],
+    [
+      1000000,
+      150000,
+      0,
+      600000,
+      0
+    ],
+    [
+      1000000,
+      150000,
+      200000,
+      450000,
+      0
+    ],
+    [
+      1000000,
+      300000,
+      0,
+      600000,
+      0
+    ],
+    [
+      1000000,
+      300000,
+      200000,
+      450000,
+      0
+    ]
+  ]
+}

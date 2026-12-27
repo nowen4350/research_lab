@@ -1,0 +1,344 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:copper-cohort",
+      "title": "One retiring cohort per period with immediate grade-compatible recovery and no scrap reserve",
+      "status": "scenario",
+      "test": "Compare realized vintage survival, service and collection calendars. Test better scheduling against more machines."
+    },
+    {
+      "id": "claim:copper-mass",
+      "title": "If embodied mass quadruples in one lifetime, retirements can supply at most a quarter of current need",
+      "status": "conditional",
+      "test": "Measure material per accepted unit, service life, recovery and new orders. Test substitution and other scrap separately."
+    },
+    {
+      "id": "claim:copper-global",
+      "title": "Regional mine, refined and usage flows diverge. Forecast vintages also differ",
+      "status": "observed",
+      "test": "Reconcile ICSG tables, inventory changes and the later revisions at equal definitions."
+    },
+    {
+      "id": "assumption:copper-boundary",
+      "title": "Current mine and secondary flows cap the corresponding inputs at one tonne of copper per tonne",
+      "status": "scenario",
+      "test": "Check process loss, other inputs, time shifts, old inventory and consistent definitions. Do not identify residual with imports."
+    },
+    {
+      "id": "assumption:copper-calendar",
+      "title": "Aurubis input shares map to ICSG secondary output subject to reporting precision",
+      "status": "scenario",
+      "test": "Obtain plant-specific secondary refinery output for the common calendar year and verify the overlap."
+    },
+    {
+      "id": "claim:copper-cn",
+      "title": "Across three output definitions, 6.251 to 7.561 Mt must come from outside new domestic mining and local secondary output",
+      "status": "conditional",
+      "test": "Reconcile concentrate metal content, apparent use, reported mine figures and plant coverage."
+    },
+    {
+      "id": "claim:copper-cross",
+      "title": "The assumed secondary mapping moves the USGS case above half but leaves the low series below it",
+      "status": "conditional",
+      "test": "Independently establish the required 159 kt elsewhere and test every output vintage."
+    },
+    {
+      "id": "claim:copper-survey",
+      "title": "The 2025 US refined copper stock increase is concentrated in exchange warehouses",
+      "status": "observed",
+      "test": "Check reported and estimated components, inventory ownership and the 428.4 kt residual against later surveys."
+    },
+    {
+      "id": "assumption:copper-terms",
+      "title": "All external refined trade stops, refinery output persists and lost production slots cannot be recovered",
+      "status": "scenario",
+      "test": "Vary plant access, feed interruptions, continuing suppliers, substitution and catch-up. Measure before using in policy."
+    },
+    {
+      "id": "model:copper-dated",
+      "title": "Allocate a fixed accessible tonnage with a delay and daily throughput cap",
+      "status": "scenario",
+      "test": "Compare exact daily stock trajectories to the cutoff for all stress cases and a generated grid."
+    },
+    {
+      "id": "claim:copper-us",
+      "title": "The 180-day US stress requires 332,817 t delivered, with at most 18 days before release begins",
+      "status": "conditional",
+      "test": "Check title, grade, load-out and transport. Compare against plant inventory and measured rates."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/material-pressure/copper.md",
+      "relation": "reports",
+      "targets": [
+        "claim:copper-mass"
+      ],
+      "locator": "research/material-pressure/copper.md#the-clock-inside-capital",
+      "reason": "Service and new additions respond differently to longer lives."
+    },
+    {
+      "source": "research/material-pressure/copper.md",
+      "relation": "reports",
+      "targets": [
+        "claim:copper-global"
+      ],
+      "locator": "research/material-pressure/copper.md#whose-capacity-matters",
+      "reason": "Separate balances prevent double counting."
+    },
+    {
+      "source": "research/material-pressure/copper.md",
+      "relation": "reports",
+      "targets": [
+        "claim:copper-cn",
+        "claim:copper-cross"
+      ],
+      "locator": "research/material-pressure/copper.md#china-needs-feed",
+      "reason": "A lower bound and a stronger conditional refinement have different evidence requirements."
+    },
+    {
+      "source": "research/material-pressure/copper.md",
+      "relation": "reports",
+      "targets": [
+        "claim:copper-survey",
+        "claim:copper-us"
+      ],
+      "locator": "research/material-pressure/copper.md#us-stocks-need-a-release-path",
+      "reason": "Stocks and their availability answer separate questions."
+    },
+    {
+      "source": "research/material-pressure/copper.md",
+      "relation": "context",
+      "targets": [
+        "research/material-pressure/copper-evidence.json",
+        "research/material-pressure/cargo.md",
+        "claim:fleets-scale",
+        "claim:vintage-reversal",
+        "pmid:34145227"
+      ],
+      "locator": "research/material-pressure/copper.md#the-clock-inside-capital",
+      "reason": "Prior observations motivate stage and vintage accounting. The company test asks about control."
+    },
+    {
+      "source": "claim:copper-mass",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/copper-evidence.json#/documents/robot-excerpt.txt",
+        "research/material-pressure/copper-evidence.json#/documents/ieacu.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/iea26.pdf",
+        "research/material-pressure/copper.py",
+        "research/material-pressure/copper.json",
+        "research/material-pressure/test_copper.py",
+        "proofs/CheckPressure.lean",
+        "field:research/material-pressure/copper.json#/robots/tonnes",
+        "field:research/material-pressure/copper.json#/robots/paths/1/4",
+        "field:research/material-pressure/copper.json#/robots/paths/5/4"
+      ],
+      "locator": "research/material-pressure/copper.md#the-clock-inside-capital",
+      "reason": "Separate the illustrative gross load from the data-centre level and vary substitution and displacement."
+    },
+    {
+      "source": "claim:copper-mass",
+      "relation": "assumes",
+      "targets": [
+        "assumption:copper-cohort"
+      ],
+      "locator": "research/material-pressure/copper.md#the-clock-inside-capital",
+      "reason": "Keep recovery, life and production path explicit."
+    },
+    {
+      "source": "claim:copper-mass",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CapitalInputs.replacement",
+        "lean:ResearchLab.CapitalInputs.lifetime",
+        "lean:Studies.Copper.retirement"
+      ],
+      "locator": "research/material-pressure/copper.md#the-clock-inside-capital",
+      "reason": "Conditional inputs cover the full retiring cohort and two growth factors."
+    },
+    {
+      "source": "claim:copper-global",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/copper-evidence.json#/documents/table1.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/table2.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/forecast.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/iea26.pdf",
+        "research/material-pressure/copper.py",
+        "research/material-pressure/copper.json",
+        "field:research/material-pressure/copper.json#/world/flow/Asia/3"
+      ],
+      "locator": "research/material-pressure/copper.md#whose-capacity-matters",
+      "reason": "Match stages within the preliminary calendar, keep later projections separate."
+    },
+    {
+      "source": "claim:copper-cn",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/copper-evidence.json#/documents/mcs26.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/coppercn.html",
+        "research/material-pressure/copper-evidence.json#/documents/cu-ministry.html",
+        "research/material-pressure/copper-evidence.json#/documents/minmetals.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/usgs.html",
+        "research/material-pressure/copper-evidence.json#/documents/table1.pdf",
+        "research/material-pressure/copper.py",
+        "research/material-pressure/test_copper.py",
+        "research/material-pressure/copper.json",
+        "proofs/CheckPressure.lean",
+        "field:research/material-pressure/copper.json#/china/estimates/usgs/outside_if_all_secondary_here"
+      ],
+      "locator": "research/material-pressure/copper.md#china-needs-feed",
+      "reason": "Each refined quantity is an alternative numerator. Gross ore is excluded."
+    },
+    {
+      "source": "claim:copper-cn",
+      "relation": "assumes",
+      "targets": [
+        "assumption:copper-boundary"
+      ],
+      "locator": "research/material-pressure/copper.md#china-needs-feed",
+      "reason": "Other feed is a residual with uncertain source."
+    },
+    {
+      "source": "claim:copper-cn",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Copper.gaps"
+      ],
+      "locator": "research/material-pressure/copper.md#china-needs-feed",
+      "reason": "The three inequalities hold for any feasible split."
+    },
+    {
+      "source": "claim:copper-cross",
+      "relation": "uses",
+      "targets": [
+        "claim:copper-cn",
+        "research/material-pressure/copper-evidence.json#/documents/aurubis.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/aur-year.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/aur-quarter.pdf",
+        "field:research/material-pressure/copper.json#/china/cross_calendar/3"
+      ],
+      "locator": "research/material-pressure/copper.md#china-needs-feed",
+      "reason": "Use extreme earlier production and precision limits before subtracting any secondary supply."
+    },
+    {
+      "source": "claim:copper-cross",
+      "relation": "assumes",
+      "targets": [
+        "assumption:copper-calendar"
+      ],
+      "locator": "research/material-pressure/copper.md#china-needs-feed",
+      "reason": "The input share need not equal a secondary output share."
+    },
+    {
+      "source": "claim:copper-cross",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CapitalInputs.feed_floor",
+        "lean:ResearchLab.CapitalInputs.overlap",
+        "lean:Studies.Copper.calendar",
+        "lean:Studies.Copper.majority"
+      ],
+      "locator": "research/material-pressure/copper.md#china-needs-feed",
+      "reason": "These are overlap and flow statements under the accounting hypothesis."
+    },
+    {
+      "source": "claim:copper-survey",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/copper-evidence.json#/documents/usfinal.pdf",
+        "research/material-pressure/copper-evidence.json#/documents/mcs26.pdf",
+        "research/material-pressure/copper.py",
+        "research/material-pressure/copper.json",
+        "field:research/material-pressure/copper.json#/us/residual",
+        "field:research/material-pressure/copper.json#/us/stocks/plants/1",
+        "proofs/CheckPressure.lean"
+      ],
+      "locator": "research/material-pressure/copper.md#us-stocks-need-a-release-path",
+      "reason": "Use the refined categories, separately reporting apparent use and vintage differences."
+    },
+    {
+      "source": "claim:copper-survey",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Copper.stock_growth"
+      ],
+      "locator": "research/material-pressure/copper.md#us-stocks-need-a-release-path",
+      "reason": "Compare the rounded change with exchange and other stock totals."
+    },
+    {
+      "source": "model:copper-dated",
+      "relation": "uses",
+      "targets": [
+        "research/material-pressure/copper.py",
+        "research/material-pressure/test_copper.py"
+      ],
+      "locator": "research/material-pressure/copper.md#us-stocks-need-a-release-path",
+      "reason": "Compare the formula with a forward stock ledger independent of the cut."
+    },
+    {
+      "source": "claim:copper-us",
+      "relation": "uses",
+      "targets": [
+        "claim:copper-survey",
+        "model:copper-dated",
+        "research/material-pressure/copper-evidence.json#/documents/delivery-excerpt.txt",
+        "field:research/material-pressure/copper.json#/us/access_tonnes_min",
+        "field:research/material-pressure/copper.json#/us/latest_release_day",
+        "field:research/material-pressure/copper.json#/us/post_lag_rate_at_day_18"
+      ],
+      "locator": "research/material-pressure/copper.md#us-stocks-need-a-release-path",
+      "reason": "Daily service and two stock ceilings determine feasibility. CME documents only title."
+    },
+    {
+      "source": "claim:copper-us",
+      "relation": "assumes",
+      "targets": [
+        "assumption:copper-terms"
+      ],
+      "locator": "research/material-pressure/copper.md#us-stocks-need-a-release-path",
+      "reason": "Under this severe shock the timing and quantity tests are both necessary."
+    },
+    {
+      "source": "claim:copper-us",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CapitalInputs.two_dates",
+        "lean:Studies.Copper.threshold",
+        "lean:Studies.Copper.last_day"
+      ],
+      "locator": "research/material-pressure/copper.md#us-stocks-need-a-release-path",
+      "reason": "After the lag, cumulative deliverability is the lesser of inventory and throughput."
+    },
+    {
+      "source": "q:capacity.resources",
+      "relation": "uses",
+      "targets": [
+        "claim:copper-mass",
+        "claim:copper-cn",
+        "claim:copper-global"
+      ],
+      "locator": "research/material-pressure/copper.md#whose-capacity-matters",
+      "reason": "A future demand experiment must compare service-adjusted material flows at compatible stages."
+    },
+    {
+      "source": "claim:copper-us",
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Copper.comparison"
+      ],
+      "locator": "research/material-pressure/copper.md#us-stocks-need-a-release-path",
+      "reason": "Read the numerical rows for the claims in this paper."
+    },
+    {
+      "source": "research/production-graph/robotics.md",
+      "relation": "context",
+      "targets": [
+        "research/material-pressure/copper-evidence.json#/documents/robot-excerpt.txt"
+      ],
+      "locator": "research/production-graph/robotics.md",
+      "reason": "The earlier stock scenario cites the same report. This excerpt records only the later flow study's single intensity."
+    }
+  ]
+}

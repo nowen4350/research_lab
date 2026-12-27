@@ -1,5 +1,7 @@
 # The roster is easier to predict than the output
 
+> **27 December 2026 update.** The [country-code correction](../material-pressure/correction.md) replaces the mine, fuel and ore numbers. All three directions survive. The roster test is unchanged. This page preserves the original release.
+
 Two historical forecasts use the same conflict records. The first predicts whether a set of organizations reappears. The second predicts a large drop in measured mine production. Only the first has a sizable gain against its simple baseline. **Neither is a forecast of violence.** See the [game and its limits](conflict.md) for the conditional link.
 
 ## Coverage before inference

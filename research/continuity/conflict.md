@@ -1,5 +1,7 @@
 # Who will keep a public service running?
 
+> **27 December 2026 update.** The [corrected output forecasts](../material-pressure/correction.md) preserve the weak transfer finding below. No service-day assumption, roster or proof uses the corrected quantities.
+
 In 188 recent observations with several recorded opponents in an internal conflict, **179 retained at least one of those organizations the following year, 94 retained all, and only 69 had exactly the same set**. A promise that requires every original party, a promise any one could fulfill, and an agreement that must also include new parties have different prospects even before we model willingness. These are [historical records of participation](warnings.md#will-the-same-organizations-reappear), without observations of the promises.
 
 ## What an invention changes

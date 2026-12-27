@@ -72,7 +72,7 @@ def reserve(scores, budget):
     return x
 
 
-def summary(data):
+def summary(data, *, expected_known=4530):
     stats = defaultdict(Counter)
     totals = Counter()
     schedules = {}
@@ -119,7 +119,7 @@ def summary(data):
                                 for a, y in zip(diff, labels, strict=True)
                             )
     n = totals["decisions"] - totals["missing"]
-    if n != 4530 or totals["years"] != 10:
+    if n != expected_known or totals["years"] != 10:
         raise ValueError("Check historical panel")
     for s in stats.values():
         s["brier"] = s.pop("squared") / n

@@ -224,6 +224,7 @@ verify-proofs:
     cd proofs && lake env lean CheckAutonomy.lean
     cd proofs && lake env lean CheckVintage.lean
     cd proofs && lake env lean CheckPayments.lean
+    cd proofs && lake env lean CheckPressure.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -660,6 +661,26 @@ verify-cached-payments packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.Payments Studies.Markets && lake env lean CheckPayments.lean
+
+verify-pressure:
+    PYTHONPATH=.:research/continuity uv run --locked --offline python research/material-pressure/pressure.py --check
+    PYTHONPATH=.:research/continuity uv run --locked --offline python research/material-pressure/recheck.py --check
+    PYTHONPATH=.:research/continuity uv run --locked --offline python research/material-pressure/copper.py --check
+    PYTHONPATH=.:research/continuity uv run --locked --offline python research/material-pressure/cargo.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/material-pressure/test_pressure.py research/material-pressure/test_copper.py research/material-pressure/test_cargo.py
+
+verify-pressure-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/continuity uv run --locked --offline --with numpy==2.5.5 python research/material-pressure/pressure.py --root {{quote(root)}}
+    PYTHONPATH=.:research/continuity uv run --locked --offline python research/material-pressure/recheck.py --root {{quote(root)}}
+    PYTHONPATH=.:research/continuity uv run --locked --offline --with cryptography==51.0.1 python research/material-pressure/copper.py --root {{quote(root)}}
+    PYTHONPATH=.:research/continuity uv run --locked --offline --with cryptography==51.0.1 python research/material-pressure/cargo.py --root {{quote(root)}}
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/continuity uv run --locked --offline --with numpy==2.5.5 python research/material-pressure/check_fits.py
+
+verify-cached-pressure packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.WarningBlend Studies.AdjustedWarnings Studies.Copper Studies.Cargo && lake env lean CheckPressure.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

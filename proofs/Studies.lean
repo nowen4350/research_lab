@@ -70,3 +70,7 @@ import Studies.Vintage
 import Studies.RobotTrade
 import Studies.Payments
 import Studies.Markets
+import Studies.WarningBlend
+import Studies.AdjustedWarnings
+import Studies.Copper
+import Studies.Cargo
