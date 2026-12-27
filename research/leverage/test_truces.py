@@ -150,7 +150,9 @@ def test_study_lineage_and_links(docs, monkeypatch):
     db = Knowledge()
     files = {paper, register, lineage}
     for row in review["links"]:
-        files.update(k for k in row["targets"] if k.startswith("research/") and "#" not in k)
+        files.update(
+            k for k in row["targets"] if k.startswith(("research/", "releases/")) and "#" not in k
+        )
     for path in files:
         assert (root / path).is_file()
         db.node(path, category(Path(path)) if "truces" in path else "file")
@@ -163,6 +165,11 @@ def test_study_lineage_and_links(docs, monkeypatch):
     assert not list(db.gaps())
     used = {edge.target for edge in db.edges if edge.review and edge.relation == "uses"}
     assert all(register + "#/documents/" + key in used for key in docs)
+    release = "releases/truces-v1.json"
+    assert release in used
+    assert sorted(truces.read(root / release)["files"].values()) == sorted(
+        item["sha256"] for item in docs.values()
+    )
 
 
 def test_published_table(data):

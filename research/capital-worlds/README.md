@@ -4,6 +4,8 @@
 
 [Robot trade and retaliation](ai_trade.md) · [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+[Read the combined assessment of cheap office work](office.md) for the evidence on scarce inputs, worker income, national exposure and bargaining.
+
 ## Who can buy the extra output?
 
 [Office work and purchasing power](incidence.md) closes the household budgets. Nearly the same volume can leave workers richer or poorer. Compare [the US and Chinese cost shares through suppliers](../trade-stop/desk_prices.md) with [the two hypothetical countries](incidence.md#us-and-china).
