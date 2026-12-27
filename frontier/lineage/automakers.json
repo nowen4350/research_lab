@@ -1,0 +1,171 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:automakers-production",
+      "title": "Calendar vehicle production for three companies with both US and Chinese output",
+      "status": "observed",
+      "test": "Recheck named regions, calendar and fiscal year, production instead of sales, monthly sums and overlapping columns."
+    },
+    {
+      "id": "evidence:automakers-national",
+      "title": "Chinese industrial motor vehicle output and US unadjusted monthly assembly rates",
+      "status": "observed",
+      "test": "Convert ten monthly rates and compare calendar totals across reporting systems."
+    },
+    {
+      "id": "assumption:automakers-rollout",
+      "title": "The two national series contain each company group and proportional completed gains can be realized",
+      "status": "scenario",
+      "test": "Reconcile scopes, actual implementation by maker, buying demand, qualification and recovered hours before applying the comparison."
+    },
+    {
+      "id": "claim:automakers-score",
+      "title": "The two-year trend had a smaller frozen pooled error than carrying 2025 levels forward",
+      "status": "conditional",
+      "test": "Test the three leaders and the absolute share errors independently. Show the same-month comparison separately."
+    },
+    {
+      "id": "claim:automakers-break",
+      "title": "An equal residual weight above 4.766% changes the sign of the output comparison",
+      "status": "conditional",
+      "test": "Vary national denominators and allow different outside adoption on either side. Compare with separately verified eligible output."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/automakers.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/automakers-files.json",
+        "research/capital-worlds/automakers.py",
+        "research/capital-worlds/test_automakers.py",
+        "research/capital-worlds/automakers.json"
+      ],
+      "locator": "research/capital-worlds/automakers.md#replay",
+      "reason": "Verify the calculation from public records and exercise the independent tests."
+    },
+    {
+      "source": "research/capital-worlds/automakers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:automakers-score",
+        "claim:automakers-break"
+      ],
+      "locator": "research/capital-worlds/automakers.md#replay",
+      "reason": "Separate a retrospective prediction from the hypothetical upgrade."
+    },
+    {
+      "source": "research/capital-worlds/automakers.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/fleets.md",
+        "research/capital-worlds/incidence.md",
+        "research/capital-worlds/shop-floor.md",
+        "q:worlds.capital",
+        "q:worlds.power"
+      ],
+      "locator": "research/capital-worlds/automakers.md#replay",
+      "reason": "Compare an active base with machine stocks, adoption surveys and income incidence."
+    },
+    {
+      "source": "evidence:automakers-production",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/automakers-files.json#/documents/toyota-25.xlsx",
+        "research/capital-worlds/automakers-files.json#/documents/toyota-26.xlsx",
+        "research/capital-worlds/automakers-files.json#/documents/nissan-24.html",
+        "research/capital-worlds/automakers-files.json#/documents/nissan-25.html",
+        "research/capital-worlds/automakers-files.json#/documents/nissan-26.html",
+        "https://global.honda/en/newsroom/news/2024/c240130eng.html",
+        "https://global.honda/en/newsroom/news/2025/c250130aeng.html",
+        "https://global.honda/en/newsroom/news/2026/c260129eng.html",
+        "https://global.honda/en/newsroom/news/2026/c260226eng.html",
+        "https://global.honda/en/newsroom/news/2026/c260330eng.html",
+        "https://global.honda/en/newsroom/news/2026/c260427eng.html",
+        "https://global.honda/en/newsroom/news/2026/c261029eng.html",
+        "https://global.honda/en/newsroom/news/2026/c261127eng.html"
+      ],
+      "locator": "research/capital-worlds/automakers.md#same-companies-on-both-sides",
+      "reason": "Use both annual and subannual production. The eight Honda observations are manual."
+    },
+    {
+      "source": "evidence:automakers-national",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/automakers-files.json#/documents/cn10.html",
+        "research/capital-worlds/automakers-files.json#/documents/cn25.html",
+        "research/capital-worlds/automakers-files.json#/documents/cn26.html",
+        "research/capital-worlds/automakers-files.json#/documents/us.html"
+      ],
+      "locator": "research/capital-worlds/automakers.md#how-far-must-an-upgrade-spread",
+      "reason": "NBS ten-thousand unit figures and FRED rates in millions."
+    },
+    {
+      "source": "research/capital-worlds/automakers-plan.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/automakers-lock.json",
+        "research/capital-worlds/automakers-files.json#/documents/toyota-25.xlsx",
+        "research/capital-worlds/automakers-files.json#/documents/nissan-24.html",
+        "research/capital-worlds/automakers-files.json#/documents/nissan-25.html",
+        "https://global.honda/en/newsroom/news/2024/c240130eng.html",
+        "https://global.honda/en/newsroom/news/2025/c250130aeng.html",
+        "https://global.honda/en/newsroom/news/2026/c260129eng.html"
+      ],
+      "locator": "research/capital-worlds/automakers-plan.md#frozen-comparison",
+      "reason": "Freeze the prior annual data and two calls before inspecting the 2026 period."
+    },
+    {
+      "source": "claim:automakers-score",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/automakers-plan.md",
+        "evidence:automakers-production",
+        "research/capital-worlds/automakers.py"
+      ],
+      "locator": "research/capital-worlds/automakers.md#the-forecasts-missed-by-a-lot",
+      "reason": "Score distance in pooled and single-company shares from 2026 reports and frozen predictions."
+    },
+    {
+      "source": "research/capital-worlds/automakers.md",
+      "relation": "uses",
+      "targets": [
+        "claim:fleets-auto"
+      ],
+      "locator": "research/capital-worlds/automakers.md#the-forecasts-missed-by-a-lot",
+      "reason": "Recover the 2025 all-vehicle comparison as a distinct scope check."
+    },
+    {
+      "source": "claim:automakers-break",
+      "relation": "uses",
+      "targets": [
+        "evidence:automakers-production",
+        "evidence:automakers-national",
+        "research/capital-worlds/automakers.py",
+        "lean:ResearchLab.SpatialCost.exposed",
+        "example:proofs/CheckActiveLines.lean:9"
+      ],
+      "locator": "research/capital-worlds/automakers.md#how-far-must-an-upgrade-spread",
+      "reason": "Keep the comparison of firms separate from the imputed residual."
+    },
+    {
+      "source": "claim:automakers-break",
+      "relation": "assumes",
+      "targets": [
+        "assumption:automakers-rollout"
+      ],
+      "locator": "research/capital-worlds/automakers.md#how-far-must-an-upgrade-spread",
+      "reason": "One gain per unit of eligible output with remaining industry gain indexed to it."
+    },
+    {
+      "source": "claim:automakers-break",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.SpatialCost.coverage_iff",
+        "lean:Studies.ActiveLines.threshold"
+      ],
+      "locator": "research/capital-worlds/automakers.md#how-far-must-an-upgrade-spread",
+      "reason": "The US point measure times three is integral. Test the residual gap before dividing."
+    }
+  ]
+}

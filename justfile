@@ -238,6 +238,7 @@ verify-proofs:
     cd proofs && lake env lean CheckForum.lean
     cd proofs && lake env lean CheckShiftingPower.lean
     cd proofs && lake env lean CheckQueueEntry.lean
+    cd proofs && lake env lean CheckActiveLines.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1145,3 +1146,30 @@ verify-doctoral:
 
 verify-doctoral-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/productive-capacity/doctoral.py --root {{quote(root)}}
+
+verify-automakers:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/automakers.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_automakers.py
+
+verify-automakers-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/automakers.py --root {{quote(root)}}
+
+verify-returns:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/returns.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_returns.py
+
+verify-returns-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/returns.py --root {{quote(root)}}
+
+verify-spillover:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/spillover.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_spillover.py
+
+verify-spillover-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/spillover.py --root {{quote(root)}}
+
+verify-cached-spatial packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.ActiveLines && lake env lean CheckActiveLines.lean

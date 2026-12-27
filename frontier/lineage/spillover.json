@@ -1,0 +1,135 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:spillover-dates",
+      "title": "Public first observations in five rows of the CSIS figure",
+      "status": "observed",
+      "test": "Match the UTC series to the static graphic. Distinguish midpoint estimates and alternative starting dates."
+    },
+    {
+      "id": "claim:spillover-calendar",
+      "title": "The four month mean publication delay relies on one of the five selected rows",
+      "status": "conditional",
+      "test": "Recompute the median and remove each row in turn. Check coverage of unpublicized work."
+    },
+    {
+      "id": "claim:spillover-announcements",
+      "title": "The UK reported production had begun 169 days after its September announcement",
+      "status": "observed",
+      "test": "Read the February statement separately from the facility in its headline. Verify delivery totals independently."
+    },
+    {
+      "id": "assumption:spillover-offers",
+      "title": "Private capability, observed pass rates, binding offers and heterogeneous demonstration costs",
+      "status": "scenario",
+      "test": "Check if the parties can renegotiate and whether cheaper preparation actually raises supplier capability."
+    },
+    {
+      "id": "claim:spillover-screen",
+      "title": "Cheaper demonstrations can make costly acceptance checks attractive and can shut down trade",
+      "status": "conditional",
+      "test": "Recompute entry and buyer payoff with a different capable share, test accuracy and cost."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/spillover.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/spillover-files.json",
+        "research/leverage/spillover.py",
+        "research/leverage/test_spillover.py",
+        "research/leverage/spillover.json"
+      ],
+      "locator": "research/leverage/spillover.md#replay",
+      "reason": "Verify the calculation from public records and exercise the independent tests."
+    },
+    {
+      "source": "research/leverage/spillover.md",
+      "relation": "reports",
+      "targets": [
+        "claim:spillover-calendar",
+        "claim:spillover-announcements",
+        "claim:spillover-screen"
+      ],
+      "locator": "research/leverage/spillover.md#replay",
+      "reason": "Separate visible dates and a game of screening from operational effectiveness."
+    },
+    {
+      "source": "evidence:spillover-dates",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/spillover-files.json#/documents/chart.jpg",
+        "research/leverage/spillover-files.json#/documents/figure.html"
+      ],
+      "locator": "research/leverage/spillover.md#reconstructing-the-figure",
+      "reason": "Use the data embedded in the figure and its notes as two versions of one source."
+    },
+    {
+      "source": "claim:spillover-calendar",
+      "relation": "uses",
+      "targets": [
+        "evidence:spillover-dates",
+        "research/leverage/spillover.py"
+      ],
+      "locator": "research/leverage/spillover.md#reconstructing-the-figure",
+      "reason": "Measure lags from common origins, not the difference between marginal medians."
+    },
+    {
+      "source": "claim:spillover-announcements",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/spillover.py",
+        "research/leverage/spillover-files.json#/documents/deal.html",
+        "research/leverage/spillover-files.json#/documents/trial.html",
+        "research/leverage/spillover-files.json#/documents/promise.html",
+        "research/leverage/spillover-files.json#/documents/open.html",
+        "research/leverage/spillover-files.json#/documents/ukaccord.html"
+      ],
+      "locator": "research/leverage/spillover.md#what-actually-crossed-borders",
+      "reason": "Count statement dates while distinguishing a target, observed production and a license."
+    },
+    {
+      "source": "research/leverage/spillover.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/spillover-files.json#/documents/iran22.html",
+        "research/leverage/spillover-files.json#/documents/ukpartnership.html"
+      ],
+      "locator": "research/leverage/spillover.md#what-actually-crossed-borders",
+      "reason": "Establish the reported directions of technology and advisory transfers separately."
+    },
+    {
+      "source": "claim:spillover-screen",
+      "relation": "assumes",
+      "targets": [
+        "assumption:spillover-offers"
+      ],
+      "locator": "research/leverage/spillover.md#a-game-of-cheap-demonstrations",
+      "reason": "The screening example uses invented payoffs."
+    },
+    {
+      "source": "claim:spillover-screen",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/spillover.py"
+      ],
+      "locator": "research/leverage/spillover.md#a-game-of-cheap-demonstrations",
+      "reason": "Compute the private participation rule before comparing expected buyer payoffs."
+    },
+    {
+      "source": "research/leverage/spillover.md",
+      "relation": "context",
+      "targets": [
+        "https://www.csis.org/analysis/learning-without-bleeding-chinas-lessons-russia-ukraine-drone-war",
+        "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA3100/RRA3141-4/RAND_RRA3141-4.pdf",
+        "https://www.csis.org/analysis/time-confront-escalating-russia-iran-intelligence-cooperation",
+        "research/leverage/shifting.md",
+        "q:worlds.strait",
+        "q:worlds.power"
+      ],
+      "locator": "research/leverage/spillover.md#replay",
+      "reason": "These discussions motivate timing, evidence and commitment tests but supply no adoption probability."
+    }
+  ]
+}

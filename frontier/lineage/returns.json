@@ -1,0 +1,140 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:returns-depletion",
+      "title": "Two equal uniform half-disks supply one A and one B per reaction with linear haul cost",
+      "status": "scenario",
+      "test": "Change delivery to include the finished goods or draw from an already mixed endowment."
+    },
+    {
+      "id": "assumption:returns-replication",
+      "title": "Each active site can be given a separate proportional catchment at identical prices",
+      "status": "scenario",
+      "test": "Trace catchment overlap, depletion and common owner fees before interpreting a site as a firm."
+    },
+    {
+      "id": "model:returns-space",
+      "title": "Resource distance and fixed costs of a plant",
+      "status": "scenario",
+      "test": "Check each integral against direct quadrature and independent discrete assignments."
+    },
+    {
+      "id": "claim:returns-boundary",
+      "title": "Boundary production can cost less even when the initial transport exponent is larger",
+      "status": "conditional",
+      "test": "Compare closest strips with reflected and all other small matchings. Retest when finished goods must be moved."
+    },
+    {
+      "id": "claim:returns-sites",
+      "title": "Falling setup costs can favor two sites despite an unchanged running cost",
+      "status": "conditional",
+      "test": "Change only the cost per unit and verify that the break-even inequality is unchanged."
+    },
+    {
+      "id": "claim:returns-physics",
+      "title": "Constant composition permits linear ideal separation cost even though the per-mole cost grows with dilution",
+      "status": "conditional",
+      "test": "Check reversible isothermal work against the ideal mixing entropy and compare with independent force and energy units."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/returns.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/returns-files.json",
+        "research/capital-worlds/returns.py",
+        "research/capital-worlds/test_returns.py"
+      ],
+      "locator": "research/capital-worlds/returns.md#replay",
+      "reason": "Verify the calculation from public records and exercise the independent tests."
+    },
+    {
+      "source": "research/capital-worlds/returns.md",
+      "relation": "reports",
+      "targets": [
+        "claim:returns-boundary",
+        "claim:returns-sites",
+        "claim:returns-physics"
+      ],
+      "locator": "research/capital-worlds/returns.md#replay",
+      "reason": "Geometry, plant costs and thermodynamics have different assumptions."
+    },
+    {
+      "source": "research/capital-worlds/returns.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/scarce180.md",
+        "research/capital-worlds/scope.md",
+        "research/capital-worlds/returns-files.json#/documents/sraffa.html",
+        "q:worlds.capital",
+        "q:worlds.ownership"
+      ],
+      "locator": "research/capital-worlds/returns.md#replay",
+      "reason": "Industry cost and the boundaries of a firm are separate questions in the earlier work."
+    },
+    {
+      "source": "model:returns-space",
+      "relation": "assumes",
+      "targets": [
+        "assumption:returns-depletion"
+      ],
+      "locator": "research/capital-worlds/returns.md#one-factory-at-the-center",
+      "reason": "Fix the area, density, recipe and linear costs of distance."
+    },
+    {
+      "source": "claim:returns-boundary",
+      "relation": "uses",
+      "targets": [
+        "model:returns-space",
+        "research/capital-worlds/returns.py"
+      ],
+      "locator": "research/capital-worlds/returns.md#move-production-to-the-boundary",
+      "reason": "Compare a forced center to free meeting points along the common edge."
+    },
+    {
+      "source": "claim:returns-sites",
+      "relation": "uses",
+      "targets": [
+        "model:returns-space",
+        "research/capital-worlds/returns.py",
+        "lean:ResearchLab.SpatialCost.bill"
+      ],
+      "locator": "research/capital-worlds/returns.md#when-to-build-a-second-plant",
+      "reason": "Use a square root radius per active site and a common unit price."
+    },
+    {
+      "source": "claim:returns-sites",
+      "relation": "assumes",
+      "targets": [
+        "assumption:returns-replication"
+      ],
+      "locator": "research/capital-worlds/returns.md#when-to-build-a-second-plant",
+      "reason": "Separate sites require separate supply regions."
+    },
+    {
+      "source": "claim:returns-sites",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.SpatialCost.minimum",
+        "lean:ResearchLab.SpatialCost.balanced",
+        "lean:ResearchLab.SpatialCost.single_iff"
+      ],
+      "locator": "research/capital-worlds/returns.md#when-to-build-a-second-plant",
+      "reason": "Compare average cost and the cheapest two-site allocation at fixed output."
+    },
+    {
+      "source": "claim:returns-physics",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/returns.py",
+        "research/capital-worlds/returns-files.json#/documents/ideal.pdf",
+        "research/capital-worlds/returns-files.json#/documents/mixing.html",
+        "research/capital-worlds/returns-files.json#/documents/coulomb.html",
+        "research/capital-worlds/returns-files.json#/documents/potential.html"
+      ],
+      "locator": "research/capital-worlds/returns.md#where-the-physics-matters",
+      "reason": "Check ideal mixing with fixed pressure and temperature. Distinguish a power of distance in force from work."
+    }
+  ]
+}

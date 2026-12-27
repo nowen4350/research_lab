@@ -6,6 +6,10 @@
 
 [Read the combined assessment of cheap office work](office.md) for the evidence on scarce inputs, worker income, national exposure and bargaining.
 
+**[Does cheap software favor a monopoly?](returns.md)** Moving production to a boundary changes the cost curve. Cutting setup can favor two sites. [Replay the study](returns.md#replay).
+
+**[How far must an upgrade spread?](automakers.md)** Two frozen predictions for three manufacturers and a threshold for all other output. [Replay the study](automakers.md#replay).
+
 ## Who can buy the extra output?
 
 [Office work and purchasing power](incidence.md) closes the household budgets. Nearly the same volume can leave workers richer or poorer. Compare [the US and Chinese cost shares through suppliers](../trade-stop/desk_prices.md) with [the two hypothetical countries](incidence.md#us-and-china).
