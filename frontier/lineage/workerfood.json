@@ -35,7 +35,10 @@
     {
       "source": "research/production-graph/workerfood.md",
       "relation": "reports",
-      "targets": ["claim:workerfood-day", "claim:workerfood-hour"],
+      "targets": [
+        "claim:workerfood-day",
+        "claim:workerfood-hour"
+      ],
       "locator": "research/production-graph/workerfood.md#what-changes-after-the-hour",
       "reason": "Distinguish a daily physical allocation from a change in household demand."
     },
@@ -87,7 +90,9 @@
     {
       "source": "claim:workerfood-day",
       "relation": "assumes",
-      "targets": ["assumption:workerfood-area"],
+      "targets": [
+        "assumption:workerfood-area"
+      ],
       "locator": "research/production-graph/workerfood.md#from-flour-to-a-harvested-acre",
       "reason": "Translate the grain balance to a harvested area equivalent without inferring where it grew."
     },
@@ -105,16 +110,31 @@
     {
       "source": "claim:workerfood-hour",
       "relation": "assumes",
-      "targets": ["assumption:workerfood-orders"],
+      "targets": [
+        "assumption:workerfood-orders"
+      ],
       "locator": "research/production-graph/workerfood.md#what-changes-after-the-hour",
       "reason": "Only the fixed basket case gives the stated zero. The balances cannot measure an incremental calorie response."
     },
     {
       "source": "research/production-graph/workerfood.md",
       "relation": "context",
-      "targets": ["q:capacity.graph", "q:capacity.factory", "q:capacity.software"],
+      "targets": [
+        "q:capacity.graph",
+        "q:capacity.factory",
+        "q:capacity.software"
+      ],
       "locator": "research/production-graph/workerfood.md#what-changes-after-the-hour",
       "reason": "Motivate tracing a physical requirement after a software change without claiming a measured coding speedup."
+    },
+    {
+      "source": "research/production-graph/workerfood.md",
+      "relation": "uses",
+      "targets": [
+        "releases/workpaths-v1.json"
+      ],
+      "locator": "research/production-graph/workerfood.md#replay",
+      "reason": "Recover the code and files used for this comparison."
     }
   ]
 }

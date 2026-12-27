@@ -40,3 +40,5 @@ uv run --locked --offline python -m pytest -q research/production-graph/test_wor
 ```
 
 Exploratory. Before web verification, `lab-papers search` on PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69` (both abstract indexes, all years, newest first, limit 3) returned one Canadian study (PMID 1117338) for `"wheat flour" "disappearance" "per capita"` and zero for `"wheat flour" "food availability" USDA`. Neither supplied the US balance.
+
+[Release workpaths-v1](../../releases/workpaths-v1.json) pins the code and inputs. Run `just replay workpaths-v1 workerfood`, `just replay workpaths-v1 workpaths-data` and `just replay workpaths-v1 knowledge`.

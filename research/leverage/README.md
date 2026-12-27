@@ -8,6 +8,10 @@
 
 **[Did chip tool controls buy a year?](controlgame.md)** Separate older stock from new production and strategic reporting from verified customer use. [Replay the study](controlgame.md#replay).
 
+## Who can refuse to use force?
+
+[Start with the strike records and a game of resistance](collective.md). The death count falls even as stoppages become more frequent. Compare [private guards and public troops in US labor disputes](strikeforce.md), [paid substitutes for medieval service](knighthood.md) and [overseas contractors in Iraq and Mali](delegation.md). Track who pays, who can stop a decision in time and who can undo a penalty afterward. [Replay the four studies](collective.md#replay).
+
 ## If China changes leaders
 
 [Who could succeed Xi Jinping?](succession.md) A presidential vacancy has a named successor. Leadership of the Party and the military requires further decisions. A contested transition could prolong coercion even if rivals block costlier action. Run `just verify-succession` for the historical comparisons and `just verify-succession-data .local` for the saved evidence.

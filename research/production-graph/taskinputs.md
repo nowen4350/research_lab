@@ -45,3 +45,5 @@ uv run --locked --offline python research/production-graph/taskinputs.py
 uv run --locked --offline python -m pytest -q research/production-graph/test_taskinputs.py
 uv run --locked --offline python research/production-graph/taskinputs.py --root .local
 ```
+
+[Release workpaths-v1](../../releases/workpaths-v1.json) pins the code and inputs. Run `just replay workpaths-v1 taskinputs`, `just replay workpaths-v1 workpaths-data` and `just replay workpaths-v1 knowledge`.

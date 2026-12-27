@@ -240,6 +240,7 @@ verify-proofs:
     cd proofs && lake env lean CheckQueueEntry.lean
     cd proofs && lake env lean CheckActiveLines.lean
     cd proofs && lake env lean CheckSoftwareInputs.lean
+    cd proofs && lake env lean CheckCollective.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1249,3 +1250,40 @@ verify-workpaths-data root=".local":
     just verify-workerfood-data {{quote(root)}}
     just verify-inputmap-data {{quote(root)}}
     PYTHONPATH=. uv run --locked --offline python research/production-graph/workpaths.py --check --root {{quote(root)}}
+
+verify-cached-collective packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Collective && lake env lean CheckCollective.lean
+
+verify-collective:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/collective.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_collective.py
+
+verify-collective-data root=".local":
+    just verify-strikeforce-data {{quote(root)}}
+    just verify-knighthood-data {{quote(root)}}
+    just verify-delegation-data {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/leverage/collective.py --root {{quote(root)}}
+
+verify-strikeforce:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/strikeforce.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_strikeforce.py
+
+verify-strikeforce-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/strikeforce.py --root {{quote(root)}}
+
+verify-knighthood:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/knighthood.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_knighthood.py
+
+verify-knighthood-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/knighthood.py --root {{quote(root)}}
+
+verify-delegation:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/delegation.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_delegation.py
+
+verify-delegation-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/delegation.py --root {{quote(root)}}

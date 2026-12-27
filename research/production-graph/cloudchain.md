@@ -44,3 +44,5 @@ uv run --locked --offline python research/production-graph/cloudchain.py --root 
 ```
 
 Only the last command needs the seven files in `.local/cloudchain/v1/`. It verifies lengths, hashes and text anchors, checks the main profile, server configuration and tariff thresholds, and extracts the six comparisons. Company roles are reviewed readings.
+
+[Release workpaths-v1](../../releases/workpaths-v1.json) pins the code and inputs. Run `just replay workpaths-v1 cloudchain`, `just replay workpaths-v1 workpaths-data` and `just replay workpaths-v1 knowledge`.

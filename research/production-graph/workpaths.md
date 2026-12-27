@@ -36,3 +36,5 @@ uv run --locked --offline python "$p" --hours 8 7 --volume 1.2 --watts 60
 ```
 
 Each query returns one shortest directed route or reports no recorded route. Omit the destination to list one step. The final command is an illustrative eight-to-seven-hour change. The next test needs a common randomized release cohort recording all energy, occupied hours, rejected attempts and repeat orders. A household response needs separately observed consumption.
+
+[Release workpaths-v1](../../releases/workpaths-v1.json) pins the code and inputs. Run `just replay workpaths-v1 workpaths`, `just replay workpaths-v1 workpaths-data` and `just replay workpaths-v1 knowledge`.

@@ -1,0 +1,217 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:collective-records",
+      "title": "Period sums from the regional strike death table and 41 annual BLS records cover 1930 through 1970.",
+      "status": "observed",
+      "test": "Rebuild the regional totals and each BLS denominator. Audit local reporting completeness before using this as a rate within a population."
+    },
+    {
+      "id": "claim:collective-rates",
+      "title": "Between 1930–39 and 1948–70 recorded deaths per start fell by 95.5% while stoppages per year more than doubled.",
+      "status": "observed",
+      "test": "Change the denominator to worker involvements or idle days. Bound the effect of unclassified deaths and check incident matches."
+    },
+    {
+      "id": "assumption:collective-sequence",
+      "title": "The sponsor anticipates the choice to resist at a known conditional response probability. Ties favor yielding and ordinary settlement respectively.",
+      "status": "scenario",
+      "test": "Recover instructions and timing from requests, refusals and enforcement records. Private information, reprisals or a strategic authority can invalidate this sequence."
+    },
+    {
+      "id": "claim:collective-window",
+      "title": "Incidents are possible within an interval. Cheaper pressure at fixed credibility can raise violence while very credible threats can induce quiet concessions.",
+      "status": "conditional",
+      "test": "Compare all branches at the payoff ties. Measure pressure and concessions separately from harm. Test for changes in credibility and deterrence."
+    },
+    {
+      "id": "claim:collective-regions",
+      "title": "At least 57,256 later starts lie in regions retaining less than one fifth of their earlier recorded death rate per start.",
+      "status": "conditional",
+      "test": "Recover regional starts, audit multi-region episodes and compare direct counts with the bound. A change in classifications can invalidate the comparison."
+    },
+    {
+      "id": "assumption:collective-geography",
+      "title": "Stoppage starts partition the same four regions as recorded deaths, with positive denominators for comparisons.",
+      "status": "scenario",
+      "test": "Match the location of events to BLS allocation rules, including rail and cross-state disputes. Test the sensitivity to missing deaths."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/collective.md",
+      "relation": "reports",
+      "targets": [
+        "claim:collective-rates"
+      ],
+      "locator": "research/leverage/collective.md#count-the-opportunities",
+      "reason": "Compare three denominators over the same periods."
+    },
+    {
+      "source": "research/leverage/collective.md",
+      "relation": "reports",
+      "targets": [
+        "claim:collective-window"
+      ],
+      "locator": "research/leverage/collective.md#a-threat-without-an-incident",
+      "reason": "Solve the hypothetical game separately."
+    },
+    {
+      "source": "research/leverage/collective.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/collective.py",
+        "research/leverage/collective.json",
+        "research/leverage/collective-files.json",
+        "research/leverage/test_collective.py",
+        "proofs/CheckCollective.lean"
+      ],
+      "locator": "research/leverage/collective.md#replay",
+      "reason": "Reproduce the rows, choices and formal claims."
+    },
+    {
+      "source": "research/leverage/collective.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/collective-files.json#/dol",
+        "research/leverage/strikeforce.md",
+        "research/leverage/knighthood.md",
+        "research/leverage/delegation.md",
+        "research/leverage/collective-files.json#/strikes",
+        "research/leverage/collective-files.json#/order",
+        "research/leverage/collective-files.json#/postal"
+      ],
+      "locator": "research/leverage/collective.md#who-can-refuse",
+      "reason": "Differentiate the ability to request intervention from command and discipline."
+    },
+    {
+      "source": "evidence:collective-records",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/collective-files.json#/strikes",
+        "research/leverage/collective-files.json#/bls",
+        "research/leverage/collective.py",
+        "field:research/leverage/collective.json#/periods/0/deaths",
+        "field:research/leverage/collective.json#/periods/0/starts",
+        "field:research/leverage/collective.json#/periods/0/workers_k",
+        "field:research/leverage/collective.json#/periods/0/days_k",
+        "field:research/leverage/collective.json#/periods/1/deaths",
+        "field:research/leverage/collective.json#/periods/1/starts",
+        "field:research/leverage/collective.json#/periods/1/workers_k",
+        "field:research/leverage/collective.json#/periods/1/days_k",
+        "field:research/leverage/collective.json#/periods/2/deaths",
+        "field:research/leverage/collective.json#/periods/2/starts",
+        "field:research/leverage/collective.json#/periods/2/workers_k",
+        "field:research/leverage/collective.json#/periods/2/days_k"
+      ],
+      "locator": "research/leverage/collective.md#count-the-opportunities",
+      "reason": "Reconcile period totals with source passages and annual rows."
+    },
+    {
+      "source": "claim:collective-rates",
+      "relation": "uses",
+      "targets": [
+        "evidence:collective-records",
+        "field:research/leverage/collective.json#/periods/0/starts_per_year",
+        "field:research/leverage/collective.json#/periods/0/per_thousand_starts",
+        "field:research/leverage/collective.json#/periods/0/per_million_worker_involvements",
+        "field:research/leverage/collective.json#/periods/0/per_million_idle_days",
+        "field:research/leverage/collective.json#/periods/2/starts_per_year",
+        "field:research/leverage/collective.json#/periods/2/per_thousand_starts",
+        "field:research/leverage/collective.json#/periods/2/per_million_worker_involvements",
+        "field:research/leverage/collective.json#/periods/2/per_million_idle_days",
+        "field:research/leverage/collective.json#/extra_for_parity_per_start"
+      ],
+      "locator": "research/leverage/collective.md#count-the-opportunities",
+      "reason": "Measure archival ratios on three exposure bases."
+    },
+    {
+      "source": "claim:collective-window",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/collective.py",
+        "lean:ResearchLab.Authority.resists",
+        "lean:ResearchLab.Authority.invokes",
+        "lean:ResearchLab.Authority.incidence",
+        "field:research/leverage/collective.json#/game/cases/0/cost",
+        "field:research/leverage/collective.json#/game/cases/1/cost",
+        "field:research/leverage/collective.json#/game/cases/2/cost",
+        "field:research/leverage/collective.json#/game/cases/3/cost",
+        "field:research/leverage/collective.json#/game/stake",
+        "field:research/leverage/collective.json#/game/harm",
+        "field:research/leverage/collective.json#/game/sanction"
+      ],
+      "locator": "research/leverage/collective.md#a-threat-without-an-incident",
+      "reason": "The Python terminal payoffs cross-check illustrative decisions."
+    },
+    {
+      "source": "claim:collective-window",
+      "relation": "assumes",
+      "targets": [
+        "assumption:collective-sequence"
+      ],
+      "locator": "research/leverage/collective.md#a-threat-without-an-incident",
+      "reason": "Only a resisting claimant can experience force in this game."
+    },
+    {
+      "source": "claim:collective-window",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Authority.window",
+        "lean:ResearchLab.Authority.cheaper",
+        "lean:ResearchLab.Authority.silent",
+        "lean:Studies.Collective.comparison"
+      ],
+      "locator": "research/leverage/collective.md#a-threat-without-an-incident",
+      "reason": "Derive the thresholds and the counterexample to equating absence of force with voluntary agreement."
+    },
+    {
+      "source": "research/leverage/collective.md",
+      "relation": "reports",
+      "targets": [
+        "claim:collective-regions"
+      ],
+      "locator": "research/leverage/collective.md#could-strikes-just-have-moved",
+      "reason": "Limit what shifts between four regions can explain."
+    },
+    {
+      "source": "claim:collective-regions",
+      "relation": "uses",
+      "targets": [
+        "evidence:collective-records",
+        "research/leverage/collective.py",
+        "field:research/leverage/collective.json#/regional_bound/0/min_starts_below",
+        "field:research/leverage/collective.json#/regional_bound/1/min_starts_below",
+        "field:research/leverage/collective.json#/regional_bound/2/min_starts_below",
+        "field:research/leverage/collective.json#/evidence/deaths_ne_mw_w_s/Depression/0",
+        "field:research/leverage/collective.json#/evidence/deaths_ne_mw_w_s/Depression/1",
+        "field:research/leverage/collective.json#/evidence/deaths_ne_mw_w_s/Depression/2",
+        "field:research/leverage/collective.json#/evidence/deaths_ne_mw_w_s/Depression/3",
+        "field:research/leverage/collective.json#/evidence/deaths_ne_mw_w_s/Post-WWII Golden Years/0",
+        "field:research/leverage/collective.json#/evidence/deaths_ne_mw_w_s/Post-WWII Golden Years/1",
+        "field:research/leverage/collective.json#/evidence/deaths_ne_mw_w_s/Post-WWII Golden Years/2",
+        "field:research/leverage/collective.json#/evidence/deaths_ne_mw_w_s/Post-WWII Golden Years/3"
+      ],
+      "locator": "research/leverage/collective.md#could-strikes-just-have-moved",
+      "reason": "The largest regional ratio of counts bounds the number of starts above a rate threshold."
+    },
+    {
+      "source": "claim:collective-regions",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Collective.regions"
+      ],
+      "locator": "research/leverage/collective.md#could-strikes-just-have-moved",
+      "reason": "The cross-product inequalities use the eight regional counts and the earlier national total."
+    },
+    {
+      "source": "claim:collective-regions",
+      "relation": "assumes",
+      "targets": [
+        "assumption:collective-geography"
+      ],
+      "locator": "research/leverage/collective.md#could-strikes-just-have-moved",
+      "reason": "Rates require comparable location and coverage."
+    }
+  ]
+}
