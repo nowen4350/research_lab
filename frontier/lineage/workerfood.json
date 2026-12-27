@@ -1,0 +1,120 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:workerfood-wheat",
+      "title": "US flour disappearance, grain equivalents, milling totals and all-wheat yield",
+      "status": "observed",
+      "test": "Reconcile twelve 2025 months with annual mill throughput. Check product weights, nonmilled use, population and harvested acreage."
+    },
+    {
+      "id": "assumption:workerfood-area",
+      "title": "Charge gross grain once at the US 2025/26 yield across origins and vintages",
+      "status": "scenario",
+      "test": "Replace the common yield with traced origin and harvest data and check whether millfeed already bears part of the charge."
+    },
+    {
+      "id": "claim:workerfood-day",
+      "title": "A 2025 US person-day corresponds to 5.54 oz of flour disappearance and 6.16 square feet at US yield",
+      "status": "conditional",
+      "test": "Rebuild the two national balances separately. Compare the trade-adjusted grain total with uniform domestic extraction."
+    },
+    {
+      "id": "assumption:workerfood-orders",
+      "title": "The same household keeps meals, waste and replenishment fixed when coding takes one hour less",
+      "status": "scenario",
+      "test": "Measure changes in the physical basket and stocks after leisure or redeployment, separately from prices and service spending."
+    },
+    {
+      "id": "claim:workerfood-hour",
+      "title": "An hour can carry 0.692 oz of flour while saving it changes food orders by zero",
+      "status": "conditional",
+      "test": "Sum seven and eight equal allocations back to one unchanged day. Contrast an additional pound of actual mill output."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/production-graph/workerfood.md",
+      "relation": "reports",
+      "targets": ["claim:workerfood-day", "claim:workerfood-hour"],
+      "locator": "research/production-graph/workerfood.md#what-changes-after-the-hour",
+      "reason": "Distinguish a daily physical allocation from a change in household demand."
+    },
+    {
+      "source": "research/production-graph/workerfood.md",
+      "relation": "uses",
+      "targets": [
+        "field:research/production-graph/workerfood.json#/separate_mill_scenario/quantity_delta/wheat_lb",
+        "field:research/production-graph/workerfood.json#/separate_mill_scenario/quantity_delta/harvested_ft2_equivalent"
+      ],
+      "locator": "research/production-graph/workerfood.md#what-changes-after-the-hour",
+      "reason": "The extra pound illustrates a change in physical output independently of the hour saved."
+    },
+    {
+      "source": "research/production-graph/workerfood.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/workerfood-files.json",
+        "research/production-graph/workerfood.json",
+        "research/production-graph/test_workerfood.py"
+      ],
+      "locator": "research/production-graph/workerfood.md#replay",
+      "reason": "Pin the three records, check aggregate replay and reject incorrect periods and units."
+    },
+    {
+      "source": "evidence:workerfood-wheat",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/workerfood-files.json#/documents/wheat.xlsx",
+        "research/production-graph/workerfood-files.json#/documents/ers.html",
+        "research/production-graph/workerfood-files.json#/documents/nist.pdf",
+        "research/production-graph/workerfood.py"
+      ],
+      "locator": "research/production-graph/workerfood.md#from-flour-to-a-harvested-acre",
+      "reason": "Use ERS Tables 29, 14, 28 and 1 with the ERS food use definition and wheat bushel weight, and NIST Appendix C pages 7 and 25."
+    },
+    {
+      "source": "claim:workerfood-day",
+      "relation": "uses",
+      "targets": [
+        "evidence:workerfood-wheat",
+        "field:research/production-graph/workerfood.json#/person_day/flour_oz",
+        "field:research/production-graph/workerfood.json#/person_day/wheat_bu",
+        "field:research/production-graph/workerfood.json#/person_day/harvested_ft2_equivalent"
+      ],
+      "locator": "research/production-graph/workerfood.md#from-flour-to-a-harvested-acre",
+      "reason": "Normalize disappearance and milled food grain by the same population and 365 days."
+    },
+    {
+      "source": "claim:workerfood-day",
+      "relation": "assumes",
+      "targets": ["assumption:workerfood-area"],
+      "locator": "research/production-graph/workerfood.md#from-flour-to-a-harvested-acre",
+      "reason": "Translate the grain balance to a harvested area equivalent without inferring where it grew."
+    },
+    {
+      "source": "claim:workerfood-hour",
+      "relation": "uses",
+      "targets": [
+        "claim:workerfood-day",
+        "field:research/production-graph/workerfood.json#/allocation_only/work_hour_of_8/flour_oz",
+        "field:research/production-graph/workerfood.json#/allocation_only/work_hour_of_7/flour_oz"
+      ],
+      "locator": "research/production-graph/workerfood.md#what-changes-after-the-hour",
+      "reason": "Apply two work schedules to exactly the same person-day."
+    },
+    {
+      "source": "claim:workerfood-hour",
+      "relation": "assumes",
+      "targets": ["assumption:workerfood-orders"],
+      "locator": "research/production-graph/workerfood.md#what-changes-after-the-hour",
+      "reason": "Only the fixed basket case gives the stated zero. The balances cannot measure an incremental calorie response."
+    },
+    {
+      "source": "research/production-graph/workerfood.md",
+      "relation": "context",
+      "targets": ["q:capacity.graph", "q:capacity.factory", "q:capacity.software"],
+      "locator": "research/production-graph/workerfood.md#what-changes-after-the-hour",
+      "reason": "Motivate tracing a physical requirement after a software change without claiming a measured coding speedup."
+    }
+  ]
+}

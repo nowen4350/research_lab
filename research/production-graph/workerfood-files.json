@@ -1,0 +1,42 @@
+{
+  "as_of": "2026-12-27",
+  "directory": "workerfood/v1",
+  "documents": {
+    "wheat.xlsx": {
+      "url": "https://www.ers.usda.gov/media/5706/wheat-data-all-years.xlsx?v=45217",
+      "sha256": "9d20409d1dea5c9cb2182e9ef92aeebbf33df07a49cca1c40f79b7374a81a2b8",
+      "bytes": 832012,
+      "edition": "USDA ERS Wheat Data, Contents A50, December 10, 2026",
+      "tables": {
+        "Table29": "A39:I39, 2025 disappearance, product weights and population in notes 2–4",
+        "Table28": "A40:E40, 2025 commercial milling and millfeed, notes 1–2",
+        "Table14": "A430:G441, January–December 2025 grain equivalents, notes 1–4",
+        "Table01": "A162:F162, all wheat, 2025/26 June–May, harvested area, production and yield"
+      }
+    },
+    "ers.html": {
+      "url": "https://www.ers.usda.gov/data-products/wheat-data/documentation",
+      "sha256": "afb973434b8dc7565e42775f909e0453c38edd99fd7fbad740bd940747896dc8",
+      "bytes": 69340,
+      "format": "html",
+      "scope": "USDA ERS, September 16, 2026. Conversion Factors, Food Use Data, Flour Production and Prices.",
+      "checks": [
+        {"text": "1 bushel of wheat = 60 pounds"},
+        {"text": "nonmilled food use – food exports"},
+        {"text": "residents plus Armed Forces overseas"}
+      ]
+    },
+    "nist.pdf": {
+      "url": "https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf",
+      "sha256": "244294a5c8b344ab439111c43fb753ab825f6521eaf34147b0fb1339fa8e5ff3",
+      "bytes": 1069300,
+      "format": "pdf",
+      "scope": "NIST Handbook 44 (2024), Appendix C, US customary mass and area.",
+      "checks": [
+        {"page": 7, "text": "16 ounces = 1 pound"},
+        {"page": 7, "text": "100 pounds = 1 hundredweight"},
+        {"page": 25, "text": "1 acre 43 560 square feet"}
+      ]
+    }
+  }
+}
