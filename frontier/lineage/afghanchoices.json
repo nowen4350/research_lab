@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:afghanchoices-kandahar",
+      "title": "Kandahar assignment, follow-up, cash earnings and indirect survey responses",
+      "status": "observed",
+      "test": "Separate the 1,168 matched IDs from all 2,597 training assignments. Check signs and confidence intervals against the printed article."
+    },
+    {
+      "id": "evidence:afghanchoices-helmand",
+      "title": "Retrospective accounts of membership and pressure in Helmand",
+      "status": "observed",
+      "test": "Distinguish the 53 Helmand commander and fighter interviews from other members and elders. Check who described joblessness."
+    },
+    {
+      "id": "assumption:afghanchoices-proxy",
+      "title": "Greater relative support uniquely indicates a greater willingness to incur personal danger voluntarily",
+      "status": "contested",
+      "test": "Hold the index contrast fixed while reversing its Taliban component. Seek records covering voluntary acceptance, refusal and coercion at comparable risk."
+    },
+    {
+      "id": "claim:afghanchoices-limits",
+      "title": "Kandahar training improved reported cash earnings on one measure. The two studies leave voluntary risk acceptance unidentified.",
+      "status": "exploratory",
+      "test": "Reconcile follow-up and assignment. Look for linked, independently recorded choices among people with and without a usable alternative, including nonparticipants."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/afghanchoices.md",
+      "relation": "reports",
+      "targets": ["claim:afghanchoices-limits"],
+      "locator": "research/leverage/afghanchoices.md#the-agency-premise",
+      "reason": "Evaluate the evidence for voluntary acceptance at a given risk."
+    },
+    {
+      "source": "research/leverage/afghanchoices.md",
+      "relation": "uses",
+      "targets": ["research/leverage/afghanchoices.py", "research/leverage/test_afghanchoices.py", "research/leverage/afghanchoices.json", "research/leverage/afghanchoices-files.json"],
+      "locator": "research/leverage/afghanchoices.md#replay",
+      "reason": "Reconcile samples, published contrasts and the counterexample against two pinned documents."
+    },
+    {
+      "source": "evidence:afghanchoices-kandahar",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/afghanchoices-files.json#/documents/trial",
+        "research/leverage/afghanchoices.json",
+        "https://www.cambridge.org/core/journals/american-political-science-review/article/can-economic-assistance-shape-combatant-support-in-wartime-experimental-evidence-from-afghanistan/CDD1F42DC1506A23A1AF3B9FA20F4A12"
+      ],
+      "locator": "research/leverage/afghanchoices.md#kandahar",
+      "reason": "Lyall, Zhou and Imai PDF pp. 6–10, 12–13 and 15. Figure 2 and Table 1 distinguish assignment groups from respondents and interaction from marginal effects."
+    },
+    {
+      "source": "evidence:afghanchoices-helmand",
+      "relation": "uses",
+      "targets": ["research/leverage/afghanchoices-files.json#/documents/interviews", "research/leverage/afghanchoices.json"],
+      "locator": "research/leverage/afghanchoices.md#helmand",
+      "reason": "Farrell and Giustozzi pp. 846 and 853–54 separate methods, personal accounts and an elder’s attribution."
+    },
+    {
+      "source": "assumption:afghanchoices-proxy",
+      "relation": "challenged_by",
+      "targets": ["evidence:afghanchoices-kandahar", "evidence:afghanchoices-helmand"],
+      "locator": "research/leverage/afghanchoices.md#the-agency-premise",
+      "reason": "Relative responses mix two components. Accounts of participation include social pressure and a reported penalty for refusal."
+    },
+    {
+      "source": "claim:afghanchoices-limits",
+      "relation": "uses",
+      "targets": ["evidence:afghanchoices-kandahar", "evidence:afghanchoices-helmand", "research/leverage/afghanchoices.py"],
+      "locator": "research/leverage/afghanchoices.md#the-agency-premise",
+      "reason": "Reproduce two possible component changes and compare the observed choices with the proposed interpretation."
+    },
+    {
+      "source": "research/leverage/afghanchoices.md",
+      "relation": "uses",
+      "targets": ["assumption:afghanchoices-proxy"],
+      "locator": "research/leverage/afghanchoices.md#the-agency-premise",
+      "reason": "Test this proposed interpretation with opposite changes in one component at a fixed relative difference. The conclusion does not assume it holds."
+    },
+    {
+      "source": "research/leverage/afghanchoices.md",
+      "relation": "context",
+      "targets": ["q:worlds.power", "research/leverage/collective.md"],
+      "locator": "research/leverage/afghanchoices.md#the-agency-premise",
+      "reason": "A possible connection to refusal and outside options. The proxy is under review and supplies no worker effect."
+    }
+  ]
+}

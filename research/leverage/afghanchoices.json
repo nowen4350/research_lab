@@ -1,0 +1,41 @@
+{
+  "trial": {
+    "assignment": {
+      "source": "Figure 2 and Table 1. Rows are training assignment, columns are cash, cash control, ineligible for cash.",
+      "training": [313, 312, 673],
+      "waitlist": [273, 270, 756],
+      "total": 2597,
+      "cash_eligible": 1168,
+      "cash_assigned": 586
+    },
+    "responses": {"first": 1862, "second": 1712, "both": 1322},
+    "index": {
+      "measure": "randomized response willingness",
+      "difference": "Taliban minus government",
+      "items": [4, 5],
+      "observed_joining": null
+    },
+    "unit": "percentage points",
+    "columns": ["ITT", "lower 95%", "upper 95%"],
+    "estimates": {
+      "training_earned_cash_second": [5.3, 0.7, 9.8],
+      "cash_index_first": [-9.6, -17.6, -1.6],
+      "cash_index_waitlist_second": [10.8, 1.4, 20.2],
+      "cash_index_interaction_second": [-16.7, -29.8, -3.5],
+      "male_enlistment_interaction_second": [38.1, 16, 60.3]
+    },
+    "index_no_detectable_difference": ["training_first", "training_second", "cash_second"]
+  },
+  "interviews": {
+    "helmand_commanders_and_fighters": 53,
+    "members_elsewhere": 49,
+    "elders": 58,
+    "joblessness_example_speaker": "elder",
+    "forced_share": null,
+    "eligible_nonjoiners": null
+  },
+  "illustration": {
+    "description": "Invented changes in the two willingness indices, in percentage points. Each reproduces the cash contrast on the waitlist at second follow-up.",
+    "changes": [[10.8, 0], [-2, -12.8]]
+  }
+}
