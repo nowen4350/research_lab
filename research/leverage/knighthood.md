@@ -44,3 +44,5 @@ uv run --locked --offline python research/leverage/knighthood.py --root .local
 ```
 
 The [seven records](knighthood.json) are exploratory. [Six saved files and the local search log](knighthood-files.json) cover five works. Six abstract searches gave no hits. The two translations share one witness. Hopkinson dates the call to 1197–98 (p. 217, n. 28). The [saved transcription](https://www.readkong.com/page/ultra-mare-in-servicio-domini-regis-english-barons-and-the-1741868) covers both cited pages. The [private check](knighthood.py) verifies bytes and passages in `.local/knighthood/v1/`, reads six terms and recounts the list in quarters, excluding itemized breakdowns. Interpretation remains manual. [Tests](test_knighthood.py) · [Dependencies](../../frontier/lineage/knighthood.json).
+
+[Release collective-v1](../../releases/collective-v1.json) pins the code and inputs. Run `just replay collective-v1 knighthood`, `just replay collective-v1 collective-data` and `just replay collective-v1 knowledge`.

@@ -29,7 +29,10 @@
     {
       "source": "research/leverage/knighthood.md",
       "relation": "reports",
-      "targets": ["claim:knighthood-fees", "claim:knighthood-control"],
+      "targets": [
+        "claim:knighthood-fees",
+        "claim:knighthood-control"
+      ],
       "locator": "research/leverage/knighthood.md#who-could-say-no",
       "reason": "Distinguish dated obligations and expenses from control of the call and of legal review."
     },
@@ -74,14 +77,18 @@
     {
       "source": "assumption:knighthood-substitutes",
       "relation": "calibrated_by",
-      "targets": ["evidence:knighthood-service"],
+      "targets": [
+        "evidence:knighthood-service"
+      ],
       "locator": "research/leverage/knighthood.md#when-a-knight-did-command",
       "reason": "Jocelin describes acceptance by Richard and a later bargain with tenants. Prior assent might be omitted."
     },
     {
       "source": "claim:knighthood-control",
       "relation": "assumes",
-      "targets": ["assumption:knighthood-substitutes"],
+      "targets": [
+        "assumption:knighthood-substitutes"
+      ],
       "locator": "research/leverage/knighthood.md#when-a-knight-did-command",
       "reason": "Replacing the tenants weakens their veto only if they cannot block the hires."
     },
@@ -101,9 +108,20 @@
     {
       "source": "research/leverage/knighthood.md",
       "relation": "context",
-      "targets": ["q:worlds.power"],
+      "targets": [
+        "q:worlds.power"
+      ],
       "locator": "research/leverage/knighthood.md#when-a-knight-did-command",
       "reason": "Compare a cheaper fallback after refusal with independent control. No forecast of modern leverage or violence follows."
+    },
+    {
+      "source": "research/leverage/knighthood.md",
+      "relation": "uses",
+      "targets": [
+        "releases/collective-v1.json"
+      ],
+      "locator": "research/leverage/knighthood.md#replay",
+      "reason": "Recover the code and files used for this comparison."
     }
   ]
 }

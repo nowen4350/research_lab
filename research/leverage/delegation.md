@@ -44,3 +44,5 @@ uv run --locked --offline python -m pytest -q research/leverage/test_delegation.
 Run from the repository root. The public check compares dates, scopes and people. The private replay checks nine files, 30 passages and the names in the opinion, pardon notice and four sentence records. Swapping two sentence recipients preserved the public count but failed against the register. Historical judgments are hand coded.
 
 On 27 December 2026, `lab-papers search --source both --scope abstract --order newest --limit 4` found zero records for each of `"Nisour Square"`, `"Blackwater" "Iraq"`, `"Wagner Group" "Africa"` and `"private military" "delegation"` across all years in PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69`. Those indexes miss legal and investigative records. This comparison is exploratory.
+
+[Release collective-v1](../../releases/collective-v1.json) pins the code and inputs. Run `just replay collective-v1 delegation`, `just replay collective-v1 collective-data` and `just replay collective-v1 knowledge`.

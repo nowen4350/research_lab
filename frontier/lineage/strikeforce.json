@@ -23,7 +23,10 @@
     {
       "source": "research/leverage/strikeforce.md",
       "relation": "reports",
-      "targets": ["claim:strikeforce-authority", "claim:strikeforce-scope"],
+      "targets": [
+        "claim:strikeforce-authority",
+        "claim:strikeforce-scope"
+      ],
       "locator": "research/leverage/strikeforce.md#who-made-the-decision",
       "reason": "Compare power to request, fund, appoint and command in selected conflicts."
     },
@@ -84,16 +87,30 @@
     {
       "source": "claim:strikeforce-scope",
       "relation": "uses",
-      "targets": ["evidence:strikeforce-roles", "research/leverage/strikeforce-files.json#/documents/steel.pdf"],
+      "targets": [
+        "evidence:strikeforce-roles",
+        "research/leverage/strikeforce-files.json#/documents/steel.pdf"
+      ],
       "locator": "research/leverage/strikeforce.md#a-test-in-1937",
       "reason": "Test disappearance against the gate guards while attributing dispersal to the public force."
     },
     {
       "source": "research/leverage/strikeforce.md",
       "relation": "context",
-      "targets": ["q:worlds.power"],
+      "targets": [
+        "q:worlds.power"
+      ],
       "locator": "research/leverage/strikeforce.md#a-test-in-1937",
       "reason": "Distinguishing a request from implementation informs the leverage question. These cases do not measure a software shock."
+    },
+    {
+      "source": "research/leverage/strikeforce.md",
+      "relation": "uses",
+      "targets": [
+        "releases/collective-v1.json"
+      ],
+      "locator": "research/leverage/strikeforce.md#replay",
+      "reason": "Recover the code and files used for this comparison."
     }
   ]
 }
