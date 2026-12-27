@@ -677,6 +677,14 @@ verify-continuity:
 verify-continuity-data root=".local":
     PYTHONPATH=.:research/production-graph uv run --locked --offline python research/continuity/continuity_replay.py --data {{quote(root)}}/continuity/v1
 
+# Official appointments, historical handovers and the scope of each risk claim.
+verify-succession:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/succession.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_succession.py
+
+verify-succession-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/succession.py --raw {{quote(root)}}/succession/v1/raw
+
 # Public arithmetic, registered decisions, simulated games and generated checks.
 verify-leverage:
     PYTHONPATH=. uv run --locked --offline python research/leverage/leverage_replay.py

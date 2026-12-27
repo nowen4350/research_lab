@@ -4,6 +4,10 @@
 
 [Replay](#replay) · [Nine locked comparisons](#nine-locked-comparisons) · [Assumptions to challenge](#assumptions-to-challenge)
 
+## If China changes leaders
+
+[Who could succeed Xi Jinping?](succession.md) A presidential vacancy has a named successor. Leadership of the Party and the military requires further decisions. A contested transition could prolong coercion even if rivals block costlier action. Run `just verify-succession` for the historical comparisons and `just verify-succession-data .local` for the saved evidence.
+
 ## What we found
 
 | Question | Best-supported answer |
