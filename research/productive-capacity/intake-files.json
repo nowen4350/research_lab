@@ -1,0 +1,219 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "directory": "office-output/v1",
+  "locator": "One-based PDF pages, including covers. Numeric keys feed the public calculation. Where embedded Chinese fonts lack Unicode mappings, check the digits offline and review the headings visually against the linked versions.",
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "search": "lab-papers --json search QUERY --scope abstract --limit 5, both sources, all years, newest first",
+    "columns": ["query", "PubMed", "arXiv"],
+    "first_pass": [
+      ["Lemonade \"insurance claims\"", 0, 0],
+      ["ZhongAn claims", 0, 0],
+      ["\"Ping An\" \"insurance claims\" automation", 0, 0],
+      ["\"claims processing\" automation insurance", 2, 2],
+      ["\"claims adjudication\" automation", 0, 0],
+      ["众安 理赔", 0, 0],
+      ["Lemonade \"AI Jim\"", 0, 0],
+      ["\"claims\" \"straight through processing\"", 0, 0]
+    ],
+    "followup": [
+      ["\"Nova Insight\" claims", 0, 0],
+      ["\"Lop Nur\" insurance", 0, 0],
+      ["\"claims adjusters\" automation", 0, 0],
+      ["\"ZhongAn\" insurance", 0, 0]
+    ],
+    "screen": "Titles on agent insurance (arxiv:2607.13230), motor AI architecture (arxiv:2603.18508), student insurance (pmid:42152065) and Ghana deployment (pmid:36197932) did not identify an issuer cohort. No paper coefficient used. These indexes miss regulatory filings and many business reports.",
+    "selection": "Exploratory. Followed 2025 claims disclosures from Lemonade, China Life, Ping An and ZhongAn to the named service provider reporting both annual cases and exceptions. Prefer annual average to best result, a decision to a notification, and segregated handling expense to claims paid. No coverage inference from this search."
+  },
+  "reused": {
+    "onet.zip": {
+      "release": "bottlenecks-v1",
+      "original_path": "capacity-180/work/onet.zip",
+      "ledger": "bottleneck-files.json",
+      "table": "db_31_1_csv/task_ratings.csv",
+      "occupation": "43-9041.00",
+      "scale": "RT",
+      "date": "08/2022",
+      "columns": ["task_id", "relevance_pct", "N", "lower", "upper"],
+      "rows": [
+        [23313, 85.32, 97, 73.8163, 92.2913],
+        [23317, 94.76, 97, 86.1821, 98.1252]
+      ]
+    }
+  },
+  "documents": {
+    "za-supplier.pdf": {
+      "url": "https://www.hkexnews.hk/app/sehk/2026/108441/a131960/sehk26041301054_c.pdf",
+      "bytes": 2831594,
+      "sha256": "274a5d525224a987b449931b402e322eb8c7c6d3558f761c055f6cf4bc5dca8f",
+      "format": "pdf",
+      "locator": "Nova Insight, April 2026 application proof, Chinese business section. Printed pp. 136, 140 and 152. Annual counts in millions, automatic review percentages and separately supported ZhongAn products.",
+      "checks": [
+        {"page": 19, "text": "96.7%"},
+        {"page": 19, "text": "22.6%"},
+        {"page": 19, "text": "3.3%"},
+        {"page": 23, "key": "cases_cn", "text": "3.6 3.7 5.3"},
+        {"page": 23, "key": "automatic_cn", "text": "41.5 62.7 74.1"},
+        {"page": 35, "text": "67.6%"}
+      ]
+    },
+    "za-supplier-en.pdf": {
+      "url": "https://www1.hkexnews.hk/app/sehk/2026/108441/documents/sehk26041301037.pdf",
+      "bytes": 5065513,
+      "sha256": "dfeb8174aa753ec77b0b1f56d54de8fa71d1baa416e6513c386f0cd1010604c1",
+      "format": "pdf",
+      "locator": "Same draft in English. Key operating metrics 2023–25 and notes 2–4, claim solutions, pricing, revenue and gross profit by business line (amounts in RMB thousands alternating with percentages), revenue recognition, related parties, business combination.",
+      "checks": [
+        {"page": 1, "text": "NOVA INSIGHT TECHNOLOGY LIMITED"},
+        {"page": 12, "key": "growth", "text": "43.2%"},
+        {"page": 145, "key": "peak", "text": "up to 85.0%"},
+        {"page": 145, "text": "RMB3,000"},
+        {"page": 145, "text": "settlement results to clients"},
+        {"page": 145, "key": "own", "text": "96.7%"},
+        {"page": 145, "key": "own_manual", "text": "22.6%"},
+        {"page": 145, "key": "external", "text": "3.3%"},
+        {"page": 146, "text": "offline investigation"},
+        {"page": 149, "key": "cases", "text": "3.6 3.7 5.3"},
+        {"page": 149, "key": "automatic", "text": "41.5 62.7 74.1"},
+        {"page": 149, "text": "settled without manual intervention"},
+        {"page": 149, "text": "1.9 1.0 1.0"},
+        {"page": 149, "text": "96.0 98.0"},
+        {"page": 160, "text": "RMB5.0 to RMB1,200.0"},
+        {"page": 160, "text": "penalties"},
+        {"page": 161, "text": "67.6%"},
+        {"page": 161, "text": "not the sole service provider"},
+        {"page": 221, "key": "review_revenue", "text": "144,376 22.1 139,175 14.7 218,705 21.4"},
+        {"page": 222, "key": "review_gross_profit", "text": "38,097 26.4 43,611 31.3 62,325 28.5"},
+        {"page": 225, "text": "Guangzhou Tianxin"},
+        {"page": 311, "text": "delivery and acceptance"},
+        {"page": 315, "text": "Chinese mainland"},
+        {"page": 315, "key": "za_sales", "text": "404,736 427,046 443,225"},
+        {"page": 343, "key": "tianxin", "text": "RMB47,215,000"}
+      ]
+    },
+    "zhongan-esg-2025.pdf": {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803196_c.pdf",
+      "bytes": 20192852,
+      "sha256": "12d9a1dcd50f496f1d286ae6de5a2e5cf2614390df4e293e2e314cdec20462f2",
+      "format": "pdf",
+      "locator": "ZhongAn 2025 ESG, printed p. 35, health claims. Users and cases have different denominators.",
+      "checks": [
+        {"page": 37, "text": "健康險智能理賠"},
+        {"page": 37, "text": "超過 50% 案件實現全流程自動審核"},
+        {"page": 37, "text": "超過 76% 用戶"}
+      ]
+    },
+    "zhongan-2025.pdf": {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803176_c.pdf",
+      "bytes": 9420084,
+      "sha256": "ea8c839b7f9fe18fc0beb7e57f49c968315b6d346f7341212353cb9ed97f2331",
+      "format": "pdf",
+      "locator": "ZhongAn 2025 annual report. Associates and related parties. Note 40(h) fees and commissions and (j) purchases of goods and other services, Nova Insight group, RMB thousands, 2025 then 2024.",
+      "checks": [
+        {"page": 158, "text": "Nova Insight Technology Limited"},
+        {"page": 176, "text": "Nova Insight"},
+        {"page": 176, "key": "za_fees", "text": "47,296 51,894"},
+        {"page": 176, "key": "za_goods", "text": "373,782 364,937"}
+      ]
+    },
+    "lmnd-2025.pdf": {
+      "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/docs/LMND-2025-Form-10-K_FINAL.pdf",
+      "bytes": 1849675,
+      "sha256": "fd7cabd8a038b99b5a0427c37d7156120c23b2ca07b41d5581353d6422882698",
+      "format": "pdf",
+      "locator": "Lemonade 2025 10-K. AI Jim and claims handling. Incurred loss tables, rightmost reported counts for accident years 2022 and 2025, as of December 2025. Last cell of each row is a count, preceding cells are USD millions.",
+      "sec_crosscheck": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm",
+      "checks": [
+        {"page": 7, "text": "United States and Europe"},
+        {"page": 8, "key": "first_notice", "text": "96%"},
+        {"page": 8, "key": "start_finish", "text": "roughly 55%"},
+        {"page": 12, "text": "paid or declined"},
+        {"page": 12, "text": "standard pet claims"},
+        {"page": 123, "text": "by loss occurrence"},
+        {"page": 123, "text": "liability or payment"},
+        {"page": 123, "key": "home22", "text": "94.0 1.4 56,105"},
+        {"page": 123, "key": "home25", "text": "179.3 51.0 68,526"},
+        {"page": 124, "key": "pet22", "text": "25.1 — 375,674"},
+        {"page": 124, "key": "pet25", "text": "129.7 6.2 963,770"},
+        {"page": 125, "key": "car22", "text": "89.5 3.1 46,802"},
+        {"page": 125, "key": "car25", "text": "63.1 24.1 25,923"},
+        {"page": 125, "text": "retrospectively includes Metromile"},
+        {"page": 125, "text": "Lemonade Re SPC"}
+      ]
+    },
+    "lmnd-q324.pdf": {
+      "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/2025/04/LMND-Q3-2024-SHL-Final-10-30-24.pdf",
+      "bytes": 2708245,
+      "sha256": "571e66c8fcf8543ac440d338c436c4badbc2971f84128b1eb48423a705018220",
+      "format": "pdf",
+      "locator": "Historical Operating Metrics (USD millions) and Insurance Supplement, quarters ending September 2024.",
+      "checks": [
+        {"page": 27, "key": "gep_24_letter", "text": "136.4 $ 151.3 $ 154.2 $ 163.9 $ 173.2 $ 181.0 $ 187.9 $ 199.9 $ 213.1"},
+        {"page": 34, "key": "lae_24_letter", "text": "LAE (excl. PPD) 11% 9% 9% 9% 9%"}
+      ]
+    },
+    "lmnd-q325.pdf": {
+      "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/2025/11/LMND-Shareholder-Letter_Q3_25.pdf",
+      "bytes": 200906,
+      "sha256": "c7ce922f93b4f364d030cef4bd4aa1bb1d5d9f1d30ea0d139f980b564306bd82",
+      "format": "pdf",
+      "locator": "Q3 2025 shareholder letter. LAE ratio excludes prior period development. Compare endpoints on Q3 22–Q3 25 chart.",
+      "checks": [
+        {"page": 5, "text": "divided by gross earned premium"},
+        {"page": 6, "key": "lae", "text": "13% 11% 9% 7%"},
+        {"page": 6, "text": "Q3 22 Q3 23 Q3 24 Q3 25"},
+        {"page": 6, "text": "excl. prior period development"},
+        {"page": 6, "key": "volume_floor", "text": ">2.5x"},
+        {"page": 6, "text": "department shrank"},
+        {"page": 7, "text": "material LAE improvements"},
+        {"page": 29, "key": "gep_25_letter", "text": "173.2 $ 181.0 $ 187.9 $ 199.9 $ 213.1 $ 226.4 $ 233.6 $ 252.3 $ 274.7"},
+        {"page": 36, "key": "lae_25_letter", "text": "LAE (excl. PPD) 9% 8% 8% 7% 7%"}
+      ]
+    },
+    "lmnd-q326.pdf": {
+      "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/docs/LMND-Shareholder-Letter-Q3-2026.pdf",
+      "bytes": 292646,
+      "sha256": "219fc4afe7ed332905aa413740046fa6d1c0e961eacf384b9cea40f031b9f784",
+      "format": "pdf",
+      "locator": "Historical Operating Metrics (USD millions) and Insurance Supplement, quarters ending September 2026.",
+      "checks": [
+        {"page": 27, "key": "gep_26_letter", "text": "213.1 $ 226.4 $ 233.6 $ 252.3 $ 274.7 $ 290.2 $ 306.2 $ 332.4 $ 364.1"},
+        {"page": 34, "key": "lae_26_letter", "text": "LAE (excl. PPD) 7% 6% 6% 5% 5%"}
+      ]
+    },
+    "lmnd-10q22.pdf": {
+      "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/2025/04/Q3-2022.pdf",
+      "bytes": 537310,
+      "sha256": "d823e39671492a5b4e6b7f65fa894b9219c6fa608aec5e6dd62736793eff4c54",
+      "format": "pdf",
+      "locator": "Lemonade Q3 2022 10-Q. Gross earned premium, first three-month column in USD millions.",
+      "checks": [
+        {"page": 30, "text": "July 28, 2022"},
+        {"page": 30, "text": "include those of Metromile"},
+        {"page": 36, "key": "gep22", "text": "Gross earned premium $ 136.4"}
+      ]
+    },
+    "lmnd-10q23.pdf": {
+      "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/2025/04/Q3-2023.pdf",
+      "bytes": 542592,
+      "sha256": "a1936242cb78c4521fc3d8d8c7ff3264454418c19003b56dcb6d19d8b7b8ebb3",
+      "format": "pdf",
+      "locator": "Q3 2023 10-Q. Gross earned premium in USD millions for Q3 2023 and Q3 2022.",
+      "checks": [
+        {"page": 38, "key": "gep23", "text": "Gross earned premium $ 173.2 $ 136.4"}
+      ]
+    },
+    "lmnd-10q25.pdf": {
+      "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/2025/11/LMND-Q3-2025-Form-10-Q_FINAL.pdf",
+      "bytes": 549421,
+      "sha256": "c23dae4eadb808ef08a1e59089cc4358d48f099c6dd42b3918224eab1faaaa9d",
+      "format": "pdf",
+      "locator": "Lemonade Q3 2025 10-Q. Gross earned premium, three-month columns for Q3 2025 and 2024 in USD millions.",
+      "checks": [
+        {"page": 28, "text": "Texas in December 2022"},
+        {"page": 31, "key": "gep25", "text": "Gross earned premium $ 274.7 $ 213.1"}
+      ]
+    }
+  }
+}

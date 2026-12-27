@@ -1,0 +1,333 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:intake-nova",
+      "status": "observed",
+      "title": "Nova Insight’s draft reports annual review counts, automation, internal manual intervention and administrator assistance",
+      "test": "Compare Chinese business pp. 19 and 23 to English PDF pp. 12, 145 and 149. Confirm that 96.7% includes 22.6% handled manually and recover the unrounded count behind 43.2% growth."
+    },
+    {
+      "id": "evidence:intake-invoices",
+      "status": "observed",
+      "title": "Nova review and investigation financial rows, Tianxin acquisition and ZhongAn’s overlapping disclosures",
+      "test": "Recompute margins from pp. 221–222, compare acquired revenue on p. 343 and reconcile insurer note 40(h,j) to the provider’s p. 315 across services and entities."
+    },
+    {
+      "id": "evidence:intake-jim",
+      "status": "observed",
+      "title": "Lemonade’s as-of first notices and full automation rates and separate occurrence tables",
+      "test": "Match 10-K PDF pp. 7–8, 12 and 123–125 to the SEC text. Check geographic scope, zero payments, development dates, acquisitions and retrospective car coverage."
+    },
+    {
+      "id": "evidence:intake-quarters",
+      "status": "observed",
+      "title": "Gross earned premiums and handling expense ratios before prior-period development",
+      "test": "Check September 2022–25 against three 10-Qs and a chart, then join the three overlapping five-quarter supplements through September 2026."
+    },
+    {
+      "id": "evidence:intake-clerks",
+      "status": "observed",
+      "title": "August 2022 US insurance processing clerk task relevance marginals",
+      "test": "Re-read unsuppressed incumbent RT rows 23313 and 23317, check the occupation, dates, sample sizes and reported intervals."
+    },
+    {
+      "id": "assumption:intake-rounding",
+      "status": "hypothesis",
+      "title": "Reported values round to the nearest displayed unit",
+      "test": "Ask whether the ratio is a rounded residual and whether growth uses unrounded counts. Widen expense tolerance to one point."
+    },
+    {
+      "id": "assumption:intake-mix",
+      "status": "scenario",
+      "title": "Invented allocations of RMB40 million cost and either 0.2 or 1 million reviews to Tianxin",
+      "test": "Replace both quantities with the acquired business’s actual disaggregated review and investigation ledger."
+    },
+    {
+      "id": "assumption:intake-coverage",
+      "status": "hypothesis",
+      "title": "The reported volume multiple covers the same quarterly work as the handling expense ratios",
+      "test": "Get the exact count by report date, business line and entity. Reconcile acquired and assumed business and the department’s third-party bills."
+    },
+    {
+      "id": "assumption:intake-work",
+      "status": "scenario",
+      "title": "A common book with equivalent outcomes, fourfold long-file cost and a recurring charge on every file",
+      "test": "Compare assignment-level elapsed time, all-party labor and independently upheld decisions, varying automated case selection and the pre-shock processing price."
+    },
+    {
+      "id": "assumption:intake-joint",
+      "status": "hypothesis",
+      "title": "Both clerk task marginals describe the same weighted population",
+      "test": "Obtain paired responses with survey weights and hours spent on each task. Equal sample sizes alone cannot establish pairing."
+    },
+    {
+      "id": "model:intake-work",
+      "status": "scenario",
+      "title": "Displaced work and remaining expense on a fixed book under two case assignments",
+      "test": "Sum costs file by file over 5,460 assignments. Check both sides of the long-file threshold and a shock to processing that is already cheap."
+    },
+    {
+      "id": "claim:intake-growth",
+      "status": "exploratory",
+      "title": "About 414,400 additional exceptions from growth offset 421,800 avoided at the old volume",
+      "test": "Enumerate the sixteen rounding corners, then impose the reported growth rate separately. Recheck 2025 after a 0.54% increase in time per remaining file."
+    },
+    {
+      "id": "claim:intake-cost",
+      "status": "exploratory",
+      "title": "Nova’s mixed service cost per review rose 14.24% but its legacy direction can reverse",
+      "test": "Remove acquired costs and reviews together. Verify that the counterparty disclosures cover the relevant services before using them to infer a price."
+    },
+    {
+      "id": "claim:intake-us",
+      "status": "exploratory",
+      "title": "Pet reports alone can support a 55% aggregate scenario, and annual occurrence counts do not verify quarterly claims growth",
+      "test": "Replace the 2025 report mix with the mix of eligible cases behind AI Jim’s rate. Request automated settlements and total filings for every line."
+    },
+    {
+      "id": "claim:intake-constant",
+      "status": "conditional",
+      "title": "One handling bill fits the five third quarters but fails across thirteen consecutive quarters at half-point tolerance",
+      "test": "Intersect all implied dollar intervals and check Q3 versus Q4 2023. Under a one-point tolerance, test $18 million again."
+    },
+    {
+      "id": "claim:intake-unit",
+      "status": "conditional",
+      "title": "If the quoted volume growth applies, handling expense per claim fell at least 51.6% from Q3 2022 to Q3 2025",
+      "test": "Divide the largest expense ratio allowed by the rounding bounds by the smallest volume multiple and validate the cohort match separately."
+    },
+    {
+      "id": "claim:intake-selection",
+      "status": "conditional",
+      "title": "Selecting 637 more long files reverses the cost ordering even at 55% versus 74.1% automation",
+      "test": "Swap 636 and 637 files in turn, vary the cost gap around 0.190809 per filing and allow every file to qualify at equal quality."
+    },
+    {
+      "id": "claim:intake-rent",
+      "status": "conditional",
+      "title": "A binding alternative can lower supplier contribution from 6,402.59 to 1,908.09 or zero on the same 10,000 files",
+      "test": "Reprice under buyer self-supply and an outside supplier able to match cost. Check ties, migration costs and whether the alternative can take the entire book."
+    },
+    {
+      "id": "claim:intake-overlap",
+      "status": "conditional",
+      "title": "At the published marginals the overlap of two processing clerk tasks is at least 80.08%",
+      "test": "Use inclusion-exclusion with the common population premise, then replace the marginals with joint time diaries."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/intake.md",
+      "relation": "reports",
+      "targets": [
+        "claim:intake-growth", "claim:intake-cost", "claim:intake-us",
+        "claim:intake-constant", "claim:intake-unit", "claim:intake-selection",
+        "claim:intake-rent", "claim:intake-overlap"
+      ],
+      "locator": "research/productive-capacity/intake.md",
+      "reason": "Separate operational counts and financial diagnostics from the conditional comparison at a common workload."
+    },
+    {
+      "source": "research/productive-capacity/intake.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/intake-files.json",
+        "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm"
+      ],
+      "locator": "research/productive-capacity/intake.md#replay",
+      "reason": "The ledger records the local library screen and selected probes. EDGAR cross-checks the issuer copy archived for replay."
+    },
+    {
+      "source": "evidence:intake-nova",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/intake-files.json#/documents/za-supplier.pdf",
+        "research/productive-capacity/intake-files.json#/documents/za-supplier-en.pdf"
+      ],
+      "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
+      "reason": "Match annual cases in millions and average rates across languages. Use the disclosed division of work and a separate growth statement."
+    },
+    {
+      "source": "evidence:intake-invoices",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/intake-files.json#/documents/za-supplier-en.pdf",
+        "research/productive-capacity/intake-files.json#/documents/zhongan-2025.pdf",
+        "research/productive-capacity/intake-files.json#/documents/zhongan-esg-2025.pdf"
+      ],
+      "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
+      "reason": "Compare related parties across reports, keep users distinct from cases and exclude unrelated software and health management from the supplier index."
+    },
+    {
+      "source": "evidence:intake-jim",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/intake-files.json#/documents/lmnd-2025.pdf"],
+      "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
+      "reason": "Count home and renters, pet and car occurrences independently of the unaudited operating description."
+    },
+    {
+      "source": "evidence:intake-quarters",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/intake-files.json#/documents/lmnd-q324.pdf",
+        "research/productive-capacity/intake-files.json#/documents/lmnd-q325.pdf",
+        "research/productive-capacity/intake-files.json#/documents/lmnd-q326.pdf",
+        "research/productive-capacity/intake-files.json#/documents/lmnd-10q22.pdf",
+        "research/productive-capacity/intake-files.json#/documents/lmnd-10q23.pdf",
+        "research/productive-capacity/intake-files.json#/documents/lmnd-10q25.pdf"
+      ],
+      "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
+      "reason": "Align Q3 filings and expense ratios before testing the intervening quarters. Use overlapping filed premium columns to check order."
+    },
+    {
+      "source": "evidence:intake-clerks",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/onet.zip",
+        "releases/bottlenecks-v1.json#/files/capacity-180~1work~1onet.zip",
+        "research/productive-capacity/bottleneck_data.py"
+      ],
+      "locator": "research/productive-capacity/intake.md#replay",
+      "reason": "Read two task ratings from the released O*NET 31.1 archive with the existing CSV reader. No training estimates transfer."
+    },
+    {
+      "source": "research/productive-capacity/intake.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/intake.py",
+        "research/productive-capacity/test_intake.py",
+        "research/productive-capacity/bottleneck_data.py",
+        "data/evidence.py"
+      ],
+      "locator": "research/productive-capacity/intake.md#replay",
+      "reason": "Check sizes, digests and PDF probes and run exact public calculations and synthetic counterexamples."
+    },
+    {
+      "source": "claim:intake-growth",
+      "relation": "uses",
+      "targets": ["evidence:intake-nova", "research/productive-capacity/intake.py"],
+      "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
+      "reason": "Hold 2024 volume fixed for the rate change and use the 2025 rate for the extra volume."
+    },
+    {
+      "source": "claim:intake-growth",
+      "relation": "assumes",
+      "targets": ["assumption:intake-rounding"],
+      "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
+      "reason": "The residual change bounds reflect volume and share precision."
+    },
+    {
+      "source": "claim:intake-cost",
+      "relation": "uses",
+      "targets": ["evidence:intake-nova", "evidence:intake-invoices", "research/productive-capacity/intake.py"],
+      "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
+      "reason": "Divide revenue less gross profit in the review and investigation line by reported reviews."
+    },
+    {
+      "source": "claim:intake-cost",
+      "relation": "assumes",
+      "targets": ["assumption:intake-mix", "assumption:intake-rounding"],
+      "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
+      "reason": "Volume rounding and the unknown scope of acquired operations have different effects."
+    },
+    {
+      "source": "claim:intake-us",
+      "relation": "uses",
+      "targets": [
+        "evidence:intake-jim", "research/productive-capacity/intake-files.json#/documents/lmnd-q325.pdf",
+        "research/productive-capacity/intake.py"
+      ],
+      "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
+      "reason": "Use occurrence mix for a feasibility example and compare the annual count multiple to management’s quarterly assertion."
+    },
+    {
+      "source": "claim:intake-constant",
+      "relation": "uses",
+      "targets": ["evidence:intake-quarters", "research/productive-capacity/intake.py"],
+      "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
+      "reason": "A flat bill needs to belong to every expense interval."
+    },
+    {
+      "source": "claim:intake-constant",
+      "relation": "assumes",
+      "targets": ["assumption:intake-rounding"],
+      "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
+      "reason": "The rejection turns on the reporting tolerance."
+    },
+    {
+      "source": "claim:intake-unit",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/intake-files.json#/documents/lmnd-q325.pdf",
+        "research/productive-capacity/intake-files.json#/documents/lmnd-10q22.pdf",
+        "research/productive-capacity/intake-files.json#/documents/lmnd-10q25.pdf",
+        "research/productive-capacity/intake.py"
+      ],
+      "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
+      "reason": "Only Q3 2022 and 2025 ratios, the reported volume floor and the two corresponding premiums enter this bound."
+    },
+    {
+      "source": "claim:intake-unit",
+      "relation": "assumes",
+      "targets": ["assumption:intake-coverage", "assumption:intake-rounding"],
+      "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
+      "reason": "The bound requires the same population in numerator and denominator."
+    },
+    {
+      "source": "model:intake-work",
+      "relation": "uses",
+      "targets": ["evidence:intake-jim", "evidence:intake-nova", "research/productive-capacity/intake.py", "research/productive-capacity/test_intake.py"],
+      "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
+      "reason": "Use only the two reported automation shares to choose illustrative file counts."
+    },
+    {
+      "source": "model:intake-work",
+      "relation": "assumes",
+      "targets": ["assumption:intake-work"],
+      "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
+      "reason": "The mix, expense schedule, quality requirement and eligibility of long files are invented."
+    },
+    {
+      "source": "claim:intake-selection",
+      "relation": "uses",
+      "targets": ["model:intake-work"],
+      "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
+      "reason": "Each additional long case displaces three more old units without changing the number completed."
+    },
+    {
+      "source": "claim:intake-rent",
+      "relation": "uses",
+      "targets": ["model:intake-work", "claim:optimizing"],
+      "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
+      "reason": "Treat the whole book as one order, reuse acceptance at the outside cost, and consider a responsive rival separately."
+    },
+    {
+      "source": "claim:intake-overlap",
+      "relation": "uses",
+      "targets": ["evidence:intake-clerks", "research/productive-capacity/intake.py"],
+      "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
+      "reason": "Combine relevance marginals without assuming task independence."
+    },
+    {
+      "source": "claim:intake-overlap",
+      "relation": "assumes",
+      "targets": ["assumption:intake-joint"],
+      "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
+      "reason": "The bounds need a common population."
+    },
+    {
+      "source": "q:worlds.review",
+      "relation": "context",
+      "targets": ["claim:intake-growth", "claim:intake-unit"],
+      "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
+      "reason": "A separate sector illustrates the need for all-party time and accepted outcomes. It does not complete the software-assignment test."
+    },
+    {
+      "source": "q:worlds.institutions",
+      "relation": "context",
+      "targets": ["claim:intake-rent"],
+      "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
+      "reason": "Whether the whole service can move to a rival matters for the division of savings."
+    }
+  ]
+}
