@@ -1131,3 +1131,10 @@ verify-intake:
 
 verify-intake-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/productive-capacity/intake.py --root {{quote(root)}}
+
+verify-desk:
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/desk.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity/test_desk.py
+
+verify-desk-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/desk.py --root {{quote(root)}}

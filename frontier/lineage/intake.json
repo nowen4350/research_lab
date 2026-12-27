@@ -120,9 +120,14 @@
       "source": "research/productive-capacity/intake.md",
       "relation": "reports",
       "targets": [
-        "claim:intake-growth", "claim:intake-cost", "claim:intake-us",
-        "claim:intake-constant", "claim:intake-unit", "claim:intake-selection",
-        "claim:intake-rent", "claim:intake-overlap"
+        "claim:intake-growth",
+        "claim:intake-cost",
+        "claim:intake-us",
+        "claim:intake-constant",
+        "claim:intake-unit",
+        "claim:intake-selection",
+        "claim:intake-rent",
+        "claim:intake-overlap"
       ],
       "locator": "research/productive-capacity/intake.md",
       "reason": "Separate operational counts and financial diagnostics from the conditional comparison at a common workload."
@@ -161,7 +166,9 @@
     {
       "source": "evidence:intake-jim",
       "relation": "uses",
-      "targets": ["research/productive-capacity/intake-files.json#/documents/lmnd-2025.pdf"],
+      "targets": [
+        "research/productive-capacity/intake-files.json#/documents/lmnd-2025.pdf"
+      ],
       "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
       "reason": "Count home and renters, pet and car occurrences independently of the unaudited operating description."
     },
@@ -205,28 +212,40 @@
     {
       "source": "claim:intake-growth",
       "relation": "uses",
-      "targets": ["evidence:intake-nova", "research/productive-capacity/intake.py"],
+      "targets": [
+        "evidence:intake-nova",
+        "research/productive-capacity/intake.py"
+      ],
       "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
       "reason": "Hold 2024 volume fixed for the rate change and use the 2025 rate for the extra volume."
     },
     {
       "source": "claim:intake-growth",
       "relation": "assumes",
-      "targets": ["assumption:intake-rounding"],
+      "targets": [
+        "assumption:intake-rounding"
+      ],
       "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
       "reason": "The residual change bounds reflect volume and share precision."
     },
     {
       "source": "claim:intake-cost",
       "relation": "uses",
-      "targets": ["evidence:intake-nova", "evidence:intake-invoices", "research/productive-capacity/intake.py"],
+      "targets": [
+        "evidence:intake-nova",
+        "evidence:intake-invoices",
+        "research/productive-capacity/intake.py"
+      ],
       "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
       "reason": "Divide revenue less gross profit in the review and investigation line by reported reviews."
     },
     {
       "source": "claim:intake-cost",
       "relation": "assumes",
-      "targets": ["assumption:intake-mix", "assumption:intake-rounding"],
+      "targets": [
+        "assumption:intake-mix",
+        "assumption:intake-rounding"
+      ],
       "locator": "research/productive-capacity/intake.md#a-chinese-supplier-counts-the-exceptions",
       "reason": "Volume rounding and the unknown scope of acquired operations have different effects."
     },
@@ -234,7 +253,8 @@
       "source": "claim:intake-us",
       "relation": "uses",
       "targets": [
-        "evidence:intake-jim", "research/productive-capacity/intake-files.json#/documents/lmnd-q325.pdf",
+        "evidence:intake-jim",
+        "research/productive-capacity/intake-files.json#/documents/lmnd-q325.pdf",
         "research/productive-capacity/intake.py"
       ],
       "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
@@ -243,14 +263,19 @@
     {
       "source": "claim:intake-constant",
       "relation": "uses",
-      "targets": ["evidence:intake-quarters", "research/productive-capacity/intake.py"],
+      "targets": [
+        "evidence:intake-quarters",
+        "research/productive-capacity/intake.py"
+      ],
       "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
       "reason": "A flat bill needs to belong to every expense interval."
     },
     {
       "source": "claim:intake-constant",
       "relation": "assumes",
-      "targets": ["assumption:intake-rounding"],
+      "targets": [
+        "assumption:intake-rounding"
+      ],
       "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
       "reason": "The rejection turns on the reporting tolerance."
     },
@@ -269,65 +294,99 @@
     {
       "source": "claim:intake-unit",
       "relation": "assumes",
-      "targets": ["assumption:intake-coverage", "assumption:intake-rounding"],
+      "targets": [
+        "assumption:intake-coverage",
+        "assumption:intake-rounding"
+      ],
       "locator": "research/productive-capacity/intake.md#a-us-insurer-counts-reports-and-expense",
       "reason": "The bound requires the same population in numerator and denominator."
     },
     {
       "source": "model:intake-work",
       "relation": "uses",
-      "targets": ["evidence:intake-jim", "evidence:intake-nova", "research/productive-capacity/intake.py", "research/productive-capacity/test_intake.py"],
+      "targets": [
+        "evidence:intake-jim",
+        "evidence:intake-nova",
+        "research/productive-capacity/intake.py",
+        "research/productive-capacity/test_intake.py"
+      ],
       "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
       "reason": "Use only the two reported automation shares to choose illustrative file counts."
     },
     {
       "source": "model:intake-work",
       "relation": "assumes",
-      "targets": ["assumption:intake-work"],
+      "targets": [
+        "assumption:intake-work"
+      ],
       "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
       "reason": "The mix, expense schedule, quality requirement and eligibility of long files are invented."
     },
     {
       "source": "claim:intake-selection",
       "relation": "uses",
-      "targets": ["model:intake-work"],
+      "targets": [
+        "model:intake-work"
+      ],
       "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
       "reason": "Each additional long case displaces three more old units without changing the number completed."
     },
     {
       "source": "claim:intake-rent",
       "relation": "uses",
-      "targets": ["model:intake-work", "claim:optimizing"],
+      "targets": [
+        "model:intake-work",
+        "claim:optimizing"
+      ],
       "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
       "reason": "Treat the whole book as one order, reuse acceptance at the outside cost, and consider a responsive rival separately."
     },
     {
       "source": "claim:intake-overlap",
       "relation": "uses",
-      "targets": ["evidence:intake-clerks", "research/productive-capacity/intake.py"],
+      "targets": [
+        "evidence:intake-clerks",
+        "research/productive-capacity/intake.py"
+      ],
       "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
       "reason": "Combine relevance marginals without assuming task independence."
     },
     {
       "source": "claim:intake-overlap",
       "relation": "assumes",
-      "targets": ["assumption:intake-joint"],
+      "targets": [
+        "assumption:intake-joint"
+      ],
       "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
       "reason": "The bounds need a common population."
     },
     {
       "source": "q:worlds.review",
       "relation": "context",
-      "targets": ["claim:intake-growth", "claim:intake-unit"],
+      "targets": [
+        "claim:intake-growth",
+        "claim:intake-unit"
+      ],
       "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
       "reason": "A separate sector illustrates the need for all-party time and accepted outcomes. It does not complete the software-assignment test."
     },
     {
       "source": "q:worlds.institutions",
       "relation": "context",
-      "targets": ["claim:intake-rent"],
+      "targets": [
+        "claim:intake-rent"
+      ],
       "locator": "research/productive-capacity/intake.md#give-both-routes-the-same-work",
       "reason": "Whether the whole service can move to a rival matters for the division of savings."
+    },
+    {
+      "source": "research/productive-capacity/intake.md",
+      "relation": "uses",
+      "targets": [
+        "releases/intake-v1.json"
+      ],
+      "locator": "research/productive-capacity/intake.md#replay",
+      "reason": "Repeat the comparison at fixed claim definitions, disclosures and labor tasks."
     }
   ]
 }

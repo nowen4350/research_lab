@@ -68,3 +68,5 @@ python3 research/productive-capacity/intake.py --check
 uv run --locked --offline python -m pytest -q research/productive-capacity/test_intake.py
 uv run --locked --offline python research/productive-capacity/intake.py --root .local
 ```
+
+[Release intake-v1](../../releases/intake-v1.json) pins this calculation. Run `just replay intake-v1 intake`, `just replay intake-v1 intake-data` and `just replay intake-v1 knowledge` with the pinned environment and inputs.
