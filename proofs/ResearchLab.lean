@@ -112,3 +112,4 @@ import ResearchLab.Economics.QuotaContest
 import ResearchLab.Economics.RealTerms
 import ResearchLab.Economics.NationalSupply
 import ResearchLab.Economics.DividedSupply
+import ResearchLab.Economics.PanelEvidence

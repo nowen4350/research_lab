@@ -91,3 +91,5 @@ import Studies.RouteLoads
 import Studies.TradeScale
 import Studies.RevenuePact
 import Studies.ScopeSignals
+import Studies.FirmIntent
+import Studies.ShopFloor

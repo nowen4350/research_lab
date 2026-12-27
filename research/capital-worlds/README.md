@@ -4,6 +4,10 @@
 
 [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+## Who is using AI in production
+
+[Size and use](firms.md) compares large and small manufacturers. [Manufacturing reports from China and the US](shop-floor.md) leave a gap between counting users and measuring physical output. [Two different priors](diffusion.md) test how much information forecasts can borrow from other firms. [Checks](firms.md#checks) include the survey and both prediction locks.
+
 ## Who owns the scarce service
 
 [The two-country experiment](terms.md) asks how a productivity gain can reduce the producer's real income. At full sale the winner changes when buyers can substitute more readily. If deliveries are strategic, [conditional payments](settlement.md) sustain an agreement for a wider range of future incentives. [Firm scope](scope.md) shows how two changes with the same impact on investment can have opposite effects on concentration.

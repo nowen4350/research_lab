@@ -231,6 +231,7 @@ verify-proofs:
     cd proofs && lake env lean CheckBargain.lean
     cd proofs && lake env lean CheckRepricing.lean
     cd proofs && lake env lean CheckHostPanels.lean
+    cd proofs && lake env lean CheckFirmEvidence.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -795,6 +796,19 @@ verify-cached-hosts packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.ServiceList Studies.QuotaOffers Studies.RouteLoads Studies.TradeScale Studies.RevenuePact Studies.ScopeSignals && lake env lean CheckHostPanels.lean
+
+verify-firms:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/firm_outcomes.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_firm_outcomes.py
+
+verify-firms-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/firm_outcomes.py --root {{quote(root)}}
+
+verify-cached-firms packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.FirmIntent Studies.ShopFloor && lake env lean CheckFirmEvidence.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

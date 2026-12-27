@@ -1,0 +1,556 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:firms-panel",
+      "title": "Repeated BTOS waves by sector and employment size with separate marginal tables, standard errors and availability.",
+      "status": "observed",
+      "test": "Audit dated columns, size codes, instrument changes and the separate response rate workbook."
+    },
+    {
+      "id": "assumption:firms-period",
+      "title": "Use equal cell weights and the later two-week current-use estimate as a score for six-month plans.",
+      "status": "scenario",
+      "test": "Vary horizon, consider a period incidence question and inspect eligibility under suppression."
+    },
+    {
+      "id": "model:firms-naive",
+      "title": "Retrospective three-rule forecasts and synchronized endpoint comparisons.",
+      "status": "scenario",
+      "test": "Verify code, protocol and prediction digest before outcomes."
+    },
+    {
+      "id": "claim:firms-plans",
+      "title": "Intentions beat persistence at three horizons. The midpoint beats both only at 12 waves among scored rows.",
+      "status": "conditional",
+      "test": "Rebuild all three sets of forecasts and stress common missing outcomes."
+    },
+    {
+      "id": "claim:firms-gap",
+      "title": "Three of nine sectors narrow. The manufacturing multiple falls, while the absolute gap grows on complete pairs.",
+      "status": "conditional",
+      "test": "Allow the missing large-firm estimate to vary, verify a 33.8 percent crossover and rescore all sectors."
+    },
+    {
+      "id": "assumption:firms-prior",
+      "title": "A four-point prior width and a normal measurement error with reported dispersion summarize intention estimates.",
+      "status": "scenario",
+      "test": "Change prior width and pool across sectors instead of across panels."
+    },
+    {
+      "id": "model:firms-posterior",
+      "title": "Compare six forecasts after holding back four waves outside manufacturing and excluding mixed units.",
+      "status": "scenario",
+      "test": "Validate predictor dates and estimates separately from the change in instrument."
+    },
+    {
+      "id": "claim:firms-history",
+      "title": "Own history beats raw intention and other-sector pooling, and loses to equal weights even after filling six missing outcomes arbitrarily.",
+      "status": "conditional",
+      "test": "Check endpoints, noisy subset, all exclusions and transfer to another instrument."
+    },
+    {
+      "id": "evidence:firms-functions",
+      "title": "Census AI supplement, manufacturing responses by question and population, plus unweighted participation.",
+      "status": "observed",
+      "test": "Review questions 2, 11, 12 and 13 and distinguish all firms, current users, planners and nonplanners."
+    },
+    {
+      "id": "evidence:firms-reports",
+      "title": "Chinese monitoring figures and statistical definitions use distinct populations and application labels.",
+      "status": "observed",
+      "test": "Obtain the underlying questionnaire and reconcile the two printed percentages and repeated official accounts."
+    },
+    {
+      "id": "assumption:firms-same",
+      "title": "Affirmative margins share a common denominator and the planning supplements are correctly nested.",
+      "status": "scenario",
+      "test": "Allow for rounding, uncertain answers, item response and differences in conditional reweighting."
+    },
+    {
+      "id": "assumption:firms-eligibility",
+      "title": "Only nonplanners naming cost can enter through the direct price channel.",
+      "status": "scenario",
+      "test": "Let technology remove knowledge or applicability barriers and retest actual switching."
+    },
+    {
+      "id": "assumption:firms-coverage",
+      "title": "A hypothetical fraction of a firm population and a fraction of reported uses survive matching to common definitions.",
+      "status": "scenario",
+      "test": "Check whether firms were counted and collect the missing coverage and overlap factors."
+    },
+    {
+      "id": "model:firms-sets",
+      "title": "Bound the union of three overlapping functions and compare reported plans with realized use.",
+      "status": "scenario",
+      "test": "Enumerate response sets and vary correlations, unknowns and coverage."
+    },
+    {
+      "id": "claim:firms-floor",
+      "title": "Reported use in three functions covers 3.4 to 7.9 percent, leaving at least 4.9 points of sales users outside.",
+      "status": "conditional",
+      "test": "Confirm the entire range on seven nonempty patterns and recode uncertain reports."
+    },
+    {
+      "id": "claim:firms-entry",
+      "title": "Direct switching by the restricted nonplanner group adds at most 4.8843 points at the printed estimates.",
+      "status": "conditional",
+      "test": "Recompute the conditional product, change eligibility and test with observed conversion."
+    },
+    {
+      "id": "claim:firms-match",
+      "title": "The two Chinese rates require different coverage fractions even to exceed the US affirmative upper bound conditionally.",
+      "status": "conditional",
+      "test": "Measure both factors, align dates and test the result against the larger unknown-answer bound."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/firms.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "research/capital-worlds/scope.md",
+        "research/capital-worlds/diffusion.md",
+        "research/capital-worlds/shop-floor.md"
+      ],
+      "locator": "research/capital-worlds/firms.md#what-we-can-measure",
+      "reason": "Separate firm counts, realized output and the concentration mechanisms."
+    },
+    {
+      "source": "research/capital-worlds/firms.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:firms-panel",
+        "research/capital-worlds/firm-evidence.json",
+        "research/capital-worlds/firm-outcomes.json",
+        "research/capital-worlds/firm_outcomes.py",
+        "research/capital-worlds/firm_scores.py",
+        "research/capital-worlds/firm_survey.py",
+        "research/capital-worlds/test_firm_outcomes.py",
+        "proofs/CheckFirmEvidence.lean"
+      ],
+      "locator": "research/capital-worlds/firms.md#checks",
+      "reason": "Rebuild the source and arithmetic comparison and audit all proof rows."
+    },
+    {
+      "source": "evidence:firms-panel",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/firm-evidence.json#/documents/joint.xlsx",
+        "research/capital-worlds/firm-evidence.json#/documents/size.xlsx",
+        "research/capital-worlds/firm-evidence.json#/documents/sector.xlsx",
+        "research/capital-worlds/firm-evidence.json#/documents/nat.xlsx",
+        "research/capital-worlds/firm-evidence.json#/documents/urr.xlsx",
+        "research/capital-worlds/firm-evidence.json#/documents/app.js",
+        "research/capital-worlds/firm-evidence.json#/documents/wording.pdf",
+        "research/capital-worlds/firm-evidence.json#/documents/change.pdf",
+        "research/capital-worlds/firm-evidence.json#/documents/design.pdf",
+        "research/capital-worlds/firm-evidence.json#/documents/ai-story.html",
+        "research/capital-worlds/firm_plan.py",
+        "research/capital-worlds/firm_survey.py"
+      ],
+      "locator": "research/capital-worlds/firms.md#what-we-can-measure",
+      "reason": "Resolve response IDs against both instruments and the collection date table."
+    },
+    {
+      "source": "model:firms-naive",
+      "relation": "uses",
+      "targets": [
+        "evidence:firms-panel",
+        "research/capital-worlds/firms-plan.md",
+        "research/capital-worlds/firms-lock.json",
+        "research/capital-worlds/firm_plan.py",
+        "research/capital-worlds/firm_scores.py",
+        "research/capital-worlds/test_firm_outcomes.py"
+      ],
+      "locator": "research/capital-worlds/firms.md#five-calls",
+      "reason": "Trace every prediction to the first issued digest."
+    },
+    {
+      "source": "model:firms-naive",
+      "relation": "assumes",
+      "targets": [
+        "assumption:firms-period"
+      ],
+      "locator": "research/capital-worlds/firms.md#what-we-can-measure",
+      "reason": "Choose loss and horizon before scoring."
+    },
+    {
+      "source": "research/capital-worlds/firms.md",
+      "relation": "reports",
+      "targets": [
+        "claim:firms-plans"
+      ],
+      "locator": "research/capital-worlds/firms.md#five-calls",
+      "reason": "Compare score and signed errors under common outcomes."
+    },
+    {
+      "source": "claim:firms-plans",
+      "relation": "uses",
+      "targets": [
+        "model:firms-naive",
+        "research/capital-worlds/firm-outcomes.json",
+        "field:research/capital-worlds/firm-outcomes.json#/primary/13/n",
+        "field:research/capital-worlds/firm-outcomes.json#/primary/13/absolute/0",
+        "field:research/capital-worlds/firm-outcomes.json#/primary/13/absolute/1",
+        "field:research/capital-worlds/firm-outcomes.json#/primary/13/radius"
+      ],
+      "locator": "research/capital-worlds/firms.md#five-calls",
+      "reason": "Rebuild the exact errors and stress adverse selection among issued forecasts."
+    },
+    {
+      "source": "claim:firms-plans",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.PanelEvidence.absolute",
+        "lean:ResearchLab.PanelEvidence.attained",
+        "lean:Studies.FirmIntent.horizons",
+        "lean:Studies.FirmIntent.missing",
+        "lean:Studies.FirmIntent.bias"
+      ],
+      "locator": "research/capital-worlds/firms.md#checks",
+      "reason": "Joint outcomes and total error comparisons in 200 ticks per point."
+    },
+    {
+      "source": "research/capital-worlds/firms.md",
+      "relation": "reports",
+      "targets": [
+        "claim:firms-gap"
+      ],
+      "locator": "research/capital-worlds/firms.md#two-ways-to-catch-up",
+      "reason": "Calculate both measures on the same dates."
+    },
+    {
+      "source": "claim:firms-gap",
+      "relation": "uses",
+      "targets": [
+        "model:firms-naive",
+        "research/capital-worlds/firm-outcomes.json",
+        "field:research/capital-worlds/firm-outcomes.json#/sizes/narrow",
+        "field:research/capital-worlds/firm-outcomes.json#/sizes/coverage/1",
+        "field:research/capital-worlds/firm-outcomes.json#/sizes/manufacturing/0/3",
+        "field:research/capital-worlds/firm-outcomes.json#/sizes/manufacturing/1/3"
+      ],
+      "locator": "research/capital-worlds/firms.md#two-ways-to-catch-up",
+      "reason": "Include endpoint coverage, alternate response values and published uncertainty."
+    },
+    {
+      "source": "claim:firms-gap",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.FirmIntent.ratio",
+        "lean:Studies.FirmIntent.tipping"
+      ],
+      "locator": "research/capital-worlds/firms.md#checks",
+      "reason": "Prove the paired reversal and exact full-block threshold."
+    },
+    {
+      "source": "research/capital-worlds/firms-plan.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:firms-panel",
+        "research/capital-worlds/firm_plan.py",
+        "research/capital-worlds/firms-lock.json"
+      ],
+      "locator": "research/capital-worlds/firms-plan.md#population",
+      "reason": "Freeze the numeric sectors, employment sizes and dated current and future questions."
+    },
+    {
+      "source": "research/capital-worlds/firms-plan.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/scope.md",
+        "research/capital-worlds/firm-evidence.json#/documents/cn-early.html"
+      ],
+      "locator": "research/capital-worlds/firms-plan.md#what-was-visible",
+      "reason": "Record exposures before testing."
+    },
+    {
+      "source": "research/capital-worlds/diffusion.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "research/capital-worlds/firms.md",
+        "research/capital-worlds/firm-evidence.json#/documents/tranquil.pdf",
+        "research/capital-worlds/firm-evidence.json#/documents/change.pdf"
+      ],
+      "locator": "research/capital-worlds/diffusion.md#separate-the-two-questions",
+      "reason": "Use earlier analysis only as context for a test of later dates."
+    },
+    {
+      "source": "model:firms-posterior",
+      "relation": "uses",
+      "targets": [
+        "evidence:firms-panel",
+        "research/capital-worlds/pooling-plan.md",
+        "research/capital-worlds/pooling-lock.json",
+        "research/capital-worlds/pooled_firms.py",
+        "research/capital-worlds/firm_scores.py",
+        "research/capital-worlds/firm_outcomes.py",
+        "research/capital-worlds/test_firm_outcomes.py"
+      ],
+      "locator": "research/capital-worlds/diffusion.md#six-rules",
+      "reason": "Verify the stated panel and peer means on identically issued rows."
+    },
+    {
+      "source": "model:firms-posterior",
+      "relation": "assumes",
+      "targets": [
+        "assumption:firms-prior",
+        "assumption:firms-period"
+      ],
+      "locator": "research/capital-worlds/diffusion.md#six-rules",
+      "reason": "Choose the pooling rule and scoring target separately."
+    },
+    {
+      "source": "model:firms-posterior",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.PanelEvidence.shrink",
+        "lean:ResearchLab.PanelEvidence.unique_minimum",
+        "lean:ResearchLab.PanelEvidence.crossover"
+      ],
+      "locator": "research/capital-worlds/diffusion.md#what-is-proved",
+      "reason": "Check the weighted objective separately from realization error."
+    },
+    {
+      "source": "research/capital-worlds/diffusion.md",
+      "relation": "reports",
+      "targets": [
+        "claim:firms-history"
+      ],
+      "locator": "research/capital-worlds/diffusion.md#allow-the-missing-reports-to-disagree",
+      "reason": "Bound losses on all issued forecasts."
+    },
+    {
+      "source": "claim:firms-history",
+      "relation": "uses",
+      "targets": [
+        "model:firms-posterior",
+        "research/capital-worlds/firm-outcomes.json",
+        "field:research/capital-worlds/firm-outcomes.json#/transfer/overall/n",
+        "field:research/capital-worlds/firm-outcomes.json#/transfer/overall/mse/3",
+        "field:research/capital-worlds/firm-outcomes.json#/transfer/overall/mse/4",
+        "field:research/capital-worlds/firm-outcomes.json#/transfer/overall/mse/5",
+        "field:research/capital-worlds/firm-outcomes.json#/certificates/distance/1"
+      ],
+      "locator": "research/capital-worlds/diffusion.md#six-rules",
+      "reason": "Check all frozen calls on matched predictors and vary the prior width."
+    },
+    {
+      "source": "claim:firms-history",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.PanelEvidence.squared",
+        "lean:Studies.FirmIntent.transfer",
+        "lean:Studies.FirmIntent.robust"
+      ],
+      "locator": "research/capital-worlds/diffusion.md#what-is-proved",
+      "reason": "Compare rounded estimates and conservative pairwise margins."
+    },
+    {
+      "source": "research/capital-worlds/pooling-plan.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:firms-panel",
+        "research/capital-worlds/pooled_firms.py",
+        "research/capital-worlds/pooling-lock.json"
+      ],
+      "locator": "research/capital-worlds/pooling-plan.md#rules",
+      "reason": "Freeze before evaluating revised waves."
+    },
+    {
+      "source": "research/capital-worlds/pooling-plan.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/firms-plan.md",
+        "research/capital-worlds/firms.md"
+      ],
+      "locator": "research/capital-worlds/pooling-plan.md#information-already-used",
+      "reason": "Distinguish the second experiment from the first."
+    },
+    {
+      "source": "research/capital-worlds/shop-floor.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "research/capital-worlds/fleets.md",
+        "research/capital-worlds/firms.md",
+        "research/capital-worlds/firm-evidence.json#/documents/micro.pdf",
+        "research/capital-worlds/firm-evidence.json#/documents/wo.pdf"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#one-denominator-at-a-time",
+      "reason": "Keep employment weights, firm use and service gains distinct."
+    },
+    {
+      "source": "evidence:firms-functions",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/firm-evidence.json#/documents/ai26.xlsx",
+        "research/capital-worlds/firm-evidence.json#/documents/aiurr.xlsx",
+        "research/capital-worlds/firm-evidence.json#/documents/survey.pdf",
+        "research/capital-worlds/firm-evidence.json#/documents/btosmay.html",
+        "research/capital-worlds/firm_survey.py"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#one-denominator-at-a-time",
+      "reason": "Trace estimates to the sector worksheets, scope definitions, collection periods and questionnaire."
+    },
+    {
+      "source": "evidence:firms-reports",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/firm-evidence.json#/documents/cn-early.html",
+        "research/capital-worlds/firm-evidence.json#/documents/cn-stat.html",
+        "research/capital-worlds/firm-evidence.json#/documents/cn-late.html",
+        "research/capital-worlds/firm-evidence.json#/documents/nbs-base.html",
+        "research/capital-worlds/firm-evidence.json"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#reading-the-chinese-reports",
+      "reason": "Separate the September report, threshold and later government accounts."
+    },
+    {
+      "source": "model:firms-sets",
+      "relation": "assumes",
+      "targets": [
+        "assumption:firms-same"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#one-denominator-at-a-time",
+      "reason": "Use a common probability space for the displayed marginals."
+    },
+    {
+      "source": "model:firms-sets",
+      "relation": "uses",
+      "targets": [
+        "evidence:firms-functions",
+        "research/capital-worlds/firm_survey.py",
+        "research/capital-worlds/firm_outcomes.py",
+        "research/capital-worlds/test_firm_outcomes.py"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#one-denominator-at-a-time",
+      "reason": "Read each scope separately and allow all overlaps."
+    },
+    {
+      "source": "model:firms-sets",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.PanelEvidence.union_bounds"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#what-is-proved",
+      "reason": "Derive a bound from the full seven nonempty cells."
+    },
+    {
+      "source": "research/capital-worlds/shop-floor.md",
+      "relation": "reports",
+      "targets": [
+        "claim:firms-floor"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#one-denominator-at-a-time",
+      "reason": "Bound affirmative use and reclassify uncertain answers."
+    },
+    {
+      "source": "claim:firms-floor",
+      "relation": "uses",
+      "targets": [
+        "model:firms-sets",
+        "research/capital-worlds/firm-outcomes.json",
+        "field:research/capital-worlds/firm-outcomes.json#/certificates/yes/4",
+        "field:research/capital-worlds/firm-outcomes.json#/certificates/yes/5",
+        "field:research/capital-worlds/firm-outcomes.json#/certificates/yes/6",
+        "field:research/capital-worlds/firm-outcomes.json#/certificates/unclear/3"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#one-denominator-at-a-time",
+      "reason": "Trace applications and unknowns to the same denominator."
+    },
+    {
+      "source": "claim:firms-floor",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ShopFloor.audit",
+        "lean:Studies.ShopFloor.floor",
+        "lean:Studies.ShopFloor.every",
+        "lean:Studies.ShopFloor.planning"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#what-is-proved",
+      "reason": "Verify rounding, sharpness and overlap with plans."
+    },
+    {
+      "source": "research/capital-worlds/shop-floor.md",
+      "relation": "reports",
+      "targets": [
+        "claim:firms-entry"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#how-much-can-zero-price-do-directly",
+      "reason": "Isolate one narrow entry mechanism."
+    },
+    {
+      "source": "claim:firms-entry",
+      "relation": "assumes",
+      "targets": [
+        "assumption:firms-eligibility"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#how-much-can-zero-price-do-directly",
+      "reason": "Admit no switchers outside the specified subset."
+    },
+    {
+      "source": "claim:firms-entry",
+      "relation": "uses",
+      "targets": [
+        "model:firms-sets",
+        "research/capital-worlds/firm-outcomes.json",
+        "field:research/capital-worlds/firm-outcomes.json#/certificates/price/2"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#how-much-can-zero-price-do-directly",
+      "reason": "Apply scope six only to reported nonplanners."
+    },
+    {
+      "source": "claim:firms-entry",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ShopFloor.price",
+        "lean:Studies.ShopFloor.planning"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#what-is-proved",
+      "reason": "Bound the converted share for any take-up rate."
+    },
+    {
+      "source": "research/capital-worlds/shop-floor.md",
+      "relation": "reports",
+      "targets": [
+        "claim:firms-match"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#how-much-comparability-would-suffice",
+      "reason": "Calculate where even the matched subset would exceed a US bound."
+    },
+    {
+      "source": "claim:firms-match",
+      "relation": "uses",
+      "targets": [
+        "claim:firms-floor",
+        "evidence:firms-reports",
+        "research/capital-worlds/firm-outcomes.json",
+        "field:research/capital-worlds/firm-outcomes.json#/certificates/reports/0",
+        "field:research/capital-worlds/firm-outcomes.json#/certificates/reports/2"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#reading-the-chinese-reports",
+      "reason": "Use each Chinese figure separately and retain the source limitation."
+    },
+    {
+      "source": "claim:firms-match",
+      "relation": "assumes",
+      "targets": [
+        "assumption:firms-coverage"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#how-much-comparability-would-suffice",
+      "reason": "Test a hypothetical aligned population only."
+    },
+    {
+      "source": "claim:firms-match",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ShopFloor.bridge"
+      ],
+      "locator": "research/capital-worlds/shop-floor.md#what-is-proved",
+      "reason": "Verify the three feasible thresholds and infeasible fourth guarantee."
+    }
+  ]
+}
