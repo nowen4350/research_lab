@@ -1,0 +1,532 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:upgrade-queue",
+      "title": "One country can release each upgrade globally. The first starts an irreversible shared qualification clock and the other can complete it later.",
+      "status": "scenario",
+      "test": "Allow independent entry, start the clock earlier or release both services together."
+    },
+    {
+      "id": "assumption:upgrade-horizon",
+      "title": "Both parties value the same stream at 0.9 per period and completion normally takes 36 periods.",
+      "status": "scenario",
+      "test": "Vary the lag and discount, keep the tail weight fixed and allow completion failure."
+    },
+    {
+      "id": "evidence:upgrade-claims",
+      "title": "Bilateral end-2025 robot totals and three alternative gross processor estimates taken from the existing comparisons.",
+      "status": "observed",
+      "test": "Reconcile the stored eight numbers with both pinned input studies before using them as claims."
+    },
+    {
+      "id": "model:upgrade-price",
+      "title": "Use the earlier competitive service incomes during the lag, then scale up both services equally.",
+      "status": "scenario",
+      "test": "Replace complementarity by easier substitution, vary stakes and compute income against stasis."
+    },
+    {
+      "id": "claim:upgrade-range",
+      "title": "An interval of first-mover losses exists exactly below a critical weight on the balanced tail for positive asymmetry.",
+      "status": "conditional",
+      "test": "Prove the completed square and test all sides of the threshold including equality."
+    },
+    {
+      "id": "claim:upgrade-central",
+      "title": "With central endowments, neither player wants to lead at integer multipliers four through eleven and only those multipliers.",
+      "status": "conditional",
+      "test": "Compare both outside ranges symbolically and change the discount factor, timing and all nine endowment pairs."
+    },
+    {
+      "id": "assumption:upgrade-actions",
+      "title": "The simultaneous start decision uses a fair lottery on ties, cannot undo the first release and repeats independently after a joint wait.",
+      "status": "scenario",
+      "test": "Assign priority in advance, let a player observe its rival first, or contract on the order."
+    },
+    {
+      "id": "model:upgrade-game",
+      "title": "A party evaluates leading, following, or waiting given the other party's stationary volunteering probability.",
+      "status": "scenario",
+      "test": "Check both asymmetric pure equilibria and bracket each mixed probability using the other side's continuation."
+    },
+    {
+      "id": "assumption:upgrade-phases",
+      "title": "A smaller initial update triggers the same final release and may be limited to the seller's best multiplier.",
+      "status": "scenario",
+      "test": "Require a minimum scale for qualification or prohibit phased disclosure."
+    },
+    {
+      "id": "claim:upgrade-incentives",
+      "title": "Strategic supply or a partial first release can unlock initiation at fourfold while reducing world gains conditional on release.",
+      "status": "conditional",
+      "test": "Compare at lag 35, 36 and 37, check quantities and verify both coordinators' best responses."
+    },
+    {
+      "id": "claim:upgrade-delays",
+      "title": "At fourfold, strategic service control admits both immediate starts and a mixed equilibrium with more than a thousand idle rounds on average.",
+      "status": "conditional",
+      "test": "Recompute roots with exact error brackets and keep mixed play distinct from the pure equilibria."
+    },
+    {
+      "id": "assumption:upgrade-contract",
+      "title": "The release order and a single transfer can be jointly committed and paid upon observable release.",
+      "status": "scenario",
+      "test": "Remove enforcement or require an unaffiliated payer to act after the irreversible release."
+    },
+    {
+      "id": "claim:upgrade-settle",
+      "title": "Giving the first mover 0.04 in current baseline world units permits either order without supply curtailment at fourfold.",
+      "status": "conditional",
+      "test": "Compare funding limits with both first-mover losses, time normalization and the corresponding follower gains."
+    },
+    {
+      "id": "assumption:upgrade-external",
+      "title": "Passive owners share ten percent of both revenue streams equally and can pledge only their initial extra cash, conditionally refundable.",
+      "status": "scenario",
+      "test": "Vary the distribution, outside ownership, debt limit and refund rule."
+    },
+    {
+      "id": "model:upgrade-fund",
+      "title": "An outsider pledges to a specified first release or abstains. Unfunded projects return all contributions.",
+      "status": "scenario",
+      "test": "Check unilateral financing and the zero and exactly funded equilibria with three owners."
+    },
+    {
+      "id": "claim:upgrade-sponsors",
+      "title": "Two equally sized outsiders can each pay for the US-first order alone and need joint funding for the China-first order.",
+      "status": "conditional",
+      "test": "Hold total claims fixed and test one, two, three or ten owners."
+    },
+    {
+      "id": "assumption:upgrade-lottery",
+      "title": "The completion lag is independently 30 or 42 with equal weight. Failure leaves interim production unchanged indefinitely.",
+      "status": "scenario",
+      "test": "Let the timing be known before release, correlate failure and delay, or permit another restart."
+    },
+    {
+      "id": "claim:upgrade-risk",
+      "title": "Replacing the mean lag by its two outcomes makes both competitive lead gains positive. Modest failure risks undo the change.",
+      "status": "conditional",
+      "test": "Average the two full payoff streams and verify each minimum discounted tail independently."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/first-upgrade.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "research/capital-worlds/terms.md",
+        "research/capital-worlds/execution.md",
+        "research/capital-worlds/sponsors.md"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#the-queue",
+      "reason": "Separate the timing question from the original price and availability tests."
+    },
+    {
+      "source": "research/capital-worlds/first-upgrade.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/first_upgrade.py",
+        "research/capital-worlds/first-upgrade.json",
+        "research/capital-worlds/test_first_upgrade.py",
+        "research/capital-worlds/upgrade-evidence.json",
+        "proofs/CheckUpgrade.lean"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#checks",
+      "reason": "Read all eleven locked comparisons and recompute the streams and timing game."
+    },
+    {
+      "source": "evidence:upgrade-claims",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/vintage.json",
+        "research/capital-worlds/chip-receipts.json",
+        "research/capital-worlds/service_trade.py",
+        "research/capital-worlds/execution.md",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/basis/0",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/basis/1",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/basis/3",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/basis/6"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#the-queue",
+      "reason": "Reuse the processor and machine stock totals, keeping their geographic limits."
+    },
+    {
+      "source": "model:upgrade-price",
+      "relation": "uses",
+      "targets": [
+        "evidence:upgrade-claims",
+        "model:hosts-pricing",
+        "research/capital-worlds/service_trade.py",
+        "research/capital-worlds/first_upgrade.py",
+        "research/capital-worlds/test_first_upgrade.py"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#the-queue",
+      "reason": "Evaluate both candidate leaders at the same competitive price."
+    },
+    {
+      "source": "model:upgrade-price",
+      "relation": "assumes",
+      "targets": [
+        "assumption:upgrade-queue",
+        "assumption:hosts-proxy",
+        "assumption:hosts-shape",
+        "assumption:hosts-endowment"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#the-queue",
+      "reason": "The time path and the imputed claims need evidence separately."
+    },
+    {
+      "source": "model:upgrade-price",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.RealTerms.change",
+        "lean:ResearchLab.RealTerms.optimal",
+        "lean:ResearchLab.RealTerms.clearing",
+        "lean:ResearchLab.FirstMove.factor",
+        "lean:ResearchLab.FirstMove.reluctant"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#a-bounded-interval-of-refusals",
+      "reason": "Factor the discounted payoff difference without a new price assumption."
+    },
+    {
+      "source": "research/capital-worlds/first-upgrade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:upgrade-range",
+        "claim:upgrade-central"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#a-bounded-interval-of-refusals",
+      "reason": "Separate the general critical weight from the illustration."
+    },
+    {
+      "source": "claim:upgrade-range",
+      "relation": "uses",
+      "targets": [
+        "model:upgrade-price",
+        "research/capital-worlds/first_upgrade.py",
+        "research/capital-worlds/test_first_upgrade.py"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#a-bounded-interval-of-refusals",
+      "reason": "Check the quadratic form against actual stream summation."
+    },
+    {
+      "source": "claim:upgrade-range",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FirstMove.square",
+        "lean:ResearchLab.FirstMove.refusal_band"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#checks",
+      "reason": "A necessary and sufficient criterion for some negative lead gain."
+    },
+    {
+      "source": "claim:upgrade-central",
+      "relation": "assumes",
+      "targets": [
+        "assumption:upgrade-horizon"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#a-bounded-interval-of-refusals",
+      "reason": "Chosen near a reversal, without fitting periods to dates."
+    },
+    {
+      "source": "claim:upgrade-central",
+      "relation": "uses",
+      "targets": [
+        "claim:upgrade-range",
+        "model:upgrade-price",
+        "research/capital-worlds/first-upgrade.json",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/window/0",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/window/7",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/grid/0"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#where-the-answer-breaks",
+      "reason": "Stress joint refusal as the endowment assignment varies."
+    },
+    {
+      "source": "claim:upgrade-central",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.UpgradeOrder.shares",
+        "lean:Studies.UpgradeOrder.coefficients",
+        "lean:Studies.UpgradeOrder.central",
+        "lean:Studies.UpgradeOrder.integer_window",
+        "lean:Studies.UpgradeOrder.sensitivity"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#checks",
+      "reason": "Check the exact no-start integers from the stock inputs."
+    },
+    {
+      "source": "model:upgrade-game",
+      "relation": "uses",
+      "targets": [
+        "model:upgrade-price",
+        "research/capital-worlds/first_upgrade.py",
+        "research/capital-worlds/test_first_upgrade.py"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#will-anyone-actually-start",
+      "reason": "Time the first release, including the continuation after no one volunteers."
+    },
+    {
+      "source": "model:upgrade-game",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/upgrade-evidence.json#/documents/experiment.pdf",
+        "research/capital-worlds/upgrade-evidence.json#/documents/attrition.pdf",
+        "research/capital-worlds/upgrade-evidence.json#/documents/volunteer.pdf"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#the-queue",
+      "reason": "Public good and timing games motivate the comparison. Their information and payment rules differ."
+    },
+    {
+      "source": "model:upgrade-game",
+      "relation": "assumes",
+      "targets": [
+        "assumption:upgrade-actions"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#the-queue",
+      "reason": "Hold both clocks fixed while waiting. No hidden information in the timing game."
+    },
+    {
+      "source": "model:upgrade-game",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FirstMove.indifferent",
+        "lean:ResearchLab.FirstMove.decline",
+        "lean:ResearchLab.FirstMove.one_starts",
+        "lean:ResearchLab.FirstMove.no_second_root",
+        "lean:ResearchLab.FirstMove.mix"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#will-anyone-actually-start",
+      "reason": "Establish the two best responses, disincentive and unique interior indifference probability."
+    },
+    {
+      "source": "research/capital-worlds/first-upgrade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:upgrade-incentives"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#what-makes-this-a-conflict",
+      "reason": "Allow a change of market structure or release size independently."
+    },
+    {
+      "source": "claim:upgrade-incentives",
+      "relation": "assumes",
+      "targets": [
+        "assumption:upgrade-phases",
+        "assumption:hosts-power",
+        "assumption:upgrade-horizon"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#what-makes-this-a-conflict",
+      "reason": "Two separate deviations from full competitive sales. Do not combine their interim returns."
+    },
+    {
+      "source": "claim:upgrade-incentives",
+      "relation": "uses",
+      "targets": [
+        "model:upgrade-price",
+        "model:upgrade-game",
+        "model:hosts-supply",
+        "research/capital-worlds/first-upgrade.json",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/US_strategic/1",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/CN_strategic/1",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/grid/8"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#what-makes-this-a-conflict",
+      "reason": "Separate lower world output from the incentive of the initiating seller."
+    },
+    {
+      "source": "claim:upgrade-incentives",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FirstMove.phased",
+        "lean:Studies.UpgradeOrder.opening",
+        "lean:Studies.UpgradeOrder.sensitivity",
+        "lean:ResearchLab.RealTerms.peak",
+        "lean:ResearchLab.DividedSupply.stable"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#checks",
+      "reason": "Contrast independently rationed national supply with a smaller worldwide release."
+    },
+    {
+      "source": "research/capital-worlds/first-upgrade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:upgrade-delays"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#will-anyone-actually-start",
+      "reason": "Solve for the two counterparty hazards."
+    },
+    {
+      "source": "claim:upgrade-delays",
+      "relation": "uses",
+      "targets": [
+        "model:upgrade-game",
+        "claim:upgrade-incentives",
+        "research/capital-worlds/first-upgrade.json",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/delays/2",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/delays/3"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#will-anyone-actually-start",
+      "reason": "Check both immediate equilibria and geometric waiting under independent stationary play."
+    },
+    {
+      "source": "claim:upgrade-delays",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FirstMove.mix",
+        "lean:ResearchLab.FirstMove.indifferent",
+        "lean:Studies.UpgradeOrder.sensitivity"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#checks",
+      "reason": "The root is unique for the indifference equation, not for equilibrium outcomes."
+    },
+    {
+      "source": "research/capital-worlds/sponsors.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "research/capital-worlds/first-upgrade.md",
+        "research/capital-worlds/settlement.md",
+        "research/material-pressure/coercion.md",
+        "research/material-pressure/risk.md",
+        "claim:bargain-contrast",
+        "claim:risk-revised"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#what-would-count-as-evidence",
+      "reason": "Historical pressure and armed conflict require different tests from a financing model."
+    },
+    {
+      "source": "research/capital-worlds/sponsors.md",
+      "relation": "reports",
+      "targets": [
+        "claim:upgrade-settle"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#a-small-verifiable-payment",
+      "reason": "Contrast an enforceable first release with a promise."
+    },
+    {
+      "source": "claim:upgrade-settle",
+      "relation": "assumes",
+      "targets": [
+        "assumption:upgrade-contract"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#a-small-verifiable-payment",
+      "reason": "A known sequence is verifiable and has a specified outside option."
+    },
+    {
+      "source": "claim:upgrade-settle",
+      "relation": "uses",
+      "targets": [
+        "claim:upgrade-central",
+        "research/capital-worlds/first_upgrade.py",
+        "research/capital-worlds/first-upgrade.json",
+        "research/capital-worlds/test_first_upgrade.py",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/cash/0",
+        "field:research/capital-worlds/first-upgrade.json#/certificates/cash/2"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#a-small-verifiable-payment",
+      "reason": "Check units, endpoints and the same-order payment."
+    },
+    {
+      "source": "claim:upgrade-settle",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FirstMove.payment",
+        "lean:Studies.UpgradeOrder.opening"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#a-small-verifiable-payment",
+      "reason": "Identify when a one-off transfer satisfies both sides."
+    },
+    {
+      "source": "model:upgrade-fund",
+      "relation": "assumes",
+      "targets": [
+        "assumption:upgrade-external",
+        "assumption:upgrade-contract"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#outside-owners",
+      "reason": "Only the added first-round income is pledgeable. Failed pledges are refunded."
+    },
+    {
+      "source": "model:upgrade-fund",
+      "relation": "uses",
+      "targets": [
+        "model:upgrade-price",
+        "claim:upgrade-settle",
+        "research/capital-worlds/first_upgrade.py",
+        "research/capital-worlds/test_first_upgrade.py"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#outside-owners",
+      "reason": "Track added passive claims and scale both leaders' incomes down."
+    },
+    {
+      "source": "research/capital-worlds/sponsors.md",
+      "relation": "reports",
+      "targets": [
+        "claim:upgrade-sponsors"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#outside-owners",
+      "reason": "A change in fragmentation need not alter the aggregate interest."
+    },
+    {
+      "source": "claim:upgrade-sponsors",
+      "relation": "uses",
+      "targets": [
+        "model:upgrade-fund",
+        "research/capital-worlds/first-upgrade.json",
+        "field:research/capital-worlds/first-upgrade.json#/outside/2/0/0",
+        "field:research/capital-worlds/first-upgrade.json#/outside/2/0/1",
+        "field:research/capital-worlds/first-upgrade.json#/outside/2/1/0"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#outside-owners",
+      "reason": "Check exact cash against the two separate funding requirements."
+    },
+    {
+      "source": "research/capital-worlds/sponsors.md",
+      "relation": "reports",
+      "targets": [
+        "claim:upgrade-risk"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#the-mean-delay-gets-the-answer-wrong",
+      "reason": "Uncertain duration reverses initiation at the mean."
+    },
+    {
+      "source": "claim:upgrade-risk",
+      "relation": "assumes",
+      "targets": [
+        "assumption:upgrade-lottery"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#the-mean-delay-gets-the-answer-wrong",
+      "reason": "Independent timing resolved only after the first release."
+    },
+    {
+      "source": "claim:upgrade-risk",
+      "relation": "uses",
+      "targets": [
+        "model:upgrade-price",
+        "claim:upgrade-central",
+        "research/capital-worlds/first_upgrade.py",
+        "research/capital-worlds/first-upgrade.json",
+        "research/capital-worlds/test_first_upgrade.py",
+        "field:research/capital-worlds/first-upgrade.json#/uncertainty/mean_time_weight",
+        "field:research/capital-worlds/first-upgrade.json#/uncertainty/mean_weight",
+        "field:research/capital-worlds/first-upgrade.json#/uncertainty/by_rule/open/1/2"
+      ],
+      "locator": "research/capital-worlds/sponsors.md#the-mean-delay-gets-the-answer-wrong",
+      "reason": "Recompute the two tail weights and the lower of the competitive failure cutoffs."
+    },
+    {
+      "source": "claim:upgrade-central",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/service_trade.py",
+        "research/capital-worlds/test_first_upgrade.py",
+        "field:research/capital-worlds/first-upgrade.json#/substitution/4/201~1400/0",
+        "field:research/capital-worlds/first-upgrade.json#/substitution/4/503~11000/1"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#where-the-answer-breaks",
+      "reason": "Check all 66 alternate demand values and keep the harmonic special case separate."
+    }
+  ]
+}

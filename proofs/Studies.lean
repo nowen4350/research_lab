@@ -93,3 +93,4 @@ import Studies.RevenuePact
 import Studies.ScopeSignals
 import Studies.FirmIntent
 import Studies.ShopFloor
+import Studies.UpgradeOrder

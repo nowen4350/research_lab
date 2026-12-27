@@ -4,6 +4,10 @@
 
 [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+## A trade dispute over free capital
+
+[Who goes first?](first-upgrade.md) gives both countries a costless productivity improvement. If only one service can improve immediately, both countries can prefer to be second. The problem disappears when both can act at once. [Outside sponsors](sponsors.md) can finance a deal, but splitting the same interest among many buyers changes who can act alone. [Checks](first-upgrade.md#checks) include the bounded interval in which both sides refuse.
+
 ## Who is using AI in production
 
 [Size and use](firms.md) compares large and small manufacturers. [Manufacturing reports from China and the US](shop-floor.md) leave a gap between counting users and measuring physical output. [Two different priors](diffusion.md) test how much information forecasts can borrow from other firms. [Checks](firms.md#checks) include the survey and both prediction locks.

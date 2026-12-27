@@ -1,0 +1,135 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "search": "lab-papers search --scope abstract --limit LIMIT QUERY, both collections, all years, newest first. Record counts include results beyond the returned window.",
+    "columns": [
+      "query",
+      "limit",
+      "pubmed",
+      "arxiv"
+    ],
+    "results": [
+      [
+        "\"war of attrition\" \"public good\"",
+        6,
+        0,
+        1
+      ],
+      [
+        "\"volunteer's dilemma\" provision",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"first mover\" \"technology adoption\" delay",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"terms of trade\" \"technology adoption\"",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"trade\" \"immiserizing growth\"",
+        6,
+        1,
+        0
+      ],
+      [
+        "\"technology adoption\" \"second mover\"",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"war of attrition\" innovation",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"strategic delay\" adoption technology",
+        6,
+        0,
+        0
+      ]
+    ],
+    "local_examples": [
+      "arxiv:2302.09427, Li, private types and delay in supplying a public good. Relevant precedent. Full text checked separately.",
+      "pmid:20012471, gaming expansion. Different setting. Excluded."
+    ]
+  },
+  "scope": [
+    "The papers motivate strategic timing. None estimates a national preference, a physical lag or choice of equilibrium.",
+    "The quantitative comparison uses the pinned bilateral ratios and dated notes in the same Git tree. Retain their uncertainty and geographic exclusions.",
+    "The calibration near the transition was chosen after looking at the paths and is a worked example."
+  ],
+  "documents": {
+    "attrition.pdf": {
+      "url": "https://arxiv.org/pdf/2302.09427",
+      "sha256": "d398ae4625c867618cd318efa796e9fb0ecf02b13141f74c0c1ee53332cdf09d",
+      "format": "pdf",
+      "bytes": 786310,
+      "checks": [
+        {
+          "page": 1,
+          "text": "hongcheng li"
+        },
+        {
+          "page": 1,
+          "text": "war of attrition over public good provision"
+        },
+        {
+          "page": 1,
+          "text": "asymmetric privately informed players"
+        }
+      ]
+    },
+    "experiment.pdf": {
+      "url": "https://www.agora.group/_files/ugd/a4ac94_864593148f2849d9b5f1bb70a539294c.pdf",
+      "sha256": "57017640e1bb2392621421a3e3d3d75a77545cc0cc9c1d5d0fd5648e17a2b200",
+      "format": "pdf",
+      "bytes": 752449,
+      "checks": [
+        {
+          "page": 1,
+          "text": "an experimental examination of the volunteer"
+        },
+        {
+          "page": 1,
+          "text": "jacob k. goeree"
+        },
+        {
+          "page": 1,
+          "text": "would want to defer if someone else volunteers"
+        }
+      ]
+    },
+    "volunteer.pdf": {
+      "url": "https://www.econstor.eu/bitstream/10419/46483/1/66018012X.pdf",
+      "sha256": "28d23861462cde87fb1b81f45db02fca5cb8b3a5f8f2a7df0a4e084aafa08960",
+      "format": "pdf",
+      "bytes": 431815,
+      "checks": [
+        {
+          "page": 3,
+          "text": "volunteering and the strategic value of ignorance"
+        },
+        {
+          "page": 3,
+          "text": "individuals wait until someone else volunteers"
+        },
+        {
+          "page": 3,
+          "text": "a strategic value is attached to the information"
+        }
+      ]
+    }
+  }
+}
