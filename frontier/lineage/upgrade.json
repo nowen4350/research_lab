@@ -224,7 +224,8 @@
       "source": "claim:upgrade-central",
       "relation": "assumes",
       "targets": [
-        "assumption:upgrade-horizon"
+        "assumption:upgrade-horizon",
+        "assumption:upgrade-actions"
       ],
       "locator": "research/capital-worlds/first-upgrade.md#a-bounded-interval-of-refusals",
       "reason": "Chosen near a reversal, without fitting periods to dates."
@@ -235,6 +236,7 @@
       "targets": [
         "claim:upgrade-range",
         "model:upgrade-price",
+        "model:upgrade-game",
         "research/capital-worlds/first-upgrade.json",
         "field:research/capital-worlds/first-upgrade.json#/certificates/window/0",
         "field:research/capital-worlds/first-upgrade.json#/certificates/window/7",
@@ -251,7 +253,8 @@
         "lean:Studies.UpgradeOrder.coefficients",
         "lean:Studies.UpgradeOrder.central",
         "lean:Studies.UpgradeOrder.integer_window",
-        "lean:Studies.UpgradeOrder.sensitivity"
+        "lean:Studies.UpgradeOrder.sensitivity",
+        "lean:ResearchLab.FirstMove.decline"
       ],
       "locator": "research/capital-worlds/first-upgrade.md#checks",
       "reason": "Check the exact no-start integers from the stock inputs."
@@ -527,6 +530,15 @@
       ],
       "locator": "research/capital-worlds/first-upgrade.md#where-the-answer-breaks",
       "reason": "Check all 66 alternate demand values and keep the harmonic special case separate."
+    },
+    {
+      "source": "research/capital-worlds/first-upgrade.md",
+      "relation": "uses",
+      "targets": [
+        "releases/upgrade-v1.json"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#checks",
+      "reason": "Replay all rollout rules, sponsoring capacity and the timing and ownership certificates under the stated assumptions."
     }
   ]
 }
