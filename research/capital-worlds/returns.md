@@ -70,3 +70,5 @@ The [Lean file](../../proofs/ResearchLab/Economics/SpatialCost.lean) proves `Res
 Run `just verify-returns` for the [models](returns.py), `just verify-returns-data .local` for five [sources](returns-files.json) in `.local/returns/v1/`, and `just verify-proofs` for [the formal checks](../../proofs/CheckActiveLines.lean). [Dependencies](../../frontier/lineage/returns.json).
 
 Local searches used PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69`, both abstract indexes, all years, newest first, four displayed per query. Searches for `"sraffa" "returns"`, `"sraffa"`, `"economies of scale" "transport costs"`, `"returns to scale" "transport cost"`, `"optimal transport" "urban" "scaling"` and `"power laws" "transportation costs"` returned 0, 2, 8, 1, 1 and 0 records. No displayed abstract supplied the geometry or an estimate of the three costs.
+
+[Release returns-v1](../../releases/returns-v1.json) pins this calculation. Run `just replay returns-v1 returns`, `just replay returns-v1 returns-data` and `just replay returns-v1 knowledge` with the pinned environment and inputs.

@@ -166,6 +166,15 @@
       ],
       "locator": "research/capital-worlds/automakers.md#how-far-must-an-upgrade-spread",
       "reason": "The US point measure times three is integral. Test the residual gap before dividing."
+    },
+    {
+      "source": "research/capital-worlds/automakers.md",
+      "relation": "uses",
+      "targets": [
+        "releases/automakers-v1.json"
+      ],
+      "locator": "research/capital-worlds/automakers.md#replay",
+      "reason": "Use the same input versions, executable and graph for this comparison."
     }
   ]
 }

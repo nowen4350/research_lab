@@ -15,6 +15,8 @@ Start with a reported transaction, a documented component or a quantity of mater
 
 The ownership review and design examples are exploratory. The robot fleets are hypothetical. The masked-input comparison and the brand search each had a protocol and prediction digest committed before scoring.
 
+**[Who could add more crude steel?](steelgraph.md)** Electric routes narrow the gap. Test modeled emissions against ten site links and producer reports. [Replay the study](steelgraph.md#replay).
+
 ## Follow a link
 
 From the repository root with the locked environment installed, start with the public [design records](graph.json) and [dated relationships](periods.json). The graph walks up to eight steps, returns the number of matches before the display limit and identifies a source for each link.

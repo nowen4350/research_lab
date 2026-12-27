@@ -1,5 +1,7 @@
 # Which bottleneck would cheaper software actually remove?
 
+**[Which skill survives a perfect score?](relearn.md)** Simulation picks the winning controller but directs scarce repair time to the wrong component. [Replay the study](relearn.md#replay).
+
 **[Which PhDs stay valuable?](doctoral.md)** Compare graduate destinations, requirements for specific jobs and how long an earnings advantage must last. [Check the inputs and calculations](doctoral.md#replay).
 
 **[How much office work can actually move?](desk.md)** Two screens covering a quarter of US pay agree on just 14% of total pay. [Audit the sectors and hours](desk.md#evidence-and-replay).

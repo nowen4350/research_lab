@@ -1173,3 +1173,17 @@ verify-cached-spatial packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.ActiveLines && lake env lean CheckActiveLines.lean
+
+verify-relearn:
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/relearn.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity/test_relearn.py
+
+verify-relearn-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/relearn.py --root {{quote(root)}}
+
+verify-steelgraph:
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/steelgraph.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_steelgraph.py
+
+verify-steelgraph-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/steelgraph.py --root {{quote(root)}}
