@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-27 UTC",
+  "scope": "Theory only. No quantities or coefficients fitted from papers.",
+  "local_search": {
+    "command": "lab-papers --json search QUERY --scope abstract --limit N",
+    "filters": "Both sources, title or abstract, newest, no year or availability cut, offset zero. All PubMed counts zero under default discovery exclusions.",
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "columns": ["query", "N", "all matching arXiv IDs"],
+    "queries": [
+      ["\"automation\" \"displacement\" \"wages\"", 4, ["2607.02892", "2512.00465"]],
+      ["\"automation\" \"real wages\"", 5, ["2201.10726"]],
+      ["\"automation\" \"elasticity of substitution\"", 5, ["2504.04047"]],
+      ["\"automation\" \"tasks\" \"labor share\"", 5, ["2603.00932", "2512.16261", "2509.24466"]],
+      ["\"automation and new tasks\"", 5, []],
+      ["\"automation\" \"terms of trade\"", 5, []],
+      ["\"Artificial Intelligence and Economic Growth\" \"Aghion\"", 5, []],
+      ["\"artificial intelligence\" \"wages\" \"general equilibrium\"", 5, ["2606.22037"]]
+    ],
+    "selection": "Checked 2504.04047 on occupational mobility against v2. Local record lacked body. 2606.22037 concerns demography and accumulation outside this horizon. Title misses motivated direct checks of the journal article and archived growth paper."
+  },
+  "documents": {
+    "fan": {
+      "path": "office-incidence/v1/fan.pdf",
+      "url": "https://arxiv.org/pdf/2504.04047v2",
+      "format": "pdf",
+      "bytes": 2452980,
+      "sha256": "c06d5fbf5d6f93c12f741ad369dad5f3a560a8a3072111c746478c4230a6e4e0",
+      "locator": "Fan, October 30, 2025, introduction, PDF p. 3, first paragraph",
+      "checks": [
+        {"page": 3, "text": "Roy model of occupational choice"},
+        {"page": 3, "text": "worker mobility declines with skill distance"}
+      ]
+    },
+    "tasks": {
+      "path": "office-incidence/v1/tasks.pdf",
+      "url": "https://shapingwork.mit.edu/wp-content/uploads/2023/10/acemoglu-restrepo-2019-automation-and-new-tasks-how-technology-displaces-and-reinstates-labor.pdf",
+      "format": "pdf",
+      "bytes": 984630,
+      "sha256": "464ef0553dbb7163afebfe855298ecab6005848b1032f00db18ee8aa223d03e7",
+      "locator": "Acemoglu and Restrepo, JEP 33(2), 2019, p. 10, Technology and Labor Demand",
+      "checks": [
+        {"page": 8, "text": "Wage bill = Value added"},
+        {"page": 8, "text": "Productivity effect + Displacement effect"}
+      ]
+    },
+    "ai-growth": {
+      "path": "office-incidence/v1/ai-growth.pdf",
+      "url": "https://web.stanford.edu/~chadj/AI.pdf",
+      "format": "pdf",
+      "bytes": 484684,
+      "sha256": "30c08b44a9eaa6809e556b70431098b1ab1c2f34f0e8d784b64ac61fcdec95f9",
+      "reuse": "hosts-v1 open-capital/work/ai-growth.pdf",
+      "locator": "Aghion, B. Jones and C. Jones, October 10, 2017, pp. 7 and 9, discussion of equation 15",
+      "checks": [
+        {"page": 7, "text": "tasks are gross complements"},
+        {"page": 9, "text": "the price effects dominate"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:incidence-technology",
+      "title": "An order needs a slot and either an hour or a fraction of an hour plus paid execution on every replaced task. Workers can produce the physical good at a common fallback rate.",
+      "status": "scenario",
+      "test": "Reconcile accepted orders, run costs, usable machine hours and subsequent output in alternative occupations. Vary the supply of additional slots."
+    },
+    {
+      "id": "assumption:incidence-households",
+      "title": "All income is spent on two goods with the same equal-weight CES preferences and workers initially own no assets.",
+      "status": "scenario",
+      "test": "Measure saving, portfolio exposure and consumption shares by income source. Vary substitution and allow group-specific budgets."
+    },
+    {
+      "id": "assumption:incidence-floor",
+      "title": "An enforced wage floor above outside productivity excludes the fallback job. Unemployed workers cannot bypass it.",
+      "status": "scenario",
+      "test": "Look for informal work, unpaid household production, vacancy rationing and earnings including zeros."
+    },
+    {
+      "id": "assumption:incidence-spending",
+      "title": "Workers and owners spend complementary Cobb–Douglas shares on orders. A tax on fixed asset rents reaches the original workforce in full.",
+      "status": "scenario",
+      "test": "Observe expenditure responses by household, tax collection and whether capacity or participation changes."
+    },
+    {
+      "id": "assumption:incidence-residence",
+      "title": "Two countries trade final goods and slot services freely, share employment proportionally and have separate production locations and resident ownership without net lending.",
+      "status": "scenario",
+      "test": "Trace ultimate claims, trade costs and actual factor payments. Check net lending and swap the hypothetical country roles."
+    },
+    {
+      "id": "model:incidence-markets",
+      "title": "Clear labor, final demand, execution and machine slots with a choice of techniques and a common consumption deflator.",
+      "status": "scenario",
+      "test": "Reconcile both household budgets and firm deviations. Compare feasible allocations with the competitive solution and the previous CES calculation."
+    },
+    {
+      "id": "claim:incidence-capacity",
+      "title": "At 4.9 and 5.1 installed slots real pay is 0.774 and 2.223. With both inputs exhausted at five orders the same goods prices support either sign.",
+      "status": "conditional",
+      "test": "Check the interval of supporting wages, both sides of the capacity boundary, the outside wage threshold and two rising marginal cost schedules."
+    },
+    {
+      "id": "claim:incidence-displacement",
+      "title": "At elasticity one half a binding floor raises real hourly pay above one while average earnings of the original workforce fall to 0.759.",
+      "status": "conditional",
+      "test": "Solve without the floor, restore the fallback sector and compare conditional wages, paid hours and earnings over all initial workers."
+    },
+    {
+      "id": "claim:incidence-execution",
+      "title": "With unit elasticity and no slot rent the real wage crosses its initial level at a run cost of 7.873 percent of the old wage before labor ceases to bind.",
+      "status": "conditional",
+      "test": "Bracket the quadratic root, check the labor limit, then raise costs until both methods operate."
+    },
+    {
+      "id": "claim:incidence-spending",
+      "title": "At 4.9 slots a 6.19 percent rebate restores workers with common tastes but leaves them at 0.805 when they spend 40 percent on orders.",
+      "status": "conditional",
+      "test": "Reprice both markets after transfers and change the workers' order share across 58 and 59 percent."
+    },
+    {
+      "id": "claim:incidence-residence",
+      "title": "In the two-slot example the US role recovers its old real income at 29.96 percent ownership of slots and reaches trade balance at 87.50 percent.",
+      "status": "conditional",
+      "test": "Reconstruct net exports from the three traded flows and vary ownership through each threshold, keeping production fixed."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/incidence.md",
+      "relation": "reports",
+      "targets": ["claim:incidence-capacity", "claim:incidence-displacement", "claim:incidence-execution", "claim:incidence-spending", "claim:incidence-residence"],
+      "locator": "research/capital-worlds/incidence.md",
+      "reason": "Separate the productivity shock and labor scarcity from rationing, operating costs, spending responses and cross-border incidence."
+    },
+    {
+      "source": "model:incidence-markets",
+      "relation": "assumes",
+      "targets": ["assumption:incidence-technology", "assumption:incidence-households"],
+      "locator": "research/capital-worlds/incidence.md#what-clears",
+      "reason": "The benchmark combines the production frontier with market demand, a common exact price index and no saving."
+    },
+    {
+      "source": "model:incidence-markets",
+      "relation": "uses",
+      "targets": ["research/capital-worlds/incidence.py", "research/capital-worlds/test_incidence.py"],
+      "locator": "research/capital-worlds/incidence.md#who-earns-the-scarce-return",
+      "reason": "Solve for purchased orders, factor prices and employment. Check marginal costs, physical balances and feasible deviations."
+    },
+    {
+      "source": "claim:incidence-capacity",
+      "relation": "uses",
+      "targets": [
+        "model:incidence-markets",
+        "field:research/capital-worlds/incidence.json#/cases/slots/workers",
+        "field:research/capital-worlds/incidence.json#/cases/slots/worker_X",
+        "field:research/capital-worlds/incidence.json#/cases/slots/worker_Y",
+        "field:research/capital-worlds/incidence.json#/cases/labor/workers",
+        "field:research/capital-worlds/incidence.json#/cases/tie_low/workers",
+        "field:research/capital-worlds/incidence.json#/cases/tie_high/workers",
+        "field:research/capital-worlds/incidence.json#/outside_for_wage_parity",
+        "field:research/capital-worlds/incidence.json#/cases/expand_slow/workers",
+        "field:research/capital-worlds/incidence.json#/cases/expand_fast/workers"
+      ],
+      "locator": "research/capital-worlds/incidence.md#who-earns-the-scarce-return",
+      "reason": "The change in the binding input and both price supports at the joint limit produce the opposite wage signs."
+    },
+    {
+      "source": "claim:incidence-displacement",
+      "relation": "assumes",
+      "targets": ["assumption:incidence-floor"],
+      "locator": "research/capital-worlds/incidence.md#where-the-hours-go",
+      "reason": "Employment can be rationed even though firms pay the legal minimum."
+    },
+    {
+      "source": "claim:incidence-displacement",
+      "relation": "uses",
+      "targets": [
+        "model:incidence-markets",
+        "field:research/capital-worlds/incidence.json#/cases/complements/outside_hours",
+        "field:research/capital-worlds/incidence.json#/cases/floor/idle",
+        "field:research/capital-worlds/incidence.json#/cases/floor/real_wage",
+        "field:research/capital-worlds/incidence.json#/cases/floor/workers"
+      ],
+      "locator": "research/capital-worlds/incidence.md#where-the-hours-go",
+      "reason": "The denominator includes every initial worker. Compare two closures at the same elasticity."
+    },
+    {
+      "source": "claim:incidence-execution",
+      "relation": "uses",
+      "targets": [
+        "model:incidence-markets",
+        "field:research/capital-worlds/incidence.json#/cost_for_wage_parity",
+        "field:research/capital-worlds/incidence.json#/cases/execution_078/real_wage",
+        "field:research/capital-worlds/incidence.json#/cases/execution_079/real_wage",
+        "field:research/capital-worlds/incidence.json#/cases/costly/assisted"
+      ],
+      "locator": "research/capital-worlds/incidence.md#what-breaks-the-gain",
+      "reason": "The boundary uses recurring resource costs netted exactly once, with the old process still available."
+    },
+    {
+      "source": "claim:incidence-spending",
+      "relation": "assumes",
+      "targets": ["assumption:incidence-spending"],
+      "locator": "research/capital-worlds/incidence.md#who-spends-the-gains",
+      "reason": "Absolute expenditure and prices respond to who collects rent or receives the transfer."
+    },
+    {
+      "source": "claim:incidence-spending",
+      "relation": "uses",
+      "targets": [
+        "model:incidence-markets",
+        "field:research/capital-worlds/incidence.json#/cases/slots/make_whole_rate",
+        "field:research/capital-worlds/incidence.json#/assets_for_worker_parity",
+        "field:research/capital-worlds/incidence.json#/spending/worker_share_0.4/same_tax/workers",
+        "field:research/capital-worlds/incidence.json#/spending/worker_share_0.58/untaxed/workers",
+        "field:research/capital-worlds/incidence.json#/spending/worker_share_0.59/untaxed/workers"
+      ],
+      "locator": "research/capital-worlds/incidence.md#who-spends-the-gains",
+      "reason": "Compare rebating rents with holding assets at both dates. Take the common-demand tax rate into the alternative calculation with different tastes."
+    },
+    {
+      "source": "claim:incidence-residence",
+      "relation": "assumes",
+      "targets": ["assumption:incidence-residence"],
+      "locator": "research/capital-worlds/incidence.md#us-and-china",
+      "reason": "Trade offsets net factor income only under the stated external and domestic accounts."
+    },
+    {
+      "source": "claim:incidence-residence",
+      "relation": "uses",
+      "targets": [
+        "model:incidence-markets",
+        "field:research/capital-worlds/incidence.json#/cases/two_slots/slot_income",
+        "field:research/capital-worlds/incidence.json#/slot_right_for_income_parity",
+        "field:research/capital-worlds/incidence.json#/slot_right_for_balanced_trade",
+        "field:research/capital-worlds/incidence.json#/countries/low/US/worker_gap",
+        "field:research/capital-worlds/incidence.json#/countries/low/US/owner_base"
+      ],
+      "locator": "research/capital-worlds/incidence.md#us-and-china",
+      "reason": "Separate the real income hurdle, the net export sign and the domestic capacity to finance transfers."
+    },
+    {
+      "source": "research/capital-worlds/incidence.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/incidence.json",
+        "research/capital-worlds/service_trade.py",
+        "research/capital-worlds/incidence-evidence.json",
+        "data/evidence.py",
+        "releases/hosts-v1.json#/files/open-capital~1work~1ai-growth.pdf"
+      ],
+      "locator": "research/capital-worlds/incidence.md#evidence-and-checks",
+      "reason": "Check the published rows and compare prices and normalized utility with service_trade.scale. The private replay uses archived and anchors plus one prior release digest."
+    },
+    {
+      "source": "research/capital-worlds/incidence.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/incidence-evidence.json#/documents/tasks",
+        "research/capital-worlds/incidence-evidence.json#/documents/fan",
+        "research/capital-worlds/incidence-evidence.json#/documents/ai-growth",
+        "research/capital-worlds/host-evidence.json#/documents/ai-growth.pdf"
+      ],
+      "locator": "research/capital-worlds/incidence.md#evidence-and-checks",
+      "reason": "Acemoglu and Restrepo p. 10 on displacement, Fan p. 3 on skill mobility and Aghion et al. p. 9 on spending motivate tests without fixing any parameter. The last two entries identify the same growth paper bytes."
+    },
+    {
+      "source": "research/capital-worlds/incidence.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "q:worlds.ownership",
+        "research/productive-capacity/income.md",
+        "model:ledger",
+        "research/capital-worlds/terms.md",
+        "model:hosts-pricing"
+      ],
+      "locator": "research/capital-worlds/incidence.md#what-clears",
+      "reason": "Reopen fixed-volume accounting and keep the earlier CES price convention. Endogenize both quantities and the assignment of workers without importing fleet shares."
+    },
+    {
+      "source": "research/capital-worlds/incidence.md",
+      "relation": "context",
+      "targets": ["research/capital-worlds/payments.md", "model:pay-offset"],
+      "locator": "research/capital-worlds/incidence.md#us-and-china",
+      "reason": "Retain the distinction between payment flows and beneficial claims. No measured contract, balance or affiliation share sets the country roles."
+    }
+  ]
+}
