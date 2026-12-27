@@ -45,3 +45,5 @@ Use the first set of issuer production releases covering those ten months availa
 ## Replay
 
 Run `just verify-reach` for the [calculation](reach.py), [tests](test_reach.py) and frozen calls, then `just verify-reach-data .local` to replay the automaker and steel sources and check the official change in coverage. This synthesis reuses the two studies' data, searches, limitations and validation. The steel sensitivity and coverage audit were chosen after seeing both results. [Dependencies](../../frontier/lineage/reach.json).
+
+[Release reach-v1](../../releases/reach-v1.json) pins this calculation. Run `just replay reach-v1 reach`, `just replay reach-v1 reach-data` and `just replay reach-v1 knowledge` with the pinned environment and inputs.
