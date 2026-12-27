@@ -79,6 +79,8 @@ The 30 and 90 days and two quarters are proposed observation windows. Repeat wit
 
 ## Replay
 
+Run `just verify-truces` for the public results and tests. Run `just verify-truces-data .local` with the 33 new files and 24 prior files named by digest together under `.local/policy-reversal/v1/`. The commands below also support a separate archive.
+
 From the repository root, offline. The first command uses Git alone. For the second and third use the locked lab environment with pytest and pypdf. [Code](truces.py) · [Tests](test_truces.py) · [Lineage](../../frontier/lineage/truces.json)
 
 ```sh

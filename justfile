@@ -1084,3 +1084,10 @@ verify-cached-shifting packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build ResearchLab.Economics.ShiftingPower && lake env lean CheckShiftingPower.lean
+
+verify-truces:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/truces.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_truces.py
+
+verify-truces-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/truces.py --data {{quote(root)}}/policy-reversal/v1 --archive {{quote(root)}}/policy-reversal/v1

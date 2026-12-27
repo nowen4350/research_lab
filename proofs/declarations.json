@@ -9121,6 +9121,54 @@
         "ResearchLab.Shiftable.Feasible"
       ]
     },
+    "ResearchLab.ShiftingPower.affordable": {
+      "kind": "theorem",
+      "line": 44,
+      "path": "proofs/ResearchLab/Economics/ShiftingPower.lean",
+      "uses": [
+        "ResearchLab.ShiftingPower.mass",
+        "ResearchLab.ShiftingPower.minimum",
+        "ResearchLab.ShiftingPower.optimal",
+        "ResearchLab.ShiftingPower.quote"
+      ]
+    },
+    "ResearchLab.ShiftingPower.mass": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/ShiftingPower.lean",
+      "uses": [
+        "ResearchLab.ShiftingPower.reopened"
+      ]
+    },
+    "ResearchLab.ShiftingPower.minimum": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/ShiftingPower.lean",
+      "uses": []
+    },
+    "ResearchLab.ShiftingPower.optimal": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/ShiftingPower.lean",
+      "uses": [
+        "ResearchLab.ShiftingPower.mass",
+        "ResearchLab.ShiftingPower.minimum",
+        "ResearchLab.ShiftingPower.quote",
+        "ResearchLab.ShiftingPower.reopened"
+      ]
+    },
+    "ResearchLab.ShiftingPower.quote": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/ShiftingPower.lean",
+      "uses": []
+    },
+    "ResearchLab.ShiftingPower.reopened": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/ShiftingPower.lean",
+      "uses": []
+    },
     "ResearchLab.Simultaneous.amount": {
       "kind": "def",
       "line": 10,
@@ -20196,6 +20244,7 @@
     "proofs/ResearchLab/Economics/Serving.lean": "474c3b3d259825ebd20219d7f4b9a5484eb3e45f387e7faed4489be4c7e8f241",
     "proofs/ResearchLab/Economics/SharedReserve.lean": "dcc3fcbd7ec7fb295fe8db8d6c02de995622c4d616abd0da33fbf44c8369c94a",
     "proofs/ResearchLab/Economics/Shiftable.lean": "0ebedc5498030a3ebe32251c6f2573d752e63e3ef9f79a7e22a6b5d3d660abce",
+    "proofs/ResearchLab/Economics/ShiftingPower.lean": "aab6b7ffb10727f439e0315a20dca427096393b76a45be692d2a4b5910c310d0",
     "proofs/ResearchLab/Economics/Simultaneous.lean": "b4cfb5bc8a530eca0c2080a718e4f610201fa7a8b0ab792ccfa0ef3c715f0f8c",
     "proofs/ResearchLab/Economics/Sorting.lean": "9342ed1c993e9126f63b32dc77461f79d7c881f791ce6ad5f1ff5f559b806c1a",
     "proofs/ResearchLab/Economics/StageShare.lean": "a2ed10beb1e55e2e4c8b0570b935c29d200c31d12543f9aee1c6be8bb9d442ea",
