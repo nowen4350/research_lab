@@ -1,0 +1,197 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:adobe-accounts",
+      "status": "observed",
+      "title": "Adobe FY2025 and FY2026 annual revenue, subscription cost and customer groups",
+      "test": "Compare the two annual columns in the December investor sheet with the statements of income and the prior 10-K. Check group rounding and exclude ARR."
+    },
+    {
+      "id": "evidence:adobe-use",
+      "status": "observed",
+      "title": "Adobe reports on free editing, individual conversion and Lumen campaign delivery",
+      "test": "Ask for the paid cohort, the campaign sample, unchanged acceptance criteria and a control group. Trace the supplier behind each free action."
+    },
+    {
+      "id": "evidence:adobe-price",
+      "status": "observed",
+      "title": "Creative Cloud Pro individual annual plan billed monthly in US dollars",
+      "test": "Check plan, billing schedule and tax treatment against a dated renewal invoice including discounts."
+    },
+    {
+      "id": "assumption:adobe-equivalence",
+      "status": "scenario",
+      "title": "Every route can deliver the same accepted ad with free software creation, switching, rights and approvals",
+      "test": "Blind clients to the supplier on common briefs and revisions. Check deadlines, file portability, rights and payments for any remaining difference."
+    },
+    {
+      "id": "assumption:adobe-offers",
+      "status": "scenario",
+      "title": "Adobe sees the outside cost and two demand tiers before posting one whole-cent price per accepted ad",
+      "test": "Collect binding quotes, all attempts and actual orders. Allow a rival response, award ties to Adobe and vary Adobe execution cost."
+    },
+    {
+      "id": "assumption:adobe-bill",
+      "status": "scenario",
+      "title": "The illustrated market replaces one annual subscription at the posted price",
+      "test": "Reconcile the count of cancellations, discounts and avoidable costs with realized orders over one renewal year."
+    },
+    {
+      "id": "model:adobe-offer",
+      "status": "scenario",
+      "title": "Maximize annual contribution over feasible prices and the option to pass",
+      "test": "Enumerate every bid on small markets, including equality and no profitable trade. Distinguish market volume from Adobe volume."
+    },
+    {
+      "id": "claim:adobe-scale",
+      "status": "observed",
+      "title": "Creativity subscriptions were about 44.6% of FY2026 Adobe revenue",
+      "test": "Divide $11.89 billion by $26.642 billion. Check the broader Creative and Marketing Professionals total separately."
+    },
+    {
+      "id": "claim:adobe-delivery",
+      "status": "exploratory",
+      "title": "Free editing and faster reported campaign delivery leave paid subscription displacement unidentified",
+      "test": "Compare renewal and incremental order rates in matched teams offered different routes, including prior nonbuyers."
+    },
+    {
+      "id": "claim:adobe-reversal",
+      "status": "conditional",
+      "title": "Adobe can sell 60% more ads and collect more revenue while contribution falls from $950 to $720",
+      "test": "Repeat with a 7-cent unit cost and then outside execution at cost. Check who actually supplies the 8,000 ads."
+    },
+    {
+      "id": "claim:adobe-replacement",
+      "status": "conditional",
+      "title": "At nine cents of contribution per ad, 9,333 sales exceed one $839.88 annual bill",
+      "test": "Verify equality at 9,332 and deduct the old plan's avoidable costs before comparing contributions."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/adobe.md",
+      "relation": "reports",
+      "targets": ["claim:adobe-scale", "claim:adobe-delivery", "claim:adobe-reversal", "claim:adobe-replacement"],
+      "locator": "research/productive-capacity/adobe.md",
+      "reason": "Separate reported scale and delivery from the invented offers and the benchmark bill."
+    },
+    {
+      "source": "evidence:adobe-accounts",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/adobe-files.json#/documents/fy25.pdf",
+        "research/productive-capacity/adobe-files.json#/documents/fy26.pdf",
+        "research/productive-capacity/adobe-files.json#/documents/sheet.pdf",
+        "research/productive-capacity/adobe.py",
+        "research/productive-capacity/bottleneck_data.py",
+        "data/evidence.py"
+      ],
+      "locator": "research/productive-capacity/adobe.md#what-adobe-reported",
+      "reason": "Check the FY2025 10-K on pages 48 and 60, FY2026 results on pages 1, 2 and 5, and annual customer group rows on page 1 of the investor sheet."
+    },
+    {
+      "source": "claim:adobe-scale",
+      "relation": "uses",
+      "targets": [
+        "evidence:adobe-accounts",
+        "field:research/productive-capacity/adobe.json#/accounts_usd_millions/FY2026/creativity",
+        "field:research/productive-capacity/adobe.json#/accounts_usd_millions/FY2026/total",
+        "field:research/productive-capacity/adobe.json#/accounts_usd_millions/FY2025/subscription_gross_margin_pct",
+        "field:research/productive-capacity/adobe.json#/accounts_usd_millions/FY2026/subscription_gross_margin_pct"
+      ],
+      "locator": "research/productive-capacity/adobe.md#what-adobe-reported",
+      "reason": "Scale Creativity by consolidated revenue. Use all subscription revenue as the separate gross margin denominator."
+    },
+    {
+      "source": "evidence:adobe-use",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/adobe-files.json#/documents/call.pdf",
+        "research/productive-capacity/adobe-files.json#/documents/chat.pdf",
+        "research/productive-capacity/adobe-files.json#/documents/lumen.pdf"
+      ],
+      "locator": "research/productive-capacity/adobe.md#what-adobe-reported",
+      "reason": "Use management's statements on pages 7 and 14, free ChatGPT actions on page 2 and the Lumen example on page 2."
+    },
+    {
+      "source": "claim:adobe-delivery",
+      "relation": "uses",
+      "targets": ["evidence:adobe-use"],
+      "locator": "research/productive-capacity/adobe.md#what-to-measure-at-renewal",
+      "reason": "Usage, conversion and campaign timing lack the linked counterfactual renewals needed to count losses."
+    },
+    {
+      "source": "evidence:adobe-price",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/adobe-files.json#/documents/price.html", "research/productive-capacity/adobe.py"],
+      "locator": "research/productive-capacity/adobe.md#what-a-cheaper-outside-offer-changes",
+      "reason": "Take the Pro column in the individual annual contract billed monthly row and multiply by twelve."
+    },
+    {
+      "source": "model:adobe-offer",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/adobe.py", "research/productive-capacity/test_adobe.py"],
+      "locator": "research/productive-capacity/adobe.md#replay",
+      "reason": "Optimize over demand tiers and check the result against exhaustive small examples."
+    },
+    {
+      "source": "model:adobe-offer",
+      "relation": "assumes",
+      "targets": ["assumption:adobe-equivalence", "assumption:adobe-offers"],
+      "locator": "research/productive-capacity/adobe.md#what-a-cheaper-outside-offer-changes",
+      "reason": "Equivalence makes the outside price binding. Demand and paid execution determine the preferred winning quote."
+    },
+    {
+      "source": "claim:adobe-reversal",
+      "relation": "uses",
+      "targets": [
+        "model:adobe-offer",
+        "field:research/productive-capacity/adobe.json#/scenarios/initial/contribution_cents",
+        "field:research/productive-capacity/adobe.json#/scenarios/cheaper_outside/contribution_cents",
+        "field:research/productive-capacity/adobe.json#/scenarios/adobe_cost_falls/contribution_cents",
+        "field:research/productive-capacity/adobe.json#/cost_cents_to_match_initial",
+        "field:research/productive-capacity/adobe.json#/scenarios/parity/adobe_ads"
+      ],
+      "locator": "research/productive-capacity/adobe.md#what-a-cheaper-outside-offer-changes",
+      "reason": "Compare lower outside prices at constant cost, cheaper Adobe execution and the loss of every sale at parity."
+    },
+    {
+      "source": "claim:adobe-replacement",
+      "relation": "uses",
+      "targets": [
+        "model:adobe-offer",
+        "evidence:adobe-price",
+        "field:research/productive-capacity/adobe.json#/first_ads_above_annual_bill_at_cheaper_price",
+        "field:research/productive-capacity/adobe.json#/old_cost_cents_for_equal_contribution"
+      ],
+      "locator": "research/productive-capacity/adobe.md#what-a-cheaper-outside-offer-changes",
+      "reason": "Compare the 19-cent bid less 10-cent cost with the annual bill and test the old plan's break-even cost."
+    },
+    {
+      "source": "claim:adobe-replacement",
+      "relation": "assumes",
+      "targets": ["assumption:adobe-bill"],
+      "locator": "research/productive-capacity/adobe.md#what-a-cheaper-outside-offer-changes",
+      "reason": "The single cancellation fixes a scale for this example only."
+    },
+    {
+      "source": "research/productive-capacity/adobe.md",
+      "relation": "context",
+      "targets": [
+        "claim:optimizing",
+        "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+        "research/productive-capacity/adobe-files.json",
+        "research/productive-capacity/adobe.json"
+      ],
+      "locator": "research/productive-capacity/adobe.md#replay",
+      "reason": "The earlier single-order study motivates the tie check. The SEC copy cross-checks the release. The ledger records search coverage and the results file collects all comparisons."
+    },
+    {
+      "source": "q:worlds.ownership",
+      "relation": "context",
+      "targets": ["claim:adobe-reversal"],
+      "locator": "research/productive-capacity/adobe.md#what-a-cheaper-outside-offer-changes",
+      "reason": "This extension lets accepted volume respond to the price and measures supplier contribution after execution."
+    }
+  ]
+}
