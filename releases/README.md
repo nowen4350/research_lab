@@ -37,6 +37,10 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay bottlenecks-v1 bottlenecks` | Compare the [shift threshold](../research/productive-capacity/bottlenecks.md), factory rosters, food costs and paid execution. Run 31 tests. |
+| `just replay bottlenecks-v1 bottlenecks-data` | Use [90 frozen files](bottlenecks-v1.json) to rebuild the CPS, training, USDA and industry comparisons and check 87 source passages. |
+| `just replay bottlenecks-v1 cached-bottlenecks proofs/.lake/packages` | Compare eight numerical rows with the [Lean applications](../proofs/Studies/ScarceInputs.lean). |
+| `just replay bottlenecks-v1 knowledge` | Recheck the evidence and theorem paths at the tested revision. |
 | `just replay constraint-tests-v1 constraint-tests` | Check [production, income and workload](../research/constraint-tests/) from Git with 28 tests and cached packages. |
 | `just replay constraint-tests-v1 constraint-tests-data` | Recompute the seven studies from [83 saved inputs](constraint-tests-v1.json) including two extracts used in the chronological holdout. |
 | `just replay constraint-tests-v1 constraint-originals .local` | Reproduce both daily extracts from a workload archive and four power files. Check the hourly comparison against a further three files. [Input layout](../research/constraint-tests/#reproduction). |
