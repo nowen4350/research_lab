@@ -71,21 +71,33 @@
     {
       "source": "research/capital-worlds/incidence.md",
       "relation": "reports",
-      "targets": ["claim:incidence-capacity", "claim:incidence-displacement", "claim:incidence-execution", "claim:incidence-spending", "claim:incidence-residence"],
+      "targets": [
+        "claim:incidence-capacity",
+        "claim:incidence-displacement",
+        "claim:incidence-execution",
+        "claim:incidence-spending",
+        "claim:incidence-residence"
+      ],
       "locator": "research/capital-worlds/incidence.md",
       "reason": "Separate the productivity shock and labor scarcity from rationing, operating costs, spending responses and cross-border incidence."
     },
     {
       "source": "model:incidence-markets",
       "relation": "assumes",
-      "targets": ["assumption:incidence-technology", "assumption:incidence-households"],
+      "targets": [
+        "assumption:incidence-technology",
+        "assumption:incidence-households"
+      ],
       "locator": "research/capital-worlds/incidence.md#what-clears",
       "reason": "The benchmark combines the production frontier with market demand, a common exact price index and no saving."
     },
     {
       "source": "model:incidence-markets",
       "relation": "uses",
-      "targets": ["research/capital-worlds/incidence.py", "research/capital-worlds/test_incidence.py"],
+      "targets": [
+        "research/capital-worlds/incidence.py",
+        "research/capital-worlds/test_incidence.py"
+      ],
       "locator": "research/capital-worlds/incidence.md#who-earns-the-scarce-return",
       "reason": "Solve for purchased orders, factor prices and employment. Check marginal costs, physical balances and feasible deviations."
     },
@@ -110,7 +122,9 @@
     {
       "source": "claim:incidence-displacement",
       "relation": "assumes",
-      "targets": ["assumption:incidence-floor"],
+      "targets": [
+        "assumption:incidence-floor"
+      ],
       "locator": "research/capital-worlds/incidence.md#where-the-hours-go",
       "reason": "Employment can be rationed even though firms pay the legal minimum."
     },
@@ -143,7 +157,9 @@
     {
       "source": "claim:incidence-spending",
       "relation": "assumes",
-      "targets": ["assumption:incidence-spending"],
+      "targets": [
+        "assumption:incidence-spending"
+      ],
       "locator": "research/capital-worlds/incidence.md#who-spends-the-gains",
       "reason": "Absolute expenditure and prices respond to who collects rent or receives the transfer."
     },
@@ -164,7 +180,9 @@
     {
       "source": "claim:incidence-residence",
       "relation": "assumes",
-      "targets": ["assumption:incidence-residence"],
+      "targets": [
+        "assumption:incidence-residence"
+      ],
       "locator": "research/capital-worlds/incidence.md#us-and-china",
       "reason": "Trade offsets net factor income only under the stated external and domestic accounts."
     },
@@ -224,9 +242,21 @@
     {
       "source": "research/capital-worlds/incidence.md",
       "relation": "context",
-      "targets": ["research/capital-worlds/payments.md", "model:pay-offset"],
+      "targets": [
+        "research/capital-worlds/payments.md",
+        "model:pay-offset"
+      ],
       "locator": "research/capital-worlds/incidence.md#us-and-china",
       "reason": "Retain the distinction between payment flows and beneficial claims. No measured contract, balance or affiliation share sets the country roles."
+    },
+    {
+      "source": "research/capital-worlds/incidence.md",
+      "relation": "uses",
+      "targets": [
+        "releases/incidence-v1.json"
+      ],
+      "locator": "research/capital-worlds/incidence.md#evidence-and-checks",
+      "reason": "Rebuild the market outcomes, budget identities and reference checks."
     }
   ]
 }

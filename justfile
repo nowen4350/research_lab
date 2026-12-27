@@ -1124,3 +1124,10 @@ verify-incidence:
 
 verify-incidence-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/incidence.py --root {{quote(root)}}
+
+verify-intake:
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/intake.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity/test_intake.py
+
+verify-intake-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/intake.py --root {{quote(root)}}

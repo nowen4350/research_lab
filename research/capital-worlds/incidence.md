@@ -102,3 +102,5 @@ PYTHONPATH=. uv run --locked --offline python research/capital-worlds/incidence.
 ```
 
 Only the last command needs private inputs. It verifies three PDF digests and six passages under `.local/office-incidence/v1/`. No replay downloads anything.
+
+[Release incidence-v1](../../releases/incidence-v1.json) pins this calculation. Run `just replay incidence-v1 incidence`, `just replay incidence-v1 incidence-data` and `just replay incidence-v1 knowledge` with the pinned environment and inputs.

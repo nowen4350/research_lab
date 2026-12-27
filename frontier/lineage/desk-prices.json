@@ -131,6 +131,15 @@
       ],
       "locator": "research/trade-stop/desk_prices.md#who-loses-sales-abroad",
       "reason": "Distinguish ownership and entry incentives from the fixed purchase basket."
+    },
+    {
+      "source": "research/trade-stop/desk_prices.md",
+      "relation": "uses",
+      "targets": [
+        "releases/desk-prices-v1.json"
+      ],
+      "locator": "research/trade-stop/desk_prices.md#replay",
+      "reason": "Keep the cost and quantity checks pinned to the exact FIGARO input."
     }
   ]
 }

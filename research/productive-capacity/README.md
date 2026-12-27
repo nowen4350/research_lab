@@ -1,5 +1,7 @@
 # Which bottleneck would cheaper software actually remove?
 
+**[What happens to the cases people still handle?](intake.md)** A Chinese supplier reported a large jump in automatic settlement while the implied volume on other routes barely changed. Compare the US example and [audit the cost test](intake.md#replay).
+
 **[When engineering applications become nearly free](queue_entry.md)** At least 33 of 52 rejected projects in one California competition already received full design points. Compare the timing of grid access in China, the fate of older projects and [a test of entry incentives](queue_entry.md#checks).
 
 **[What can the next machine make?](autonomy.md)** Give the buyer instant custom software and let the AI run the business. Compare [Adobe](adobe.md), [robots on a line](robotics.md), [simulation choices on hardware](sim-choice.md) and [clinical outcomes](simulation.md). Run `just verify-autonomy` from Git, `just verify-autonomy-data .local` on the archive and `just verify-proofs` for the [ten comparisons](../../proofs/CheckAutonomy.lean).
