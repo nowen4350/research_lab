@@ -1,0 +1,70 @@
+{
+  "version": "crisis-bargaining/v1",
+  "reviewed": "2026-12-27",
+  "search": {
+    "command": "lab-papers search QUERY --scope abstract --source both --limit 5",
+    "years": "all, newest first",
+    "snapshots": ["full-pubmed26n1767-e21942ab6af869c6", "reading-04566c8439fd6f69"],
+    "hits": {
+      "\"preventive war\" bargaining": ["arxiv:2111.15598"],
+      "\"war as a commitment problem\"": [],
+      "\"rationalist explanations for war\"": [],
+      "\"commitment problem\" \"power shift\"": [],
+      "\"bargaining\" \"shifts in power\"": [],
+      "\"interstate bargaining\" \"trade\"": [],
+      "\"bargaining\" \"renegotiation\" \"verification\"": [],
+      "\"economic coercion\" \"substitution\"": []
+    },
+    "reading": "lab-papers show arxiv:2111.15598. Only the abstract was available locally. The web search added primary texts and theory outside the two indexes. No systematic coverage of economics journals, contracts or rejected offers."
+  },
+  "documents": {
+    "phase-one.pdf": {
+      "url": "https://ustr.gov/sites/default/files/files/agreements/phase%20one%20agreement/Economic_And_Trade_Agreement_Between_The_United_States_And_China_Text.pdf",
+      "sha256": "4f1225d3efc8092b9d0142b65b00f8ed94a7eed4316019a3342275957f77036e",
+      "bytes": 6240494,
+      "checks": [
+        [78, "expedited consultations"],
+        [78, "suspending an obligation"],
+        [78, "bad faith, the remedy is to withdraw"],
+        [82, "either party may terminate"],
+        [82, "60 days after the date on which a party"]
+      ]
+    },
+    "maggi-staiger.pdf": {
+      "url": "https://bpb-us-e1.wpmucdn.com/sites.dartmouth.edu/dist/b/2093/files/2019/05/TradeDisputeSettlementIER2018.pdf",
+      "sha256": "8321cb23300ac1c9a8f154615dcce2d956f15e84a96b7b2ed9737d4286e6974b",
+      "bytes": 1319512,
+      "checks": [
+        [1, "renegotiation and imperfectly verifiable information"],
+        [6, "the dsb can observe a noisy signal"]
+      ]
+    },
+    "liu-wen.pdf": {
+      "url": "https://arxiv.org/pdf/2111.15598v2",
+      "sha256": "0a08c8de2ae0fe593547c4b16e6509eee16cdfc0bd7cf1e050c402836ab3b430",
+      "bytes": 574289,
+      "checks": [
+        [1, "preventive trade war"],
+        [1, "trade barriers that dampen the war incentives"]
+      ]
+    }
+  },
+  "reuse": {
+    "fearon.pdf": {
+      "manifest": "research/material-pressure/bargain-evidence.json",
+      "checks": [[4, "incentives to misrepresent"], [4, "incentive to renege"]]
+    },
+    "powell.pdf": {
+      "manifest": "research/material-pressure/bargain-evidence.json",
+      "checks": [[15, "the right side is the bargaining surplus"], [15, "is larger than the bargaining surplus"]]
+    },
+    "jan.pdf": {
+      "manifest": "research/material-pressure/bargain-evidence.json",
+      "checks": [[3, "qualified third-party testing lab"], [3, "technical capabilities and functions"], [3, "representative sampling"]]
+    },
+    "max2022.pdf": {
+      "manifest": "research/advantage/files.json",
+      "checks": [[104, "either party may terminate undelivered volumes"], [104, "polysilicon above a specified threshold"]]
+    }
+  }
+}

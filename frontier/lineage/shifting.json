@@ -1,0 +1,206 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:shifting-rights",
+      "title": "Setup and the unrestricted initial payment are final. Both see the fallback but prices can use only certified reports. Repricing interrupts production.",
+      "status": "scenario",
+      "test": "Check whether either party can amend for free before stopping, condition on an additional report, block enforcement or keep an outside right after payment."
+    },
+    {
+      "id": "assumption:shifting-values",
+      "title": "The project creates the fallback. US proposal rights persist, the residual covers both exits and a veto transfers a collectible bond.",
+      "status": "scenario",
+      "test": "Obtain executable bids with and without the project, control over acceptance, net salvage and dated restart costs. Recheck each assumed outside value."
+    },
+    {
+      "id": "model:shifting-price",
+      "title": "Solve the final offer and both vetoes, minimize interruption by report and extract the remaining signing margin.",
+      "status": "scenario",
+      "test": "Enumerate offers including refusal, separate entry and reopening ties and allow either party to be first to find a strict veto."
+    },
+    {
+      "id": "claim:shifting-window",
+      "title": "With equal odds the illustrative project fails only for losses strictly between 4 and 8. At loss 6 it fails only for substitution chances between one third and two thirds.",
+      "status": "conditional",
+      "test": "Change the support holding its mean fixed and compare slower, faster and instantaneous amendment. Check both endpoints."
+    },
+    {
+      "id": "claim:shifting-repair",
+      "title": "In the example two units of bond prevent both vetoes. A symmetric 75 percent test instead leaves one quarter of agreements reopened and room for a fee of one half.",
+      "status": "conditional",
+      "test": "Reduce collateral by one, withhold the signal, charge a fee and verify that the losing state still prompts a veto."
+    },
+    {
+      "id": "claim:shifting-proposer",
+      "title": "Giving Beijing a one-in-four chance to propose after a veto closes the example's gap even without better information.",
+      "status": "conditional",
+      "test": "Check whether proposer rights are fixed before the veto, whether Washington's exit payoff varies with the same shock and whether either side may counteroffer."
+    },
+    {
+      "id": "assumption:shifting-crisis",
+      "title": "Only the US can escalate immediately upon refusal. Resistance can be met with costly economic enforcement. Force is a separate lottery.",
+      "status": "scenario",
+      "test": "Allow an enforceable spot settlement first. Reconsider the sequence if either side retains force after signing or can reopen a closed dispute."
+    },
+    {
+      "id": "claim:shifting-refusal",
+      "title": "The same project can fail before waiting, coerced concession or force. A smaller settlement can displace force without rescuing the project.",
+      "status": "conditional",
+      "test": "Compare refusal branches after changing the payoff to follow-through, the armed option, the other party's loss and the cap on immediate settlement."
+    },
+    {
+      "id": "evidence:shifting-clauses",
+      "title": "Phase One provides distinct exit and amendment rights, Maxeon describes conditional cancellation and the US chip rule describes technical testing.",
+      "status": "observed",
+      "test": "Verify Articles 7.4 and 8.2–8.3, Maxeon's FY2022 report page 104 and January rule page 3. Seek actual interruptions, certification and payments separately."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/shifting.md",
+      "relation": "reports",
+      "targets": ["claim:shifting-window", "claim:shifting-repair", "claim:shifting-refusal"],
+      "locator": "research/leverage/shifting.md#the-cost-of-signing",
+      "reason": "Compare the best signable contract with declining and then vary the technology, report and refusal game."
+    },
+    {
+      "source": "model:shifting-price",
+      "relation": "assumes",
+      "targets": ["assumption:shifting-rights", "assumption:shifting-values"],
+      "locator": "research/leverage/shifting.md#a-price-that-both-sides-will-honor",
+      "reason": "The residual bounds justify the final offer. The unamendable price makes unilateral vetoes costly before the new offer."
+    },
+    {
+      "source": "model:shifting-price",
+      "relation": "applies",
+      "targets": ["lean:ResearchLab.ShiftingPower.optimal", "lean:ResearchLab.ShiftingPower.affordable"],
+      "locator": "research/leverage/shifting.md#replay",
+      "reason": "For each report, scaled weights are nonnegative and the maximum outside value fits the remaining output. Compare the attained loss to the scaled margin."
+    },
+    {
+      "source": "model:shifting-price",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/shifting_power.py",
+        "research/leverage/test_shifting_power.py",
+        "research/leverage/shifting.json",
+        "proofs/CheckShiftingPower.lean"
+      ],
+      "locator": "research/leverage/shifting.md#replay",
+      "reason": "Connect the enumerated reoffers and payment choices to eight Lean comparisons on hypothetical inputs."
+    },
+    {
+      "source": "claim:shifting-window",
+      "relation": "uses",
+      "targets": [
+        "model:shifting-price",
+        "field:research/leverage/shifting.json#/certificates/slow/10",
+        "field:research/leverage/shifting.json#/certificates/middle/10",
+        "field:research/leverage/shifting.json#/certificates/fast/10",
+        "field:research/leverage/shifting.json#/certificates/known/10"
+      ],
+      "locator": "research/leverage/shifting.md#can-faster-settlement-hurt",
+      "reason": "Divide losses by two and subtract from the two units available to pay for interruptions. Then vary the prior alone."
+    },
+    {
+      "source": "claim:shifting-repair",
+      "relation": "uses",
+      "targets": [
+        "model:shifting-price",
+        "field:research/leverage/shifting.json#/certificates/bond/9",
+        "field:research/leverage/shifting.json#/certificates/short/9",
+        "field:research/leverage/shifting.json#/certificates/low_report/10",
+        "field:research/leverage/shifting.json#/certificates/high_report/10"
+      ],
+      "locator": "research/leverage/shifting.md#what-to-verify",
+      "reason": "Compare guaranteed transfers with pricing by report. The two four-unit pools represent eight units of joint probability weight."
+    },
+    {
+      "source": "research/leverage/shifting.md",
+      "relation": "reports",
+      "targets": ["claim:shifting-proposer"],
+      "locator": "research/leverage/shifting.md#who-gets-to-name-the-new-price",
+      "reason": "Replace the fixed US final proposal with an independent draw after the veto."
+    },
+    {
+      "source": "claim:shifting-proposer",
+      "relation": "uses",
+      "targets": ["model:shifting-price", "field:research/leverage/shifting.json#/certificates/middle/1"],
+      "locator": "research/leverage/shifting.md#who-gets-to-name-the-new-price",
+      "reason": "Apply the same veto conditions to expected renegotiation receipts. Keep the delay loss at six and compare both allocation rules."
+    },
+    {
+      "source": "claim:shifting-refusal",
+      "relation": "uses",
+      "targets": [
+        "model:shifting-price",
+        "field:research/leverage/shifting.json#/refusal/2/outside/us",
+        "field:research/leverage/shifting.json#/refusal/3/outside/us",
+        "field:research/leverage/shifting.json#/refusal/4/outside/china"
+      ],
+      "locator": "research/leverage/shifting.md#what-follows-refusal",
+      "reason": "Changing the outside sum changes consent. Changing the action with a fixed sum can leave consent unchanged."
+    },
+    {
+      "source": "claim:shifting-refusal",
+      "relation": "assumes",
+      "targets": ["assumption:shifting-crisis"],
+      "locator": "research/leverage/shifting.md#what-follows-refusal",
+      "reason": "Escalation requires an additional strategic opportunity at the point of refusal."
+    },
+    {
+      "source": "research/leverage/shifting.md",
+      "relation": "uses",
+      "targets": ["evidence:shifting-clauses"],
+      "locator": "research/leverage/shifting.md#evidence-and-the-next-test",
+      "reason": "Identify what the instruments can establish while keeping the payoff examples independent of these observations."
+    },
+    {
+      "source": "evidence:shifting-clauses",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/shifting-evidence.json#/documents/phase-one.pdf",
+        "research/advantage/files.json#/documents/max2022.pdf",
+        "https://www.sec.gov/Archives/edgar/data/1796898/000179689823000025/maxn-20230101.htm",
+        "research/material-pressure/bargain-evidence.json#/documents/jan.pdf",
+        "research/leverage/shifting_evidence.py"
+      ],
+      "locator": "research/leverage/shifting.md#evidence-and-the-next-test",
+      "reason": "The government text, technical review and single issuer's pricing terms document different rights. Count both copies of the issuer filing once."
+    },
+    {
+      "source": "research/leverage/shifting.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/shifting-evidence.json",
+        "research/leverage/shifting-evidence.json#/documents/maggi-staiger.pdf",
+        "research/leverage/shifting-evidence.json#/documents/liu-wen.pdf",
+        "research/material-pressure/bargain-evidence.json#/documents/fearon.pdf",
+        "research/material-pressure/bargain-evidence.json#/documents/powell.pdf",
+        "arxiv:2111.15598"
+      ],
+      "locator": "research/leverage/shifting.md#how-this-differs-from-earlier-work",
+      "reason": "The search and four theoretical antecedents motivate commitment, trade bargaining and verification. No calibration is borrowed."
+    },
+    {
+      "source": "research/leverage/shifting.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "q:worlds.access",
+        "q:worlds.strait",
+        "research/leverage/taiwan.md",
+        "research/leverage/pressure.md",
+        "research/trade-stop/game.md",
+        "research/advantage/timing.md",
+        "research/advantage/contracts.md",
+        "research/capital-worlds/first-upgrade.md",
+        "research/capital-worlds/settlement.md",
+        "research/material-pressure/shifting.md",
+        "research/material-pressure/license_demand.md"
+      ],
+      "locator": "research/leverage/shifting.md#how-this-differs-from-earlier-work",
+      "reason": "Distinguish qualification, credible relief, verification, timing and proposal rights. No Taiwan outcome, effect size or closing test is inferred."
+    }
+  ]
+}
