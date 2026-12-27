@@ -137,6 +137,9 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 | `just replay posterior-v1 knowledge` | Trace each audit assumption separately from the material bills. |
 | `just replay fast-posterior-v1 cached-fast-posterior proofs/.lake/packages` | Rebuild the [native counters and both LP checks](../research/trade-stop/fast-posterior.md) against the cached Lean packages and solver lock. |
 | `just replay fast-posterior-v1 knowledge` | Check the links from the lot rule and dependence assumptions to the probability bounds. |
+| `just replay succession-v1 succession` | Check the [Party, state and military comparison](../research/leverage/succession.md) and counterexamples. |
+| `just replay succession-v1 succession-data` | Verify the 75 saved files, 203 passages and search records. |
+| `just replay succession-v1 knowledge` | Review the separate claims about authority, handover and risk. |
 | `just replay stop180-v1 stop180` | Check the [production shortfall screen](../research/trade-stop/stop180.md), LPs, frozen ranks and physical order sensitivities. |
 | `just replay stop180-v1 stop180-data` | Reconcile 57 saved files, rerun 3,888 scenarios and compare the [prespecified tests](../research/trade-stop/stop180-protocol.md). |
 | `just replay stop180-v1 cached-stop180 proofs/.lake/packages` | Check thirteen scaled orders and [the timing proofs](../proofs/Studies/ExportPause.lean). |
