@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:frontierodds-snapshot",
+      "title": "December 27 Taiwan estimates use distinct territories, reporting rules and clocks",
+      "status": "observed",
+      "test": "Match post and question IDs, compare reporting thresholds, check latest dates, last bets and scheduled closes separately."
+    },
+    {
+      "id": "claim:frontierodds-change",
+      "title": "The Metaculus end-2027 center stayed at 4% while the two longer centers fell by 0.8 and 0.3 percentage points",
+      "status": "observed",
+      "test": "Recompute from the December 24 and 27 snapshots with the original IDs, deadlines and recency weighting. Break the series if criteria change."
+    },
+    {
+      "id": "evidence:frontierodds-screens",
+      "title": "The 2023 AI author survey asked about technical feasibility and LEAP wave 7 asked about specific robot tasks",
+      "status": "observed",
+      "test": "Inspect Grace et al. section 3.2.2 and Table 6, the LEAP question list and the two dated market searches."
+    },
+    {
+      "id": "claim:frontierodds-coverage",
+      "title": "The screened records supply no comparable year-end 2030 or 2035 probability for the three proposed technology tests",
+      "status": "exploratory",
+      "test": "Seek an explicit deadline and a probability for the same evidence, employment denominator and autonomy thresholds."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/frontierodds.md",
+      "relation": "reports",
+      "targets": [
+        "claim:frontierodds-change",
+        "claim:frontierodds-coverage"
+      ],
+      "locator": "research/leverage/frontierodds.md#replay",
+      "reason": "Distinguish a repeated snapshot from a gap in the screened sources."
+    },
+    {
+      "source": "research/leverage/frontierodds.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/frontierodds.json",
+        "research/leverage/frontierodds-files.json",
+        "research/leverage/frontierodds.py",
+        "research/leverage/test_frontierodds.py",
+        "research/leverage/forecasts.py"
+      ],
+      "locator": "research/leverage/frontierodds.md#replay",
+      "reason": "Check the definitions, source locks, extraction, prior question identifiers and failure tests."
+    },
+    {
+      "source": "research/leverage/frontierodds.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.strait",
+        "research/leverage/taiwan.md"
+      ],
+      "locator": "research/leverage/frontierodds.md#taiwan",
+      "reason": "A second snapshot advances the fixed-deadline comparison. Resolution is pending."
+    },
+    {
+      "source": "evidence:frontierodds-snapshot",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/frontierodds-files.json#/documents/metag",
+        "research/leverage/frontierodds-files.json#/documents/metae",
+        "research/leverage/frontierodds-files.json#/documents/poly",
+        "research/leverage/frontierodds-files.json#/documents/block",
+        "research/leverage/frontierodds-files.json#/documents/marlon",
+        "research/leverage/frontierodds-files.json#/documents/victory",
+        "research/leverage/frontierodds-files.json#/documents/year30",
+        "research/leverage/frontierodds-files.json#/documents/year35",
+        "research/leverage/frontierodds-files.json#/documents/agent",
+        "research/leverage/frontierodds-files.json#/documents/swift",
+        "research/leverage/frontierodds-files.json#/documents/deaths",
+        "research/leverage/frontierodds-files.json#/documents/deathse"
+      ],
+      "locator": "research/leverage/frontierodds.md#taiwan",
+      "reason": "Read original platform criteria alongside the frozen quotes and independent publications. Match subquestions by ID."
+    },
+    {
+      "source": "claim:frontierodds-change",
+      "relation": "uses",
+      "targets": [
+        "evidence:frontierodds-snapshot",
+        "evidence:strait-snapshot",
+        "evidence:strait-quotes",
+        "research/leverage/forecasts.json",
+        "research/leverage/frontierodds.json",
+        "field:research/leverage/frontierodds.json#/crowd/0/p",
+        "field:research/leverage/frontierodds.json#/crowd/1/p",
+        "field:research/leverage/frontierodds.json#/crowd/2/p"
+      ],
+      "locator": "research/leverage/frontierodds.md#taiwan",
+      "reason": "Use only the earlier locked centers and bid–ask pairs for matching IDs."
+    },
+    {
+      "source": "evidence:frontierodds-screens",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/frontierodds-files.json#/documents/survey",
+        "research/leverage/frontierodds-files.json#/documents/leap",
+        "research/leverage/frontierodds-files.json#/documents/nano",
+        "research/leverage/frontierodds-files.json#/documents/robot",
+        "arxiv:2401.02843"
+      ],
+      "locator": "research/leverage/frontierodds.md#three-technology-questions",
+      "reason": "Distinguish occupation feasibility, robot tasks, relative timing and possibility from demonstrated outcomes."
+    },
+    {
+      "source": "claim:frontierodds-coverage",
+      "relation": "uses",
+      "targets": [
+        "evidence:frontierodds-screens",
+        "research/leverage/frontierodds.json"
+      ],
+      "locator": "research/leverage/frontierodds.md#three-technology-questions",
+      "reason": "Compare the screen to all three candidate definitions without converting unrelated thresholds into probabilities."
+    }
+  ]
+}
