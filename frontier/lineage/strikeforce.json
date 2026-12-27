@@ -1,0 +1,99 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:strikeforce-roles",
+      "title": "Eight force assignments in three selected US labor disputes",
+      "status": "observed",
+      "test": "Compare each appointment, payment and field command with commissions, correspondence, payrolls and testimony. Keep unknown roles open."
+    },
+    {
+      "id": "claim:strikeforce-authority",
+      "title": "The Homestead guards lacked the deputy status exercised by railroad-paid federal officers in Chicago",
+      "status": "observed",
+      "test": "Look for a completed oath before the landing or evidence that the commission misattributed appointments or pay. Separate both military calls."
+    },
+    {
+      "id": "claim:strikeforce-scope",
+      "title": "The federal employment restriction left private hiring outside its scope and company guards remained present in 1937",
+      "status": "observed",
+      "test": "Read the covered employers and prohibited acts in each text. Verify that Republic employed armed guards separately from the police who dispersed the march."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/strikeforce.md",
+      "relation": "reports",
+      "targets": ["claim:strikeforce-authority", "claim:strikeforce-scope"],
+      "locator": "research/leverage/strikeforce.md#who-made-the-decision",
+      "reason": "Compare power to request, fund, appoint and command in selected conflicts."
+    },
+    {
+      "source": "research/leverage/strikeforce.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/strikeforce-files.json",
+        "research/leverage/strikeforce.py",
+        "research/leverage/test_strikeforce.py"
+      ],
+      "locator": "research/leverage/strikeforce.md#replay",
+      "reason": "Check the retained documents, dates and competing classifications offline."
+    },
+    {
+      "source": "evidence:strikeforce-roles",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/strikeforce.json",
+        "research/leverage/strikeforce-files.json#/documents/homestead.html",
+        "research/leverage/strikeforce-files.json#/documents/chicago.pdf",
+        "research/leverage/strikeforce-files.json#/documents/cleveland.html",
+        "research/leverage/strikeforce-files.json#/documents/steel.pdf",
+        "https://guides.loc.gov/this-month-in-business-history/july/1892-homestead-strike",
+        "https://www.govinfo.gov/content/pkg/SERIALSET-03142_01_00-002-2447-0000/pdf/SERIALSET-03142_01_00-002-2447-0000.pdf",
+        "https://fileserver-az.core.ac.uk/download/pdf/36709986.pdf"
+      ],
+      "locator": "research/leverage/strikeforce.md#who-made-the-decision",
+      "reason": "Code the forces from testimony, congressional findings and dispatches. The secondary account identifies the mayor's request."
+    },
+    {
+      "source": "claim:strikeforce-authority",
+      "relation": "uses",
+      "targets": [
+        "evidence:strikeforce-roles",
+        "research/leverage/strikeforce-files.json#/documents/debs.pdf",
+        "https://www.govinfo.gov/content/pkg/STATUTE-20/pdf/STATUTE-20-Pg145.pdf",
+        "https://www.plainsite.org/opinions/1a7khu31o/elder-v-pennsylvania-railroad/"
+      ],
+      "locator": "research/leverage/strikeforce.md#who-made-the-decision",
+      "reason": "Separate the federal court judgment from the presidential order, and distinguish railroad police from federal deputies."
+    },
+    {
+      "source": "claim:strikeforce-scope",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/strikeforce-files.json#/documents/pink.pdf",
+        "research/leverage/strikeforce-files.json#/documents/homestead.html",
+        "https://www.govinfo.gov/content/pkg/STATUTE-27/pdf/STATUTE-27-Pg349.pdf",
+        "https://upload.wikimedia.org/wikipedia/commons/f/f7/Reports_of_the_Industrial_commission.._%28IA_reportsofindustr05unitiala%29.pdf",
+        "https://www.govinfo.gov/content/pkg/STATUTE-47/pdf/STATUTE-47-Pg70.pdf",
+        "https://www.govinfo.gov/content/pkg/STATUTE-49/pdf/STATUTE-49-Pg449.pdf",
+        "https://www.govinfo.gov/content/pkg/STATUTE-49/pdf/STATUTE-49-Pg1899.pdf"
+      ],
+      "locator": "research/leverage/strikeforce.md#what-did-the-bans-cover",
+      "reason": "Compare federal government employment, state restrictions on special officers and armed nonresidents, injunction limits, organizing rights and transport."
+    },
+    {
+      "source": "claim:strikeforce-scope",
+      "relation": "uses",
+      "targets": ["evidence:strikeforce-roles", "research/leverage/strikeforce-files.json#/documents/steel.pdf"],
+      "locator": "research/leverage/strikeforce.md#a-test-in-1937",
+      "reason": "Test disappearance against the gate guards while attributing dispersal to the public force."
+    },
+    {
+      "source": "research/leverage/strikeforce.md",
+      "relation": "context",
+      "targets": ["q:worlds.power"],
+      "locator": "research/leverage/strikeforce.md#a-test-in-1937",
+      "reason": "Distinguishing a request from implementation informs the leverage question. These cases do not measure a software shock."
+    }
+  ]
+}
