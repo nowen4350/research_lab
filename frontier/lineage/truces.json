@@ -1,0 +1,251 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:truces-tariffs",
+      "status": "observed",
+      "title": "Two covered tariff rates fell from 125% to 10% at a common instant. US emergency tariff termination then broke the symmetry.",
+      "test": "Review exceptions, time zones, customs instructions, later legal bases and actual cleared entries."
+    },
+    {
+      "id": "evidence:truces-ports",
+      "status": "observed",
+      "title": "Matson reported payment before the US and Chinese suspensions took effect together on 10 November 2025.",
+      "test": "Match port invoices, collector, exemption class and any refunds. Distinguish the Federal Register date."
+    },
+    {
+      "id": "evidence:truces-controls",
+      "status": "observed",
+      "title": "Notice 61 had split starts. The later licence catalogue still includes 1C905.a.4. A blanket extension lacks item-level confirmation here.",
+      "test": "Reconcile notice 70 publication and signature dates and compare item-specific implementing instruments and actual approvals."
+    },
+    {
+      "id": "evidence:truces-counts",
+      "status": "observed",
+      "title": "Seventeen months provide unestimated US magnet article counts from China and the world. Two further months lack the units.",
+      "test": "Recheck original reporter, classification, residuals, unit and estimation flags and updated months."
+    },
+    {
+      "id": "model:truces-response",
+      "status": "scenario",
+      "title": "A reciprocal exchange and an effort to reduce dependence can both suspend fees. They differ on repeat orders after access returns.",
+      "test": "Compare fulfilment and alternative supplier commitments through two quarters under common relief and stable demand."
+    },
+    {
+      "id": "assumption:truces-access",
+      "status": "hypothesis",
+      "title": "Eligible civilian orders and an unaffected comparison grade are observable before applicants or suppliers select themselves.",
+      "test": "Track missing refusals, grade changes, new shocks and alternative upstream dependencies. Retest both directions of selection."
+    },
+    {
+      "id": "claim:truces-paired",
+      "status": "exploratory",
+      "title": "Reciprocal implementation supports bargaining on the added charges while an older licensing mechanism survives.",
+      "test": "Seek unilateral changes and replacement restrictions. Separate the agency decisions from compliance and from the cause of concessions."
+    },
+    {
+      "id": "claim:truces-flow",
+      "status": "observed",
+      "title": "US article counts from China rose 7.82% sequentially but fell 9.05% year on year in December 2025 and January 2026.",
+      "test": "Shift the window, compare the prior seasonal change and verify whether other origins supplied compatible articles."
+    },
+    {
+      "id": "claim:truces-test",
+      "status": "conditional",
+      "title": "A verified resumption of access followed by lasting use of qualified replacements would distinguish durable separation from a temporary pause.",
+      "test": "Do not score the buyer test without relief, customer receipts and information on unfilled orders."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/truces.md",
+      "relation": "reports",
+      "targets": [
+        "claim:truces-paired",
+        "claim:truces-flow",
+        "claim:truces-test"
+      ],
+      "locator": "research/leverage/truces.md",
+      "reason": "Distinguish reciprocal rule changes, descriptive import comparisons and the proposed future test."
+    },
+    {
+      "source": "research/leverage/truces.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/truces.json",
+        "research/leverage/truces-files.json",
+        "research/leverage/truces.py",
+        "research/leverage/test_truces.py"
+      ],
+      "locator": "research/leverage/truces.md#replay",
+      "reason": "The full study requires all dated texts, monthly inputs, hand-coded events, calendar arithmetic and negative tests."
+    },
+    {
+      "source": "claim:truces-paired",
+      "relation": "uses",
+      "targets": [
+        "evidence:truces-tariffs",
+        "evidence:truces-ports",
+        "evidence:truces-controls",
+        "research/leverage/truces.json",
+        "research/leverage/truces.py"
+      ],
+      "locator": "research/leverage/truces.md#what-counts-as-evidence",
+      "reason": "Compare linked commitments with effective dates, exceptions and a retained item in a subsequent catalogue."
+    },
+    {
+      "source": "evidence:truces-tariffs",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/truces-files.json#/documents/us-125.html",
+        "research/leverage/truces-files.json#/documents/cn-125.html",
+        "research/leverage/truces-files.json#/documents/geneva.html",
+        "research/leverage/truces-files.json#/documents/us-10.html",
+        "research/leverage/truces-files.json#/documents/cn-10.html",
+        "research/leverage/truces-files.json#/documents/cbp-may.html",
+        "research/leverage/truces-files.json#/documents/us-aug.html",
+        "research/leverage/truces-files.json#/documents/cn-aug.html",
+        "research/leverage/truces-files.json#/documents/us-nov.html",
+        "research/leverage/truces-files.json#/documents/cn-nov.html",
+        "research/leverage/truces-files.json#/documents/end.html",
+        "research/leverage/truces-files.json#/documents/cbp.html",
+        "research/leverage/truces-files.json#/documents/cn-26.html"
+      ],
+      "locator": "research/leverage/truces.md#tariffs",
+      "reason": "Trace the reciprocal component through the two extensions and a general change in the US collection authority."
+    },
+    {
+      "source": "evidence:truces-ports",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/truces-files.json#/documents/us-release.html",
+        "research/leverage/truces-files.json#/documents/maritime.html",
+        "research/leverage/truces-files.json#/documents/mot.html",
+        "research/leverage/truces-files.json#/documents/mot-rule.html",
+        "research/leverage/truces-files.json#/documents/kl-cn.html",
+        "research/leverage/truces-files.json#/documents/pledge.html",
+        "research/leverage/truces-files.json#/documents/matson-call.pdf",
+        "research/leverage/truces-files.json#/documents/ustr-stop.html",
+        "research/leverage/truces-files.json#/documents/us-stop.html",
+        "research/leverage/truces-files.json#/documents/mot-stop.html",
+        "research/leverage/truces-files.json#/documents/ships-notice.pdf",
+        "research/leverage/truces-files.json#/documents/mot-extend.html"
+      ],
+      "locator": "research/leverage/truces.md#port-fees",
+      "reason": "Conditional language, Matson cash report and dated implementation provide distinct checks on promises."
+    },
+    {
+      "source": "evidence:truces-controls",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/truces-files.json#/documents/bis-release.pdf",
+        "research/leverage/truces-files.json#/documents/affiliates.html",
+        "research/leverage/truces-files.json#/documents/bis-stop.html",
+        "research/leverage/truces-files.json#/documents/bis.pdf",
+        "research/leverage/truces-files.json#/documents/notice61.html",
+        "research/leverage/truces-files.json#/documents/pause.html",
+        "research/leverage/truces-files.json#/documents/controls.html",
+        "research/leverage/truces-files.json#/documents/april.html",
+        "research/leverage/truces-files.json#/documents/permits.html",
+        "research/leverage/truces-files.json#/documents/general.html",
+        "research/leverage/truces-files.json#/documents/catalog.html",
+        "research/leverage/truces-files.json#/documents/list1.pdf",
+        "research/leverage/truces-files.json#/documents/kl-cn.html",
+        "research/leverage/truces-files.json#/documents/pledge.html"
+      ],
+      "locator": "research/leverage/truces.md#export-controls",
+      "reason": "Compare effective dates within notice 61 and follow the separate April material through row 348. No customer receipt is identified."
+    },
+    {
+      "source": "evidence:truces-controls",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/truces-files.json#/documents/cn-notice.html"
+      ],
+      "locator": "research/leverage/truces.md#what-to-watch-in-2027",
+      "reason": "The December announcement supplies an announced horizon for the next check."
+    },
+    {
+      "source": "claim:truces-flow",
+      "relation": "uses",
+      "targets": [
+        "evidence:truces-counts",
+        "research/leverage/truces.json",
+        "research/leverage/truces.py"
+      ],
+      "locator": "research/leverage/truces.md#did-more-arrive",
+      "reason": "Sum counts by route before comparing seasons. Report overlapping windows separately."
+    },
+    {
+      "source": "evidence:truces-counts",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/articles.py",
+        "research/leverage/truces-files.json#/documents/art202309.json",
+        "research/leverage/truces-files.json#/documents/art202310.json",
+        "research/leverage/truces-files.json#/documents/art202312.json",
+        "research/leverage/truces-files.json#/documents/art202401.json",
+        "research/leverage/truces-files.json#/documents/art202402.json",
+        "research/leverage/truces-files.json#/documents/art202409.json",
+        "research/leverage/truces-files.json#/documents/art202410.json",
+        "research/leverage/truces-files.json#/documents/art202412.json",
+        "research/leverage/truces-files.json#/documents/art202501.json",
+        "research/leverage/truces-files.json#/documents/art202502.json",
+        "research/leverage/truces-files.json#/documents/art202509.json",
+        "research/leverage/truces-files.json#/documents/art202510.json",
+        "research/leverage/truces-files.json#/documents/art202512.json",
+        "research/leverage/truces-files.json#/documents/art202601.json",
+        "research/leverage/truces-files.json#/documents/art202602.json",
+        "research/leverage/truces-files.json#/documents/art202607.json",
+        "research/leverage/truces-files.json#/documents/art202608.json",
+        "research/leverage/truces-files.json#/documents/art202609.json",
+        "research/leverage/truces-files.json#/documents/art202610.json"
+      ],
+      "locator": "research/leverage/truces.md#did-more-arrive",
+      "reason": "Re-extract only these archived monthly responses with the existing unit and partner checks."
+    },
+    {
+      "source": "claim:truces-test",
+      "relation": "uses",
+      "targets": [
+        "claim:truces-paired",
+        "claim:truces-flow",
+        "model:truces-response"
+      ],
+      "locator": "research/leverage/truces.md#what-to-watch-in-2027",
+      "reason": "Rule timing and unstable baselines motivate separate fee and delivery tests."
+    },
+    {
+      "source": "model:truces-response",
+      "relation": "assumes",
+      "targets": [
+        "assumption:truces-access"
+      ],
+      "locator": "research/leverage/truces.md#what-to-watch-in-2027",
+      "reason": "Observing only selected approvals can reverse the apparent response."
+    },
+    {
+      "source": "model:truces-response",
+      "relation": "context",
+      "targets": [
+        "research/leverage/pressure.md",
+        "research/trade-stop/selection.md",
+        "research/trade-stop/game.md",
+        "research/advantage/README.md"
+      ],
+      "locator": "research/leverage/truces.md#what-to-watch-in-2027",
+      "reason": "Conditional relief, information before acceptance and qualification inform the comparison. No payoff is transferred."
+    },
+    {
+      "source": "research/leverage/truces.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/trade.md",
+        "q:capacity.cumulative",
+        "q:worlds.strait",
+        "q:worlds.power"
+      ],
+      "locator": "research/leverage/truces.md#replay",
+      "reason": "Monthly comparisons reuse the magnet series. Neither grade recovery nor a change to political forecasts follows from the episode list."
+    }
+  ]
+}

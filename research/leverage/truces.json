@@ -1,0 +1,138 @@
+{
+  "cutoff": "2026-12-27",
+  "design": "Exploratory. One matched peak and relief in each of three instrument pairs. Separate start dates within Chinese notice 61. Dates are local civil dates. Times with offsets only where checked. Null means unverified.",
+  "pairs": {
+    "tariffs": {
+      "agreement": ["geneva.html"],
+      "US": {
+        "measure": "EO 14266, covered China entries, additional reciprocal rate only",
+        "announced": "us-125.html",
+        "start": "2025-04-10",
+        "relief": "2025-05-14T00:01-04:00",
+        "orders": ["us-10.html", "cbp-may.html"],
+        "peak_percent": 125,
+        "remaining_percent": 10,
+        "suspended_points": 24,
+        "follow_up": ["us-aug.html", "us-nov.html", "end.html", "cbp.html"],
+        "last_instruction": "2026-02-24T00:00-05:00",
+        "status": "CBP directed the IEEPA line off after a broader termination. Other authorities outside comparison.",
+        "payment": null
+      },
+      "CN": {
+        "measure": "Tariff Commission 6 of 2025, additional rate on covered US goods",
+        "announced": "cn-125.html",
+        "start": "2025-04-12",
+        "relief": "2025-05-14T12:01+08:00",
+        "orders": ["cn-10.html"],
+        "peak_percent": 125,
+        "remaining_percent": 10,
+        "suspended_points": 24,
+        "follow_up": ["cn-aug.html", "cn-nov.html", "cn-26.html"],
+        "last_instruction": "2026-11-10T13:01+08:00",
+        "status": "Two further months of the 24 point stay with 10 retained. No matched individual entries.",
+        "payment": null
+      }
+    },
+    "ports": {
+      "agreement": ["kl-cn.html", "pledge.html"],
+      "US": {
+        "measure": "Annex I selected Chinese operator or owner nexus, USD 50 per net ton",
+        "announced": "us-release.html",
+        "rule": "maritime.html",
+        "start": "2025-10-14",
+        "relief": "2025-11-10T00:01-05:00",
+        "orders": ["ustr-stop.html", "us-stop.html"],
+        "follow_up": ["ships-notice.pdf"],
+        "status": "No new fee liability in suspension. Extension through 23:59 Eastern on 2027-01-09.",
+        "payment": null
+      },
+      "CN": {
+        "measure": "MOT 54, specified US links, CNY 400 per net ton, exceptions in art 2 of implementing rules",
+        "announced": "mot.html",
+        "rule": "mot-rule.html",
+        "start": "2025-10-14",
+        "relief": "2025-11-10T13:01+08:00",
+        "orders": ["mot-stop.html"],
+        "follow_up": ["mot-extend.html"],
+        "status": "MOT 90 continues suspension to 2027-01-10. No precise end hour assigned.",
+        "payment": null
+      },
+      "payer": {
+        "source": "matson-call.pdf",
+        "as_of": "2025-11-04",
+        "reported_usd": 6400000,
+        "collector_split": null,
+        "refunded_usd": null
+      }
+    },
+    "controls": {
+      "agreement": ["kl-cn.html", "pledge.html"],
+      "US": {
+        "measure": "BIS 50 percent affiliate expansion, subject to temporary authorizations",
+        "announced": "bis-release.pdf",
+        "rule": "affiliates.html",
+        "start": "2025-09-29",
+        "relief": "2025-11-10",
+        "orders": ["bis-stop.html"],
+        "follow_up": ["bis.pdf"],
+        "status": "Extension to 2027-01-10, underlying lists outside this stay.",
+        "matched_dispositions": null
+      },
+      "CN": {
+        "measure": "MOFCOM 61 I(3), offshore re-export of listed China-origin items",
+        "announced": "notice61.html",
+        "start": "2025-10-09",
+        "deferred": {
+          "I(1)": "2025-12-01",
+          "I(2)": "2025-12-01"
+        },
+        "relief": "2025-11-07",
+        "page_date": "2025-11-08",
+        "orders": ["pause.html"],
+        "follow_up": ["controls.html"],
+        "suspended_notices_2025": [55, 56, 57, 58, 61, 62],
+        "status": "70 effective immediately using document date. 58 of 2026 extends from 2026-11-11 to 2027-01-10.",
+        "matched_dispositions": null
+      }
+    }
+  },
+  "comparison": {
+    "measure": "China 18 of 2025 IV(a)4, 1C905.a.4, dysprosium-containing NdFeB permanent magnet material",
+    "start": "2025-04-04",
+    "notice": 18,
+    "general_approvals_reported_by": "2025-12-18",
+    "catalogue_effective": "2026-01-01",
+    "sources": ["april.html", "permits.html", "general.html", "catalog.html", "list1.pdf"],
+    "rescission_in_stays": false,
+    "us_customer_receipt": null
+  },
+  "extension": {
+    "source": "cn-notice.html",
+    "announced": "2026-12-24",
+    "from": "2027-01-10",
+    "to": "2027-07-10",
+    "instrument_specific_implementation": null
+  },
+  "unit": "US HS 850511 monthly unestimated alternate articles [China, world including China]. Null for missing units.",
+  "imports": {
+    "202309": [67673119, 83081541],
+    "202310": [70094695, 87763220],
+    "202312": [48745087, 64446117],
+    "202401": [59767983, 77018721],
+    "202402": [54541673, 66955688],
+    "202409": [61119118, 71105819],
+    "202410": [55182350, 70213372],
+    "202412": [59308083, 74204303],
+    "202501": [78407060, 88774306],
+    "202502": [59345378, 69054454],
+    "202509": [62471669, 75368436],
+    "202510": [53697872, 64916466],
+    "202512": [64158714, 76018417],
+    "202601": [61093316, 74804294],
+    "202602": [44501401, 53221962],
+    "202607": [null, null],
+    "202608": [null, null],
+    "202609": [54694034, 73054940],
+    "202610": [58899008, 68081366]
+  }
+}
