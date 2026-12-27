@@ -1187,3 +1187,10 @@ verify-steelgraph:
 
 verify-steelgraph-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/steelgraph.py --root {{quote(root)}}
+
+verify-controlgame:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/controlgame.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_controlgame.py
+
+verify-controlgame-data root=".local":
+    PYTHONPATH=. uv run --locked --offline --with cryptography==51.0.1 --with fonttools==4.69.1 python -m research.leverage.controlgame --root {{quote(root)}}

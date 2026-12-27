@@ -63,3 +63,5 @@ uv run --locked --offline python -m pytest -q research/production-graph/test_ste
 ```
 
 **Next test.** Freeze eligible furnaces, offers and deployment dates before managers choose sites. Collect independently weighed accepted tonnes, paid energy, scrap, downtime, orders and displaced output for adopters and non-adopters over the next year. Compare randomized rollout order within route and country. Test whether selecting only mills with spare power changes either ordering.
+
+[Release steelgraph-v1](../../releases/steelgraph-v1.json) pins this calculation. Run `just replay steelgraph-v1 steelgraph`, `just replay steelgraph-v1 steelgraph-data` and `just replay steelgraph-v1 knowledge` with the pinned environment and inputs.

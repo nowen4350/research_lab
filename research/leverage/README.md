@@ -6,6 +6,8 @@
 
 **[How fast does a lesson travel?](spillover.md)** One case accounts for 91% of the time in a five-case mean. Compare evidence of implementation. [Replay the study](spillover.md#replay).
 
+**[Did chip tool controls buy a year?](controlgame.md)** Separate older stock from new production and strategic reporting from verified customer use. [Replay the study](controlgame.md#replay).
+
 ## If China changes leaders
 
 [Who could succeed Xi Jinping?](succession.md) A presidential vacancy has a named successor. Leadership of the Party and the military requires further decisions. A contested transition could prolong coercion even if rivals block costlier action. Run `just verify-succession` for the historical comparisons and `just verify-succession-data .local` for the saved evidence.

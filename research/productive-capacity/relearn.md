@@ -55,3 +55,5 @@ Give autonomous systems, apprentices and specialists the same tools, orders and 
 ## Replay
 
 From the repository root run `PYTHONPATH=. python research/productive-capacity/relearn.py` in the locked environment. Append `--root .local` for the three archived inputs under `.local/relearn/v1/`. The [reader](relearn.py) checks the vector bars against axis ticks and the default against Table I. [Searches and inputs](relearn-files.json) · [Results](relearn.json) · [Tests](test_relearn.py) · [Dependencies](../../frontier/lineage/relearn.json).
+
+[Release relearn-v1](../../releases/relearn-v1.json) pins this calculation. Run `just replay relearn-v1 relearn`, `just replay relearn-v1 relearn-data` and `just replay relearn-v1 knowledge` with the pinned environment and inputs.

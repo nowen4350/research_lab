@@ -54,8 +54,11 @@
       "source": "research/productive-capacity/relearn.md",
       "relation": "reports",
       "targets": [
-        "claim:relearn-priority", "claim:relearn-transfer", "claim:relearn-reward",
-        "claim:relearn-delay", "claim:relearn-premium"
+        "claim:relearn-priority",
+        "claim:relearn-transfer",
+        "claim:relearn-reward",
+        "claim:relearn-delay",
+        "claim:relearn-premium"
       ],
       "locator": "research/productive-capacity/relearn.md#replay",
       "reason": "Keep the physical comparisons, hypothetical repair decision and labor hypothesis distinct."
@@ -64,8 +67,10 @@
       "source": "research/productive-capacity/relearn.md",
       "relation": "uses",
       "targets": [
-        "research/productive-capacity/relearn.py", "research/productive-capacity/test_relearn.py",
-        "research/productive-capacity/relearn.json", "research/productive-capacity/relearn-files.json"
+        "research/productive-capacity/relearn.py",
+        "research/productive-capacity/test_relearn.py",
+        "research/productive-capacity/relearn.json",
+        "research/productive-capacity/relearn-files.json"
       ],
       "locator": "research/productive-capacity/relearn.md#replay",
       "reason": "Verify the archived tables, vector bars, calculations and tests against the saved observations."
@@ -73,14 +78,18 @@
     {
       "source": "evidence:relearn-openings",
       "relation": "uses",
-      "targets": ["research/productive-capacity/relearn-files.json#/documents/watch.pdf"],
+      "targets": [
+        "research/productive-capacity/relearn-files.json#/documents/watch.pdf"
+      ],
       "locator": "research/productive-capacity/relearn.md#two-decisions-on-unfamiliar-objects",
       "reason": "Pages 5–6, Table III and Fig. 3 give the endpoints, removals and unseen object setting. Keep failed grasps in the denominator."
     },
     {
       "source": "claim:relearn-priority",
       "relation": "assumes",
-      "targets": ["assumption:relearn-restoration"],
+      "targets": [
+        "assumption:relearn-restoration"
+      ],
       "locator": "research/productive-capacity/relearn.md#two-decisions-on-unfamiliar-objects",
       "reason": "The one-slot decision applies the measured differences to hypothetical separate cells."
     },
@@ -88,7 +97,8 @@
       "source": "claim:relearn-priority",
       "relation": "uses",
       "targets": [
-        "evidence:relearn-openings", "research/productive-capacity/relearn.py",
+        "evidence:relearn-openings",
+        "research/productive-capacity/relearn.py",
         "research/productive-capacity/relearn.json",
         "field:research/productive-capacity/relearn.json#/door/regret_pp",
         "field:research/productive-capacity/relearn.json#/drawer/regret_pp",
@@ -102,7 +112,10 @@
     {
       "source": "model:relearn-pilot",
       "relation": "uses",
-      "targets": ["research/productive-capacity/relearn.py", "research/productive-capacity/test_relearn.py"],
+      "targets": [
+        "research/productive-capacity/relearn.py",
+        "research/productive-capacity/test_relearn.py"
+      ],
       "locator": "research/productive-capacity/relearn.md#what-twenty-physical-trials-buy",
       "reason": "Enumerate finite sampling probabilities, break ties by the target simulation and check which cell gets the repair."
     },
@@ -110,7 +123,8 @@
       "source": "claim:relearn-transfer",
       "relation": "uses",
       "targets": [
-        "claim:relearn-priority", "model:relearn-pilot",
+        "claim:relearn-priority",
+        "model:relearn-pilot",
         "field:research/productive-capacity/relearn.json#/door/pilot20/gain_over_sim_pp",
         "field:research/productive-capacity/relearn.json#/drawer/pilot20/gain_over_sim_pp",
         "field:research/productive-capacity/relearn.json#/door/pilot20/gain_over_sim_after_recovery_pp",
@@ -124,7 +138,8 @@
       "relation": "uses",
       "targets": [
         "research/productive-capacity/relearn-files.json#/documents/dreureka.pdf",
-        "research/productive-capacity/relearn.py", "research/productive-capacity/relearn.json",
+        "research/productive-capacity/relearn.py",
+        "research/productive-capacity/relearn.json",
         "field:research/productive-capacity/relearn.json#/dreureka/average_minus_human_cm_s"
       ],
       "locator": "research/productive-capacity/relearn.md#what-the-machine-learned",
@@ -133,14 +148,21 @@
     {
       "source": "claim:relearn-delay",
       "relation": "uses",
-      "targets": ["research/productive-capacity/relearn-files.json#/documents/rtc.html"],
+      "targets": [
+        "research/productive-capacity/relearn-files.json#/documents/rtc.html"
+      ],
       "locator": "research/productive-capacity/relearn.md#what-the-machine-learned",
       "reason": "The real-world setup and Figure 6 define inference latency and the throughput measure across 480 episodes."
     },
     {
       "source": "claim:relearn-premium",
       "relation": "uses",
-      "targets": ["claim:relearn-transfer", "claim:relearn-reward", "claim:relearn-delay", "claim:doctoral-portability"],
+      "targets": [
+        "claim:relearn-transfer",
+        "claim:relearn-reward",
+        "claim:relearn-delay",
+        "claim:doctoral-portability"
+      ],
       "locator": "research/productive-capacity/relearn.md#who-keeps-the-premium",
       "reason": "Require a transferable skill beyond a reusable rule, enough surplus after execution and a channel for the worker to earn it."
     },
@@ -148,12 +170,25 @@
       "source": "research/productive-capacity/relearn.md",
       "relation": "context",
       "targets": [
-        "research/productive-capacity/doctoral.md", "research/productive-capacity/sim-choice.md",
-        "research/productive-capacity/robotics.md", "research/productive-capacity/autonomy.md",
-        "q:capacity.factory", "q:worlds.review", "q:worlds.capital"
+        "research/productive-capacity/doctoral.md",
+        "research/productive-capacity/sim-choice.md",
+        "research/productive-capacity/robotics.md",
+        "research/productive-capacity/autonomy.md",
+        "q:capacity.factory",
+        "q:worlds.review",
+        "q:worlds.capital"
       ],
       "locator": "research/productive-capacity/relearn.md#who-keeps-the-premium",
       "reason": "Place the comparison alongside controller choice, paid execution and worker training. No existing question about unit cost or national gains closes here."
+    },
+    {
+      "source": "research/productive-capacity/relearn.md",
+      "relation": "uses",
+      "targets": [
+        "releases/relearn-v1.json"
+      ],
+      "locator": "research/productive-capacity/relearn.md#replay",
+      "reason": "Use the same input versions, executable and graph for this comparison."
     }
   ]
 }
