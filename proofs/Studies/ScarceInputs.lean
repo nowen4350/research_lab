@@ -75,11 +75,18 @@ theorem materials (workers extra : ℕ) (h : 80 ≤ workers) :
 
 /-- Integer inputs and exact values for the independent reader. -/
 def comparison : List (String × List ℕ) :=
+  let code : Outcome → ℕ := fun
+    | .quiet => 0
+    | .concedes => 1
+    | .denies => 2
   [("workflows", [12, 8, 152, 32, 600, 50, surplus 12 8 32 600 50]),
    ("extra", [601, surplus 12 8 32 601 50]),
    ("displacement", [1, 2, 16, best 1 16, best 2 16, best 1 0, best 2 0]),
    ("both_fit", [2, 3, 16, best 2 16, best 3 16, best 2 0, best 3 0]),
    ("base_game", [6, 2, 1, 4]),
+   ("harm", [0, 4, 12]),
+   ("outcomes", [outcome 0 6 0 2 1 4, outcome 4 6 4 2 1 4, outcome 12 6 12 2 1 4,
+                 outcome 12 14 12 2 1 4, outcome 12 6 0 2 1 4].map code),
    ("material_limit", [300, 80])]
 
 end Studies.ScarceInputs

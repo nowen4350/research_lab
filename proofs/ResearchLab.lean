@@ -84,3 +84,4 @@ import ResearchLab.Economics.QualifiedFlow
 import ResearchLab.Economics.SharedReserve
 import ResearchLab.Economics.DependencyPath
 import ResearchLab.Economics.LinearCertificate
+import ResearchLab.Economics.Scarcity

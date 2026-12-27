@@ -220,6 +220,7 @@ verify-proofs:
     cd proofs && lake env lean CheckRedirect.lean
     cd proofs && lake env lean CheckCommitment.lean
     cd proofs && lake env lean CheckStop180.lean
+    cd proofs && lake env lean CheckScarceInputs.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -588,6 +589,12 @@ verify-cached-stop180 packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.ExportPause && lake env lean CheckStop180.lean
+
+verify-cached-bottlenecks packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.ScarceInputs && lake env lean CheckScarceInputs.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

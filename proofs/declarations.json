@@ -6243,6 +6243,104 @@
       "path": "proofs/ResearchLab/Economics/Rework.lean",
       "uses": []
     },
+    "ResearchLab.Scarcity.Outcome": {
+      "kind": "inductive",
+      "line": 78,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": []
+    },
+    "ResearchLab.Scarcity.additional": {
+      "kind": "theorem",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": []
+    },
+    "ResearchLab.Scarcity.adjacent": {
+      "kind": "theorem",
+      "line": 56,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": [
+        "ResearchLab.Scarcity.surplus"
+      ]
+    },
+    "ResearchLab.Scarcity.complement": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": [
+        "ResearchLab.Scarcity.value"
+      ]
+    },
+    "ResearchLab.Scarcity.concession": {
+      "kind": "theorem",
+      "line": 96,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": [
+        "ResearchLab.Scarcity.Outcome",
+        "ResearchLab.Scarcity.outcome"
+      ]
+    },
+    "ResearchLab.Scarcity.denial": {
+      "kind": "theorem",
+      "line": 90,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": [
+        "ResearchLab.Scarcity.Outcome",
+        "ResearchLab.Scarcity.outcome"
+      ]
+    },
+    "ResearchLab.Scarcity.expensive": {
+      "kind": "theorem",
+      "line": 46,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": [
+        "ResearchLab.Scarcity.surplus"
+      ]
+    },
+    "ResearchLab.Scarcity.incidence": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": []
+    },
+    "ResearchLab.Scarcity.outcome": {
+      "kind": "def",
+      "line": 84,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": [
+        "ResearchLab.Scarcity.Outcome"
+      ]
+    },
+    "ResearchLab.Scarcity.saving": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": [
+        "ResearchLab.Scarcity.value"
+      ]
+    },
+    "ResearchLab.Scarcity.surplus": {
+      "kind": "def",
+      "line": 43,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": []
+    },
+    "ResearchLab.Scarcity.value": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": []
+    },
+    "ResearchLab.Scarcity.window": {
+      "kind": "theorem",
+      "line": 104,
+      "path": "proofs/ResearchLab/Economics/Scarcity.lean",
+      "uses": [
+        "ResearchLab.Scarcity.Outcome",
+        "ResearchLab.Scarcity.denial",
+        "ResearchLab.Scarcity.outcome"
+      ]
+    },
     "ResearchLab.Serving.cancel": {
       "kind": "theorem",
       "line": 40,
@@ -12360,6 +12458,83 @@
         "ResearchLab.Economics.stock_ceiling"
       ]
     },
+    "Studies.ScarceInputs.best": {
+      "kind": "def",
+      "line": 32,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": [
+        "Studies.ScarceInputs.worth"
+      ]
+    },
+    "Studies.ScarceInputs.comparison": {
+      "kind": "def",
+      "line": 77,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": [
+        "ResearchLab.Scarcity.Outcome",
+        "ResearchLab.Scarcity.outcome",
+        "ResearchLab.Scarcity.surplus",
+        "Studies.ScarceInputs.best"
+      ]
+    },
+    "Studies.ScarceInputs.materials": {
+      "kind": "theorem",
+      "line": 71,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": [
+        "ResearchLab.Scarcity.additional"
+      ]
+    },
+    "Studies.ScarceInputs.no_purchase": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": [
+        "ResearchLab.Scarcity.expensive",
+        "ResearchLab.Scarcity.surplus"
+      ]
+    },
+    "Studies.ScarceInputs.optimal": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": [
+        "Studies.ScarceInputs.best",
+        "Studies.ScarceInputs.worth"
+      ]
+    },
+    "Studies.ScarceInputs.reversal": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": [
+        "Studies.ScarceInputs.best"
+      ]
+    },
+    "Studies.ScarceInputs.target": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": [
+        "ResearchLab.Scarcity.adjacent",
+        "ResearchLab.Scarcity.surplus"
+      ]
+    },
+    "Studies.ScarceInputs.three_responses": {
+      "kind": "theorem",
+      "line": 63,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": [
+        "ResearchLab.Scarcity.Outcome",
+        "ResearchLab.Scarcity.outcome"
+      ]
+    },
+    "Studies.ScarceInputs.worth": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/Studies/ScarceInputs.lean",
+      "uses": []
+    },
     "Studies.SecondRead.displaced_review": {
       "kind": "theorem",
       "line": 7,
@@ -13727,6 +13902,7 @@
     "proofs/ResearchLab/Economics/Reservation.lean": "8c9531b4535dfc3537399f645e62b2c863d05392cbaf56f142093f55195f879d",
     "proofs/ResearchLab/Economics/Reserves.lean": "60f65e909218132db95f37fb1db1f6586217afd221a3baf83f1e92a1a50d044e",
     "proofs/ResearchLab/Economics/Rework.lean": "a1927e6f7b7645248b1ae529b63d3179819800d83fcb3dec7cfd17e1cff4c86a",
+    "proofs/ResearchLab/Economics/Scarcity.lean": "c8b1b99e3206fe79a5782a076ec7f9beb5efd6a8a2720f819de55640b0deb87b",
     "proofs/ResearchLab/Economics/Serving.lean": "474c3b3d259825ebd20219d7f4b9a5484eb3e45f387e7faed4489be4c7e8f241",
     "proofs/ResearchLab/Economics/SharedReserve.lean": "dcc3fcbd7ec7fb295fe8db8d6c02de995622c4d616abd0da33fbf44c8369c94a",
     "proofs/ResearchLab/Economics/Shiftable.lean": "0ebedc5498030a3ebe32251c6f2573d752e63e3ef9f79a7e22a6b5d3d660abce",
@@ -13798,6 +13974,7 @@
     "proofs/Studies/ResourceWarnings.lean": "6c3a853b29eb2479b9e842b2f3deda96dfaf02be296077b3521790250ba6386f",
     "proofs/Studies/RobotParts.lean": "5a304f1fbaf8802fe80922682a07651b0c418eaf8b9fd9cbd7d2ddaa7385a219",
     "proofs/Studies/Robotics.lean": "5a9d447eb31a33a5e5ad4fb55eb262e25a0a80f64529e23aa3d7ee277234585f",
+    "proofs/Studies/ScarceInputs.lean": "affde1a076a73f83727133572350913119a946cbab048cb6767810854744d3b8",
     "proofs/Studies/SecondRead.lean": "dab1434cfae4bb7d4e6ce58c84f043a6eef9c3c62d80ecd7981e823932505966",
     "proofs/Studies/ShareAudit.lean": "fd5ce377e635f1b9930a0c1ddd31b49a8c24c517ee6dcab4e7c47d4bccd4b7f2",
     "proofs/Studies/Shipments.lean": "97dd91a5898a5b00751069d413cd54c676490b4bc3cfde25a2e5e9ff831a010a",

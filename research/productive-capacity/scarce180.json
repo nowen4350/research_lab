@@ -1,0 +1,718 @@
+{
+  "certificates": {
+    "base_game": [
+      6,
+      2,
+      1,
+      4
+    ],
+    "both_fit": [
+      2,
+      3,
+      16,
+      10,
+      10,
+      12,
+      22
+    ],
+    "displacement": [
+      1,
+      2,
+      16,
+      0,
+      10,
+      12,
+      12
+    ],
+    "extra": [
+      601,
+      3200
+    ],
+    "harm": [
+      0,
+      4,
+      12
+    ],
+    "material_limit": [
+      300,
+      80
+    ],
+    "outcomes": [
+      0,
+      2,
+      1,
+      2,
+      0
+    ],
+    "workflows": [
+      12,
+      8,
+      152,
+      32,
+      600,
+      50,
+      3200
+    ]
+  },
+  "companies": {
+    "Cloudflare": {
+      "cost_of_revenue_pct": 25.486,
+      "margin_if_all_rd_removed_pct": 14.082,
+      "operating_margin_pct": -9.558,
+      "rd_pct": 23.639,
+      "remaining_expenses_pct": 85.918
+    },
+    "Microsoft": {
+      "cost_of_revenue_pct": 31.176,
+      "margin_if_all_rd_removed_pct": 57.154,
+      "operating_margin_pct": 45.622,
+      "rd_pct": 11.532,
+      "remaining_expenses_pct": 42.846
+    }
+  },
+  "limits": {
+    "base": [
+      900,
+      1200
+    ],
+    "more_both": [
+      1200,
+      2400
+    ],
+    "more_compute": [
+      1200,
+      1200
+    ],
+    "more_time": [
+      900,
+      2400
+    ],
+    "one_extra_task": [
+      901,
+      1202
+    ]
+  },
+  "offers": {
+    "both_fit": {
+      "available": 3,
+      "free": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "denial",
+        "loss": 10,
+        "no_value_from_harm": "no_demand",
+        "outcome": "concession",
+        "with": {
+          "adopt": [
+            1,
+            1
+          ],
+          "execution_bill": 4,
+          "slots": 3,
+          "value": 22
+        },
+        "without": {
+          "adopt": [
+            0,
+            1
+          ],
+          "execution_bill": 2,
+          "slots": 1,
+          "value": 12
+        }
+      },
+      "priced": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "no_demand",
+        "loss": 0,
+        "no_value_from_harm": "no_demand",
+        "outcome": "no_demand",
+        "with": {
+          "adopt": [
+            1,
+            0
+          ],
+          "execution_bill": 2,
+          "slots": 2,
+          "value": 10
+        },
+        "without": {
+          "adopt": [
+            1,
+            0
+          ],
+          "execution_bill": 2,
+          "slots": 2,
+          "value": 10
+        }
+      },
+      "projects": [
+        {
+          "benefit": 12,
+          "build": 0,
+          "review": 1,
+          "run": 2,
+          "slots": 2
+        },
+        {
+          "benefit": 14,
+          "build": 16,
+          "review": 1,
+          "run": 2,
+          "slots": 1
+        }
+      ],
+      "review": 2
+    },
+    "displacement": {
+      "available": 2,
+      "free": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "no_demand",
+        "loss": 0,
+        "no_value_from_harm": "no_demand",
+        "outcome": "no_demand",
+        "with": {
+          "adopt": [
+            0,
+            1
+          ],
+          "execution_bill": 2,
+          "slots": 1,
+          "value": 12
+        },
+        "without": {
+          "adopt": [
+            0,
+            1
+          ],
+          "execution_bill": 2,
+          "slots": 1,
+          "value": 12
+        }
+      },
+      "priced": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "denial",
+        "loss": 10,
+        "no_value_from_harm": "no_demand",
+        "outcome": "concession",
+        "with": {
+          "adopt": [
+            1,
+            0
+          ],
+          "execution_bill": 2,
+          "slots": 2,
+          "value": 10
+        },
+        "without": {
+          "adopt": [
+            0,
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        }
+      },
+      "projects": [
+        {
+          "benefit": 12,
+          "build": 0,
+          "review": 1,
+          "run": 2,
+          "slots": 2
+        },
+        {
+          "benefit": 14,
+          "build": 16,
+          "review": 1,
+          "run": 2,
+          "slots": 1
+        }
+      ],
+      "review": 2
+    },
+    "limited": {
+      "available": 1,
+      "free": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "denial",
+        "loss": 4,
+        "no_value_from_harm": "no_demand",
+        "outcome": "denial",
+        "with": {
+          "adopt": [
+            1
+          ],
+          "execution_bill": 2,
+          "slots": 1,
+          "value": 4
+        },
+        "without": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        }
+      },
+      "priced": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "no_demand",
+        "loss": 0,
+        "no_value_from_harm": "no_demand",
+        "outcome": "no_demand",
+        "with": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        },
+        "without": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        }
+      },
+      "projects": [
+        {
+          "benefit": 6,
+          "build": 8,
+          "review": 1,
+          "run": 2,
+          "slots": 1
+        }
+      ],
+      "review": 1
+    },
+    "time_also_missing": {
+      "available": 1,
+      "free": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "no_demand",
+        "loss": 0,
+        "no_value_from_harm": "no_demand",
+        "outcome": "no_demand",
+        "with": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        },
+        "without": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        }
+      },
+      "priced": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "no_demand",
+        "loss": 0,
+        "no_value_from_harm": "no_demand",
+        "outcome": "no_demand",
+        "with": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        },
+        "without": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        }
+      },
+      "projects": [
+        {
+          "benefit": 14,
+          "build": 16,
+          "review": 1,
+          "run": 2,
+          "slots": 1
+        }
+      ],
+      "review": 0
+    },
+    "uptake": {
+      "available": 1,
+      "free": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "denial",
+        "loss": 12,
+        "no_value_from_harm": "no_demand",
+        "outcome": "concession",
+        "with": {
+          "adopt": [
+            1
+          ],
+          "execution_bill": 2,
+          "slots": 1,
+          "value": 12
+        },
+        "without": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        }
+      },
+      "priced": {
+        "expensive_to_act": "no_demand",
+        "high_refusal": "no_demand",
+        "loss": 0,
+        "no_value_from_harm": "no_demand",
+        "outcome": "no_demand",
+        "with": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        },
+        "without": {
+          "adopt": [
+            0
+          ],
+          "execution_bill": 0,
+          "slots": 0,
+          "value": 0
+        }
+      },
+      "projects": [
+        {
+          "benefit": 14,
+          "build": 16,
+          "review": 1,
+          "run": 2,
+          "slots": 1
+        }
+      ],
+      "review": 1
+    }
+  },
+  "production": {
+    "hosting": {
+      "complete_direct": 383,
+      "complete_embodied": 402,
+      "median_embodied_bp": 33.257,
+      "selected": {
+        "311410": {
+          "direct_bp": 8.006,
+          "embodied_bp": 24.418,
+          "title": "Frozen food manufacturing"
+        },
+        "311615": {
+          "direct_bp": 20.426,
+          "embodied_bp": 30.522,
+          "title": "Poultry processing"
+        },
+        "334413": {
+          "direct_bp": 1.714,
+          "embodied_bp": 8.55,
+          "title": "Semiconductor and related device manufacturing"
+        },
+        "336111": {
+          "direct_bp": 1.75,
+          "embodied_bp": 28.797,
+          "title": "Automobile manufacturing"
+        },
+        "445000": {
+          "direct_bp": 48.109,
+          "embodied_bp": 39.256,
+          "title": "Food and beverage stores"
+        },
+        "511200": {
+          "direct_bp": 54.605,
+          "embodied_bp": 82.348,
+          "title": "Software publishers"
+        },
+        "518200": {
+          "direct_bp": 142.198,
+          "embodied_bp": 5519.35,
+          "title": "Data processing, hosting, and related services"
+        },
+        "541511": {
+          "direct_bp": 25.15,
+          "embodied_bp": 24.265,
+          "title": "Custom computer programming services"
+        },
+        "722110": {
+          "direct_bp": 34.37,
+          "embodied_bp": 30.627,
+          "title": "Full-service restaurants"
+        },
+        "722211": {
+          "direct_bp": 138.805,
+          "embodied_bp": 73.579,
+          "title": "Limited-service restaurants"
+        }
+      },
+      "under_1pct": 390
+    },
+    "software": {
+      "complete_direct": 43,
+      "complete_embodied": 402,
+      "median_embodied_bp": 22.147,
+      "selected": {
+        "311410": {
+          "direct_bp": null,
+          "embodied_bp": 16.339,
+          "title": "Frozen food manufacturing"
+        },
+        "311615": {
+          "direct_bp": null,
+          "embodied_bp": 17.391,
+          "title": "Poultry processing"
+        },
+        "334413": {
+          "direct_bp": 0.623,
+          "embodied_bp": 6.437,
+          "title": "Semiconductor and related device manufacturing"
+        },
+        "336111": {
+          "direct_bp": null,
+          "embodied_bp": 22.166,
+          "title": "Automobile manufacturing"
+        },
+        "445000": {
+          "direct_bp": null,
+          "embodied_bp": 18.462,
+          "title": "Food and beverage stores"
+        },
+        "511200": {
+          "direct_bp": null,
+          "embodied_bp": 7167.138,
+          "title": "Software publishers"
+        },
+        "518200": {
+          "direct_bp": null,
+          "embodied_bp": 88.323,
+          "title": "Data processing, hosting, and related services"
+        },
+        "541511": {
+          "direct_bp": null,
+          "embodied_bp": 7512.38,
+          "title": "Custom computer programming services"
+        },
+        "722110": {
+          "direct_bp": null,
+          "embodied_bp": 15.22,
+          "title": "Full-service restaurants"
+        },
+        "722211": {
+          "direct_bp": null,
+          "embodied_bp": 28.548,
+          "title": "Limited-service restaurants"
+        }
+      },
+      "under_1pct": 384
+    }
+  },
+  "software": {
+    "costly_runtime": {
+      "base": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      },
+      "inputs": {
+        "build": 0,
+        "deployment": 32,
+        "execution": 8,
+        "gross": 10,
+        "minutes": 2,
+        "requests": 12,
+        "workflows": 100
+      },
+      "more_both": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      },
+      "more_compute": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      },
+      "more_time": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      },
+      "one_extra_task": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      }
+    },
+    "deployment_free_too": {
+      "base": {
+        "requests": 600,
+        "run_bill": 1200,
+        "tools": 50,
+        "uses_minutes": 1200,
+        "value": 4800
+      },
+      "inputs": {
+        "build": 0,
+        "deployment": 0,
+        "execution": 2,
+        "gross": 10,
+        "minutes": 2,
+        "requests": 12,
+        "workflows": 100
+      },
+      "more_both": {
+        "requests": 1200,
+        "run_bill": 2400,
+        "tools": 100,
+        "uses_minutes": 2400,
+        "value": 9600
+      },
+      "more_compute": {
+        "requests": 600,
+        "run_bill": 1200,
+        "tools": 50,
+        "uses_minutes": 1200,
+        "value": 4800
+      },
+      "more_time": {
+        "requests": 900,
+        "run_bill": 1800,
+        "tools": 75,
+        "uses_minutes": 1800,
+        "value": 7200
+      },
+      "one_extra_task": {
+        "requests": 601,
+        "run_bill": 1202,
+        "tools": 51,
+        "uses_minutes": 1202,
+        "value": 4808
+      }
+    },
+    "free": {
+      "base": {
+        "requests": 600,
+        "run_bill": 1200,
+        "tools": 50,
+        "uses_minutes": 1200,
+        "value": 3200
+      },
+      "inputs": {
+        "build": 0,
+        "deployment": 32,
+        "execution": 2,
+        "gross": 10,
+        "minutes": 2,
+        "requests": 12,
+        "workflows": 100
+      },
+      "more_both": {
+        "requests": 1200,
+        "run_bill": 2400,
+        "tools": 100,
+        "uses_minutes": 2400,
+        "value": 6400
+      },
+      "more_compute": {
+        "requests": 600,
+        "run_bill": 1200,
+        "tools": 50,
+        "uses_minutes": 1200,
+        "value": 3200
+      },
+      "more_time": {
+        "requests": 900,
+        "run_bill": 1800,
+        "tools": 75,
+        "uses_minutes": 1800,
+        "value": 4800
+      },
+      "one_extra_task": {
+        "requests": 600,
+        "run_bill": 1200,
+        "tools": 50,
+        "uses_minutes": 1200,
+        "value": 3200
+      }
+    },
+    "priced": {
+      "base": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      },
+      "inputs": {
+        "build": 120,
+        "deployment": 32,
+        "execution": 2,
+        "gross": 10,
+        "minutes": 2,
+        "requests": 12,
+        "workflows": 100
+      },
+      "more_both": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      },
+      "more_compute": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      },
+      "more_time": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      },
+      "one_extra_task": {
+        "requests": 0,
+        "run_bill": 0,
+        "tools": 0,
+        "uses_minutes": 0,
+        "value": 0
+      }
+    }
+  }
+}

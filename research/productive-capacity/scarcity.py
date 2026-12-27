@@ -41,7 +41,10 @@ def value(jobs, capacity, review, free):
     }
 
 
-def response(loss, refusal=6, cost=2, ask=1, prize=4, *, benefit=None):
+REFUSAL, DENIAL_COST, ASK_COST, PRIZE = 6, 2, 1, 4
+
+
+def response(loss, refusal=REFUSAL, cost=DENIAL_COST, ask=ASK_COST, prize=PRIZE, *, benefit=None):
     """Public payoffs, perfect information. Buyer concedes on strict improvement only.
     By default the controller values disruption at the measured loss, pays cost if it acts and
     pays ask for initiating. Ties mean no action at each node.
@@ -126,6 +129,15 @@ class Uses:
         }
 
 
+LIMITS = {
+    "base": (900, 1200),
+    "more_time": (900, 2400),
+    "more_compute": (1200, 1200),
+    "more_both": (1200, 2400),
+    "one_extra_task": (901, 1202),
+}
+
+
 def software():
     result = {}
     for label, app in [
@@ -135,13 +147,7 @@ def software():
         ("costly_runtime", Uses(build=0, execution=8)),
     ]:
         result[label] = {"inputs": vars(app)}
-        for name, runtime, minutes in [
-            ("base", 900, 1200),
-            ("more_time", 900, 2400),
-            ("more_compute", 1200, 1200),
-            ("more_both", 1200, 2400),
-            ("one_extra_task", 901, 1202),
-        ]:
+        for name, (runtime, minutes) in LIMITS.items():
             result[label][name] = app.solve(runtime, minutes)
     return result
 
