@@ -49,3 +49,5 @@ PYTHONPATH=. uv run --locked --offline python research/leverage/afghanchoices.py
 ```
 
 The [public check](afghanchoices.py) reconciles [assignment cells, follow-up, contrasts and examples](afghanchoices.json). The last command checks bytes and passages in `.local/afghanchoices/v1/`, matches five published estimates and intervals, and recovers nine counts. Figure cells and interview interpretation require manual review. No participant data or model refit. [Tests](test_afghanchoices.py) · [Dependencies](../../frontier/lineage/afghanchoices.json).
+
+[Release race-v1](../../releases/race-v1.json) pins the code and inputs. Run `just replay race-v1 afghanchoices`, `just replay race-v1 afghanchoices-data` and `just replay race-v1 knowledge`.

@@ -29,7 +29,10 @@
     {
       "source": "research/leverage/afghandoctrine.md",
       "relation": "reports",
-      "targets": ["claim:afghandoctrine-referrals", "claim:afghandoctrine-collapse"],
+      "targets": [
+        "claim:afghandoctrine-referrals",
+        "claim:afghandoctrine-collapse"
+      ],
       "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
       "reason": "Use local service choices and later political decisions to assess how much observed compliance reveals."
     },
@@ -58,21 +61,28 @@
     {
       "source": "assumption:afghandoctrine-followup",
       "relation": "calibrated_by",
-      "targets": ["evidence:afghandoctrine-marjah"],
+      "targets": [
+        "evidence:afghandoctrine-marjah"
+      ],
       "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
       "reason": "The witness reported a categorical result without providing linked registers."
     },
     {
       "source": "claim:afghandoctrine-referrals",
       "relation": "assumes",
-      "targets": ["assumption:afghandoctrine-followup"],
+      "targets": [
+        "assumption:afghandoctrine-followup"
+      ],
       "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
       "reason": "A missing record could otherwise look like a failure to attend."
     },
     {
       "source": "claim:afghandoctrine-referrals",
       "relation": "uses",
-      "targets": ["evidence:afghandoctrine-marjah", "research/leverage/afghandoctrine.py"],
+      "targets": [
+        "evidence:afghandoctrine-marjah",
+        "research/leverage/afghandoctrine.py"
+      ],
       "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
       "reason": "The three binary barriers illustrate observational ambiguity for a reported referral."
     },
@@ -87,6 +97,15 @@
       ],
       "locator": "research/leverage/afghandoctrine.md#why-the-republic-and-its-forces-fell",
       "reason": "Compare 2006 paragraph 1-113 and the web-only 2014 pp. 1-8 and 1-10 with 23-05-IP pp. 8 and 11 and 23-16-IP highlights, transmittal and pp. 10 and 38."
+    },
+    {
+      "source": "research/leverage/afghandoctrine.md",
+      "relation": "uses",
+      "targets": [
+        "releases/race-v1.json"
+      ],
+      "locator": "research/leverage/afghandoctrine.md#replay",
+      "reason": "Recover the code and files used for this comparison."
     }
   ]
 }

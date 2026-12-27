@@ -82,6 +82,9 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay race-v1 race` | [US–China comparison and matched forecasts](../research/leverage/race.md). Use `race-data` in place of `race` for the 15 source files. The [manifest](race-v1.json) also lists separate Git and archive checks for the nine companion papers. |
+| `just replay race-v1 cached-race proofs/.lake/packages` | Build the six [index results](../proofs/CheckAsiaIndex.lean) with cached packages. |
+| `just replay outside-v1 outside` | [Worker, institution and sponsor choices](../research/leverage/outside.md) across 23 disputes. Use `just replay outside-v1 cached-outside proofs/.lake/packages` for both Lean applications. |
 | `just replay mandate-comparison-v1 mandate-comparison` | Check [two Chinese five-year plans, the annual review and two US lists](../research/mandate-comparison/) with Git and cached development packages. |
 | `just replay mandate-comparison-v1 mandate-comparison-data` | Recheck the original plans, 20 midterm classifications, annual releases and US evidence with [60 saved inputs](mandate-comparison-v1.json). |
 | `just replay mandate-comparison-v1 knowledge` | Test the dependency graph with Git and cached development packages. |

@@ -29,14 +29,21 @@
     {
       "source": "research/leverage/afghanchoices.md",
       "relation": "reports",
-      "targets": ["claim:afghanchoices-limits"],
+      "targets": [
+        "claim:afghanchoices-limits"
+      ],
       "locator": "research/leverage/afghanchoices.md#the-agency-premise",
       "reason": "Evaluate the evidence for voluntary acceptance at a given risk."
     },
     {
       "source": "research/leverage/afghanchoices.md",
       "relation": "uses",
-      "targets": ["research/leverage/afghanchoices.py", "research/leverage/test_afghanchoices.py", "research/leverage/afghanchoices.json", "research/leverage/afghanchoices-files.json"],
+      "targets": [
+        "research/leverage/afghanchoices.py",
+        "research/leverage/test_afghanchoices.py",
+        "research/leverage/afghanchoices.json",
+        "research/leverage/afghanchoices-files.json"
+      ],
       "locator": "research/leverage/afghanchoices.md#replay",
       "reason": "Reconcile samples, published contrasts and the counterexample against two pinned documents."
     },
@@ -54,37 +61,61 @@
     {
       "source": "evidence:afghanchoices-helmand",
       "relation": "uses",
-      "targets": ["research/leverage/afghanchoices-files.json#/documents/interviews", "research/leverage/afghanchoices.json"],
+      "targets": [
+        "research/leverage/afghanchoices-files.json#/documents/interviews",
+        "research/leverage/afghanchoices.json"
+      ],
       "locator": "research/leverage/afghanchoices.md#helmand",
       "reason": "Farrell and Giustozzi pp. 846 and 853–54 separate methods, personal accounts and an elder’s attribution."
     },
     {
       "source": "assumption:afghanchoices-proxy",
       "relation": "challenged_by",
-      "targets": ["evidence:afghanchoices-kandahar", "evidence:afghanchoices-helmand"],
+      "targets": [
+        "evidence:afghanchoices-kandahar",
+        "evidence:afghanchoices-helmand"
+      ],
       "locator": "research/leverage/afghanchoices.md#the-agency-premise",
       "reason": "Relative responses mix two components. Accounts of participation include social pressure and a reported penalty for refusal."
     },
     {
       "source": "claim:afghanchoices-limits",
       "relation": "uses",
-      "targets": ["evidence:afghanchoices-kandahar", "evidence:afghanchoices-helmand", "research/leverage/afghanchoices.py"],
+      "targets": [
+        "evidence:afghanchoices-kandahar",
+        "evidence:afghanchoices-helmand",
+        "research/leverage/afghanchoices.py"
+      ],
       "locator": "research/leverage/afghanchoices.md#the-agency-premise",
       "reason": "Reproduce two possible component changes and compare the observed choices with the proposed interpretation."
     },
     {
       "source": "research/leverage/afghanchoices.md",
       "relation": "uses",
-      "targets": ["assumption:afghanchoices-proxy"],
+      "targets": [
+        "assumption:afghanchoices-proxy"
+      ],
       "locator": "research/leverage/afghanchoices.md#the-agency-premise",
       "reason": "Test this proposed interpretation with opposite changes in one component at a fixed relative difference. The conclusion does not assume it holds."
     },
     {
       "source": "research/leverage/afghanchoices.md",
       "relation": "context",
-      "targets": ["q:worlds.power", "research/leverage/collective.md"],
+      "targets": [
+        "q:worlds.power",
+        "research/leverage/collective.md"
+      ],
       "locator": "research/leverage/afghanchoices.md#the-agency-premise",
       "reason": "A possible connection to refusal and outside options. The proxy is under review and supplies no worker effect."
+    },
+    {
+      "source": "research/leverage/afghanchoices.md",
+      "relation": "uses",
+      "targets": [
+        "releases/race-v1.json"
+      ],
+      "locator": "research/leverage/afghanchoices.md#replay",
+      "reason": "Recover the code and files used for this comparison."
     }
   ]
 }

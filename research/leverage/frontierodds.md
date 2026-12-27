@@ -65,3 +65,5 @@ PYTHONPATH=. uv run --locked --offline python research/leverage/frontierodds.py 
 ```
 
 This exploratory search used [five local queries and selected web searches](frontierodds-files.json). One irrelevant abstract matched. The library misses live markets and some survey wording. The [check](frontierodds.py) compares the [previous records](forecasts.json), reconstructs ten market and crowd observations and verifies passages in 16 files under `.local/frontierodds/v1/`. The model and survey readings are manual. [Tests](test_frontierodds.py) · [Dependencies](../../frontier/lineage/frontierodds.json).
+
+[Release race-v1](../../releases/race-v1.json) pins the code and inputs. Run `just replay race-v1 frontierodds`, `just replay race-v1 frontierodds-data` and `just replay race-v1 knowledge`.

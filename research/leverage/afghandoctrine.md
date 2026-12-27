@@ -42,3 +42,5 @@ uv run --locked --offline python -m pytest -q research/leverage/test_afghandoctr
 uv run --locked --offline ruff check research/leverage/{afghandoctrine,test_afghandoctrine}.py
 uv run --locked --offline ruff format --check research/leverage/{afghandoctrine,test_afghandoctrine}.py
 ```
+
+[Release race-v1](../../releases/race-v1.json) pins the code and inputs. Run `just replay race-v1 afghandoctrine`, `just replay race-v1 afghandoctrine-data` and `just replay race-v1 knowledge`.
