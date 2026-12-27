@@ -1,5 +1,7 @@
 # Which bottleneck would cheaper software actually remove?
 
+**[When engineering applications become nearly free](queue_entry.md)** At least 33 of 52 rejected projects in one California competition already received full design points. Compare the timing of grid access in China, the fate of older projects and [a test of entry incentives](queue_entry.md#checks).
+
 **[What can the next machine make?](autonomy.md)** Give the buyer instant custom software and let the AI run the business. Compare [Adobe](adobe.md), [robots on a line](robotics.md), [simulation choices on hardware](sim-choice.md) and [clinical outcomes](simulation.md). Run `just verify-autonomy` from Git, `just verify-autonomy-data .local` on the archive and `just verify-proofs` for the [ten comparisons](../../proofs/CheckAutonomy.lean).
 
 **[Can a faster kitchen release a factory shift?](bottlenecks.md)** Compare [emergency staffing](labor180.md), [food costs and waste](food180.md) and [free software, paid execution and bargaining](scarce180.md). Run `just verify-bottlenecks` from Git. Use `just verify-bottlenecks-data .local` for the private inputs and `just verify-proofs` for [the eight comparisons](../../proofs/CheckScarceInputs.lean).

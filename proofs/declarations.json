@@ -3629,6 +3629,36 @@
       "path": "proofs/ResearchLab/Economics/Flow.lean",
       "uses": []
     },
+    "ResearchLab.FreeEntry.entrants": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/FreeEntry.lean",
+      "uses": []
+    },
+    "ResearchLab.FreeEntry.solve": {
+      "kind": "theorem",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/FreeEntry.lean",
+      "uses": [
+        "ResearchLab.FreeEntry.entrants",
+        "ResearchLab.FreeEntry.stable",
+        "ResearchLab.FreeEntry.willing"
+      ]
+    },
+    "ResearchLab.FreeEntry.stable": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/FreeEntry.lean",
+      "uses": [
+        "ResearchLab.FreeEntry.willing"
+      ]
+    },
+    "ResearchLab.FreeEntry.willing": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/FreeEntry.lean",
+      "uses": []
+    },
     "ResearchLab.Geography.Within": {
       "kind": "def",
       "line": 29,
@@ -15972,6 +16002,55 @@
       "path": "proofs/Studies/Publication.lean",
       "uses": []
     },
+    "Studies.QueueEntry.endpoints_possible": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/QueueEntry.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.endpoints"
+      ]
+    },
+    "Studies.QueueEntry.energy": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/QueueEntry.lean",
+      "uses": []
+    },
+    "Studies.QueueEntry.energy_range": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/Studies/QueueEntry.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.interval"
+      ]
+    },
+    "Studies.QueueEntry.entry_change": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/Studies/QueueEntry.lean",
+      "uses": [
+        "ResearchLab.FreeEntry.entrants",
+        "ResearchLab.FreeEntry.solve",
+        "ResearchLab.FreeEntry.stable"
+      ]
+    },
+    "Studies.QueueEntry.full": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/QueueEntry.lean",
+      "uses": []
+    },
+    "Studies.QueueEntry.full_range": {
+      "kind": "theorem",
+      "line": 14,
+      "path": "proofs/Studies/QueueEntry.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.interval"
+      ]
+    },
     "Studies.QuotaOffers.comparison": {
       "kind": "def",
       "line": 6,
@@ -20187,6 +20266,7 @@
     "proofs/ResearchLab/Economics/FirstVisit.lean": "de81572b7c37c9ac4e655565b927532e08f7dbacd004fb03b511be3a87322945",
     "proofs/ResearchLab/Economics/FixedOrders.lean": "52ed8ab7d4b634a0dd7926b9bd1944960b8ddca9464630dad4d988ace965b68b",
     "proofs/ResearchLab/Economics/Flow.lean": "acb03931076185d52c720f5a03e8d7bedf97883624d482f5ce1d7d375d626573",
+    "proofs/ResearchLab/Economics/FreeEntry.lean": "ec6216784a93c9abea3e675b42dd239c7d88a7ae3a3f1e49f5b5fc95f2447fd3",
     "proofs/ResearchLab/Economics/Geography.lean": "6d3f3e2e7d1059ccdb193e7c3a5fca578137fd300b9ccd627967e3556c59f7dd",
     "proofs/ResearchLab/Economics/GrowthTrade.lean": "50e0ee4b88d5623db682b287c81350f7d134d9f7b9972739b130219614ae8730",
     "proofs/ResearchLab/Economics/Incidence.lean": "6b1f25d36d3980c70213c257682ea5c773f405bd39595ea24dab4314ed250ffe",
@@ -20322,6 +20402,7 @@
     "proofs/Studies/Production.lean": "a289285ddb15096d642914f159c4429cbf6c03d7201dbd0132a63e76f973cb9c",
     "proofs/Studies/Project2025.lean": "2627c80eab4e7c3be93105a73f8ad5878150a3511890eaef9d1ee32e1f35d258",
     "proofs/Studies/Publication.lean": "ae0b6f42955c5068bfc9c1962c11d6ee52a6c9e2477a376c1a7a6aee5f4a2fbf",
+    "proofs/Studies/QueueEntry.lean": "cbec71ff46b0147053d9005e870cfb62c63e686610cc038cf0b491baca539f59",
     "proofs/Studies/QuotaOffers.lean": "27b45edc6de32d8d74f6d7f329b1da1c31a703bcc03b9fc3faa6fa595d00775f",
     "proofs/Studies/Reallocation.lean": "74ba00ff95cae746a95f2de1021e1ff1aceea3655546c0e943842cbeba7abf9c",
     "proofs/Studies/Recall.lean": "f84872c0a42d7bed4ec9a46f79cbca1bbf379430e45eb2187c6a53f40a48c41c",

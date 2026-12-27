@@ -1,0 +1,187 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:queue-charts",
+      "title": "CAISO Cluster 15 design maxima and pass and fail charts for two distinct scoring pools",
+      "status": "observed",
+      "test": "Check weighted points, lower bins, total bars and the absent 10 to 15 passing bin on the energy-only chart."
+    },
+    {
+      "id": "claim:queue-saturation",
+      "title": "At least 33 of 52 failed full capacity bids earned maximum design credit. Energy-only has a lower bound of one in 15.",
+      "status": "conditional",
+      "test": "Check that other scores are nonnegative, that the two figures cover the same applications, and seek a joint table."
+    },
+    {
+      "id": "claim:queue-outcomes",
+      "title": "Among 137 older positions with two studies marked complete, 53 are completed, 52 withdrawn and 32 active",
+      "status": "observed",
+      "test": "Recheck the three cluster tags and the two different study columns. Resolve seven missing operating dates and replacement projects."
+    },
+    {
+      "id": "claim:queue-clocks",
+      "title": "China gives separate deadlines for design intake, written response and acceptance inspection in its 2027 measures",
+      "status": "observed",
+      "test": "Check articles 9 through 14 and the commencement date against later instruments. Test compliance using all submissions."
+    },
+    {
+      "id": "assumption:queue-entry",
+      "title": "A reviewer cannot distinguish quality, applications are simultaneous, costs are sunk, ties enter and approved options have private value",
+      "status": "scenario",
+      "test": "Compare quality-ranked admission, fewer marginal applicants, automatic review and rewards tied to successful completion."
+    },
+    {
+      "id": "model:queue-entry",
+      "title": "A candidate receives the value of admission times its admission probability and pays a fixed application cost",
+      "status": "scenario",
+      "test": "Verify no entrant wants out and no nonparticipant weakly wants to enter. Test ties and a candidate cap."
+    },
+    {
+      "id": "claim:queue-congestion",
+      "title": "Doubling review places can lower expected completions if low-quality applicants enter. Prioritizing high-quality projects can reverse the loss.",
+      "status": "conditional",
+      "test": "Check the first recovery, the marginal quality threshold and entry under an observable quality ranking."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/queue_entry.md",
+      "relation": "reports",
+      "targets": [
+        "claim:queue-saturation",
+        "claim:queue-outcomes",
+        "claim:queue-clocks",
+        "claim:queue-congestion"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#checks",
+      "reason": "Use the two score groups, earlier cohort, Chinese timetable and hypothetical game separately."
+    },
+    {
+      "source": "research/productive-capacity/queue_entry.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/queue_entry.json",
+        "research/productive-capacity/queue_entry.py",
+        "research/productive-capacity/test_queue_entry.py",
+        "proofs/CheckQueueEntry.lean"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#checks",
+      "reason": "Calibrate project margins and check best responses without importing assumed completion rates into the observed data."
+    },
+    {
+      "source": "evidence:queue-charts",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/queue_entry.json#/documents/intake.pdf",
+        "research/productive-capacity/queue_entry.py"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#how-many-losing-bids-were-already-at-the-ceiling",
+      "reason": "Extract figures 9 and 17, compare the maximum score text and distinguish validation from completion."
+    },
+    {
+      "source": "claim:queue-saturation",
+      "relation": "uses",
+      "targets": [
+        "evidence:queue-charts",
+        "lean:Studies.QueueEntry.full",
+        "lean:Studies.QueueEntry.energy",
+        "lean:ResearchLab.Exposure.Fits"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#how-many-losing-bids-were-already-at-the-ceiling",
+      "reason": "Allocate capped designs to the eligible groups. No individual rank is imputed."
+    },
+    {
+      "source": "claim:queue-saturation",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Exposure.interval",
+        "lean:ResearchLab.Exposure.endpoints",
+        "lean:Studies.QueueEntry.full_range",
+        "lean:Studies.QueueEntry.energy_range",
+        "lean:Studies.QueueEntry.endpoints_possible"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#how-many-losing-bids-were-already-at-the-ceiling",
+      "reason": "The lower and upper endpoints are attainable under the reduced margins."
+    },
+    {
+      "source": "claim:queue-outcomes",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/queue_entry.json#/documents/caiso.xlsx",
+        "research/productive-capacity/queue_entry.py"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#follow-projects-past-the-paperwork",
+      "reason": "Read all three status tables and track actual dates on completed positions only."
+    },
+    {
+      "source": "claim:queue-clocks",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/queue_entry.json#/documents/ndrc.html"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#china-also-has-several-clocks",
+      "reason": "Separate rules for the opening, design opinion, acceptance and quarterly reports."
+    },
+    {
+      "source": "model:queue-entry",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/queue_entry.py",
+        "lean:ResearchLab.FreeEntry.willing",
+        "lean:ResearchLab.FreeEntry.stable",
+        "lean:ResearchLab.FreeEntry.entrants"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#when-more-review-capacity-yields-less-output",
+      "reason": "An entrant compares cost with its probability-weighted option value."
+    },
+    {
+      "source": "model:queue-entry",
+      "relation": "assumes",
+      "targets": [
+        "assumption:queue-entry"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#when-more-review-capacity-yields-less-output",
+      "reason": "The ranking rule is hypothetical and does not equate California to a lottery."
+    },
+    {
+      "source": "model:queue-entry",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FreeEntry.solve"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#when-more-review-capacity-yields-less-output",
+      "reason": "Unique equilibrium count for positive integral application costs."
+    },
+    {
+      "source": "claim:queue-congestion",
+      "relation": "uses",
+      "targets": [
+        "model:queue-entry"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#a-stress-test-at-one-thousandth-the-cost",
+      "reason": "Scale approvals by group quality and compare measured review budgets in the scenario."
+    },
+    {
+      "source": "claim:queue-congestion",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.QueueEntry.entry_change"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#a-stress-test-at-one-thousandth-the-cost",
+      "reason": "Check entry at costs 1100 and 101 when places double from 100 to 200."
+    },
+    {
+      "source": "research/productive-capacity/queue_entry.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "q:worlds.power",
+        "research/capital-worlds/reply.md",
+        "arxiv:2609.10455",
+        "https://www.caiso.com/library/public-queue-report"
+      ],
+      "locator": "research/productive-capacity/queue_entry.md#checks",
+      "reason": "The queue paper discusses cascades. Neither those estimates nor the trade-game priors calibrate the contest."
+    }
+  ]
+}

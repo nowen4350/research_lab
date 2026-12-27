@@ -237,6 +237,7 @@ verify-proofs:
     cd proofs && lake env lean CheckWindowLoss.lean
     cd proofs && lake env lean CheckForum.lean
     cd proofs && lake env lean CheckShiftingPower.lean
+    cd proofs && lake env lean CheckQueueEntry.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1095,3 +1096,17 @@ verify-truces-data root=".local":
 verify-reply:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reply.py
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_reply.py
+
+# CAISO cross-tabs, the older project cohorts and a separate entry equilibrium.
+verify-queue-entry:
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/queue_entry.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity/test_queue_entry.py
+
+verify-queue-entry-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/queue_entry.py --root {{quote(root)}}
+
+verify-cached-queue-entry packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.QueueEntry && lake env lean CheckQueueEntry.lean

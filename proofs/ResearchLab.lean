@@ -117,3 +117,4 @@ import ResearchLab.Economics.FirstMove
 import ResearchLab.Economics.LostLots
 import ResearchLab.Economics.InsuranceSignal
 import ResearchLab.Economics.ShiftingPower
+import ResearchLab.Economics.FreeEntry
