@@ -137,6 +137,9 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 | `just replay posterior-v1 knowledge` | Trace each audit assumption separately from the material bills. |
 | `just replay fast-posterior-v1 cached-fast-posterior proofs/.lake/packages` | Rebuild the [native counters and both LP checks](../research/trade-stop/fast-posterior.md) against the cached Lean packages and solver lock. |
 | `just replay fast-posterior-v1 knowledge` | Check the links from the lot rule and dependence assumptions to the probability bounds. |
+| `just replay commitment-v1 commitment` | Check [the order decisions](../research/trade-stop/commitment.md), all 255 menus and the sender's options against the material bills. |
+| `just replay commitment-v1 cached-commitment proofs/.lake/packages` | Compile the [order proofs](../proofs/Studies/CoolingMix.lean) and match posterior weights and scores. |
+| `just replay commitment-v1 knowledge` | Trace changes to the decision time, loss, information quality and independence separately. |
 | `just replay continuity-v1 continuity` | Recheck [sixteen comparisons](../research/continuity/#sixteen-registered-comparisons), the public ledgers and 24 tests from Git. |
 | `just replay continuity-v1 continuity-data` | Verify [467 saved inputs](continuity-v1.json) and 168 passages. Rebuild the 23 [aggregate results](../research/continuity/#replay), including the two Treasury comparisons and the [SafeBots calculations](../research/continuity/serving.md). |
 | `just replay continuity-v1 knowledge` | Check the pinned evidence, model, proof and question links. |

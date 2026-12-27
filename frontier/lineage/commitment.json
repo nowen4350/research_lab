@@ -368,6 +368,15 @@
       ],
       "locator": "research/trade-stop/commitment.md#a-sender-who-can-react",
       "reason": "The worse of the two messages determines completion for each state. A truthful early report is unnecessary."
+    },
+    {
+      "source": "research/trade-stop/commitment.md",
+      "relation": "uses",
+      "targets": [
+        "releases/commitment-v1.json"
+      ],
+      "locator": "research/trade-stop/commitment.md#replay-and-limits",
+      "reason": "Keep the decision programs, graph, weights and checked bounds replayable together."
     }
   ]
 }
