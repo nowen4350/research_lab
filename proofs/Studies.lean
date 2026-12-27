@@ -78,3 +78,5 @@ import Studies.Delivery
 import Studies.GrowthCases
 import Studies.RobotDeadline
 import Studies.ExecutionScale
+import Studies.EasternPower
+import Studies.HourlyService

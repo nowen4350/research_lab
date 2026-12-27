@@ -227,6 +227,7 @@ verify-proofs:
     cd proofs && lake env lean CheckPressure.lean
     cd proofs && lake env lean CheckGrowth.lean
     cd proofs && lake env lean CheckControllers.lean
+    cd proofs && lake env lean CheckGridService.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -715,6 +716,21 @@ verify-cached-controllers packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.RobotDeadline Studies.ExecutionScale && lake env lean CheckControllers.lean
+
+verify-grid:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/power.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/window.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_power.py research/capital-worlds/test_window.py
+
+verify-grid-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/power.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/window.py --root {{quote(root)}}
+
+verify-cached-grid packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.EasternPower Studies.HourlyService && lake env lean CheckGridService.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

@@ -1197,6 +1197,79 @@
         "ResearchLab.Exposure.interval"
       ]
     },
+    "ResearchLab.Coincident.Concentrates": {
+      "kind": "def",
+      "line": 41,
+      "path": "proofs/ResearchLab/Economics/Coincident.lean",
+      "uses": []
+    },
+    "ResearchLab.Coincident.Secures": {
+      "kind": "def",
+      "line": 36,
+      "path": "proofs/ResearchLab/Economics/Coincident.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.matched"
+      ]
+    },
+    "ResearchLab.Coincident.capital": {
+      "kind": "theorem",
+      "line": 56,
+      "path": "proofs/ResearchLab/Economics/Coincident.lean",
+      "uses": [
+        "ResearchLab.Coincident.Concentrates",
+        "ResearchLab.Coincident.Secures",
+        "ResearchLab.Coincident.per_site"
+      ]
+    },
+    "ResearchLab.Coincident.ceiling": {
+      "kind": "theorem",
+      "line": 31,
+      "path": "proofs/ResearchLab/Economics/Coincident.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.matched"
+      ]
+    },
+    "ResearchLab.Coincident.equal": {
+      "kind": "theorem",
+      "line": 63,
+      "path": "proofs/ResearchLab/Economics/Coincident.lean",
+      "uses": [
+        "ResearchLab.Coincident.Secures",
+        "ResearchLab.Coincident.floor",
+        "ResearchLab.MarketOverlap.matched"
+      ]
+    },
+    "ResearchLab.Coincident.floor": {
+      "kind": "theorem",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/Coincident.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.matched"
+      ]
+    },
+    "ResearchLab.Coincident.optimal": {
+      "kind": "theorem",
+      "line": 72,
+      "path": "proofs/ResearchLab/Economics/Coincident.lean",
+      "uses": [
+        "ResearchLab.Coincident.Concentrates",
+        "ResearchLab.Coincident.Secures",
+        "ResearchLab.Coincident.capital",
+        "ResearchLab.Coincident.ceiling",
+        "ResearchLab.Coincident.equal",
+        "ResearchLab.MarketOverlap.matched"
+      ]
+    },
+    "ResearchLab.Coincident.per_site": {
+      "kind": "theorem",
+      "line": 46,
+      "path": "proofs/ResearchLab/Economics/Coincident.lean",
+      "uses": [
+        "ResearchLab.Coincident.Concentrates",
+        "ResearchLab.Coincident.Secures",
+        "ResearchLab.MarketOverlap.matched"
+      ]
+    },
     "ResearchLab.Combinations.CanBuild": {
       "kind": "def",
       "line": 9,
@@ -5392,6 +5465,108 @@
       "kind": "def",
       "line": 36,
       "path": "proofs/ResearchLab/Economics/Participation.lean",
+      "uses": []
+    },
+    "ResearchLab.PeakWindow.Contract": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.Shiftable.Feasible"
+      ]
+    },
+    "ResearchLab.PeakWindow.Cut": {
+      "kind": "inductive",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.net"
+      ]
+    },
+    "ResearchLab.PeakWindow.Prefix": {
+      "kind": "def",
+      "line": 117,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": []
+    },
+    "ResearchLab.PeakWindow.blend": {
+      "kind": "theorem",
+      "line": 170,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.PeakWindow.Prefix"
+      ]
+    },
+    "ResearchLab.PeakWindow.contract_iff": {
+      "kind": "theorem",
+      "line": 44,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.Fits",
+        "ResearchLab.CurtailedStorage.net",
+        "ResearchLab.PeakWindow.Contract",
+        "ResearchLab.PeakWindow.Cut",
+        "ResearchLab.PeakWindow.net_service",
+        "ResearchLab.Shiftable.Feasible",
+        "ResearchLab.Shiftable.queue_iff"
+      ]
+    },
+    "ResearchLab.PeakWindow.interval": {
+      "kind": "theorem",
+      "line": 157,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.drift",
+        "ResearchLab.CurtailedStorage.net",
+        "ResearchLab.PeakWindow.Prefix",
+        "ResearchLab.PeakWindow.net_service"
+      ]
+    },
+    "ResearchLab.PeakWindow.mean_attained": {
+      "kind": "theorem",
+      "line": 85,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.net",
+        "ResearchLab.CurtailedStorage.net_succ",
+        "ResearchLab.PeakWindow.Contract",
+        "ResearchLab.PeakWindow.Cut",
+        "ResearchLab.PeakWindow.contract_iff",
+        "ResearchLab.PeakWindow.optimal"
+      ]
+    },
+    "ResearchLab.PeakWindow.net_service": {
+      "kind": "theorem",
+      "line": 33,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.net",
+        "ResearchLab.CurtailedStorage.net_succ"
+      ]
+    },
+    "ResearchLab.PeakWindow.optimal": {
+      "kind": "theorem",
+      "line": 74,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.PeakWindow.Contract",
+        "ResearchLab.PeakWindow.Cut",
+        "ResearchLab.PeakWindow.contract_iff"
+      ]
+    },
+    "ResearchLab.PeakWindow.prefix_iff": {
+      "kind": "theorem",
+      "line": 128,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
+      "uses": [
+        "ResearchLab.PeakWindow.Prefix",
+        "ResearchLab.PeakWindow.waiting"
+      ]
+    },
+    "ResearchLab.PeakWindow.waiting": {
+      "kind": "def",
+      "line": 122,
+      "path": "proofs/ResearchLab/Economics/PeakWindow.lean",
       "uses": []
     },
     "ResearchLab.Pooling.pooling": {
@@ -11704,6 +11879,101 @@
         "Studies.DeliveryWindow.row"
       ]
     },
+    "Studies.EasternPower.PeakEvidence": {
+      "kind": "structure",
+      "line": 15,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": [
+        "ResearchLab.Coincident.Concentrates",
+        "Studies.EasternPower.Row",
+        "Studies.EasternPower.Site"
+      ]
+    },
+    "Studies.EasternPower.Row": {
+      "kind": "abbrev",
+      "line": 11,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": [
+        "Studies.EasternPower.Site"
+      ]
+    },
+    "Studies.EasternPower.Site": {
+      "kind": "abbrev",
+      "line": 10,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": []
+    },
+    "Studies.EasternPower.all_slack": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": [
+        "ResearchLab.Coincident.Concentrates",
+        "ResearchLab.Coincident.Secures",
+        "ResearchLab.Coincident.capital",
+        "Studies.EasternPower.PeakEvidence",
+        "Studies.EasternPower.Row",
+        "Studies.EasternPower.Site"
+      ]
+    },
+    "Studies.EasternPower.budget": {
+      "kind": "theorem",
+      "line": 34,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": [
+        "ResearchLab.Coincident.Secures",
+        "Studies.EasternPower.PeakEvidence",
+        "Studies.EasternPower.Row",
+        "Studies.EasternPower.Site",
+        "Studies.EasternPower.guarantee"
+      ]
+    },
+    "Studies.EasternPower.choices": {
+      "kind": "theorem",
+      "line": 62,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": []
+    },
+    "Studies.EasternPower.comparison": {
+      "kind": "def",
+      "line": 66,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": []
+    },
+    "Studies.EasternPower.guarantee": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": [
+        "ResearchLab.Coincident.Concentrates",
+        "ResearchLab.Coincident.Secures",
+        "ResearchLab.Coincident.optimal",
+        "Studies.EasternPower.PeakEvidence",
+        "Studies.EasternPower.Row",
+        "Studies.EasternPower.Site"
+      ]
+    },
+    "Studies.EasternPower.inconsistency": {
+      "kind": "theorem",
+      "line": 22,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": []
+    },
+    "Studies.EasternPower.small_site": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/Studies/EasternPower.lean",
+      "uses": [
+        "ResearchLab.Coincident.Concentrates",
+        "ResearchLab.Coincident.Secures",
+        "ResearchLab.Coincident.floor",
+        "ResearchLab.Coincident.per_site",
+        "ResearchLab.MarketOverlap.matched",
+        "Studies.EasternPower.PeakEvidence",
+        "Studies.EasternPower.Row",
+        "Studies.EasternPower.Site"
+      ]
+    },
     "Studies.EffectiveCapital.accelerator": {
       "kind": "theorem",
       "line": 16,
@@ -12754,6 +13024,81 @@
       "path": "proofs/Studies/Hosts.lean",
       "uses": [
         "ResearchLab.JointOutput.Book"
+      ]
+    },
+    "Studies.HourlyService.comparison": {
+      "kind": "def",
+      "line": 71,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": []
+    },
+    "Studies.HourlyService.energy": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": []
+    },
+    "Studies.HourlyService.extra": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.net",
+        "ResearchLab.PeakWindow.Prefix",
+        "ResearchLab.PeakWindow.interval"
+      ]
+    },
+    "Studies.HourlyService.july": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.net",
+        "ResearchLab.PeakWindow.Prefix",
+        "ResearchLab.PeakWindow.interval"
+      ]
+    },
+    "Studies.HourlyService.no_buffer": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.net",
+        "ResearchLab.CurtailedStorage.net_succ",
+        "ResearchLab.PeakWindow.Contract",
+        "ResearchLab.PeakWindow.Cut",
+        "ResearchLab.PeakWindow.contract_iff"
+      ]
+    },
+    "Studies.HourlyService.price": {
+      "kind": "theorem",
+      "line": 60,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": []
+    },
+    "Studies.HourlyService.repair": {
+      "kind": "theorem",
+      "line": 53,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": [
+        "ResearchLab.CurtailedStorage.net",
+        "ResearchLab.PeakWindow.Prefix",
+        "ResearchLab.PeakWindow.interval"
+      ]
+    },
+    "Studies.HourlyService.transfer": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": []
+    },
+    "Studies.HourlyService.urgent": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/Studies/HourlyService.lean",
+      "uses": [
+        "ResearchLab.PeakWindow.Contract",
+        "ResearchLab.Shiftable.Feasible"
       ]
     },
     "Studies.ImportCalendar.constant_iff": {
@@ -16820,6 +17165,7 @@
     "proofs/ResearchLab/Economics/CheapTalk.lean": "4575da7e74603069f367a14c4a39edc5604fa46a27dca9bc08c2b9e723930463",
     "proofs/ResearchLab/Economics/Claimants.lean": "6b02c96f454cb80ec0a28811d83d60c5074adcb6ddb61ffd4a9969083ba42aa1",
     "proofs/ResearchLab/Economics/Cohorts.lean": "e4c0a3ab64efb841d85744fffe7338a0f7be16bff4ec9e32457b9ee5ceecc9ed",
+    "proofs/ResearchLab/Economics/Coincident.lean": "e900596e00c2ec97449ce11dc4afd1b7cc2253f041dcd96fb422120b5ab40e03",
     "proofs/ResearchLab/Economics/Combinations.lean": "d1af52a7e4273fa34b615885dc4190fe881f5b9915e7038b049d4d68e4855f8a",
     "proofs/ResearchLab/Economics/Completion.lean": "1b365278c0ec5e05fe0efb992e6d12f4eaffbf89383c604c828e8e23905f6b94",
     "proofs/ResearchLab/Economics/Components.lean": "33c5e40591f3839dcbf9cffd208b6b85361d23c45b46b36bf60ffbe294fd0b36",
@@ -16857,6 +17203,7 @@
     "proofs/ResearchLab/Economics/OrderStatus.lean": "28948113323fefb92e3c06032059c85aa130b1116fcd523891cf9127b22ac22e",
     "proofs/ResearchLab/Economics/OriginShares.lean": "42660fb3ba63f6336c084ba27d2539b93c6d0052446def37fbbcafe7ba14a31d",
     "proofs/ResearchLab/Economics/Participation.lean": "7b71e25c671018eb32ca226df250cd973b800005a4741f6a3db405f5005b9897",
+    "proofs/ResearchLab/Economics/PeakWindow.lean": "520b64a72a289fedf0e621cad2a4e786764437ba2358038b59cc69281ccca358",
     "proofs/ResearchLab/Economics/Pooling.lean": "fc36510db3d4b4e57a74b64dc49a83e732e88c8ae16a5ea4ebf2f5d75fb47940",
     "proofs/ResearchLab/Economics/PriceFloor.lean": "f9085a89b2afb1e7923829f34a9d790e996096a98d69a137e189e5bace7bd5ce",
     "proofs/ResearchLab/Economics/Priority.lean": "c737cf416942279153f708a5e4bc2cf5e2ed59c6b6d1517ce7230f49fa2b539b",
@@ -16928,6 +17275,7 @@
     "proofs/Studies/DatedSignals.lean": "e742e42e7aa8863be2240200e9ea5500008f461e19420c7d7f7d97dd03fb1807",
     "proofs/Studies/Delivery.lean": "35addbbf158b9a3b4c955108cffad00ab93f278fe1136f46c27ec3873f349b31",
     "proofs/Studies/DeliveryWindow.lean": "cb58a6a13631027890e9b3c3a873c222c7e2b1e03d57d8fe8a15d729df5fd023",
+    "proofs/Studies/EasternPower.lean": "737304893bd6b47c4097839e84890db26c0440ff4bc05b3401293e6f63954ea7",
     "proofs/Studies/EffectiveCapital.lean": "aca63ae3ddf906c41af9e0d43ad9aecd60b925e830d8321c2d0fda49243f8a23",
     "proofs/Studies/EnergyChanges.lean": "29efdd545c7988d8aa5c5ba383a261d7b324c90f1e8ae5beaadb5ee49d5545e4",
     "proofs/Studies/ExecutionScale.lean": "6995611e0420d2faf7a1e20183aa55348cddf79d66f15068b1bd0449317e7696",
@@ -16938,6 +17286,7 @@
     "proofs/Studies/GpuRentals.lean": "44206098736cb0b726fce305a35f223a8435f001574d3a40312b77f90acc473e",
     "proofs/Studies/GrowthCases.lean": "6eb400139b31295ce08fd38f7d2cad5dd9dca0834d375c238916bd9ff6006f77",
     "proofs/Studies/Hosts.lean": "1d64404b9a2e26f89e80713f1154d079f6acf066a76d3c5c318423b4c90eda46",
+    "proofs/Studies/HourlyService.lean": "e3fd2786b2da9fe0c5cf1f710f6caf0e2db268c03a29cdc735606e1c27b191e6",
     "proofs/Studies/ImportCalendar.lean": "d12ee9dc40bb51c5a75092703f7639583fe08fee62e3765ff76ad3269ea0634f",
     "proofs/Studies/Income.lean": "d8b8371f2d9be0dc4234cf7fc350c2f70487867013f590ace92112ed6452a6db",
     "proofs/Studies/JointVenture.lean": "85b98bf0eeac43ae6f83f16010011b2209e60ba70f10e60fd51fbc6145f6a881",

@@ -4,6 +4,10 @@
 
 [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+## Electricity at the promised hour
+
+[Two power tests](power.md) compare US and Chinese inputs and hourly reliability. On eight US systems a [four-hour service fails](carry.md) in 2026 even as the worst hour improves. [Five eastern Chinese jurisdictions](east.md) show how much a placement choice depends on simultaneous peaks. The [replay](power.md#checks) covers 12 predictions, two Lean applications and all 120 queue optima.
+
 ## Who can supply the new control service?
 
 [Robot fleets and AI chip arrivals](execution.md) give opposite scale advantages. Whether the same improvement serves more machines in China or the US can turn twice as execution gets cheaper. [The scheduling test](rondo.md) found a gain of zero or eight robot slots on identical equipment depending on the required service. [Physical tests](local.md) put a bound on how many remote calls the robot can avoid under a timeout rule. See [the controller checks](execution.md#checks).

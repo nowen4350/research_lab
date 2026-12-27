@@ -1,0 +1,668 @@
+{
+  "nodes": [
+    {
+      "id": "claim:grid-levels",
+      "title": "In 2025 China added 3.73 times the US gross generation increase. Domestic accounts exceed the IEA facilities estimate by 53 TWh.",
+      "status": "observed",
+      "test": "Compare boundary, gross versus net, use versus rating, coverage and timing."
+    },
+    {
+      "id": "evidence:grid-demand",
+      "title": "EIA-930 adjusted and raw demand and forecasts for eight authorities over 274,560 observations",
+      "status": "observed",
+      "test": "Check clock alignment, reporting revisions, missing values and contract access."
+    },
+    {
+      "id": "assumption:grid-rules",
+      "title": "Serve only if old demand plus work fits below last year's peak. The customer gets the forecast before committing.",
+      "status": "scenario",
+      "test": "Check delivery rights, issue time and buyer ability to delay or substitute."
+    },
+    {
+      "id": "claim:grid-admit",
+      "title": "Seven US areas meet the 95% and eight-miss requirement with the forecast and a one-sided buffer. Two meet the eight-hour cap even with perfect information and attempting all hours.",
+      "status": "conditional",
+      "test": "Replay both information sets, the training quantile and missingness under the original criteria."
+    },
+    {
+      "id": "claim:grid-public",
+      "title": "With last week's demand substituted, one buffered area meets the two targets",
+      "status": "exploratory",
+      "test": "Test actual public forecasts at the commitment timestamp, including revisions."
+    },
+    {
+      "id": "assumption:grid-migration",
+      "title": "Sites have identical service quality, residual electricity and interchangeable processors with zero idle load and instant migration",
+      "status": "scenario",
+      "test": "Measure path latency, accepted jobs, cooling, charging and energy for each phase."
+    },
+    {
+      "id": "model:grid-queue",
+      "title": "A fixed immediate share and an oldest-first queue constrain throughput under a repeating cycle or a finite prefix",
+      "status": "scenario",
+      "test": "Check every realized interval and a feasible path at the same rate."
+    },
+    {
+      "id": "claim:grid-timing",
+      "title": "In 2025 pooled immediate service is 8.597 GW. Four hours for all raises it to 24.855 GW. Half immediate never exceeds 17.195 GW.",
+      "status": "conditional",
+      "test": "Change the load priority, site caps and immediate share. Inspect the tight interval."
+    },
+    {
+      "id": "assumption:grid-fixed",
+      "title": "Keep 2024 electrical limits and computing installations unchanged. Begin both eleven-month periods empty.",
+      "status": "scenario",
+      "test": "Compare revised electrical limits, extra computing, restored demand, and the clocks at both ends."
+    },
+    {
+      "id": "claim:grid-carry",
+      "title": "Three of five transfers held. A 24 GW promise loses 4.9135 GWh in a 33-hour interval while immediate headroom improves.",
+      "status": "conditional",
+      "test": "Recompute all admissions, cut and queue excess and compare with reported load peaks and prior-year rules."
+    },
+    {
+      "id": "claim:grid-raw",
+      "title": "The July rejection survives every replacement of missing readings, while a fall gap can change the 2025 result",
+      "status": "exploratory",
+      "test": "Obtain original system records from the affected hour and rerun with contemporaneous values."
+    },
+    {
+      "id": "assumption:grid-options",
+      "title": "Extra processors have residual power at a selected site and backup is relocatable with linear prices and no start costs",
+      "status": "scenario",
+      "test": "Test with stationary backup, queue sizes, fuel limits, connection caps and lead times."
+    },
+    {
+      "id": "claim:grid-repair",
+      "title": "An extra 148.894 MW of processors or 245.675 MW of ideal backup covers this shortage. Backup wins below a cost ratio of 20/33.",
+      "status": "conditional",
+      "test": "Simulate both physical endpoints on the full series and measure eligible hours and installed cost."
+    },
+    {
+      "id": "evidence:grid-china",
+      "title": "The model reconstructs 31 regional series in 2024 using weather and annual information",
+      "status": "observed",
+      "test": "Reconcile metering boundaries, annual normalization, timing and channel coverage with operating records."
+    },
+    {
+      "id": "claim:grid-duration",
+      "title": "The normalized peak passes a 3% screen, with 137 hours above 95% of its maximum",
+      "status": "conditional",
+      "test": "Check a specific annual count on matching meters and shorter intervals."
+    },
+    {
+      "id": "claim:grid-basis",
+      "title": "Summing all five eastern modeled peaks still leaves less than the published simultaneous maximum. The annual table itself has a 600 GWh discrepancy.",
+      "status": "observed",
+      "test": "Reconcile province and regional boundaries, clock resolution and both reported Jiangsu maxima."
+    },
+    {
+      "id": "assumption:grid-align",
+      "title": "Treat the five provincial peaks and one system peak as comparable hourly maxima. Drop the inconsistent regional energy total.",
+      "status": "scenario",
+      "test": "Obtain aligned measurements for all five at the same dispatch time and verify the annual figures."
+    },
+    {
+      "id": "claim:grid-shape",
+      "title": "Anchoring provincial peaks while preserving each annual load lowers minimum pooled headroom from 17.98 to 4.07 GW",
+      "status": "exploratory",
+      "test": "Measure the true geographic coincidence and assess whether scaling about the mean is plausible."
+    },
+    {
+      "id": "claim:grid-insurance",
+      "title": "Equal equipment placement more than doubles the worst guarantee for fixed total capacity under the permitted annual histories",
+      "status": "conditional",
+      "test": "Test additional restrictions excluding histories with all peak residual in one location."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/power.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-levels"
+      ],
+      "locator": "research/capital-worlds/power.md#the-national-comparison",
+      "reason": "Compare annual scales on their stated boundaries."
+    },
+    {
+      "source": "claim:grid-levels",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/power-evidence.json#/documents/electricity.csv",
+        "research/capital-worlds/power-evidence.json#/documents/rules.pdf",
+        "research/capital-worlds/power-evidence.json#/documents/key.pdf",
+        "research/capital-worlds/power-evidence.json#/documents/nea.html",
+        "research/capital-worlds/power-evidence.json#/documents/seca.html",
+        "research/capital-worlds/power-evidence.json#/documents/official25.html",
+        "research/capital-worlds/power-evidence.json#/documents/power-china.html",
+        "research/capital-worlds/power-evidence.json#/documents/cnpress25.html",
+        "research/capital-worlds/power-evidence.json#/documents/cnpeak26.html",
+        "research/capital-worlds/power_records.py",
+        "research/capital-worlds/power.py",
+        "research/capital-worlds/power-panel.json",
+        "field:research/capital-worlds/power.json#/gross_ratio_increment",
+        "field:research/capital-worlds/power.json#/data_centers/2/1"
+      ],
+      "locator": "research/capital-worlds/power.md#the-national-comparison",
+      "reason": "Separate energy and capacity, peak versus mean, and the two estimates of computing."
+    },
+    {
+      "source": "research/capital-worlds/power.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/power-evidence.json#/documents/mog2.html",
+        "claim:annual-loading"
+      ],
+      "locator": "research/capital-worlds/power.md#the-national-comparison",
+      "reason": "Local contracts and peak restrictions motivate an hourly test."
+    },
+    {
+      "source": "research/capital-worlds/power.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-admit"
+      ],
+      "locator": "research/capital-worlds/power.md#what-an-operator-can-promise-a-day-ahead",
+      "reason": "Verify the five US calls against local one-hour requests."
+    },
+    {
+      "source": "evidence:grid-demand",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2023_Jan_Jun.csv",
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2023_Jul_Dec.csv",
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2024_Jan_Jun.csv",
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2024_Jul_Dec.csv",
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2025_Jan_Jun.csv",
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2025_Jul_Dec.csv",
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2026_Jan_Jun.csv",
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2026_Jul_Dec.csv",
+        "research/capital-worlds/power-evidence.json#/documents/eiadoc.html",
+        "research/capital-worlds/power-evidence.json",
+        "research/capital-worlds/power_records.py",
+        "research/capital-worlds/power-panel.json",
+        "field:research/capital-worlds/power-panel.json#/hours"
+      ],
+      "locator": "research/capital-worlds/power.md#checks",
+      "reason": "Validate named EIA sources and all timestamps."
+    },
+    {
+      "source": "claim:grid-admit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grid-rules"
+      ],
+      "locator": "research/capital-worlds/power.md#what-an-operator-can-promise-a-day-ahead",
+      "reason": "Both rules commit before observing realized demand."
+    },
+    {
+      "source": "claim:grid-admit",
+      "relation": "uses",
+      "targets": [
+        "evidence:grid-demand",
+        "research/capital-worlds/power-plan.md",
+        "research/capital-worlds/power-lock.json",
+        "research/capital-worlds/power.py",
+        "research/capital-worlds/power.json",
+        "field:research/capital-worlds/power.json#/rules/2025/buffered",
+        "field:research/capital-worlds/power.json#/rules/2025/advance",
+        "field:research/capital-worlds/power.json#/rules/2025/perfect8"
+      ],
+      "locator": "research/capital-worlds/power.md#what-an-operator-can-promise-a-day-ahead",
+      "reason": "Calculate qualifications, perfect-information benchmark and runs."
+    },
+    {
+      "source": "research/capital-worlds/power.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-public"
+      ],
+      "locator": "research/capital-worlds/power.md#who-sees-the-forecast",
+      "reason": "Timing is a possible limitation on transfer."
+    },
+    {
+      "source": "claim:grid-public",
+      "relation": "uses",
+      "targets": [
+        "claim:grid-admit",
+        "research/capital-worlds/power-evidence.json#/documents/eiadoc.html",
+        "research/capital-worlds/power.py",
+        "field:research/capital-worlds/power.json#/rules/lag/buffered"
+      ],
+      "locator": "research/capital-worlds/power.md#who-sees-the-forecast",
+      "reason": "Re-estimate buffer under a lagged series."
+    },
+    {
+      "source": "research/capital-worlds/power.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/carry.md",
+        "research/capital-worlds/east.md",
+        "claim:control-lead",
+        "claim:growth-limits",
+        "claim:hourly-example",
+        "q:capacity.hourly",
+        "q:worlds.capital"
+      ],
+      "locator": "research/capital-worlds/power.md#what-counts-as-usable-capital",
+      "reason": "The physical basis of machine arrivals and accepted service remains open."
+    },
+    {
+      "source": "research/capital-worlds/power.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/test_window.py",
+        "research/capital-worlds/test_power.py",
+        "research/capital-worlds/power-cycles.json",
+        "research/capital-worlds/window.json",
+        "research/capital-worlds/window.py",
+        "research/capital-worlds/power-evidence.json",
+        "research/capital-worlds/power-panel.json",
+        "research/capital-worlds/power.json",
+        "proofs/CheckGridService.lean",
+        "lean:Studies.EasternPower.comparison",
+        "lean:Studies.HourlyService.comparison"
+      ],
+      "locator": "research/capital-worlds/power.md#checks",
+      "reason": "Test paths and check both studies against the compiled inventory."
+    },
+    {
+      "source": "research/capital-worlds/power-plan.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/power-lock.json",
+        "research/capital-worlds/power-evidence.json#/documents/eiadoc.html",
+        "research/capital-worlds/power-evidence.json#/documents/nea24.html",
+        "research/capital-worlds/power-evidence.json#/documents/cnpress25.html",
+        "research/capital-worlds/power-evidence.json#/documents/peoples.html",
+        "research/capital-worlds/power-evidence.json#/documents/curves.xlsx"
+      ],
+      "locator": "research/capital-worlds/power-plan.md#what-i-have-seen",
+      "reason": "Record exposure and precommit the first five plus two predicates."
+    },
+    {
+      "source": "research/capital-worlds/carry-plan.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/carry-lock.json",
+        "research/capital-worlds/power-plan.md",
+        "research/capital-worlds/power-evidence.json#/documents/eiaheight.html",
+        "research/capital-worlds/power-evidence.json#/documents/EIA930_BALANCE_2026_Jul_Dec.csv"
+      ],
+      "locator": "research/capital-worlds/carry-plan.md#prior-information",
+      "reason": "Record record-peak knowledge before looking at hourly coincidences."
+    },
+    {
+      "source": "research/capital-worlds/carry.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-timing"
+      ],
+      "locator": "research/capital-worlds/carry.md#how-much-does-time-buy",
+      "reason": "Measure first annual timing limits."
+    },
+    {
+      "source": "model:grid-queue",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grid-migration"
+      ],
+      "locator": "research/capital-worlds/carry.md#keep-the-same-equipment",
+      "reason": "Make duties and slots homogeneous and divisible."
+    },
+    {
+      "source": "model:grid-queue",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.PeakWindow.net_service",
+        "lean:ResearchLab.PeakWindow.contract_iff",
+        "lean:ResearchLab.PeakWindow.optimal",
+        "lean:ResearchLab.PeakWindow.mean_attained",
+        "lean:ResearchLab.PeakWindow.prefix_iff",
+        "lean:ResearchLab.PeakWindow.interval",
+        "lean:ResearchLab.PeakWindow.blend",
+        "lean:ResearchLab.Shiftable.queue_iff"
+      ],
+      "locator": "research/capital-worlds/carry.md#what-is-proved",
+      "reason": "Use a tight cycle, point or interval and a feasible queue."
+    },
+    {
+      "source": "model:grid-queue",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/window.py",
+        "research/capital-worlds/carry.py",
+        "research/capital-worlds/test_window.py"
+      ],
+      "locator": "research/capital-worlds/carry.md#what-is-proved",
+      "reason": "Enumerate finite jobs and solve exact cycles."
+    },
+    {
+      "source": "claim:grid-timing",
+      "relation": "uses",
+      "targets": [
+        "model:grid-queue",
+        "evidence:grid-demand",
+        "research/capital-worlds/power-cycles.json",
+        "research/capital-worlds/window.json",
+        "field:research/capital-worlds/window.json#/years/2025/minimum",
+        "field:research/capital-worlds/window.json#/years/2025/orders/4/0/0",
+        "field:research/capital-worlds/window.json#/years/2025/orders/4/0/1",
+        "field:research/capital-worlds/window.json#/years/2025/backup/5/2"
+      ],
+      "locator": "research/capital-worlds/carry.md#how-much-does-time-buy",
+      "reason": "Clip locally then pool at aligned times."
+    },
+    {
+      "source": "claim:grid-timing",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grid-rules"
+      ],
+      "locator": "research/capital-worlds/carry.md#keep-the-same-equipment",
+      "reason": "Use base demand and prior peak, ignoring the forecast in the mobile service."
+    },
+    {
+      "source": "claim:grid-timing",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.HourlyService.urgent",
+        "lean:Studies.HourlyService.no_buffer",
+        "lean:Studies.HourlyService.energy"
+      ],
+      "locator": "research/capital-worlds/carry.md#what-is-proved",
+      "reason": "Check ceiling and energy bounds for the year."
+    },
+    {
+      "source": "research/capital-worlds/carry.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-carry"
+      ],
+      "locator": "research/capital-worlds/carry.md#a-second-summer",
+      "reason": "Transfer four products and one energy prediction with constant hardware."
+    },
+    {
+      "source": "claim:grid-carry",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grid-fixed"
+      ],
+      "locator": "research/capital-worlds/carry.md#a-second-summer",
+      "reason": "The eleven-month demand changes independently of the buyer."
+    },
+    {
+      "source": "claim:grid-carry",
+      "relation": "uses",
+      "targets": [
+        "evidence:grid-demand",
+        "model:grid-queue",
+        "research/capital-worlds/carry-plan.md",
+        "research/capital-worlds/carry-lock.json",
+        "research/capital-worlds/carry.py",
+        "research/capital-worlds/power.py",
+        "research/capital-worlds/power-panel.json",
+        "field:research/capital-worlds/power.json#/met",
+        "field:research/capital-worlds/power.json#/contracts/2026/contracts/2/8",
+        "field:research/capital-worlds/power.json#/contracts/2026/contracts/2/4"
+      ],
+      "locator": "research/capital-worlds/carry.md#a-second-summer",
+      "reason": "Check every committed product and publish the failing interval."
+    },
+    {
+      "source": "claim:grid-carry",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.HourlyService.july",
+        "lean:Studies.HourlyService.extra",
+        "lean:Studies.HourlyService.transfer"
+      ],
+      "locator": "research/capital-worlds/carry.md#what-is-proved",
+      "reason": "One window excludes an order for any schedule."
+    },
+    {
+      "source": "research/capital-worlds/carry.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/power-evidence.json#/documents/eiaheight.html",
+        "research/capital-worlds/power-evidence.json#/documents/phx1.pdf",
+        "research/capital-worlds/power-evidence.json#/documents/dependable.pdf",
+        "research/capital-worlds/power-evidence.json#/documents/ai-policy.html",
+        "research/constraint-tests/power.md"
+      ],
+      "locator": "research/capital-worlds/carry.md#which-operations-could-move",
+      "reason": "The historical regions, cluster demonstration and prior work delimit these promises."
+    },
+    {
+      "source": "research/capital-worlds/carry.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-raw"
+      ],
+      "locator": "research/capital-worlds/carry.md#does-bad-data-decide-it",
+      "reason": "Compare the raw series, corrections and reset contract."
+    },
+    {
+      "source": "claim:grid-raw",
+      "relation": "uses",
+      "targets": [
+        "claim:grid-carry",
+        "research/capital-worlds/power.py",
+        "research/capital-worlds/test_power.py",
+        "field:research/capital-worlds/power-panel.json#/sensitivity/2026/optimistic/6",
+        "field:research/capital-worlds/power-panel.json#/sensitivity/2025/raw_zero/6",
+        "field:research/capital-worlds/power-panel.json#/sensitivity/2026/rebuilt/6"
+      ],
+      "locator": "research/capital-worlds/carry.md#does-bad-data-decide-it",
+      "reason": "Check the same calendar and missingness separately."
+    },
+    {
+      "source": "research/capital-worlds/carry.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-repair"
+      ],
+      "locator": "research/capital-worlds/carry.md#price-three-repairs",
+      "reason": "Value extra processing and backup separately."
+    },
+    {
+      "source": "claim:grid-repair",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grid-options"
+      ],
+      "locator": "research/capital-worlds/carry.md#price-three-repairs",
+      "reason": "Known event, scalable hardware and ideal mobilization."
+    },
+    {
+      "source": "claim:grid-repair",
+      "relation": "uses",
+      "targets": [
+        "claim:grid-carry",
+        "research/capital-worlds/carry.py",
+        "research/capital-worlds/power_records.py",
+        "field:research/capital-worlds/power.json#/repair/gap",
+        "field:research/capital-worlds/power.json#/repair/useful_hours/0",
+        "field:research/capital-worlds/power.json#/repair/useful_hours/1",
+        "field:research/capital-worlds/power-panel.json#/sites/2026/TVA/0"
+      ],
+      "locator": "research/capital-worlds/carry.md#price-three-repairs",
+      "reason": "Test endpoints, eleven mixtures and emergency energy."
+    },
+    {
+      "source": "claim:grid-repair",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.HourlyService.repair",
+        "lean:Studies.HourlyService.price",
+        "lean:ResearchLab.PeakWindow.blend"
+      ],
+      "locator": "research/capital-worlds/carry.md#what-is-proved",
+      "reason": "Conditional investment bound and price switch."
+    },
+    {
+      "source": "research/capital-worlds/east.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-duration"
+      ],
+      "locator": "research/capital-worlds/east.md#national-check",
+      "reason": "Compare the national curve with published peak clues."
+    },
+    {
+      "source": "evidence:grid-china",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/power-evidence.json#/documents/weather.pdf",
+        "research/capital-worlds/power-evidence.json#/documents/curves.xlsx",
+        "research/capital-worlds/power_records.py",
+        "research/capital-worlds/power-panel.json"
+      ],
+      "locator": "research/capital-worlds/east.md#national-check",
+      "reason": "Check all 31 hourly columns in the chosen 2024 workbook."
+    },
+    {
+      "source": "claim:grid-duration",
+      "relation": "uses",
+      "targets": [
+        "evidence:grid-china",
+        "research/capital-worlds/power-evidence.json#/documents/nea24.html",
+        "research/capital-worlds/power-evidence.json#/documents/cnpress25.html",
+        "research/capital-worlds/power-evidence.json#/documents/peoples.html",
+        "research/capital-worlds/power-plan.md",
+        "research/capital-worlds/power-lock.json",
+        "research/capital-worlds/power.py",
+        "field:research/capital-worlds/power-panel.json#/cn/normalized_peak_GW",
+        "field:research/capital-worlds/power-panel.json#/cn/exceed/0/3",
+        "field:research/capital-worlds/power-panel.json#/cn/exceed/1/3"
+      ],
+      "locator": "research/capital-worlds/east.md#national-check",
+      "reason": "Apply both frozen checks and switch the ceiling."
+    },
+    {
+      "source": "research/capital-worlds/east.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-basis"
+      ],
+      "locator": "research/capital-worlds/east.md#the-regional-check",
+      "reason": "Test the five-region aggregate and meter definitions."
+    },
+    {
+      "source": "claim:grid-basis",
+      "relation": "uses",
+      "targets": [
+        "evidence:grid-china",
+        "research/capital-worlds/power-evidence.json#/documents/east.pdf",
+        "research/capital-worlds/power-evidence.json#/documents/jsaug.html",
+        "research/capital-worlds/power-evidence.json#/documents/jspeak.html",
+        "research/capital-worlds/power-evidence.json#/documents/jssep.html",
+        "research/capital-worlds/power-evidence.json#/documents/jsoct.html",
+        "research/capital-worlds/power-evidence.json#/documents/jsnov.html",
+        "research/capital-worlds/power-evidence.json#/documents/jsdec.html",
+        "research/capital-worlds/power-evidence.json#/documents/zjfull.html",
+        "research/capital-worlds/power-evidence.json#/documents/shreport.pdf",
+        "research/capital-worlds/east.py",
+        "field:research/capital-worlds/power.json#/sum_modeled",
+        "field:research/capital-worlds/power.json#/east/energy_gap_GWh",
+        "field:research/capital-worlds/power.json#/east/dispatch_instead"
+      ],
+      "locator": "research/capital-worlds/east.md#the-regional-check",
+      "reason": "Check energy, individual maxima, joint maximum and timestamped observations."
+    },
+    {
+      "source": "claim:grid-basis",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.EasternPower.inconsistency"
+      ],
+      "locator": "research/capital-worlds/east.md#what-is-proved",
+      "reason": "Reconcile the rounding and aggregation inequalities."
+    },
+    {
+      "source": "research/capital-worlds/east.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-shape"
+      ],
+      "locator": "research/capital-worlds/east.md#the-cost-of-choosing-a-shape",
+      "reason": "Hold year energy or scale all hours."
+    },
+    {
+      "source": "claim:grid-shape",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grid-align",
+        "assumption:grid-migration"
+      ],
+      "locator": "research/capital-worlds/east.md#the-cost-of-choosing-a-shape",
+      "reason": "Align peaks and allow free movement."
+    },
+    {
+      "source": "claim:grid-shape",
+      "relation": "uses",
+      "targets": [
+        "claim:grid-basis",
+        "research/capital-worlds/power_records.py",
+        "field:research/capital-worlds/power-panel.json#/cn/east/variants/original/1",
+        "field:research/capital-worlds/power-panel.json#/cn/east/variants/preserve_energy/1"
+      ],
+      "locator": "research/capital-worlds/east.md#the-cost-of-choosing-a-shape",
+      "reason": "Compare pooled power on each time path."
+    },
+    {
+      "source": "research/capital-worlds/east.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grid-insurance"
+      ],
+      "locator": "research/capital-worlds/east.md#what-the-totals-alone-permit",
+      "reason": "Bound location choice against every compatible peak arrangement."
+    },
+    {
+      "source": "claim:grid-insurance",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grid-align",
+        "assumption:grid-migration"
+      ],
+      "locator": "research/capital-worlds/east.md#what-the-totals-alone-permit",
+      "reason": "All compatible histories allowed. Uniform unit costs and ideal location choice."
+    },
+    {
+      "source": "claim:grid-insurance",
+      "relation": "uses",
+      "targets": [
+        "claim:grid-basis",
+        "research/capital-worlds/east.py",
+        "research/capital-worlds/test_power.py",
+        "field:research/capital-worlds/power.json#/east/firm/0/0",
+        "field:research/capital-worlds/power.json#/east/firm/4/0",
+        "field:research/capital-worlds/power.json#/east/firm/4/1",
+        "field:research/capital-worlds/power.json#/east/full_gap_cost"
+      ],
+      "locator": "research/capital-worlds/east.md#what-the-totals-alone-permit",
+      "reason": "Six exact histories including the five concentration cases."
+    },
+    {
+      "source": "claim:grid-insurance",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Coincident.floor",
+        "lean:ResearchLab.Coincident.ceiling",
+        "lean:ResearchLab.Coincident.per_site",
+        "lean:ResearchLab.Coincident.capital",
+        "lean:ResearchLab.Coincident.equal",
+        "lean:ResearchLab.Coincident.optimal",
+        "lean:Studies.EasternPower.guarantee",
+        "lean:Studies.EasternPower.budget",
+        "lean:Studies.EasternPower.small_site",
+        "lean:Studies.EasternPower.all_slack",
+        "lean:Studies.EasternPower.choices"
+      ],
+      "locator": "research/capital-worlds/east.md#what-is-proved",
+      "reason": "The equal guarantee is optimal under the stated evidence condition."
+    }
+  ]
+}

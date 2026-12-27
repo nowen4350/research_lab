@@ -100,3 +100,5 @@ import ResearchLab.Economics.Recurring
 import ResearchLab.Economics.Assurance
 import ResearchLab.Economics.JointService
 import ResearchLab.Economics.ServiceMix
+import ResearchLab.Economics.PeakWindow
+import ResearchLab.Economics.Coincident
