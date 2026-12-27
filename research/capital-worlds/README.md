@@ -4,6 +4,12 @@
 
 [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+## Who owns the scarce service
+
+[The two-country experiment](terms.md) asks how a productivity gain can reduce the producer's real income. At full sale the winner changes when buyers can substitute more readily. If deliveries are strategic, [conditional payments](settlement.md) sustain an agreement for a wider range of future incentives. [Firm scope](scope.md) shows how two changes with the same impact on investment can have opposite effects on concentration.
+
+[The market test](hosts.md) tracks 89 open model versions. An [alternative listing](host-slots.md) can exist without enough [simultaneous service](workload.md). [Later observations](transfer.md) test whether past workloads transfer. The [checks](hosts.md#checks) span public menus, archived responses and conditional proofs.
+
 ## When capital gets cheaper
 
 [Revalue American capital](repricing.md), [bound China's software investment](investment.md) and [test the decision to build early](reset.md). A common 99.9% cut to measured software prices removes 3.37% of US private nonresidential net stock at unchanged quantities. Uncertainty can first stop construction and then make physical capacity worth ordering in advance. [Checks](repricing.md#checks) include 222 fixed industry inputs and three Lean comparisons to numerical files.
