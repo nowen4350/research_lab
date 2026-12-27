@@ -1,0 +1,326 @@
+{
+  "nodes": [
+    {
+      "id": "model:outside-game",
+      "title": "Two production processes supply qualified outside options for a public dispute with a separate worker response.",
+      "status": "scenario",
+      "test": "Check exclusivity, identical units and time horizon within a choice. Score every terminal branch directly before averaging."
+    },
+    {
+      "id": "claim:outside-worker",
+      "title": "A worse safe option and a shortage of funds can move resistance and force exposure in opposite directions.",
+      "status": "conditional",
+      "test": "Measure feasible responses before selecting on observed demands. Change only a safe alternative or only unrestricted liquidity."
+    },
+    {
+      "id": "claim:outside-fallback",
+      "title": "At four qualified surplus units worth thirteen, keeping the alternative with probability above 4/39 after failure reverses the sponsor decision.",
+      "status": "conditional",
+      "test": "Check the tie and both sides by scoring all branches, including displaced uses. Verify which alternatives expire."
+    },
+    {
+      "id": "claim:outside-pairing",
+      "title": "Revealing the state or changing the pairing of response and available value can alter the decision at the same marginals.",
+      "status": "conditional",
+      "test": "Enumerate couplings at fixed margins. Separate what both parties know before the request from the analyst's later observations."
+    },
+    {
+      "id": "claim:outside-refit",
+      "title": "At the chosen lot size, twice the trainers changes the modeled decision unless materials also constrain output.",
+      "status": "conditional",
+      "test": "Rebuild day 90 output under every cited plan. Vary the lot size around both switching points."
+    },
+    {
+      "id": "claim:outside-counts",
+      "title": "For the hypothetical 100 disputes, reducing safe options alone raises expected incidents to twenty. Simultaneously making waiting infeasible for most reduces them to five.",
+      "status": "conditional",
+      "test": "Compare prospective cohorts from before each demand, count withdrawals, and vary the composition of worker types."
+    },
+    {
+      "id": "assumption:outside-worker",
+      "title": "Workers weigh success against harm, can resist only if able to wait and are known to the sponsor. Dropping the claim transfers the same stake to the sponsor.",
+      "status": "scenario",
+      "test": "Check credit, insurance, reinstatement, hidden balances, the value of waiting, and lost production after a worker leaves."
+    },
+    {
+      "id": "assumption:outside-expiry",
+      "title": "A sponsor can activate the replacement after declining pressure or conditionally following resistance without force. Exercise preserves the worker's successful payoff.",
+      "status": "scenario",
+      "test": "Verify timing against paid commitments and qualification records. Distinguish conditional recovery from double use of capacity."
+    },
+    {
+      "id": "assumption:outside-signal",
+      "title": "A common signal partitions the joint distribution. Both parties commit on that signal, then the underlying state becomes available for exercise.",
+      "status": "scenario",
+      "test": "Disclose the state earlier and test asymmetric information separately."
+    },
+    {
+      "id": "assumption:outside-lots",
+      "title": "Four or fewer completed labor lots have the same chosen marginal value as the four installations in the other example.",
+      "status": "scenario",
+      "test": "Price an actual substitute relative to settlement. A post-day need not provide any completed unit."
+    },
+    {
+      "id": "assumption:outside-population",
+      "title": "A fixed set of separate disputes has an assigned mix of worker types, with all scarce resources already allocated.",
+      "status": "scenario",
+      "test": "Check for shared backup supply, entry, spillovers and changing exposure denominators."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/outside.md",
+      "relation": "reports",
+      "targets": [
+        "claim:outside-worker",
+        "claim:outside-fallback",
+        "claim:outside-pairing",
+        "claim:outside-refit",
+        "claim:outside-counts"
+      ],
+      "locator": "research/leverage/outside.md#what-passes-between-models",
+      "reason": "Decompose the decisions and their aggregate outcomes."
+    },
+    {
+      "source": "research/leverage/outside.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/outside.json",
+        "research/leverage/outside.py",
+        "research/leverage/dispute.py",
+        "research/leverage/test_outside.py",
+        "research/leverage/outside-example.json",
+        "proofs/CheckAgency.lean",
+        "proofs/CheckOutside.lean"
+      ],
+      "locator": "research/leverage/outside.md#replay",
+      "reason": "Read the inputs and run public cases, negative tests and compiled applications."
+    },
+    {
+      "source": "research/leverage/outside.md",
+      "relation": "context",
+      "targets": [
+        "arxiv:2108.05318",
+        "pmid:36952434",
+        "arxiv:2307.14461"
+      ],
+      "locator": "research/leverage/outside.md#replay",
+      "reason": "Background on game composition. The preprint and publication refer to the same work."
+    },
+    {
+      "source": "research/leverage/outside.md",
+      "relation": "context",
+      "targets": [
+        "claim:daily-failure",
+        "research/constraint-tests/composition.md"
+      ],
+      "locator": "research/leverage/outside.md#how-this-could-fail",
+      "reason": "Earlier forecasting limitations inform the proposed test."
+    },
+    {
+      "source": "model:outside-game",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/outside.py",
+        "research/leverage/dispute.py",
+        "research/leverage/collective.py",
+        "research/leverage/collective.json",
+        "research/leverage/collective.md",
+        "claim:collective-window",
+        "lean:ResearchLab.Outside.demand",
+        "lean:ResearchLab.Outside.force",
+        "lean:ResearchLab.Outside.effective",
+        "lean:ResearchLab.Agency.Institution",
+        "lean:ResearchLab.Agency.Sponsor",
+        "lean:ResearchLab.Agency.Dispute",
+        "lean:ResearchLab.Agency.gain",
+        "lean:ResearchLab.Agency.asks",
+        "lean:ResearchLab.Agency.response",
+        "lean:ResearchLab.Agency.exposure"
+      ],
+      "locator": "research/leverage/outside.md#what-passes-between-models",
+      "reason": "Reuse the earlier sponsor game and its illustrative stake, charge and sanction."
+    },
+    {
+      "source": "model:outside-game",
+      "relation": "assumes",
+      "targets": [
+        "assumption:outside-expiry",
+        "assumption:outside-signal"
+      ],
+      "locator": "research/leverage/outside.md#what-the-parties-know",
+      "reason": "Rebuild the conditional lost option value within each information set."
+    },
+    {
+      "source": "claim:outside-worker",
+      "relation": "assumes",
+      "targets": [
+        "assumption:outside-worker"
+      ],
+      "locator": "research/leverage/outside.md#a-worker-inside-a-dispute",
+      "reason": "Feasibility and willingness can change separately."
+    },
+    {
+      "source": "claim:outside-worker",
+      "relation": "uses",
+      "targets": [
+        "model:outside-game",
+        "lean:ResearchLab.Agency.Worker",
+        "lean:ResearchLab.Agency.resists",
+        "lean:Studies.Agency.exampleSite",
+        "field:research/leverage/outside.json#/poor_exit/worker/safe",
+        "field:research/leverage/outside.json#/good_exit/worker/safe",
+        "field:research/leverage/outside.json#/cannot_wait/worker/funds",
+        "field:research/leverage/outside.json#/poor_exit/worker/need"
+      ],
+      "locator": "research/leverage/outside.md#a-worker-inside-a-dispute",
+      "reason": "Both actors can have different payoffs."
+    },
+    {
+      "source": "claim:outside-worker",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Agency.cutoff",
+        "lean:ResearchLab.Agency.factor",
+        "lean:ResearchLab.Agency.embeds",
+        "lean:ResearchLab.Agency.subset",
+        "lean:ResearchLab.Agency.better_exit",
+        "lean:ResearchLab.Agency.more_funds",
+        "lean:Studies.Agency.reversal",
+        "lean:Studies.Agency.deterrence"
+      ],
+      "locator": "research/leverage/outside.md#what-lean-checks",
+      "reason": "Separate the incentive threshold, the cash gate and the sponsor's response."
+    },
+    {
+      "source": "claim:outside-fallback",
+      "relation": "uses",
+      "targets": [
+        "model:outside-game",
+        "model:installations",
+        "research/productive-capacity/worlds.md",
+        "research/productive-capacity/worlds.py",
+        "lean:ResearchLab.Outside.units",
+        "lean:ResearchLab.Outside.optionValue",
+        "field:research/leverage/outside.json#/both/states/0/flow/available",
+        "field:research/leverage/outside.json#/both/states/0/case/option/value",
+        "field:research/leverage/outside.json#/both/terms/fee",
+        "field:research/leverage/outside.json#/review_limit/states/0/flow/available",
+        "field:research/leverage/outside.json#/kit_limit/states/0/flow/available",
+        "field:research/leverage/outside.json#/retry/replacement_units"
+      ],
+      "locator": "research/leverage/outside.md#the-alternative-belongs-to-someone",
+      "reason": "Reserve prior deliveries and value only remaining eligible units."
+    },
+    {
+      "source": "claim:outside-fallback",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Outside.protected_first",
+        "lean:ResearchLab.Outside.choice",
+        "lean:ResearchLab.Outside.reduce",
+        "lean:ResearchLab.Outside.window",
+        "lean:ResearchLab.Outside.compare",
+        "lean:ResearchLab.Outside.more_value",
+        "lean:Studies.OutsideOptions.timing"
+      ],
+      "locator": "research/leverage/outside.md#what-lean-checks",
+      "reason": "Factor the charge and forgone alternative into the established game."
+    },
+    {
+      "source": "claim:outside-pairing",
+      "relation": "uses",
+      "targets": [
+        "model:outside-game",
+        "field:research/leverage/outside.json#/opposed/states/0/case/option/value",
+        "field:research/leverage/outside.json#/aligned/states/1/case/option/value",
+        "field:research/leverage/outside.json#/hidden/paths/concede",
+        "field:research/leverage/outside.json#/revealed/demands"
+      ],
+      "locator": "research/leverage/outside.md#what-the-parties-know",
+      "reason": "Keep the joint state until after conditioning on the signal."
+    },
+    {
+      "source": "claim:outside-pairing",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.OutsideOptions.pairing",
+        "lean:Studies.OutsideOptions.information"
+      ],
+      "locator": "research/leverage/outside.md#what-lean-checks",
+      "reason": "Check two different errors from early averaging."
+    },
+    {
+      "source": "claim:outside-refit",
+      "relation": "uses",
+      "targets": [
+        "model:outside-game",
+        "claim:labor180-schedule",
+        "claim:labor180-materials",
+        "research/productive-capacity/labor180.md",
+        "research/productive-capacity/emergency.py",
+        "research/productive-capacity/labor180.json",
+        "field:research/productive-capacity/labor180.json#/scenarios/refit/rush/post_days_by/90",
+        "field:research/productive-capacity/labor180.json#/scenarios/twice_trainers/rush/post_days_by/90",
+        "field:research/productive-capacity/labor180.json#/scenarios/twice_volunteers/rush/post_days_by/90",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/rush/post_days_by/90",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input_more_trainers/rush/post_days_by/90",
+        "field:research/leverage/outside.json#/refit/states/0/factory/post_days_per_lot",
+        "field:research/leverage/outside.json#/twice_trainers/states/0/flow/available"
+      ],
+      "locator": "research/leverage/outside.md#the-alternative-belongs-to-someone",
+      "reason": "Recompute each schedule and discard partial lots before valuing the alternative."
+    },
+    {
+      "source": "claim:outside-refit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:outside-lots"
+      ],
+      "locator": "research/leverage/outside.md#the-alternative-belongs-to-someone",
+      "reason": "Keep the lot conversion separate from the original labor assumptions."
+    },
+    {
+      "source": "claim:outside-counts",
+      "relation": "uses",
+      "targets": [
+        "claim:outside-worker",
+        "field:research/leverage/outside.json#/population/reference/expected_paths/force",
+        "field:research/leverage/outside.json#/population/less_exit/expected_paths/force",
+        "field:research/leverage/outside.json#/population/less_exit_and_funds/expected_paths/force",
+        "field:research/leverage/outside.json#/population/replacement/expected_paths/force"
+      ],
+      "locator": "research/leverage/outside.md#from-one-dispute-to-a-population",
+      "reason": "Sum terminal probabilities on a fixed number of candidate disputes."
+    },
+    {
+      "source": "claim:outside-counts",
+      "relation": "assumes",
+      "targets": [
+        "assumption:outside-population"
+      ],
+      "locator": "research/leverage/outside.md#from-one-dispute-to-a-population",
+      "reason": "Disallow repeated use of the same resource."
+    },
+    {
+      "source": "claim:outside-counts",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Agency.aggregate"
+      ],
+      "locator": "research/leverage/outside.md#what-lean-checks",
+      "reason": "Common nonnegative weights preserve pointwise order. Recalculate when composition changes."
+    },
+    {
+      "source": "q:worlds.ensemble",
+      "relation": "uses",
+      "targets": [
+        "claim:outside-pairing",
+        "claim:outside-refit",
+        "claim:outside-counts"
+      ],
+      "locator": "research/leverage/outside.md#how-this-could-fail",
+      "reason": "Test the interfaces under shared shocks. No predictive holdout is claimed."
+    }
+  ]
+}

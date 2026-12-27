@@ -101,3 +101,5 @@ import Studies.QueueEntry
 import Studies.ActiveLines
 import Studies.SoftwareInputs
 import Studies.Collective
+import Studies.OutsideOptions
+import Studies.Agency

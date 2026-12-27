@@ -297,6 +297,183 @@
       "path": "proofs/ResearchLab/Economics/Adjustment.lean",
       "uses": []
     },
+    "ResearchLab.Agency.Dispute": {
+      "kind": "structure",
+      "line": 40,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker"
+      ]
+    },
+    "ResearchLab.Agency.Institution": {
+      "kind": "structure",
+      "line": 27,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": []
+    },
+    "ResearchLab.Agency.Sponsor": {
+      "kind": "structure",
+      "line": 33,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": []
+    },
+    "ResearchLab.Agency.Worker": {
+      "kind": "structure",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": []
+    },
+    "ResearchLab.Agency.aggregate": {
+      "kind": "theorem",
+      "line": 104,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.exposure",
+        "ResearchLab.oracle_bound",
+        "ResearchLab.risk"
+      ]
+    },
+    "ResearchLab.Agency.asks": {
+      "kind": "def",
+      "line": 48,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.gain",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response"
+      ]
+    },
+    "ResearchLab.Agency.better_exit": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.exposure",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response",
+        "ResearchLab.Agency.subset"
+      ]
+    },
+    "ResearchLab.Agency.cutoff": {
+      "kind": "theorem",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.resists"
+      ]
+    },
+    "ResearchLab.Agency.embeds": {
+      "kind": "theorem",
+      "line": 67,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.exposure",
+        "ResearchLab.Agency.gain",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response",
+        "ResearchLab.Outside.force"
+      ]
+    },
+    "ResearchLab.Agency.exposure": {
+      "kind": "def",
+      "line": 53,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.gain",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response"
+      ]
+    },
+    "ResearchLab.Agency.factor": {
+      "kind": "theorem",
+      "line": 61,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.asks",
+        "ResearchLab.Agency.exposure",
+        "ResearchLab.Agency.gain",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response"
+      ]
+    },
+    "ResearchLab.Agency.gain": {
+      "kind": "def",
+      "line": 45,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Sponsor"
+      ]
+    },
+    "ResearchLab.Agency.more_funds": {
+      "kind": "theorem",
+      "line": 95,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.exposure",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response",
+        "ResearchLab.Agency.subset"
+      ]
+    },
+    "ResearchLab.Agency.resists": {
+      "kind": "def",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Worker"
+      ]
+    },
+    "ResearchLab.Agency.response": {
+      "kind": "def",
+      "line": 31,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Institution"
+      ]
+    },
+    "ResearchLab.Agency.subset": {
+      "kind": "theorem",
+      "line": 77,
+      "path": "proofs/ResearchLab/Economics/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.exposure",
+        "ResearchLab.Agency.gain",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response"
+      ]
+    },
     "ResearchLab.Assurance.account": {
       "kind": "theorem",
       "line": 17,
@@ -6015,6 +6192,94 @@
       "path": "proofs/ResearchLab/Economics/OriginShares.lean",
       "uses": []
     },
+    "ResearchLab.Outside.choice": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": [
+        "ResearchLab.Authority.invokes",
+        "ResearchLab.Outside.demand",
+        "ResearchLab.Outside.effective"
+      ]
+    },
+    "ResearchLab.Outside.compare": {
+      "kind": "theorem",
+      "line": 56,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": [
+        "ResearchLab.Authority.cheaper",
+        "ResearchLab.Authority.incidence",
+        "ResearchLab.Outside.force",
+        "ResearchLab.Outside.reduce"
+      ]
+    },
+    "ResearchLab.Outside.demand": {
+      "kind": "def",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": []
+    },
+    "ResearchLab.Outside.effective": {
+      "kind": "def",
+      "line": 33,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": []
+    },
+    "ResearchLab.Outside.force": {
+      "kind": "def",
+      "line": 29,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": []
+    },
+    "ResearchLab.Outside.more_value": {
+      "kind": "theorem",
+      "line": 64,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": [
+        "ResearchLab.Outside.compare",
+        "ResearchLab.Outside.force"
+      ]
+    },
+    "ResearchLab.Outside.optionValue": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": []
+    },
+    "ResearchLab.Outside.protected_first": {
+      "kind": "theorem",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": [
+        "ResearchLab.Outside.units"
+      ]
+    },
+    "ResearchLab.Outside.reduce": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": [
+        "ResearchLab.Authority.incidence",
+        "ResearchLab.Outside.force"
+      ]
+    },
+    "ResearchLab.Outside.units": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": []
+    },
+    "ResearchLab.Outside.window": {
+      "kind": "theorem",
+      "line": 48,
+      "path": "proofs/ResearchLab/Economics/Outside.lean",
+      "uses": [
+        "ResearchLab.Authority.incidence",
+        "ResearchLab.Authority.window",
+        "ResearchLab.Outside.force",
+        "ResearchLab.Outside.reduce"
+      ]
+    },
     "ResearchLab.PanelEvidence.Cells": {
       "kind": "def",
       "line": 60,
@@ -11036,6 +11301,50 @@
         "ResearchLab.WarningTest.Counts"
       ]
     },
+    "Studies.Agency.deterrence": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/Studies/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.asks",
+        "ResearchLab.Agency.exposure",
+        "ResearchLab.Agency.gain",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response",
+        "Studies.Agency.exampleSite"
+      ]
+    },
+    "Studies.Agency.exampleSite": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker"
+      ]
+    },
+    "Studies.Agency.reversal": {
+      "kind": "theorem",
+      "line": 12,
+      "path": "proofs/Studies/Agency.lean",
+      "uses": [
+        "ResearchLab.Agency.Dispute",
+        "ResearchLab.Agency.Institution",
+        "ResearchLab.Agency.Sponsor",
+        "ResearchLab.Agency.Worker",
+        "ResearchLab.Agency.exposure",
+        "ResearchLab.Agency.gain",
+        "ResearchLab.Agency.resists",
+        "ResearchLab.Agency.response",
+        "Studies.Agency.exampleSite"
+      ]
+    },
     "Studies.Agreement.any": {
       "kind": "theorem",
       "line": 29,
@@ -15676,6 +15985,34 @@
         "ResearchLab.FixedOrders.Plan",
         "ResearchLab.FixedOrders.ceiling",
         "ResearchLab.FixedOrders.sustained"
+      ]
+    },
+    "Studies.OutsideOptions.information": {
+      "kind": "theorem",
+      "line": 25,
+      "path": "proofs/Studies/OutsideOptions.lean",
+      "uses": [
+        "ResearchLab.Outside.demand",
+        "ResearchLab.Outside.force"
+      ]
+    },
+    "Studies.OutsideOptions.pairing": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/OutsideOptions.lean",
+      "uses": [
+        "ResearchLab.Outside.force"
+      ]
+    },
+    "Studies.OutsideOptions.timing": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/OutsideOptions.lean",
+      "uses": [
+        "ResearchLab.Outside.demand",
+        "ResearchLab.Outside.force",
+        "ResearchLab.Outside.optionValue",
+        "ResearchLab.Outside.units"
       ]
     },
     "Studies.Payments.Quad": {
@@ -20398,6 +20735,7 @@
     "proofs/ResearchLab/Economics/AccessDeal.lean": "7eb15111d5bf889fd7631ee26725b2f725c7c947005f3c773330f18f80c0d04b",
     "proofs/ResearchLab/Economics/AccessPrice.lean": "e1231172751940f3c11fb4985008ca25b94f7fb4433f7f32c2b4e61edb7fc6fc",
     "proofs/ResearchLab/Economics/Adjustment.lean": "951bff4876ae8ff1159928d123c0afa12fd6409c5004f650dfa470e848749eb0",
+    "proofs/ResearchLab/Economics/Agency.lean": "201be4277cceabc74b717d25eab5e988e51da4c54f46aa3a519c481a312873b9",
     "proofs/ResearchLab/Economics/Assurance.lean": "01872299ed2fba591fcbbdea9c07d9b8a5bc073d0f4bc168ce6a901d9a0e33f9",
     "proofs/ResearchLab/Economics/Attribution.lean": "356f91dcecfd47a31df014e7bd0a28e88fb14850219f56c330a375725d74597a",
     "proofs/ResearchLab/Economics/Authority.lean": "d68defdc78696127d3f2d4f80e97beff1c82409321041c97b6318d41d70110a7",
@@ -20458,6 +20796,7 @@
     "proofs/ResearchLab/Economics/OrderFloor.lean": "b6a65500403eec828d69d1608ca05c6698ab2158cae06fbc7a38202e20e3ebf0",
     "proofs/ResearchLab/Economics/OrderStatus.lean": "28948113323fefb92e3c06032059c85aa130b1116fcd523891cf9127b22ac22e",
     "proofs/ResearchLab/Economics/OriginShares.lean": "42660fb3ba63f6336c084ba27d2539b93c6d0052446def37fbbcafe7ba14a31d",
+    "proofs/ResearchLab/Economics/Outside.lean": "59e0125033a993824a9bd95ca8fe999c084daec9536717693117586cdb8e85cc",
     "proofs/ResearchLab/Economics/PanelEvidence.lean": "8134b909c049bd31d39946b6bd2aa5c6f79ce6d41cb8e12583fa21b21f685416",
     "proofs/ResearchLab/Economics/Participation.lean": "7b71e25c671018eb32ca226df250cd973b800005a4741f6a3db405f5005b9897",
     "proofs/ResearchLab/Economics/PeakWindow.lean": "520b64a72a289fedf0e621cad2a4e786764437ba2358038b59cc69281ccca358",
@@ -20521,6 +20860,7 @@
     "proofs/Studies/Access.lean": "3898aca188aa51189c958f14d94cc769de8b80d622f5139ee4a97e22673eade5",
     "proofs/Studies/ActiveLines.lean": "285293091024782ab2dc01c8ba6b3bbb329eb59e42c664f6c1df0aaeb1cc97a5",
     "proofs/Studies/AdjustedWarnings.lean": "a0f9f5ac43f71167f8c8ff8704e2271a6203522cd2a08ec088f6b69657e53ff8",
+    "proofs/Studies/Agency.lean": "80cfe934df9548d106d3f84a46cb8fe310d00087f3c66c8b2c31b3896d1de93c",
     "proofs/Studies/Agreement.lean": "42ccbc040a8286a9a72ac4c4a5ce8880073c1109e9777c9acd7233f81570c112",
     "proofs/Studies/AnnualMass.lean": "4b84076d6ee319c7cc19b9baa9ba186f9d989fb6825a16ab1e613b1d231e285b",
     "proofs/Studies/Assembly.lean": "3cbb56a1e257f8906de3ed390721df2ea2fbc8eaa2614980e5fe4c4479a74e5f",
@@ -20569,6 +20909,7 @@
     "proofs/Studies/OrderBook.lean": "a57e0d42b2473fc2b9d8db4c38e00d6ce59114e25b8ffb44efb4710df104dfd4",
     "proofs/Studies/OrderLimits.lean": "34a87d8aeee68eabca57f30808041e7006e6ff435bbd5e205cca2f7ae272b878",
     "proofs/Studies/OrderRules.lean": "26bd713b5332c67054a66997c5081f698a9ac808ade09f06b7894a17cba41130",
+    "proofs/Studies/OutsideOptions.lean": "2df462dcb9f079a319f803c0ed92a09cd5ccc129f9d050478e4b8c056b91e26a",
     "proofs/Studies/Payments.lean": "28d7717f8cd66f2df6ef6bb4dd70e4f853a0c25a8a621c8ff5e426cd44ed597b",
     "proofs/Studies/PermitPilot.lean": "5a0386a908492a386e7c810b3eee83d2c24633786dde49dc56edd9ca35d80d36",
     "proofs/Studies/PolicySignals.lean": "c62c60646e427ad37c44729418e5bea1f956a547e7059fbda03c5204bbda487a",

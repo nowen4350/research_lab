@@ -241,6 +241,8 @@ verify-proofs:
     cd proofs && lake env lean CheckActiveLines.lean
     cd proofs && lake env lean CheckSoftwareInputs.lean
     cd proofs && lake env lean CheckCollective.lean
+    cd proofs && lake env lean CheckOutside.lean
+    cd proofs && lake env lean CheckAgency.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1287,3 +1289,13 @@ verify-delegation:
 
 verify-delegation-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/leverage/delegation.py --root {{quote(root)}}
+
+verify-cached-outside packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.OutsideOptions Studies.Agency && lake env lean CheckOutside.lean && lake env lean CheckAgency.lean
+
+verify-outside:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/outside.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_outside.py

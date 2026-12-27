@@ -1,0 +1,26 @@
+{
+  "terms": {
+    "stake": 100,
+    "harm": 100,
+    "sanction": 20,
+    "fee": 8
+  },
+  "states": [
+    {
+      "signal": "before the decision",
+      "weight": 1,
+      "shift": {
+        "free_code": true,
+        "reviewers": 16,
+        "kits": 16,
+        "prior": 12,
+        "eligible": 4
+      },
+      "margin": 4,
+      "activation": 3,
+      "approve": "1/2",
+      "execute_if_approved": "1/2",
+      "retry": "4/39"
+    }
+  ]
+}

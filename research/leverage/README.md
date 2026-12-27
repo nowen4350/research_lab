@@ -12,6 +12,8 @@
 
 [Start with the strike records and a game of resistance](collective.md). The death count falls even as stoppages become more frequent. Compare [private guards and public troops in US labor disputes](strikeforce.md), [paid substitutes for medieval service](knighthood.md) and [overseas contractors in Iraq and Mali](delegation.md). Track who pays, who can stop a decision in time and who can undo a penalty afterward. [Replay the four studies](collective.md#replay).
 
+[Put a worker inside the dispute](outside.md). Swap the production model, the worker's ability to wait or the timing of information. The [same solver](dispute.py) distinguishes a deterred demand from a quiet concession and an actual confrontation. [Run a new case](outside.md#replay).
+
 ## If China changes leaders
 
 [Who could succeed Xi Jinping?](succession.md) A presidential vacancy has a named successor. Leadership of the Party and the military requires further decisions. A contested transition could prolong coercion even if rivals block costlier action. Run `just verify-succession` for the historical comparisons and `just verify-succession-data .local` for the saved evidence.

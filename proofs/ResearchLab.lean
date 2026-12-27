@@ -121,3 +121,5 @@ import ResearchLab.Economics.FreeEntry
 import ResearchLab.Economics.SpatialCost
 import ResearchLab.Economics.InputShift
 import ResearchLab.Economics.Authority
+import ResearchLab.Economics.Outside
+import ResearchLab.Economics.Agency

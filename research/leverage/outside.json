@@ -1,0 +1,1978 @@
+{
+  "baseline": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 32
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": false,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 0,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "decline"
+      }
+    },
+    "paths": {
+      "settlement": 1,
+      "replace": 0,
+      "concede": 0,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 0,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "coding_only": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 32
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 4,
+            "value": 13
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 4
+        }
+      }
+    ],
+    "demands": 0,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 13,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "decline"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 1,
+      "concede": 0,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 4,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "pressure_only": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": false,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "both": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 4,
+            "value": 13
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 4
+        }
+      }
+    ],
+    "demands": 0,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 13,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "decline"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 1,
+      "concede": 0,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 4,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "review_limit": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "kit_limit": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 12,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 4,
+          "unused_kits": 0,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "eligibility_limit": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 3
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 3,
+            "value": 9
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 3
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 9,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "retry": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 4,
+            "value": 13
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 1
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 4
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 13,
+        "recovery": "39/4",
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": "3/4",
+      "hold": 0
+    },
+    "replacement_units": 3,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "hidden": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": "1/2",
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      },
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": "1/2",
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "3/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/2",
+        "outside": 0,
+        "recovery": 0,
+        "willing": false,
+        "funded": true,
+        "action": "yield"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 1,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 0,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "revealed": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "1/4",
+          "weight": "1/2",
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      },
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "3/4",
+          "weight": "1/2",
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "3/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "1/4": {
+        "mass": "1/2",
+        "response": "1/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      },
+      "3/4": {
+        "mass": "1/2",
+        "response": "3/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": false,
+        "funded": true,
+        "action": "yield"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": "1/2",
+      "force": "1/8",
+      "retry": 0,
+      "hold": "3/8"
+    },
+    "replacement_units": 0,
+    "refusals": "3/8",
+    "unexecuted": 0
+  },
+  "opposed": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 16,
+        "activation": 0,
+        "case": {
+          "signal": "common",
+          "weight": "1/2",
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 4,
+            "value": 64
+          },
+          "authority": {
+            "approve": "1/10",
+            "execute_if_approved": 1
+          },
+          "retry": 1
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 4
+        }
+      },
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 16,
+        "activation": 0,
+        "case": {
+          "signal": "common",
+          "weight": "1/2",
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "2/5",
+            "execute_if_approved": 1
+          },
+          "retry": 1
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 32,
+        "recovery": "144/5",
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": "9/20",
+      "hold": "3/10"
+    },
+    "replacement_units": "9/5",
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "aligned": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 16,
+        "activation": 0,
+        "case": {
+          "signal": "common",
+          "weight": "1/2",
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 4,
+            "value": 64
+          },
+          "authority": {
+            "approve": "2/5",
+            "execute_if_approved": 1
+          },
+          "retry": 1
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 4
+        }
+      },
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 16,
+        "activation": 0,
+        "case": {
+          "signal": "common",
+          "weight": "1/2",
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/10",
+            "execute_if_approved": 1
+          },
+          "retry": 1
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 0,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 32,
+        "recovery": "96/5",
+        "willing": true,
+        "funded": true,
+        "action": "decline"
+      }
+    },
+    "paths": {
+      "settlement": "1/2",
+      "replace": "1/2",
+      "concede": 0,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 2,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "refit": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "factory": {
+          "plan": "refit",
+          "days": 90,
+          "post_days_per_lot": 2000,
+          "prior": 0,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "lot of 2000 accepted post-days",
+              "days": 90
+            },
+            "units": 2,
+            "value": 5
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "accepted_post_days": "28056/5",
+          "incomplete_post_days": "8056/5",
+          "whole_lots": 2,
+          "prior_served": 0,
+          "available": 2
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "lot of 2000 accepted post-days",
+      "days": 90
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 5,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "twice_volunteers": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "factory": {
+          "plan": "twice_volunteers",
+          "days": 90,
+          "post_days_per_lot": 2000,
+          "prior": 0,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "lot of 2000 accepted post-days",
+              "days": 90
+            },
+            "units": 2,
+            "value": 5
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "accepted_post_days": "28056/5",
+          "incomplete_post_days": "8056/5",
+          "whole_lots": 2,
+          "prior_served": 0,
+          "available": 2
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "lot of 2000 accepted post-days",
+      "days": 90
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 5,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "twice_trainers": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "factory": {
+          "plan": "twice_trainers",
+          "days": 90,
+          "post_days_per_lot": 2000,
+          "prior": 0,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "lot of 2000 accepted post-days",
+              "days": 90
+            },
+            "units": 4,
+            "value": 13
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "accepted_post_days": "55032/5",
+          "incomplete_post_days": "5032/5",
+          "whole_lots": 5,
+          "prior_served": 0,
+          "available": 4
+        }
+      }
+    ],
+    "demands": 0,
+    "basis": {
+      "unit": "lot of 2000 accepted post-days",
+      "days": 90
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 13,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "decline"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 1,
+      "concede": 0,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 4,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "limited_input": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "factory": {
+          "plan": "limited_input",
+          "days": 90,
+          "post_days_per_lot": 2000,
+          "prior": 0,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "lot of 2000 accepted post-days",
+              "days": 90
+            },
+            "units": 2,
+            "value": 5
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "accepted_post_days": "20192/5",
+          "incomplete_post_days": "192/5",
+          "whole_lots": 2,
+          "prior_served": 0,
+          "available": 2
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "lot of 2000 accepted post-days",
+      "days": 90
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 5,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "limited_input_more_trainers": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": null,
+    "states": [
+      {
+        "factory": {
+          "plan": "limited_input_more_trainers",
+          "days": 90,
+          "post_days_per_lot": 2000,
+          "prior": 0,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "lot of 2000 accepted post-days",
+              "days": 90
+            },
+            "units": 2,
+            "value": 5
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "accepted_post_days": "23232/5",
+          "incomplete_post_days": "3232/5",
+          "whole_lots": 2,
+          "prior_served": 0,
+          "available": 2
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "lot of 2000 accepted post-days",
+      "days": 90
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 5,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "good_exit": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": {
+      "success": 100,
+      "harm": 100,
+      "safe": 60,
+      "funds": 10,
+      "need": 10
+    },
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": false,
+        "funded": true,
+        "action": "yield"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 1,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 0,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "good_exit_with_option": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": {
+      "success": 100,
+      "harm": 100,
+      "safe": 60,
+      "funds": 10,
+      "need": 10
+    },
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 4,
+            "value": 13
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 4
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 13,
+        "recovery": 0,
+        "willing": false,
+        "funded": true,
+        "action": "yield"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 1,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 0,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "poor_exit": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": {
+      "success": 100,
+      "harm": 100,
+      "safe": 20,
+      "funds": 10,
+      "need": 10
+    },
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "resist"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 0,
+      "force": "1/4",
+      "retry": 0,
+      "hold": "3/4"
+    },
+    "replacement_units": 0,
+    "refusals": "3/4",
+    "unexecuted": 0
+  },
+  "poor_exit_with_option": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": {
+      "success": 100,
+      "harm": 100,
+      "safe": 20,
+      "funds": 10,
+      "need": 10
+    },
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 4,
+            "value": 13
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 4
+        }
+      }
+    ],
+    "demands": 0,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 13,
+        "recovery": 0,
+        "willing": true,
+        "funded": true,
+        "action": "decline"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 1,
+      "concede": 0,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 4,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "cannot_wait": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": {
+      "success": 100,
+      "harm": 100,
+      "safe": 20,
+      "funds": 0,
+      "need": 10
+    },
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 12,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 0,
+            "value": 0
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 12,
+          "upstream_backlog": 12,
+          "awaiting_kits": 0,
+          "unused_kits": 4,
+          "installed": 12,
+          "prior_served": 12,
+          "available": 0
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 0,
+        "recovery": 0,
+        "willing": true,
+        "funded": false,
+        "action": "yield"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 1,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 0,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "cannot_wait_with_option": {
+    "terms": {
+      "stake": 100,
+      "harm": 100,
+      "sanction": 20,
+      "fee": 8
+    },
+    "worker": {
+      "success": 100,
+      "harm": 100,
+      "safe": 20,
+      "funds": 0,
+      "need": 10
+    },
+    "states": [
+      {
+        "shift": {
+          "free_code": true,
+          "reviewers": 16,
+          "kits": 16,
+          "prior": 12,
+          "eligible": 4
+        },
+        "margin": 4,
+        "activation": 3,
+        "case": {
+          "signal": "common",
+          "weight": 1,
+          "option": {
+            "basis": {
+              "unit": "working installation",
+              "days": 1
+            },
+            "units": 4,
+            "value": 13
+          },
+          "authority": {
+            "approve": "1/4",
+            "execute_if_approved": 1
+          },
+          "retry": 0
+        },
+        "flow": {
+          "released": 16,
+          "upstream_backlog": 8,
+          "awaiting_kits": 0,
+          "unused_kits": 0,
+          "installed": 16,
+          "prior_served": 12,
+          "available": 4
+        }
+      }
+    ],
+    "demands": 1,
+    "basis": {
+      "unit": "working installation",
+      "days": 1
+    },
+    "choices": {
+      "common": {
+        "mass": 1,
+        "response": "1/4",
+        "outside": 13,
+        "recovery": 0,
+        "willing": true,
+        "funded": false,
+        "action": "yield"
+      }
+    },
+    "paths": {
+      "settlement": 0,
+      "replace": 0,
+      "concede": 1,
+      "force": 0,
+      "retry": 0,
+      "hold": 0
+    },
+    "replacement_units": 0,
+    "refusals": 0,
+    "unexecuted": 0
+  },
+  "population": {
+    "reference": {
+      "counts": {
+        "good_exit": 40,
+        "poor_exit": 40,
+        "cannot_wait": 20
+      },
+      "disputes": 100,
+      "expected_demands": 100,
+      "expected_paths": {
+        "settlement": 0,
+        "replace": 0,
+        "concede": 60,
+        "force": 10,
+        "retry": 0,
+        "hold": 30
+      }
+    },
+    "less_exit": {
+      "counts": {
+        "poor_exit": 80,
+        "cannot_wait": 20
+      },
+      "disputes": 100,
+      "expected_demands": 100,
+      "expected_paths": {
+        "settlement": 0,
+        "replace": 0,
+        "concede": 20,
+        "force": 20,
+        "retry": 0,
+        "hold": 60
+      }
+    },
+    "less_exit_and_funds": {
+      "counts": {
+        "poor_exit": 20,
+        "cannot_wait": 80
+      },
+      "disputes": 100,
+      "expected_demands": 100,
+      "expected_paths": {
+        "settlement": 0,
+        "replace": 0,
+        "concede": 80,
+        "force": 5,
+        "retry": 0,
+        "hold": 15
+      }
+    },
+    "replacement": {
+      "counts": {
+        "good_exit_with_option": 40,
+        "poor_exit_with_option": 40,
+        "cannot_wait_with_option": 20
+      },
+      "disputes": 100,
+      "expected_demands": 60,
+      "expected_paths": {
+        "settlement": 0,
+        "replace": 40,
+        "concede": 60,
+        "force": 0,
+        "retry": 0,
+        "hold": 0
+      }
+    }
+  }
+}
