@@ -1,0 +1,214 @@
+{
+  "nodes": [
+    {
+      "id": "claim:robotics-fleet",
+      "title": "Two centered picking arms in the Robin fleet differ by 1.44 percentage points in failures",
+      "status": "observed",
+      "test": "Recompute failures per attempt from Table III. Check assignment, parcel mix, hardware and common operating dates before attributing a change in site throughput."
+    },
+    {
+      "id": "evidence:robotics-cells",
+      "title": "Two million physical attempts in test cells with a learned ranker in the control",
+      "status": "observed",
+      "test": "Match the group labels and denominator in Tables 2 and 3. Request exact multi-pick counts, overlap, repeat attempts and time lost per event."
+    },
+    {
+      "id": "claim:robotics-errors",
+      "title": "The test cells recorded 4,295 fewer misses per million and a rise from 0.84% to 0.89% in multiple picks",
+      "status": "observed",
+      "test": "Check the absolute count change against the reported relative decline. Recompute uncertainty using workcell and shift identifiers."
+    },
+    {
+      "id": "assumption:robotics-transfer",
+      "title": "The test-cell rates describe first attempts for a fixed lot with equal losses from infeasible picks",
+      "status": "empirical",
+      "test": "Link attempts by parcel and compare first attempts by arm at a new site. Reject transfer if repeat selection, error overlap or differential infeasibility changes the time ranking."
+    },
+    {
+      "id": "assumption:robotics-time",
+      "title": "Both policies are free, each error type has a common mean delay, every parcel finishes once, lost cycles add and buffered dispatch runs concurrently",
+      "status": "scenario",
+      "test": "Time one million matched completions including changeovers. Vary the 1,000 cycle hourly base, recoveries and dispatch rate. Check for queue spillback and count off-line labor and paid execution."
+    },
+    {
+      "id": "model:robotics-line",
+      "title": "Scheduled hours equal the greater of parcel processing time including recovery and buffered dispatch time",
+      "status": "scenario",
+      "test": "Compare exact cycle sums on either side of the tie. Check every integer difference in the rounding interval, a partially binding dispatch limit and immediate recovery."
+    },
+    {
+      "id": "claim:robotics-reversal",
+      "title": "Faster separation favors the new policy, then faster retries improve both policies and restore the control's lead",
+      "status": "conditional",
+      "test": "Randomize policy and recovery across matched shifts. Measure accepted departures per scheduled hour and cost at the same quality and volume. Repeat on a second line and check the zero-delay tie."
+    },
+    {
+      "id": "claim:robotics-simulation",
+      "title": "RoboGen generated scenes and rewards and reported 77.4% mean skill learning success across 69 selected tasks in simulation",
+      "status": "observed",
+      "test": "Check selection and the human video criterion in Appendix B.2. Score all proposals including invalid instructions before estimating end-to-end success."
+    },
+    {
+      "id": "claim:robotics-touch",
+      "title": "The tactile pretraining comparison reports 2 and 11 successful physical lifts per 50 attempts on held-out objects",
+      "status": "observed",
+      "test": "Reconcile the calibration settings in Table 1 and Appendix C.1. Repeat with a common lift height and vary only calibration, clustering outcomes by object."
+    },
+    {
+      "id": "claim:robotics-evaluation",
+      "title": "Physical Intelligence reported 9.9 and 30.6 successes per evaluation hour for two model generations",
+      "status": "observed",
+      "test": "Verify the short extract against Figure 7 and pp. 8–10. Request episode times by model, prompt mix and inclusion of resets before transferring the rates."
+    },
+    {
+      "id": "claim:robotics-body-shop",
+      "title": "BMW reports more than 90,000 components moved and Figure describes intervention and placement targets for the same pilot",
+      "status": "observed",
+      "test": "Reconcile deployment dates with scheduled and operating hours. Collect shift-level interventions, quality escapes, time to repair and corresponding accepted line output."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/robotics.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robotics-fleet",
+        "claim:robotics-errors",
+        "claim:robotics-reversal",
+        "claim:robotics-simulation",
+        "claim:robotics-touch",
+        "claim:robotics-evaluation",
+        "claim:robotics-body-shop"
+      ],
+      "locator": "research/productive-capacity/robotics.md",
+      "reason": "Separate measured progress at each level from the hypothetical line comparison."
+    },
+    {
+      "source": "claim:robotics-fleet",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/robotics-files.json#/documents/robin.pdf",
+        "research/productive-capacity/robotics.py",
+        "field:research/productive-capacity/robotics.json#/fleet_failure_drop_pp"
+      ],
+      "locator": "research/productive-capacity/robotics.md#two-experiments-on-parcels",
+      "reason": "Compare TopoZ-Center and LPR-Center in Table III on p. 9. Exclude the broader deployment total and the separate validation sample."
+    },
+    {
+      "source": "evidence:robotics-cells",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/robotics-files.json#/documents/picks.pdf"],
+      "locator": "research/productive-capacity/robotics.md#two-experiments-on-parcels",
+      "reason": "Table 2 on p. 6 gives exact miss counts. Table 3 on p. 7 gives rounded multiple-pick rates. Pages 7 and 8 describe different recovery paths."
+    },
+    {
+      "source": "claim:robotics-errors",
+      "relation": "uses",
+      "targets": [
+        "evidence:robotics-cells",
+        "research/productive-capacity/robotics.py",
+        "field:research/productive-capacity/robotics.json#/workcell/misses_avoided",
+        "field:research/productive-capacity/robotics.json#/workcell/relative_miss_drop_pct"
+      ],
+      "locator": "research/productive-capacity/robotics.md#two-experiments-on-parcels",
+      "reason": "Use equal attempt counts to compare misses and report the other error separately."
+    },
+    {
+      "source": "assumption:robotics-transfer",
+      "relation": "calibrated_by",
+      "targets": ["evidence:robotics-cells"],
+      "locator": "research/productive-capacity/robotics.md#the-time-a-buyer-can-afford",
+      "reason": "Only the two test-cell arms supply the event rates. Transport to first attempts and the treatment of other losses remain untested."
+    },
+    {
+      "source": "model:robotics-line",
+      "relation": "assumes",
+      "targets": ["assumption:robotics-time"],
+      "locator": "research/productive-capacity/robotics.md#the-time-a-buyer-can-afford",
+      "reason": "Count only extra time blocking completion. Concurrent dispatch limits the attainable rate."
+    },
+    {
+      "source": "model:robotics-line",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/robotics.py",
+        "research/productive-capacity/test_robotics.py"
+      ],
+      "locator": "research/productive-capacity/robotics.md#replay",
+      "reason": "Recompute scheduled hours from event counts and test recovery, rounding and dispatch limits."
+    },
+    {
+      "source": "claim:robotics-reversal",
+      "relation": "assumes",
+      "targets": ["assumption:robotics-transfer"],
+      "locator": "research/productive-capacity/robotics.md#the-time-a-buyer-can-afford",
+      "reason": "Hold order quality and volume fixed while applying the test rates to a hypothetical lot."
+    },
+    {
+      "source": "claim:robotics-reversal",
+      "relation": "uses",
+      "targets": [
+        "model:robotics-line",
+        "claim:robotics-errors",
+        "research/productive-capacity/robotics.json",
+        "field:research/productive-capacity/robotics.json#/scenario/tie_delay_ratio",
+        "field:research/productive-capacity/robotics.json#/scenario/recovery_cycles/slow_separation/hours_saved",
+        "field:research/productive-capacity/robotics.json#/scenario/recovery_cycles/fast_separation/hours_saved",
+        "field:research/productive-capacity/robotics.json#/scenario/recovery_cycles/fast_separation_and_retry/hours_saved",
+        "field:research/productive-capacity/robotics.json#/scenario/six_with_dispatch_900/hours_saved",
+        "field:research/productive-capacity/robotics.json#/scenario/instant_recovery/hours_saved"
+      ],
+      "locator": "research/productive-capacity/robotics.md#the-time-a-buyer-can-afford",
+      "reason": "Check the sign at six and twelve cycles, halve recovery time for a miss, vary rounded rates and reproduce both ties."
+    },
+    {
+      "source": "claim:robotics-simulation",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/robotics-files.json#/documents/robogen.pdf"],
+      "locator": "research/productive-capacity/robotics.md#what-robots-have-learned",
+      "reason": "Pages 4–5, 9 and 19 establish the generator, simulation benchmark and condition on correct supervision."
+    },
+    {
+      "source": "claim:robotics-touch",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/robotics-files.json#/documents/blind.pdf"],
+      "locator": "research/productive-capacity/robotics.md#what-robots-have-learned",
+      "reason": "Read the physical comparison in Table 5 with the holdout, timing, scoring, calibration and training definitions on pp. 6, 8, 15–17 and 19."
+    },
+    {
+      "source": "claim:robotics-evaluation",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/robotics-files.json#/documents/pi1.txt"],
+      "locator": "research/productive-capacity/robotics.md#what-robots-have-learned",
+      "reason": "Anchor model rates and combined exposure to an extract of pp. 8–10. Recheck the source PDF for full benchmark design."
+    },
+    {
+      "source": "claim:robotics-body-shop",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/robotics-files.json#/documents/bmw.pdf",
+        "research/productive-capacity/robotics-files.json#/documents/figure.html"
+      ],
+      "locator": "research/productive-capacity/robotics.md#who-fixed-the-robot",
+      "reason": "BMW pp. 4–5 give operating hours and site selection. Figure's deployment and reliability sections define targets and describe redesign."
+    },
+    {
+      "source": "research/productive-capacity/robotics.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/robotics-files.json",
+        "research/productive-capacity/bottleneck_data.py",
+        "data/evidence.py"
+      ],
+      "locator": "research/productive-capacity/robotics.md#replay",
+      "reason": "The search record gives snapshot coverage. The verifier checks sizes, digests and selected passages offline."
+    },
+    {
+      "source": "q:capacity.factory",
+      "relation": "context",
+      "targets": ["claim:robotics-reversal", "claim:robotics-body-shop"],
+      "locator": "research/productive-capacity/robotics.md#a-discriminating-test",
+      "reason": "The experiment specifies which recovery times, labor and accepted volumes would discriminate. Replicated costs remain open."
+    }
+  ]
+}
