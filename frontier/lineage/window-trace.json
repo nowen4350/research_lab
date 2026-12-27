@@ -1,0 +1,407 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:window-us",
+      "title": "Census general and consumption quantities for the small line, with all five general totals.",
+      "status": "observed",
+      "test": "Rebuild 22 releases from detail and compare country names, quantities and commodity totals."
+    },
+    {
+      "id": "evidence:window-un",
+      "title": "Twenty monthly UN tariff pages including the three months with split requests.",
+      "status": "observed",
+      "test": "Check for capped pages, wrong units and changes by month."
+    },
+    {
+      "id": "evidence:window-bills",
+      "title": "The exact Hisense model appears in eight historical Rayong bills and Customs ruling N322266.",
+      "status": "observed",
+      "test": "Recheck mixed bills, capacity and purchase orders without allocating shipment weights."
+    },
+    {
+      "id": "evidence:window-address",
+      "title": "The Thai Midea entity lists an 18/16 address in Chonburi.",
+      "status": "observed",
+      "test": "Check the LEI, address prefix, standards letter and plant location."
+    },
+    {
+      "id": "evidence:window-parts",
+      "title": "China reports compressor exports to Thailand and Indonesia across multiple end uses.",
+      "status": "observed",
+      "test": "Recheck the item column separately from export value and confirm the end user before allocating."
+    },
+    {
+      "id": "claim:window-volume",
+      "title": "Small US imports fell by 806122 against 2025 but rose by 33330 against 2024 through October.",
+      "status": "conditional",
+      "test": "Repeat at the same months with consumption entries and a separate tariff series."
+    },
+    {
+      "id": "claim:window-lead",
+      "title": "An item code links the 2025 and 2026 Frigidaire descriptions to Midea Thailand as a provisional lead.",
+      "status": "conditional",
+      "test": "Obtain the original entries and model revision. A shared address alone does not identify a factory."
+    },
+    {
+      "id": "claim:window-origin",
+      "title": "The submitted Thai-origin Hisense process includes Chinese components. Current indirect exposure remains unidentified.",
+      "status": "conditional",
+      "test": "Obtain dated bills of materials, compressor markings and supplier qualification logs for current lots."
+    },
+    {
+      "id": "assumption:window-pace",
+      "title": "Compare outside-mainland arrivals with their 2025 pace at each month end, with free carry within one code.",
+      "status": "scenario",
+      "test": "Replace the benchmark with actual orders, inventory, locations and delivery windows."
+    },
+    {
+      "id": "assumption:window-loss",
+      "title": "Exactly 262377 Thai and Indonesian machines are unavailable. Suppliers can change which orders arrive.",
+      "status": "scenario",
+      "test": "Check allocations and committed stock. Six percent was selected after looking at the data."
+    },
+    {
+      "id": "model:window-lots",
+      "title": "Bound opening units across every timing of the same loss using cumulative eligible units and surplus.",
+      "status": "scenario",
+      "test": "Enumerate small schedules and check each endpoint and the proportional schedule."
+    },
+    {
+      "id": "claim:window-stock",
+      "title": "At 6 percent loss, latest, proportional and earliest schedules require 0, 14158 or 207893 opening units.",
+      "status": "conditional",
+      "test": "Rebuild the ten Census deadlines and vary the loss timing, the benchmark and carry rights."
+    },
+    {
+      "id": "claim:window-march",
+      "title": "March has the least proportional headroom in four series.",
+      "status": "conditional",
+      "test": "Recompute each integer threshold and compare all ten months. Do not pool different vintages."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:window-us",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/window_trace.py",
+        "research/decision-cases/air_imports.py",
+        "research/decision-cases/window-inputs.json#/documents/ushts84.pdf",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2501.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2502.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2503.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2504.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2505.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2506.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2507.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2508.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2509.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2510.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2601.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2602.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2603.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2604.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2605.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2606.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2607.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2608.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2609.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2610.ZIP"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-moved",
+      "reason": "Read all 2025 and 2026 periods and the ten-digit band before aggregating."
+    },
+    {
+      "source": "evidence:window-un",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/window_trace.py",
+        "research/decision-cases/window-inputs.json#/documents/stat-202501.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202502.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202503.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202504.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202505.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202506.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202507.json",
+        "research/decision-cases/window-inputs.json#/documents/part-202508-3040.json",
+        "research/decision-cases/window-inputs.json#/documents/part-202509-3040.json",
+        "research/decision-cases/window-inputs.json#/documents/part-202510-3040.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202601.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202602.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202603.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202604.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202605.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202606.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202607.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202608.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202609.json",
+        "research/decision-cases/window-inputs.json#/documents/stat-202610.json"
+      ],
+      "locator": "research/decision-cases/suppliers.md#does-the-choice-of-series-matter",
+      "reason": "Retain independent month sums and repeated partner rows where applicable."
+    },
+    {
+      "source": "claim:window-volume",
+      "relation": "uses",
+      "targets": [
+        "evidence:window-us",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2407.ZIP",
+        "research/decision-cases/window-inputs.json#/documents/IMDB2410.ZIP",
+        "field:research/decision-cases/window-results.json#/observed/census/2410/ytd/total",
+        "field:research/decision-cases/window-results.json#/observed/census/2510/ytd/total",
+        "field:research/decision-cases/window-results.json#/observed/census/2610/ytd/total"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-moved",
+      "reason": "Repeat the comparison with the earlier base year and report the five-line contrast."
+    },
+    {
+      "source": "evidence:window-bills",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/window_trace.py",
+        "research/decision-cases/window-inputs.json#/documents/snc-bill.html",
+        "research/decision-cases/window-inputs.json#/documents/N322266.html",
+        "research/decision-cases/window-inputs.json#/documents/nist.html",
+        "research/decision-cases/window-inputs.json#/documents/his-8.pdf",
+        "research/decision-cases/window-inputs.json#/documents/his-10.pdf",
+        "research/decision-cases/window-inputs.json#/documents/his-12.pdf",
+        "research/decision-cases/window-inputs.json#/documents/his-14.pdf",
+        "research/decision-cases/window-inputs.json#/documents/his-18.pdf",
+        "research/decision-cases/window-inputs.json#/documents/his-18d.pdf",
+        "research/decision-cases/window-inputs.json#/documents/his-24.pdf",
+        "research/decision-cases/window-inputs.json#/documents/his-24d.pdf",
+        "field:research/decision-cases/window-results.json#/observed/historical_match/exact_bills"
+      ],
+      "locator": "research/decision-cases/suppliers.md#an-exact-historical-match",
+      "reason": "Require the exact product token and a separate size screen for other models."
+    },
+    {
+      "source": "evidence:window-address",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/window-inputs.json#/documents/gleif.json",
+        "research/decision-cases/window-inputs.json#/documents/thai-tisi.pdf",
+        "research/decision-cases/window-inputs.json#/documents/thai-plant.html"
+      ],
+      "locator": "research/decision-cases/suppliers.md#the-current-lead",
+      "reason": "Triangulate a legal name, partial address and factory area without assigning shipments."
+    },
+    {
+      "source": "claim:window-lead",
+      "relation": "uses",
+      "targets": [
+        "evidence:window-address",
+        "research/decision-cases/window-inputs.json#/documents/frig-manual.pdf",
+        "https://www.zauba.com/5-10-exports-from-lazaro-cardenas-thailand-l0cnwsauvrhd",
+        "https://www.zauba.com/5-10-exports-from-thailand-under-hs-code-841510-j5b234af7qzg",
+        "research/decision-cases/window-leads.json"
+      ],
+      "locator": "research/decision-cases/suppliers.md#the-current-lead",
+      "reason": "The cross-year item match rests on two unarchived descriptions. The sheet confirms model capacity."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "context",
+      "targets": [
+        "research/decision-cases/window-inputs.json#/documents/jaya-audit.html",
+        "research/decision-cases/window-inputs.json#/documents/import-midea.html",
+        "research/decision-cases/window-inputs.json#/documents/import-jaya2.html",
+        "research/decision-cases/window-inputs.json#/documents/midea-plan.html",
+        "research/decision-cases/window-inputs.json#/documents/guarantees.pdf"
+      ],
+      "locator": "research/decision-cases/suppliers.md#the-current-lead",
+      "reason": "Site, parent and destination checks also return out-of-scope goods."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "context",
+      "targets": [
+        "research/decision-cases/window-inputs.json#/documents/tris.html",
+        "research/decision-cases/window-inputs.json#/documents/snc-ship.html",
+        "https://www.partswarehouse.com/Hisense-350-SQ-FT-WINDOW-AIR-CONDITIONER-AW0822CW1W-s/870860.htm",
+        "https://investor.sncformer.com/misc/one-report/snc-one-report-2025-en.pdf",
+        "https://www.volza.com/p/window-ac/buyers-directory/sourcing-from-thailand/"
+      ],
+      "locator": "research/decision-cases/suppliers.md#an-exact-historical-match",
+      "reason": "Neither historical client concentration nor replacement parts or port names identify the current bill of materials."
+    },
+    {
+      "source": "evidence:window-parts",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/window_trace.py",
+        "research/decision-cases/window-inputs.json#/documents/wits-THA-2024-from.html",
+        "research/decision-cases/window-inputs.json#/documents/wits-THA-2025-from.html"
+      ],
+      "locator": "research/decision-cases/suppliers.md#the-upstream-limit",
+      "reason": "Compare China-reported compressor item counts across markets."
+    },
+    {
+      "source": "claim:window-origin",
+      "relation": "uses",
+      "targets": [
+        "evidence:window-bills",
+        "evidence:window-parts"
+      ],
+      "locator": "research/decision-cases/suppliers.md#the-upstream-limit",
+      "reason": "The older example reaches a process but broad compressor counts leave allocations open."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/factories.md"
+      ],
+      "locator": "research/decision-cases/suppliers.md#the-upstream-limit",
+      "reason": "Check the direction of Thai factory production against US arrivals."
+    },
+    {
+      "source": "model:window-lots",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/window_trace.py",
+        "proofs/CheckWindowLoss.lean",
+        "lean:Studies.WindowLoss.months",
+        "lean:Studies.WindowLoss.lost",
+        "lean:Studies.WindowLoss.levels",
+        "lean:ResearchLab.LostLots.early",
+        "lean:ResearchLab.LostLots.late",
+        "lean:ResearchLab.LostLots.stock",
+        "lean:ResearchLab.LostLots.feasible"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-timing-costs",
+      "reason": "Use a count of failed eligible receipts at every deadline and check the three allocations."
+    },
+    {
+      "source": "model:window-lots",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.WindowLoss.alternatives",
+        "lean:Studies.WindowLoss.protect",
+        "lean:ResearchLab.LostLots.ends",
+        "lean:ResearchLab.LostLots.bounds",
+        "lean:ResearchLab.LostLots.bracket",
+        "lean:ResearchLab.LostLots.guarantee",
+        "lean:ResearchLab.Replacement.all_prefixes"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-timing-costs",
+      "reason": "Use the inventory criterion and prove attainable worst and best schedules."
+    },
+    {
+      "source": "claim:window-stock",
+      "relation": "assumes",
+      "targets": [
+        "assumption:window-pace",
+        "assumption:window-loss"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-timing-costs",
+      "reason": "Both the comparison and the chosen volume of losses are hypothetical."
+    },
+    {
+      "source": "claim:window-stock",
+      "relation": "uses",
+      "targets": [
+        "model:window-lots",
+        "evidence:window-us",
+        "field:research/decision-cases/window-results.json#/deadlines/ytd/stock_at_6_percent/0",
+        "field:research/decision-cases/window-results.json#/deadlines/ytd/stock_at_6_percent/1",
+        "field:research/decision-cases/window-results.json#/deadlines/ytd/stock_at_6_percent/2"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-timing-costs",
+      "reason": "Only the Census counts and the schedule model determine this guarantee."
+    },
+    {
+      "source": "claim:window-march",
+      "relation": "uses",
+      "targets": [
+        "evidence:window-us",
+        "evidence:window-un",
+        "research/decision-cases/window_trace.py",
+        "field:research/decision-cases/window-results.json#/deadlines/ytd/first_binding_month",
+        "field:research/decision-cases/window-results.json#/deadlines/month/first_binding_month",
+        "field:research/decision-cases/window-results.json#/deadlines/consumption/first_binding_month",
+        "field:research/decision-cases/window-results.json#/deadlines/monthly_un/first_binding_month"
+      ],
+      "locator": "research/decision-cases/suppliers.md#does-the-choice-of-series-matter",
+      "reason": "Compare proportional thresholds under four reporting choices."
+    },
+    {
+      "source": "claim:window-march",
+      "relation": "assumes",
+      "targets": [
+        "assumption:window-pace"
+      ],
+      "locator": "research/decision-cases/suppliers.md#does-the-choice-of-series-matter",
+      "reason": "Compare the same 2025 benchmark each month."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:window-volume"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-moved",
+      "reason": "Keep this finding tied to its own evidence and failure test."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:window-lead"
+      ],
+      "locator": "research/decision-cases/suppliers.md#the-current-lead",
+      "reason": "Keep this finding tied to its own evidence and failure test."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:window-origin"
+      ],
+      "locator": "research/decision-cases/suppliers.md#the-upstream-limit",
+      "reason": "Keep this finding tied to its own evidence and failure test."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:window-stock"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-timing-costs",
+      "reason": "Keep this finding tied to its own evidence and failure test."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:window-march"
+      ],
+      "locator": "research/decision-cases/suppliers.md#does-the-choice-of-series-matter",
+      "reason": "Keep this finding tied to its own evidence and failure test."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.graph",
+        "q:capacity.cooling",
+        "claim:cases-sizes",
+        "research/trade-stop/tariff.py"
+      ],
+      "locator": "research/decision-cases/suppliers.md#what-moved",
+      "reason": "Extend the earlier cooling and origin studies without changing the original score."
+    },
+    {
+      "source": "research/decision-cases/suppliers.md",
+      "relation": "uses",
+      "targets": [
+        "research/decision-cases/window-inputs.json",
+        "research/decision-cases/window-leads.json",
+        "research/decision-cases/window-results.json",
+        "research/decision-cases/test_window_trace.py"
+      ],
+      "locator": "research/decision-cases/suppliers.md#checks",
+      "reason": "The archived evidence, manual leads, computed scenarios and tests have separate checks."
+    }
+  ]
+}

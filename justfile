@@ -234,6 +234,7 @@ verify-proofs:
     cd proofs && lake env lean CheckFirmEvidence.lean
     cd proofs && lake env lean CheckUpgrade.lean
     cd proofs && lake env lean CheckWindowUnits.lean
+    cd proofs && lake env lean CheckWindowLoss.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1023,3 +1024,17 @@ verify-cached-decision-cases packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.WindowUnits && lake env lean CheckWindowUnits.lean
+
+# Historical product evidence, origin totals and stock under unknown loss timing.
+verify-window-trace:
+    PYTHONPATH=. uv run --locked --offline python research/decision-cases/window_trace.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/decision-cases/test_window_trace.py
+
+verify-window-trace-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/decision-cases/window_trace.py --root {{quote(root)}}/window-trace/v1
+
+verify-cached-window-trace packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.WindowLoss && lake env lean CheckWindowLoss.lean

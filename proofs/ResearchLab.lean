@@ -114,3 +114,4 @@ import ResearchLab.Economics.NationalSupply
 import ResearchLab.Economics.DividedSupply
 import ResearchLab.Economics.PanelEvidence
 import ResearchLab.Economics.FirstMove
+import ResearchLab.Economics.LostLots

@@ -4,11 +4,13 @@
 
 The most useful finding came from a failure. **All three screens missed all three large declines among five types of air conditioners.** Looking inside that market changes what a buyer should investigate.
 
-[Cooling](#which-air-conditioners-would-fit) · [Import desk](#who-gets-a-supplier-review) · [Texas](#when-should-a-data-center-pause) · [Future test](#what-will-fail-in-2027) · [Checks](#checks)
+[Supplier trace](suppliers.md) · [Cooling](#which-air-conditioners-would-fit) · [Import desk](#who-gets-a-supplier-review) · [Texas](#when-should-a-data-center-pause) · [Future test](#what-will-fail-in-2027) · [Checks](#checks)
 
 We committed the [plan](plan.md) in [3b9a9ad](https://github.com/nowen4350/research_lab/commit/3b9a9adf5884ec0ffe600077a49ae8ea93133099) and [decision digests](lock.json) in [33274bb](https://github.com/nowen4350/research_lab/commit/33274bb29d8454766f2d63383a2090d775abd2c5) before retrieving the July 2026 Census tape and scored ERCOT workbooks. Both tests are retrospective. The lab had already studied [hourly demand](../capital-worlds/power.md), [earlier import declines](../reallocation/) and [air conditioners through October 2026](../trade-stop/cooling.md). In particular, the five July 2026 AC quantities already appear in [earlier monthly series](../../proofs/Studies/ThaiClock.lean). The AC investigation below is exploratory. Removing those five lines leaves both primary budgets and every hit count unchanged. We compare explicit rules. Neither a manager's actual selections nor realized savings were observed.
 
 ## Which air conditioners would fit?
+
+[Through October](suppliers.md), small imports fell 806,122 against 2025 yet stood 33,330 above 2024. The supplier study follows a Frigidaire item to Midea Thailand and a historical Hisense model to a customs ruling. [Studies.WindowLoss.protect](../../proofs/Studies/WindowLoss.lean) proves that 207,893 opening units cover every timing of a hypothetical loss of 262,377 units when maintaining the prior pace outside mainland China. This assumes ten monthly deadlines and free carry. [Check the evidence, arithmetic and Lean inputs](suppliers.md#checks).
 
 A US distributor wants to repeat last year's deliveries. The July inbound report looks alarming. The year-to-date report looks reassuring. Both are accurate for the [Census](https://www.census.gov/foreign-trade/data/IMDB.html) window and wall AC family, HS 841510, first quantity in units.
 

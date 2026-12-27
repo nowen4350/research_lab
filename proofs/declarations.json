@@ -5060,6 +5060,75 @@
         "ResearchLab.LinearCertificate.value"
       ]
     },
+    "ResearchLab.LostLots.bounds": {
+      "kind": "theorem",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/LostLots.lean",
+      "uses": [
+        "ResearchLab.LostLots.early",
+        "ResearchLab.LostLots.feasible",
+        "ResearchLab.LostLots.late"
+      ]
+    },
+    "ResearchLab.LostLots.bracket": {
+      "kind": "theorem",
+      "line": 34,
+      "path": "proofs/ResearchLab/Economics/LostLots.lean",
+      "uses": [
+        "ResearchLab.LostLots.bounds",
+        "ResearchLab.LostLots.early",
+        "ResearchLab.LostLots.feasible",
+        "ResearchLab.LostLots.late",
+        "ResearchLab.LostLots.stock"
+      ]
+    },
+    "ResearchLab.LostLots.early": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/LostLots.lean",
+      "uses": []
+    },
+    "ResearchLab.LostLots.ends": {
+      "kind": "theorem",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/LostLots.lean",
+      "uses": [
+        "ResearchLab.LostLots.early",
+        "ResearchLab.LostLots.feasible",
+        "ResearchLab.LostLots.late"
+      ]
+    },
+    "ResearchLab.LostLots.feasible": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/LostLots.lean",
+      "uses": []
+    },
+    "ResearchLab.LostLots.guarantee": {
+      "kind": "theorem",
+      "line": 47,
+      "path": "proofs/ResearchLab/Economics/LostLots.lean",
+      "uses": [
+        "ResearchLab.LostLots.bracket",
+        "ResearchLab.LostLots.early",
+        "ResearchLab.LostLots.ends",
+        "ResearchLab.LostLots.feasible",
+        "ResearchLab.LostLots.late",
+        "ResearchLab.LostLots.stock"
+      ]
+    },
+    "ResearchLab.LostLots.late": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/LostLots.lean",
+      "uses": []
+    },
+    "ResearchLab.LostLots.stock": {
+      "kind": "def",
+      "line": 30,
+      "path": "proofs/ResearchLab/Economics/LostLots.lean",
+      "uses": []
+    },
     "ResearchLab.MarketOverlap.Certificate": {
       "kind": "inductive",
       "line": 138,
@@ -19535,6 +19604,52 @@
       "path": "proofs/Studies/Weights.lean",
       "uses": []
     },
+    "Studies.WindowLoss.alternatives": {
+      "kind": "theorem",
+      "line": 22,
+      "path": "proofs/Studies/WindowLoss.lean",
+      "uses": [
+        "ResearchLab.LostLots.feasible",
+        "Studies.WindowLoss.levels",
+        "Studies.WindowLoss.lost"
+      ]
+    },
+    "Studies.WindowLoss.levels": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/Studies/WindowLoss.lean",
+      "uses": [
+        "ResearchLab.LostLots.early",
+        "ResearchLab.LostLots.late",
+        "ResearchLab.LostLots.stock",
+        "Studies.WindowLoss.lost",
+        "Studies.WindowLoss.months"
+      ]
+    },
+    "Studies.WindowLoss.lost": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/Studies/WindowLoss.lean",
+      "uses": []
+    },
+    "Studies.WindowLoss.months": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/WindowLoss.lean",
+      "uses": []
+    },
+    "Studies.WindowLoss.protect": {
+      "kind": "theorem",
+      "line": 31,
+      "path": "proofs/Studies/WindowLoss.lean",
+      "uses": [
+        "ResearchLab.LostLots.early",
+        "ResearchLab.LostLots.feasible",
+        "ResearchLab.LostLots.guarantee",
+        "ResearchLab.LostLots.stock",
+        "Studies.WindowLoss.months"
+      ]
+    },
     "Studies.WindowUnits.budget": {
       "kind": "theorem",
       "line": 13,
@@ -19915,6 +20030,7 @@
     "proofs/ResearchLab/Economics/JointService.lean": "85c05511bf873c8535805b2c6420b9936d1e4ba0ea45cdf377991df5fe333b45",
     "proofs/ResearchLab/Economics/Launch.lean": "2df45476d651898102ff2e1bed84d7818d952f05181fcf44ee7e6b2a4d692641",
     "proofs/ResearchLab/Economics/LinearCertificate.lean": "c5f6ff6ac257fab7da129cafedb9206a802f634dc86b665b6902acb965d10a95",
+    "proofs/ResearchLab/Economics/LostLots.lean": "3de1a6277c87e0a22634f064dab38055e96a3d4d098c14c147cf461bd7ab637d",
     "proofs/ResearchLab/Economics/MarketOverlap.lean": "ece1db847f1e7be62c9934c1afca7af12606d6d561a9a348ed405a789dd74559",
     "proofs/ResearchLab/Economics/MatchCover.lean": "c37be3a1d42234349d63a3b298ec866185e41692f7b81b99eb7894129a1071b0",
     "proofs/ResearchLab/Economics/MaterialBalance.lean": "de0ef84555953509e1ab7300a822fdba986ec7d339ddba025c15117576b62d45",
@@ -20077,6 +20193,7 @@
     "proofs/Studies/Vintage.lean": "346286e67e32e1903915cc1e1a7af43f037b1c2055da036578029c6b755cf2e4",
     "proofs/Studies/WarningBlend.lean": "a35380bd73df79c3908a00ea9e1fe538e4c96759b9bd6c1f72b7ab8898117b06",
     "proofs/Studies/Weights.lean": "0d54f59e0fe4e90e8486a0cc1a88fd295fa3426635152c7af989676dddb33e10",
+    "proofs/Studies/WindowLoss.lean": "f4e8bd7feab6d7b7f77c7fd96f5f4d2e7f8b4a9ce79fc10738a8b1818a7ddf3c",
     "proofs/Studies/WindowUnits.lean": "2abf3d96bad620ee5659aab49fc7091775330d8816bc7b498913e4bcd24c2522",
     "proofs/Studies/WorkPower.lean": "77b95805850a5186f7987ccebf032fbd4bd432886858941f08e86dcc7c988ab3",
     "research/early-warning/Warning.lean": "dca4800259351ebc8e0e952fd04865f43e68534c28642c0c3d4e3a047affc403",
