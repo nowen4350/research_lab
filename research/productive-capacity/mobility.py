@@ -1,8 +1,10 @@
-"""Main-job snapshots before and after three months in the US basic monthly CPS.
+"""Main-job snapshots one and three months apart in the US basic monthly CPS.
 
 No person records are written. First and returning panels stay separate.
 """
 
+import csv
+import gzip
 from collections import Counter
 from dataclasses import dataclass
 from zipfile import ZipFile
@@ -18,6 +20,15 @@ STEPS = (1, 3)
 def filename(i):
     y, m = divmod(i, 12)
     return f"{MONTH[m]}{y % 100:02d}pub.zip"
+
+
+def sector_pairs(path):
+    """Check whether national J2JOD rows identify both sectors simultaneously."""
+    with gzip.open(path, "rt") as f:
+        levels = Counter(f"{r['ind_level_orig']}-{r['ind_level']}" for r in csv.DictReader(f))
+    if set(levels) != {"A-A", "A-S", "S-A"}:
+        raise ValueError("Revisit J2JOD sector availability")
+    return dict(levels)
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,7 +58,7 @@ class Person:
 def month(path, i):
     y, m = divmod(i, 12)
     result = {}
-    total = counter = 0
+    total = counter = combined = 0
     with ZipFile(path) as data:
         if len(data.namelist()) != 1:
             raise ValueError("Check CPS archive")
@@ -60,6 +71,10 @@ def month(path, i):
                     or int(row[17:21]) != y
                 ):
                     raise ValueError("Wrong CPS layout or month")
+                # Scan the *entire* primary occupation column before any sample filter.
+                if row[859:863] in (b"4050", b"4060"):
+                    raise ValueError("Revisit split fast food codes")
+                combined += row[859:863] == b"4055"
                 if int(row[160:162]) != 2 or not 18 <= int(row[121:123]) <= 65:
                     continue
                 mis = int(row[62:64])
@@ -69,8 +84,6 @@ def month(path, i):
                 employed = int(row[179:181]) in (1, 2)
                 code = int(row[859:863])
                 occupation = int(row[475:477])
-                if employed and code in (4050, 4060):
-                    raise ValueError("Revisit split fast food codes")
                 if employed and code == 4055:
                     counter += 1
                 industry = int(row[855:859])
@@ -99,14 +112,14 @@ def month(path, i):
                 )
     if not 50000 < total < 300000 or not result or counter == 0:
         raise ValueError("CPS month incomplete")
-    return total, result, counter
+    return total, result, counter, combined
 
 
 def origins(p):
     if p.mis not in (1, 5) or not p.employed or p.manufacturing or p.age >= 65:
         return ()
     if p.code == 4055:
-        return ("counter", "counter_restaurant") if p.industry == 8680 else ("counter",)
+        return ("counter", "counter_8680") if p.industry == 8680 else ("counter",)
     if p.occupation == 13:
         return ("other_food_service",)
     if p.occupation == 16:
@@ -116,12 +129,13 @@ def origins(p):
     return ()
 
 
-def follow(acc, start, end, year, step):
+def follow(acc, start, end, year, step, previous=None):
     for k, p in start.items():
         groups = origins(p)
         if not groups:
             continue
         q = end.get(k)
+        prior = previous.get(k) if previous is not None else None
         for group in groups:
             dst = acc.setdefault(f"{p.mis}:{group}", Counter())
             dst["eligible"] += 1
@@ -135,48 +149,62 @@ def follow(acc, start, end, year, step):
             if not p.agrees(q, step):
                 continue
             dst["matched"] += 1
-            dst["unallocated"] += int(not (p.allocated or q.allocated))
+            # A missing job code on a nonworker is no reason to drop the match.
+            clean = not p.allocated and not (q.employed and q.allocated)
+            dst["unallocated"] += int(clean)
             dst["age25plus"] += int(p.age >= 25)
             dst["early"] += int(year <= 2023)
+            if prior and p.agrees(prior, step - 1) and prior.agrees(q, 1):
+                dst["linked_penultimate"] += 1
+                dst["manufacturing_twice"] += int(
+                    prior.employed and prior.manufacturing and q.employed and q.manufacturing
+                )
             if not q.employed:
                 continue
             dst["employed"] += 1
             dst["same_occupation"] += int(p.code == q.code)
             dst["production"] += int(q.occupation == 21)
-            if not q.manufacturing:
-                continue
-            dst["manufacturing"] += 1
-            dst["production_in_manufacturing"] += int(q.occupation == 21)
-            dst["unallocated_manufacturing"] += int(not (p.allocated or q.allocated))
-            dst["unallocated_both"] += int(not (p.allocated or q.allocated) and q.occupation == 21)
-            dst["manufacturing_age25plus"] += int(p.age >= 25)
-            dst["manufacturing_early"] += int(year <= 2023)
+            dst["employment_services"] += int(q.industry == 7580)
+            dst["production_in_services_7580"] += int(q.industry == 7580 and q.occupation == 21)
+            factory = q.manufacturing
+            both = factory and q.occupation == 21
+            dst["manufacturing"] += int(factory)
+            dst["production_in_manufacturing"] += int(both)
+            dst["unallocated_manufacturing"] += int(factory and clean)
+            dst["unallocated_both"] += int(both and clean)
+            dst["manufacturing_age25plus"] += int(factory and p.age >= 25)
+            dst["manufacturing_early"] += int(factory and year <= 2023)
             dst["food_manufacturing"] += int(q.food)
             if step == 1:
                 # The last-month employer question cannot confirm a three-month change.
-                dst["changed_employer"] += int(q.new_employer)
-                dst["changed_both"] += int(q.new_employer and q.occupation == 21)
+                dst["changed_employer"] += int(factory and q.new_employer)
+                dst["changed_both"] += int(both and q.new_employer)
 
 
 def transitions(root, periods=PERIODS):
-    if list(periods) != sorted(set(periods)):
+    periods = list(periods)
+    if periods != sorted(set(periods)):
         raise ValueError("Months must increase without duplicates")
     cache = {}
     stats = {s: {} for s in STEPS}
     pairs = Counter()
-    seen = months = 0
+    seen = 0
+    combined = {}
     counts = []
     for t in periods:
-        count, batch, counter = month(root / filename(t), t)
+        if t - 1 not in cache:
+            cache.clear()
+        count, batch, counter, code_count = month(root / filename(t), t)
+        combined[filename(t)] = code_count
         counts.append(counter)
         seen += count
-        months += 1
         cache[t] = batch
         for step in STEPS:
             if not all(t - s in cache for s in range(step + 1)):
                 continue
             pairs[str(step)] += 1
-            follow(stats[step], cache[t - step], batch, (t - step) // 12, step)
+            previous = cache[t - 1] if step == 3 else None
+            follow(stats[step], cache[t - step], batch, (t - step) // 12, step, previous)
         cache.pop(t - max(STEPS), None)
     if not all(
         len(s) == 10 and all(0 < d["matched"] <= d["eligible"] for d in s.values())
@@ -184,8 +212,10 @@ def transitions(root, periods=PERIODS):
     ):
         raise ValueError("Need nonempty matched samples")
     return {
-        "months": months,
+        "months": len(periods),
         "records": seen,
+        "all_rows_4055": combined,
+        "all_rows_4050_or_4060": 0,
         "range_counter_records_18_65": [min(counts), max(counts)],
         "complete_windows": dict(pairs),
         "counts": {str(s): a for s, a in stats.items()},
