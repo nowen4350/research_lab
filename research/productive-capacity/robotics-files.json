@@ -1,0 +1,163 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "search": "lab-papers search QUERY --source both --scope abstract --limit 6, newest, all years. Ran its python -m papers entry point on PN51 with the two matching local indexes. First eight queries before web search, then targeted follow-ups. Counts cover all hits.",
+    "columns": [
+      "query",
+      "pubmed",
+      "arxiv"
+    ],
+    "results": [
+      ["\"Robin\" \"Amazon\" \"robotic\"", 0, 2],
+      ["\"robotic\" \"parcel\" \"sortation\"", 0, 0],
+      ["\"robotic picking\" \"production\"", 1, 0],
+      ["\"DrEureka\"", 0, 2],
+      ["\"RoboGen\"", 1, 4],
+      ["\"MuJoCo Playground\"", 0, 11],
+      ["\"sim to real\" \"unseen objects\" \"assembly\"", 0, 0],
+      ["\"robotic\" \"assembly line\" \"downtime\"", 1, 0],
+      ["\"sim to real\" \"unseen objects\" \"reinforcement learning\" \"grasping\"", 0, 9],
+      ["\"sim to real\" \"industrial assembly\" \"reinforcement learning\"", 0, 1],
+      ["\"warehouse\" \"million\" \"robotic picking\"", 0, 0],
+      ["\"robotic\" \"warehouse\" \"intervention\" \"throughput\"", 0, 0],
+      ["\"robotic\" \"hours\" \"autonomous\" \"folding\"", 0, 0],
+      ["\"production\" \"robotic\" \"interventions\" \"warehouse\"", 0, 0],
+      ["\"sim to real\" \"novel objects\" \"real world trials\"", 0, 0],
+      ["\"industrial robots\" \"predictive maintenance\" \"automotive\" \"production\"", 0, 0],
+      ["\"robot failure\" \"recovery\" \"assembly\" \"industrial\"", 0, 0],
+      ["\"robot\" \"reinforcement learning\" \"autonomous recovery\" \"manipulation\"", 1, 0],
+      ["\"Figure 02\" \"Spartanburg\"", 0, 0],
+      ["\"self healing\" \"warehouse\" \"robots\"", 0, 0],
+      ["\"reinforcement learning\" \"throughput\" \"folding\" \"robot\"", 0, 0],
+      ["\"robot\" \"deployment\" \"improve\" \"throughput\" \"learning\" \"laundry\"", 0, 0],
+      ["\"learning from experience\" \"robot\" \"throughput\"", 0, 0],
+      ["\"reinforcement learning\" \"deployment\" \"robotic manipulation\" \"interventions\"", 0, 0],
+      ["\"Expanding the Horizon of Physical Autonomy\"", 0, 0],
+      ["\"action native\" \"physical\" \"robot\"", 0, 0],
+      ["\"action native pre training\" \"dexterous control\"", 0, 0],
+      ["\"MuJoCo\" \"tactile\" \"blind grasping\"", 0, 0]
+    ],
+    "selected": [
+      "arxiv:2305.10272",
+      "arxiv:2506.09765",
+      "arxiv:2311.01455",
+      "arxiv:2606.11767"
+    ],
+    "coverage": "Targeted discovery only. PMID 40995150 concerns maintenance, outside the policy comparison. Searched web primary reports for the BMW and Figure pilot and December Physical Intelligence evaluation. No matched whole-line shift records in the material reviewed."
+  },
+  "documents": {
+    "robogen.pdf": {
+      "url": "https://arxiv.org/pdf/2311.01455v3",
+      "format": "pdf",
+      "scope": "Wang et al. Figure 2, reward generation, skill learning and Appendix B.2. Human video judgments in simulation.",
+      "bytes": 34123085,
+      "sha256": "4146b2443205d6e4f8137e14fb20a91165da9a70c12306a300bc71fcae53b022",
+      "checks": [
+        {"page": 4, "text": "B) scene generation"},
+        {"page": 5, "text": "prompt GPT-4 to write"},
+        {"page": 9, "text": "69 benchmarked tasks"},
+        {"page": 9, "text": "0.774"},
+        {"page": 19, "text": "correct training supervisions"},
+        {"page": 19, "text": "human evaluator"}
+      ]
+    },
+    "blind.pdf": {
+      "url": "https://arxiv.org/pdf/2606.11767v2",
+      "format": "pdf",
+      "scope": "Luo et al. Tables 1–5, Appendices B, C.1 and E. Table 1 uses calibration. C.1 reports it disabled for both Table 5 arms. Keep those comparisons separate.",
+      "bytes": 6411884,
+      "sha256": "d80ddc0cbe248ab3529791c667c7e0322964eae4874a33fb2b0662ffcd1b6037",
+      "checks": [
+        {"page": 6, "text": "tactile-calibrated simulator"},
+        {"page": 6, "text": "held out from all training"},
+        {"page": 8, "text": "Nominal Sim. 426"},
+        {"page": 8, "text": "Calibrated Sim. 96"},
+        {"page": 15, "text": "1.5 cm"},
+        {"page": 15, "text": "3.0 cm"},
+        {"page": 16, "text": "5 hardware trials per object"},
+        {"page": 16, "text": "calibration is disabled"},
+        {"page": 17, "text": "20.0% 43.2%"},
+        {"page": 17, "text": "2/50 6/100"},
+        {"page": 17, "text": "11/50 27/100"},
+        {"page": 19, "text": "Parallel Environments 2048"}
+      ]
+    },
+    "pi1.txt": {
+      "url": "https://www.pi.website/download/pi1.pdf",
+      "format": "excerpt",
+      "scope": "Physical Intelligence, December 2026. Three short passages from pp. 8, 9 and 10 in order. The publisher returned HTTP 429 to the archival download. Only the reviewed text extract from the web PDF is hashed.",
+      "bytes": 183,
+      "sha256": "79ae3b3d971a939ddcb4d569692d6c5d42e12d88565934ff55fd5b36d3284f9b",
+      "checks": [
+        {"text": "300 diverse prompts"},
+        {"text": "600 hours"},
+        {"text": "30.6 successes/hour"},
+        {"text": "9.9 successes/hour"},
+        {"text": "π₀.₇"}
+      ]
+    },
+    "robin.pdf": {
+      "url": "https://arxiv.org/pdf/2305.10272v2",
+      "format": "pdf",
+      "scope": "Li et al. Hardware variation and wear, fleet comparison in Table III. Only two center-pick arms used. Exclude Table II validation and fleet-wide total.",
+      "bytes": 6727132,
+      "sha256": "77fc2da999011b127eaab212c89899977c2ff5febec9a1e1d1cb4ebdd7087e3c",
+      "checks": [
+        {"page": 2, "text": "changes in hardware"},
+        {"page": 8, "text": "suction cup degradations"},
+        {"page": 8, "text": "200 million inducts"},
+        {"page": 9, "text": "deployed across the fleet"},
+        {"page": 9, "text": "TopoZ-Center 1,158,353 89,378 92.28%"},
+        {"page": 9, "text": "LPR-Center 1,160,005 72,789 93.73%"}
+      ]
+    },
+    "picks.pdf": {
+      "url": "https://arxiv.org/pdf/2506.09765v1",
+      "format": "pdf",
+      "scope": "Li et al. Tables 2 and 3. Use the control and treatment row labels. The prose repeats C. Use missed counts and displayed multi-pick rates. The paper describes two different recovery paths.",
+      "bytes": 6396646,
+      "sha256": "b50151f1b1103d7c75dd3b2e65b1358b88cefe1f96544103f9e9093b2ba75a30",
+      "checks": [
+        {"page": 6, "text": "test workcells"},
+        {"page": 6, "text": "learned pick ranker"},
+        {"page": 6, "text": "1M inducts per treatment group"},
+        {"page": 6, "text": "C 22,310 2.23%"},
+        {"page": 6, "text": "T 18,015 1.80%"},
+        {"page": 7, "text": "C 4.49% [4.49%, 4.50%] 0.84%"},
+        {"page": 7, "text": "T 4.48% [4.46%, 4.49%] 0.89%"},
+        {"page": 8, "text": "human intervention"}
+      ]
+    },
+    "bmw.pdf": {
+      "url": "https://newsroom.bmwgroup.com/global/download/a786b113-bef4-4ef6-b469-ede6be03df3c/20260723114741495-701.pdf",
+      "format": "pdf",
+      "scope": "BMW Group, 27 February 2026, Spartanburg pilot and selection of the body shop.",
+      "bytes": 265977,
+      "sha256": "65fb8dac3cc6547282725d3cb99d68973103a0a0ebede69ab53c1cbce522972a",
+      "checks": [
+        {"page": 1, "text": "27 February 2026"},
+        {"page": 4, "text": "Within ten months"},
+        {"page": 4, "text": "30,000 BMW X3"},
+        {"page": 4, "text": "90,000 components"},
+        {"page": 4, "text": "1,250 operating hours"},
+        {"page": 5, "text": "high degree of automation"}
+      ]
+    },
+    "figure.html": {
+      "url": "https://www.figure.ai/news/production-at-bmw",
+      "format": "html",
+      "scope": "Figure, 19 November 2025. Opening, Deployment Overview and Hardware Reliability and Learnings. Vendor and BMW describe the same pilot.",
+      "bytes": 42410,
+      "sha256": "b1c9590cfd49725836f169591baf79a4ae66640bd5bfbe48a7ef55005bbf2420",
+      "checks": [
+        {"text": "11 month Figure 02 robot deployment"},
+        {"text": "84 seconds total"},
+        {"text": "> 99% success"},
+        {"text": "goal was zero per shift"},
+        {"text": "forearm, our top hardware failure point"}
+      ]
+    }
+  }
+}

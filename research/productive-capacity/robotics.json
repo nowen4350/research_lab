@@ -1,0 +1,60 @@
+{
+  "fleet_failure_drop_pp": 1.441069,
+  "workcell": {
+    "misses_avoided": 4295,
+    "relative_miss_drop_pct": 19.251457,
+    "extra_multi_at_printed_rates": 500,
+    "extra_multi_bounds": [
+      400,
+      600
+    ]
+  },
+  "scenario": {
+    "tie_delay_ratio": 8.59,
+    "recovery_cycles": {
+      "slow_separation": {
+        "cycles_per_miss": 1.0,
+        "cycles_per_multiple_pick": 12,
+        "control_per_hour": 890.384735,
+        "treatment_per_hour": 889.035086,
+        "hours_saved": -1.705,
+        "hours_saved_rounding_bounds": [
+          -2.905,
+          -0.505
+        ]
+      },
+      "fast_separation": {
+        "cycles_per_miss": 1.0,
+        "cycles_per_multiple_pick": 6,
+        "control_per_hour": 932.2184,
+        "treatment_per_hour": 933.345156,
+        "hours_saved": 1.295,
+        "hours_saved_rounding_bounds": [
+          0.695,
+          1.895
+        ]
+      },
+      "fast_separation_and_retry": {
+        "cycles_per_miss": 0.5,
+        "cycles_per_multiple_pick": 6,
+        "control_per_hour": 942.014309,
+        "treatment_per_hour": 941.258415,
+        "hours_saved": -0.8525,
+        "hours_saved_rounding_bounds": [
+          -1.4525,
+          -0.2525
+        ]
+      }
+    },
+    "six_with_dispatch_900": {
+      "control_per_hour": 900.0,
+      "treatment_per_hour": 900.0,
+      "hours_saved": 0.0
+    },
+    "instant_recovery": {
+      "control_per_hour": 1000.0,
+      "treatment_per_hour": 1000.0,
+      "hours_saved": 0.0
+    }
+  }
+}
