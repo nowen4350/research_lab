@@ -1,0 +1,440 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:vintage-instant",
+      "title": "Free creation and integration, paid execution available, equal baseline service, no slack and known requirements before ordering",
+      "status": "scenario",
+      "test": "Measure service by task, charge, utilization and acceptance. Re-evaluate commitment before capability and demand are known."
+    },
+    {
+      "id": "assumption:vintage-profile",
+      "title": "Common per-machine gain ticks weakly favor newer installations",
+      "status": "scenario",
+      "test": "Match controller generation, eligibility, deployment success, service and task mix. Test old-unit retrofits and differences across sites."
+    },
+    {
+      "id": "assumption:vintage-rates",
+      "title": "Service demand rises by 65 per thousand with gains of 200 on eligible units and unrestricted new supply",
+      "status": "scenario",
+      "test": "The rates expose a threshold by construction. Check demand, observed gains, simultaneous bids and physical delivery slots before empirical use."
+    },
+    {
+      "id": "assumption:vintage-restriction",
+      "title": "Only the domestic supplier group in China can upgrade recent survivors and every new purchase can switch supplier",
+      "status": "scenario",
+      "test": "Obtain compatibility lists and service agreements by controller. Vary exceptions, conversion costs, dependence on foreign components and new order limits."
+    },
+    {
+      "id": "evidence:vintage-controllers",
+      "title": "Documented multi-generation service, remanufacture and controller replacement",
+      "status": "observed",
+      "test": "Confirm dated eligibility with current controller records and acceptance tests. Compare support plans with realized adoption."
+    },
+    {
+      "id": "model:vintage-prefix",
+      "title": "Per-machine service compared by shares in each prefix of recent cohorts",
+      "status": "scenario",
+      "test": "Try each prefix as a step function. Check all declining gains in a finite grid against the cumulative order."
+    },
+    {
+      "id": "model:vintage-orders",
+      "title": "Integer service deficit after using every eligible surviving machine",
+      "status": "scenario",
+      "test": "Compute minimum purchases directly for all small fleets. Check boundary cases and zero orders."
+    },
+    {
+      "id": "claim:vintage-dominance",
+      "title": "Under common gains favoring newer machines China gains at least as much service per machine across chart rounding",
+      "status": "conditional",
+      "test": "Find a reversed recent fraction, a nonmonotone update or a different survival law. The proof supplies a witness if a prefix reverses."
+    },
+    {
+      "id": "claim:vintage-reversal",
+      "title": "The same 20 percent improvement can reverse the direction of required orders by country when eligibility moves to older machines",
+      "status": "conditional",
+      "test": "Check each rounding corner, fix the service requirement and compare both with original volume and a no-improvement expansion."
+    },
+    {
+      "id": "claim:vintage-sensitivity",
+      "title": "US purchases change direction between 9 and 10 years under the recent update while Chinese purchases decline through the tested lives",
+      "status": "conditional",
+      "test": "Check actual service lives, censored survival and steps outside the 3 to 12 year window."
+    },
+    {
+      "id": "claim:vintage-access",
+      "title": "China needs 632,520 recent eligible units to match the US relative gain and 762,079 to meet the higher target at original volume",
+      "status": "conditional",
+      "test": "Change eligibility without changing the original order size. Test both integer neighbors and the fraction of foreign suppliers that can upgrade."
+    },
+    {
+      "id": "claim:vintage-sourcing",
+      "title": "Even qualifying every new order under the supplier restriction requires 371,987 to 372,194 purchases",
+      "status": "conditional",
+      "test": "Ask for simultaneous bids on replacement, upgrades to older domestic and foreign units, and switching suppliers for all current orders."
+    },
+    {
+      "id": "claim:vintage-cases",
+      "title": "Vendor records show both software eligibility across generations and controller hardware replacement",
+      "status": "observed",
+      "test": "Compare the archived versions and verify actual service acceptance and integration dates with operators."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:vintage-dominance"
+      ],
+      "locator": "research/capital-worlds/README.md#what-can-be-proved-without-choosing-a-gain",
+      "reason": "State the general result separately from the assumed service requirement."
+    },
+    {
+      "source": "research/capital-worlds/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:vintage-reversal",
+        "claim:vintage-sensitivity"
+      ],
+      "locator": "research/capital-worlds/README.md#a-one-year-decision",
+      "reason": "Compare orders with equal output under old and new technology, then with initial purchases."
+    },
+    {
+      "source": "research/capital-worlds/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:vintage-access",
+        "claim:vintage-sourcing"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "Changing permissions and procurement can alter the ranking."
+    },
+    {
+      "source": "research/capital-worlds/README.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/vintage.py",
+        "research/capital-worlds/test_vintage.py",
+        "proofs/CheckVintage.lean",
+        "lean:Studies.Vintage.comparison"
+      ],
+      "locator": "research/capital-worlds/README.md#checks",
+      "reason": "The two replays, tests and Lean compare the same service quantities."
+    },
+    {
+      "source": "research/capital-worlds/README.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/vintage.json",
+        "research/capital-worlds/fleet-evidence.json",
+        "research/capital-worlds/fleets.md",
+        "research/capital-worlds/trade.md"
+      ],
+      "locator": "research/capital-worlds/README.md#how-to-break-the-comparison",
+      "reason": "All neighboring evidence and calculations are available. The observed stocks and age rows are the required inputs."
+    },
+    {
+      "source": "research/capital-worlds/README.md",
+      "relation": "context",
+      "targets": [
+        "claim:robotics-reversal",
+        "claim:adv-share",
+        "claim:remedy-coverage"
+      ],
+      "locator": "research/capital-worlds/README.md#how-to-break-the-comparison",
+      "reason": "Other studies motivate the acceptance, pricing and adoption checks."
+    },
+    {
+      "source": "evidence:vintage-controllers",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/zdt.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/upabb.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/ur.html"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "The vendor documents demonstrate variation in technical requirements without estimating fleet eligibility."
+    },
+    {
+      "source": "assumption:vintage-profile",
+      "relation": "context",
+      "targets": [
+        "evidence:vintage-controllers"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "Mixed examples motivate testing the assumption in both directions."
+    },
+    {
+      "source": "assumption:vintage-restriction",
+      "relation": "context",
+      "targets": [
+        "claim:fleets-mix",
+        "evidence:vintage-controllers"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "Local manufacture and compatibility make the supplier exclusion a stress scenario only."
+    },
+    {
+      "source": "model:vintage-prefix",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Vintage.mass",
+        "lean:ResearchLab.Vintage.service",
+        "lean:ResearchLab.Vintage.newer",
+        "lean:ResearchLab.Vintage.declines",
+        "lean:ResearchLab.Vintage.first"
+      ],
+      "locator": "research/capital-worlds/README.md#proofs",
+      "reason": "Use the same finite population and weights on both sides."
+    },
+    {
+      "source": "model:vintage-prefix",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Vintage.floor_split",
+        "lean:ResearchLab.Vintage.scaled",
+        "lean:ResearchLab.Vintage.cutoff",
+        "lean:ResearchLab.Vintage.profiles",
+        "lean:ResearchLab.Vintage.mass_le",
+        "lean:ResearchLab.Vintage.envelope"
+      ],
+      "locator": "research/capital-worlds/README.md#proofs",
+      "reason": "Remove the common gain and check every prefix, including the full total."
+    },
+    {
+      "source": "model:vintage-orders",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Vintage.need",
+        "research/capital-worlds/vintage.py"
+      ],
+      "locator": "research/capital-worlds/README.md#a-one-year-decision",
+      "reason": "Minimum units to clear remaining demand."
+    },
+    {
+      "source": "model:vintage-orders",
+      "relation": "assumes",
+      "targets": [
+        "assumption:vintage-instant"
+      ],
+      "locator": "research/capital-worlds/README.md#a-one-year-decision",
+      "reason": "One-period full service with additive capacity."
+    },
+    {
+      "source": "model:vintage-orders",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Vintage.sufficient"
+      ],
+      "locator": "research/capital-worlds/README.md#proofs",
+      "reason": "The inequality works with strictly positive service per new machine."
+    },
+    {
+      "source": "claim:vintage-dominance",
+      "relation": "uses",
+      "targets": [
+        "model:vintage-prefix",
+        "evidence:fleets-age",
+        "research/capital-worlds/vintage.py",
+        "lean:Studies.Vintage.china",
+        "lean:Studies.Vintage.usa",
+        "lean:Studies.Vintage.point",
+        "lean:Studies.Vintage.low",
+        "lean:Studies.Vintage.high",
+        "lean:Studies.Vintage.inside"
+      ],
+      "locator": "research/capital-worlds/README.md#what-can-be-proved-without-choosing-a-gain",
+      "reason": "The most recent shares compare favorably for every cutoff in the chart bands."
+    },
+    {
+      "source": "claim:vintage-dominance",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fleets-life",
+        "assumption:vintage-instant",
+        "assumption:vintage-profile"
+      ],
+      "locator": "research/capital-worlds/README.md#what-can-be-proved-without-choosing-a-gain",
+      "reason": "The conclusion normalizes both fleets to equal baseline services with a common gain schedule."
+    },
+    {
+      "source": "claim:vintage-dominance",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Vintage.covers",
+        "lean:Studies.Vintage.bounds",
+        "lean:Studies.Vintage.age_order",
+        "lean:Studies.Vintage.all_gains",
+        "lean:Studies.Vintage.one_way"
+      ],
+      "locator": "research/capital-worlds/README.md#proofs",
+      "reason": "The age order transfers every common service target with a positive US denominator."
+    },
+    {
+      "source": "claim:vintage-reversal",
+      "relation": "uses",
+      "targets": [
+        "model:vintage-orders",
+        "evidence:fleets-age",
+        "evidence:fleets-stock",
+        "lean:Studies.Vintage.orders",
+        "lean:Studies.Vintage.cases",
+        "lean:Studies.Vintage.cn",
+        "lean:Studies.Vintage.us",
+        "lean:Studies.Vintage.published",
+        "lean:Studies.Vintage.retrofit",
+        "field:research/capital-worlds/vintage.json#/scenarios/CN/cases/3/higher_use",
+        "field:research/capital-worlds/vintage.json#/scenarios/US/cases/3/higher_use",
+        "field:research/capital-worlds/vintage.json#/scenarios/US/higher_use_no_gain",
+        "field:research/capital-worlds/vintage.json#/scenarios/CN/retrofit"
+      ],
+      "locator": "research/capital-worlds/README.md#a-one-year-decision",
+      "reason": "Use exact stocks for the table, rounded-age uncertainty to stress the signs and a no-gain expansion as control."
+    },
+    {
+      "source": "claim:vintage-reversal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fleets-life",
+        "assumption:vintage-rates"
+      ],
+      "locator": "research/capital-worlds/README.md#a-one-year-decision",
+      "reason": "The older-unit alternative changes eligibility and preserves the service gain and demand."
+    },
+    {
+      "source": "claim:vintage-reversal",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Vintage.split_orders",
+        "lean:Studies.Vintage.three_rules",
+        "lean:Studies.Vintage.reversed",
+        "lean:Studies.Vintage.two_countries"
+      ],
+      "locator": "research/capital-worlds/README.md#proofs",
+      "reason": "Check rounded histories, signs over all count intervals and five fixed-stock schedules."
+    },
+    {
+      "source": "claim:vintage-sensitivity",
+      "relation": "uses",
+      "targets": [
+        "model:vintage-orders",
+        "evidence:fleets-age",
+        "field:research/capital-worlds/vintage.json#/retirement_sensitivity/US/9/orders/1",
+        "field:research/capital-worlds/vintage.json#/retirement_sensitivity/US/10/orders/0"
+      ],
+      "locator": "research/capital-worlds/README.md#what-can-be-proved-without-choosing-a-gain",
+      "reason": "Rebase the requirement on each alternative population."
+    },
+    {
+      "source": "claim:vintage-sensitivity",
+      "relation": "assumes",
+      "targets": [
+        "assumption:vintage-rates"
+      ],
+      "locator": "research/capital-worlds/README.md#what-can-be-proved-without-choosing-a-gain",
+      "reason": "Hold the update and fractional target fixed while varying life."
+    },
+    {
+      "source": "claim:vintage-access",
+      "relation": "uses",
+      "targets": [
+        "model:vintage-orders",
+        "evidence:fleets-age",
+        "evidence:fleets-stock",
+        "lean:Studies.Vintage.partition",
+        "field:research/capital-worlds/vintage.json#/eligibility/match_us",
+        "field:research/capital-worlds/vintage.json#/eligibility/supply_target"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "Compare at fixed purchases under joint supplier intervals and US coverage of recent cohorts."
+    },
+    {
+      "source": "claim:vintage-access",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fleets-life",
+        "assumption:vintage-rates"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "Exposure is measured in these stocks at the given service increments."
+    },
+    {
+      "source": "claim:vintage-access",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Vintage.band",
+        "lean:Studies.Vintage.eligibility"
+      ],
+      "locator": "research/capital-worlds/README.md#proofs",
+      "reason": "Exact annual totals must be partitioned by rounded supplier counts. Two cross-products bound the thresholds."
+    },
+    {
+      "source": "claim:vintage-sourcing",
+      "relation": "uses",
+      "targets": [
+        "claim:vintage-access",
+        "lean:Studies.Vintage.all_new",
+        "field:research/capital-worlds/vintage.json#/eligibility/all_new_eligible_orders/0",
+        "field:research/capital-worlds/vintage.json#/eligibility/all_new_eligible_orders/1"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "Change only new sourcing, retaining the controls on past vintages."
+    },
+    {
+      "source": "claim:vintage-sourcing",
+      "relation": "assumes",
+      "targets": [
+        "assumption:vintage-restriction"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "All orders can switch, with no backfill of other surviving machines."
+    },
+    {
+      "source": "claim:vintage-sourcing",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Vintage.sourcing"
+      ],
+      "locator": "research/capital-worlds/README.md#proofs",
+      "reason": "Check both bounds for every count of eligible recent survivors in the band."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "context",
+      "targets": [
+        "claim:vintage-reversal",
+        "claim:vintage-dominance"
+      ],
+      "locator": "research/capital-worlds/README.md#what-can-be-proved-without-choosing-a-gain",
+      "reason": "A smaller flow of investment can accompany a larger gain in effective capital."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "context",
+      "targets": [
+        "claim:vintage-access",
+        "claim:vintage-sourcing"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "The scope to reroute purchases is an input to leverage, leaving political payoffs open."
+    },
+    {
+      "source": "research/capital-worlds/README.md",
+      "relation": "reports",
+      "targets": [
+        "claim:vintage-cases"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "Documented examples help scope the hypothetical service assumptions."
+    },
+    {
+      "source": "claim:vintage-cases",
+      "relation": "uses",
+      "targets": [
+        "evidence:vintage-controllers"
+      ],
+      "locator": "research/capital-worlds/README.md#who-can-upgrade",
+      "reason": "The published service descriptions establish multiple technical paths."
+    }
+  ]
+}

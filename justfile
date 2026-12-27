@@ -222,6 +222,7 @@ verify-proofs:
     cd proofs && lake env lean CheckStop180.lean
     cd proofs && lake env lean CheckScarceInputs.lean
     cd proofs && lake env lean CheckAutonomy.lean
+    cd proofs && lake env lean CheckVintage.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -628,6 +629,21 @@ verify-cached-autonomy packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.Autonomy && lake env lean CheckAutonomy.lean
+
+verify-vintage:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/vintage.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_trade.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_vintage.py research/capital-worlds/test_robot_trade.py
+
+verify-vintage-data root=".local":
+    PYTHONPATH=. uv run --locked --offline --with cryptography==51.0.1 python research/capital-worlds/vintage.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_trade.py --root {{quote(root)}}
+
+verify-cached-vintage packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Vintage Studies.RobotTrade && lake env lean CheckVintage.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

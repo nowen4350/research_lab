@@ -1,0 +1,69 @@
+# What if the software for every machine were free?
+
+**A bigger productivity gain can coincide with fewer equipment purchases.** The same control improvement can even push orders in opposite directions in China and the United States. Which machines it reaches matters as much as the cost of creating it.
+
+[Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
+
+## A one-year decision
+
+Give every buyer a free program that runs the line, writes any needed code and integrates itself. Keep the hardware. Assume charged computation is available in sufficient quantity and that output gains are measured after interruptions and rework. Take the [estimated 2025 industrial robot stocks](https://www.jara.jp/data/dl/Operational_stock_2025.pdf#page=1) and [annual installation cohorts](https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf#page=15) in each country. Ask how many machines buyers would have needed **in place of** the final year's actual purchases. This is a counterfactual with a known service requirement. Each buyer knows the update, surviving stock and availability before committing. Suppliers fill every order in this first calculation.
+
+Treat one baseline machine as 1,000 service ticks, with no slack and identical tasks within the market. Suppose the requirement rises to 1,065 ticks per baseline machine. The following table counts the **minimum whole new machines** that meet it. A gain of 20% means 200 extra ticks per eligible machine. I selected the 6.5% increase after seeing the fleet ages to expose the change of sign. Neither rate is an empirical estimate.
+
+| Eligibility for the extra service | China | United States |
+|---|---:|---:|
+| Reference orders at original service and technology | 354,226 | 38,428 |
+| No machines, higher requirement | 506,642 | 64,979 |
+| Only new orders | 422,202 | 54,149 |
+| 2023–25 cohorts, including new orders | **326,980** | **42,190** |
+| Every machine | 90,430 | 0 |
+| Only the oldest six cohorts, 2014–19 | **370,983** | **26,722** |
+
+The recent update saves 179,662 and 22,789 machines at the same higher requirement. Relative to actual purchases, the changes are **−27,246 in China and +3,762 in the US**. Software can save capital even when orders go up. Under the original requirement the same update needs only 199,967 and 20,065 orders. Demand is an independent variable here. Turning these comparisons into a rebound forecast requires evidence on customers' prices, purchases, paid execution and other inputs.
+
+With the same 200 extra ticks on older equipment instead, both signs reverse. The oldest-six row uses rounded histories. Allowing ±500 on every rounded annual count while keeping published stocks fixed gives 370,683–371,283 and 26,422–27,022. For another reversal, give just 100 extra ticks to machines predating 2023. This gives 364,712 and 35,150. Both are tests of the eligibility assumption chosen after looking at the data.
+
+## What can be proved without choosing a gain?
+
+**For every common gain schedule that is at least as favorable to newer machines, the Chinese fleet gains at least as much service per machine as the US fleet.** This statement is conditional on a 12-year life, the chart ranges, equal baseline services, full access and enough paid execution. A flat profile gives equality. The ordering says nothing about employment, profits, relative wages, national income or the value of a supplier's equity.
+
+Index annual cohorts newest first. For every cutoff from one to eleven, China's fraction of machines in the latest cohorts is larger. For example, 39.47% versus 26.97% fall within three. Even the conservative cross-products using chart uncertainty are positive. Each nonincreasing gain profile is a sum of flat gains on such prefixes, with nonnegative weights equal to successive differences. Conversely each prefix alone is an allowed gain profile. Thus **checking the prefixes is necessary and sufficient**. Observe one reversed prefix and a gain limited to that prefix supplies a counterexample. The machine-checked version uses nonnegative integer ticks, covering common rational units after scaling.
+
+This also answers a decision question. With the same additional requirement per baseline machine, if the US could do it without raising the original order then China could too. Under the recent update the thresholds are **5.395% for the US and 7.894% for China**. Between them, apart from a one-machine rounding boundary, buyers order more in the US and less in China. The result reverses for the oldest half because the hypothesis on the direction of the gain fails.
+
+For stock `S`, original orders `N`, and recent machines `H` including those orders, the surviving service is `1000(S−N) + 200(H−N)`. Buy the positive shortfall from `1065S` divided by 1,200 and rounded up. The proof checks both sufficiency and minimality. If a program cannot reach new units, change the divisor too. Zero orders means survivors cover the target, with no credit for negative purchases or resale.
+
+A different retirement age changes both stocks and the amount of service being requested. In a sensitivity test retaining just the newest 3 through 12 cohorts in both countries, China buys fewer in all ten cases. The US buys fewer for 3–9 years and more for 10–12. Both endpoints under rounding agree in each case. The experiment covers no lives above 12. The [IFR methodology, p. 12](https://ifr.org/img/worldrobotics/Sources___Methods_WR_2025_Industrial_Robots.pdf#page=12) flags the possibility of longer lives. The theorem about all gains uses only the stated 12-year population.
+
+## Who can upgrade?
+
+**The same two fleets support opposite rankings once access differs.** The recent update needs 632,520 eligible Chinese machines to match the incremental service per machine of the fully eligible recent US cohorts. It takes 762,079 Chinese machines to meet the higher target at the original purchase volume. In China these are different hurdles. The second requires 82.34% of the recent units. For the US, the analogous hurdle is 120.48%, beyond its three cohorts.
+
+As a deliberately severe stress, assign eligibility in China only to domestic suppliers. Keep US eligibility unchanged. For each of 2023–25 intersect the [rounded supplier counts](https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf#page=15) with the exact country total minus the other group's interval. With ±500 on each chart cell and an exhaustive partition, the domestic group totals 494,545–496,014 of 925,559. At fixed purchases that gives a **4.22–4.23%** service gain, below the US 5.39%. This is an assumption about permission and compatibility. [ABB's local production](fleets.md#supplier-group-and-plant-location) illustrates why actual access can cross brand lines.
+
+| Target at original purchases | Additional eligible foreign-group machines | Share of that group in the recent cohorts |
+|---|---:|---:|
+| Match US gain per machine | 136,506–137,975 | 31.78–32.01% |
+| Cover the higher service requirement | 266,065–267,534 | 61.94–62.07% |
+
+Let buyers react. If they can change the supplier for new orders, 93.51–93.86% of those orders must qualify to match the US gain with only domestic survivors upgraded. Even **every** new purchase qualifying leaves the second hurdle out of reach at the original volume. With unconstrained new supply the minimum rises to **371,987–372,194**. The increase over full recent access is 45,007–45,214 machines. Under a hard supply cap measure the shortfall in service instead. This range is a quantity a controller standard or right to upgrade could change, before assigning a monetary value or attributing any restriction to a government.
+
+There are real precedents for variation in both directions. [FANUC's 2018 monitoring service](https://www.fanucamerica.com/press-releases/fanuc-americas-robot-linki-zero-down-time-zdt-available-on-all-fanuc-robots) covered several controller generations subject to version conditions. [ABB's remanufacturing offer, pp. 1–2](https://library.e.abb.com/public/454d0c06baa948b19956b85c7e48746a/IRC5%20Controller%20Upgrade.pdf#page=1) pairs a new controller with a retained mechanical unit. [Universal Robots’ 2024 transition note](https://www.universal-robots.com/articles/ur/documentation/upgrading-from-a-polyscope-5-controller-to-a-polyscope-x-controller/) describes changing controller hardware as well as migrating settings. In the thought experiment software migration takes no time. A different controller still occupies production capacity. None of these vendors establishes the assumed gain, the coverage of a national fleet or the amount of local value added.
+
+## How to break the comparison
+
+1. Sample matched tasks and controller vintages in each country. Record accepted pieces per scheduled hour, rejection and rework, energy, paid inference, technicians and downtime. A common profile is falsified if matched gains differ by location. A retrofit may be most valuable on old machines. The [physical picking results](../productive-capacity/robotics.md) show one way error costs can reverse an apparent improvement.
+2. Ask for simultaneous supplier quotes covering every qualifying controller, the new machines and replacement parts. Check old-unit take-up against [actual update completions](../remedy-time/). Firms can substitute, stockpile, withhold service or bid against each other. A credible limit on deliveries would change the question from orders required to service lost.
+3. Observe repeated orders and usage after a price change. Separate gains for producers using the machines from losses for sellers supplying them. The [earlier bargaining study](../advantage/power.md) shows why even a physical share gain cannot establish who earns more. The [trade check](trade.md) finds large discrepancies between the populations we might otherwise use to assign those gains.
+
+## Proofs
+
+The [reusable comparison](../../proofs/ResearchLab/Economics/Vintage.lean) defines `mass`, `service`, `newer`, `declines`, `first` and `need`. Theorems `floor_split`, `scaled`, `cutoff` and `profiles` prove the equivalence by removing a common nonnegative floor. `covers` transfers a service requirement with a positive comparison fleet. `mass_le` and `envelope` certify interval comparisons. `sufficient` characterizes the minimum order for a positive divisor.
+
+[The application](../../proofs/Studies/Vintage.lean) checks `bounds`, `age_order`, `all_gains` and `one_way` for any counts inside the envelopes. `split_orders` and `reversed` prove the two strict order comparisons even without fixing the rounded fleet totals. `three_rules` gives the chart-center calculation, while `two_countries` uses the published stocks in the table. `band`, `eligibility` and `sourcing` give the joint supplier, parity and new-order bounds. No empirical observation is a Lean axiom.
+
+## Checks
+
+From the repository root with the locked environment, run `just verify-vintage` against Git first. This rebuilds the arithmetic and scores from reviewed aggregates and runs [age and decision tests](test_vintage.py) and [customs tests](test_robot_trade.py). For raw replay use `just verify-vintage-data .local` with [37 fleet and controller documents](fleet-evidence.json) under `.local/robot-worlds/work/` and [48 customs responses](customs-files.json) under `.local/robot-trade/work/`. The PDF check requires cached `cryptography==51.0.1`. All downloads are separate from replay.
+
+Run `just verify-proofs` for the formal library and [reader](../../proofs/CheckVintage.lean), which checks 11 [fleet rows](vintage.json) and three [customs rows](robot-trade.json) against the applications. [The program](vintage.py) checks sensitivity and 11 age cutoffs separately. This is exploratory except for the [locked customs comparison](trade-plan.md).

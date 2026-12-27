@@ -1,0 +1,427 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:robots-selection",
+      "title": "Frozen signs, thresholds, compared populations and estimation rules",
+      "status": "observed",
+      "test": "Recompute the digest from the dated plan and scorer. Review what was visible before extraction."
+    },
+    {
+      "id": "evidence:robots-border",
+      "title": "World and bilateral 2025 quantities for two HS subheadings, including unavailable measures",
+      "status": "observed",
+      "test": "Check all partner counts, units, estimation flags and code definitions in the three reports."
+    },
+    {
+      "id": "evidence:robots-history",
+      "title": "Separate 2022 to 2024 reports and estimates for the same two categories",
+      "status": "observed",
+      "test": "Inspect reporting years, estimation flags and absent mass before inferring a trend."
+    },
+    {
+      "id": "evidence:robots-sets",
+      "title": "Chinese factory output in sets and a Japanese trade-association series including dedicated robots",
+      "status": "observed",
+      "test": "Check official scope and reporting definitions before combining with border measures."
+    },
+    {
+      "id": "claim:robots-score",
+      "title": "Three prespecified physical calls pass and four stay open under the required mass support",
+      "status": "observed",
+      "test": "Repeat with revised national weights under the original coverage rules. No replacement by item or dollar scores."
+    },
+    {
+      "id": "claim:robots-weight",
+      "title": "China exports more items in both headings but imports 12,401 net tonnes in 847950",
+      "status": "exploratory",
+      "test": "Use payloads, accepted hours and matched robot types to check whether gross mass reflects useful service."
+    },
+    {
+      "id": "claim:robots-trend",
+      "title": "Persistent item discrepancies in Japanese shipments coexist with a 1.35 percent 2025 US value discrepancy",
+      "status": "exploratory",
+      "test": "Reconcile the paired reports across headings, dates, origin conventions and year boundaries."
+    },
+    {
+      "id": "assumption:robots-common",
+      "title": "Same-year matches require one import and one export item within the two selected headings",
+      "status": "scenario",
+      "test": "Check packing lists, bundles and intermediate routes for a many-to-one or delayed match."
+    },
+    {
+      "id": "model:robots-budget",
+      "title": "Largest feasible number of one-to-one pairs when category changes have a count budget",
+      "status": "scenario",
+      "test": "Enumerate small contingency tables and compare each budget with the exact ceiling."
+    },
+    {
+      "id": "claim:robots-mirror",
+      "title": "At least 16,718 US import items remain unmatched and the largest match requires 13,160 category changes",
+      "status": "conditional",
+      "test": "Find a lawful larger one-to-one pairing inside the same two annual reports, then repeat after extending dates and codes."
+    },
+    {
+      "id": "assumption:robots-universe",
+      "title": "One common machine unit, two customs headings, same-year production, installation and export accounting",
+      "status": "scenario",
+      "test": "Match factory sets and customer commissioning to customs declarations. Check other uses, stock changes and missing codes separately."
+    },
+    {
+      "id": "claim:robots-residual",
+      "title": "The common-unit accounting leaves at least 123,555 US incoming units and 306,808 Chinese net units to reconcile",
+      "status": "conditional",
+      "test": "Measure coverage, stock accumulation and other destinations. Check that domestic production cannot reduce the US residual on its own."
+    },
+    {
+      "id": "claim:robots-preregistered",
+      "title": "Seven individual physical trade judgments and an eligibility rule were fixed before extraction",
+      "status": "observed",
+      "test": "Check the two file digests against the dated commit and identify prior exposure to value claims."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/trade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robots-score"
+      ],
+      "locator": "research/capital-worlds/trade.md#frozen-test",
+      "reason": "Keep prespecified results distinct from further tests."
+    },
+    {
+      "source": "research/capital-worlds/trade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robots-weight",
+        "claim:robots-trend"
+      ],
+      "locator": "research/capital-worlds/trade.md#where-the-surplus-comes-from",
+      "reason": "Split the categories, change measure and inspect the earlier periods."
+    },
+    {
+      "source": "research/capital-worlds/trade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robots-mirror",
+        "claim:robots-residual"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "One-to-one correspondence and a common accounting population are separate restrictions."
+    },
+    {
+      "source": "research/capital-worlds/trade.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot_trade.py",
+        "research/capital-worlds/test_robot_trade.py",
+        "proofs/CheckVintage.lean",
+        "lean:Studies.RobotTrade.comparison"
+      ],
+      "locator": "research/capital-worlds/trade.md#replay",
+      "reason": "Reproduce coverage, scores and conditional quantity comparisons."
+    },
+    {
+      "source": "research/capital-worlds/trade.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/customs-files.json",
+        "research/capital-worlds/robot-trade.json",
+        "research/capital-worlds/fleet-evidence.json",
+        "research/capital-worlds/trade-plan.md",
+        "research/capital-worlds/fleets.md"
+      ],
+      "locator": "research/capital-worlds/trade.md#replay",
+      "reason": "Manifest and result files cover both the protocol and exploratory diagnostics."
+    },
+    {
+      "source": "evidence:robots-selection",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_calls.py",
+        "research/capital-worlds/trade-lock.json",
+        "research/capital-worlds/trade-plan.md"
+      ],
+      "locator": "research/capital-worlds/trade.md#frozen-test",
+      "reason": "The digest covers both the protocol and callable scoring routine."
+    },
+    {
+      "source": "evidence:robots-selection",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/cntrad25.pdf",
+        "claim:mirror-transfer"
+      ],
+      "locator": "research/capital-worlds/trade.md#frozen-test",
+      "reason": "A broader customs basket and an earlier mirror check were known before extraction."
+    },
+    {
+      "source": "evidence:robots-border",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/codes.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/jpfaq.pdf",
+        "research/capital-worlds/customs-files.json#/documents/2025-156-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-156-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-156-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-156-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-392-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-392-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-392-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-392-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-842-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-842-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-842-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-842-X-847950.json",
+        "research/capital-worlds/robot_trade.py"
+      ],
+      "locator": "research/capital-worlds/trade.md#frozen-test",
+      "reason": "The twelve dated inputs include the missing and estimated mass fields, plus the scoreable counts."
+    },
+    {
+      "source": "evidence:robots-history",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/customs-files.json#/documents/2022-156-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-156-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-156-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-156-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-392-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-392-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-392-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-392-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-842-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-842-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-842-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-842-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-156-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-156-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-156-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-156-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-392-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-392-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-392-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-392-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-842-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-842-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-842-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-842-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-156-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-156-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-156-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-156-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-392-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-392-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-392-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-392-X-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-842-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-842-M-847950.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-842-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-842-X-847950.json",
+        "research/capital-worlds/robot_trade.py"
+      ],
+      "locator": "research/capital-worlds/trade.md#where-the-surplus-comes-from",
+      "reason": "The 36 earlier tables are for exploratory checks only."
+    },
+    {
+      "source": "evidence:robots-sets",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/cnprod25pre.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/cnprod25.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/nbs25zh.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/jara-2025.pdf",
+        "research/capital-worlds/fleet.py"
+      ],
+      "locator": "research/capital-worlds/trade.md#why-no-import-penetration-ratio",
+      "reason": "Compare national production and the industry survey with differently defined border totals."
+    },
+    {
+      "source": "claim:robots-score",
+      "relation": "uses",
+      "targets": [
+        "evidence:robots-selection",
+        "evidence:robots-border",
+        "field:research/capital-worlds/robot-trade.json#/year/2025/pooled/156/netWgt/share_392_pct"
+      ],
+      "locator": "research/capital-worlds/trade.md#frozen-test",
+      "reason": "Every required mass entry must pass, including both recipients for the joint mirror prediction."
+    },
+    {
+      "source": "claim:robots-weight",
+      "relation": "uses",
+      "targets": [
+        "evidence:robots-border",
+        "field:research/capital-worlds/robot-trade.json#/separate_2025/847950/156/netWgt/net_exports",
+        "field:research/capital-worlds/robot-trade.json#/separate_2025/842870/156/netWgt/net_exports"
+      ],
+      "locator": "research/capital-worlds/trade.md#where-the-surplus-comes-from",
+      "reason": "Net exports in grams are computed separately for each code."
+    },
+    {
+      "source": "claim:robots-trend",
+      "relation": "uses",
+      "targets": [
+        "evidence:robots-history",
+        "evidence:robots-border",
+        "field:research/capital-worlds/robot-trade.json#/year/2025/Japan_mirror/842/value_gap_pct",
+        "field:research/capital-worlds/robot-trade.json#/year/2025/Japan_mirror/842/gap_pct"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "Exports less imports over recipient imports by measure with unsupported years left open."
+    },
+    {
+      "source": "model:robots-budget",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Reclassification.fits",
+        "lean:ResearchLab.Reclassification.upper",
+        "research/capital-worlds/robot_trade.py"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "The two categories and shared switch budget define a small integer program."
+    },
+    {
+      "source": "model:robots-budget",
+      "relation": "assumes",
+      "targets": [
+        "assumption:robots-common"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "Every pair consumes one slot in each report."
+    },
+    {
+      "source": "model:robots-budget",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Reclassification.limit",
+        "lean:ResearchLab.Reclassification.sharp",
+        "lean:ResearchLab.Reclassification.possible"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "A construction meets the three simultaneous upper bounds."
+    },
+    {
+      "source": "claim:robots-mirror",
+      "relation": "uses",
+      "targets": [
+        "model:robots-budget",
+        "evidence:robots-border",
+        "lean:Studies.RobotTrade.mirror",
+        "field:research/capital-worlds/robot-trade.json#/year/2025/Japan_mirror/842/missing_at_least",
+        "field:research/capital-worlds/robot-trade.json#/year/2025/Japan_mirror/842/changes_for_max"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "Run the maximum match for both destinations and retain the necessary changes and missing import count."
+    },
+    {
+      "source": "claim:robots-mirror",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RobotTrade.minimum",
+        "lean:Studies.RobotTrade.unpaired",
+        "lean:Studies.RobotTrade.china"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "The report counts bound every possible pair table."
+    },
+    {
+      "source": "claim:robots-mirror",
+      "relation": "context",
+      "targets": [
+        "claim:diversion-limit",
+        "claim:mirror-transfer"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "Prior work motivates alternative routes, classification and timing checks."
+    },
+    {
+      "source": "claim:robots-residual",
+      "relation": "uses",
+      "targets": [
+        "evidence:robots-border",
+        "evidence:robots-sets",
+        "evidence:fleets-age",
+        "field:research/capital-worlds/robot-trade.json#/shared_universe_check/us_imports_minus_uses",
+        "field:research/capital-worlds/robot-trade.json#/shared_universe_check/china_supply_minus_use"
+      ],
+      "locator": "research/capital-worlds/trade.md#why-no-import-penetration-ratio",
+      "reason": "Installation and production units come from outside the trade reports."
+    },
+    {
+      "source": "claim:robots-residual",
+      "relation": "assumes",
+      "targets": [
+        "assumption:robots-universe"
+      ],
+      "locator": "research/capital-worlds/trade.md#why-no-import-penetration-ratio",
+      "reason": "This premise is tested by the size of the imbalance."
+    },
+    {
+      "source": "claim:robots-residual",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RobotTrade.accounting"
+      ],
+      "locator": "research/capital-worlds/trade.md#why-no-import-penetration-ratio",
+      "reason": "After assigning all reported uses to imported machines, any US domestic supply weakly increases residual supply."
+    },
+    {
+      "source": "q:capacity.mirrors",
+      "relation": "context",
+      "targets": [
+        "claim:robots-score",
+        "claim:robots-mirror"
+      ],
+      "locator": "research/capital-worlds/trade.md#a-bound-on-the-mirror-discrepancy",
+      "reason": "The budget quantifies the limit of reclassification without resolving bilateral mass or timing."
+    },
+    {
+      "source": "q:capacity.origins",
+      "relation": "context",
+      "targets": [
+        "claim:robots-residual"
+      ],
+      "locator": "research/capital-worlds/trade.md#why-no-import-penetration-ratio",
+      "reason": "A customer installation needs a separate link to the border declaration."
+    },
+    {
+      "source": "research/capital-worlds/trade-plan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robots-preregistered"
+      ],
+      "locator": "research/capital-worlds/trade-plan.md#seven-predictions",
+      "reason": "Scope and budget were published before scoring within the lab."
+    },
+    {
+      "source": "claim:robots-preregistered",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_calls.py",
+        "research/capital-worlds/trade-lock.json"
+      ],
+      "locator": "research/capital-worlds/trade-plan.md#seven-predictions",
+      "reason": "The scorer and its receipt fix both measures and boundary rules."
+    },
+    {
+      "source": "research/capital-worlds/trade-plan.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/cntrad25.pdf",
+        "claim:mirror-transfer"
+      ],
+      "locator": "research/capital-worlds/trade-plan.md",
+      "reason": "Prior exposure to a broader trade basket and a discrepancy threshold is disclosed."
+    },
+    {
+      "source": "research/capital-worlds/trade.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/cntrad25.pdf"
+      ],
+      "locator": "research/capital-worlds/trade.md#frozen-test",
+      "reason": "The report informed the calls by value for a different basket. It supplied no quantity to this score."
+    }
+  ]
+}

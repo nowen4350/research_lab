@@ -5372,6 +5372,47 @@
         "ResearchLab.Rationing.cost"
       ]
     },
+    "ResearchLab.Reclassification.fits": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/Reclassification.lean",
+      "uses": []
+    },
+    "ResearchLab.Reclassification.limit": {
+      "kind": "theorem",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/Reclassification.lean",
+      "uses": [
+        "ResearchLab.Reclassification.fits",
+        "ResearchLab.Reclassification.upper"
+      ]
+    },
+    "ResearchLab.Reclassification.possible": {
+      "kind": "theorem",
+      "line": 31,
+      "path": "proofs/ResearchLab/Economics/Reclassification.lean",
+      "uses": [
+        "ResearchLab.Reclassification.fits",
+        "ResearchLab.Reclassification.limit",
+        "ResearchLab.Reclassification.sharp",
+        "ResearchLab.Reclassification.upper"
+      ]
+    },
+    "ResearchLab.Reclassification.sharp": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/Reclassification.lean",
+      "uses": [
+        "ResearchLab.Reclassification.fits",
+        "ResearchLab.Reclassification.upper"
+      ]
+    },
+    "ResearchLab.Reclassification.upper": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/Reclassification.lean",
+      "uses": []
+    },
     "ResearchLab.Reconciliation.agrees": {
       "kind": "def",
       "line": 11,
@@ -7455,6 +7496,127 @@
       "path": "proofs/ResearchLab/Economics/VerifiedSignal.lean",
       "uses": [
         "ResearchLab.CheapTalk.pay"
+      ]
+    },
+    "ResearchLab.Vintage.covers": {
+      "kind": "theorem",
+      "line": 85,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.declines",
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.newer",
+        "ResearchLab.Vintage.profiles",
+        "ResearchLab.Vintage.service"
+      ]
+    },
+    "ResearchLab.Vintage.cutoff": {
+      "kind": "theorem",
+      "line": 57,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.first",
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.service"
+      ]
+    },
+    "ResearchLab.Vintage.declines": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": []
+    },
+    "ResearchLab.Vintage.envelope": {
+      "kind": "theorem",
+      "line": 101,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.newer"
+      ]
+    },
+    "ResearchLab.Vintage.first": {
+      "kind": "def",
+      "line": 55,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": []
+    },
+    "ResearchLab.Vintage.floor_split": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.service"
+      ]
+    },
+    "ResearchLab.Vintage.mass": {
+      "kind": "def",
+      "line": 8,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": []
+    },
+    "ResearchLab.Vintage.mass_le": {
+      "kind": "theorem",
+      "line": 92,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass"
+      ]
+    },
+    "ResearchLab.Vintage.need": {
+      "kind": "def",
+      "line": 115,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": []
+    },
+    "ResearchLab.Vintage.newer": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass"
+      ]
+    },
+    "ResearchLab.Vintage.profiles": {
+      "kind": "theorem",
+      "line": 72,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.cutoff",
+        "ResearchLab.Vintage.declines",
+        "ResearchLab.Vintage.first",
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.newer",
+        "ResearchLab.Vintage.scaled",
+        "ResearchLab.Vintage.service"
+      ]
+    },
+    "ResearchLab.Vintage.scaled": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.declines",
+        "ResearchLab.Vintage.floor_split",
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.service"
+      ]
+    },
+    "ResearchLab.Vintage.service": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass"
+      ]
+    },
+    "ResearchLab.Vintage.sufficient": {
+      "kind": "theorem",
+      "line": 117,
+      "path": "proofs/ResearchLab/Economics/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.need"
       ]
     },
     "ResearchLab.WarningTest.Attains": {
@@ -12661,6 +12823,55 @@
         "Studies.RobotParts.Part"
       ]
     },
+    "Studies.RobotTrade.accounting": {
+      "kind": "theorem",
+      "line": 39,
+      "path": "proofs/Studies/RobotTrade.lean",
+      "uses": []
+    },
+    "Studies.RobotTrade.china": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/Studies/RobotTrade.lean",
+      "uses": [
+        "ResearchLab.Reclassification.upper"
+      ]
+    },
+    "Studies.RobotTrade.comparison": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/RobotTrade.lean",
+      "uses": [
+        "Studies.RobotTrade.mirror"
+      ]
+    },
+    "Studies.RobotTrade.minimum": {
+      "kind": "theorem",
+      "line": 20,
+      "path": "proofs/Studies/RobotTrade.lean",
+      "uses": [
+        "ResearchLab.Reclassification.fits",
+        "ResearchLab.Reclassification.possible"
+      ]
+    },
+    "Studies.RobotTrade.mirror": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/RobotTrade.lean",
+      "uses": [
+        "ResearchLab.Reclassification.upper"
+      ]
+    },
+    "Studies.RobotTrade.unpaired": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/Studies/RobotTrade.lean",
+      "uses": [
+        "ResearchLab.Reclassification.fits",
+        "ResearchLab.Reclassification.limit",
+        "ResearchLab.Reclassification.upper"
+      ]
+    },
     "Studies.Robotics.magnet_floor": {
       "kind": "theorem",
       "line": 9,
@@ -13768,6 +13979,264 @@
         "Studies.Vehicles.recent"
       ]
     },
+    "Studies.Vintage.age_order": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.envelope",
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.newer",
+        "Studies.Vintage.bounds",
+        "Studies.Vintage.china",
+        "Studies.Vintage.high",
+        "Studies.Vintage.inside",
+        "Studies.Vintage.low",
+        "Studies.Vintage.usa"
+      ]
+    },
+    "Studies.Vintage.all_gains": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.declines",
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.newer",
+        "ResearchLab.Vintage.profiles",
+        "ResearchLab.Vintage.service",
+        "Studies.Vintage.age_order",
+        "Studies.Vintage.china",
+        "Studies.Vintage.inside",
+        "Studies.Vintage.usa"
+      ]
+    },
+    "Studies.Vintage.all_new": {
+      "kind": "def",
+      "line": 151,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.need"
+      ]
+    },
+    "Studies.Vintage.band": {
+      "kind": "theorem",
+      "line": 138,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "Studies.Vintage.partition"
+      ]
+    },
+    "Studies.Vintage.bounds": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.mass_le",
+        "Studies.Vintage.high",
+        "Studies.Vintage.inside",
+        "Studies.Vintage.low"
+      ]
+    },
+    "Studies.Vintage.cases": {
+      "kind": "def",
+      "line": 84,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "Studies.Vintage.orders",
+        "Studies.Vintage.point"
+      ]
+    },
+    "Studies.Vintage.china": {
+      "kind": "def",
+      "line": 8,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": []
+    },
+    "Studies.Vintage.cn": {
+      "kind": "def",
+      "line": 118,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": []
+    },
+    "Studies.Vintage.comparison": {
+      "kind": "def",
+      "line": 169,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "Studies.Vintage.all_new",
+        "Studies.Vintage.cases",
+        "Studies.Vintage.china",
+        "Studies.Vintage.cn",
+        "Studies.Vintage.published",
+        "Studies.Vintage.us",
+        "Studies.Vintage.usa"
+      ]
+    },
+    "Studies.Vintage.eligibility": {
+      "kind": "theorem",
+      "line": 147,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": []
+    },
+    "Studies.Vintage.high": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "Studies.Vintage.point"
+      ]
+    },
+    "Studies.Vintage.inside": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "Studies.Vintage.high",
+        "Studies.Vintage.low"
+      ]
+    },
+    "Studies.Vintage.low": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "Studies.Vintage.point"
+      ]
+    },
+    "Studies.Vintage.one_way": {
+      "kind": "theorem",
+      "line": 47,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.covers",
+        "ResearchLab.Vintage.declines",
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.service",
+        "Studies.Vintage.age_order",
+        "Studies.Vintage.bounds",
+        "Studies.Vintage.china",
+        "Studies.Vintage.high",
+        "Studies.Vintage.inside",
+        "Studies.Vintage.low",
+        "Studies.Vintage.usa"
+      ]
+    },
+    "Studies.Vintage.orders": {
+      "kind": "def",
+      "line": 56,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.need"
+      ]
+    },
+    "Studies.Vintage.partition": {
+      "kind": "def",
+      "line": 134,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": []
+    },
+    "Studies.Vintage.point": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": []
+    },
+    "Studies.Vintage.published": {
+      "kind": "def",
+      "line": 121,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.need"
+      ]
+    },
+    "Studies.Vintage.retrofit": {
+      "kind": "def",
+      "line": 91,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.need"
+      ]
+    },
+    "Studies.Vintage.reversed": {
+      "kind": "theorem",
+      "line": 95,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.need",
+        "ResearchLab.Vintage.sufficient",
+        "Studies.Vintage.bounds",
+        "Studies.Vintage.china",
+        "Studies.Vintage.high",
+        "Studies.Vintage.inside",
+        "Studies.Vintage.low",
+        "Studies.Vintage.retrofit",
+        "Studies.Vintage.usa"
+      ]
+    },
+    "Studies.Vintage.sourcing": {
+      "kind": "theorem",
+      "line": 156,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.need",
+        "ResearchLab.Vintage.sufficient",
+        "Studies.Vintage.all_new"
+      ]
+    },
+    "Studies.Vintage.split_orders": {
+      "kind": "theorem",
+      "line": 60,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "ResearchLab.Vintage.mass",
+        "ResearchLab.Vintage.need",
+        "ResearchLab.Vintage.sufficient",
+        "Studies.Vintage.bounds",
+        "Studies.Vintage.china",
+        "Studies.Vintage.high",
+        "Studies.Vintage.inside",
+        "Studies.Vintage.low",
+        "Studies.Vintage.orders",
+        "Studies.Vintage.usa"
+      ]
+    },
+    "Studies.Vintage.three_rules": {
+      "kind": "theorem",
+      "line": 86,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "Studies.Vintage.cases",
+        "Studies.Vintage.china",
+        "Studies.Vintage.usa"
+      ]
+    },
+    "Studies.Vintage.two_countries": {
+      "kind": "theorem",
+      "line": 128,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": [
+        "Studies.Vintage.cn",
+        "Studies.Vintage.published",
+        "Studies.Vintage.us"
+      ]
+    },
+    "Studies.Vintage.us": {
+      "kind": "def",
+      "line": 119,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": []
+    },
+    "Studies.Vintage.usa": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/Vintage.lean",
+      "uses": []
+    },
     "Studies.Weights.challenger": {
       "kind": "def",
       "line": 22,
@@ -14105,6 +14574,7 @@
     "proofs/ResearchLab/Economics/QueueDecision.lean": "7b25b9d885f4e2358cdc0cb0ed478565865e06679346a930240f5821288b4224",
     "proofs/ResearchLab/Economics/RateComparison.lean": "e4e1fef925db7f6be296ad6417875dd9b3dd47e58fb310b15446328c290ca351",
     "proofs/ResearchLab/Economics/Rationing.lean": "6b5c5703190c935ae94995382eec4600c3e1989ae9bb76b532174e584e9be223",
+    "proofs/ResearchLab/Economics/Reclassification.lean": "e397431a92abaa954d01a7b7e405e352b8a5edc4cc09460a350cab2bf7bb8e3f",
     "proofs/ResearchLab/Economics/Reconciliation.lean": "12678685675f0cfb14fbb1571b03996a489f5a07a55f1e42d9e505dd79554847",
     "proofs/ResearchLab/Economics/Refusal.lean": "2b7003e08c7b6806c3c7c1ca67ba5c5243e5cfeda023631e6c8b7fcbfe8f32f8",
     "proofs/ResearchLab/Economics/Relief.lean": "0ce63531ea317190a4d091eb63ed99e4d6f85379c8e78694f5ffe566444102ee",
@@ -14127,6 +14597,7 @@
     "proofs/ResearchLab/Economics/TwoDates.lean": "12d85cef962ac72392f8339fa196ffb8f9726643297bdd4ea88bef6e8db1d866",
     "proofs/ResearchLab/Economics/UnitValues.lean": "aa73f4861108351a36bc694a750cda8f73344336f62b40f659feb779c4299f45",
     "proofs/ResearchLab/Economics/VerifiedSignal.lean": "b8aa8d11f7dd57e17249005d017765757c47e176ea184113ea532f65325d0477",
+    "proofs/ResearchLab/Economics/Vintage.lean": "be3bba0bde2954af8df35f68a2b405a50765f4ed5839e87e3c8abb92de736b7e",
     "proofs/ResearchLab/Economics/WarningTest.lean": "6d752c7afe9ae82cf406b990d3f85bb23e6fc6bc4fb29a10d469442058a35148",
     "proofs/ResearchLab/Economics/Workstream.lean": "5355564105eacf4f722e000033614977b7da627656f5eb4b9e4486dfb21b03ce",
     "proofs/ResearchLab/Incentives.lean": "51c7242b43597d8faae9012cf46f2e0fe9d8731d72f13f9f06c105cee20299cf",
@@ -14186,6 +14657,7 @@
     "proofs/Studies/ResidentSessions.lean": "d53fc9ea89b263b4177fde7522a1a51a933deabd85a8ce3ccf99b46d85644692",
     "proofs/Studies/ResourceWarnings.lean": "6c3a853b29eb2479b9e842b2f3deda96dfaf02be296077b3521790250ba6386f",
     "proofs/Studies/RobotParts.lean": "5a304f1fbaf8802fe80922682a07651b0c418eaf8b9fd9cbd7d2ddaa7385a219",
+    "proofs/Studies/RobotTrade.lean": "5a023536d96db82e0859aa12f3abdd3718ea3fed299eb2f662f49ece55e81e61",
     "proofs/Studies/Robotics.lean": "5a9d447eb31a33a5e5ad4fb55eb262e25a0a80f64529e23aa3d7ee277234585f",
     "proofs/Studies/ScarceInputs.lean": "affde1a076a73f83727133572350913119a946cbab048cb6767810854744d3b8",
     "proofs/Studies/SecondRead.lean": "dab1434cfae4bb7d4e6ce58c84f043a6eef9c3c62d80ecd7981e823932505966",
@@ -14203,6 +14675,7 @@
     "proofs/Studies/TradeSpread.lean": "0cf1f5c67885da2d039aaec894caa310950806b1b5106331e69f17ceea28409e",
     "proofs/Studies/Validation.lean": "2c35cc43bee651b68fa47728be00944b03014eb1e7e2b7dea7d6027394489570",
     "proofs/Studies/Vehicles.lean": "d62910d8d4c13e52c03bfc94cc0e75353c59019984c0b2a615d8c8b637000f27",
+    "proofs/Studies/Vintage.lean": "346286e67e32e1903915cc1e1a7af43f037b1c2055da036578029c6b755cf2e4",
     "proofs/Studies/Weights.lean": "0d54f59e0fe4e90e8486a0cc1a88fd295fa3426635152c7af989676dddb33e10",
     "proofs/Studies/WorkPower.lean": "77b95805850a5186f7987ccebf032fbd4bd432886858941f08e86dcc7c988ab3",
     "research/early-warning/Warning.lean": "dca4800259351ebc8e0e952fd04865f43e68534c28642c0c3d4e3a047affc403",

@@ -1,0 +1,293 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:fleets-stock",
+      "title": "IFR estimates, annual flow totals and withdrawal arithmetic at customer locations",
+      "status": "observed",
+      "test": "Compare prior releases with JARA by year. Separate revisions, downstream shipment lags and early withdrawals in an owner census."
+    },
+    {
+      "id": "evidence:fleets-age",
+      "title": "Seven panels of installation flows, sectors and domestic versus foreign suppliers",
+      "status": "observed",
+      "test": "Re-read the images, years in common and recent totals. Verify the Chinese general industry subtotal and the unassigned US row."
+    },
+    {
+      "id": "evidence:fleets-workers",
+      "title": "Reported density denominators and two census employment populations",
+      "status": "observed",
+      "test": "Obtain the denominator vintage from IFR and reconcile employee and self-employed categories to the 2023 census."
+    },
+    {
+      "id": "evidence:fleets-output",
+      "title": "Vehicle production in three calendar years, and two additional 2025 measures",
+      "status": "observed",
+      "test": "Reconcile vehicle types, component plants, assembly counts, re-exports and model years to a fixed production population."
+    },
+    {
+      "id": "evidence:fleets-location",
+      "title": "Multi-country robot manufacturer statements and a controller factory timeline",
+      "status": "observed",
+      "test": "Check realized shares, customer geography, controller origins, output and external supply at each plant."
+    },
+    {
+      "id": "claim:fleets-scale",
+      "title": "China leads by stock and annual installations while the US leads per manufacturing worker in 2025",
+      "status": "observed",
+      "test": "Rebuild each measure with the same reference date, regional scope and definition. Check what survives a service-hour denominator."
+    },
+    {
+      "id": "claim:fleets-revision",
+      "title": "The broad Chinese census count reproduces the prior density implied by the revision within rounding",
+      "status": "exploratory",
+      "test": "Obtain the actual employment series or find a different population inside the 140.85 to 142.92 interval."
+    },
+    {
+      "id": "claim:fleets-auto",
+      "title": "More automotive robots per million locally produced vehicles in China in all three years, even assigning unallocated US additions to autos",
+      "status": "observed",
+      "test": "Repeat with matched tasks and vehicle models. Check supplier plants supplying several countries and unallocated installations."
+    },
+    {
+      "id": "claim:fleets-mix",
+      "title": "A 55 percent domestic supplier flow in China can coexist with foreign-brand local assembly",
+      "status": "observed",
+      "test": "Disaggregate volume by parent, production site, controlled software, spare parts and final user."
+    },
+    {
+      "id": "assumption:fleets-life",
+      "title": "Each installation remains for 12 years, with old chart entries within half of one thousand",
+      "status": "scenario",
+      "test": "Check against retirement histories. Use surviving service and compare a 15-year window."
+    },
+    {
+      "id": "claim:fleets-four",
+      "title": "Including 2022 changes the Chinese domestic supplier group from a majority to a minority of recent installations",
+      "status": "conditional",
+      "test": "Recalculate with group-specific retirement schedules, revisions and exact brand counts."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/fleets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:fleets-scale"
+      ],
+      "locator": "research/capital-worlds/fleets.md#which-counts-can-be-compared",
+      "reason": "Market size and per-worker exposure order differently."
+    },
+    {
+      "source": "research/capital-worlds/fleets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:fleets-revision"
+      ],
+      "locator": "research/capital-worlds/fleets.md#how-a-denominator-moved-china",
+      "reason": "The comparison tests one candidate explanation of a series break."
+    },
+    {
+      "source": "research/capital-worlds/fleets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:fleets-auto"
+      ],
+      "locator": "research/capital-worlds/fleets.md#physical-activity-in-autos",
+      "reason": "A physical use denominator avoids using sales as volumes."
+    },
+    {
+      "source": "research/capital-worlds/fleets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:fleets-mix",
+        "claim:fleets-four"
+      ],
+      "locator": "research/capital-worlds/fleets.md#supplier-group-and-plant-location",
+      "reason": "The age window and locations qualify an inference about domestic suppliers."
+    },
+    {
+      "source": "evidence:fleets-stock",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/jara25.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/wr26.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/wr25.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/ifr-aa24.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/ifrdef.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/methods25.pdf",
+        "research/capital-worlds/fleet.py"
+      ],
+      "locator": "research/capital-worlds/fleets.md#which-counts-can-be-compared",
+      "reason": "Use annual installations and operational stocks, checking the statistical definition and earlier estimates."
+    },
+    {
+      "source": "evidence:fleets-age",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/slides.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/slides25.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/cn26.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/cn26zh.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/us26.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/wr24cn.pdf",
+        "research/capital-worlds/fleet.py"
+      ],
+      "locator": "research/capital-worlds/fleets.md#physical-activity-in-autos",
+      "reason": "The sector additions, domestic split and old cohorts come from reviewed figures with cross-checks on text totals."
+    },
+    {
+      "source": "assumption:fleets-life",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/methods25.pdf",
+        "evidence:fleets-age"
+      ],
+      "locator": "research/capital-worlds/fleets.md#which-counts-can-be-compared",
+      "reason": "Use the IFR convention as a scenario and preserve the warning about a longer life."
+    },
+    {
+      "source": "evidence:fleets-workers",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/ifr-dens23.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/dens26.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/ifr-dens25-de.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/ifrdensity24.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/census2.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/census2zh.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/census3.html"
+      ],
+      "locator": "research/capital-worlds/fleets.md#how-a-denominator-moved-china",
+      "reason": "Test alternative denominators against reported levels, Chinese categories and implied prior growth."
+    },
+    {
+      "source": "evidence:fleets-output",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/vehicle25.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/cnprod25pre.html",
+        "research/capital-worlds/fleet-evidence.json#/documents/g17-25.pdf"
+      ],
+      "locator": "research/capital-worlds/fleets.md#physical-activity-in-autos",
+      "reason": "A consistent cross-country table is checked against two national totals with differing definitions."
+    },
+    {
+      "source": "evidence:fleets-location",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/cnabb.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/cnabb25.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/usabb.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/usabb23.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/fanuc.pdf"
+      ],
+      "locator": "research/capital-worlds/fleets.md#supplier-group-and-plant-location",
+      "reason": "Distinguish realized local production, declared expansion and assembly tasks."
+    },
+    {
+      "source": "claim:fleets-scale",
+      "relation": "uses",
+      "targets": [
+        "evidence:fleets-stock",
+        "evidence:fleets-age",
+        "evidence:fleets-workers",
+        "field:research/capital-worlds/vintage.json#/comparison/stock_ratio",
+        "field:research/capital-worlds/vintage.json#/comparison/density_ratio",
+        "field:research/capital-worlds/vintage.json#/comparison/addition_ratio"
+      ],
+      "locator": "research/capital-worlds/fleets.md#which-counts-can-be-compared",
+      "reason": "Stocks, flows and employees are distinct populations."
+    },
+    {
+      "source": "claim:fleets-revision",
+      "relation": "uses",
+      "targets": [
+        "evidence:fleets-workers",
+        "evidence:fleets-stock",
+        "field:research/capital-worlds/vintage.json#/comparison/census_both",
+        "field:research/capital-worlds/vintage.json#/comparison/census_legal_entities",
+        "field:research/capital-worlds/vintage.json#/comparison/china_2023_implied"
+      ],
+      "locator": "research/capital-worlds/fleets.md#how-a-denominator-moved-china",
+      "reason": "The calculation holds the machine count fixed while changing the worker population."
+    },
+    {
+      "source": "claim:fleets-auto",
+      "relation": "uses",
+      "targets": [
+        "evidence:fleets-output",
+        "evidence:fleets-age",
+        "field:research/capital-worlds/vintage.json#/comparison/auto/2/ratio",
+        "field:research/capital-worlds/vintage.json#/comparison/auto/2/ratio_if_all_unknown_us_auto"
+      ],
+      "locator": "research/capital-worlds/fleets.md#physical-activity-in-autos",
+      "reason": "Stress the upper numerator in the US per-vehicle series."
+    },
+    {
+      "source": "claim:fleets-mix",
+      "relation": "uses",
+      "targets": [
+        "evidence:fleets-age",
+        "evidence:fleets-location",
+        "research/capital-worlds/fleet-evidence.json#/documents/ifr-clean.html"
+      ],
+      "locator": "research/capital-worlds/fleets.md#supplier-group-and-plant-location",
+      "reason": "Supplier-group sales and geographic production describe different features of the same industry."
+    },
+    {
+      "source": "claim:fleets-four",
+      "relation": "uses",
+      "targets": [
+        "evidence:fleets-age",
+        "evidence:fleets-stock",
+        "research/capital-worlds/vintage.py",
+        "field:research/capital-worlds/vintage.json#/supply_share_pct/3/0",
+        "field:research/capital-worlds/vintage.json#/supply_share_pct/4/1",
+        "field:research/capital-worlds/vintage.json#/supply_share_pct/12/1"
+      ],
+      "locator": "research/capital-worlds/fleets.md#supplier-group-and-plant-location",
+      "reason": "Bound domestic counts by rounded components and estimated stock."
+    },
+    {
+      "source": "claim:fleets-four",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fleets-life"
+      ],
+      "locator": "research/capital-worlds/fleets.md#supplier-group-and-plant-location",
+      "reason": "Grouping survivors by installation year uses the same life across suppliers."
+    },
+    {
+      "source": "research/capital-worlds/fleets.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json",
+        "research/capital-worlds/vintage.json",
+        "research/capital-worlds/test_vintage.py"
+      ],
+      "locator": "research/capital-worlds/fleets.md#measurement-check",
+      "reason": "The evidence ledger covers paper searches and adjacent checks. Use the numerical fields individually for the claims."
+    },
+    {
+      "source": "research/capital-worlds/fleets.md",
+      "relation": "context",
+      "targets": [
+        "research/production-graph/magnet-hours.md",
+        "claim:autonomy-ambiguity",
+        "evidence:plan-robotics"
+      ],
+      "locator": "research/capital-worlds/fleets.md#supplier-group-and-plant-location",
+      "reason": "The prior studies motivate looking for service, manufacturing location and factory reproduction evidence."
+    },
+    {
+      "source": "q:capacity.robots",
+      "relation": "context",
+      "targets": [
+        "claim:fleets-scale",
+        "claim:fleets-auto"
+      ],
+      "locator": "research/capital-worlds/fleets.md#which-counts-can-be-compared",
+      "reason": "These denominators do not measure complete magnet mass or retirement hours."
+    }
+  ]
+}

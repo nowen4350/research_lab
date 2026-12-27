@@ -86,3 +86,5 @@ import ResearchLab.Economics.DependencyPath
 import ResearchLab.Economics.LinearCertificate
 import ResearchLab.Economics.Scarcity
 import ResearchLab.Economics.Autonomy
+import ResearchLab.Economics.Vintage
+import ResearchLab.Economics.Reclassification
