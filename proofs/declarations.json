@@ -5020,6 +5020,97 @@
         "ResearchLab.QualificationWait.low"
       ]
     },
+    "ResearchLab.QualifiedFlow.block": {
+      "kind": "theorem",
+      "line": 34,
+      "path": "proofs/ResearchLab/Economics/QualifiedFlow.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.opening"
+      ]
+    },
+    "ResearchLab.QualifiedFlow.budget": {
+      "kind": "theorem",
+      "line": 83,
+      "path": "proofs/ResearchLab/Economics/QualifiedFlow.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.size",
+        "ResearchLab.QualifiedFlow.loss",
+        "ResearchLab.QualifiedFlow.phases",
+        "ResearchLab.QualifiedFlow.sharp"
+      ]
+    },
+    "ResearchLab.QualifiedFlow.closed": {
+      "kind": "theorem",
+      "line": 56,
+      "path": "proofs/ResearchLab/Economics/QualifiedFlow.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.QualifiedFlow.block",
+        "ResearchLab.QualifiedFlow.loss",
+        "ResearchLab.QualifiedFlow.phases"
+      ]
+    },
+    "ResearchLab.QualifiedFlow.deficit": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/QualifiedFlow.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.DatedSupply.peak",
+        "ResearchLab.DatedSupply.size"
+      ]
+    },
+    "ResearchLab.QualifiedFlow.enough_room": {
+      "kind": "theorem",
+      "line": 25,
+      "path": "proofs/ResearchLab/Economics/QualifiedFlow.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.DatedSupply.peak",
+        "ResearchLab.DatedSupply.size",
+        "ResearchLab.DatedSupply.total"
+      ]
+    },
+    "ResearchLab.QualifiedFlow.loss": {
+      "kind": "def",
+      "line": 52,
+      "path": "proofs/ResearchLab/Economics/QualifiedFlow.lean",
+      "uses": []
+    },
+    "ResearchLab.QualifiedFlow.phases": {
+      "kind": "def",
+      "line": 46,
+      "path": "proofs/ResearchLab/Economics/QualifiedFlow.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day"
+      ]
+    },
+    "ResearchLab.QualifiedFlow.sharp": {
+      "kind": "theorem",
+      "line": 70,
+      "path": "proofs/ResearchLab/Economics/QualifiedFlow.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.attained",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.opening",
+        "ResearchLab.DatedSupply.optimal",
+        "ResearchLab.DatedSupply.size",
+        "ResearchLab.QualifiedFlow.closed",
+        "ResearchLab.QualifiedFlow.deficit",
+        "ResearchLab.QualifiedFlow.loss",
+        "ResearchLab.QualifiedFlow.phases"
+      ]
+    },
     "ResearchLab.QueueDecision.added_loss": {
       "kind": "theorem",
       "line": 43,
@@ -9856,6 +9947,246 @@
         "Studies.Expansion.pulse"
       ]
     },
+    "Studies.ExportPause.Order": {
+      "kind": "structure",
+      "line": 14,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": []
+    },
+    "Studies.ExportPause.Order.Meets": {
+      "kind": "def",
+      "line": 33,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Possible",
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.capacity",
+        "Studies.ExportPause.Order.days"
+      ]
+    },
+    "Studies.ExportPause.Order.capacity": {
+      "kind": "def",
+      "line": 30,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.total",
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.days"
+      ]
+    },
+    "Studies.ExportPause.Order.days": {
+      "kind": "def",
+      "line": 24,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.QualifiedFlow.phases",
+        "Studies.ExportPause.Order"
+      ]
+    },
+    "Studies.ExportPause.Order.gap": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "ResearchLab.QualifiedFlow.loss",
+        "Studies.ExportPause.Order"
+      ]
+    },
+    "Studies.ExportPause.Order.stamp": {
+      "kind": "def",
+      "line": 44,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.gap"
+      ]
+    },
+    "Studies.ExportPause.Order.test": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.Possible",
+        "ResearchLab.DatedSupply.size",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.QualifiedFlow.enough_room",
+        "ResearchLab.QualifiedFlow.loss",
+        "ResearchLab.QualifiedFlow.phases",
+        "ResearchLab.QualifiedFlow.sharp",
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.Meets",
+        "Studies.ExportPause.Order.capacity",
+        "Studies.ExportPause.Order.days",
+        "Studies.ExportPause.Order.gap"
+      ]
+    },
+    "Studies.ExportPause.abrasive_third": {
+      "kind": "theorem",
+      "line": 118,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.Meets",
+        "Studies.ExportPause.Order.gap",
+        "Studies.ExportPause.Order.test",
+        "Studies.ExportPause.abrasives"
+      ]
+    },
+    "Studies.ExportPause.abrasives": {
+      "kind": "def",
+      "line": 115,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order"
+      ]
+    },
+    "Studies.ExportPause.battery_deadline": {
+      "kind": "theorem",
+      "line": 79,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order.Meets",
+        "Studies.ExportPause.Order.gap",
+        "Studies.ExportPause.Order.test",
+        "Studies.ExportPause.fullAward"
+      ]
+    },
+    "Studies.ExportPause.buffered": {
+      "kind": "def",
+      "line": 57,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order"
+      ]
+    },
+    "Studies.ExportPause.certificates": {
+      "kind": "def",
+      "line": 126,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.abrasives",
+        "Studies.ExportPause.buffered",
+        "Studies.ExportPause.fullAward",
+        "Studies.ExportPause.petroleum",
+        "Studies.ExportPause.priority",
+        "Studies.ExportPause.proRata",
+        "Studies.ExportPause.sharedAward",
+        "Studies.ExportPause.vehicles"
+      ]
+    },
+    "Studies.ExportPause.direct_ten_percent": {
+      "kind": "theorem",
+      "line": 108,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.Meets",
+        "Studies.ExportPause.Order.gap",
+        "Studies.ExportPause.Order.test",
+        "Studies.ExportPause.petroleum",
+        "Studies.ExportPause.vehicles"
+      ]
+    },
+    "Studies.ExportPause.fullAward": {
+      "kind": "def",
+      "line": 73,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order"
+      ]
+    },
+    "Studies.ExportPause.half_award": {
+      "kind": "theorem",
+      "line": 94,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.Meets",
+        "Studies.ExportPause.Order.gap",
+        "Studies.ExportPause.Order.test",
+        "Studies.ExportPause.sharedAward"
+      ]
+    },
+    "Studies.ExportPause.late_supply": {
+      "kind": "theorem",
+      "line": 86,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.Meets",
+        "Studies.ExportPause.Order.gap",
+        "Studies.ExportPause.Order.test",
+        "Studies.ExportPause.fullAward"
+      ]
+    },
+    "Studies.ExportPause.petroleum": {
+      "kind": "def",
+      "line": 105,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order"
+      ]
+    },
+    "Studies.ExportPause.priority": {
+      "kind": "def",
+      "line": 51,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order"
+      ]
+    },
+    "Studies.ExportPause.proRata": {
+      "kind": "def",
+      "line": 54,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.priority"
+      ]
+    },
+    "Studies.ExportPause.sharedAward": {
+      "kind": "def",
+      "line": 76,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order"
+      ]
+    },
+    "Studies.ExportPause.solar_deadline": {
+      "kind": "theorem",
+      "line": 60,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order.Meets",
+        "Studies.ExportPause.Order.gap",
+        "Studies.ExportPause.Order.test",
+        "Studies.ExportPause.priority"
+      ]
+    },
+    "Studies.ExportPause.solar_half": {
+      "kind": "theorem",
+      "line": 66,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order",
+        "Studies.ExportPause.Order.Meets",
+        "Studies.ExportPause.Order.gap",
+        "Studies.ExportPause.Order.test",
+        "Studies.ExportPause.buffered",
+        "Studies.ExportPause.proRata"
+      ]
+    },
+    "Studies.ExportPause.vehicles": {
+      "kind": "def",
+      "line": 102,
+      "path": "proofs/Studies/ExportPause.lean",
+      "uses": [
+        "Studies.ExportPause.Order"
+      ]
+    },
     "Studies.FactoryRamp.both": {
       "kind": "def",
       "line": 20,
@@ -13382,6 +13713,7 @@
     "proofs/ResearchLab/Economics/Priority.lean": "c737cf416942279153f708a5e4bc2cf5e2ed59c6b6d1517ce7230f49fa2b539b",
     "proofs/ResearchLab/Economics/Qualification.lean": "f437d6b71b2fba005dbcd4b4182525ffd3a8e19473ed5fb90182d45dfc441aa9",
     "proofs/ResearchLab/Economics/QualificationWait.lean": "cbb1a90482b9116c30244376b34ca08ef914e6033ff47025c72f23ec131f3d08",
+    "proofs/ResearchLab/Economics/QualifiedFlow.lean": "5a678f86a9047d4d39c2200ea4dd778472e1bfd9498ed5cd3cb9e86788aa0019",
     "proofs/ResearchLab/Economics/QueueBounds.lean": "ef6177a35d5c0bc8806545b315b0351ea179557a16cd590e751ad7d456f6d607",
     "proofs/ResearchLab/Economics/QueueDecision.lean": "7b25b9d885f4e2358cdc0cb0ed478565865e06679346a930240f5821288b4224",
     "proofs/ResearchLab/Economics/RateComparison.lean": "e4e1fef925db7f6be296ad6417875dd9b3dd47e58fb310b15446328c290ca351",
@@ -13437,6 +13769,7 @@
     "proofs/Studies/EffectiveCapital.lean": "aca63ae3ddf906c41af9e0d43ad9aecd60b925e830d8321c2d0fda49243f8a23",
     "proofs/Studies/EnergyChanges.lean": "29efdd545c7988d8aa5c5ba383a261d7b324c90f1e8ae5beaadb5ee49d5545e4",
     "proofs/Studies/Expansion.lean": "0f0adeb2d675d649f28f5e3ce3337e611e1c04338f7e2307f29161c09e952cdf",
+    "proofs/Studies/ExportPause.lean": "2a1f49307281aa83f86eec1df58a464faba71f0e2df1dcd6e550e1c2fab5e1ee",
     "proofs/Studies/FactoryRamp.lean": "3ddf3efb520e06a4b7299ea5c331f48d598d8e1b8f9bd7c8cd569c2b6a31619c",
     "proofs/Studies/GasCalendar.lean": "7a86b751036dfec11bb8ac9e250659633de92ccaa28c30b4b8ae4c3cc8c8673c",
     "proofs/Studies/GpuRentals.lean": "44206098736cb0b726fce305a35f223a8435f001574d3a40312b77f90acc473e",

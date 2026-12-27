@@ -219,6 +219,7 @@ verify-proofs:
     cd proofs && lake env lean CheckMonitor.lean
     cd proofs && lake env lean CheckRedirect.lean
     cd proofs && lake env lean CheckCommitment.lean
+    cd proofs && lake env lean CheckStop180.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -571,6 +572,22 @@ verify-award-selection:
 [positional-arguments]
 posterior *args:
     @cd proofs && lake exe posterior "$@"
+
+# Run without the private observation archive.
+verify-stop180:
+    PYTHONPATH=. uv run --locked --offline --script research/trade-stop/stop180.py
+    python3 research/trade-stop/solar_battery.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_stop180*.py research/trade-stop/test_solar_battery.py
+
+verify-stop180-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/stop180_sources.py {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline --script research/trade-stop/stop180.py --data {{quote(root)}}
+
+verify-cached-stop180 packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.ExportPause && lake env lean CheckStop180.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

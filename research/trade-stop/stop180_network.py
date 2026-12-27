@@ -172,11 +172,22 @@ class Production:
             substitute = ratio(moved, self.scale)
         return cn + substitute, ratio(other, self.scale), substitute
 
-    def run(self, *, trace=False):
+    def run(self, *, trace=False, opening=None):
         case = self.case
+        if trace and case.match not in ("lines", "pool"):
+            raise ValueError("Binding attribution requires aligned misses")
         step = case.step
-        cn_stock = self.days[self.j] * self.share
-        other_stock = self.days[self.j] * (1 - self.share)
+        days = self.days[self.j]
+        # A local diagnostic only. Keep all other pairs at the baseline cover.
+        for (source, buyer), extra in (opening or {}).items():
+            row = (self.i == GOODS.index(source)) & (self.j == GOODS.index(buyer))
+            if row.sum() != 1 or not self.active[row, self.us].item():
+                raise ValueError("No such active US input")
+            days[row, self.us] += extra
+        if days.min() < 0 or not np.isfinite(days).all():
+            raise ValueError("Invalid pair-specific stock")
+        cn_stock = days * self.share
+        other_stock = days * (1 - self.share)
         x = np.ones((self.n, self.c))
         path = []
         bind = np.zeros((self.n, self.n))

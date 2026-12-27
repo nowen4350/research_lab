@@ -46,6 +46,7 @@ import Studies.Vehicles
 import Studies.ShareAudit
 import Studies.CapacityChoice
 import Studies.CoolingMix
+import Studies.ExportPause
 import Studies.EnergyChanges
 import Studies.ImportCalendar
 import Studies.OrderLimits

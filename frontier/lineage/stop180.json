@@ -1,0 +1,611 @@
+{
+  "nodes": [
+    {
+      "id": "model:stop180-cascade",
+      "title": "Fixed production orders across 50 areas with a separate stock ledger for each critical input",
+      "status": "scenario",
+      "test": "Compare opening stocks, transit and rationing one at a time. Recheck no shock, material balances and direct-only limits."
+    },
+    {
+      "id": "assumption:stop180-stop",
+      "title": "Mainland goods stop leaving for all destinations for 180 days while buyers maintain orders",
+      "status": "scenario",
+      "test": "Change the affected destinations, release prior cargo and let demand and the production lag vary."
+    },
+    {
+      "id": "assumption:stop180-variants",
+      "title": "Alignment of line-specific input needs and treatment of interchangeable stocks",
+      "status": "scenario",
+      "test": "Follow missing parts to serial numbers and count how often the same job is blocked twice."
+    },
+    {
+      "id": "assumption:stop180-offer",
+      "title": "Replacement qualification, seller priority and a capped transfer from final sales",
+      "status": "scenario",
+      "test": "Compare accepted and refused bids, promised dates and realized quantities including competing awards."
+    },
+    {
+      "id": "assumption:stop180-sameprice",
+      "title": "Equal unit values convert basic-price input shares to physical variant weights",
+      "status": "scenario",
+      "test": "Collect product-level units and grades for the buyer. Retain domestic output and aftermarket uses separately."
+    },
+    {
+      "id": "assumption:stop180-cover",
+      "title": "End-year materials ratios approximate cover on every input and foreign cover follows the UK proxy",
+      "status": "empirical",
+      "test": "Reconcile national totals. Repeat by NAICS, season, year, input and eligibility."
+    },
+    {
+      "id": "assumption:stop180-ratings",
+      "title": "Two-month ratings of critical inputs transfer to US and foreign production for six months",
+      "status": "empirical",
+      "test": "Ask plants about each low-value input. Repeat excluding small flows and adding important pairs."
+    },
+    {
+      "id": "evidence:stop180-data",
+      "title": "FIGARO domestic and foreign orders, industry inventory data and published input ratings",
+      "status": "observed",
+      "test": "Check both classification axes, national stock sums and the original survey horizon."
+    },
+    {
+      "id": "claim:stop180-loss",
+      "title": "Vehicles lead in 2,752 of 3,888 stresses and lose 25.94 days in the reference",
+      "status": "conditional",
+      "test": "Change input matching, replacement timing, both cover levels, regional orders and unit conversions."
+    },
+    {
+      "id": "claim:stop180-fragile",
+      "title": "A tiny electrical purchase and the propagation clock change the apparent rank of refining",
+      "status": "conditional",
+      "test": "Check dated spare needs. Remove purchases below ten basis points of gross output."
+    },
+    {
+      "id": "model:stop180-placement",
+      "title": "Minimize direct losses with the same inventory spend and an unknown allocation across bins",
+      "status": "scenario",
+      "test": "Validate rational prefix bounds with a primal allocation and an independent continuous program."
+    },
+    {
+      "id": "assumption:stop180-preposition",
+      "title": "Unknown stocks may be placed before the shock and only the direct supply stops",
+      "status": "scenario",
+      "test": "Find actual nontransferable stocks, capacity constraints, delivery dates and previously committed uses."
+    },
+    {
+      "id": "claim:stop180-bounds",
+      "title": "Five percent unlocated stock value permits either refining or vehicles to lead on direct losses",
+      "status": "conditional",
+      "test": "Repeat with known inventories by part and production line instead of the industry aggregate."
+    },
+    {
+      "id": "evidence:stop180-tapes",
+      "title": "US consumption imports by ten-digit code and unadjusted physical vehicle assemblies",
+      "status": "observed",
+      "test": "Match the units, months, origin totals, trade concept and vehicle definition before repeating the component ceilings."
+    },
+    {
+      "id": "claim:stop180-offset",
+      "title": "Same-code offsets are often small and do not identify supplier substitution",
+      "status": "exploratory",
+      "test": "Change end-use and origin exclusions and compare both neighboring year pairs. Match intermediate goods to final uses."
+    },
+    {
+      "id": "claim:stop180-route",
+      "title": "Kenyan-origin cell removal can matter much more at the recent output pace",
+      "status": "exploratory",
+      "test": "Match upstream wafers by plant and date. Check entries versus arrivals and subtract existing misses first."
+    },
+    {
+      "id": "evidence:stop180-abrasive",
+      "title": "Historical responding-firm tonnage, imports of crude abrasive and North American estimates",
+      "status": "observed",
+      "test": "Check classification and rounding against the yearbook, the tape and the latest producer filings."
+    },
+    {
+      "id": "assumption:stop180-yield",
+      "title": "Every tonne of other crude can become a tonne of the target product with no competing claims",
+      "status": "scenario",
+      "test": "Test yield, recycling, Canadian duplication, new production and product eligibility with a plant ledger."
+    },
+    {
+      "id": "claim:stop180-third",
+      "title": "Thirty days of stock under either historical crude series still loses over one third of the brown abrasive schedule",
+      "status": "conditional",
+      "test": "Test 120 days on hand and compare new annual production with the two supportable thresholds."
+    },
+    {
+      "id": "model:stop180-timing",
+      "title": "Exact daily balance for a fixed order and one additional stream of qualified inputs",
+      "status": "scenario",
+      "test": "Cross-check each scaled quantity with rational arithmetic and the daily program. Try an extra day of delay."
+    },
+    {
+      "id": "claim:stop180-clock",
+      "title": "Priority and stock can reverse half-loss in solar and one late day can lose a full day of cells",
+      "status": "conditional",
+      "test": "Separate the missing stock from missing deliveries. Check the last feasible wait and its successor."
+    },
+    {
+      "id": "evidence:stop180-test",
+      "title": "Quarterly plant responses and seasonally adjusted industrial production for the retrospective test",
+      "status": "observed",
+      "test": "Recheck denominators, unavailable cells, revised series and vintage."
+    },
+    {
+      "id": "claim:stop180-transfer",
+      "title": "The frozen shutdown rule fails to clear the joint transfer screen",
+      "status": "exploratory",
+      "test": "Test independent future observations. Keep the earlier timing placebo and the simpler direct-only comparator."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop180-loss"
+      ],
+      "locator": "research/trade-stop/stop180.md#broad-industry-comparison",
+      "reason": "Compare each group with its own baseline."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop180-fragile"
+      ],
+      "locator": "research/trade-stop/stop180.md#the-two-front-runners",
+      "reason": "Stress a low-cost dependence."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop180-bounds"
+      ],
+      "locator": "research/trade-stop/stop180.md#identical-stock-totals-can-reverse-the-ranking",
+      "reason": "Identify the value of locating stock."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop180-offset"
+      ],
+      "locator": "research/trade-stop/stop180.md#vehicle-components-and-replacement-imports",
+      "reason": "Check the physical scale of the proposed links."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop180-route"
+      ],
+      "locator": "research/trade-stop/stop180.md#solar-cells-crossing-a-third-country",
+      "reason": "Keep stage and country of origin separate."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop180-third"
+      ],
+      "locator": "research/trade-stop/stop180.md#abrasives-hidden-inside-a-broad-group",
+      "reason": "Check a narrow line outside the broad ranking."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop180-clock"
+      ],
+      "locator": "research/trade-stop/stop180.md#inspect-these-bottlenecks",
+      "reason": "Compare specific physical schedules."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stop180-transfer"
+      ],
+      "locator": "research/trade-stop/stop180.md#test-against-a-milder-event",
+      "reason": "Report both historical tests."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stop180.py",
+        "research/trade-stop/stop180_checks.py",
+        "research/trade-stop/stop180_sources.py",
+        "research/trade-stop/test_stop180.py",
+        "research/trade-stop/stop180-files.json"
+      ],
+      "locator": "research/trade-stop/stop180.md#replay",
+      "reason": "Replay the complete input audit, execution environment and numerical controls."
+    },
+    {
+      "source": "research/trade-stop/stop180.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/economy.md",
+        "research/trade-stop/chains.md",
+        "research/reallocation/README.md"
+      ],
+      "locator": "research/trade-stop/stop180.md#vehicle-components-and-replacement-imports",
+      "reason": "Prior studies motivate separate checks of routes and household demand."
+    },
+    {
+      "source": "evidence:stop180-data",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stop180-files.json#/documents/trade-stop~1v1~1io.tsv.gz",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1criticality.zip",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1pichler_paper.html",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~12024-AIES31BASIC01.zip",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1EC2231BASIC.zip",
+        "research/trade-stop/stop180_inputs.py",
+        "research/trade-stop/figaro.py"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "Cross-country purchase shares, critical input definitions and cover ratios come from these distinct sources."
+    },
+    {
+      "source": "assumption:stop180-cover",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:stop180-data"
+      ],
+      "locator": "research/trade-stop/stop180.md#identical-stock-totals-can-reverse-the-ranking",
+      "reason": "Bridge materials on hand to annual purchases, using UK ratios for the residual sectors."
+    },
+    {
+      "source": "assumption:stop180-ratings",
+      "relation": "calibrated_by",
+      "targets": [
+        "evidence:stop180-data"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "Use the analyst categories in the published matrix."
+    },
+    {
+      "source": "model:stop180-cascade",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop180-stop",
+        "assumption:stop180-variants",
+        "assumption:stop180-offer",
+        "assumption:stop180-sameprice",
+        "assumption:stop180-cover",
+        "assumption:stop180-ratings"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "The model fixes a timetable, who can see and substitute for each shortage, and which inputs constrain output."
+    },
+    {
+      "source": "model:stop180-cascade",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop180-data",
+        "research/trade-stop/stop180_network.py",
+        "research/trade-stop/stop180_grid.py"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "Ration and trace production under explicit alternatives."
+    },
+    {
+      "source": "claim:stop180-loss",
+      "relation": "uses",
+      "targets": [
+        "model:stop180-cascade",
+        "research/trade-stop/stop180.json",
+        "field:research/trade-stop/stop180.json#/reference/C29/loss_pct",
+        "field:research/trade-stop/stop180.json#/grid/all/industries/C29/first",
+        "research/trade-stop/stop180-screen.json"
+      ],
+      "locator": "research/trade-stop/stop180.md#broad-industry-comparison",
+      "reason": "Reference and sensitivity rankings are conditional on distinct combinations."
+    },
+    {
+      "source": "claim:stop180-loss",
+      "relation": "challenged_by",
+      "targets": [
+        "claim:stop180-bounds",
+        "claim:stop180-transfer",
+        "claim:stop180-offset"
+      ],
+      "locator": "research/trade-stop/stop180.md#where-the-comparison-breaks",
+      "reason": "Do not infer an observed ranking from the reference or stress frequencies."
+    },
+    {
+      "source": "claim:stop180-fragile",
+      "relation": "uses",
+      "targets": [
+        "model:stop180-cascade",
+        "research/trade-stop/stop180.json",
+        "field:research/trade-stop/stop180.json#/reference/C19/binding/C27/input_bp",
+        "field:research/trade-stop/stop180.json#/contrasts/floor/C19",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1EC2231MATFUEL.zip",
+        "research/trade-stop/stop180_lines.py",
+        "research/trade-stop/stop180-observed.json"
+      ],
+      "locator": "research/trade-stop/stop180.md#the-two-front-runners",
+      "reason": "Check the specific purchase and the actual crude bill."
+    },
+    {
+      "source": "model:stop180-placement",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop180-data",
+        "research/trade-stop/stop180_portfolio.py"
+      ],
+      "locator": "research/trade-stop/stop180.md#identical-stock-totals-can-reverse-the-ranking",
+      "reason": "Sort the required days and compare the lower bound with a feasible placement."
+    },
+    {
+      "source": "model:stop180-placement",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop180-preposition",
+        "assumption:stop180-cover",
+        "assumption:stop180-ratings",
+        "assumption:stop180-sameprice"
+      ],
+      "locator": "research/trade-stop/stop180.md#identical-stock-totals-can-reverse-the-ranking",
+      "reason": "Only the unidentified inventory budget may move."
+    },
+    {
+      "source": "claim:stop180-bounds",
+      "relation": "uses",
+      "targets": [
+        "model:stop180-placement",
+        "research/trade-stop/stop180.json",
+        "field:research/trade-stop/stop180.json#/stock_bounds/C29/movable_pct_for_zero"
+      ],
+      "locator": "research/trade-stop/stop180.md#identical-stock-totals-can-reverse-the-ranking",
+      "reason": "The interval uses direct losses and the same purchase budget."
+    },
+    {
+      "source": "evidence:stop180-tapes",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stop180_trade.py",
+        "research/reallocation/trade_tape.py",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1auto_nsa.txt",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1ip3-disk.html",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1imdb.html",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1enduse.html",
+        "research/trade-stop/stop180-files.json#/documents/reallocation~1v1~1IMDB2304.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2310.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/reallocation~1v1~1IMDB2404.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2410.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/reallocation~1v1~1IMDB2504.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2510.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2604.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2610.ZIP"
+      ],
+      "locator": "research/trade-stop/stop180.md#vehicle-components-and-replacement-imports",
+      "reason": "Read and reconcile the four October less April panels in physical units."
+    },
+    {
+      "source": "claim:stop180-offset",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop180-tapes",
+        "research/trade-stop/stop180-observed.json",
+        "field:research/trade-stop/stop180-observed.json#/trade/2025/offsets/NO/median_offset_pct",
+        "field:research/trade-stop/stop180-observed.json#/trade/2026/counts/sintered_ndfeb/cn_pct",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1auto-letter.pdf",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1ford.html"
+      ],
+      "locator": "research/trade-stop/stop180.md#vehicle-components-and-replacement-imports",
+      "reason": "Check actual part counts separately from reported interruptions."
+    },
+    {
+      "source": "claim:stop180-loss",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop180-tapes",
+        "research/trade-stop/stop180-observed.json"
+      ],
+      "locator": "research/trade-stop/stop180.md#where-the-comparison-breaks",
+      "reason": "Only the equal-unit alternatives use the customs conversion factors."
+    },
+    {
+      "source": "claim:stop180-route",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stop180_routes.py",
+        "research/trade-stop/stop180_lines.py",
+        "research/trade-stop/stop180-observed.json",
+        "evidence:physical180-pv",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1kenya-bt.html",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1kenya-pv.html",
+        "research/trade-stop/stop180-files.json#/documents/reallocation~1v1~1IMDB2512.ZIP",
+        "research/advantage/pv.py",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2601.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2602.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2603.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2604.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2605.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2606.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2607.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2608.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2609.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2610.ZIP"
+      ],
+      "locator": "research/trade-stop/stop180.md#solar-cells-crossing-a-third-country",
+      "reason": "Use actual monthly receipts and test a separate disruption of a changing intermediary route."
+    },
+    {
+      "source": "claim:stop180-route",
+      "relation": "assumes",
+      "targets": [
+        "assumption:physical180-deliveries",
+        "assumption:physical180-pv-access"
+      ],
+      "locator": "research/trade-stop/stop180.md#solar-cells-crossing-a-third-country",
+      "reason": "Separate the route hypothesis from any global wafer cap."
+    },
+    {
+      "source": "evidence:stop180-abrasive",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1ab18.pdf",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1bfa.pdf",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1q2-abras.pdf",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1mcs26-abras.pdf",
+        "research/trade-stop/stop180-files.json#/documents/reallocation~1v1~1IMDB1812.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/reallocation~1v1~1IMDB2512.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1IMDB2606.ZIP",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1washington.html",
+        "research/trade-stop/stop180_lines.py",
+        "research/trade-stop/stop180-observed.json"
+      ],
+      "locator": "research/trade-stop/stop180.md#abrasives-hidden-inside-a-broad-group",
+      "reason": "Distinguish crude input, finished tonnage and grade, allowing for rounding."
+    },
+    {
+      "source": "claim:stop180-third",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop180-abrasive",
+        "evidence:stop180-tapes",
+        "model:stop180-timing",
+        "field:research/trade-stop/stop180-observed.json#/abrasives/benchmark_2018_short_t"
+      ],
+      "locator": "research/trade-stop/stop180.md#abrasives-hidden-inside-a-broad-group",
+      "reason": "The proof concerns the historical producers. Current tapes supply separate thresholds."
+    },
+    {
+      "source": "claim:stop180-third",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop180-yield"
+      ],
+      "locator": "research/trade-stop/stop180.md#abrasives-hidden-inside-a-broad-group",
+      "reason": "Give the producers unusually broad access before testing shortfalls."
+    },
+    {
+      "source": "model:stop180-timing",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stop180_certificates.py",
+        "research/trade-stop/stop180-rates.json",
+        "proofs/CheckStop180.lean",
+        "lean:Studies.ExportPause.Order.stamp",
+        "lean:Studies.ExportPause.certificates"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "Check the exact scale and same daily constraints for each numerical schedule."
+    },
+    {
+      "source": "model:stop180-timing",
+      "relation": "assumes",
+      "targets": [
+        "assumption:physical180-deliveries"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "No catch-up or other interruption in the available production slots."
+    },
+    {
+      "source": "model:stop180-timing",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.QualifiedFlow.sharp",
+        "lean:ResearchLab.QualifiedFlow.budget",
+        "lean:Studies.ExportPause.Order.test"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "Scale to integer quantities, allow enough storage and use two constant phases."
+    },
+    {
+      "source": "claim:stop180-third",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ExportPause.abrasive_third"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "Convert the reported tonnage to a daily schedule, giving thirty days at the start."
+    },
+    {
+      "source": "claim:stop180-bounds",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ExportPause.direct_ten_percent"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "Use only the proportional end of the placement problem for two direct inputs."
+    },
+    {
+      "source": "claim:stop180-clock",
+      "relation": "uses",
+      "targets": [
+        "model:stop180-timing",
+        "claim:physical180-pv",
+        "claim:physical180-aam",
+        "research/trade-stop/solar_battery.md",
+        "research/trade-stop/stop180.json"
+      ],
+      "locator": "research/trade-stop/stop180.md#inspect-these-bottlenecks",
+      "reason": "Use the two physical orders and their separate supply hypotheses."
+    },
+    {
+      "source": "claim:stop180-clock",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ExportPause.solar_deadline",
+        "lean:Studies.ExportPause.solar_half",
+        "lean:Studies.ExportPause.battery_deadline",
+        "lean:Studies.ExportPause.late_supply",
+        "lean:Studies.ExportPause.half_award"
+      ],
+      "locator": "research/trade-stop/stop180.md#model-and-proof-checks",
+      "reason": "Compare accepted full and partial awards for the scaled rates at days 30, 31, 40 and 41."
+    },
+    {
+      "source": "evidence:stop180-test",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1ip_sa.txt",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1qpc2023-2.xlsx",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1qpc2023-3.xlsx",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1qpc2024-2.xlsx",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1qpc2024-3.xlsx",
+        "research/trade-stop/stop180-files.json#/documents/trade-stop~1v1~1qpc2025-2.xlsx",
+        "research/trade-stop/stop180-files.json#/documents/trade-stop~1v1~1qpc2025-3.xlsx"
+      ],
+      "locator": "research/trade-stop/stop180.md#test-against-a-milder-event",
+      "reason": "Require the prespecified dates and all four survey responses per group."
+    },
+    {
+      "source": "claim:stop180-transfer",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop180-test",
+        "model:stop180-cascade",
+        "research/trade-stop/stop180-protocol.md",
+        "research/trade-stop/stop180_compare.py",
+        "research/trade-stop/stop180_screen.py",
+        "research/trade-stop/stop180-screen.json",
+        "research/trade-stop/stop180-freeze.json",
+        "research/trade-stop/stop180-validation.json",
+        "field:research/trade-stop/stop180-validation.json#/2025/output/scores/world/right"
+      ],
+      "locator": "research/trade-stop/stop180.md#test-against-a-milder-event",
+      "reason": "Preserve known history, timing, negative control and the original joint criterion."
+    },
+    {
+      "source": "q:capacity.redirect",
+      "relation": "context",
+      "targets": [
+        "claim:stop180-loss",
+        "claim:stop180-bounds",
+        "claim:stop180-clock"
+      ],
+      "locator": "research/trade-stop/stop180.md#inspect-these-bottlenecks",
+      "reason": "The simulations motivate collection of feasible alternatives but cannot identify actual awards."
+    }
+  ]
+}
