@@ -1,0 +1,147 @@
+{
+  "files": {
+    "payment_calls.py": "d360b33ce570e66154b2bad70ab63d627edba0bb554bc71b14626cf664cc1b63",
+    "payments-plan.md": "e0da718aab7d24586c18035079804cebee019d0821d46918bcd269457656eeb1"
+  },
+  "calls": {
+    "world_software": [
+      [
+        1,
+        "All countries",
+        [
+          44,
+          56
+        ],
+        true
+      ]
+    ],
+    "china_software": [
+      [
+        1,
+        "China",
+        [
+          44,
+          56
+        ],
+        true
+      ]
+    ],
+    "china_below_five": [
+      [
+        1,
+        "All countries",
+        [
+          44,
+          56
+        ],
+        true
+      ],
+      [
+        -20,
+        "China",
+        [
+          44,
+          56
+        ],
+        true
+      ]
+    ],
+    "distribution_over_end_user": [
+      [
+        1,
+        "All countries",
+        [
+          44
+        ],
+        true
+      ],
+      [
+        -1,
+        "All countries",
+        [
+          56
+        ],
+        true
+      ]
+    ],
+    "affiliated_receipts": [
+      [
+        1,
+        "Affiliated",
+        [
+          44,
+          56
+        ],
+        false
+      ],
+      [
+        -1,
+        "Unaffiliated",
+        [
+          44,
+          56
+        ],
+        false
+      ]
+    ],
+    "world_cloud": [
+      [
+        1,
+        "All countries",
+        [
+          57
+        ],
+        true
+      ]
+    ],
+    "doubling_short": [
+      [
+        999,
+        "All countries",
+        [
+          44,
+          56
+        ],
+        true
+      ],
+      [
+        -1000,
+        "All countries",
+        [
+          57
+        ],
+        true
+      ]
+    ],
+    "japan_over_india": [
+      [
+        1,
+        "Japan",
+        [
+          44,
+          56
+        ],
+        true
+      ],
+      [
+        -1,
+        "India",
+        [
+          44,
+          56
+        ],
+        true
+      ]
+    ]
+  },
+  "requires": {
+    "china_below_five": [
+      "world_software"
+    ],
+    "doubling_short": [
+      "world_software",
+      "world_cloud"
+    ]
+  },
+  "prediction_sha256": "e7cc9980ba2a56ea10b1f83feec7f6d63f47acd78636ff753283d1e1c1f12d41"
+}
