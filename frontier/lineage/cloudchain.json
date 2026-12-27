@@ -1,0 +1,150 @@
+{
+  "nodes": [
+    {
+      "id": "claim:cloudchain-route",
+      "title": "The Sonnet 4 example selects Bedrock, with no documented request assignment to Rainier",
+      "status": "exploratory",
+      "test": "Match a public benchmark invocation to a dated provider routing record. A fleet total cannot identify the serving cluster."
+    },
+    {
+      "id": "claim:cloudchain-installation",
+      "title": "The Rainier design has 64 Trainium2 chips per UltraServer. The Indiana records identify construction and tariff roles.",
+      "status": "observed",
+      "test": "Recheck the server counts, site scope, project credits and legal parties. Look for building identifiers and metered load before allocating inputs."
+    },
+    {
+      "id": "evidence:cloudchain-gpu",
+      "title": "HumanEval GPU joules, generated tokens and pass rates for two Qwen2.5-Coder sizes",
+      "status": "observed",
+      "test": "Re-extract all three generation workloads from Tables 1 and 3. Obtain retained counts and per-task power traces to check exclusions."
+    },
+    {
+      "id": "claim:cloudchain-size",
+      "title": "The 3B model has higher mean GPU joules in two settings and lower in one",
+      "status": "observed",
+      "test": "Compare the three paired differences from the rounded table and check the sign under matched output lengths and accuracy."
+    },
+    {
+      "id": "assumption:cloudchain-mix",
+      "title": "Additional calls reproduce each benchmark workload and average GPU draw over inference",
+      "status": "scenario",
+      "test": "Vary arrival times, batching, output limits, input histories, retries and cache reuse on a fixed public suite."
+    },
+    {
+      "id": "claim:cloudchain-calls",
+      "title": "Adding 1,000 attempts at each reported mean adds 0.093 to 0.284 GPU kWh across scenarios",
+      "status": "conditional",
+      "test": "Meter one thousand controlled attempts per workload, checking the distinction between GPU input, total server draw and facility electricity."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/production-graph/cloudchain.md",
+      "relation": "reports",
+      "targets": [
+        "claim:cloudchain-route",
+        "claim:cloudchain-installation",
+        "claim:cloudchain-size",
+        "claim:cloudchain-calls"
+      ],
+      "locator": "research/production-graph/cloudchain.md#replay",
+      "reason": "Keep service configuration, asset counts, experimental means and the change in calls separate."
+    },
+    {
+      "source": "research/production-graph/cloudchain.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/cloudchain.py",
+        "research/production-graph/cloudchain.json",
+        "research/production-graph/cloudchain-files.json",
+        "research/production-graph/test_cloudchain.py",
+        "data/evidence.py"
+      ],
+      "locator": "research/production-graph/cloudchain.md#replay",
+      "reason": "Verify the public graph, private files, units and rejected assignments."
+    },
+    {
+      "source": "claim:cloudchain-route",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/cloudchain-files.json#/documents/code.html",
+        "research/production-graph/cloudchain-files.json#/documents/rainier.html",
+        "research/production-graph/cloudchain-files.json#/documents/agreement.html",
+        "research/production-graph/cloudchain.json"
+      ],
+      "locator": "research/production-graph/cloudchain.md#where-the-trace-stops",
+      "reason": "The setup specifies a main model. The two later announcements describe a cluster and a wider fleet."
+    },
+    {
+      "source": "claim:cloudchain-installation",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/cloudchain-files.json#/documents/rainier.html",
+        "research/production-graph/cloudchain-files.json#/documents/concrete.html",
+        "research/production-graph/cloudchain-files.json#/documents/utility.html",
+        "research/production-graph/cloudchain-files.json#/documents/order.pdf",
+        "research/data-centers/components.json",
+        "research/production-graph/product_graph.py",
+        "research/production-graph/parts_model.py",
+        "research/production-graph/cloudchain.py",
+        "research/production-graph/cloudchain.json"
+      ],
+      "locator": "research/production-graph/cloudchain.md#installation-and-electricity",
+      "reason": "Roll up two configuration counts only. Check the named concrete supplier and contractor, the tariff parties and the existing material and electricity endpoints."
+    },
+    {
+      "source": "evidence:cloudchain-gpu",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/cloudchain-files.json#/documents/coding.pdf",
+        "research/production-graph/cloudchain.json",
+        "research/production-graph/cloudchain.py"
+      ],
+      "locator": "research/production-graph/cloudchain.md#a-coding-comparison",
+      "reason": "Use the paper’s GPU measurement boundary, generation columns and outlier warning."
+    },
+    {
+      "source": "claim:cloudchain-size",
+      "relation": "uses",
+      "targets": [
+        "evidence:cloudchain-gpu",
+        "research/production-graph/cloudchain.py"
+      ],
+      "locator": "research/production-graph/cloudchain.md#a-coding-comparison",
+      "reason": "Compare the same model family within each prompt setting, retaining failures in the attempt denominator."
+    },
+    {
+      "source": "claim:cloudchain-calls",
+      "relation": "uses",
+      "targets": [
+        "evidence:cloudchain-gpu",
+        "research/production-graph/cloudchain.py",
+        "field:research/production-graph/cloudchain.json#/scenario/before_calls",
+        "field:research/production-graph/cloudchain.json#/scenario/after_calls"
+      ],
+      "locator": "research/production-graph/cloudchain.md#a-coding-comparison",
+      "reason": "Multiply the change in calls by each reported GPU energy mean and convert joules to kWh."
+    },
+    {
+      "source": "claim:cloudchain-calls",
+      "relation": "assumes",
+      "targets": [
+        "assumption:cloudchain-mix"
+      ],
+      "locator": "research/production-graph/cloudchain.md#a-coding-comparison",
+      "reason": "Only a fixed benchmark mix permits this linear scaling. No service energy is inferred."
+    },
+    {
+      "source": "research/production-graph/cloudchain.md",
+      "relation": "context",
+      "targets": [
+        "research/data-centers/materials.md",
+        "q:capacity.graph",
+        "q:capacity.buildings",
+        "q:capacity.sessions"
+      ],
+      "locator": "research/production-graph/cloudchain.md#replay",
+      "reason": "The graph and session questions motivate distinguishing an installation from measured inference and accepted work. No building or price coefficient transfers."
+    }
+  ]
+}
