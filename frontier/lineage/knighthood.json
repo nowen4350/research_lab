@@ -1,0 +1,109 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:knighthood-service",
+      "title": "Bury service terms and the 1200 list of holdings in two editions of one chronicle",
+      "status": "observed",
+      "test": "Compare the 37 paragraphs to the stated total. Check the payee, period and units of each payment separately."
+    },
+    {
+      "id": "claim:knighthood-fees",
+      "title": "The 37 entries total 52¾ fees. Four hires covered 160 person-days of expenses.",
+      "status": "observed",
+      "test": "Keep the 1166 quota separate. Recount fractions, exclude location breakdowns and seek accounts for actual attendance or collection."
+    },
+    {
+      "id": "assumption:knighthood-substitutes",
+      "title": "The hired men were available independently of the objecting tenants",
+      "status": "empirical",
+      "test": "Find a contract, writ or account requiring those tenants to supply or approve the substitutes."
+    },
+    {
+      "id": "claim:knighthood-control",
+      "title": "At Bury tenants could object while a paymaster replaced them and royal courts reviewed local coercion",
+      "status": "conditional",
+      "test": "Look for a required tenant veto. Compare the market writ with proof of compliance and distinguish Marshal's command from exclusive jurisdiction."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/knighthood.md",
+      "relation": "reports",
+      "targets": ["claim:knighthood-fees", "claim:knighthood-control"],
+      "locator": "research/leverage/knighthood.md#who-could-say-no",
+      "reason": "Distinguish dated obligations and expenses from control of the call and of legal review."
+    },
+    {
+      "source": "research/leverage/knighthood.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/knighthood.json",
+        "research/leverage/knighthood-files.json",
+        "research/leverage/knighthood.py",
+        "research/leverage/test_knighthood.py"
+      ],
+      "locator": "research/leverage/knighthood.md#replay",
+      "reason": "Check the dated observations, archived versions, recount and counterfactual failures."
+    },
+    {
+      "source": "evidence:knighthood-service",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/knighthood-files.json#/documents/jocelin",
+        "research/leverage/knighthood-files.json#/documents/fordham",
+        "research/leverage/knighthood-files.json#/documents/knights",
+        "research/leverage/knighthood.json"
+      ],
+      "locator": "research/leverage/knighthood.md#who-could-say-no",
+      "reason": "Read Clarke pp. 128–30 and 183–85 alongside Jane's overseas service section. Gransden ch. 8 dates the separate 1166 quota."
+    },
+    {
+      "source": "claim:knighthood-fees",
+      "relation": "uses",
+      "targets": [
+        "evidence:knighthood-service",
+        "research/leverage/knighthood.py",
+        "field:research/leverage/knighthood.json#/cases/call/knights_hired",
+        "field:research/leverage/knighthood.json#/cases/call/expense_marks_total",
+        "field:research/leverage/knighthood.json#/cases/call/days_covered",
+        "field:research/leverage/knighthood.json#/cases/holdings/printed_fees"
+      ],
+      "locator": "research/leverage/knighthood.md#who-could-say-no",
+      "reason": "Compare summed quarters to the printed total. Multiply four hires by the expense period only."
+    },
+    {
+      "source": "assumption:knighthood-substitutes",
+      "relation": "calibrated_by",
+      "targets": ["evidence:knighthood-service"],
+      "locator": "research/leverage/knighthood.md#when-a-knight-did-command",
+      "reason": "Jocelin describes acceptance by Richard and a later bargain with tenants. Prior assent might be omitted."
+    },
+    {
+      "source": "claim:knighthood-control",
+      "relation": "assumes",
+      "targets": ["assumption:knighthood-substitutes"],
+      "locator": "research/leverage/knighthood.md#when-a-knight-did-command",
+      "reason": "Replacing the tenants weakens their veto only if they cannot block the hires."
+    },
+    {
+      "source": "claim:knighthood-control",
+      "relation": "uses",
+      "targets": [
+        "evidence:knighthood-service",
+        "research/leverage/knighthood-files.json#/documents/arms",
+        "research/leverage/knighthood-files.json#/documents/market",
+        "research/leverage/knighthood-files.json#/documents/hopkinson",
+        "doi:10.1093/hisres/htab010"
+      ],
+      "locator": "research/leverage/knighthood.md#who-could-say-no",
+      "reason": "Assize §§1–4 address eligibility. Read Jocelin pp. 83–84, 96–100 and 203–06 against Letters on the market dispute. Hopkinson (pp. 217 and 220) dates the objection and gives a contrasting royal command."
+    },
+    {
+      "source": "research/leverage/knighthood.md",
+      "relation": "context",
+      "targets": ["q:worlds.power"],
+      "locator": "research/leverage/knighthood.md#when-a-knight-did-command",
+      "reason": "Compare a cheaper fallback after refusal with independent control. No forecast of modern leverage or violence follows."
+    }
+  ]
+}
