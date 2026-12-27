@@ -68,3 +68,5 @@ Carry both a country-level base-rate change and a within-context comparison into
 ## Checks
 
 `just verify-bargain` checks published aggregate arithmetic. `just verify-bargain-data .local` recomputes predictions before scoring, checks all source hashes and selected passages, then rebuilds the comparisons. [Scorer](coercion.py) · [tests](test_coercion.py) · [lineage](../../frontier/lineage/bargain.json)
+
+[Release bargain-v1](../../releases/bargain-v1.json) pins the three comparisons, 27 saved inputs and the forecasts locked before scoring. With the [restored archive](../../releases/), run `just replay bargain-v1 bargain`, `just replay bargain-v1 bargain-data`, `just replay bargain-v1 knowledge` and `just replay bargain-v1 cached-bargain proofs/.lake/packages`.
