@@ -1091,3 +1091,7 @@ verify-truces:
 
 verify-truces-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/leverage/truces.py --data {{quote(root)}}/policy-reversal/v1 --archive {{quote(root)}}/policy-reversal/v1
+
+verify-reply:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reply.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_reply.py

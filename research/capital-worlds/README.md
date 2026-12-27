@@ -6,6 +6,8 @@
 
 ## A trade dispute over free capital
 
+[Who starts a dispute?](reply.md) Connect the equipment accounts to the decision to initiate a restriction. In the model a credible response can deter every challenger willing to back down. [Check the example](reply.md#replay).
+
 [Who goes first?](first-upgrade.md) gives both countries a costless productivity improvement. If only one service can improve immediately, both countries can prefer to be second. The problem disappears when both can act at once. [Outside sponsors](sponsors.md) can finance a deal, but splitting the same interest among many buyers changes who can act alone. [Checks](first-upgrade.md#checks) include the bounded interval in which both sides refuse.
 
 ## Who is using AI in production

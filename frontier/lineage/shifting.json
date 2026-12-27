@@ -59,21 +59,31 @@
     {
       "source": "research/leverage/shifting.md",
       "relation": "reports",
-      "targets": ["claim:shifting-window", "claim:shifting-repair", "claim:shifting-refusal"],
+      "targets": [
+        "claim:shifting-window",
+        "claim:shifting-repair",
+        "claim:shifting-refusal"
+      ],
       "locator": "research/leverage/shifting.md#the-cost-of-signing",
       "reason": "Compare the best signable contract with declining and then vary the technology, report and refusal game."
     },
     {
       "source": "model:shifting-price",
       "relation": "assumes",
-      "targets": ["assumption:shifting-rights", "assumption:shifting-values"],
+      "targets": [
+        "assumption:shifting-rights",
+        "assumption:shifting-values"
+      ],
       "locator": "research/leverage/shifting.md#a-price-that-both-sides-will-honor",
       "reason": "The residual bounds justify the final offer. The unamendable price makes unilateral vetoes costly before the new offer."
     },
     {
       "source": "model:shifting-price",
       "relation": "applies",
-      "targets": ["lean:ResearchLab.ShiftingPower.optimal", "lean:ResearchLab.ShiftingPower.affordable"],
+      "targets": [
+        "lean:ResearchLab.ShiftingPower.optimal",
+        "lean:ResearchLab.ShiftingPower.affordable"
+      ],
       "locator": "research/leverage/shifting.md#replay",
       "reason": "For each report, scaled weights are nonnegative and the maximum outside value fits the remaining output. Compare the attained loss to the scaled margin."
     },
@@ -118,14 +128,19 @@
     {
       "source": "research/leverage/shifting.md",
       "relation": "reports",
-      "targets": ["claim:shifting-proposer"],
+      "targets": [
+        "claim:shifting-proposer"
+      ],
       "locator": "research/leverage/shifting.md#who-gets-to-name-the-new-price",
       "reason": "Replace the fixed US final proposal with an independent draw after the veto."
     },
     {
       "source": "claim:shifting-proposer",
       "relation": "uses",
-      "targets": ["model:shifting-price", "field:research/leverage/shifting.json#/certificates/middle/1"],
+      "targets": [
+        "model:shifting-price",
+        "field:research/leverage/shifting.json#/certificates/middle/1"
+      ],
       "locator": "research/leverage/shifting.md#who-gets-to-name-the-new-price",
       "reason": "Apply the same veto conditions to expected renegotiation receipts. Keep the delay loss at six and compare both allocation rules."
     },
@@ -144,14 +159,18 @@
     {
       "source": "claim:shifting-refusal",
       "relation": "assumes",
-      "targets": ["assumption:shifting-crisis"],
+      "targets": [
+        "assumption:shifting-crisis"
+      ],
       "locator": "research/leverage/shifting.md#what-follows-refusal",
       "reason": "Escalation requires an additional strategic opportunity at the point of refusal."
     },
     {
       "source": "research/leverage/shifting.md",
       "relation": "uses",
-      "targets": ["evidence:shifting-clauses"],
+      "targets": [
+        "evidence:shifting-clauses"
+      ],
       "locator": "research/leverage/shifting.md#evidence-and-the-next-test",
       "reason": "Identify what the instruments can establish while keeping the payoff examples independent of these observations."
     },
@@ -201,6 +220,15 @@
       ],
       "locator": "research/leverage/shifting.md#how-this-differs-from-earlier-work",
       "reason": "Distinguish qualification, credible relief, verification, timing and proposal rights. No Taiwan outcome, effect size or closing test is inferred."
+    },
+    {
+      "source": "research/leverage/shifting.md",
+      "relation": "uses",
+      "targets": [
+        "releases/shifting-v1.json"
+      ],
+      "locator": "research/leverage/shifting.md#replay",
+      "reason": "Replay the interruption game, consultation terms and proof from one revision."
     }
   ]
 }

@@ -1,0 +1,117 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:reply-values",
+      "title": "One sunk entry fee and private incremental benefits distinguish a type willing to reverse from a type that always starts and persists",
+      "status": "scenario",
+      "test": "Seek pre-policy opportunities, common deadlines, ordinary trade stakes and contemporaneous alternative bids. Allow direct relief without a reply."
+    },
+    {
+      "id": "model:reply-entry",
+      "title": "Initiator selects into trade restrictions before a respondent can mix between answering and absorbing the loss",
+      "status": "scenario",
+      "test": "Test both best responses over the entire reply interval at indifference. Check the posterior including the persistent type."
+    },
+    {
+      "id": "claim:reply-wins",
+      "title": "An enforceable automatic response can deter all flexible types, never win a reversal and cost the same as discretion",
+      "status": "conditional",
+      "test": "Vary the reply fee and ability to precommit. Measure opportunities and starts before interpreting reversals."
+    },
+    {
+      "id": "claim:reply-backup",
+      "title": "A late backup for China removes US deterrence in one robot example using importer counts and preserves it using exporter counts",
+      "status": "conditional",
+      "test": "Resolve the six versus 78 counts. Compare both ordinary and incremental losses to the lower private gain and check the 180 day deadline."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/reply.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reply-wins",
+        "claim:reply-backup"
+      ],
+      "locator": "research/capital-worlds/reply.md#solution",
+      "reason": "Separate the selection result from the chosen import cohort."
+    },
+    {
+      "source": "research/capital-worlds/reply.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/test_reply.py",
+        "releases/ai-trade-v1.json"
+      ],
+      "locator": "research/capital-worlds/reply.md#replay",
+      "reason": "Exercise best responses, conditional reporting and original archived counts."
+    },
+    {
+      "source": "model:reply-entry",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/reply.py",
+        "lean:ResearchLab.InsuranceSignal.Equilibrium",
+        "lean:ResearchLab.InsuranceSignal.Best"
+      ],
+      "locator": "research/capital-worlds/reply.md#solution",
+      "reason": "Translate the game after multiplying both payoff differences by positive factors."
+    },
+    {
+      "source": "model:reply-entry",
+      "relation": "assumes",
+      "targets": [
+        "assumption:reply-values",
+        "assumption:ai-trade-reopen"
+      ],
+      "locator": "research/capital-worlds/reply.md#who-enters",
+      "reason": "Reopening must end both restrictions. The private entry payoff and the ability to respond are separate assumptions."
+    },
+    {
+      "source": "model:reply-entry",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.InsuranceSignal.mix"
+      ],
+      "locator": "research/capital-worlds/reply.md#solution",
+      "reason": "Use the interior best response theorem only for strictly interior cutoffs after normalizing."
+    },
+    {
+      "source": "claim:reply-wins",
+      "relation": "uses",
+      "targets": [
+        "model:reply-entry"
+      ],
+      "locator": "research/capital-worlds/reply.md#remove-discretion",
+      "reason": "Compare a binding response announced before entry with a respondent that can adapt."
+    },
+    {
+      "source": "claim:reply-backup",
+      "relation": "uses",
+      "targets": [
+        "model:reply-entry",
+        "model:ai-trade",
+        "claim:ai-trade-counts",
+        "claim:ai-trade-response",
+        "research/capital-worlds/ai_trade.py",
+        "research/capital-worlds/ai_trade_inputs.json"
+      ],
+      "locator": "research/capital-worlds/reply.md#a-backup-for-china",
+      "reason": "Compute the two sides of exposure on the paired reports at fixed timing and private net stakes."
+    },
+    {
+      "source": "research/capital-worlds/reply.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "q:worlds.strait",
+        "claim:truces-paired",
+        "claim:shifting-refusal",
+        "research/leverage/forum.md",
+        "https://journals.sagepub.com/doi/10.1177/0022002794038002004"
+      ],
+      "locator": "research/capital-worlds/reply.md#what-would-change-our-assessment",
+      "reason": "The crisis selection analogy, meeting game and linked policy decisions supply context only. No military probability follows."
+    }
+  ]
+}
