@@ -142,14 +142,32 @@
         "research/capital-worlds/vintage.json",
         "research/capital-worlds/chip-receipts.json",
         "research/capital-worlds/service_trade.py",
-        "research/capital-worlds/execution.md",
         "field:research/capital-worlds/first-upgrade.json#/certificates/basis/0",
         "field:research/capital-worlds/first-upgrade.json#/certificates/basis/1",
         "field:research/capital-worlds/first-upgrade.json#/certificates/basis/3",
-        "field:research/capital-worlds/first-upgrade.json#/certificates/basis/6"
+        "field:research/capital-worlds/first-upgrade.json#/certificates/basis/6",
+        "evidence:fleets-stock",
+        "evidence:control-hardware",
+        "field:research/capital-worlds/vintage.json#/observed/stock_2022_25/CN/3",
+        "field:research/capital-worlds/vintage.json#/observed/stock_2022_25/US/3",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/CN/2025 Q4/tenths_H/0",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/CN/2025 Q4/tenths_H/1",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/CN/2025 Q4/tenths_H/2",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/US/2025 Q4/tenths_H/0",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/US/2025 Q4/tenths_H/1",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/US/2025 Q4/tenths_H/2"
       ],
       "locator": "research/capital-worlds/first-upgrade.md#the-queue",
-      "reason": "Reuse the processor and machine stock totals, keeping their geographic limits."
+      "reason": "Trace the stock vector to the final fleet counts and all six processor estimates. The numerical exercise takes none of the separate assumptions about control workloads."
+    },
+    {
+      "source": "evidence:upgrade-claims",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/execution.md"
+      ],
+      "locator": "research/capital-worlds/first-upgrade.md#the-queue",
+      "reason": "Background on what these measures can support. Follow the narrower stock and processor inputs to recompute the numbers."
     },
     {
       "source": "model:upgrade-price",

@@ -935,18 +935,31 @@
       "targets": [
         "model:hosts-pricing",
         "evidence:control-hardware",
-        "evidence:vintage-controllers",
-        "research/capital-worlds/execution.md",
         "research/capital-worlds/vintage.json",
         "research/capital-worlds/chip-receipts.json",
         "research/capital-worlds/service-trade.json",
         "research/capital-worlds/service_trade.py",
         "research/capital-worlds/test_service_trade.py",
         "field:research/capital-worlds/vintage.json#/observed/stock_2022_25/CN/3",
-        "field:research/capital-worlds/vintage.json#/observed/stock_2022_25/US/3"
+        "field:research/capital-worlds/vintage.json#/observed/stock_2022_25/US/3",
+        "evidence:fleets-stock",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/CN/2025 Q4/tenths_H/0",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/CN/2025 Q4/tenths_H/2",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/US/2025 Q4/tenths_H/0",
+        "field:research/capital-worlds/chip-receipts.json#/by_location/US/2025 Q4/tenths_H/2"
       ],
       "locator": "research/capital-worlds/terms.md#a-us-and-china-stress-test",
-      "reason": "Record vintage, scale, geographical scope, denominator and ownership separately."
+      "reason": "Take the final operating stocks and three processor measures per country as hypothetical claims. No employment counts or controller eligibility enter the calculation."
+    },
+    {
+      "source": "claim:hosts-nations",
+      "relation": "context",
+      "targets": [
+        "evidence:vintage-controllers",
+        "research/capital-worlds/execution.md"
+      ],
+      "locator": "research/capital-worlds/terms.md#a-us-and-china-stress-test",
+      "reason": "Background on what these measures can support. Follow the narrower stock and processor inputs to recompute the numbers."
     },
     {
       "source": "claim:hosts-nations",

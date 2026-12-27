@@ -3,8 +3,10 @@
 from fractions import Fraction as Q
 from itertools import product
 
+import execution
 import first_upgrade as m
 import pytest
+import service_trade as trade
 from service_trade import income
 
 
@@ -26,6 +28,39 @@ def test_reader():
     assert x["lags"]["36"]["open"] == [0, 0]
     assert x["lags"]["37"]["strategic"] == [0, 0]
     assert all(row["first_lag"] == 34 for row in x["crossovers"])
+
+
+def test_stock_dependencies(monkeypatch):
+    """The stock calculations must survive withdrawal of unrelated density and age data."""
+    original = trade.read
+    baseline = (execution.build(), trade.summarize(), m.compute())
+
+    def reduced(path):
+        data = original(path)
+        if path.name == "vintage.json":
+            stock = data["observed"]["stock_2022_25"]
+            if change == "earlier":
+                stock["CN"][0] += 55
+            if change == "latest":
+                stock["CN"][3] += 1000
+            return {"observed": {"stock_2022_25": stock}}
+        if change == "chip" and path.name == "chip-receipts.json":
+            data["by_location"]["US"]["2025 Q4"]["tenths_H"][1] += 5000
+        return data
+
+    monkeypatch.setattr(trade, "read", reduced)
+    monkeypatch.setattr(execution, "read", reduced)
+    for change, expected in (
+        ("stock_only", (False, False, False)),
+        ("earlier", (True, False, False)),
+        ("latest", (True, True, True)),
+        ("chip", (True, True, True)),
+    ):
+        values = (execution.build(), trade.summarize(), m.compute())
+        assert tuple(a != b for a, b in zip(baseline, values, strict=True)) == expected
+        if change in ("latest", "chip"):
+            assert values[1]["certificates"]["US11"] != baseline[1]["certificates"]["US11"]
+            assert values[2]["at_four"] != baseline[2]["at_four"]
 
 
 def test_discounted_streams():
