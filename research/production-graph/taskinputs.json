@@ -1,0 +1,172 @@
+{
+  "stage": "software creation only",
+  "arm_order": [
+    "without_ai",
+    "with_ai"
+  ],
+  "caveat": "Separate settings. One occupied developer per timed attempt is an assumption. External review, later defects and operational runtime excluded.",
+  "inputs": {
+    "google.pdf": {
+      "assigned": [
+        48,
+        48
+      ],
+      "passed": [
+        46,
+        47
+      ],
+      "pass_mean_min": [
+        114,
+        96
+      ],
+      "range_min": [
+        4.4,
+        271.1
+      ],
+      "all_mean_min": 104.4
+    },
+    "peng.pdf": {
+      "assigned": [
+        50,
+        45
+      ],
+      "passed": [
+        35,
+        35
+      ],
+      "missed_signup": 5,
+      "pass_mean_min": [
+        160.89,
+        71.17
+      ]
+    },
+    "early.csv": {
+      "completed": [
+        110,
+        136
+      ],
+      "eligible_with_revision": [
+        103,
+        127
+      ],
+      "retained": [
+        60,
+        71
+      ],
+      "developers": 12,
+      "cells": 38,
+      "weight_per_arm": 54,
+      "forecast_min_per_arm": 5885.0,
+      "weighted_initial_min": [
+        "10017/2",
+        "76096/15"
+      ],
+      "weighted_revision_min": [
+        "504",
+        "38191/60"
+      ],
+      "omit_one_developer_ai_minus_control_min_per_60": [
+        -1.5275,
+        8.9922
+      ],
+      "omissions_slower_with_ai": 11
+    }
+  },
+  "logging_change": {
+    "source": "google.pdf",
+    "setting": "Google, 2024. Engineers patch the same ten files in Cider V.",
+    "unit": "developer workspace minutes per logging change passing all tests",
+    "coverage": "All starters through last IDE interaction. Tests could be edited.",
+    "bounds": "Observed time range, nearest printed unit. Sample accounting only.",
+    "ai": "Three IDE features assigned on/off. Actual use and volume unreported.",
+    "ai_calls_per_pass": null,
+    "review_scenario": "Hypothetical independent gate. No extra time or retries.",
+    "range_only": {
+      "without_ai_min": [
+        113.6891,
+        126.2892
+      ],
+      "with_ai_min": [
+        95.5925,
+        102.2692
+      ],
+      "saved_min": [
+        11.4199,
+        30.6966
+      ],
+      "with_over_without": [
+        0.7569,
+        0.8996
+      ],
+      "if_all_control_passes_survive_review": {
+        "max_ai_passes_retained_for_definite_loss": 35,
+        "min_ai_passes_retained_for_definite_saving": 43
+      }
+    },
+    "if_mean_covers_all_starters": {
+      "without_ai_min": [
+        113.6891,
+        120.312
+      ],
+      "with_ai_min": [
+        95.5925,
+        102.0745
+      ],
+      "saved_min": [
+        11.6146,
+        24.7195
+      ],
+      "with_over_without": [
+        0.7945,
+        0.8979
+      ],
+      "if_all_control_passes_survive_review": {
+        "max_ai_passes_retained_for_definite_loss": 37,
+        "min_ai_passes_retained_for_definite_saving": 43
+      }
+    }
+  },
+  "http_server": {
+    "source": "peng.pdf",
+    "setting": "Upwork, 2022. Freelancers implement the same JavaScript HTTP server.",
+    "unit": "elapsed minutes from repository creation to first 12/12 pass",
+    "coverage": "Locked tests. Count task and survey finishers. Failure time unknown.",
+    "pass_mean_min": [
+      160.89,
+      71.17
+    ],
+    "ai": "Copilot assignment. Telemetry confirms suggestion acceptance in the arm.",
+    "ai_calls_per_pass": null,
+    "confirmed_users": 40,
+    "confirmed_users_among_ai_passes": [
+      30,
+      35
+    ],
+    "ai_nonpass_mean_min_at_tie_if_control_nonpasses_cost_zero": 314.02
+  },
+  "counterexample": {
+    "sources": [
+      "early.csv",
+      "early.txt",
+      "metr.pdf"
+    ],
+    "setting": "METR, early 2025. Experienced maintainers work on different issues.",
+    "unit": "author active minutes per 60 forecast unaided minutes of completed work",
+    "coverage": "Completed issues with revision entries. Merge status unavailable.",
+    "weight": "Minimum arm count within developer and exact unaided forecast.",
+    "ai": "Access assigned by issue. No usage field in the released rows.",
+    "initial_min": [
+      51.0637,
+      51.722
+    ],
+    "revision_min": [
+      5.1385,
+      6.4895
+    ],
+    "total_min": [
+      56.2022,
+      58.2116
+    ],
+    "ai_minus_control_min": 2.0093
+  }
+}
