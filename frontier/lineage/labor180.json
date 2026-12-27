@@ -1,0 +1,579 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:labor180-conversion",
+      "title": "GM and Ventec conversion, two new hires, testing requirement and reported deliveries",
+      "status": "observed",
+      "test": "Match regular production to accepted unit and shipment logs. Recover hiring, independent qualification, errors and throughput by start date."
+    },
+    {
+      "id": "evidence:labor180-greenfield",
+      "title": "Georgia auto plant agreement, groundbreaking and first vehicle",
+      "status": "observed",
+      "test": "Verify the dates against construction and commissioning records and distinguish initial output from sustained production."
+    },
+    {
+      "id": "evidence:labor180-training",
+      "title": "Eight O*NET occupations and a screened Oregon course",
+      "status": "observed",
+      "test": "Rebuild incumbent training bins with sample sizes, vintages and suppression flags. Check the separate course endpoint with hiring and performance records."
+    },
+    {
+      "id": "evidence:labor180-jobs",
+      "title": "US employment in fast food and counter work in 2025",
+      "status": "observed",
+      "test": "Check occupation coverage against the staffing roster of a named restaurant market and measure workers who can reach the shift."
+    },
+    {
+      "id": "evidence:labor180-sectors",
+      "title": "Origin and destination industry detail in national J2JOD R2026Q4",
+      "status": "observed",
+      "test": "Count rows with both sector fields present before inferring any pair from a new release."
+    },
+    {
+      "id": "evidence:labor180-panel",
+      "title": "CPS primary jobs and usual hours from 58 basic monthly files",
+      "status": "observed",
+      "test": "Scan every primary occupation before filtering. Reconcile detailed industry and occupation with their recodes and compare screened endpoints with the raw key count."
+    },
+    {
+      "id": "assumption:labor180-link",
+      "title": "Household and person keys, sex, race, age and rotation screen identify the intended respondent",
+      "status": "hypothesis",
+      "test": "Measure false links with validated identifiers and audit moves, coding changes and missed interviews separately."
+    },
+    {
+      "id": "assumption:labor180-transfer",
+      "title": "Paid volunteers can transfer to a specified supervised task with the assumed class length and pass count",
+      "status": "scenario",
+      "test": "Measure admission, instructional time, first successful task and independent qualification for each prior job. Compare training before and after line release."
+    },
+    {
+      "id": "assumption:labor180-time",
+      "title": "Fixed day of tooling, parts and test release with daily capacity and no inventory carryover",
+      "status": "scenario",
+      "test": "Match every released lot, tool, shift and inspection stand to an order. Check classes that could not train before release."
+    },
+    {
+      "id": "assumption:labor180-quality",
+      "title": "Accepted work adds across interchangeable posts at the stated novice and experienced rates",
+      "status": "scenario",
+      "test": "Check rejected units, supervision, setup and rework by cohort. Test whether scarce specialist steps can be shared."
+    },
+    {
+      "id": "assumption:labor180-food",
+      "title": "Trainees and graduates forgo prior hours through their return, including idle time",
+      "status": "scenario",
+      "test": "Check prior main-job hours, paid call dates, replacement hires, uncovered shifts and sales. Separate time away from lost meals."
+    },
+    {
+      "id": "assumption:labor180-choice",
+      "title": "Volunteer selection, post-course tenure and continued availability under deferred offers",
+      "status": "scenario",
+      "test": "Track refusals, acceptance, exits and repeat contact at the offered pay and dates. Compare conditional pass rates across offers."
+    },
+    {
+      "id": "assumption:labor180-value",
+      "title": "One standard factory hour is the numeraire and the planner compares worst losses over four opening dates",
+      "status": "scenario",
+      "test": "Value cancellations, food substitution, wages and supervision. Compare fixed starts with recruiting upon observed opening."
+    },
+    {
+      "id": "model:labor180-calendar",
+      "title": "Calendar of consecutive classes, qualification, line readiness and accepted work",
+      "status": "scenario",
+      "test": "Reconcile each event jump and deadline against a daily ledger, including no intake, attrition and partial classes."
+    },
+    {
+      "id": "claim:labor180-plants",
+      "title": "The conversion reached regular production after 24 days while the new auto plant exceeded the horizon",
+      "status": "observed",
+      "test": "Audit the starting events and first accepted delivery. Include failed conversions and a comparable new plant before estimating typical readiness."
+    },
+    {
+      "id": "claim:labor180-roles",
+      "title": "Brief training occurs in a subset of roles and median team assembly training exceeds three months",
+      "status": "observed",
+      "test": "Rebuild OJ cumulative percentages and confirm whether respondents were evaluating the same task and level of independence."
+    },
+    {
+      "id": "claim:labor180-moves",
+      "title": "Three-month manufacturing endpoints are rare among matched counter workers and sensitive to missing interviews",
+      "status": "exploratory",
+      "test": "Reproduce both panels and audit persistent classifications, allocation flags, agency work and attrition against employer records."
+    },
+    {
+      "id": "claim:labor180-schedule",
+      "title": "In the refit case the first 33.6 posts arrive at 30 days and the full 300 at 147",
+      "status": "conditional",
+      "test": "Vary the start of training, instructor count, graduate tenure, workweek and delivery dates one at a time."
+    },
+    {
+      "id": "claim:labor180-materials",
+      "title": "Only early work increases with extra trainers when material supports 80 posts a day",
+      "status": "conditional",
+      "test": "Verify the 80-post crossing, then compare cumulative work with more material, more instructors and both together."
+    },
+    {
+      "id": "claim:labor180-hours",
+      "title": "A partial seventh class can preserve the full output path while displacing fewer food hours",
+      "status": "conditional",
+      "test": "Check the last required trainee and compare 600, 643, 644, 700 and 800 admissions using the same calendar."
+    },
+    {
+      "id": "claim:labor180-policy",
+      "title": "Selection can reverse the net gain and changing food values can favor waiting for observed opening",
+      "status": "conditional",
+      "test": "Recompute all distinct start and count choices at every opening. Test whether the same volunteers remain available and pass if called later."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:labor180-plants"
+      ],
+      "locator": "research/productive-capacity/labor180.md#what-happened-at-real-plants",
+      "reason": "Separate first participation, regular production, delivery and a new factory."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:labor180-roles"
+      ],
+      "locator": "research/productive-capacity/labor180.md#which-jobs-to-try-first",
+      "reason": "Distinguish how much training incumbents report from a volunteer pass rate."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:labor180-moves"
+      ],
+      "locator": "research/productive-capacity/labor180.md#how-often-workers-moved",
+      "reason": "Compare observed main jobs by panel and role, keeping unmatched origins visible."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:labor180-schedule"
+      ],
+      "locator": "research/productive-capacity/labor180.md#a-180-day-staffing-test",
+      "reason": "Distinguish a first contribution from reaching half and full speed."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:labor180-materials"
+      ],
+      "locator": "research/productive-capacity/labor180.md#when-materials-bind",
+      "reason": "Check whether expanding classes can improve output after the physical ceiling binds."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:labor180-hours"
+      ],
+      "locator": "research/productive-capacity/labor180.md#what-food-service-gives-up",
+      "reason": "Compare the marginal factory contribution with food hours displaced."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "reports",
+      "targets": [
+        "claim:labor180-policy"
+      ],
+      "locator": "research/productive-capacity/labor180.md#who-signs-and-when",
+      "reason": "Compare changing selection and the relative value of food service under the same deadline."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/labor180.py",
+        "research/productive-capacity/labor180.json",
+        "research/productive-capacity/test_labor180.py"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Run the saved comparison and independent calendar checks. The private replay also checks the digest and source text for the labor subset."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "The library section records the abstract searches and coverage limits. Only the individual entries below supply this study's inputs."
+    },
+    {
+      "source": "evidence:labor180-conversion",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/iise.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/iu.html",
+        "research/productive-capacity/bottleneck-files.json#/documents/gmt.html",
+        "research/productive-capacity/bottleneck-files.json#/documents/ventec.html"
+      ],
+      "locator": "research/productive-capacity/labor180.md#what-happened-at-real-plants",
+      "reason": "GM slide 12 gives production dates. Indiana University gives two hires and their roles. The supplier interview covers testing and delivery. Ventec reports the completed order."
+    },
+    {
+      "source": "evidence:labor180-greenfield",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/hyundai.html"
+      ],
+      "locator": "research/productive-capacity/labor180.md#what-happened-at-real-plants",
+      "reason": "The Georgia history dates the agreement and names the first vehicle. Plant size and product differ from the emergency conversion."
+    },
+    {
+      "source": "claim:labor180-plants",
+      "relation": "uses",
+      "targets": [
+        "evidence:labor180-conversion",
+        "evidence:labor180-greenfield"
+      ],
+      "locator": "research/productive-capacity/labor180.md#what-happened-at-real-plants",
+      "reason": "The clocks and product boundaries differ across these examples."
+    },
+    {
+      "source": "evidence:labor180-training",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/onet.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/pcc.html",
+        "research/productive-capacity/bottleneck_data.py",
+        "research/productive-capacity/labor180.py"
+      ],
+      "locator": "research/productive-capacity/labor180.md#which-jobs-to-try-first",
+      "reason": "Compare on-the-job, organized training and prior experience categories. The PCC screening and course describe preparation for applying."
+    },
+    {
+      "source": "claim:labor180-roles",
+      "relation": "uses",
+      "targets": [
+        "evidence:labor180-training",
+        "field:research/productive-capacity/labor180.json#/training/51-2092.00/OJ/1",
+        "field:research/productive-capacity/labor180.json#/training/51-2092.00/OJ/2",
+        "field:research/productive-capacity/labor180.json#/demonstration/53-7064.00/pct"
+      ],
+      "locator": "research/productive-capacity/labor180.md#which-jobs-to-try-first",
+      "reason": "Read the median training bin from cumulative responses and the shortest hand-packing category from its own estimate."
+    },
+    {
+      "source": "evidence:labor180-jobs",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/soc.html"
+      ],
+      "locator": "research/productive-capacity/labor180.md#how-often-workers-moved",
+      "reason": "Read the employment base for 35-3023.00 from the national trends table."
+    },
+    {
+      "source": "evidence:labor180-sectors",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/j2j.gz",
+        "research/productive-capacity/mobility.py"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Count all pairs of origin and destination industry levels. No sector-by-sector cell is available in this snapshot."
+    },
+    {
+      "source": "claim:labor180-moves",
+      "relation": "uses",
+      "targets": [
+        "evidence:labor180-panel",
+        "evidence:labor180-jobs",
+        "field:research/productive-capacity/labor180.json#/mobility/all_rows_4055/jul22pub.zip",
+        "field:research/productive-capacity/labor180.json#/mobility/counts/3/1:counter/matched",
+        "field:research/productive-capacity/labor180.json#/mobility/counts/3/1:counter/manufacturing",
+        "field:research/productive-capacity/labor180.json#/mobility/counts/3/1:counter/production_in_manufacturing",
+        "field:research/productive-capacity/labor180.json#/mobility/counts/3/5:counter/matched",
+        "field:research/productive-capacity/labor180.json#/mobility/counts/3/5:counter/manufacturing",
+        "field:research/productive-capacity/labor180.json#/mobility/counts/3/5:counter/production_in_manufacturing"
+      ],
+      "locator": "research/productive-capacity/labor180.md#how-often-workers-moved",
+      "reason": "The employment base only indicates scale. Compare unweighted CPS endpoints separately by rotation, age, industry, occupation, allocation and missing follow-up."
+    },
+    {
+      "source": "claim:labor180-moves",
+      "relation": "assumes",
+      "targets": [
+        "assumption:labor180-link"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Rotation progress and demographic agreement reduce false links. Endpoint comparisons can miss intervening spells."
+    },
+    {
+      "source": "research/productive-capacity/labor180.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:labor180-sectors"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Explain why this separate national release cannot supply an observed hiring count for the pair."
+    },
+    {
+      "source": "evidence:labor180-panel",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/mobility.py",
+        "research/productive-capacity/bottleneck-files.json#/documents/cps22-guide.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/cps24-guide.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/cps-guide.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/cps26-guide.pdf",
+        "research/productive-capacity/bottleneck-files.json#/documents/cps-link.html",
+        "research/productive-capacity/bottleneck-files.json#/documents/shutdown.html"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Locate the keys, recodes, allocation flags, employer question and split-code discrepancy. Check the rotation calendar and omit windows spanning October 2025."
+    },
+    {
+      "source": "evidence:labor180-panel",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/jan22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/feb22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/mar22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/apr22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/may22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jun22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jul22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/aug22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/sep22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/oct22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/nov22pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/dec22pub.zip"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Read 12 monthly files in 2022. Count every primary-job code before restricting age, employment or rotation."
+    },
+    {
+      "source": "evidence:labor180-panel",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/jan23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/feb23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/mar23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/apr23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/may23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jun23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jul23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/aug23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/sep23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/oct23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/nov23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/dec23pub.zip"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Read 12 monthly files in 2023. Count every primary-job code before restricting age, employment or rotation."
+    },
+    {
+      "source": "evidence:labor180-panel",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/jan24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/feb24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/mar24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/apr24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/may24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jun24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jul24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/aug24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/sep24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/oct24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/nov24pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/dec24pub.zip"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Read 12 monthly files in 2024. Count every primary-job code before restricting age, employment or rotation."
+    },
+    {
+      "source": "evidence:labor180-panel",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/jan25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/feb25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/mar25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/apr25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/may25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jun25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jul25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/aug25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/sep25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/nov25pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/dec25pub.zip"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Read 11 monthly files in 2025. Count every primary-job code before restricting age, employment or rotation."
+    },
+    {
+      "source": "evidence:labor180-panel",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/jan26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/feb26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/mar26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/apr26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/may26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jun26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jul26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/aug26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/sep26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/oct26pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/nov26pub.zip"
+      ],
+      "locator": "research/productive-capacity/labor180.md#audit-and-replay",
+      "reason": "Read 11 monthly files in 2026. Count every primary-job code before restricting age, employment or rotation."
+    },
+    {
+      "source": "model:labor180-calendar",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/emergency.py",
+        "research/productive-capacity/test_labor180.py",
+        "research/trade-stop/stop180.md"
+      ],
+      "locator": "research/productive-capacity/labor180.md#a-180-day-staffing-test",
+      "reason": "The earlier study sets the shock perimeter. Independently account for 180 calendar days of accepted work at one hypothetical line."
+    },
+    {
+      "source": "model:labor180-calendar",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stop180-stop",
+        "assumption:labor180-time",
+        "assumption:labor180-quality",
+        "assumption:labor180-transfer",
+        "assumption:labor180-choice"
+      ],
+      "locator": "research/productive-capacity/labor180.md#a-180-day-staffing-test",
+      "reason": "Maintain orders through a worldwide export halt. The line can work only when qualified labor and all remaining inputs coincide."
+    },
+    {
+      "source": "assumption:labor180-transfer",
+      "relation": "context",
+      "targets": [
+        "evidence:labor180-training",
+        "evidence:labor180-conversion"
+      ],
+      "locator": "research/productive-capacity/labor180.md#which-jobs-to-try-first",
+      "reason": "The short course and fast conversion motivate a stress test. Neither measures emergency performance for counter workers."
+    },
+    {
+      "source": "assumption:labor180-time",
+      "relation": "context",
+      "targets": [
+        "evidence:labor180-conversion",
+        "evidence:labor180-greenfield"
+      ],
+      "locator": "research/productive-capacity/labor180.md#what-happened-at-real-plants",
+      "reason": "The two facilities illustrate why a building date alone cannot set a production or training date."
+    },
+    {
+      "source": "claim:labor180-schedule",
+      "relation": "uses",
+      "targets": [
+        "model:labor180-calendar",
+        "field:research/productive-capacity/labor180.json#/scenarios/refit/schedule/full_elapsed",
+        "field:research/productive-capacity/labor180.json#/scenarios/refit/schedule/half_stations_elapsed",
+        "field:research/productive-capacity/labor180.json#/scenarios/on_site_only/schedule/first_elapsed"
+      ],
+      "locator": "research/productive-capacity/labor180.md#a-180-day-staffing-test",
+      "reason": "Contrast parallel and on-site starts, trainer counts and physical delays under the same order."
+    },
+    {
+      "source": "claim:labor180-materials",
+      "relation": "uses",
+      "targets": [
+        "model:labor180-calendar",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/plan/stations",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/plan/materials",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/plan/tests",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/schedule/full_elapsed"
+      ],
+      "locator": "research/productive-capacity/labor180.md#when-materials-bind",
+      "reason": "With 300 places and tests the binding physical limit is 80. At elapsed 58 two classes supply 84 accepted post equivalents."
+    },
+    {
+      "source": "claim:labor180-materials",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Scarcity.additional",
+        "lean:Studies.ScarceInputs.materials"
+      ],
+      "locator": "research/productive-capacity/labor180.md#when-materials-bind",
+      "reason": "Scale nonnegative rates to integers for the minimum identity. At 84 whole post equivalents labor already exceeds the required 80 with 300 stations. Gains before that date remain possible."
+    },
+    {
+      "source": "claim:labor180-hours",
+      "relation": "uses",
+      "targets": [
+        "model:labor180-calendar",
+        "evidence:labor180-panel",
+        "field:research/productive-capacity/labor180.json#/scenarios/partial_seventh/schedule/prior_hours_displaced",
+        "field:research/productive-capacity/labor180.json#/scenarios/refit/schedule/prior_hours_displaced"
+      ],
+      "locator": "research/productive-capacity/labor180.md#what-food-service-gives-up",
+      "reason": "Compare usual main-job hours with the assumed food schedule. Six classes eventually fill the line, while part of a seventh can fill the one-week gap."
+    },
+    {
+      "source": "claim:labor180-hours",
+      "relation": "assumes",
+      "targets": [
+        "assumption:labor180-food"
+      ],
+      "locator": "research/productive-capacity/labor180.md#what-food-service-gives-up",
+      "reason": "Include paid training, waiting and active production in displaced time. Food output depends on backfill."
+    },
+    {
+      "source": "claim:labor180-policy",
+      "relation": "uses",
+      "targets": [
+        "model:labor180-calendar",
+        "research/trade-stop/selection.md",
+        "field:research/productive-capacity/labor180.json#/tradeoff/policies",
+        "field:research/productive-capacity/labor180.json#/tradeoff/minimax/2/worst_regret_hours",
+        "field:research/productive-capacity/labor180.json#/tradeoff/minimax/3/after_opening_worst_regret_hours"
+      ],
+      "locator": "research/productive-capacity/labor180.md#who-signs-and-when",
+      "reason": "Vary the overlap between signers and potential graduates, then compare fixed and deferred starts conditional on known acceptance."
+    },
+    {
+      "source": "claim:labor180-policy",
+      "relation": "assumes",
+      "targets": [
+        "assumption:labor180-food",
+        "assumption:labor180-value"
+      ],
+      "locator": "research/productive-capacity/labor180.md#who-signs-and-when",
+      "reason": "Keep the same food-hour accounting. Only the deferred strategy can wait for an observed opening before choosing how many classes to train."
+    },
+    {
+      "source": "q:worlds.slack",
+      "relation": "context",
+      "targets": [
+        "claim:labor180-materials"
+      ],
+      "locator": "research/productive-capacity/labor180.md#when-materials-bind",
+      "reason": "The test illustrates the importance of compatible dated slots. Independent acceptance calendars remain missing."
+    },
+    {
+      "source": "q:capacity.factory",
+      "relation": "context",
+      "targets": [
+        "claim:labor180-roles",
+        "claim:labor180-schedule"
+      ],
+      "locator": "research/productive-capacity/labor180.md#a-180-day-staffing-test",
+      "reason": "Account for training, accepted pace and testing in future comparisons at fixed quality. No effect of AI on those steps is estimated."
+    }
+  ]
+}

@@ -1,9 +1,9 @@
-"""Calendar-day scenarios. One unit is the scheduled work of one qualified full-time post
-for one calendar day, or 40/7 standard hours. All scenario choices are hypothetical.
+"""Calendar-day scenarios. One post-day is 40/7 standard hours of accepted work.
+All scenario choices are hypothetical. Intervals include the start and exclude the end.
 """
 
+from collections import Counter
 from dataclasses import dataclass, replace
-from itertools import product
 
 HORIZON = 180
 SCALE = 40 * 100  # weekly hours times a productivity percentage per post
@@ -17,6 +17,7 @@ class Plan:
     training_days: int = 21
     first_training: int = 0
     pass_pct: int = 80
+    stay_days: int = HORIZON  # measured from graduation, including time on call
     hours: int = 28
     prior_hours: int = 28
     ramp_days: int = 28
@@ -52,9 +53,13 @@ class Plan:
 
 
 def batches(p, wait=0, limit=None):
-    """Admit at a constant interval. Do not start a class with no working day left."""
-    if wait < 0 or (limit is not None and limit < 0):
-        raise ValueError("Negative wait or class count")
+    """Reserve consecutive classes. A final class must finish before the deadline."""
+    if (
+        type(wait) is not int
+        or wait < 0
+        or (limit is not None and (type(limit) is not int or limit < 0))
+    ):
+        raise ValueError("Invalid wait or class count")
     remaining = p.volunteers
     for i, start in enumerate(range(p.first_training + wait, HORIZON, p.training_days)):
         finish = start + p.training_days
@@ -63,62 +68,79 @@ def batches(p, wait=0, limit=None):
         admitted = min(p.seats, remaining)
         accepted = admitted * p.pass_pct // 100
         remaining -= admitted
-        # Speed improves only once the line and materials are ready for work.
-        live = max(finish, p.opening)
-        yield start, finish, live, admitted, accepted
+        yield start, finish, max(finish, p.opening), admitted, accepted
 
 
 def result(p, wait=0, limit=None):
-    """Exact step integration. Graduates stay on call. Others return after the course."""
-    events = {0: 0, HORIZON: 0}
-    away = offered = graduates = 0
-    for _start, finish, live, n, accepted in batches(p, wait, limit):
+    """Integrate changes in available labor and food-service absence separately."""
+    work = Counter({0: 0, 30: 0, 60: 0, 90: 0, HORIZON: 0})
+    absence = Counter()
+    offered = graduates = 0
+    for start, finish, live, n, accepted in batches(p, wait, limit):
         offered += n
         graduates += accepted
-        away += n * p.training_days + accepted * (HORIZON - finish)
-        for day, gain in [(live, p.novice_pct), (live + p.ramp_days, p.skilled_pct - p.novice_pct)]:
-            if day < HORIZON:
-                events[day] = events.get(day, 0) + accepted * gain * p.hours
-    capacity = staff = 0
-    first = full = None
+        leave = min(HORIZON, finish + p.stay_days)
+        absence[start] += n
+        absence[finish] -= n - accepted
+        absence[leave] -= accepted
+        # Only time after release of the line can improve speed.
+        if live < leave:
+            rate = accepted * p.hours * p.novice_pct
+            work[live] += rate
+            if live + p.ramp_days < leave:
+                gain = accepted * p.hours * (p.skilled_pct - p.novice_pct)
+                work[live + p.ramp_days] += gain
+                rate += gain
+            work[leave] -= rate
+
+    capacity = staff = away = absent = peak = rate = 0
+    first = half = full = None
+    totals = {}
     previous = 0
-    for day, jump in sorted(events.items()):
-        capacity += min(staff, p.capacity) * (day - previous)
-        staff += jump
-        if min(staff, p.capacity) > 0:
+    for day in sorted(work.keys() | absence.keys()):
+        capacity += rate * (day - previous)
+        away += absent * (day - previous)
+        if day in (30, 60, 90):
+            totals[str(day)] = capacity / SCALE
+        if day == HORIZON:
+            break
+        staff += work[day]
+        absent += absence[day]
+        peak = max(peak, absent)
+        rate = min(staff, p.capacity)
+        if rate > 0:
             if first is None:
                 first = day
-            if full is None and staff >= p.capacity:
+            if half is None and 2 * rate >= p.stations * SCALE:
+                half = day
+            if full is None and rate == p.capacity:
                 full = day
         previous = day
     return {
         "offered": offered,
         "graduates": graduates,
         "first_elapsed": first,
+        "half_stations_elapsed": half,
         "full_elapsed": full,
-        "last_rate": min(staff, p.capacity) / SCALE,
+        "last_rate": rate / SCALE,
+        "post_days_by": totals,
         "post_days": capacity / SCALE,
         "prior_hours_displaced": round(away * p.prior_hours / 7, 3),
-        "peak_prior_weekly_hours": peak_absence(p, wait, limit) * p.prior_hours,
+        "peak_prior_weekly_hours": peak * p.prior_hours,
     }
 
 
-def peak_absence(p, wait, limit):
-    on_call = peak = 0
-    for _, _, _, admitted, accepted in batches(p, wait, limit):
-        peak = max(peak, on_call + admitted)
-        on_call += accepted
-    return peak
+def policies(p):
+    """All distinct start/count choices, including doing nothing exactly once."""
+    yield 0, 0
+    for wait in range(HORIZON):
+        for count, _ in enumerate(batches(p, wait), 1):
+            yield wait, count
 
 
 def best(p):
-    """Among consecutive-class policies maximize usable output, then preserve prior hours.
-    Never condition this policy on a date the planner has not learned.
-    """
-    max_classes = len(list(batches(p)))
-    possibilities = (
-        (result(p, w, k), w, k) for w, k in product(range(HORIZON + 1), range(max_classes + 1))
-    )
+    """With dates known, maximize accepted work, breaking ties on prior hours."""
+    possibilities = ((result(p, w, k), w, k) for w, k in policies(p))
     record, w, k = max(
         possibilities,
         key=lambda item: (
@@ -136,12 +158,19 @@ def standard():
     cases = {
         "ready": replace(default, tooling=0),
         "refit": default,
+        "six_classes": replace(default, volunteers=600),
+        "partial_seventh": replace(default, volunteers=644),
         "on_site_only": replace(default, first_training=30),
         "training_90": replace(default, training_days=90),
         "full_time": replace(default, hours=40),
         "ten_trainers": replace(default, trainers=10),
         "twice_trainers": replace(default, trainers=40),
         "twice_volunteers": replace(default, volunteers=2000),
+        "no_volunteers": replace(default, volunteers=0),
+        "few_volunteers": replace(default, volunteers=200),
+        "all_pass": replace(default, volunteers=200, pass_pct=100),
+        "none_pass": replace(default, volunteers=200, pass_pct=0),
+        "short_stay": replace(default, stay_days=42),
         "late_tooling": replace(default, tooling=150),
         "late_material": replace(default, supply=120),
         "late_testing": replace(default, inspection=120),
@@ -159,20 +188,18 @@ def standard():
 
 
 def tradeoff():
-    # The plant opening is uncertain when recruitment starts. Compare the same admission
-    # rule in all states, including the consequence of an entirely unavailable plant.
-    dates = (30, 90, 150, 181)
+    """One fixed admission rule across opening dates. Compare waiting for evidence."""
+    dates = [30, 90, 150, 181]
     worlds = [Plan(tooling=d) for d in dates]
-    options = list(product(range(HORIZON + 1), range(len(list(batches(worlds[0]))) + 1)))
+    options = list(policies(worlds[0]))
+    rush = options.index((0, max(k for _, k in options)))
     table = [[result(p, *policy) for p in worlds] for policy in options]
     rows = []
-    for price in [0, 0.1, 0.25, 0.5, 1]:
-        # One standard productive factory hour has value 1. No probability weights.
-        # Use 7000 ticks per hour. Starting hours are multiples of 7.
+    for price in [0, 10, 25, 50, 100]:
+        # 700 ticks per standard hour. Prior hours here are exact multiples of 28/7.
         pay = [
             [
-                round(x["post_days"] * SCALE) * 10
-                - round(x["prior_hours_displaced"] * price * 7000)
+                round(x["post_days"] * SCALE) - round(x["prior_hours_displaced"] * 7) * price
                 for x in row
             ]
             for row in table
@@ -180,16 +207,29 @@ def tradeoff():
         maxima = list(map(max, zip(*pay, strict=True)))
         regrets = [max(a - b for a, b in zip(maxima, row, strict=True)) for row in pay]
         i = min(range(len(options)), key=lambda j: (regrets[j], options[j][1], options[j][0]))
+        # An alternative: recruit only after observed opening, then optimize with
+        # the remaining time. Include the empty plan even if the line never opens.
+        after = [
+            max(
+                (row[j], -k, -w)
+                for (w, k), row in zip(options, pay, strict=True)
+                if not k or w >= d
+            )
+            for j, d in enumerate(dates)
+        ]
         rows.append(
             {
-                "relative_food_hour": price,
+                "relative_food_hour": price / 100,
                 "wait": options[i][0],
                 "classes": options[i][1],
-                "worst_regret_hours": round(regrets[i] / 7000, 3),
-                "rush_worst_regret_hours": round(
-                    regrets[options.index((0, len(list(batches(worlds[0])))))] / 7000, 3
+                "worst_regret_hours": round(regrets[i] / 700, 3),
+                "rush_worst_regret_hours": round(regrets[rush] / 700, 3),
+                "payoffs_in_hours": [round(x / 700, 3) for x in pay[i]],
+                "known_best_hours": [round(x / 700, 3) for x in maxima],
+                "after_opening_classes": [-k for _, k, _ in after],
+                "after_opening_worst_regret_hours": round(
+                    max(a - b[0] for a, b in zip(maxima, after, strict=True)) / 700, 3
                 ),
-                "payoffs_in_hours": [round(x / 7000, 3) for x in pay[i]],
             }
         )
     return {"elapsed_opening": dates, "policies": len(options), "minimax": rows}
