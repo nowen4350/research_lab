@@ -645,6 +645,15 @@
       ],
       "locator": "research/material-pressure/README.md",
       "reason": "Installed stock, self-reproduction and receipts require separate comparisons."
+    },
+    {
+      "source": "research/material-pressure/README.md",
+      "relation": "uses",
+      "targets": [
+        "releases/pressure-v1.json"
+      ],
+      "locator": "research/material-pressure/README.md#checks",
+      "reason": "Archive both locks and current rechecks at the same tested tree. The earlier pre-correction releases remain separate."
     }
   ]
 }
