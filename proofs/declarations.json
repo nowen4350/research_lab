@@ -3835,6 +3835,52 @@
       "path": "proofs/ResearchLab/Economics/Intensity.lean",
       "uses": []
     },
+    "ResearchLab.InvestmentShare.envelope": {
+      "kind": "theorem",
+      "line": 49,
+      "path": "proofs/ResearchLab/Economics/InvestmentShare.lean",
+      "uses": []
+    },
+    "ResearchLab.InvestmentShare.floor": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/ResearchLab/Economics/InvestmentShare.lean",
+      "uses": []
+    },
+    "ResearchLab.InvestmentShare.increasing": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/InvestmentShare.lean",
+      "uses": [
+        "ResearchLab.InvestmentShare.weight"
+      ]
+    },
+    "ResearchLab.InvestmentShare.recover": {
+      "kind": "theorem",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/InvestmentShare.lean",
+      "uses": [
+        "ResearchLab.InvestmentShare.weight"
+      ]
+    },
+    "ResearchLab.InvestmentShare.reversal": {
+      "kind": "theorem",
+      "line": 61,
+      "path": "proofs/ResearchLab/Economics/InvestmentShare.lean",
+      "uses": []
+    },
+    "ResearchLab.InvestmentShare.threshold": {
+      "kind": "theorem",
+      "line": 54,
+      "path": "proofs/ResearchLab/Economics/InvestmentShare.lean",
+      "uses": []
+    },
+    "ResearchLab.InvestmentShare.weight": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/InvestmentShare.lean",
+      "uses": []
+    },
     "ResearchLab.JobQueue.Allowed": {
       "kind": "def",
       "line": 20,
@@ -8461,6 +8507,107 @@
       "path": "proofs/ResearchLab/Economics/StageShare.lean",
       "uses": [
         "ResearchLab.StageShare.short"
+      ]
+    },
+    "ResearchLab.StagedCapital.bargain": {
+      "kind": "theorem",
+      "line": 71,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.ceiling",
+        "ResearchLab.StagedCapital.early"
+      ]
+    },
+    "ResearchLab.StagedCapital.cap": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.delay",
+        "ResearchLab.StagedCapital.ev",
+        "ResearchLab.StagedCapital.premium",
+        "ResearchLab.StagedCapital.prepared",
+        "ResearchLab.StagedCapital.run",
+        "ResearchLab.StagedCapital.saved"
+      ]
+    },
+    "ResearchLab.StagedCapital.ceiling": {
+      "kind": "def",
+      "line": 50,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": []
+    },
+    "ResearchLab.StagedCapital.delay": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": []
+    },
+    "ResearchLab.StagedCapital.early": {
+      "kind": "theorem",
+      "line": 52,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.ceiling"
+      ]
+    },
+    "ResearchLab.StagedCapital.ev": {
+      "kind": "def",
+      "line": 28,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": []
+    },
+    "ResearchLab.StagedCapital.mean_gap": {
+      "kind": "theorem",
+      "line": 82,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.delay"
+      ]
+    },
+    "ResearchLab.StagedCapital.premium": {
+      "kind": "def",
+      "line": 33,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.ev",
+        "ResearchLab.StagedCapital.run"
+      ]
+    },
+    "ResearchLab.StagedCapital.prepared": {
+      "kind": "def",
+      "line": 32,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.ev",
+        "ResearchLab.StagedCapital.run"
+      ]
+    },
+    "ResearchLab.StagedCapital.run": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": []
+    },
+    "ResearchLab.StagedCapital.saved": {
+      "kind": "theorem",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.delay",
+        "ResearchLab.StagedCapital.run"
+      ]
+    },
+    "ResearchLab.StagedCapital.shell": {
+      "kind": "theorem",
+      "line": 62,
+      "path": "proofs/ResearchLab/Economics/StagedCapital.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.cap",
+        "ResearchLab.StagedCapital.delay",
+        "ResearchLab.StagedCapital.ev",
+        "ResearchLab.StagedCapital.premium",
+        "ResearchLab.StagedCapital.prepared"
       ]
     },
     "ResearchLab.Standby.Best": {
@@ -15385,6 +15532,63 @@
       "path": "proofs/Studies/Renewal.lean",
       "uses": []
     },
+    "Studies.Repricing.accounts": {
+      "kind": "def",
+      "line": 29,
+      "path": "proofs/Studies/Repricing.lean",
+      "uses": []
+    },
+    "Studies.Repricing.comparison": {
+      "kind": "def",
+      "line": 7,
+      "path": "proofs/Studies/Repricing.lean",
+      "uses": []
+    },
+    "Studies.Repricing.eleven": {
+      "kind": "theorem",
+      "line": 70,
+      "path": "proofs/Studies/Repricing.lean",
+      "uses": []
+    },
+    "Studies.Repricing.mix": {
+      "kind": "theorem",
+      "line": 39,
+      "path": "proofs/Studies/Repricing.lean",
+      "uses": [
+        "ResearchLab.InvestmentShare.recover",
+        "ResearchLab.InvestmentShare.weight"
+      ]
+    },
+    "Studies.Repricing.nine": {
+      "kind": "theorem",
+      "line": 62,
+      "path": "proofs/Studies/Repricing.lean",
+      "uses": [
+        "ResearchLab.InvestmentShare.envelope"
+      ]
+    },
+    "Studies.Repricing.other": {
+      "kind": "theorem",
+      "line": 48,
+      "path": "proofs/Studies/Repricing.lean",
+      "uses": [
+        "ResearchLab.InvestmentShare.floor",
+        "ResearchLab.InvestmentShare.increasing",
+        "ResearchLab.InvestmentShare.weight"
+      ]
+    },
+    "Studies.Repricing.reconciliation": {
+      "kind": "theorem",
+      "line": 16,
+      "path": "proofs/Studies/Repricing.lean",
+      "uses": []
+    },
+    "Studies.Repricing.revaluation": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/Repricing.lean",
+      "uses": []
+    },
     "Studies.ResidentSessions.fixed_build": {
       "kind": "theorem",
       "line": 26,
@@ -16146,6 +16350,109 @@
       "line": 61,
       "path": "proofs/Studies/SolarPower.lean",
       "uses": []
+    },
+    "Studies.Staging.amounts": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.delay",
+        "ResearchLab.StagedCapital.ev",
+        "ResearchLab.StagedCapital.prepared",
+        "ResearchLab.StagedCapital.run",
+        "Studies.Staging.law",
+        "Studies.Staging.ready",
+        "Studies.Staging.today",
+        "Studies.Staging.wait"
+      ]
+    },
+    "Studies.Staging.comparison": {
+      "kind": "def",
+      "line": 7,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": []
+    },
+    "Studies.Staging.law": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": []
+    },
+    "Studies.Staging.midpoint": {
+      "kind": "theorem",
+      "line": 75,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.delay",
+        "Studies.Staging.amounts",
+        "Studies.Staging.ready",
+        "Studies.Staging.today",
+        "Studies.Staging.wait"
+      ]
+    },
+    "Studies.Staging.minimum": {
+      "kind": "theorem",
+      "line": 49,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.ceiling",
+        "Studies.Staging.amounts",
+        "Studies.Staging.ready",
+        "Studies.Staging.today",
+        "Studies.Staging.wait"
+      ]
+    },
+    "Studies.Staging.policies": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": [
+        "Studies.Staging.amounts",
+        "Studies.Staging.ready",
+        "Studies.Staging.today",
+        "Studies.Staging.wait"
+      ]
+    },
+    "Studies.Staging.ready": {
+      "kind": "def",
+      "line": 19,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.prepared",
+        "Studies.Staging.law"
+      ]
+    },
+    "Studies.Staging.seller": {
+      "kind": "theorem",
+      "line": 64,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.bargain",
+        "ResearchLab.StagedCapital.ceiling",
+        "ResearchLab.StagedCapital.early",
+        "Studies.Staging.amounts",
+        "Studies.Staging.ready",
+        "Studies.Staging.today",
+        "Studies.Staging.wait"
+      ]
+    },
+    "Studies.Staging.today": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": [
+        "Studies.Staging.law"
+      ]
+    },
+    "Studies.Staging.wait": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/Studies/Staging.lean",
+      "uses": [
+        "ResearchLab.StagedCapital.delay",
+        "ResearchLab.StagedCapital.ev",
+        "Studies.Staging.law"
+      ]
     },
     "Studies.Strait.ConditionalPressure.best": {
       "kind": "def",
@@ -17638,6 +17945,7 @@
     "proofs/ResearchLab/Economics/GrowthTrade.lean": "50e0ee4b88d5623db682b287c81350f7d134d9f7b9972739b130219614ae8730",
     "proofs/ResearchLab/Economics/Incidence.lean": "6b1f25d36d3980c70213c257682ea5c773f405bd39595ea24dab4314ed250ffe",
     "proofs/ResearchLab/Economics/Intensity.lean": "a3e5382397bd0c52d5e8202355d452382ed97376d17f34c81aa286b3999f94c1",
+    "proofs/ResearchLab/Economics/InvestmentShare.lean": "f3d6878ce852e12ed4b44a8b46db27b35643f4b8998bd90c04515e8124ad17b4",
     "proofs/ResearchLab/Economics/JobQueue.lean": "2bc7dc5e7b86b706d83c3c1a50fb567a5ba64845c6f80aa1eacbdcb8ee5ce3a6",
     "proofs/ResearchLab/Economics/JointOutput.lean": "b62bac950410923377e28629ec06a1021b093d38c69671a97e9c842c2e9b4f38",
     "proofs/ResearchLab/Economics/JointService.lean": "85c05511bf873c8535805b2c6420b9936d1e4ba0ea45cdf377991df5fe333b45",
@@ -17686,6 +17994,7 @@
     "proofs/ResearchLab/Economics/Simultaneous.lean": "b4cfb5bc8a530eca0c2080a718e4f610201fa7a8b0ab792ccfa0ef3c715f0f8c",
     "proofs/ResearchLab/Economics/Sorting.lean": "9342ed1c993e9126f63b32dc77461f79d7c881f791ce6ad5f1ff5f559b806c1a",
     "proofs/ResearchLab/Economics/StageShare.lean": "a2ed10beb1e55e2e4c8b0570b935c29d200c31d12543f9aee1c6be8bb9d442ea",
+    "proofs/ResearchLab/Economics/StagedCapital.lean": "67ca01456ebc1160ed6e01bf0679b75e9b010208e8117a76d5118413746502f4",
     "proofs/ResearchLab/Economics/Standby.lean": "5bd277a16d252a869bc9e928ce65396ca268b884fea1c039a56ec81d9cc744c1",
     "proofs/ResearchLab/Economics/Standing.lean": "5c2427417e24970c0a25c6bd3068cdb9a388866ebc14ae0df9fe11c281c0b370",
     "proofs/ResearchLab/Economics/Stocks.lean": "f37a37ab8312465fa9a6e1dff3feb30bd55312c571b04182a5c02a728c7fea2b",
@@ -17762,6 +18071,7 @@
     "proofs/Studies/Redirect.lean": "cdd00cdcf53a22c90c588199338ae5de4f3787c5931c9265cce1ebc74ae00a26",
     "proofs/Studies/RemedyTime.lean": "53b72036a214d333649df74a79221a1f33d6e1f88281892f12d6bf4cdb9ce3ad",
     "proofs/Studies/Renewal.lean": "aef08d42957c864dca05cbc3da9a9ef81893cf8659ec660b99effb48aad8691b",
+    "proofs/Studies/Repricing.lean": "808a96d5411d839ace8ae157a8f7213fe94e9e1e73f4ecf663c9bb00be1318db",
     "proofs/Studies/ResidentSessions.lean": "d53fc9ea89b263b4177fde7522a1a51a933deabd85a8ce3ccf99b46d85644692",
     "proofs/Studies/ResourceWarnings.lean": "6c3a853b29eb2479b9e842b2f3deda96dfaf02be296077b3521790250ba6386f",
     "proofs/Studies/RobotDeadline.lean": "c781d8a54c52283641185633355bb6c22b8a78f2ed117797cc08bbc358245e1c",
@@ -17774,6 +18084,7 @@
     "proofs/Studies/Shipments.lean": "97dd91a5898a5b00751069d413cd54c676490b4bc3cfde25a2e5e9ff831a010a",
     "proofs/Studies/Software.lean": "ee702e487ed78fbc9fd0e7e04732558960ccef8ac9797da7455d569746e3d46f",
     "proofs/Studies/SolarPower.lean": "b6c3f35aa8d50f9e5e2420218df22992f44e766637c69eef1a6b91af314ac55e",
+    "proofs/Studies/Staging.lean": "cfc372b99a5599b5b7938ebe30c8fe117c4ba73dffa8f2acbfea6df04b2b783c",
     "proofs/Studies/Strait.lean": "957cc765e606ec4ceb53093a5c114c085cd8ca4215ef456ee80aae109908eb9e",
     "proofs/Studies/Supply.lean": "53e02228c73b986d89d2e8a5e664b6f691e59d7b75b4f13dcea3772fe6277a7a",
     "proofs/Studies/SupplyReview.lean": "f41d11a80494f59a9bfd83a041186bfa386eea164eef1513cdfd827351648797",

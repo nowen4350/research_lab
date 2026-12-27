@@ -1,0 +1,627 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:repricing-books",
+      "title": "BEA current and fixed-price balance sheets with private nonresidential investment and depreciation by industry.",
+      "status": "observed",
+      "test": "Check the September 2026 workbooks against national tables and compare subsequent revisions."
+    },
+    {
+      "id": "assumption:repricing-sample",
+      "title": "Hold the 2015 eight-industry rankings and a three-industry comparison group fixed for target-year coverage.",
+      "status": "scenario",
+      "test": "Change budgets, remove each holder and test other ten-year pairs."
+    },
+    {
+      "id": "model:repricing-prediction",
+      "title": "Compare future stock, computer and software purchases and internal investment against three fixed industry signals.",
+      "status": "scenario",
+      "test": "Rebuild all 222 dated inputs and verify the digest, including zeros and ties."
+    },
+    {
+      "id": "claim:repricing-calls",
+      "title": "Three of five calls pass and a single industry removal reverses two of the ranking comparisons.",
+      "status": "conditional",
+      "test": "Rebuild every exclusion, change coverage and compare with alternative budgets."
+    },
+    {
+      "id": "claim:repricing-residual",
+      "title": "In 2025 the balance residual is negative 32647 million current dollars and negative two million fixed 2017 dollars.",
+      "status": "observed",
+      "test": "Check six sheets and older discrepancies, timing and disaster adjustments."
+    },
+    {
+      "id": "assumption:repricing-freeze",
+      "title": "Hold all quantities fixed and reprice every type of software and only software at the same proportional fall.",
+      "status": "scenario",
+      "test": "Vary asset coverage, price pass-through, own production treatment and timing of annual depreciation."
+    },
+    {
+      "id": "claim:repricing-mechanical",
+      "title": "At unchanged quantities a 99.9 percent common price fall removes 3.37 percent of stock, 17.47 percent of gross and 12.56 percent of net investment.",
+      "status": "conditional",
+      "test": "Calculate separately for each remaining price and type. Recheck service quantities and margins."
+    },
+    {
+      "id": "evidence:repricing-nbs",
+      "title": "NBS releases and interview report software and database growth, IP share and contributions using a revised comparison base.",
+      "status": "observed",
+      "test": "Verify the translation and obtain the additive basis and unrounded category table."
+    },
+    {
+      "id": "assumption:repricing-add",
+      "title": "Use a common additive investment universe with nearest tenth-point rounding and levels held at publication precision.",
+      "status": "scenario",
+      "test": "Recover the remaining contributions, including consistency of IP growth and the revision."
+    },
+    {
+      "id": "model:repricing-invert",
+      "title": "Invert component growth contributions and find the lowest other-IP investment compatible with the reported rounding.",
+      "status": "scenario",
+      "test": "Rebuild the corners, feasibility witnesses and interior binding contribution."
+    },
+    {
+      "id": "claim:repricing-china",
+      "title": "The January to July flow implies a software and databases share of 7.17 to 7.43 percent of reported investment.",
+      "status": "conditional",
+      "test": "Reproduce the IP and overall shares and compare the original and revised prior-year total."
+    },
+    {
+      "id": "claim:repricing-usa",
+      "title": "US software accounts for 13.29 percent of 2025 fixed investment and 13.51 percent of the sum of three 2026 quarterly rates.",
+      "status": "observed",
+      "test": "Verify the six quarterly series and three overlapping tables plus both government totals."
+    },
+    {
+      "id": "assumption:repricing-carry",
+      "title": "The longer investment frame retains at least a specified fraction of each disjoint seven-month amount.",
+      "status": "scenario",
+      "test": "Use full, partial and zero retention. Check coverage of rural households, revisions, databases and own production."
+    },
+    {
+      "id": "claim:repricing-comparison",
+      "title": "At full carry the nine-month Chinese upper share is 9.90 percent. Half carry suffices for September against the US rate but fails by November.",
+      "status": "conditional",
+      "test": "Obtain aligned purchaser data. Check the comparison threshold for each frame, including the IP subset."
+    },
+    {
+      "id": "claim:repricing-dates",
+      "title": "GDS reports customer commitments and construction horizons. Meta announced lease extension options and residual value exposure.",
+      "status": "observed",
+      "test": "Verify the live contracts, deployment and exit obligations against the announcement and reports."
+    },
+    {
+      "id": "assumption:repricing-separate",
+      "title": "A risk-neutral firm can prebuild the facility without committing to a future software state. The seller observes beliefs, quotes early and has no future interest.",
+      "status": "scenario",
+      "test": "Change delay value, capital cost and software endpoints. Collect contingent payments and competing quotes."
+    },
+    {
+      "id": "model:repricing-choice",
+      "title": "Compare finish, prepare and wait with optional exercise after the software price arrives.",
+      "status": "scenario",
+      "test": "Test all future actions independently against a deterministic mean-price version."
+    },
+    {
+      "id": "claim:repricing-pause",
+      "title": "The example switches from full purchase to delay to facility alone. A responsive seller cannot remove the interval without losses.",
+      "status": "conditional",
+      "test": "Check all probabilities, ties, reservation prices, cheaper capacity and zero lead cost."
+    },
+    {
+      "id": "claim:repricing-mean",
+      "title": "Replacing two possible prices by their mean changes the decision for 526 of 1001 beliefs.",
+      "status": "conditional",
+      "test": "Compare the actual and simplified options and calculate the exact gap for two states."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/repricing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-calls"
+      ],
+      "locator": "research/capital-worlds/repricing.md#who-holds-the-stock",
+      "reason": "Retain the two failed calls and the reversal."
+    },
+    {
+      "source": "research/capital-worlds/repricing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-residual"
+      ],
+      "locator": "research/capital-worlds/repricing.md#the-stock-identity-needs-another-term",
+      "reason": "Distinguish timing and current versus fixed measures."
+    },
+    {
+      "source": "research/capital-worlds/repricing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-mechanical"
+      ],
+      "locator": "research/capital-worlds/repricing.md#three-different-accounts",
+      "reason": "Report a static price experiment in separate units."
+    },
+    {
+      "source": "research/capital-worlds/repricing.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "research/capital-worlds/payments.md",
+        "research/capital-worlds/README.md",
+        "research/productive-capacity/adobe.md"
+      ],
+      "locator": "research/capital-worlds/repricing.md#three-different-accounts",
+      "reason": "Measurement differs from household ownership and income."
+    },
+    {
+      "source": "evidence:repricing-books",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/repricing-evidence.json#/documents/stk1.xlsx",
+        "research/capital-worlds/repricing-evidence.json#/documents/inv1.xlsx",
+        "research/capital-worlds/repricing-evidence.json#/documents/dep1.xlsx",
+        "research/capital-worlds/repricing-evidence.json#/documents/stk2.xlsx",
+        "research/capital-worlds/repricing-evidence.json#/documents/inv2.xlsx",
+        "research/capital-worlds/repricing-evidence.json#/documents/dep2.xlsx",
+        "research/capital-worlds/repricing-evidence.json#/documents/fixed.html",
+        "research/capital-worlds/repricing-evidence.json",
+        "research/capital-worlds/fixed_accounts.py",
+        "research/capital-worlds/capital-series.json"
+      ],
+      "locator": "research/capital-worlds/repricing.md#checks",
+      "reason": "Check the six named workbooks, fields, hashes, units and date coverage."
+    },
+    {
+      "source": "model:repricing-prediction",
+      "relation": "uses",
+      "targets": [
+        "evidence:repricing-books",
+        "research/capital-worlds/repricing-plan.md",
+        "research/capital-worlds/repricing-lock.json",
+        "research/capital-worlds/repricing.py",
+        "research/capital-worlds/fixed_accounts.py"
+      ],
+      "locator": "research/capital-worlds/repricing.md#who-holds-the-stock",
+      "reason": "Use the same industry ranking and recompute its inputs."
+    },
+    {
+      "source": "model:repricing-prediction",
+      "relation": "assumes",
+      "targets": [
+        "assumption:repricing-sample"
+      ],
+      "locator": "research/capital-worlds/repricing.md#who-holds-the-stock",
+      "reason": "Specify budget and classification before scoring."
+    },
+    {
+      "source": "claim:repricing-calls",
+      "relation": "uses",
+      "targets": [
+        "model:repricing-prediction",
+        "research/capital-worlds/repricing-evidence.json#/documents/usannual.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/ipp.pdf",
+        "research/capital-worlds/repricing.json",
+        "research/capital-worlds/test_repricing.py",
+        "field:research/capital-worlds/repricing.json#/cells",
+        "field:research/capital-worlds/repricing.json#/passes",
+        "field:research/capital-worlds/repricing.json#/crossCuts/largest/4",
+        "field:research/capital-worlds/repricing.json#/test/software/spending",
+        "field:research/capital-worlds/repricing.json#/alternative/withoutLeader/computer/hardware"
+      ],
+      "locator": "research/capital-worlds/repricing.md#who-holds-the-stock",
+      "reason": "Rank allowed industries again after removing one and cross-check investment."
+    },
+    {
+      "source": "claim:repricing-residual",
+      "relation": "uses",
+      "targets": [
+        "evidence:repricing-books",
+        "research/capital-worlds/repricing-evidence.json#/documents/definitions.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/disasters.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/account.pdf",
+        "research/capital-worlds/repricing.py",
+        "research/capital-worlds/repricing.json",
+        "research/capital-worlds/test_repricing.py",
+        "field:research/capital-worlds/repricing.json#/timing/software/residualCurrent",
+        "field:research/capital-worlds/repricing.json#/timing/software/residualFixed",
+        "field:research/capital-worlds/repricing.json#/timing/software/negativeCurrent"
+      ],
+      "locator": "research/capital-worlds/repricing.md#the-stock-identity-needs-another-term",
+      "reason": "Reconcile endpoints and compare timing."
+    },
+    {
+      "source": "claim:repricing-residual",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Repricing.reconciliation"
+      ],
+      "locator": "research/capital-worlds/repricing.md#checks",
+      "reason": "Check both exact identities."
+    },
+    {
+      "source": "claim:repricing-mechanical",
+      "relation": "uses",
+      "targets": [
+        "evidence:repricing-books",
+        "claim:repricing-residual",
+        "research/capital-worlds/repricing-evidence.json#/documents/ch6.pdf",
+        "research/capital-worlds/repricing-evidence.json#/documents/rates.pdf",
+        "research/capital-worlds/reset.py",
+        "research/capital-worlds/reset.json",
+        "research/capital-worlds/test_reset.py",
+        "field:research/capital-worlds/reset.json#/deflation/1~11000/stock/3",
+        "field:research/capital-worlds/reset.json#/deflation/1~11000/gross/3",
+        "field:research/capital-worlds/reset.json#/deflation/1~11000/net/3"
+      ],
+      "locator": "research/capital-worlds/repricing.md#three-different-accounts",
+      "reason": "Compare price bases at a thousandth of previous levels."
+    },
+    {
+      "source": "claim:repricing-mechanical",
+      "relation": "assumes",
+      "targets": [
+        "assumption:repricing-freeze"
+      ],
+      "locator": "research/capital-worlds/repricing.md#three-different-accounts",
+      "reason": "One price experiment per measure."
+    },
+    {
+      "source": "claim:repricing-mechanical",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Repricing.revaluation"
+      ],
+      "locator": "research/capital-worlds/repricing.md#checks",
+      "reason": "Each positive common fall has the ordering."
+    },
+    {
+      "source": "research/capital-worlds/repricing.md",
+      "relation": "uses",
+      "targets": [
+        "proofs/CheckRepricing.lean",
+        "lean:Studies.Repricing.comparison",
+        "lean:Studies.Repricing.accounts",
+        "lean:Studies.Staging.comparison"
+      ],
+      "locator": "research/capital-worlds/repricing.md#checks",
+      "reason": "Reader checks 15 rows in three files."
+    },
+    {
+      "source": "research/capital-worlds/investment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-china"
+      ],
+      "locator": "research/capital-worlds/investment.md#recover-a-hidden-component",
+      "reason": "Recover the share of IP and total investment."
+    },
+    {
+      "source": "evidence:repricing-nbs",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/repricing-evidence.json#/documents/share.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/july.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/julyread.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/prev.html",
+        "research/capital-worlds/repricing-evidence.json"
+      ],
+      "locator": "research/capital-worlds/investment.md#recover-a-hidden-component",
+      "reason": "Verify contemporaneous growth, contributions and amounts."
+    },
+    {
+      "source": "model:repricing-invert",
+      "relation": "uses",
+      "targets": [
+        "evidence:repricing-nbs",
+        "research/capital-worlds/software_shares.py",
+        "research/capital-worlds/test_software_shares.py"
+      ],
+      "locator": "research/capital-worlds/investment.md#use-all-the-rounding-information",
+      "reason": "Test published and generated component systems."
+    },
+    {
+      "source": "model:repricing-invert",
+      "relation": "assumes",
+      "targets": [
+        "assumption:repricing-add"
+      ],
+      "locator": "research/capital-worlds/investment.md#use-all-the-rounding-information",
+      "reason": "Share growth and contribution must describe compatible accounts."
+    },
+    {
+      "source": "model:repricing-invert",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.InvestmentShare.recover",
+        "lean:ResearchLab.InvestmentShare.increasing",
+        "lean:ResearchLab.InvestmentShare.floor"
+      ],
+      "locator": "research/capital-worlds/investment.md#what-is-proved",
+      "reason": "Weight identity, upper ratio and lower other-IP floor."
+    },
+    {
+      "source": "claim:repricing-china",
+      "relation": "uses",
+      "targets": [
+        "model:repricing-invert",
+        "research/capital-worlds/investment.json",
+        "field:research/capital-worlds/investment.json#/china/julyBands/old/1",
+        "field:research/capital-worlds/investment.json#/china/julyBands/s1/1",
+        "field:research/capital-worlds/investment.json#/china/julyBands/share/1",
+        "field:research/capital-worlds/investment.json#/china/julyBands/n1/0"
+      ],
+      "locator": "research/capital-worlds/investment.md#use-all-the-rounding-information",
+      "reason": "Check exact weights and translated units."
+    },
+    {
+      "source": "claim:repricing-china",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Repricing.mix",
+        "lean:Studies.Repricing.other"
+      ],
+      "locator": "research/capital-worlds/investment.md#what-is-proved",
+      "reason": "Conservative floor and a central share."
+    },
+    {
+      "source": "research/capital-worlds/investment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-usa"
+      ],
+      "locator": "research/capital-worlds/investment.md#us-numerator-and-denominator",
+      "reason": "Sum rates in the stated units."
+    },
+    {
+      "source": "claim:repricing-usa",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/repricing-evidence.json#/documents/usannual.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/usgov.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/federal.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/state.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/fpiann.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/gdp.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/usip.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/usfix.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/usgovq.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/B985RC1Q027SBEA.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/Y001RC1Q027SBEA.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/FPI.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/Y056RC1Q027SBEA.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/Y055RC1Q027SBEA.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/A782RC1Q027SBEA.html",
+        "research/capital-worlds/software_shares.py",
+        "research/capital-worlds/investment.json",
+        "research/capital-worlds/repricing-evidence.json#/documents/ipp.pdf",
+        "field:research/capital-worlds/investment.json#/us/year/4",
+        "field:research/capital-worlds/investment.json#/us/nineRateSum/4"
+      ],
+      "locator": "research/capital-worlds/investment.md#us-numerator-and-denominator",
+      "reason": "Recheck private and government data, housing and seasonal rates."
+    },
+    {
+      "source": "research/capital-worlds/investment.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-comparison"
+      ],
+      "locator": "research/capital-worlds/investment.md#months-we-did-not-observe-separately",
+      "reason": "Compare longer-period composition and the carry threshold."
+    },
+    {
+      "source": "claim:repricing-comparison",
+      "relation": "assumes",
+      "targets": [
+        "assumption:repricing-carry"
+      ],
+      "locator": "research/capital-worlds/investment.md#months-we-did-not-observe-separately",
+      "reason": "Apply a stated floor separately to each earlier component."
+    },
+    {
+      "source": "claim:repricing-comparison",
+      "relation": "uses",
+      "targets": [
+        "claim:repricing-china",
+        "claim:repricing-usa",
+        "research/capital-worlds/repricing-evidence.json#/documents/china25.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/sepfai.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/sepread.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/nov.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/novread.html",
+        "research/capital-worlds/software_shares.py",
+        "research/capital-worlds/test_software_shares.py",
+        "field:research/capital-worlds/investment.json#/china/nine/1/upper",
+        "field:research/capital-worlds/investment.json#/china/nine/1/carryThreshold",
+        "field:research/capital-worlds/investment.json#/china/eleven/1/carryThreshold"
+      ],
+      "locator": "research/capital-worlds/investment.md#months-we-did-not-observe-separately",
+      "reason": "Hold time periods and earlier overlap explicit."
+    },
+    {
+      "source": "research/capital-worlds/investment.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/repricing-evidence.json#/documents/aug.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/cip.html",
+        "research/capital-worlds/repricing.md"
+      ],
+      "locator": "research/capital-worlds/investment.md#how-the-comparison-can-fail",
+      "reason": "Boundaries and residual categories compromise comparability."
+    },
+    {
+      "source": "claim:repricing-comparison",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.InvestmentShare.envelope",
+        "lean:ResearchLab.InvestmentShare.threshold",
+        "lean:ResearchLab.InvestmentShare.reversal",
+        "lean:Studies.Repricing.nine",
+        "lean:Studies.Repricing.eleven"
+      ],
+      "locator": "research/capital-worlds/investment.md#what-is-proved",
+      "reason": "Longer totals, necessary retention and reversal."
+    },
+    {
+      "source": "research/capital-worlds/reset.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-dates"
+      ],
+      "locator": "research/capital-worlds/reset.md#evidence-on-timing",
+      "reason": "The documents motivate observation of separate dates."
+    },
+    {
+      "source": "claim:repricing-dates",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/repricing-evidence.json#/documents/elp2.html",
+        "research/capital-worlds/repricing-evidence.json#/documents/gds.pdf",
+        "research/capital-worlds/repricing-evidence.json"
+      ],
+      "locator": "research/capital-worlds/reset.md#evidence-on-timing",
+      "reason": "Physical development, forward commitment and exposure to guarantees."
+    },
+    {
+      "source": "research/capital-worlds/reset.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/repricing-evidence.json#/documents/pindyck.pdf",
+        "research/capital-worlds/repricing-evidence.json#/documents/staging.html",
+        "research/capital-worlds/investment.md"
+      ],
+      "locator": "research/capital-worlds/reset.md#evidence-on-timing",
+      "reason": "Precedents for irreversible investment and lead time. No calibration from these papers."
+    },
+    {
+      "source": "model:repricing-choice",
+      "relation": "assumes",
+      "targets": [
+        "assumption:repricing-separate"
+      ],
+      "locator": "research/capital-worlds/reset.md#a-contract-a-buyer-could-actually-refuse",
+      "reason": "Short and long purchases are separable."
+    },
+    {
+      "source": "model:repricing-choice",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/reset.py",
+        "research/capital-worlds/test_reset.py"
+      ],
+      "locator": "research/capital-worlds/reset.md#a-contract-a-buyer-could-actually-refuse",
+      "reason": "Maximize after the available signal only."
+    },
+    {
+      "source": "model:repricing-choice",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.StagedCapital.saved",
+        "lean:ResearchLab.StagedCapital.cap",
+        "lean:ResearchLab.StagedCapital.early",
+        "lean:ResearchLab.StagedCapital.shell",
+        "lean:ResearchLab.StagedCapital.bargain"
+      ],
+      "locator": "research/capital-worlds/reset.md#what-is-proved",
+      "reason": "Exercise and participation conditions with voluntary acceptance."
+    },
+    {
+      "source": "research/capital-worlds/reset.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-pause"
+      ],
+      "locator": "research/capital-worlds/reset.md#why-the-middle-survives-bargaining",
+      "reason": "Characterize when early construction has surplus."
+    },
+    {
+      "source": "claim:repricing-pause",
+      "relation": "uses",
+      "targets": [
+        "model:repricing-choice",
+        "research/capital-worlds/reset.json",
+        "field:research/capital-worlds/reset.json#/certificates/switch/0",
+        "field:research/capital-worlds/reset.json#/certificates/switch/4",
+        "field:research/capital-worlds/reset.json#/grid/actual/wait"
+      ],
+      "locator": "research/capital-worlds/reset.md#why-the-middle-survives-bargaining",
+      "reason": "Reprice under seller response and change delay cost."
+    },
+    {
+      "source": "claim:repricing-pause",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Staging.amounts",
+        "lean:Studies.Staging.policies",
+        "lean:Studies.Staging.minimum",
+        "lean:Studies.Staging.seller"
+      ],
+      "locator": "research/capital-worlds/reset.md#what-is-proved",
+      "reason": "All probabilities, thresholds and reservation minimum."
+    },
+    {
+      "source": "research/capital-worlds/reset.md",
+      "relation": "reports",
+      "targets": [
+        "claim:repricing-mean"
+      ],
+      "locator": "research/capital-worlds/reset.md#why-the-mean-fails",
+      "reason": "Measure disagreement on a specified grid."
+    },
+    {
+      "source": "claim:repricing-mean",
+      "relation": "uses",
+      "targets": [
+        "model:repricing-choice",
+        "research/capital-worlds/reset.json",
+        "research/capital-worlds/test_reset.py",
+        "field:research/capital-worlds/reset.json#/grid/wrong/0",
+        "field:research/capital-worlds/reset.json#/grid/wrong/2"
+      ],
+      "locator": "research/capital-worlds/reset.md#why-the-mean-fails",
+      "reason": "Change information and verify by direct decisions."
+    },
+    {
+      "source": "claim:repricing-mean",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.StagedCapital.mean_gap",
+        "lean:Studies.Staging.midpoint"
+      ],
+      "locator": "research/capital-worlds/reset.md#what-is-proved",
+      "reason": "Verify the gap at the midpoint and across two-state laws."
+    },
+    {
+      "source": "research/capital-worlds/repricing-plan.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:repricing-books",
+        "research/capital-worlds/fixed_accounts.py",
+        "research/capital-worlds/repricing-lock.json"
+      ],
+      "locator": "research/capital-worlds/repricing-plan.md#test",
+      "reason": "Source layout and three frozen rules define the retrospective comparison."
+    },
+    {
+      "source": "research/capital-worlds/repricing-plan.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/payments.md",
+        "research/capital-worlds/accounts.md"
+      ],
+      "locator": "research/capital-worlds/repricing-plan.md#what-i-have-seen",
+      "reason": "Identify earlier comparisons seen before scoring."
+    },
+    {
+      "source": "research/productive-capacity/expansion.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/repricing-evidence.json#/documents/staging.html"
+      ],
+      "locator": "research/productive-capacity/expansion.md#evidence-for-a-real-comparison",
+      "reason": "The cited construction delay distinction is also in the archived abstract."
+    }
+  ]
+}

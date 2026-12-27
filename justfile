@@ -229,6 +229,7 @@ verify-proofs:
     cd proofs && lake env lean CheckControllers.lean
     cd proofs && lake env lean CheckGridService.lean
     cd proofs && lake env lean CheckBargain.lean
+    cd proofs && lake env lean CheckRepricing.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -749,6 +750,23 @@ verify-cached-bargain packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.ThreatRanking Studies.LicenseDemand Studies.CrisisWindow && lake env lean CheckBargain.lean
+
+verify-repricing:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/repricing.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/software_shares.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reset.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_repricing.py research/capital-worlds/test_software_shares.py research/capital-worlds/test_reset.py
+
+verify-repricing-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/repricing.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/software_shares.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reset.py --root {{quote(root)}}
+
+verify-cached-repricing packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Repricing Studies.Staging && lake env lean CheckRepricing.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

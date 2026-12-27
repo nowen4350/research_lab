@@ -1,0 +1,439 @@
+{
+  "units": "millions of current US dollars, rounded by source cell, except counts",
+  "year": 2025,
+  "cells": 285936,
+  "calls": [
+    true,
+    true,
+    false,
+    true,
+    false
+  ],
+  "passes": 3,
+  "test": {
+    "stock": {
+      "total": 1287010,
+      "codeBase": 715706,
+      "spending": 742869,
+      "hardware": 634747,
+      "special": 360740,
+      "oracle": 756909
+    },
+    "software": {
+      "total": 751349,
+      "codeBase": 406402,
+      "spending": 422080,
+      "hardware": 366449,
+      "special": 205808,
+      "oracle": 433034
+    },
+    "computer": {
+      "total": 270934,
+      "codeBase": 154035,
+      "spending": 153079,
+      "hardware": 160576,
+      "special": 101468,
+      "oracle": 169603
+    },
+    "own": {
+      "total": 99894,
+      "codeBase": 72156,
+      "spending": 73560,
+      "hardware": 56358,
+      "special": 38124,
+      "oracle": 74958
+    }
+  },
+  "totals": {
+    "stk1": [
+      10016195,
+      22344423,
+      5839843
+    ],
+    "inv1": [
+      1659744,
+      909867,
+      1727093
+    ],
+    "dep1": [
+      1355526,
+      614265,
+      1418570
+    ]
+  },
+  "crossCuts": {
+    "special": [
+      3,
+      360740,
+      205808,
+      101468,
+      38124
+    ],
+    "finance": [
+      8,
+      287735,
+      175252,
+      58749,
+      13108
+    ],
+    "manufacturing": [
+      21,
+      70371,
+      41432,
+      10699,
+      2501
+    ],
+    "largest": [
+      1,
+      257719,
+      143171,
+      70653,
+      33116
+    ]
+  },
+  "leader": "5140",
+  "overlap": 7,
+  "budgets": {
+    "3": [
+      [
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        36,
+        36,
+        0,
+        6,
+        26,
+        36
+      ]
+    ],
+    "5": [
+      [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        36,
+        36,
+        0,
+        9,
+        30,
+        32
+      ]
+    ],
+    "8": [
+      [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        36,
+        36,
+        10,
+        5,
+        28,
+        20
+      ]
+    ],
+    "12": [
+      [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        36,
+        36,
+        36,
+        7,
+        24,
+        0
+      ]
+    ],
+    "20": [
+      [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        36,
+        36,
+        36,
+        5,
+        36,
+        0
+      ]
+    ]
+  },
+  "alternative": {
+    "withoutLeader": {
+      "stock": {
+        "total": 1029291,
+        "codeBase": 541307,
+        "spending": 520083,
+        "hardware": 452545,
+        "special": 103021,
+        "oracle": 546054
+      },
+      "software": {
+        "total": 608178,
+        "codeBase": 313970,
+        "spending": 300968,
+        "hardware": 265521,
+        "special": 62637,
+        "oracle": 317439
+      },
+      "computer": {
+        "total": 200281,
+        "codeBase": 99016,
+        "spending": 89113,
+        "hardware": 97781,
+        "special": 30815,
+        "oracle": 107173
+      },
+      "own": {
+        "total": 66778,
+        "codeBase": 42760,
+        "spending": 41131,
+        "hardware": 34213,
+        "special": 5008,
+        "oracle": 44534
+      }
+    },
+    "withoutSpecial": {
+      "stock": {
+        "total": 926270,
+        "codeBase": 497407,
+        "spending": 520083,
+        "hardware": 441450,
+        "special": 0,
+        "oracle": 527000
+      },
+      "software": {
+        "total": 545541,
+        "codeBase": 286165,
+        "spending": 300968,
+        "hardware": 258556,
+        "special": 0,
+        "oracle": 305062
+      },
+      "computer": {
+        "total": 169466,
+        "codeBase": 85401,
+        "spending": 89113,
+        "hardware": 83013,
+        "special": 0,
+        "oracle": 91960
+      },
+      "own": {
+        "total": 61770,
+        "codeBase": 40831,
+        "spending": 41131,
+        "hardware": 32331,
+        "special": 0,
+        "oracle": 44338
+      }
+    }
+  },
+  "singleOmissionPasses": [
+    74,
+    74,
+    8,
+    66,
+    0
+  ],
+  "timing": {
+    "software": {
+      "residualCurrent": -32647,
+      "residualFixed": -2,
+      "negativeCurrent": 36,
+      "stockAndFlowRatioBP": [
+        8598,
+        8521
+      ],
+      "fixedOver60": [
+        [
+          2001,
+          -1065
+        ],
+        [
+          2004,
+          -696
+        ],
+        [
+          2005,
+          -993
+        ],
+        [
+          2008,
+          -88
+        ]
+      ]
+    },
+    "computer": {
+      "residualCurrent": 9723,
+      "residualFixed": -50,
+      "negativeCurrent": 38,
+      "stockAndFlowRatioBP": [
+        10168,
+        9842
+      ],
+      "fixedOver60": [
+        [
+          2001,
+          -777
+        ],
+        [
+          2004,
+          -177
+        ],
+        [
+          2005,
+          -269
+        ],
+        [
+          2012,
+          -142
+        ],
+        [
+          2017,
+          -299
+        ],
+        [
+          2018,
+          -287
+        ],
+        [
+          2021,
+          -175
+        ],
+        [
+          2022,
+          -249
+        ],
+        [
+          2024,
+          -170
+        ]
+      ]
+    },
+    "ENS1": {
+      "residualCurrent": -3829,
+      "residualFixed": 2,
+      "negativeCurrent": 42,
+      "stockAndFlowRatioBP": [
+        8736,
+        8506
+      ],
+      "fixedOver60": [
+        [
+          2001,
+          -366
+        ],
+        [
+          2004,
+          -73
+        ],
+        [
+          2005,
+          -119
+        ]
+      ]
+    },
+    "ENS2": {
+      "residualCurrent": -20962,
+      "residualFixed": 0,
+      "negativeCurrent": 27,
+      "stockAndFlowRatioBP": [
+        8488,
+        8475
+      ],
+      "fixedOver60": [
+        [
+          2001,
+          -331
+        ],
+        [
+          2004,
+          -257
+        ],
+        [
+          2005,
+          -373
+        ]
+      ]
+    },
+    "ENS3": {
+      "residualCurrent": -7856,
+      "residualFixed": -4,
+      "negativeCurrent": 27,
+      "stockAndFlowRatioBP": [
+        8488,
+        8476
+      ],
+      "fixedOver60": [
+        [
+          2001,
+          -368
+        ],
+        [
+          2004,
+          -366
+        ],
+        [
+          2005,
+          -501
+        ]
+      ]
+    }
+  },
+  "certificates": {
+    "coverage": [
+      1287010,
+      926270,
+      715706,
+      3
+    ],
+    "stocks": [
+      1205413,
+      1287010,
+      751349,
+      637105,
+      38200461,
+      32647
+    ],
+    "volumes": [
+      1338831,
+      1469462,
+      857491,
+      726858,
+      2
+    ],
+    "new": [
+      4296704,
+      751349,
+      3388361,
+      637105
+    ],
+    "split": [
+      456846,
+      607069,
+      223095
+    ]
+  }
+}

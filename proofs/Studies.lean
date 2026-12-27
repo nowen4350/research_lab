@@ -83,3 +83,5 @@ import Studies.HourlyService
 import Studies.ThreatRanking
 import Studies.LicenseDemand
 import Studies.CrisisWindow
+import Studies.Repricing
+import Studies.Staging

@@ -1,0 +1,872 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "limits": [
+    "BEA detailed tables by public worksheet, asset, industry and date in fixed_accounts.py. These files contain 74 industries with provisional and rounded detail. Shares use current or transaction dollars, fixed-price changes only within an asset.",
+    "US quarterly comparisons use all three seasonally adjusted annual rates available through 2026 Q3 in the December 23 snapshot. The annual government component split differs from the component series by one million USD. Online table vintages can differ.",
+    "China NBS interview carried by Beijing Daily and original statistical releases. The municipal explainer posted through The Paper is supporting context. Revisions, source coverage, databases and expenditure boundaries obstruct a harmonized comparison.",
+    "Searches of library abstracts are sparse for national accounts. Official tables and method documents selected by targeted web search, retrieved directly. The arXiv result concerns inference services, excluded from the investment test. No systematic literature coverage claimed."
+  ],
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "search": "lab-papers search --scope abstract --limit LIMIT QUERY, both collections, all years, newest first. Record counts include results beyond the returned window.",
+    "columns": [
+      "query",
+      "limit",
+      "pubmed",
+      "arxiv"
+    ],
+    "results": [
+      [
+        "\"software capital\" \"national accounts\" stock",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"intangible\" \"software\" China capital stock",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"software investment\" China own-account",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"capitalization\" \"own account software\" GDP",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"intangible capital\" growth China productivity",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"intangible\" \"GDP\" United States China investment WIPO",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"price index\" software deflation own account",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"depreciation\" \"software\" investment BEA",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"GPT\" \"capital gains\" productivity gains AI technology replacement cost",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"artificial intelligence\" \"asset prices\" capital replacement",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"nonrival\" ideas economic growth Romer",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"capital\" \"automation\" \"scarcity\" labor income automation tasks",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"economic depreciation\" capital artificial intelligence",
+        8,
+        0,
+        1
+      ],
+      [
+        "\"technology\" obsolescence capital value relative price growth",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"capital\" growth \"free goods\" GDP digital",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"zero price\" digital goods GDP welfare",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"artificial intelligence\" real GDP deflator software investment",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"productivity J-curve\" intangible asset growth",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"Baumol\" \"machine intelligence\" bottlenecks growth",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"artificial intelligence\" \"Baumol\" bottlenecks productivity",
+        8,
+        0,
+        0
+      ],
+      [
+        "\"irreversible investment\" \"time to build\"",
+        6,
+        0,
+        1
+      ],
+      [
+        "\"uncertainty\" \"investment\" real options",
+        6,
+        33,
+        11
+      ],
+      [
+        "\"irreversible investment\" postponement",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"technology adoption\" \"falling prices\"",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"option to wait\" capital supplier",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"real options\" AI investments infrastructure",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"capital\" \"user cost\" obsolescence",
+        6,
+        1,
+        0
+      ],
+      [
+        "\"AI\" infrastructure construction capital lead times",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"accelerators\" \"depreciation\" obsolescence AI chips",
+        6,
+        0,
+        0
+      ]
+    ],
+    "local_examples": [
+      "arxiv:2601.12339",
+      "arxiv:1406.0055"
+    ]
+  },
+  "documents": {
+    "definitions.html": {
+      "url": "https://www.bea.gov/resources/learning-center/definitions-and-introduction-fixed-assets",
+      "sha256": "0b472a2bf41c5aa7161ce2c997b047a8dbbd7bdbf9b0a8d738415d6ec7846e84",
+      "bytes": 46547,
+      "format": "html",
+      "checks": [
+        {
+          "text": "end of year for net stocks and annual averages for depreciation"
+        },
+        {
+          "text": "investment data are presented in historical-cost and real-cost valuations"
+        }
+      ]
+    },
+    "ch6.pdf": {
+      "url": "https://bea.gov/resources/methodologies/nipa-handbook/pdf/chapter-06.pdf",
+      "sha256": "3da54cf9fb2fb4665e2e7454f96c1fdf7b615a13949a6f0fa75f4d60fa7779b3",
+      "bytes": 573806,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 40,
+          "text": "own-account software and in r&d is measured as the sum of production costs"
+        },
+        {
+          "page": 41,
+          "text": "originals from which copies are made for sale"
+        },
+        {
+          "page": 41,
+          "text": "these are instead included in research and development"
+        },
+        {
+          "page": 41,
+          "text": "wages are reduced using occupation-based time-use factors"
+        }
+      ]
+    },
+    "fixed.html": {
+      "url": "https://apps.bea.gov/national/FA2004/Details/Index.htm",
+      "sha256": "d9e2ba82579223154178ff11441687e169268a40a51f4066e03ca9c547869f84",
+      "bytes": 29494,
+      "format": "html",
+      "checks": [
+        {
+          "text": "more detailed estimates are more likely to be based on judgmental trends"
+        },
+        {
+          "text": "should not be used to analyze shares"
+        },
+        {
+          "text": "private nonresidential fixed assets by detailed industry and by detailed asset type"
+        },
+        {
+          "text": "net stocks, current cost xlsx net stocks, fixed cost xlsx"
+        },
+        {
+          "text": "depreciation, current cost xlsx depreciation, fixed cost xlsx investment xlsx investment, fixed cost xlsx"
+        }
+      ]
+    },
+    "ipp.pdf": {
+      "url": "https://apps.bea.gov/national/FA2004/IPP_totals.pdf",
+      "sha256": "ed3a68bce12da132ecd93dc6c724f4d6ceb7df49eca0b3709e547834cce609c5",
+      "bytes": 488170,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 3,
+          "text": "software 10 686.0 751.3"
+        },
+        {
+          "page": 3,
+          "text": "intellectual property, nipas 7 1,611.9 1,727.1"
+        }
+      ]
+    },
+    "rates.pdf": {
+      "url": "https://apps.bea.gov/national/pdf/BEA_depreciation_rates.pdf",
+      "sha256": "d147407b6165f66f6b4be9b26a9cffd9132e5c38ceb4c298425c0e839bb75f59",
+      "bytes": 84793,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 11,
+          "text": "prepackaged 0.5500 3 1.65"
+        },
+        {
+          "page": 11,
+          "text": "custom 0.3300 5 1.65"
+        },
+        {
+          "page": 11,
+          "text": "own-account 0.3300 5"
+        }
+      ]
+    },
+    "share.html": {
+      "url": "https://xinwen.bjd.com.cn/content/s6a964eb4e4b0e45f3fd6c4b5.html",
+      "sha256": "a379eee7543976ba1d8615180a0ca7e13d292f390811d4a3dcae0db7fdf659ec",
+      "bytes": 124490,
+      "format": "html",
+      "checks": [
+        {
+          "text": "人民日报 | 作者 刘志强 2026-09-01"
+        },
+        {
+          "text": "记者专访了国家统计局有关负责同志"
+        },
+        {
+          "text": "今年1至7月份,计算机软件和数据库投资增长10.7%"
+        },
+        {
+          "text": "拉动全部知识产权产品投资增长5.2个百分点"
+        },
+        {
+          "text": "2022年至2025年,知识产权产品投资规模不断扩大,占全社会固定资产投资比重持续提升,分别为11.0%、12.0%、12.6%和14.1%"
+        },
+        {
+          "text": "于2021年开始对知识产权产品投资进行统计监测"
+        }
+      ]
+    },
+    "aug.html": {
+      "url": "https://www.stats.gov.cn/zwfwck/sjfb/202609/t20260915_1965332.html",
+      "sha256": "1fd31a84a4435dce4775d8d957c1269805e367c175d6edb06024ec09c22d3438",
+      "bytes": 100710,
+      "format": "html",
+      "checks": [
+        {
+          "text": "比1—7月份加快0.1个百分点,占全部投资的15.2%"
+        },
+        {
+          "text": "计算机软件和数据库投资增长 10.9% ,研究与开发投资增长 7.8%"
+        },
+        {
+          "text": "这两部分合计占知识产权产品投资比重超过 95%"
+        }
+      ]
+    },
+    "cip.html": {
+      "url": "https://www.thepaper.cn/newsDetail_forward_33777529",
+      "sha256": "a0be1e0b9dc2ffdc637f015f6852ba35bb141ab1d4057b2176b8f07ce8da1ee9",
+      "bytes": 76740,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2026-08-12"
+        },
+        {
+          "text": "采取的是“供给法”,即用销售方收入数据对使用方的计算机软件和数据库投资情况进行测算"
+        },
+        {
+          "text": "开展计算机软件和数据库投资分地区、分行业试点"
+        },
+        {
+          "text": "以国家统计调查制度要求为准"
+        }
+      ]
+    },
+    "julyread.html": {
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202608/t20260817_1965048.html",
+      "sha256": "1e1f11c66a395b370101c306f93b6b7f6f1cb316cb6d519e3de6121115536660",
+      "bytes": 90781,
+      "format": "html",
+      "checks": [
+        {
+          "text": "全国知识产权产品投资同比增长 9.1%"
+        },
+        {
+          "text": "占全部投资的比重为 14.8% ,比上年同期提高 2.1 个百分点"
+        },
+        {
+          "text": "拉动全部投资增长 1.2 个百分点"
+        }
+      ]
+    },
+    "july.html": {
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202608/t20260817_1965054.html",
+      "sha256": "a87f7f3aa90a2aecf3802e8b85a4b500b1061a12948d6fa904ccc1aa45ad4fa3",
+      "bytes": 189507,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2026年1—7月份全国固定资产投资基本情况"
+        },
+        {
+          "text": "全国固定资产投资(不含农户) 260328 亿元,同比下降 6.7%"
+        },
+        {
+          "text": "知识产权产品投资同比增长 9.1%"
+        },
+        {
+          "text": "计划总投资 500 万元及以上的固定资产项目投资及所有房地产开发项目投资"
+        },
+        {
+          "text": "对上年同期固定资产投资数据进行修订,固定资产投资增速按可比口径计算"
+        }
+      ]
+    },
+    "sepfai.html": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965616.html",
+      "sha256": "37c4728269674ef5fb95696b58f94cadea66564ffa4e6baa7747bec71936205c",
+      "bytes": 190726,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2026年1—9月份"
+        },
+        {
+          "text": "全国固定资产投资(不含农户) 334115 亿元"
+        }
+      ]
+    },
+    "usip.html": {
+      "url": "https://fred.stlouisfed.org/release/tables?eid=1231314&rid=53",
+      "sha256": "cbde8e058c0f80e38d4d7dfa5851a9513e87b1dedd5624343809d577e441dd4a",
+      "bytes": 74392,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026 q2 2026 q3 2025"
+        },
+        {
+          "text": "intellectual property products 1,928.818 1,879.315"
+        },
+        {
+          "text": "line 2 software 839.294 809.265"
+        }
+      ]
+    },
+    "usfix.html": {
+      "url": "https://fred.stlouisfed.org/release/tables?eid=8128&rid=53",
+      "sha256": "9d58d54fa91dedd79e6f73025b0506bca6417812679381aedb40375f6e700f4c",
+      "bytes": 89588,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026 q2 2026 q3 2025"
+        },
+        {
+          "text": "private fixed investment 6,132.835 5,919.231"
+        },
+        {
+          "text": "line 17 software 839.294 809.265"
+        }
+      ]
+    },
+    "federal.html": {
+      "url": "https://fred.stlouisfed.org/series/Y060RC1A027NBEA",
+      "sha256": "4a468341cf6263f96794e3f72f817826dc1c8fbb00a97048b016505abe82abc3",
+      "bytes": 78140,
+      "format": "html",
+      "checks": [
+        {
+          "text": "software (y060rc1a027nbea) observations 2025: 84.248"
+        }
+      ]
+    },
+    "state.html": {
+      "url": "https://fred.stlouisfed.org/series/Y072RC1A027NBEA",
+      "sha256": "1400f8b142a893e0918f400960546ab37de8ae9172d3a0769543894cc5249ecc",
+      "bytes": 78756,
+      "format": "html",
+      "checks": [
+        {
+          "text": "software (y072rc1a027nbea) observations 2025: 48.386"
+        }
+      ]
+    },
+    "prev.html": {
+      "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202508/t20250815_1960788.html",
+      "sha256": "65e150a78b1708b426de60b16b1514deb208fa27afccbac2034eca86edac834f",
+      "bytes": 71283,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2025 年 1 — 7 月份,全国固定资产投资(不含农户) 288229 亿元"
+        }
+      ]
+    },
+    "usgovq.html": {
+      "url": "https://fred.stlouisfed.org/release/tables?eid=16400&rid=53",
+      "sha256": "4cfdcd196e50cffa1b64ddc47d952b9eaf1c5d3f35edee0629be421087168432",
+      "bytes": 103509,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026 q2 2026 q3 2025"
+        },
+        {
+          "text": "gross investment 1,179.692 1,144.428"
+        },
+        {
+          "text": "intellectual property products 381.203 368.968"
+        },
+        {
+          "text": "line 7 software 149.205 143.462"
+        }
+      ]
+    },
+    "usgov.html": {
+      "url": "https://fred.stlouisfed.org/release/tables?eid=1231728&rid=53",
+      "sha256": "29f6b668cce86e1f4a778043bd00d7446976cb01f6cea672640c8a81ab3ad359",
+      "bytes": 162340,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2025, table 5.9.5"
+        },
+        {
+          "text": "gross government fixed investment 1,098.667"
+        },
+        {
+          "text": "intellectual property products 359.669"
+        },
+        {
+          "text": "line 60 software 28.077"
+        },
+        {
+          "text": "line 63 software 56.172"
+        },
+        {
+          "text": "line 66 software 48.386"
+        }
+      ]
+    },
+    "fpiann.html": {
+      "url": "https://fred.stlouisfed.org/series/FPIA",
+      "sha256": "b142e58669700e177a5a466767414ec36b7cee03e76b6062bc32f67bfca7658c",
+      "bytes": 75293,
+      "format": "html",
+      "checks": [
+        {
+          "text": "fixed investment (fpia) observations 2025: 5,550.692"
+        }
+      ]
+    },
+    "usannual.html": {
+      "url": "https://fred.stlouisfed.org/release/tables?eid=1231282&rid=53",
+      "sha256": "277a0100e7167112d4660b641758e3b3f8be11e415af410f1358aef7f5113419",
+      "bytes": 88850,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2025, table 5.6.5"
+        },
+        {
+          "text": "intellectual property products 1,727.095"
+        },
+        {
+          "text": "line 2 software 751.336"
+        },
+        {
+          "text": "line 3 prepackaged 372.394"
+        },
+        {
+          "text": "line 4 custom 279.052"
+        },
+        {
+          "text": "line 5 own account 99.890"
+        }
+      ]
+    },
+    "gdp.html": {
+      "url": "https://fred.stlouisfed.org/series/GDPA",
+      "sha256": "df2ebf1272bc6bf6cffd328c57f0ee0fb28a1f374f89b07bfe471ff278a0cb64",
+      "bytes": 81665,
+      "format": "html",
+      "checks": [
+        {
+          "text": "gross domestic product (gdpa) observations 2025: 30,861.292"
+        }
+      ]
+    },
+    "china25.html": {
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html",
+      "sha256": "08da28a6c88328c324e04038911f24f9d66415c6db1893fc0fd9d8f5a6adc721",
+      "bytes": 1118852,
+      "format": "html",
+      "checks": [
+        {
+          "text": "全年全社会固定资产投资 491109 亿元"
+        },
+        {
+          "text": "固定资产投资(不含农户) 485186 亿元"
+        }
+      ]
+    },
+    "disasters.html": {
+      "url": "https://bea.gov/help/faq/1014",
+      "sha256": "2f4f3b802589abf03b3eab41fadcd8c79532f7684a2a471b627c001568533971",
+      "bytes": 40774,
+      "format": "html",
+      "checks": [
+        {
+          "text": "subtraction in the derivation of net stock"
+        },
+        {
+          "text": "disaster losses are not included in depreciation"
+        }
+      ]
+    },
+    "account.pdf": {
+      "url": "https://www.bea.gov/resources/methodologies/nipa-handbook/pdf/chapters-01-04.pdf",
+      "sha256": "23e2d25e60d5b384ca9fd107dd0d5efc25b83e342620c5d92ac8bebb1513bece",
+      "bytes": 1297698,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 25,
+          "text": "the nipa measures of income and saving exclude the following items"
+        },
+        {
+          "page": 25,
+          "text": "capital gains or losses, or holding gains (or losses)"
+        }
+      ]
+    },
+    "novread.html": {
+      "url": "https://www.stats.gov.cn/sj/sjjd/202612/t20261215_1966089.html",
+      "sha256": "941c18f029b05f686eb12254da249cb584371d775ff62863f513eadb4dec4cde",
+      "bytes": 89843,
+      "format": "html",
+      "checks": [
+        {
+          "text": "全国知识产权产品投资同比增长 9.4%"
+        },
+        {
+          "text": "占全部投资的比重为 16.9%"
+        }
+      ]
+    },
+    "nov.html": {
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966082.html",
+      "sha256": "88d25b4ecd9f3895dbce19f3dd2cb22d4a7fd9d600f4ac7bfb853b2d8c34d724",
+      "bytes": 192787,
+      "format": "html",
+      "checks": [
+        {
+          "text": "2026年1—11月份"
+        },
+        {
+          "text": "全国固定资产投资(不含农户) 395107 亿元"
+        }
+      ]
+    },
+    "FPI.html": {
+      "url": "https://fred.stlouisfed.org/series/FPI",
+      "sha256": "813c2b54bcae096c1f71756c951e2d411d84a8fdca4644925d6a054268835bcc",
+      "bytes": 76011,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026: 6,132.835 q2 2026: 5,919.231 q1 2026: 5,763.211"
+        },
+        {
+          "text": "seasonally adjusted annual rate"
+        }
+      ]
+    },
+    "B985RC1Q027SBEA.html": {
+      "url": "https://fred.stlouisfed.org/series/B985RC1Q027SBEA",
+      "sha256": "603606d20fd90eb8f5c88f8ca64dae06f43d5003ff8b6a0c0b0e1370d6e2a317",
+      "bytes": 79262,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026: 839.294 q2 2026: 809.265 q1 2026: 790.777"
+        },
+        {
+          "text": "seasonally adjusted annual rate"
+        }
+      ]
+    },
+    "Y001RC1Q027SBEA.html": {
+      "url": "https://fred.stlouisfed.org/series/Y001RC1Q027SBEA",
+      "sha256": "d3d4c136ce2760da164977c72e6d2ccead2cfd72b46b10642cd9d4af8b8afebb",
+      "bytes": 81358,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026: 1,928.818 q2 2026: 1,879.315 q1 2026: 1,836.018"
+        },
+        {
+          "text": "seasonally adjusted annual rate"
+        }
+      ]
+    },
+    "A782RC1Q027SBEA.html": {
+      "url": "https://fred.stlouisfed.org/series/A782RC1Q027SBEA",
+      "sha256": "b88d3eaf0cda9b4ca3a2921d93ddea0b9133fd1afb869d40411e41306c8571ed",
+      "bytes": 78009,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026: 1,179.692 q2 2026: 1,144.428 q1 2026: 1,130.098"
+        },
+        {
+          "text": "seasonally adjusted annual rate"
+        }
+      ]
+    },
+    "Y055RC1Q027SBEA.html": {
+      "url": "https://fred.stlouisfed.org/series/Y055RC1Q027SBEA",
+      "sha256": "138847930e495d4b6c00892870375c523fd2dda29c6f323e509213e2b53fe69f",
+      "bytes": 78360,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026: 381.203 q2 2026: 368.968 q1 2026: 363.978"
+        },
+        {
+          "text": "seasonally adjusted annual rate"
+        }
+      ]
+    },
+    "Y056RC1Q027SBEA.html": {
+      "url": "https://fred.stlouisfed.org/series/Y056RC1Q027SBEA",
+      "sha256": "2b76f67ea9b53fcc1b0a05121d66d33cd8c6c3aba679d61fe1dabfc72ad9dcd7",
+      "bytes": 77922,
+      "format": "html",
+      "checks": [
+        {
+          "text": "q3 2026: 149.205 q2 2026: 143.462 q1 2026: 140.508"
+        },
+        {
+          "text": "seasonally adjusted annual rate"
+        }
+      ]
+    },
+    "sepread.html": {
+      "url": "https://www.stats.gov.cn/xxgk/jd/sjjd2020/202610/t20261019_1965634.html",
+      "sha256": "fdc28d5423fdfd50e99e003d360b8fe44c89aa27b41e1f9a54cce6500e423efd",
+      "bytes": 21269,
+      "format": "html",
+      "checks": [
+        {
+          "text": "全国知识产权产品投资同比增长 9.3%"
+        },
+        {
+          "text": "占全部投资的比重为 15.6%"
+        }
+      ]
+    },
+    "staging.html": {
+      "url": "https://arxiv.org/abs/1406.0055",
+      "sha256": "0a222db6a904b9cb70ad4057fb02868b6d0c88a2fdc962cf9c137bafbe7f606b",
+      "bytes": 38961,
+      "format": "html",
+      "checks": [
+        {
+          "text": "1406.0055"
+        },
+        {
+          "text": "explicit investment rules with time-to-build and uncertainty"
+        },
+        {
+          "text": "explicit socially optimal rules for an irreversible investment"
+        }
+      ]
+    },
+    "gds.pdf": {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042905108.pdf",
+      "sha256": "515e57ba80ae96e174e9b7902966675592e321efcbad205adeef546db1ff9e3e",
+      "bytes": 3562099,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 10,
+          "text": "as of december 31, 2025"
+        },
+        {
+          "page": 10,
+          "text": "73,994 sqm under construction"
+        },
+        {
+          "page": 10,
+          "text": "66.1% of which was pre-committed by customers"
+        },
+        {
+          "page": 16,
+          "text": "we usually construct our data centers in a single phase"
+        },
+        {
+          "page": 16,
+          "text": "timing of activation of power supply"
+        },
+        {
+          "page": 17,
+          "text": "building shells which we have purpose-built"
+        },
+        {
+          "page": 17,
+          "text": "six months to over two years in advance of planned delivery"
+        }
+      ]
+    },
+    "pindyck.pdf": {
+      "url": "https://web.mit.edu/~rpindyck/www/Papers/IrreverUncertInvestmentJEL1991.pdf",
+      "sha256": "619d279f3218d592ac9a02b5e19cf18a37cca53ce02840ca0554d0ec9928e307",
+      "bytes": 877907,
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "irreversibility, uncertainty, and investment"
+        },
+        {
+          "page": 1,
+          "text": "giving the firm an opportunity to wait for new information"
+        }
+      ]
+    },
+    "elp2.html": {
+      "url": "https://about.fb.com/news/2026/07/meta-announces-new-venture-with-blackrock-to-develop-data-center-in-el-paso/?noamp=mobile",
+      "sha256": "3b76f89ad92252a4d8a981570437535d521ccfe94f42d0e58363a3b3f9afd063",
+      "bytes": 338304,
+      "format": "html",
+      "checks": [
+        {
+          "text": "data center campus, currently under construction in el paso"
+        },
+        {
+          "text": "1 gigawatt"
+        },
+        {
+          "text": "four-year initial term with four options to extend"
+        },
+        {
+          "text": "residual value guarantees"
+        },
+        {
+          "text": "approximately $13 billion that decreases over time"
+        },
+        {
+          "text": "certain conditions are met within the first 16 years"
+        }
+      ]
+    },
+    "stk1.xlsx": {
+      "url": "https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_stk1.xlsx",
+      "sha256": "994f769da403bd9cd19328b1655b9096a06eebf7ff92a861cd135559be2fa8af",
+      "format": "xlsx"
+    },
+    "stk2.xlsx": {
+      "url": "https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_stk2.xlsx",
+      "sha256": "b625c3d0830adafb9b94c67cd6f047c92a9df0f121a2a56e432ec16deaa6399f",
+      "format": "xlsx"
+    },
+    "inv1.xlsx": {
+      "url": "https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_inv1.xlsx",
+      "sha256": "5ff853bf981d3ab6277173ed7f6624435c8d56b4c5f0c8deab88140fac83e652",
+      "format": "xlsx"
+    },
+    "inv2.xlsx": {
+      "url": "https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_inv2.xlsx",
+      "sha256": "7c62a0ee931ae5b8ae146e1e41b935cf05721eb64ce4c590f2b60e7d74d102c8",
+      "format": "xlsx"
+    },
+    "dep1.xlsx": {
+      "url": "https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_dep1.xlsx",
+      "sha256": "e34cbcb87b72f6fc7f665f2072c7dfa9b8a9a241137a8a203447da22fc4a2cc7",
+      "format": "xlsx"
+    },
+    "dep2.xlsx": {
+      "url": "https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_dep2.xlsx",
+      "sha256": "69fbfa333ed50a6eb6127607c82fbbf24b0611284b45370e6127f894c7f55f58",
+      "format": "xlsx"
+    }
+  }
+}

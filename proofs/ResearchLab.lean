@@ -105,3 +105,5 @@ import ResearchLab.Economics.Coincident
 import ResearchLab.Economics.Sorting
 import ResearchLab.Economics.PriorOrders
 import ResearchLab.Economics.AccessDeal
+import ResearchLab.Economics.InvestmentShare
+import ResearchLab.Economics.StagedCapital
