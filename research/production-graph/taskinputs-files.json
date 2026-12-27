@@ -1,0 +1,74 @@
+{
+  "as_of": "2026-12-27",
+  "directory": "taskinputs/v1",
+  "library": {
+    "arxiv": "reading-04566c8439fd6f69",
+    "filters": "lab-papers search --source arxiv, all years, newest, no body requirement. Each row gives scope, query, limit and hits.",
+    "searches": [
+      ["abstract", "copilot experiment", 8, 29],
+      ["abstract", "randomized developer productivity", 8, 3],
+      ["title", "copilot productivity", 8, 7],
+      ["abstract", "programming controlled time tasks", 10, 27]
+    ],
+    "selection": "Same assigned edit, test gate, time and arm counts. 2410.12944 and 2302.06590 qualified. Initial AI use in 2507.00788 was observational. Reuse 2507.09089 for active time. No exhaustive coverage of industry experiments or unpublished attempts."
+  },
+  "documents": {
+    "google.pdf": {
+      "url": "https://arxiv.org/pdf/2410.12944",
+      "sha256": "13b576262c68be8f626a442a454b0e071c2290bedf2ca9eb9d317010d03cbb54",
+      "bytes": 875297,
+      "locator": "Paradis et al. v3, III and IV.A-B pp. 3–5, VI and Fig. 6 p. 7, VI.B-C p. 8",
+      "format": "pdf",
+      "checks": [
+        {"page": 1, "text": "2410.12944v3"},
+        {"page": 4, "text": "when all tests passed"},
+        {"page": 5, "text": "last interaction with the IDE"},
+        {"page": 8, "text": "−0.51, 0.03"}
+      ]
+    },
+    "peng.pdf": {
+      "url": "https://arxiv.org/pdf/2302.06590",
+      "sha256": "60d9bbb58e67a3ba5c5df28926227994086baa9767c0b0f4bc61b11035c15a9c",
+      "bytes": 1988587,
+      "locator": "Peng et al. v1, Study Design pp. 3–4, Results pp. 5–6, Fig. 6 p. 17",
+      "format": "pdf",
+      "checks": [
+        {"page": 1, "text": "2302.06590v1"},
+        {"page": 3, "text": "accepted recommenda-tions other than five"},
+        {"page": 4, "text": "unable to alter them"},
+        {"page": 4, "text": "pass all 12 tests"},
+        {"page": 5, "text": "Thirty-five developers from both"}
+      ]
+    },
+    "early.csv": {
+      "url": "https://raw.githubusercontent.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/7ff2d7670235f531dff77eff58355bd77392f396/data_complete.csv",
+      "sha256": "1493fc46dc379b15d2c39273fa7a7ee98767ff0d90dea113f300d7338f165746",
+      "bytes": 8819,
+      "locator": "METR early study, completed issues only. Match dev_id and predicted_time_no_ai across ai_treatment."
+    },
+    "early.txt": {
+      "url": "https://raw.githubusercontent.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/7ff2d7670235f531dff77eff58355bd77392f396/README.md",
+      "sha256": "8d9ce0ac356c12606299a7f2f3a5ccad4b0ce2e344759e837bc65d4542541dd4",
+      "bytes": 2781,
+      "locator": "Data Spec, forecast, assignment and both implementation time fields",
+      "format": "excerpt",
+      "checks": [
+        {"text": "Estimated pre-randomization"},
+        {"text": "post_review_implementation_time"}
+      ]
+    },
+    "metr.pdf": {
+      "url": "https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf",
+      "sha256": "b6d4a8e7d8aeed20cc9a4545e485fdc5496b5cc48470338d2d7662b1953e5765",
+      "bytes": 5509970,
+      "locator": "Becker et al., §§2.2–2.3 pp. 5–6, C.3.2–4 pp. 25–26, G.2.1 p. 40",
+      "format": "pdf",
+      "checks": [
+        {"page": 6, "text": "Not all PRs end up getting merged"},
+        {"page": 25, "text": "out of 54 labeled"},
+        {"page": 26, "text": "These 27 issues"},
+        {"page": 40, "text": "only include active time"}
+      ]
+    }
+  }
+}

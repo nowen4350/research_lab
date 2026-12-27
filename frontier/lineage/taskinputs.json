@@ -1,0 +1,166 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:taskinputs-google",
+      "title": "Workspace duration, starts and test passes for a single logging change",
+      "status": "observed",
+      "test": "Reconcile 96 starts with 93 completions and verify the time range, printed means and clock definition in sections IV and VI."
+    },
+    {
+      "id": "assumption:taskinputs-clock",
+      "title": "The timed window occupies one developer and each test pass earns the same creation credit",
+      "status": "hypothesis",
+      "test": "Observe idle and concurrent work, freeze evaluation tests, blind the review and follow defects over a fixed interval."
+    },
+    {
+      "id": "claim:taskinputs-logging",
+      "title": "Under the all-starter mean, recorded time falls by 11.61 to 24.72 minutes per passing logging change",
+      "status": "conditional",
+      "test": "Allocate all unfinished attempts within the printed range and remove the pooled constraint. Add differential reviewer time before interpreting the saving as labor."
+    },
+    {
+      "id": "claim:taskinputs-http",
+      "title": "The 35 Copilot arm finishers include at least 30 confirmed suggestion users under the reported counts",
+      "status": "conditional",
+      "test": "Verify the task and survey counts against pass logs. Join telemetry to submissions and recover time on nonpasses."
+    },
+    {
+      "id": "claim:taskinputs-active",
+      "title": "Active author minutes including revisions rise slightly in matched early METR work",
+      "status": "exploratory",
+      "test": "Drop each developer in turn and recheck with independently graded output, observed merges and time spent on abandoned issues."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/production-graph/taskinputs.md",
+      "relation": "reports",
+      "targets": [
+        "claim:taskinputs-logging",
+        "claim:taskinputs-http",
+        "claim:taskinputs-active"
+      ],
+      "locator": "research/production-graph/taskinputs.md#replay",
+      "reason": "Separate two randomized test gates from an active-time comparison on different issues."
+    },
+    {
+      "source": "research/production-graph/taskinputs.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/taskinputs-files.json",
+        "research/production-graph/taskinputs.json",
+        "research/production-graph/taskinputs.py",
+        "research/production-graph/test_taskinputs.py"
+      ],
+      "locator": "research/production-graph/taskinputs.md#replay",
+      "reason": "Verify source versions and reproduce the accounting, including cases in which the ordering reverses."
+    },
+    {
+      "source": "evidence:taskinputs-google",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/taskinputs-files.json#/documents/google.pdf",
+        "field:research/production-graph/taskinputs.json#/inputs/google.pdf/all_mean_min"
+      ],
+      "locator": "research/production-graph/taskinputs.md#count-every-attempt",
+      "reason": "Figure 6 and section VI supply the overall time distribution. Section VI.B supplies means for the two groups of finishers."
+    },
+    {
+      "source": "claim:taskinputs-logging",
+      "relation": "uses",
+      "targets": [
+        "evidence:taskinputs-google",
+        "research/production-graph/taskinputs.py",
+        "field:research/production-graph/taskinputs.json#/logging_change/if_mean_covers_all_starters/saved_min/0",
+        "field:research/production-graph/taskinputs.json#/logging_change/if_mean_covers_all_starters/saved_min/1",
+        "field:research/production-graph/taskinputs.json#/logging_change/if_mean_covers_all_starters/if_all_control_passes_survive_review/min_ai_passes_retained_for_definite_saving"
+      ],
+      "locator": "research/production-graph/taskinputs.md#count-every-attempt",
+      "reason": "Bound minutes per pass under printed precision and each reading of the mean. Vary the number of AI passes surviving a hypothetical review while charging every attempt."
+    },
+    {
+      "source": "claim:taskinputs-logging",
+      "relation": "assumes",
+      "targets": ["assumption:taskinputs-clock"],
+      "locator": "research/production-graph/taskinputs.md#count-every-attempt",
+      "reason": "This bridge is necessary to interpret the measured window as labor at fixed output."
+    },
+    {
+      "source": "claim:taskinputs-http",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/taskinputs-files.json#/documents/peng.pdf",
+        "research/production-graph/taskinputs.py",
+        "field:research/production-graph/taskinputs.json#/http_server/confirmed_users_among_ai_passes/0"
+      ],
+      "locator": "research/production-graph/taskinputs.md#hold-the-tests-fixed",
+      "reason": "Combine the telemetry exceptions and completed counts within the assigned group. Keep nonpass durations unknown."
+    },
+    {
+      "source": "claim:taskinputs-active",
+      "relation": "uses",
+      "targets": [
+        "research/continuity/coding.py",
+        "research/production-graph/taskinputs-files.json#/documents/early.csv",
+        "research/production-graph/taskinputs-files.json#/documents/early.txt",
+        "research/production-graph/taskinputs-files.json#/documents/metr.pdf",
+        "research/production-graph/taskinputs.py",
+        "field:research/production-graph/taskinputs.json#/counterexample/ai_minus_control_min"
+      ],
+      "locator": "research/production-graph/taskinputs.md#counterexample-in-active-minutes",
+      "reason": "Read early rows only. Recompute common support and both author time components from the release without imputing missing revisions."
+    },
+    {
+      "source": "claim:taskinputs-active",
+      "relation": "assumes",
+      "targets": ["assumption:work-credit"],
+      "locator": "research/production-graph/taskinputs.md#counterexample-in-active-minutes",
+      "reason": "Within developer, credit equal predictions of unaided time equally on completed issues."
+    },
+    {
+      "source": "research/production-graph/taskinputs.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/scarce180.md",
+        "research/continuity/software.md"
+      ],
+      "locator": "research/production-graph/taskinputs.md#replay",
+      "reason": "Prior work identifies the same trial and issue release. These calculations change the denominator and matching rule."
+    },
+    {
+      "source": "research/productive-capacity/README.md",
+      "relation": "context",
+      "targets": ["research/production-graph/taskinputs-files.json#/documents/peng.pdf"],
+      "locator": "research/productive-capacity/README.md#what-the-local-literature-suggests",
+      "reason": "The previously cited completion result motivates testing both directions of change."
+    },
+    {
+      "source": "research/productive-capacity/capital.md",
+      "relation": "context",
+      "targets": ["research/production-graph/taskinputs-files.json#/documents/peng.pdf"],
+      "locator": "research/productive-capacity/capital.md#what-we-borrowed-and-what-is-still-open",
+      "reason": "The comparison of coding settings supplies no rate for the plant model."
+    },
+    {
+      "source": "research/productive-capacity/production.md",
+      "relation": "context",
+      "targets": ["research/production-graph/taskinputs-files.json#/documents/peng.pdf"],
+      "locator": "research/productive-capacity/production.md#evidence-to-collect",
+      "reason": "The same trial illustrates a difference in timing across populations."
+    },
+    {
+      "source": "q:capacity.factory",
+      "relation": "uses",
+      "targets": ["claim:taskinputs-logging", "claim:taskinputs-http"],
+      "locator": "research/production-graph/taskinputs.md#count-every-attempt",
+      "reason": "The fixed tasks establish an intermediate acceptance gate. Costs beyond that gate remain open."
+    },
+    {
+      "source": "q:worlds.review",
+      "relation": "uses",
+      "targets": ["claim:taskinputs-logging", "claim:taskinputs-active"],
+      "locator": "research/production-graph/taskinputs.md#counterexample-in-active-minutes",
+      "reason": "Revisions and selection affect recorded minutes. Independent review and every contributor's time remain unmeasured."
+    }
+  ]
+}
