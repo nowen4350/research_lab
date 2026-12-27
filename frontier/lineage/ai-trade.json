@@ -1,0 +1,156 @@
+{
+  "nodes": [
+    {
+      "id": "claim:ai-trade-counts",
+      "title": "The 2025 US and Chinese handling robot import reports show 8921 and 6 partner items while opposite export reports show 9057 and 78",
+      "status": "observed",
+      "test": "Reconcile world totals, remove own origin and compare the same HS heading and item unit. Investigate origin, timing and classification before matching shipments."
+    },
+    {
+      "id": "assumption:ai-trade-cohort",
+      "title": "One prospective order cohort repeats foreign item counts with eligible parcel cells, other origins independent and buyer and seller gains held locally",
+      "status": "scenario",
+      "test": "Match accepted tasks, eligibility, replacement capacity, common dependencies and owners to items. Vary the eligible fraction separately for each origin."
+    },
+    {
+      "id": "assumption:ai-trade-execution",
+      "title": "A priced edge kit per eligible cell sustains the policy after a fixed lag with paid standby power and buyers can sell released time",
+      "status": "scenario",
+      "test": "Meter incremental cost, timing, adoption, error recovery and actual saleable hours under both policies. The vendor quote supplies no production benchmark."
+    },
+    {
+      "id": "model:ai-trade",
+      "title": "A buyer can refuse an upgrade and a bilateral supplier can take at most a share of the new surplus subject to matching a firm backup offer",
+      "status": "scenario",
+      "test": "Check conservation across both recipients and vary acceptance lags, capture shares and delivery times. Compare observed premiums against sharing the incremental surplus over replacement."
+    },
+    {
+      "id": "claim:ai-trade-parity",
+      "title": "In one six-month case exchange favors US gains and interruption favors Chinese gains, but a day of delay can erase the split",
+      "status": "conditional",
+      "test": "Recompute at common adoption times and with different eligible fractions. Compare both sides of the time-value crossings and the rounding extremes."
+    },
+    {
+      "id": "assumption:ai-trade-reopen",
+      "title": "After an observed cut, a reciprocal response either restores all exchange immediately or leaves a mutual interruption",
+      "status": "scenario",
+      "test": "Establish the first mover's ability to reverse, selection into initiation, the response cost and ordinary trade stakes. Compare with irreversible cuts."
+    },
+    {
+      "id": "claim:ai-trade-response",
+      "title": "More export rents raise the cost of failed retaliation and a delayed backup can eliminate buyer exposure while seller rents persist",
+      "status": "conditional",
+      "test": "Check restoration thresholds using both reports. Obtain simultaneous independent offers and test whether the price falls to match the buyer fallback."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/ai_trade.md",
+      "relation": "reports",
+      "targets": ["claim:ai-trade-counts", "claim:ai-trade-parity", "claim:ai-trade-response"],
+      "locator": "research/capital-worlds/ai_trade.md",
+      "reason": "Separate customs observations from conditional operating gains and a strategic response."
+    },
+    {
+      "source": "research/capital-worlds/ai_trade.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/ai_trade.py",
+        "research/capital-worlds/ai_trade_inputs.json",
+        "research/capital-worlds/test_ai_trade.py"
+      ],
+      "locator": "research/capital-worlds/ai_trade.md#replay",
+      "reason": "Replay compact aggregates, verify archived evidence and test the monetary thresholds and both accounts."
+    },
+    {
+      "source": "research/capital-worlds/ai_trade.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/trade.md",
+        "research/capital-worlds/fleets.md",
+        "research/constraint-tests/ownership.md",
+        "research/advantage/power.md",
+        "research/advantage/offers.md",
+        "research/trade-stop/selection.md",
+        "research/productive-capacity/robotics.md"
+      ],
+      "locator": "research/capital-worlds/ai_trade.md",
+      "reason": "Prior comparisons motivate population boundaries, separation of ownership from location, competing offers and selection. The reused picking calculation is linked directly below."
+    },
+    {
+      "source": "claim:ai-trade-counts",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot_trade.py",
+        "research/capital-worlds/fleet-evidence.json#/documents/codes.pdf",
+        "research/capital-worlds/customs-files.json#/documents/2022-156-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2022-842-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-156-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2023-842-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-156-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2024-842-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-156-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-842-M-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-156-X-842870.json",
+        "research/capital-worlds/customs-files.json#/documents/2025-842-X-842870.json"
+      ],
+      "locator": "research/capital-worlds/ai_trade.md#what-crossed-the-border",
+      "reason": "Use the page 49 classification and annual world, same-origin and bilateral rows with reported unit flags. Retain the 2023 US item denominator as unknown."
+    },
+    {
+      "source": "model:ai-trade",
+      "relation": "uses",
+      "targets": [
+        "claim:ai-trade-counts",
+        "claim:robotics-errors",
+        "model:robotics-line",
+        "research/productive-capacity/robotics-files.json#/documents/picks.pdf",
+        "research/capital-worlds/ai_trade_inputs.json#/documents/jetson.html"
+      ],
+      "locator": "research/capital-worlds/ai_trade.md#what-a-working-hour-is-worth",
+      "reason": "Scale a hypothetical repeated cohort. Convert Tables 2 and 3 into recoverable cycles and use only the vendor price and Table 1 power mode as cost anchors."
+    },
+    {
+      "source": "model:ai-trade",
+      "relation": "assumes",
+      "targets": ["assumption:ai-trade-cohort", "assumption:ai-trade-execution"],
+      "locator": "research/capital-worlds/ai_trade.md#who-keeps-the-gain",
+      "reason": "The order population, post-qualification hours, pricing rule and assignment of income are essential to the comparison."
+    },
+    {
+      "source": "claim:ai-trade-parity",
+      "relation": "uses",
+      "targets": ["model:ai-trade", "research/capital-worlds/ai_trade.py"],
+      "locator": "research/capital-worlds/ai_trade.md#where-the-ranking-turns",
+      "reason": "Compare net gains with both channels open or both stopped at fixed prices and horizons."
+    },
+    {
+      "source": "claim:ai-trade-response",
+      "relation": "uses",
+      "targets": ["model:ai-trade", "research/capital-worlds/ai_trade.py"],
+      "locator": "research/capital-worlds/ai_trade.md#a-backup-changes-the-offer",
+      "reason": "The matching offer splits the difference between bilateral and alternative delivery into buyer exposure and exporter rent."
+    },
+    {
+      "source": "claim:ai-trade-response",
+      "relation": "assumes",
+      "targets": ["assumption:ai-trade-reopen"],
+      "locator": "research/capital-worlds/ai_trade.md#when-retaliation-pays",
+      "reason": "The conditional probability threshold compares restoration against lost export earnings after a first cut."
+    },
+    {
+      "source": "q:worlds.power",
+      "relation": "uses",
+      "targets": ["claim:ai-trade-response"],
+      "locator": "research/capital-worlds/ai_trade.md#what-would-settle-it",
+      "reason": "Binding offers and measured acceptance delays could separate fallback income from the ability to impose losses."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "uses",
+      "targets": ["claim:ai-trade-parity"],
+      "locator": "research/capital-worlds/ai_trade.md#where-the-ranking-turns",
+      "reason": "A specific import comparison identifies discriminating time and eligibility measurements without estimating aggregate national gains."
+    }
+  ]
+}

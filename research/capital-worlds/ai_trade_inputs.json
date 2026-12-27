@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "private_directory": ".local/ai-payoffs/v1",
+  "documents": {
+    "jetson.html": {
+      "url": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+      "bytes": 310203,
+      "sha256": "cd6af25ad230f34310def37634cab1292a51f881a25ab437976c88b8c3f39b70",
+      "format": "html",
+      "checks": [
+        {"text": "New reduced price of $249, down from $499"},
+        {"text": "Module Power 7W | 15W 7W | 15W | 25W"},
+        {"text": "Table 1. Jetson Orin Nano Super Developer Kit configuration comparison"}
+      ]
+    }
+  },
+  "archive_by_reference": {
+    "research/capital-worlds/fleet-evidence.json": ["codes.pdf"],
+    "research/productive-capacity/robotics-files.json": ["picks.pdf"],
+    "research/capital-worlds/customs-files.json": [
+      "2022-156-M-842870.json", "2022-842-M-842870.json",
+      "2023-156-M-842870.json", "2023-842-M-842870.json",
+      "2024-156-M-842870.json", "2024-842-M-842870.json",
+      "2025-156-M-842870.json", "2025-842-M-842870.json",
+      "2025-156-X-842870.json", "2025-842-X-842870.json"
+    ]
+  },
+  "columns": ["year", "importer", "foreign items or null if estimated", "bilateral items", "foreign USD", "bilateral USD"],
+  "imports": [
+    [2022, 842, 78920, 967, 1197405319, 6870903],
+    [2022, 156, 7862, 91, 66706024, 4135481],
+    [2023, 842, null, 1215, 857621308, 11942057],
+    [2023, 156, 10024, 36, 85668549, 3224803],
+    [2024, 842, 50332, 3292, 718890011, 30736123],
+    [2024, 156, 13025, 5, 57030699, 2076704],
+    [2025, 842, 81930, 8921, 809889570, 54795312],
+    [2025, 156, 11778, 6, 40386043, 733104]
+  ],
+  "export_columns": ["year", "exporter", "bilateral items", "bilateral USD"],
+  "exports": [[2025, 842, 78, 2073780], [2025, 156, 9057, 54667019]]
+}
