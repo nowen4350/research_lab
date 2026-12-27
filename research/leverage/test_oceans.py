@@ -1,7 +1,8 @@
 import itertools
 
 import pytest
-from oceans import PROBS, bracket, calculate
+
+from research.leverage.oceans import PROBS, bracket, calculate
 
 
 def test_brackets_against_discrete_cdfs():

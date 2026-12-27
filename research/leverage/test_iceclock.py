@@ -3,7 +3,8 @@ import math
 from statistics import linear_regression
 
 import pytest
-from iceclock import HERE, aggregate, first, fit, read, report, sufficient
+
+from research.leverage.iceclock import HERE, aggregate, first, fit, read, report, sufficient
 
 
 def test_check_fit():
