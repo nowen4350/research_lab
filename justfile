@@ -226,6 +226,7 @@ verify-proofs:
     cd proofs && lake env lean CheckPayments.lean
     cd proofs && lake env lean CheckPressure.lean
     cd proofs && lake env lean CheckGrowth.lean
+    cd proofs && lake env lean CheckControllers.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -699,6 +700,21 @@ verify-cached-growth packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.Delivery Studies.GrowthCases && lake env lean CheckGrowth.lean
+
+verify-controllers:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/rondo.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/execution.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_rondo.py research/capital-worlds/test_execution.py
+
+verify-controllers-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/rondo.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/execution.py --root {{quote(root)}}
+
+verify-cached-controllers packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.RobotDeadline Studies.ExecutionScale && lake env lean CheckControllers.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

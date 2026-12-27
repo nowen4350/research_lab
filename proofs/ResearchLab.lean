@@ -98,3 +98,5 @@ import ResearchLab.Economics.GrowthTrade
 import ResearchLab.Economics.Saving
 import ResearchLab.Economics.Recurring
 import ResearchLab.Economics.Assurance
+import ResearchLab.Economics.JointService
+import ResearchLab.Economics.ServiceMix

@@ -4,6 +4,10 @@
 
 [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+## Who can supply the new control service?
+
+[Robot fleets and AI chip arrivals](execution.md) give opposite scale advantages. Whether the same improvement serves more machines in China or the US can turn twice as execution gets cheaper. [The scheduling test](rondo.md) found a gain of zero or eight robot slots on identical equipment depending on the required service. [Physical tests](local.md) put a bound on how many remote calls the robot can avoid under a timeout rule. See [the controller checks](execution.md#checks).
+
 ## When machines also make the next generation
 
 [Capital reproduction and consumption](reproduction.md) separates a free blueprint, cheap customization and paid execution. The [two specialists](specialists.md) can become more reliant on trade or entirely self-sufficient depending on what spreads with the program. In the [cutoff experiment](exit.md) a small change in the delivery guarantee can restore almost the entire gain. The [growth checks](reproduction.md#checks) verify the conditional theorems and 225 exact optimization results. The technologies and periods are hypothetical.

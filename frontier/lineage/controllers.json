@@ -1,0 +1,487 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:control-hardware",
+      "title": "Quarterly arrivals in processors, H100 equivalents and nominal chip power",
+      "status": "observed",
+      "test": "Compare increments, totals, versions and locations with independent registers of installed equipment."
+    },
+    {
+      "id": "claim:control-per",
+      "title": "The US lead per installed robot is 33.19 in estimated peak equivalents and 18.43 in processor count at end 2025",
+      "status": "observed",
+      "test": "Update the end-of-year fleet and arrivals on the same date, correcting for removals, migrations and ownership."
+    },
+    {
+      "id": "assumption:control-shares",
+      "title": "A common fraction is locally covered, all other robots qualify and shared hardware can be deployed at a common rate",
+      "status": "scenario",
+      "test": "Measure concurrent remote allocation, eligibility, local controllers, task and power requirements separately."
+    },
+    {
+      "id": "model:control-saturate",
+      "title": "Physical fleet size caps the sum of local and remote slots",
+      "status": "scenario",
+      "test": "Compare with individual site assignments and service guarantees."
+    },
+    {
+      "id": "claim:control-lead",
+      "title": "At 10% local coverage and 1% allocation the larger covered fleet switches twice. At 16% the US cannot lead across selected ranges.",
+      "status": "conditional",
+      "test": "Vary the two countries' actual access and the relative capacity of a machine on a matched task."
+    },
+    {
+      "id": "assumption:control-unit",
+      "title": "Each attempted episode in a seed has both reported outcomes with common denominator and equal seed weights",
+      "status": "scenario",
+      "test": "Check missing episodes, individual goal and cadence flags, rounding precision, clocks and deadlines."
+    },
+    {
+      "id": "model:control-rule",
+      "title": "Worst joint acceptance in each displayed seed bounds tested service loads",
+      "status": "scenario",
+      "test": "Compare with episode-weighted and pooled scores, looser deadlines and throughput per hour."
+    },
+    {
+      "id": "claim:control-scores",
+      "title": "One of five partially sighted scheduling calls succeeds under the frozen rule",
+      "status": "conditional",
+      "test": "Recompute all settings from seed tables without pruning or extrapolating to untested loads."
+    },
+    {
+      "id": "claim:control-read",
+      "title": "Nineteen of 144 bars miss the tolerance against seed means, all match rounded table means",
+      "status": "observed",
+      "test": "Inspect vector coordinates, caption, prose and rounding of the plotted series."
+    },
+    {
+      "id": "claim:control-weight",
+      "title": "Equal episode weights can undo a secure success rate lead at 24 even when counts are separated",
+      "status": "exploratory",
+      "test": "Observe how the 407 and 399 completed episodes split across seeds and match unfinished work."
+    },
+    {
+      "id": "assumption:control-server",
+      "title": "All qualifying arrivals can form servers of eight, with the same task and padding to the tested load",
+      "status": "scenario",
+      "test": "Obtain installation dates, actual grouping, competing users and accepted work under identical server policies."
+    },
+    {
+      "id": "claim:control-orders",
+      "title": "The scheduling change displaces 195,408 processors at a 50% service floor and zero at 60% for two workloads",
+      "status": "conditional",
+      "test": "Change service floors and observe the joint success rate before translating a schedule into a hardware order."
+    },
+    {
+      "id": "assumption:control-counter",
+      "title": "Unsuccessful valid evaluations add at most 113 remote calls each and infrastructure retries are excluded",
+      "status": "scenario",
+      "test": "Recover full request logs including unrecorded retries and check which clocks and chunk lengths bind."
+    },
+    {
+      "id": "claim:control-remote",
+      "title": "Two tabletop tests retain remote call savings up to the cap, with reversals possible above 169 and 498",
+      "status": "conditional",
+      "test": "Compare total inference including failures at fixed task quality and hours, including all local computation."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/execution.md",
+      "relation": "reports",
+      "targets": [
+        "claim:control-per"
+      ],
+      "locator": "research/capital-worlds/execution.md#two-growing-stocks",
+      "reason": "Compare cumulative modeled flows per physical machine."
+    },
+    {
+      "source": "evidence:control-hardware",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/chips.html",
+        "research/capital-worlds/execution-evidence.json#/documents/method.html",
+        "research/capital-worlds/execution-evidence.json#/documents/changes.html",
+        "research/capital-worlds/execution-evidence.json#/documents/sales.html",
+        "research/capital-worlds/execution-evidence.json#/documents/owners.html",
+        "research/capital-worlds/execution-evidence.json#/documents/ai-trade.zip",
+        "research/capital-worlds/chip_records.py",
+        "research/capital-worlds/chip-receipts.json",
+        "research/capital-worlds/execution-evidence.json"
+      ],
+      "locator": "research/capital-worlds/execution.md#what-arrived",
+      "reason": "Identify release vintage, domestic arrivals, re-export assumptions, definitions and missing ratings."
+    },
+    {
+      "source": "claim:control-per",
+      "relation": "uses",
+      "targets": [
+        "evidence:control-hardware",
+        "claim:fleets-scale",
+        "research/capital-worlds/vintage.json",
+        "research/capital-worlds/execution.py",
+        "research/capital-worlds/execution.json",
+        "field:research/capital-worlds/execution.json#/timeline/3/7",
+        "field:research/capital-worlds/execution.json#/q_breaks_and_ratios/6"
+      ],
+      "locator": "research/capital-worlds/execution.md#two-growing-stocks",
+      "reason": "Align 2022–25 year ends and compare annual ratios."
+    },
+    {
+      "source": "research/capital-worlds/execution.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/net.pdf",
+        "claim:growth-gate"
+      ],
+      "locator": "research/capital-worlds/execution.md#four-different-questions-about-control",
+      "reason": "Ownership, production, access and the destination of equipment can differ."
+    },
+    {
+      "source": "research/capital-worlds/execution.md",
+      "relation": "reports",
+      "targets": [
+        "claim:control-lead"
+      ],
+      "locator": "research/capital-worlds/execution.md#the-ranking-can-reverse-twice",
+      "reason": "Distinguish simultaneous service and increments from local coverage."
+    },
+    {
+      "source": "model:control-saturate",
+      "relation": "assumes",
+      "targets": [
+        "assumption:control-shares"
+      ],
+      "locator": "research/capital-worlds/execution.md#when-computing-and-machines-take-turns-limiting-output",
+      "reason": "Coverage can be added until the physical cap binds."
+    },
+    {
+      "source": "model:control-saturate",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.ServiceMix.lead",
+        "lean:ResearchLab.ServiceMix.reverse",
+        "lean:ResearchLab.ServiceMix.window",
+        "lean:ResearchLab.ServiceMix.critical",
+        "lean:ResearchLab.ServiceMix.gain",
+        "lean:ResearchLab.ServiceMix.incremental",
+        "lean:ResearchLab.ServiceMix.expands",
+        "lean:ResearchLab.ServiceMix.separated"
+      ],
+      "locator": "research/capital-worlds/execution.md#proofs",
+      "reason": "Bound the leadership interval and pooling bias."
+    },
+    {
+      "source": "claim:control-lead",
+      "relation": "uses",
+      "targets": [
+        "model:control-saturate",
+        "claim:control-per",
+        "research/capital-worlds/execution.py",
+        "research/capital-worlds/execution.json",
+        "field:research/capital-worlds/execution.json#/orders/1~110|12/1",
+        "field:research/capital-worlds/execution.json#/unequal_at_four/1/2",
+        "field:research/capital-worlds/execution.json#/thresholds/2/5"
+      ],
+      "locator": "research/capital-worlds/execution.md#the-ranking-can-reverse-twice",
+      "reason": "Compare ranges and a unilateral allocation cut."
+    },
+    {
+      "source": "claim:control-lead",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ExecutionScale.three",
+        "lean:Studies.ExecutionScale.additions",
+        "lean:Studies.ExecutionScale.high_local",
+        "lean:Studies.ExecutionScale.cross"
+      ],
+      "locator": "research/capital-worlds/execution.md#proofs",
+      "reason": "Check signs across the full range and the central cut."
+    },
+    {
+      "source": "research/capital-worlds/execution.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/factory.pdf",
+        "research/capital-worlds/execution-evidence.json#/documents/phya.pdf"
+      ],
+      "locator": "research/capital-worlds/execution.md#the-near-match-to-a-real-benchmark",
+      "reason": "Throughput benchmarks have different contracts and devices."
+    },
+    {
+      "source": "research/capital-worlds/execution.md",
+      "relation": "reports",
+      "targets": [
+        "claim:control-orders"
+      ],
+      "locator": "research/capital-worlds/execution.md#a-check-in-actual-processor-units",
+      "reason": "Conditional capacity in whole servers from hardware specific tests."
+    },
+    {
+      "source": "claim:control-orders",
+      "relation": "uses",
+      "targets": [
+        "evidence:control-hardware",
+        "claim:control-scores",
+        "research/capital-worlds/execution.py",
+        "field:research/capital-worlds/execution.json#/slots/0/5",
+        "field:research/capital-worlds/execution.json#/slots/1/5",
+        "field:research/capital-worlds/execution.json#/slots/3/5"
+      ],
+      "locator": "research/capital-worlds/execution.md#a-check-in-actual-processor-units",
+      "reason": "Apply the primary and sensitivity rules to the cumulative arrivals."
+    },
+    {
+      "source": "claim:control-orders",
+      "relation": "assumes",
+      "targets": [
+        "assumption:control-server"
+      ],
+      "locator": "research/capital-worlds/execution.md#a-check-in-actual-processor-units",
+      "reason": "No cross-processor performance equivalence is assumed."
+    },
+    {
+      "source": "claim:control-orders",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ExecutionScale.sizes",
+        "lean:Studies.ExecutionScale.chips",
+        "lean:ResearchLab.ServiceMix.bundles"
+      ],
+      "locator": "research/capital-worlds/execution.md#proofs",
+      "reason": "Whole server counts bound processors to cover a fleet."
+    },
+    {
+      "source": "research/capital-worlds/execution.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/test_execution.py",
+        "research/capital-worlds/test_rondo.py",
+        "research/capital-worlds/rondo.json",
+        "research/capital-worlds/rondo.py",
+        "research/capital-worlds/rondo_source.py",
+        "research/capital-worlds/rondo-margins.json",
+        "proofs/CheckControllers.lean",
+        "lean:Studies.ExecutionScale.comparison",
+        "lean:Studies.RobotDeadline.comparison"
+      ],
+      "locator": "research/capital-worlds/execution.md#checks",
+      "reason": "Compare the two study tables with the checked expressions and independent enumeration."
+    },
+    {
+      "source": "research/capital-worlds/execution.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.capital",
+        "q:worlds.power",
+        "q:worlds.demand",
+        "claim:vintage-access",
+        "claim:growth-dependence",
+        "research/capital-worlds/local.md",
+        "research/capital-worlds/rondo.md"
+      ],
+      "locator": "research/capital-worlds/execution.md#what-would-decide-this",
+      "reason": "Local service quality and demand are still open."
+    },
+    {
+      "source": "research/capital-worlds/rondo-plan.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/rondo.pdf",
+        "research/capital-worlds/rondo-lock.json"
+      ],
+      "locator": "research/capital-worlds/rondo-plan.md#information-available",
+      "reason": "Record prior exposure and lock the decision rule before seed extraction."
+    },
+    {
+      "source": "research/capital-worlds/rondo.md",
+      "relation": "reports",
+      "targets": [
+        "claim:control-scores"
+      ],
+      "locator": "research/capital-worlds/rondo.md#what-was-frozen",
+      "reason": "Keep every failed prediction."
+    },
+    {
+      "source": "model:control-rule",
+      "relation": "assumes",
+      "targets": [
+        "assumption:control-unit"
+      ],
+      "locator": "research/capital-worlds/rondo.md#decision-and-denominator",
+      "reason": "Use overlapping events separately for each rounded pair."
+    },
+    {
+      "source": "model:control-rule",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.JointService.ordered",
+        "lean:ResearchLab.JointService.band",
+        "lean:ResearchLab.JointService.order",
+        "lean:ResearchLab.JointService.sharp",
+        "lean:ResearchLab.JointService.robust",
+        "lean:ResearchLab.JointService.guarantee",
+        "lean:ResearchLab.JointService.blur",
+        "lean:ResearchLab.JointService.scale"
+      ],
+      "locator": "research/capital-worlds/rondo.md#proofs-and-checks",
+      "reason": "Construct attainable tick bounds and certify comparisons, pooling and scaling."
+    },
+    {
+      "source": "claim:control-scores",
+      "relation": "uses",
+      "targets": [
+        "model:control-rule",
+        "research/capital-worlds/rondo-lock.json",
+        "research/capital-worlds/rondo-plan.md",
+        "research/capital-worlds/rondo_source.py",
+        "research/capital-worlds/rondo-margins.json",
+        "research/capital-worlds/execution-evidence.json#/documents/rondo.pdf",
+        "research/capital-worlds/rondo.py",
+        "research/capital-worlds/rondo.json",
+        "field:research/capital-worlds/rondo.json#/passed"
+      ],
+      "locator": "research/capital-worlds/rondo.md#what-was-frozen",
+      "reason": "Digest fixes the rules, appendix supplies marginal rates."
+    },
+    {
+      "source": "claim:control-scores",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RobotDeadline.chosen",
+        "lean:Studies.RobotDeadline.certified",
+        "lean:Studies.RobotDeadline.decision",
+        "lean:Studies.RobotDeadline.accepted"
+      ],
+      "locator": "research/capital-worlds/rondo.md#proofs-and-checks",
+      "reason": "Compare the resulting load, guarantee and service scores."
+    },
+    {
+      "source": "research/capital-worlds/rondo.md",
+      "relation": "reports",
+      "targets": [
+        "claim:control-read",
+        "claim:control-weight"
+      ],
+      "locator": "research/capital-worlds/rondo.md#source-checks-and-two-ways-of-weighting",
+      "reason": "Check source consistency and uncertainty about denominators."
+    },
+    {
+      "source": "claim:control-read",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/rondo.pdf",
+        "research/capital-worlds/rondo_source.py",
+        "research/capital-worlds/rondo-margins.json",
+        "field:research/capital-worlds/rondo.json#/certificates/sizes/5"
+      ],
+      "locator": "research/capital-worlds/rondo.md#source-checks-and-two-ways-of-weighting",
+      "reason": "Measure all bars and reconcile the text."
+    },
+    {
+      "source": "claim:control-weight",
+      "relation": "uses",
+      "targets": [
+        "model:control-rule",
+        "research/capital-worlds/rondo.py",
+        "research/capital-worlds/test_rondo.py",
+        "research/capital-worlds/rondo-margins.json",
+        "field:research/capital-worlds/rondo.json#/certificates/sizes/2"
+      ],
+      "locator": "research/capital-worlds/rondo.md#source-checks-and-two-ways-of-weighting",
+      "reason": "Replace equal seed weights with every feasible allocation of the reported episode totals."
+    },
+    {
+      "source": "claim:control-weight",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RobotDeadline.weighting"
+      ],
+      "locator": "research/capital-worlds/rondo.md#proofs-and-checks",
+      "reason": "Compare counts and rates separately."
+    },
+    {
+      "source": "research/capital-worlds/rondo.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/kairos.pdf",
+        "research/capital-worlds/execution-evidence.json#/documents/workloads.pdf",
+        "claim:robotics-delay",
+        "research/capital-worlds/execution.md"
+      ],
+      "locator": "research/capital-worlds/rondo.md#what-the-simulation-can-miss",
+      "reason": "Alternative error definitions can change the outcome."
+    },
+    {
+      "source": "research/capital-worlds/local.md",
+      "relation": "reports",
+      "targets": [
+        "claim:control-remote"
+      ],
+      "locator": "research/capital-worlds/local.md#charge-for-missing-work",
+      "reason": "Calculate the cost of missing attempts that reverses each sign."
+    },
+    {
+      "source": "claim:control-remote",
+      "relation": "assumes",
+      "targets": [
+        "assumption:control-counter"
+      ],
+      "locator": "research/capital-worlds/local.md#charge-for-missing-work",
+      "reason": "Time target and chunk size alone give no hard bound."
+    },
+    {
+      "source": "claim:control-remote",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/vlaedge.pdf",
+        "research/capital-worlds/execution.py",
+        "research/capital-worlds/execution.json",
+        "field:research/capital-worlds/execution.json#/bounds/0/12",
+        "field:research/capital-worlds/execution.json#/bounds/3/12"
+      ],
+      "locator": "research/capital-worlds/local.md#two-physical-tests",
+      "reason": "Replicate both task totals, then bound unobserved calls."
+    },
+    {
+      "source": "claim:control-remote",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.ServiceMix.failure",
+        "lean:Studies.ExecutionScale.counts",
+        "lean:Studies.ExecutionScale.overturn"
+      ],
+      "locator": "research/capital-worlds/local.md#checks",
+      "reason": "Test each threshold and its reversal."
+    },
+    {
+      "source": "research/capital-worlds/local.md",
+      "relation": "context",
+      "targets": [
+        "claim:robotics-delay",
+        "research/capital-worlds/execution.md",
+        "research/capital-worlds/test_execution.py"
+      ],
+      "locator": "research/capital-worlds/local.md#where-the-work-moved",
+      "reason": "Separate offloading from autonomy and test physical recovery."
+    },
+    {
+      "source": "research/data-centers/gpu-power.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/sales.html"
+      ],
+      "locator": "research/data-centers/gpu-power.md#from-quarterly-sales-to-power",
+      "reason": "Related sales methodology including calendar and revenue assumptions. Each original study retains its own input vintage."
+    },
+    {
+      "source": "research/data-centers/projects.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/execution-evidence.json#/documents/sales.html"
+      ],
+      "locator": "research/data-centers/projects.md#what-a-normal-lag-could-look-like",
+      "reason": "Related sales methodology including calendar and revenue assumptions. Each original study retains its own input vintage."
+    }
+  ]
+}

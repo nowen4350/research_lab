@@ -76,3 +76,5 @@ import Studies.Copper
 import Studies.Cargo
 import Studies.Delivery
 import Studies.GrowthCases
+import Studies.RobotDeadline
+import Studies.ExecutionScale
