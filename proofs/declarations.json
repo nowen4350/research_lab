@@ -1615,6 +1615,55 @@
         "ResearchLab.Crisis.choose"
       ]
     },
+    "ResearchLab.CrossBorder.accounts": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/CrossBorder.lean",
+      "uses": [
+        "ResearchLab.CrossBorder.loss",
+        "ResearchLab.Incidence.account"
+      ]
+    },
+    "ResearchLab.CrossBorder.bounds": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/ResearchLab/Economics/CrossBorder.lean",
+      "uses": [
+        "ResearchLab.CrossBorder.loss"
+      ]
+    },
+    "ResearchLab.CrossBorder.corners": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/CrossBorder.lean",
+      "uses": [
+        "ResearchLab.CrossBorder.loss"
+      ]
+    },
+    "ResearchLab.CrossBorder.loss": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/CrossBorder.lean",
+      "uses": []
+    },
+    "ResearchLab.CrossBorder.no_expansion": {
+      "kind": "theorem",
+      "line": 53,
+      "path": "proofs/ResearchLab/Economics/CrossBorder.lean",
+      "uses": []
+    },
+    "ResearchLab.CrossBorder.nonlocal_floor": {
+      "kind": "theorem",
+      "line": 59,
+      "path": "proofs/ResearchLab/Economics/CrossBorder.lean",
+      "uses": []
+    },
+    "ResearchLab.CrossBorder.replace_iff": {
+      "kind": "theorem",
+      "line": 48,
+      "path": "proofs/ResearchLab/Economics/CrossBorder.lean",
+      "uses": []
+    },
     "ResearchLab.CurtailedStorage.Fits": {
       "kind": "def",
       "line": 26,
@@ -4019,6 +4068,182 @@
         "ResearchLab.LinearCertificate.Row",
         "ResearchLab.LinearCertificate.feasible",
         "ResearchLab.LinearCertificate.value"
+      ]
+    },
+    "ResearchLab.MarketOverlap.Certificate": {
+      "kind": "inductive",
+      "line": 138,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.Method",
+        "ResearchLab.MarketOverlap.correction"
+      ]
+    },
+    "ResearchLab.MarketOverlap.Method": {
+      "kind": "inductive",
+      "line": 102,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": []
+    },
+    "ResearchLab.MarketOverlap.accounting": {
+      "kind": "theorem",
+      "line": 25,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.distance",
+        "ResearchLab.MarketOverlap.matched",
+        "ResearchLab.MarketOverlap.split"
+      ]
+    },
+    "ResearchLab.MarketOverlap.bill": {
+      "kind": "def",
+      "line": 107,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.Method"
+      ]
+    },
+    "ResearchLab.MarketOverlap.bounded": {
+      "kind": "theorem",
+      "line": 77,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.shift"
+      ]
+    },
+    "ResearchLab.MarketOverlap.ceiling": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.matched"
+      ]
+    },
+    "ResearchLab.MarketOverlap.chord": {
+      "kind": "theorem",
+      "line": 62,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": []
+    },
+    "ResearchLab.MarketOverlap.complete": {
+      "kind": "theorem",
+      "line": 80,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.shift"
+      ]
+    },
+    "ResearchLab.MarketOverlap.correction": {
+      "kind": "def",
+      "line": 113,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.Method",
+        "ResearchLab.MarketOverlap.bill"
+      ]
+    },
+    "ResearchLab.MarketOverlap.distance": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": []
+    },
+    "ResearchLab.MarketOverlap.exposure": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.bounded",
+        "ResearchLab.MarketOverlap.complete",
+        "ResearchLab.MarketOverlap.shift"
+      ]
+    },
+    "ResearchLab.MarketOverlap.floor": {
+      "kind": "theorem",
+      "line": 119,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.Method",
+        "ResearchLab.MarketOverlap.bill",
+        "ResearchLab.MarketOverlap.correction"
+      ]
+    },
+    "ResearchLab.MarketOverlap.matched": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": []
+    },
+    "ResearchLab.MarketOverlap.normalized": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.accounting",
+        "ResearchLab.MarketOverlap.distance",
+        "ResearchLab.MarketOverlap.matched"
+      ]
+    },
+    "ResearchLab.MarketOverlap.positive_iff": {
+      "kind": "theorem",
+      "line": 74,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.shift"
+      ]
+    },
+    "ResearchLab.MarketOverlap.shift": {
+      "kind": "def",
+      "line": 72,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": []
+    },
+    "ResearchLab.MarketOverlap.sound": {
+      "kind": "theorem",
+      "line": 148,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.Certificate",
+        "ResearchLab.MarketOverlap.Method",
+        "ResearchLab.MarketOverlap.bill",
+        "ResearchLab.MarketOverlap.correction",
+        "ResearchLab.MarketOverlap.floor"
+      ]
+    },
+    "ResearchLab.MarketOverlap.split": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": []
+    },
+    "ResearchLab.MarketOverlap.stability": {
+      "kind": "theorem",
+      "line": 43,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.accounting",
+        "ResearchLab.MarketOverlap.distance",
+        "ResearchLab.MarketOverlap.matched",
+        "ResearchLab.MarketOverlap.triangle"
+      ]
+    },
+    "ResearchLab.MarketOverlap.triangle": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.distance"
+      ]
+    },
+    "ResearchLab.MarketOverlap.verified": {
+      "kind": "theorem",
+      "line": 173,
+      "path": "proofs/ResearchLab/Economics/MarketOverlap.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.Certificate",
+        "ResearchLab.MarketOverlap.Method",
+        "ResearchLab.MarketOverlap.matched",
+        "ResearchLab.MarketOverlap.sound"
       ]
     },
     "ResearchLab.MatchCover.Covers": {
@@ -11303,6 +11528,55 @@
         "ResearchLab.RateAudit.possible_erase_iff"
       ]
     },
+    "Studies.Markets.amount": {
+      "kind": "theorem",
+      "line": 64,
+      "path": "proofs/Studies/Markets.lean",
+      "uses": []
+    },
+    "Studies.Markets.blocked": {
+      "kind": "theorem",
+      "line": 57,
+      "path": "proofs/Studies/Markets.lean",
+      "uses": []
+    },
+    "Studies.Markets.calls": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/Markets.lean",
+      "uses": []
+    },
+    "Studies.Markets.cannot_win": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/Studies/Markets.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.positive_iff",
+        "ResearchLab.MarketOverlap.shift"
+      ]
+    },
+    "Studies.Markets.comparison": {
+      "kind": "def",
+      "line": 72,
+      "path": "proofs/Studies/Markets.lean",
+      "uses": []
+    },
+    "Studies.Markets.moves": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/Studies/Markets.lean",
+      "uses": []
+    },
+    "Studies.Markets.still_loses": {
+      "kind": "theorem",
+      "line": 43,
+      "path": "proofs/Studies/Markets.lean",
+      "uses": [
+        "ResearchLab.MarketOverlap.positive_iff",
+        "ResearchLab.MarketOverlap.shift",
+        "Studies.Markets.cannot_win"
+      ]
+    },
     "Studies.Meter.Calibration": {
       "kind": "structure",
       "line": 11,
@@ -11778,6 +12052,248 @@
         "ResearchLab.FixedOrders.ceiling",
         "ResearchLab.FixedOrders.sustained"
       ]
+    },
+    "Studies.Payments.Quad": {
+      "kind": "structure",
+      "line": 66,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": []
+    },
+    "Studies.Payments.Quad.add": {
+      "kind": "def",
+      "line": 72,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad"
+      ]
+    },
+    "Studies.Payments.Quad.away": {
+      "kind": "def",
+      "line": 76,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad"
+      ]
+    },
+    "Studies.Payments.Quad.margins": {
+      "kind": "def",
+      "line": 78,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Quad.away",
+        "Studies.Payments.Quad.total"
+      ]
+    },
+    "Studies.Payments.Quad.row": {
+      "kind": "def",
+      "line": 77,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad"
+      ]
+    },
+    "Studies.Payments.Quad.total": {
+      "kind": "def",
+      "line": 75,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad"
+      ]
+    },
+    "Studies.Payments.Sector": {
+      "kind": "structure",
+      "line": 81,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad"
+      ]
+    },
+    "Studies.Payments.Sector.add": {
+      "kind": "def",
+      "line": 86,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Quad.add",
+        "Studies.Payments.Sector"
+      ]
+    },
+    "Studies.Payments.Sector.all": {
+      "kind": "def",
+      "line": 91,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Quad.add",
+        "Studies.Payments.Sector",
+        "Studies.Payments.Sector.info"
+      ]
+    },
+    "Studies.Payments.Sector.info": {
+      "kind": "def",
+      "line": 90,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Quad.add",
+        "Studies.Payments.Sector"
+      ]
+    },
+    "Studies.Payments.Sector.row": {
+      "kind": "def",
+      "line": 89,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Quad.row",
+        "Studies.Payments.Sector"
+      ]
+    },
+    "Studies.Payments.affiliated_execution": {
+      "kind": "theorem",
+      "line": 34,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "ResearchLab.CrossBorder.no_expansion"
+      ]
+    },
+    "Studies.Payments.american": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "ResearchLab.CrossBorder.bounds",
+        "ResearchLab.CrossBorder.loss"
+      ]
+    },
+    "Studies.Payments.comparison": {
+      "kind": "def",
+      "line": 121,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Sector.row",
+        "Studies.Payments.e1",
+        "Studies.Payments.e2",
+        "Studies.Payments.h1",
+        "Studies.Payments.h2",
+        "Studies.Payments.margins"
+      ]
+    },
+    "Studies.Payments.e1": {
+      "kind": "def",
+      "line": 111,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Sector"
+      ]
+    },
+    "Studies.Payments.e2": {
+      "kind": "def",
+      "line": 113,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Sector"
+      ]
+    },
+    "Studies.Payments.execution": {
+      "kind": "theorem",
+      "line": 27,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": []
+    },
+    "Studies.Payments.extremes": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "ResearchLab.CrossBorder.loss"
+      ]
+    },
+    "Studies.Payments.fitsMargins": {
+      "kind": "def",
+      "line": 99,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Quad.margins",
+        "Studies.Payments.Quad.total",
+        "Studies.Payments.Sector",
+        "Studies.Payments.Sector.add",
+        "Studies.Payments.Sector.all",
+        "Studies.Payments.Sector.info",
+        "Studies.Payments.margins"
+      ]
+    },
+    "Studies.Payments.h1": {
+      "kind": "def",
+      "line": 106,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Sector"
+      ]
+    },
+    "Studies.Payments.h2": {
+      "kind": "def",
+      "line": 108,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Sector"
+      ]
+    },
+    "Studies.Payments.majority": {
+      "kind": "theorem",
+      "line": 57,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "ResearchLab.CrossBorder.nonlocal_floor"
+      ]
+    },
+    "Studies.Payments.margins": {
+      "kind": "def",
+      "line": 93,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": []
+    },
+    "Studies.Payments.publishers": {
+      "kind": "theorem",
+      "line": 117,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "Studies.Payments.Quad",
+        "Studies.Payments.Quad.away",
+        "Studies.Payments.Sector",
+        "Studies.Payments.e1",
+        "Studies.Payments.e2",
+        "Studies.Payments.fitsMargins",
+        "Studies.Payments.h1",
+        "Studies.Payments.h2"
+      ]
+    },
+    "Studies.Payments.rights": {
+      "kind": "theorem",
+      "line": 45,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": [
+        "ResearchLab.Exposure.Fits",
+        "ResearchLab.Exposure.interval"
+      ]
+    },
+    "Studies.Payments.rights_rounded": {
+      "kind": "theorem",
+      "line": 50,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": []
+    },
+    "Studies.Payments.share": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/Studies/Payments.lean",
+      "uses": []
     },
     "Studies.PermitPilot.change": {
       "kind": "def",
@@ -14537,6 +15053,7 @@
     "proofs/ResearchLab/Economics/ContinuousCover.lean": "ac501f78412454cc87c9118be5cbde86656959533f61653fe620de91f577d2e5",
     "proofs/ResearchLab/Economics/CountTail.lean": "cb3cbb1b4b447be6a886d4b6d9d08ca3ae327eee2db2761b5a04129cbb0bcec3",
     "proofs/ResearchLab/Economics/Crisis.lean": "5d697702f58d3c7a4f319002f48cdd09ddc91402624ad84d4a1c9cef2bf750c4",
+    "proofs/ResearchLab/Economics/CrossBorder.lean": "c1c04550727d047f5331c56791302d6cb300d8afc6837fd4af30e0440e01a4d5",
     "proofs/ResearchLab/Economics/CurtailedStorage.lean": "cefb3db98ec43b306183cd7e6c8b9eb4554d9ca45435c18521faac362a95e5e8",
     "proofs/ResearchLab/Economics/DatedSupply.lean": "3a761d65e9c09ca585c98ad5310b6e591dab36cf72f7a02355d0217222a7231e",
     "proofs/ResearchLab/Economics/DeliveryWindow.lean": "ebd0c8aaca36554a73a0c850f4f2d90eb1fb9bdb754df55946ccd6b901f4b4b5",
@@ -14556,6 +15073,7 @@
     "proofs/ResearchLab/Economics/JointOutput.lean": "b62bac950410923377e28629ec06a1021b093d38c69671a97e9c842c2e9b4f38",
     "proofs/ResearchLab/Economics/Launch.lean": "2df45476d651898102ff2e1bed84d7818d952f05181fcf44ee7e6b2a4d692641",
     "proofs/ResearchLab/Economics/LinearCertificate.lean": "c5f6ff6ac257fab7da129cafedb9206a802f634dc86b665b6902acb965d10a95",
+    "proofs/ResearchLab/Economics/MarketOverlap.lean": "ece1db847f1e7be62c9934c1afca7af12606d6d561a9a348ed405a789dd74559",
     "proofs/ResearchLab/Economics/MatchCover.lean": "c37be3a1d42234349d63a3b298ec866185e41692f7b81b99eb7894129a1071b0",
     "proofs/ResearchLab/Economics/MaterialBalance.lean": "de0ef84555953509e1ab7300a822fdba986ec7d339ddba025c15117576b62d45",
     "proofs/ResearchLab/Economics/Mixtures.lean": "b55182be8e2a24de83202592ca0fe85e560607afc6fe6d35b0d4ab1a489384e7",
@@ -14638,12 +15156,14 @@
     "proofs/Studies/Income.lean": "d8b8371f2d9be0dc4234cf7fc350c2f70487867013f590ace92112ed6452a6db",
     "proofs/Studies/JointVenture.lean": "85b98bf0eeac43ae6f83f16010011b2209e60ba70f10e60fd51fbc6145f6a881",
     "proofs/Studies/MandateComparison.lean": "81ac8fa8e12c45181e0aa448906504c7f63f198ed25c8f5783e1f9bf64676cc2",
+    "proofs/Studies/Markets.lean": "cf8254c91de4e70f937315ebf1c25ab7a169699a5927dceec0fc7ff3e2ac1b4b",
     "proofs/Studies/Meter.lean": "da5422eba40678a52bbfe07d3813cbfea51885c8b540f6c16a96ae01bab50126",
     "proofs/Studies/MirrorMass.lean": "2f4523c71cc076f7f4b2e000f8ad6ecc04067f3138e29b0203a023854388c276",
     "proofs/Studies/Monitor.lean": "4b5ad2a232e5dc157d74f509975856f9c7069bee365a3438d418f9d4163164e1",
     "proofs/Studies/OrderBook.lean": "a57e0d42b2473fc2b9d8db4c38e00d6ce59114e25b8ffb44efb4710df104dfd4",
     "proofs/Studies/OrderLimits.lean": "34a87d8aeee68eabca57f30808041e7006e6ff435bbd5e205cca2f7ae272b878",
     "proofs/Studies/OrderRules.lean": "26bd713b5332c67054a66997c5081f698a9ac808ade09f06b7894a17cba41130",
+    "proofs/Studies/Payments.lean": "28d7717f8cd66f2df6ef6bb4dd70e4f853a0c25a8a621c8ff5e426cd44ed597b",
     "proofs/Studies/PermitPilot.lean": "5a0386a908492a386e7c810b3eee83d2c24633786dde49dc56edd9ca35d80d36",
     "proofs/Studies/PolicySignals.lean": "c62c60646e427ad37c44729418e5bea1f956a547e7059fbda03c5204bbda487a",
     "proofs/Studies/Production.lean": "a289285ddb15096d642914f159c4429cbf6c03d7201dbd0132a63e76f973cb9c",

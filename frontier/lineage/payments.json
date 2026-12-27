@@ -1,0 +1,416 @@
+{
+  "nodes": [
+    {
+      "id": "claim:pay-locked",
+      "title": "Eight software and execution comparisons were specified before reading the selected BEA amounts",
+      "status": "observed",
+      "test": "Inspect 8c7098c, the stated prior observations and both file checksums."
+    },
+    {
+      "id": "evidence:pay-us",
+      "title": "Resident cross-border service flows by relationship, type and partner at the July 2026 release",
+      "status": "observed",
+      "test": "Compare July files across 94 areas and groups, both dimensions, symbols and labels. Keep the half-million rule."
+    },
+    {
+      "id": "evidence:pay-panels",
+      "title": "Services supplied to foreign persons by US majority-owned affiliates and to US persons by inward affiliates",
+      "status": "observed",
+      "test": "Reconcile the October 2026 cross-tabs, the 2024 industry definitions, ultimate beneficial owner and country of affiliate."
+    },
+    {
+      "id": "claim:pay-signs",
+      "title": "The US software balance was $80.833bn in 2025 and the mainland share was 2.56%. All eight comparisons held.",
+      "status": "observed",
+      "test": "Repeat interval judgments with revised data, without coding withheld or not applicable cells as zero."
+    },
+    {
+      "id": "assumption:pay-charge",
+      "title": "End-user software and customization plus distribution rights lose 99.9% of their prices at unchanged quantities",
+      "status": "scenario",
+      "test": "Obtain contracts before and after a creation-cost shock. Record all price, scope, quality and volume changes."
+    },
+    {
+      "id": "assumption:pay-grow",
+      "title": "Either both cloud payment directions grow at one rate or imports stay fixed",
+      "status": "scenario",
+      "test": "Observe changes in monetized compute use, who hosts it, costs to serve and changes in both payment directions."
+    },
+    {
+      "id": "claim:pay-scale",
+      "title": "Replacing the lost net trade balance needs cloud flows near 12.780 times baseline or exports near 5.616 times with imports fixed",
+      "status": "conditional",
+      "test": "Vary each growth rate. A volume gain that preserves software receipts removes the requirement."
+    },
+    {
+      "id": "assumption:pay-claims",
+      "title": "Chosen owners capture domestic residuals with no unaffiliated foreign claims, separate offsets and no other adjustments",
+      "status": "scenario",
+      "test": "Trace ownership in both directions, customer prices, revenue, payroll and taxes. Restrict the two offsets if they must move together."
+    },
+    {
+      "id": "model:pay-offset",
+      "title": "Four contract contributions allocate fee changes to a specified group",
+      "status": "scenario",
+      "test": "Rebuild transactions with linked counterparty earnings. Look for interdependent prices or omitted changes in other contracts."
+    },
+    {
+      "id": "claim:pay-loss",
+      "title": "Independent related-party offsets bound the annual loss at $23.612bn to $98.915bn under a symmetric fee cut",
+      "status": "conditional",
+      "test": "Compare four corners, vary displaced contracts and remove the common cut to check for gains."
+    },
+    {
+      "id": "claim:pay-rights",
+      "title": "Even with rounding, more than half of 2025 Irish distribution-rights receipts are necessarily affiliated",
+      "status": "observed",
+      "test": "Check both Ireland receipts and all unaffiliated world receipts on line 44."
+    },
+    {
+      "id": "claim:pay-locations",
+      "title": "The Irish share exceeds half of non-host foreign Information supply, while the selected margins admit both extremes for software publishers",
+      "status": "observed",
+      "test": "Compare all 38 rounded controls, narrow the destination or add the missing industry-by-country-by-destination table."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/payments.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pay-signs"
+      ],
+      "locator": "research/capital-worlds/payments.md#frozen-comparison",
+      "reason": "Isolate the retrospective judgments and the selected payment lines."
+    },
+    {
+      "source": "research/capital-worlds/payments.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pay-scale"
+      ],
+      "locator": "research/capital-worlds/payments.md#replacing-receipts-with-execution",
+      "reason": "Changing the cost of making software and eliminating receipts are separate premises."
+    },
+    {
+      "source": "research/capital-worlds/payments.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pay-loss"
+      ],
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "Reallocate fees and opposing profit claims under explicit incidence choices."
+    },
+    {
+      "source": "research/capital-worlds/payments.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pay-rights",
+        "claim:pay-locations"
+      ],
+      "locator": "research/capital-worlds/payments.md#the-irish-connection",
+      "reason": "The two Irish restrictions have different units and years."
+    },
+    {
+      "source": "research/capital-worlds/payments.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payments.py",
+        "research/capital-worlds/payments_data.py",
+        "research/capital-worlds/test_payments.py",
+        "proofs/CheckPayments.lean"
+      ],
+      "locator": "research/capital-worlds/payments.md#checks",
+      "reason": "Reconstruct coverage, arithmetic, witnesses and values passed to Lean."
+    },
+    {
+      "source": "research/capital-worlds/payments.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json",
+        "research/capital-worlds/payments.json",
+        "research/capital-worlds/market-evidence.json",
+        "research/capital-worlds/markets.json",
+        "research/capital-worlds/test_markets.py"
+      ],
+      "locator": "research/capital-worlds/payments.md#checks",
+      "reason": "Full ledgers, common replay and the adjacent market comparison."
+    },
+    {
+      "source": "research/capital-worlds/payments.md",
+      "relation": "context",
+      "targets": [
+        "claim:adobe-reversal",
+        "claim:vintage-reversal"
+      ],
+      "locator": "research/capital-worlds/payments.md#replacing-receipts-with-execution",
+      "reason": "Compare margin and order reversals without borrowing scenario parameters."
+    },
+    {
+      "source": "evidence:pay-us",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/all23.zip",
+        "research/capital-worlds/payment-evidence.json#/documents/china.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/world.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/hongkong.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/taiwan.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/india.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/japan.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/t21.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/tele.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/lic.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/total.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/services.html",
+        "research/capital-worlds/payment-evidence.json#/documents/intl.pdf",
+        "research/capital-worlds/payments_data.py"
+      ],
+      "locator": "research/capital-worlds/payments.md#frozen-comparison",
+      "reason": "Use table 2.3 and checks against world, area and standalone tables. The guide gives classification and the affiliation rule."
+    },
+    {
+      "source": "evidence:pay-panels",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/coverage.html",
+        "research/capital-worlds/payment-evidence.json#/documents/trends.html",
+        "research/capital-worlds/payment-evidence.json#/documents/s4.1.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/s4.2.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/s4.3.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/s4.4.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/s5.1.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/s5.4.csv",
+        "research/capital-worlds/payment-evidence.json#/documents/class.pdf",
+        "research/capital-worlds/payments_data.py"
+      ],
+      "locator": "research/capital-worlds/payments.md#the-irish-connection",
+      "reason": "Check the two directions under the definitions for services supplied through affiliates."
+    },
+    {
+      "source": "claim:pay-signs",
+      "relation": "uses",
+      "targets": [
+        "evidence:pay-us",
+        "claim:pay-locked",
+        "research/capital-worlds/payments.py",
+        "field:research/capital-worlds/payments.json#/shares_pct/china_net",
+        "field:research/capital-worlds/payments.json#/shares_pct/affiliated_gross",
+        "field:research/capital-worlds/payments.json#/shares_pct/affiliated_net_change_2023_25"
+      ],
+      "locator": "research/capital-worlds/payments.md#frozen-comparison",
+      "reason": "Point measures and robustness to rounding have the same payment universe."
+    },
+    {
+      "source": "claim:pay-signs",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Payments.share"
+      ],
+      "locator": "research/capital-worlds/payments.md#frozen-comparison",
+      "reason": "Check the positive direct balance, the five percent threshold and worldwide partitions."
+    },
+    {
+      "source": "claim:pay-scale",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pay-charge",
+        "assumption:pay-grow"
+      ],
+      "locator": "research/capital-worlds/payments.md#replacing-receipts-with-execution",
+      "reason": "Without both restrictions the net balance change is unrestricted."
+    },
+    {
+      "source": "claim:pay-scale",
+      "relation": "uses",
+      "targets": [
+        "evidence:pay-us",
+        "research/capital-worlds/payments.py",
+        "field:research/capital-worlds/payments.json#/fixed_volume/All countries/cloud_common_factor",
+        "field:research/capital-worlds/payments.json#/fixed_volume/All countries/cloud_export_factor"
+      ],
+      "locator": "research/capital-worlds/payments.md#replacing-receipts-with-execution",
+      "reason": "USD balance and export denominators give separate growth requirements."
+    },
+    {
+      "source": "claim:pay-scale",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CrossBorder.replace_iff",
+        "lean:ResearchLab.CrossBorder.no_expansion",
+        "lean:Studies.Payments.execution",
+        "lean:Studies.Payments.affiliated_execution"
+      ],
+      "locator": "research/capital-worlds/payments.md#replacing-receipts-with-execution",
+      "reason": "Rearrange the balance inequality before interpreting a ratio and check the affiliated sign."
+    },
+    {
+      "source": "model:pay-offset",
+      "relation": "uses",
+      "targets": [
+        "model:ledger",
+        "research/capital-worlds/payments.py",
+        "lean:ResearchLab.CrossBorder.loss",
+        "lean:ResearchLab.Incidence.account"
+      ],
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "Add losses for four contracts with separate buyer and seller claims."
+    },
+    {
+      "source": "model:pay-offset",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CrossBorder.accounts",
+        "lean:ResearchLab.CrossBorder.bounds",
+        "lean:ResearchLab.CrossBorder.corners"
+      ],
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "Identify the group ledger, bound and attain both extremes."
+    },
+    {
+      "source": "assumption:pay-claims",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/intl.pdf",
+        "research/capital-worlds/payment-evidence.json#/documents/earnings.html",
+        "research/capital-worlds/payment-evidence.json#/documents/imf2.pdf"
+      ],
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "These discuss affiliation and income offsets. They do not identify the four interests."
+    },
+    {
+      "source": "claim:pay-loss",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pay-charge",
+        "assumption:pay-claims"
+      ],
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "Changing import and export prices independently can reverse the direction."
+    },
+    {
+      "source": "claim:pay-loss",
+      "relation": "uses",
+      "targets": [
+        "model:pay-offset",
+        "evidence:pay-us",
+        "field:research/capital-worlds/payments.json#/offset_losses_1000usd/equal/1",
+        "field:research/capital-worlds/payments.json#/offset_losses_1000usd/equal/2"
+      ],
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "The common price experiment uses the measured relationship totals at point precision."
+    },
+    {
+      "source": "claim:pay-loss",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Payments.american",
+        "lean:Studies.Payments.extremes"
+      ],
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "Plug the fee table into the ownership bounds in thousands of dollars."
+    },
+    {
+      "source": "claim:pay-rights",
+      "relation": "uses",
+      "targets": [
+        "evidence:pay-us",
+        "field:research/capital-worlds/payments.json#/royalties/affiliated_minimum_after_rounding_musd"
+      ],
+      "locator": "research/capital-worlds/payments.md#the-irish-connection",
+      "reason": "The largest unrelated part of Irish receipts cannot exceed all unaffiliated receipts."
+    },
+    {
+      "source": "claim:pay-rights",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Payments.rights",
+        "lean:Studies.Payments.rights_rounded",
+        "lean:ResearchLab.Exposure.interval"
+      ],
+      "locator": "research/capital-worlds/payments.md#the-irish-connection",
+      "reason": "Allocate once in whole units and then allow the displayed margins to round."
+    },
+    {
+      "source": "claim:pay-locations",
+      "relation": "uses",
+      "targets": [
+        "evidence:pay-panels",
+        "research/capital-worlds/payments.py",
+        "field:research/capital-worlds/payments.json#/affiliate_constraint/rounding_safe_floor_pct"
+      ],
+      "locator": "research/capital-worlds/payments.md#the-irish-connection",
+      "reason": "Test each table by aggregating the two proposed complete allocations."
+    },
+    {
+      "source": "claim:pay-locations",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CrossBorder.nonlocal_floor",
+        "lean:Studies.Payments.majority",
+        "lean:Studies.Payments.publishers"
+      ],
+      "locator": "research/capital-worlds/payments.md#the-irish-connection",
+      "reason": "Prove the broad lower bound and exhibit extreme allocations over the narrower category."
+    },
+    {
+      "source": "q:worlds.ownership",
+      "relation": "context",
+      "targets": [
+        "claim:pay-loss",
+        "claim:pay-locations"
+      ],
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "The country where payments are recorded need not capture the ultimate return."
+    },
+    {
+      "source": "research/capital-worlds/payments-plan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:pay-locked"
+      ],
+      "locator": "research/capital-worlds/payments-plan.md#judgments",
+      "reason": "Freeze eight signs and the intervals for withheld cells or denominators."
+    },
+    {
+      "source": "claim:pay-locked",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payment_calls.py",
+        "research/capital-worlds/payments-lock.json"
+      ],
+      "locator": "research/capital-worlds/payments-plan.md#judgments",
+      "reason": "Checksums bind the text, calculator and positive balance requirements."
+    },
+    {
+      "source": "research/capital-worlds/payments-plan.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/services.html",
+        "research/capital-worlds/payment-evidence.json#/documents/all23.zip"
+      ],
+      "locator": "research/capital-worlds/payments-plan.md#units-and-population",
+      "reason": "Release and scope were known in advance of the amounts."
+    },
+    {
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Payments.Quad.row",
+        "lean:Studies.Payments.Sector.row",
+        "lean:Studies.Payments.comparison"
+      ],
+      "source": "research/capital-worlds/payments.md",
+      "locator": "research/capital-worlds/payments.md#checks",
+      "reason": "The reader compares the affiliate witness vectors and each of the other numerical controls."
+    },
+    {
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/earnings.html",
+        "research/capital-worlds/payment-evidence.json#/documents/imf2.pdf"
+      ],
+      "source": "research/capital-worlds/payments.md",
+      "locator": "research/capital-worlds/payments.md#follow-the-owners",
+      "reason": "These examples motivate tracing profits. Neither measures the actual fraction returned."
+    }
+  ]
+}

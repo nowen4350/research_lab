@@ -68,3 +68,5 @@ import Studies.ScarceInputs
 import Studies.Autonomy
 import Studies.Vintage
 import Studies.RobotTrade
+import Studies.Payments
+import Studies.Markets

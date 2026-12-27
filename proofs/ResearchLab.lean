@@ -88,3 +88,5 @@ import ResearchLab.Economics.Scarcity
 import ResearchLab.Economics.Autonomy
 import ResearchLab.Economics.Vintage
 import ResearchLab.Economics.Reclassification
+import ResearchLab.Economics.CrossBorder
+import ResearchLab.Economics.MarketOverlap

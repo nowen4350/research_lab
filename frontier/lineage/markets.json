@@ -1,0 +1,476 @@
+{
+  "nodes": [
+    {
+      "id": "claim:markets-locked",
+      "title": "The country-selection rule and four aggregate comparisons were frozen before matrix extraction",
+      "status": "observed",
+      "test": "Inspect 8f15384 and disclosures about existing national and regional data."
+    },
+    {
+      "id": "evidence:markets-base",
+      "title": "Two 2020 lists of ten destinations and the 198 eligible input triples are sealed by digest",
+      "status": "observed",
+      "test": "Rebuild the 2020-only export projection and compare choices to b7eecd7."
+    },
+    {
+      "id": "evidence:markets-matrix",
+      "title": "The 2005–25 BaTIS projection includes direct reports, estimated final flows, reconciled values and importer totals",
+      "status": "observed",
+      "test": "Recheck vintage, universe and codes. Check 33,352 mirrored values and 8,380 reconstructed totals including the rest of world."
+    },
+    {
+      "id": "claim:markets-series",
+      "title": "The US and Chinese 2025 SI2 export ranking switches after balancing. No Chinese bilateral SI2 export is reported in the 198-market comparison.",
+      "status": "observed",
+      "test": "Recover the E3 input history and importer reports. Check revisions to the provisional reporting year."
+    },
+    {
+      "id": "model:markets-definitions",
+      "title": "Overlap sums the smaller amount in each destination with separate totals for the normalized measure",
+      "status": "scenario",
+      "test": "Recompute from the total variation distance and check the same destination populations."
+    },
+    {
+      "id": "claim:markets-signs",
+      "title": "Two of four specified aggregate comparisons hold in balanced estimates. Measured overlap is 57.59%, only 5.55% of matched dollars have support for both suppliers.",
+      "status": "observed",
+      "test": "Compare with the final unbalanced series, reverse direct sales and drop each market. Do not equate estimates to identified purchases."
+    },
+    {
+      "id": "claim:markets-screen",
+      "title": "The ten common-market selections captured 31.30% of concurrent movement versus 38.85% by US sales",
+      "status": "observed",
+      "test": "Check all outcome pairs and the missing evidence rule at both endpoints."
+    },
+    {
+      "id": "claim:markets-objective",
+      "title": "Sales won 15 of 16 windows on dollars. The two lists tied on the number of wins for loss as a fraction of portfolio sales.",
+      "status": "exploratory",
+      "test": "Repeat with another seller, budget, average market loss and reverse movement. Many years are shared."
+    },
+    {
+      "id": "assumption:markets-unrestricted",
+      "title": "Per-destination exposures can be attained simultaneously by assigning all spending to the other seller",
+      "status": "scenario",
+      "test": "Impose a common budget on that seller. The joint exposure ceiling need not be attainable."
+    },
+    {
+      "id": "claim:markets-ceiling",
+      "title": "The list maximizing US starting sales maximizes the joint attainable dollar score with unconstrained rival supply",
+      "status": "conditional",
+      "test": "Check seller nonnegativity, market fit and what happens under a fixed total across destinations."
+    },
+    {
+      "id": "assumption:markets-float",
+      "title": "Preserve the US vector, market totals, Chinese aggregate and Chinese links with reporting support. Other suppliers absorb differences.",
+      "status": "scenario",
+      "test": "Impose exporter-specific budgets, reported counterparties or product match constraints. Check subsequent revisions."
+    },
+    {
+      "id": "model:markets-optimizer",
+      "title": "Interval optimization uses a fixed-charge partition and separate prices for each branch",
+      "status": "scenario",
+      "test": "Independently check feasible plans, the dual bound for every leaf, and completeness of both children. Reject a damaged proof."
+    },
+    {
+      "id": "claim:markets-range",
+      "title": "Reassignments permit 4.61% to 94.94% normalized overlap in 2025. The tenfold dollar comparison still fails everywhere.",
+      "status": "conditional",
+      "test": "Check the six search trees, both endpoint allocations and the matching dollar budget."
+    },
+    {
+      "id": "claim:markets-flip",
+      "title": "It takes about $51m to tie. A $205m transfer of estimated sales can reverse the ten-market decision.",
+      "status": "conditional",
+      "test": "Audit the unique positive contributor, the first threshold among entrants, both reporting masks and the recipient capacity."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/markets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:markets-signs"
+      ],
+      "locator": "research/capital-worlds/markets.md#the-four-aggregate-calls",
+      "reason": "Keep the four aggregate comparisons separate from the market selection."
+    },
+    {
+      "source": "research/capital-worlds/markets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:markets-series"
+      ],
+      "locator": "research/capital-worlds/markets.md#who-is-ahead-depends-on-the-series",
+      "reason": "The unbalanced and balanced measures disagree on ordering."
+    },
+    {
+      "source": "research/capital-worlds/markets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:markets-screen"
+      ],
+      "locator": "research/capital-worlds/markets.md#the-fifth-call",
+      "reason": "Test the primary market decision at the fixed review budget."
+    },
+    {
+      "source": "research/capital-worlds/markets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:markets-objective",
+        "claim:markets-ceiling"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-loss-function-does",
+      "reason": "The loss units affect who wins."
+    },
+    {
+      "source": "research/capital-worlds/markets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:markets-range"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-missing-reports-permit",
+      "reason": "Both sales and geographic similarity depend on uncertain links."
+    },
+    {
+      "source": "research/capital-worlds/markets.md",
+      "relation": "reports",
+      "targets": [
+        "claim:markets-flip"
+      ],
+      "locator": "research/capital-worlds/markets.md#switching-the-decision",
+      "reason": "A smaller change suffices to alter the decision."
+    },
+    {
+      "source": "research/capital-worlds/markets.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/markets.py",
+        "research/capital-worlds/market_selection.py",
+        "research/capital-worlds/market_calls.py",
+        "research/capital-worlds/market_data.py",
+        "research/capital-worlds/market_metrics.py",
+        "research/capital-worlds/overlap_bounds.py",
+        "research/capital-worlds/test_markets.py",
+        "proofs/CheckPayments.lean"
+      ],
+      "locator": "research/capital-worlds/markets.md#exact-allocation-and-checks",
+      "reason": "Rebuild estimates, choices, proofs of lower bounds and arithmetic certificates."
+    },
+    {
+      "source": "research/capital-worlds/markets.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/market-evidence.json",
+        "research/capital-worlds/markets.json",
+        "research/capital-worlds/payments.md",
+        "research/capital-worlds/accounts.md",
+        "claim:vintage-reversal"
+      ],
+      "locator": "research/capital-worlds/markets.md#exact-allocation-and-checks",
+      "reason": "Source coverage, related measures and a physical counterexample."
+    },
+    {
+      "source": "evidence:markets-matrix",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/market-evidence.json#/documents/data.zip",
+        "research/capital-worlds/market-evidence.json#/documents/codes.zip",
+        "research/capital-worlds/market-evidence.json#/documents/batis26.html",
+        "research/capital-worlds/market-evidence.json#/documents/wtobulk.html",
+        "research/capital-worlds/market-evidence.json#/documents/batis.html",
+        "research/capital-worlds/market-evidence.json#/documents/method.pdf",
+        "research/capital-worlds/market_data.py",
+        "research/capital-worlds/market_selection.py",
+        "field:research/capital-worlds/markets.json#/inputs/matrix/max_gap_usd"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-was-fixed",
+      "reason": "The two books identify the same market scope. Use the release paper for definitions, not as proof of the imputed values."
+    },
+    {
+      "source": "evidence:markets-base",
+      "relation": "uses",
+      "targets": [
+        "claim:markets-locked",
+        "research/capital-worlds/market-evidence.json#/documents/data.zip",
+        "research/capital-worlds/market-evidence.json#/documents/codes.zip",
+        "research/capital-worlds/market_selection.py",
+        "research/capital-worlds/market_calls.py",
+        "research/capital-worlds/market-selection.json"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-was-fixed",
+      "reason": "Choice set uses the source bytes and selection-year rows only."
+    },
+    {
+      "source": "claim:markets-series",
+      "relation": "uses",
+      "targets": [
+        "evidence:markets-matrix",
+        "evidence:accounts-commerce",
+        "evidence:pay-us",
+        "field:research/capital-worlds/markets.json#/inputs/world_2025/CN-SI2-X/1",
+        "field:research/capital-worlds/markets.json#/inputs/world_2025/CN-SI2-X/2",
+        "research/capital-worlds/markets.py"
+      ],
+      "locator": "research/capital-worlds/markets.md#who-is-ahead-depends-on-the-series",
+      "reason": "SI2 reverses after balancing. The related SI and US computer totals match sources already in use."
+    },
+    {
+      "source": "model:markets-definitions",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/market_metrics.py",
+        "lean:ResearchLab.MarketOverlap.matched",
+        "lean:ResearchLab.MarketOverlap.distance"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-was-fixed",
+      "reason": "Matched dollar and normalized weights use different denominators."
+    },
+    {
+      "source": "model:markets-definitions",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.MarketOverlap.split",
+        "lean:ResearchLab.MarketOverlap.accounting",
+        "lean:ResearchLab.MarketOverlap.normalized"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-was-fixed",
+      "reason": "Compare shares by their smaller mass and by total absolute differences."
+    },
+    {
+      "source": "claim:markets-signs",
+      "relation": "uses",
+      "targets": [
+        "evidence:markets-matrix",
+        "model:markets-definitions",
+        "claim:markets-locked",
+        "research/capital-worlds/markets.py",
+        "field:research/capital-worlds/markets.json#/inputs/si2/2025/share",
+        "field:research/capital-worlds/markets.json#/inputs/si2/2025/joint_report_share",
+        "field:research/capital-worlds/markets.json#/inputs/si2/2015/share"
+      ],
+      "locator": "research/capital-worlds/markets.md#the-four-aggregate-calls",
+      "reason": "Frozen signs require the same years, product and usable population."
+    },
+    {
+      "source": "claim:markets-signs",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Markets.calls"
+      ],
+      "locator": "research/capital-worlds/markets.md#the-four-aggregate-calls",
+      "reason": "Cross multiply exact integer totals and numerators before rounding."
+    },
+    {
+      "source": "claim:markets-screen",
+      "relation": "uses",
+      "targets": [
+        "evidence:markets-matrix",
+        "evidence:markets-base",
+        "research/capital-worlds/markets.py",
+        "research/capital-worlds/market_metrics.py",
+        "research/capital-worlds/market_calls.py",
+        "field:research/capital-worlds/markets.json#/inputs/screen/primary/difference"
+      ],
+      "locator": "research/capital-worlds/markets.md#the-fifth-call",
+      "reason": "Score the change in shares at base market size and keep the missing-pair rule."
+    },
+    {
+      "source": "claim:markets-screen",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Markets.calls",
+        "lean:ResearchLab.MarketOverlap.positive_iff"
+      ],
+      "locator": "research/capital-worlds/markets.md#the-fifth-call",
+      "reason": "Only concurrent movement counts and the rounded dollar scores maintain the ordering."
+    },
+    {
+      "source": "claim:markets-objective",
+      "relation": "uses",
+      "targets": [
+        "claim:markets-screen",
+        "research/capital-worlds/markets.py",
+        "field:research/capital-worlds/markets.json#/inputs/objectives/CN/wins_ties_losses/0/0",
+        "field:research/capital-worlds/markets.json#/inputs/objectives/CN/wins_ties_losses/1/0"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-loss-function-does",
+      "reason": "Keep the two original rules and change the endpoint and denominator."
+    },
+    {
+      "source": "claim:markets-ceiling",
+      "relation": "assumes",
+      "targets": [
+        "assumption:markets-unrestricted"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-loss-function-does",
+      "reason": "Pointwise saturation may exceed an aggregate budget."
+    },
+    {
+      "source": "claim:markets-ceiling",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.MarketOverlap.shift",
+        "research/capital-worlds/market_calls.py"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-loss-function-does",
+      "reason": "Use base-weighted share changes in a common unit."
+    },
+    {
+      "source": "claim:markets-ceiling",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.MarketOverlap.bounded",
+        "lean:ResearchLab.MarketOverlap.complete",
+        "lean:ResearchLab.MarketOverlap.exposure"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-loss-function-does",
+      "reason": "Prove the ceiling and attain it when all market budgets can move independently."
+    },
+    {
+      "source": "model:markets-optimizer",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/overlap_bounds.py",
+        "research/capital-worlds/market_metrics.py",
+        "lean:ResearchLab.MarketOverlap.Method",
+        "lean:ResearchLab.MarketOverlap.bill",
+        "lean:ResearchLab.MarketOverlap.correction",
+        "lean:ResearchLab.MarketOverlap.Certificate"
+      ],
+      "locator": "research/capital-worlds/markets.md#exact-allocation-and-checks",
+      "reason": "Minimize over flat and linear charges and verify the price on each leaf."
+    },
+    {
+      "source": "model:markets-optimizer",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.MarketOverlap.floor",
+        "lean:ResearchLab.MarketOverlap.sound",
+        "lean:ResearchLab.MarketOverlap.verified",
+        "lean:ResearchLab.MarketOverlap.ceiling",
+        "lean:ResearchLab.MarketOverlap.chord"
+      ],
+      "locator": "research/capital-worlds/markets.md#exact-allocation-and-checks",
+      "reason": "Every full partition certifies a lower bound. The chord is the local relaxation. Matched totals also have a capacity ceiling."
+    },
+    {
+      "source": "claim:markets-range",
+      "relation": "uses",
+      "targets": [
+        "evidence:markets-matrix",
+        "model:markets-definitions",
+        "model:markets-optimizer",
+        "research/capital-worlds/markets.py",
+        "field:research/capital-worlds/markets.json#/inputs/stress/sharp/2025/share/bounds/0",
+        "field:research/capital-worlds/markets.json#/inputs/stress/sharp/2025/share/bounds/1",
+        "field:research/capital-worlds/markets.json#/inputs/stress/sharp/2025/usd_millions/bounds/1"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-missing-reports-permit",
+      "reason": "Use the reported masks, feasible allocations and price bounds for both objectives."
+    },
+    {
+      "source": "claim:markets-range",
+      "relation": "assumes",
+      "targets": [
+        "assumption:markets-float"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-missing-reports-permit",
+      "reason": "Outside suppliers are a residual total only."
+    },
+    {
+      "source": "claim:markets-range",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.MarketOverlap.stability",
+        "lean:ResearchLab.MarketOverlap.triangle",
+        "lean:Studies.Markets.moves"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-missing-reports-permit",
+      "reason": "For a fixed total, mass moved bounds the overlap change. Construct transfers to recover equality."
+    },
+    {
+      "source": "claim:markets-flip",
+      "relation": "uses",
+      "targets": [
+        "claim:markets-screen",
+        "research/capital-worlds/market_metrics.py",
+        "field:research/capital-worlds/markets.json#/inputs/stress/decision/first_whole_dollar_win",
+        "field:research/capital-worlds/markets.json#/inputs/stress/decision/tie"
+      ],
+      "locator": "research/capital-worlds/markets.md#switching-the-decision",
+      "reason": "Inspect sensitivity on the two non-overlapping sets at the actual score."
+    },
+    {
+      "source": "claim:markets-flip",
+      "relation": "assumes",
+      "targets": [
+        "assumption:markets-float"
+      ],
+      "locator": "research/capital-worlds/markets.md#switching-the-decision",
+      "reason": "Mass can be reassigned between two destinations without fixing third supplier claims."
+    },
+    {
+      "source": "claim:markets-flip",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Markets.amount",
+        "lean:Studies.Markets.blocked",
+        "lean:Studies.Markets.cannot_win",
+        "lean:Studies.Markets.still_loses",
+        "lean:ResearchLab.MarketOverlap.positive_iff"
+      ],
+      "locator": "research/capital-worlds/markets.md#switching-the-decision",
+      "reason": "Price gaps require specified changes in share before tie and strict gain."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "context",
+      "targets": [
+        "claim:markets-objective",
+        "claim:markets-range"
+      ],
+      "locator": "research/capital-worlds/markets.md#what-the-missing-reports-permit",
+      "reason": "The measured direction in third markets depends on coverage and on the loss objective."
+    },
+    {
+      "source": "research/capital-worlds/markets-plan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:markets-locked"
+      ],
+      "locator": "research/capital-worlds/markets-plan.md#four-calls",
+      "reason": "State observability, predictions and the budget before accessing outcomes."
+    },
+    {
+      "source": "claim:markets-locked",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/market_calls.py",
+        "research/capital-worlds/markets-lock.json"
+      ],
+      "locator": "research/capital-worlds/markets-plan.md#four-calls",
+      "reason": "Recompute the receipt and the committed functions."
+    },
+    {
+      "source": "research/capital-worlds/markets-plan.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/market-evidence.json#/documents/batis26.html",
+        "research/capital-worlds/market-evidence.json#/documents/wtobulk.html",
+        "research/capital-worlds/payments-plan.md"
+      ],
+      "locator": "research/capital-worlds/markets-plan.md",
+      "reason": "Prior public notices and related releases were visible at design time."
+    },
+    {
+      "relation": "uses",
+      "targets": [
+        "lean:Studies.Markets.comparison"
+      ],
+      "source": "research/capital-worlds/markets.md",
+      "locator": "research/capital-worlds/markets.md#exact-allocation-and-checks",
+      "reason": "The reader compares all committed aggregate certificate inputs."
+    }
+  ]
+}

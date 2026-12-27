@@ -223,6 +223,7 @@ verify-proofs:
     cd proofs && lake env lean CheckScarceInputs.lean
     cd proofs && lake env lean CheckAutonomy.lean
     cd proofs && lake env lean CheckVintage.lean
+    cd proofs && lake env lean CheckPayments.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -644,6 +645,21 @@ verify-cached-vintage packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.Vintage Studies.RobotTrade && lake env lean CheckVintage.lean
+
+verify-payments:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/payments.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/markets.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_payments.py research/capital-worlds/test_markets.py
+
+verify-payments-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/payments.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/markets.py --root {{quote(root)}}
+
+verify-cached-payments packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Payments Studies.Markets && lake env lean CheckPayments.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

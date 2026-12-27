@@ -1,0 +1,206 @@
+{
+  "nodes": [
+    {
+      "id": "claim:accounts-us",
+      "title": "US 2025 software investment reached $751.336bn, including $99.890bn of own-account production",
+      "status": "observed",
+      "test": "Rebuild the nominal partition and implied quantity growth. Check how the private investment deflator treats an input cost fall."
+    },
+    {
+      "id": "claim:accounts-industry",
+      "title": "The 2025 Chinese industry total covers broad services. The export series is $62.73bn on its own definition.",
+      "status": "observed",
+      "test": "Compare the four components and 100 million unit conversions against the original ministry release."
+    },
+    {
+      "id": "evidence:accounts-safe",
+      "title": "BPM6 China services receipts and payments for 2025 from September 2026 workbooks",
+      "status": "observed",
+      "test": "Reconcile both languages, annual totals, four quarters, all headings and the earlier rounded annual report."
+    },
+    {
+      "id": "evidence:accounts-commerce",
+      "title": "Ministry of Commerce annual export and import amounts across the same twelve named headings",
+      "status": "observed",
+      "test": "Read the Chinese table in hundreds of millions and reconcile its separate digital report. Verify statistical definitions directly."
+    },
+    {
+      "id": "claim:accounts-mismatch",
+      "title": "The broad 2025 Chinese export category differs by $39.511bn across official series and crosses the US value",
+      "status": "observed",
+      "test": "Find a bridge covering the $123.071bn total export difference and shifts between imports, especially transport and other business services."
+    },
+    {
+      "id": "assumption:accounts-nested",
+      "title": "The US software comparison is a nonnegative subset of IP and telecom, computer and information payments in each Chinese table",
+      "status": "scenario",
+      "test": "Verify the same service classification, timing, grossing and geographical conventions before relying on this nesting."
+    },
+    {
+      "id": "claim:accounts-gap",
+      "title": "The two Chinese definitions require $5.846bn or $45.227bn in combined exclusions to tie the US narrow balance",
+      "status": "conditional",
+      "test": "Obtain a lower bound for nonsoftware exports in scope plus software imports. Compare at full precision under each definition."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/accounts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:accounts-us",
+        "claim:accounts-industry"
+      ],
+      "locator": "research/capital-worlds/accounts.md#how-large-is-the-unpriced-margin",
+      "reason": "Read own-account investment and broad business revenue as separate measures."
+    },
+    {
+      "source": "research/capital-worlds/accounts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:accounts-mismatch"
+      ],
+      "locator": "research/capital-worlds/accounts.md#two-official-exports",
+      "reason": "Keep both Chinese series despite the different orderings."
+    },
+    {
+      "source": "research/capital-worlds/accounts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:accounts-gap"
+      ],
+      "locator": "research/capital-worlds/accounts.md#a-smaller-target-for-evidence",
+      "reason": "A partial disaggregation could suffice to answer the narrow ranking question."
+    },
+    {
+      "source": "research/capital-worlds/accounts.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payments.py",
+        "research/capital-worlds/payments_data.py",
+        "research/capital-worlds/test_payments.py"
+      ],
+      "locator": "research/capital-worlds/accounts.md#checks",
+      "reason": "Run with the software payment comparison."
+    },
+    {
+      "source": "research/capital-worlds/accounts.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json",
+        "research/capital-worlds/payments.json",
+        "claim:markets-series"
+      ],
+      "locator": "research/capital-worlds/accounts.md#checks",
+      "reason": "The trade matrix reuses one series and cannot select the correct official scope."
+    },
+    {
+      "source": "research/capital-worlds/accounts.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/market-evidence.json#/documents/data.zip"
+      ],
+      "locator": "research/capital-worlds/accounts.md#two-official-exports",
+      "reason": "Confirm the national series used in the final services matrix."
+    },
+    {
+      "source": "claim:accounts-us",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/nipa54.html",
+        "research/capital-worlds/payment-evidence.json#/documents/nipa56.html",
+        "research/capital-worlds/payment-evidence.json#/documents/handbook.pdf",
+        "research/capital-worlds/payments_data.py",
+        "research/capital-worlds/payments.py",
+        "field:research/capital-worlds/payments.json#/accounts/us_growth_pct/total/implied_quantity"
+      ],
+      "locator": "research/capital-worlds/accounts.md#how-large-is-the-unpriced-margin",
+      "reason": "Reconcile price index and current-dollar measures by component. The handbook describes adjustments in own-account software."
+    },
+    {
+      "source": "claim:accounts-industry",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/fujian.html",
+        "research/capital-worlds/payment-evidence.json#/documents/cnreport.pdf",
+        "research/capital-worlds/payments_data.py",
+        "field:research/capital-worlds/payments.json#/accounts/national/cn_industry_exports_musd"
+      ],
+      "locator": "research/capital-worlds/accounts.md#how-large-is-the-unpriced-margin",
+      "reason": "The provincial republication gives industry components and exports on different currency bases."
+    },
+    {
+      "source": "evidence:accounts-safe",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/safe.pdf",
+        "research/capital-worlds/payment-evidence.json#/documents/timeseries.html",
+        "research/capital-worlds/payment-evidence.json#/documents/safe26q2.html",
+        "research/capital-worlds/payment-evidence.json#/documents/bopzh.html",
+        "research/capital-worlds/payment-evidence.json#/documents/safe-cn.xlsx",
+        "research/capital-worlds/payment-evidence.json#/documents/safe.xlsx",
+        "research/capital-worlds/payments_data.py"
+      ],
+      "locator": "research/capital-worlds/accounts.md#two-official-exports",
+      "reason": "Series, revision and unit checks across both languages of the September release."
+    },
+    {
+      "source": "evidence:accounts-commerce",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/payment-evidence.json#/documents/mft.pdf",
+        "research/capital-worlds/payment-evidence.json#/documents/cnreport.pdf",
+        "research/capital-worlds/payments_data.py"
+      ],
+      "locator": "research/capital-worlds/accounts.md#two-official-exports",
+      "reason": "Commerce table reports 2025 US dollars and the second report repeats the export value."
+    },
+    {
+      "source": "claim:accounts-mismatch",
+      "relation": "uses",
+      "targets": [
+        "evidence:accounts-safe",
+        "evidence:accounts-commerce",
+        "evidence:pay-us",
+        "research/capital-worlds/payments.py",
+        "field:research/capital-worlds/payments.json#/accounts/commerce_minus_bop/tci/0"
+      ],
+      "locator": "research/capital-worlds/accounts.md#two-official-exports",
+      "reason": "Compare the broad US lines, both Chinese balances and total residual."
+    },
+    {
+      "source": "claim:accounts-gap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:accounts-nested"
+      ],
+      "locator": "research/capital-worlds/accounts.md#a-smaller-target-for-evidence",
+      "reason": "Nonnegative disjoint amounts give the outer endpoints."
+    },
+    {
+      "source": "claim:accounts-gap",
+      "relation": "uses",
+      "targets": [
+        "evidence:accounts-safe",
+        "evidence:accounts-commerce",
+        "evidence:pay-us",
+        "research/capital-worlds/payments.py",
+        "field:research/capital-worlds/payments.json#/accounts/nonsw_exports_plus_sw_imports_to_tie_musd/SAFE",
+        "field:research/capital-worlds/payments.json#/accounts/nonsw_exports_plus_sw_imports_to_tie_musd/MOFCOM"
+      ],
+      "locator": "research/capital-worlds/accounts.md#a-smaller-target-for-evidence",
+      "reason": "Subtract the US software balance from each broad export total."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "context",
+      "targets": [
+        "claim:accounts-us",
+        "claim:accounts-industry",
+        "claim:accounts-gap"
+      ],
+      "locator": "research/capital-worlds/accounts.md#a-smaller-target-for-evidence",
+      "reason": "Investment and cross-border terms must be distinguished when modeling capital services."
+    }
+  ]
+}
