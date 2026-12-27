@@ -1,0 +1,198 @@
+{
+  "as_of": "2026-12-27",
+  "units": "Probabilities and Manifold market levels are fractions. Polymarket quotes are USD per $1 Yes. Source retrieval times are in frontierodds-files.json.",
+  "rules": {
+    "main": "Metaculus 11480. After January 1, 2022 and before January 1 of the labeled year, AP and NYT both report a full-scale PRC invasion launch, or at least 1,000 PLA personnel deploy to Taiwan to put the main island under PRC sovereignty.",
+    "attempt": "MarlonK. Chinese military attack intending invasion by end-2027. Excludes limited fighting without major war.",
+    "wire": "CertaintyOfVictory. AP, Reuters and AFP all report a full-scale launch by end-2027. Remaining agencies suffice if any cease to exist.",
+    "offensive": "Polymarket 1633611. China starts an offensive intending control of any inhabited ROC-administered territory by 23:59 ET on December 31, 2027. Official confirmation by China, Taiwan, UN or a permanent Security Council member, or credible reporting consensus.",
+    "blockade": "Polymarket 7351773. By 23:59 ET on December 31, 2027, enforced PRC naval or air denial of normal foreign commercial ingress or egress at main-island ports or airports by threat or force for at least 24 hours. Broad reporting consensus. Exercises alone excluded.",
+    "fatal": "Metaculus 7512. From January 1, 2021 to before January 1, 2050, exchanges of fire between PRC and Taiwan military or law enforcement in a government or territorial dispute cause at least 100 cumulative deaths. Three credible government sources or three credible news reports.",
+    "swift": "Swift Centre Q1, blockade by mid-2027. No equivalence to the Polymarket duration test assumed.",
+    "faol": "Grace et al. 2023 survey. All occupations could be performed better and cheaper by unaided machines, ignoring intrinsically human advantages. Feasibility only."
+  },
+  "crowd": [
+    {
+      "source": "metae",
+      "rules": "metag",
+      "event": "main",
+      "id": 34363,
+      "before": "2028-01-01T05:00:00Z",
+      "at": "2026-12-27T17:45:25.777506Z",
+      "p": 0.04,
+      "n": 125,
+      "change_pp": 0
+    },
+    {
+      "source": "metae",
+      "rules": "metag",
+      "event": "main",
+      "id": 10880,
+      "before": "2030-01-01T05:00:00Z",
+      "at": "2026-12-27T17:45:25.870514Z",
+      "p": 0.14,
+      "n": 146,
+      "change_pp": -0.8
+    },
+    {
+      "source": "metae",
+      "rules": "metag",
+      "event": "main",
+      "id": 10923,
+      "before": "2035-01-01T05:00:00Z",
+      "at": "2026-12-27T17:45:25.922419Z",
+      "p": 0.247,
+      "n": 137,
+      "change_pp": -0.3
+    }
+  ],
+  "conflict": {
+    "source": "deaths",
+    "embed": "deathse",
+    "event": "fatal",
+    "id": 7512,
+    "before_year": 2050,
+    "at": "2026-12-24T20:26:31.989000Z",
+    "p": 0.7,
+    "n": 137
+  },
+  "manifold": [
+    {
+      "source": "marlon",
+      "event": "attempt",
+      "id": "x0N5kcbmFRaaxlj49kzO",
+      "title": "Will China attempt to invade Taiwan by the end of 2027?",
+      "level": 0.10450858653847375,
+      "bettors": 605,
+      "last_bet_ms": 1798391464046,
+      "close_ms": 1830293940000
+    },
+    {
+      "source": "victory",
+      "event": "wire",
+      "id": "ACXyUu5Odk5EPqbYdYuP",
+      "title": "Will China launch a full-scale invasion of Taiwan by the end of 2027?",
+      "level": 0.13484884515510248,
+      "bettors": 44,
+      "last_bet_ms": 1793212246838,
+      "close_ms": 1830293940000
+    },
+    {
+      "source": "year30",
+      "event": null,
+      "id": "Eg5Adht80c",
+      "title": "Will China invade Taiwan by EOY 2030",
+      "level": 0.2847685880806144,
+      "bettors": 23,
+      "last_bet_ms": 1780610831602,
+      "close_ms": 1924905540000
+    },
+    {
+      "source": "year35",
+      "event": null,
+      "id": "ogSVOzusZx9FaQMFFDx8",
+      "title": "Will China invade Taiwan by 2035?",
+      "level": 0.39930556154037955,
+      "bettors": 67,
+      "last_bet_ms": 1797644994448,
+      "close_ms": 2051308740000
+    }
+  ],
+  "polymarket": [
+    {
+      "source": "poly",
+      "event": "offensive",
+      "id": "1633611",
+      "updated": "2026-12-27T19:44:10.074845Z",
+      "bid": 0.06,
+      "ask": 0.07,
+      "change_mid_cents": 0
+    },
+    {
+      "source": "block",
+      "event": "blockade",
+      "id": "7351773",
+      "updated": "2026-12-27T19:44:10.074845Z",
+      "bid": 0.09,
+      "ask": 0.1,
+      "change_mid_cents": -0.5
+    }
+  ],
+  "model": {
+    "source": "agent",
+    "event": "offensive",
+    "requested": "2026-12-27",
+    "p": 0.04,
+    "draws": 1
+  },
+  "panel": {
+    "source": "swift",
+    "event": "swift",
+    "published": "2025-11-28",
+    "p": 0.09,
+    "forecaster_range": [
+      0.049,
+      0.15
+    ]
+  },
+  "survey": {
+    "source": "survey",
+    "event": "faol",
+    "wave": 2023,
+    "n": 774,
+    "cdf_by_year": {
+      "2037": 0.1,
+      "2116": 0.5
+    }
+  },
+  "robot_panel": {
+    "source": "leap",
+    "published": "2026-04-19",
+    "field_start": "2026-03-09",
+    "field_end": "2026-03-31",
+    "event": "Autonomous robot makes coffee without mistakes in three unfamiliar home-like environments.",
+    "expert_median_year": 2034,
+    "superforecaster_median_year": 2032,
+    "public_median_year": 2039
+  },
+  "taiwan_candidates": {
+    "year_ends_et": [2027, 2030, 2035],
+    "events": ["main", "blockade", "fatal"],
+    "convention": "Keep the Metaculus starts and evidence tests. Count blockade episodes starting at or after 2026-12-27T19:45:39Z, requiring the entire 24 hours by cutoff. Use the end of the named year in US Eastern time. Changed windows are proposed questions only.",
+    "comparable_crowd_ids": {
+      "main": [34363, null, null],
+      "blockade": [null, null, null],
+      "fatal": [null, null, null]
+    }
+  },
+  "candidates": {
+    "nano": {
+      "screen": [
+        "nano"
+      ],
+      "definition": "Two unaffiliated groups publish independent evidence of an artificial, nonbiological system at most 100 nm across reproducing a functional copy that in turn reproduces. Exclude simulations and external manufacture of individual copies."
+    },
+    "labor": {
+      "screen": [
+        "survey"
+      ],
+      "definition": "Actual paid labor replacement in the US. A public independent audit establishes zero human hours of paid work, including self-employment and contractors, across all occupations for a full calendar year, with real GDP at least its 2025 level. Rounded zero and missing coverage fail to establish it."
+    },
+    "biped": {
+      "screen": [
+        "leap",
+        "robot"
+      ],
+      "definition": "One autonomous two-legged model passes complete paid shifts in detailed occupations representing strictly over half of May 2025 US OEWS employment in SOC 45, 47, 49, 51 and 53. Pass three shifts at each of two unaffiliated employers per occupation, matching or beating same-site human medians for output and quality without remote control, human rescue or safety violation."
+    }
+  },
+  "candidate_year_ends_utc": [
+    2030,
+    2035
+  ],
+  "comparable_probabilities": {
+    "nano": null,
+    "labor": null,
+    "biped": null
+  }
+}
