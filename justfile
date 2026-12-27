@@ -590,6 +590,19 @@ verify-cached-stop180 packages:
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.ExportPause && lake env lean CheckStop180.lean
 
+verify-bottlenecks:
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/bottlenecks.py --check
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/labor180.py --check
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/food180.py --check
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/scarce180.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity/test_bottlenecks.py research/productive-capacity/test_labor180.py research/productive-capacity/test_food180.py research/productive-capacity/test_scarce180.py
+
+verify-bottlenecks-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/bottlenecks.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/labor180.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/food180.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/scarce180.py --root {{quote(root)}}
+
 verify-cached-bottlenecks packages:
     test -d {{quote(packages)}}/mathlib/.lake/build
     mkdir -p proofs/.lake

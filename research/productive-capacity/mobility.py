@@ -24,8 +24,17 @@ def filename(i):
 
 def sector_pairs(path):
     """Check whether national J2JOD rows identify both sectors simultaneously."""
-    with gzip.open(path, "rt") as f:
-        levels = Counter(f"{r['ind_level_orig']}-{r['ind_level']}" for r in csv.DictReader(f))
+    levels = Counter()
+    with gzip.open(path, "rt", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if (r["geo_level"], r["geography"], r["geo_level_orig"], r["geography_orig"]) != (
+                "N",
+                "00",
+                "N",
+                "00",
+            ):
+                raise ValueError("Expected national origin and destination")
+            levels[f"{r['ind_level_orig']}-{r['ind_level']}"] += 1
     if set(levels) != {"A-A", "A-S", "S-A"}:
         raise ValueError("Revisit J2JOD sector availability")
     return dict(levels)

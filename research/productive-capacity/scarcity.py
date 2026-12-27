@@ -47,7 +47,8 @@ REFUSAL, DENIAL_COST, ASK_COST, PRIZE = 6, 2, 1, 4
 def response(loss, refusal=REFUSAL, cost=DENIAL_COST, ask=ASK_COST, prize=PRIZE, *, benefit=None):
     """Public payoffs, perfect information. Buyer concedes on strict improvement only.
     By default the controller values disruption at the measured loss, pays cost if it acts and
-    pays ask for initiating. Ties mean no action at each node.
+    pays ask for initiating. The buyer avoids loss by paying 'refusal' to concede.
+    Ties mean no action at each node.
     """
     if benefit is None:
         benefit = loss

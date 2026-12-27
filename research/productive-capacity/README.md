@@ -1,5 +1,7 @@
 # Which bottleneck would cheaper software actually remove?
 
+**[Can a faster kitchen release a factory shift?](bottlenecks.md)** Compare [emergency staffing](labor180.md), [food costs and waste](food180.md) and [free software, paid execution and bargaining](scarce180.md). Run `just verify-bottlenecks` from Git. Use `just verify-bottlenecks-data .local` for the private inputs and `just verify-proofs` for [the eight comparisons](../../proofs/CheckScarceInputs.lean).
+
 [Can the smaller line gain more?](expansion.md) A common optional investment can reverse the ranking of gains while the larger line retains its advantage in feasible output. [Studies.Expansion](../../proofs/Studies/Expansion.lean) gives the exact range of prices under equal terms.
 
 [When should we pay for validation?](validation.md) One rule must work for every failure rate in a range. This separates a check that wins at the midpoint from one that works throughout. Run `just verify-capital` and `just verify-proofs` for [Studies.Validation](../../proofs/Studies/Validation.lean).

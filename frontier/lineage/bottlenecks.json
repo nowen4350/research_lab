@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:bottlenecks-align",
+      "title": "A 10% service productivity gain releases time aligned with volunteer absences at 100% or 50%",
+      "status": "scenario",
+      "test": "Match paid vacancies, kitchen shifts, travel, notice and unchanged orders. A partial shift that cannot be vacated does not count."
+    },
+    {
+      "id": "model:bottlenecks-reserve",
+      "title": "Compare usable hours in the week of peak absence",
+      "status": "scenario",
+      "test": "Reject a common time budget if a person covers both sites at once. Test zero coverage and both adjacent integers at each threshold."
+    },
+    {
+      "id": "claim:bottlenecks-roster",
+      "title": "At 80 supplied posts the two-class schedule saves 174,240 food hours with the same output and requires 55,440 pre-change weekly hours at full alignment",
+      "status": "conditional",
+      "test": "Recompute after changes in stock, qualification or availability. Check the same number of accepted units by the same deadline."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/bottlenecks.md",
+      "relation": "reports",
+      "targets": [
+        "claim:bottlenecks-roster"
+      ],
+      "locator": "research/productive-capacity/bottlenecks.md#a-shift-has-a-date",
+      "reason": "The shift comparison holds food volume and quality fixed."
+    },
+    {
+      "source": "research/productive-capacity/bottlenecks.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/labor180.md",
+        "research/productive-capacity/food180.md",
+        "research/productive-capacity/scarce180.md",
+        "research/trade-stop/stop180.md"
+      ],
+      "locator": "research/productive-capacity/bottlenecks.md",
+      "reason": "Time, money, delivery and strategic value are separate outcomes."
+    },
+    {
+      "source": "claim:bottlenecks-roster",
+      "relation": "uses",
+      "targets": [
+        "model:bottlenecks-reserve",
+        "claim:labor180-materials"
+      ],
+      "locator": "research/productive-capacity/bottlenecks.md#a-shift-has-a-date",
+      "reason": "The roster depends on the existing supply and graduation scenario."
+    },
+    {
+      "source": "model:bottlenecks-reserve",
+      "relation": "assumes",
+      "targets": [
+        "assumption:bottlenecks-align"
+      ],
+      "locator": "research/productive-capacity/bottlenecks.md#what-could-reverse-the-decision",
+      "reason": "The 10% improvement and degree of transfer are unmeasured."
+    },
+    {
+      "source": "model:bottlenecks-reserve",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottlenecks.py",
+        "research/productive-capacity/test_bottlenecks.py",
+        "model:labor180-calendar"
+      ],
+      "locator": "research/productive-capacity/bottlenecks.md#checks",
+      "reason": "Run the calendar before converting peak absence to required hours."
+    },
+    {
+      "source": "model:bottlenecks-reserve",
+      "relation": "uses",
+      "targets": [
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/rush/peak_prior_weekly_hours",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/rush/post_days",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/rush/prior_hours_displaced",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/schedule/peak_prior_weekly_hours",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/schedule/post_days",
+        "field:research/productive-capacity/labor180.json#/scenarios/limited_input/schedule/prior_hours_displaced"
+      ],
+      "locator": "research/productive-capacity/bottlenecks.md#a-shift-has-a-date",
+      "reason": "The comparison keeps total output, cumulative absence and peak week separate."
+    },
+    {
+      "source": "model:bottlenecks-reserve",
+      "relation": "context",
+      "targets": [
+        "claim:food180-waste"
+      ],
+      "locator": "research/productive-capacity/bottlenecks.md#a-shift-has-a-date",
+      "reason": "The cost comparison raises the issue of usable hours but does not measure any freed shift."
+    },
+    {
+      "source": "research/productive-capacity/bottlenecks.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json",
+        "research/productive-capacity/bottleneck_data.py"
+      ],
+      "locator": "research/productive-capacity/bottlenecks.md#checks",
+      "reason": "Replay the labor, food and scarcity records from the common ledger."
+    }
+  ]
+}
