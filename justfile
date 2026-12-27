@@ -235,6 +235,7 @@ verify-proofs:
     cd proofs && lake env lean CheckUpgrade.lean
     cd proofs && lake env lean CheckWindowUnits.lean
     cd proofs && lake env lean CheckWindowLoss.lean
+    cd proofs && lake env lean CheckForum.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1046,3 +1047,17 @@ verify-honghai:
 
 verify-honghai-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/decision-cases/honghai.py --root {{quote(root)}}/window-trace/company
+
+# Taiwan survey overlap and engagement with an endogenous US backup.
+verify-forum:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/forum.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_forum.py
+
+verify-forum-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/forum.py --root {{quote(root)}}/conflict-review/v1
+
+verify-cached-forum packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Forum && lake env lean CheckForum.lean

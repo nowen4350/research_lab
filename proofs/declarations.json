@@ -4061,6 +4061,58 @@
         "ResearchLab.fee_threshold"
       ]
     },
+    "ResearchLab.InsuranceSignal.Best": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/InsuranceSignal.lean",
+      "uses": []
+    },
+    "ResearchLab.InsuranceSignal.Equilibrium": {
+      "kind": "def",
+      "line": 35,
+      "path": "proofs/ResearchLab/Economics/InsuranceSignal.lean",
+      "uses": [
+        "ResearchLab.InsuranceSignal.Best"
+      ]
+    },
+    "ResearchLab.InsuranceSignal.mix": {
+      "kind": "theorem",
+      "line": 52,
+      "path": "proofs/ResearchLab/Economics/InsuranceSignal.lean",
+      "uses": [
+        "ResearchLab.InsuranceSignal.Best",
+        "ResearchLab.InsuranceSignal.Equilibrium",
+        "ResearchLab.InsuranceSignal.support"
+      ]
+    },
+    "ResearchLab.InsuranceSignal.pool": {
+      "kind": "theorem",
+      "line": 69,
+      "path": "proofs/ResearchLab/Economics/InsuranceSignal.lean",
+      "uses": [
+        "ResearchLab.InsuranceSignal.Best",
+        "ResearchLab.InsuranceSignal.Equilibrium",
+        "ResearchLab.InsuranceSignal.support"
+      ]
+    },
+    "ResearchLab.InsuranceSignal.separate": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/InsuranceSignal.lean",
+      "uses": [
+        "ResearchLab.InsuranceSignal.Best",
+        "ResearchLab.InsuranceSignal.Equilibrium",
+        "ResearchLab.InsuranceSignal.support"
+      ]
+    },
+    "ResearchLab.InsuranceSignal.support": {
+      "kind": "theorem",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/InsuranceSignal.lean",
+      "uses": [
+        "ResearchLab.InsuranceSignal.Best"
+      ]
+    },
     "ResearchLab.Intensity.bounds": {
       "kind": "theorem",
       "line": 26,
@@ -14159,6 +14211,73 @@
         "Studies.FiveClasses.ramp"
       ]
     },
+    "Studies.Forum.attend": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/Forum.lean",
+      "uses": []
+    },
+    "Studies.Forum.majority": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/Forum.lean",
+      "uses": [
+        "ResearchLab.Exposure.Table",
+        "Studies.Forum.attend",
+        "Studies.Forum.reject"
+      ]
+    },
+    "Studies.Forum.oppose": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/Forum.lean",
+      "uses": []
+    },
+    "Studies.Forum.opposite": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/Studies/Forum.lean",
+      "uses": [
+        "ResearchLab.Exposure.Table",
+        "Studies.Forum.attend",
+        "Studies.Forum.reject"
+      ]
+    },
+    "Studies.Forum.overlap": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/Studies/Forum.lean",
+      "uses": [
+        "ResearchLab.Exposure.Table",
+        "Studies.Forum.attend",
+        "Studies.Forum.oppose"
+      ]
+    },
+    "Studies.Forum.reject": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/Studies/Forum.lean",
+      "uses": []
+    },
+    "Studies.Forum.same_participation": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/Studies/Forum.lean",
+      "uses": [
+        "ResearchLab.InsuranceSignal.Equilibrium",
+        "ResearchLab.InsuranceSignal.mix"
+      ]
+    },
+    "Studies.Forum.shares": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/Studies/Forum.lean",
+      "uses": [
+        "Studies.Forum.attend",
+        "Studies.Forum.oppose",
+        "Studies.Forum.reject"
+      ]
+    },
     "Studies.GasCalendar.application": {
       "kind": "theorem",
       "line": 63,
@@ -20023,6 +20142,7 @@
     "proofs/ResearchLab/Economics/Geography.lean": "6d3f3e2e7d1059ccdb193e7c3a5fca578137fd300b9ccd627967e3556c59f7dd",
     "proofs/ResearchLab/Economics/GrowthTrade.lean": "50e0ee4b88d5623db682b287c81350f7d134d9f7b9972739b130219614ae8730",
     "proofs/ResearchLab/Economics/Incidence.lean": "6b1f25d36d3980c70213c257682ea5c773f405bd39595ea24dab4314ed250ffe",
+    "proofs/ResearchLab/Economics/InsuranceSignal.lean": "19414c1cd3343b5f4bd29010273ef23fa315821c593bfd0aa32c6f340f7a58be",
     "proofs/ResearchLab/Economics/Intensity.lean": "a3e5382397bd0c52d5e8202355d452382ed97376d17f34c81aa286b3999f94c1",
     "proofs/ResearchLab/Economics/InvestmentShare.lean": "f3d6878ce852e12ed4b44a8b46db27b35643f4b8998bd90c04515e8124ad17b4",
     "proofs/ResearchLab/Economics/JobQueue.lean": "2bc7dc5e7b86b706d83c3c1a50fb567a5ba64845c6f80aa1eacbdcb8ee5ce3a6",
@@ -20129,6 +20249,7 @@
     "proofs/Studies/ExportPause.lean": "2a1f49307281aa83f86eec1df58a464faba71f0e2df1dcd6e550e1c2fab5e1ee",
     "proofs/Studies/FactoryRamp.lean": "3ddf3efb520e06a4b7299ea5c331f48d598d8e1b8f9bd7c8cd569c2b6a31619c",
     "proofs/Studies/FirmIntent.lean": "e7a351400ed4935cb57304ac5f2b19035b94dd1f01d682e085f0edf402f6b72e",
+    "proofs/Studies/Forum.lean": "789ce994a1b4dea67354a8773b9ab9c2141cad8f7308e3ae32f0951f3fe488b0",
     "proofs/Studies/GasCalendar.lean": "7a86b751036dfec11bb8ac9e250659633de92ccaa28c30b4b8ae4c3cc8c8673c",
     "proofs/Studies/GpuRentals.lean": "44206098736cb0b726fce305a35f223a8435f001574d3a40312b77f90acc473e",
     "proofs/Studies/GrowthCases.lean": "6eb400139b31295ce08fd38f7d2cad5dd9dca0834d375c238916bd9ff6006f77",

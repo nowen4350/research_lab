@@ -1,0 +1,211 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:forum-margins",
+      "title": "November Taiwan survey Q11 support, Q7 rejection and Q5 opposition.",
+      "status": "observed",
+      "test": "Check the original tables, denominator and translations against the English summary."
+    },
+    {
+      "id": "claim:forum-event",
+      "title": "The November meeting included Taiwan participation and AI discussion, alongside stated conditions for political dialogue.",
+      "status": "conditional",
+      "test": "Recheck speakers and venues. Require separate evidence before claiming an accepted precondition."
+    },
+    {
+      "id": "assumption:forum-weights",
+      "title": "Identical weights and denominators, with each reported margin rounded to the nearest tenth.",
+      "status": "scenario",
+      "test": "Obtain respondent weights and a cross-tabulation. Change the margins separately to test sensitivity."
+    },
+    {
+      "id": "claim:forum-majority",
+      "title": "More than half of measured APEC supporters must reject the Q7 condition within the stated rounding assumptions.",
+      "status": "conditional",
+      "test": "A small perturbation beyond rounding can reverse the result. Do not project it onto the electorate."
+    },
+    {
+      "id": "assumption:forum-timing",
+      "title": "A flexible type always engages. Washington can still buy protection upon observing the action and insures after refusal.",
+      "status": "scenario",
+      "test": "Date actual commitments. If the response cannot change, cancel the signaling benefit."
+    },
+    {
+      "id": "model:forum-signals",
+      "title": "A demanding sender trades off a narrow benefit against the chance of avoiding US backup purchases.",
+      "status": "scenario",
+      "test": "Compare best responses to the original payoffs, vary the prior and check the receiver threshold."
+    },
+    {
+      "id": "claim:forum-backup",
+      "title": "The same 5/6 participation probability permits US backup purchases after participation to rise from 1/4 to 3/4.",
+      "status": "conditional",
+      "test": "Verify both mixed equilibria, change the prior, and fix the backup decision before the signal."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:forum-margins",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/forum-inputs.json#/documents/nov",
+        "research/leverage/forum-inputs.json#/documents/mac-tables",
+        "field:research/leverage/forum-results.json#/basis_points/0",
+        "field:research/leverage/forum-results.json#/basis_points/1",
+        "field:research/leverage/forum-results.json#/basis_points/2"
+      ],
+      "locator": "research/leverage/forum.md#how-much-of-the-public-could-support-both-positions",
+      "reason": "Reconcile the three margins and the stated sampling error."
+    },
+    {
+      "source": "claim:forum-event",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/forum-inputs.json#/documents/apec",
+        "research/leverage/forum-inputs.json#/documents/tao11",
+        "research/leverage/forum-inputs.json#/documents/tao18",
+        "research/leverage/forum-inputs.json#/documents/focus",
+        "research/leverage/forum-inputs.json#/documents/focus-ai"
+      ],
+      "locator": "research/leverage/forum.md#what-happened-at-shenzhen",
+      "reason": "Keep two venues, two dates for policy statements and the observed participation separate."
+    },
+    {
+      "source": "claim:forum-majority",
+      "relation": "uses",
+      "targets": [
+        "evidence:forum-margins",
+        "lean:Studies.Forum.attend",
+        "lean:Studies.Forum.reject",
+        "lean:Studies.Forum.oppose",
+        "lean:Studies.Forum.shares",
+        "proofs/CheckForum.lean",
+        "field:research/leverage/forum-results.json#/bounds/conditional_majority_slack",
+        "field:research/leverage/forum-results.json#/bounds/rounding_low/1"
+      ],
+      "locator": "research/leverage/forum.md#how-much-of-the-public-could-support-both-positions",
+      "reason": "Check the basis-point inputs and both implications for rounded survey weights."
+    },
+    {
+      "source": "claim:forum-majority",
+      "relation": "assumes",
+      "targets": [
+        "assumption:forum-weights"
+      ],
+      "locator": "research/leverage/forum.md#how-much-of-the-public-could-support-both-positions",
+      "reason": "Use a common sample space for the two responses."
+    },
+    {
+      "source": "claim:forum-majority",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Forum.majority",
+        "lean:Studies.Forum.overlap",
+        "lean:Studies.Forum.opposite"
+      ],
+      "locator": "research/leverage/forum.md#how-much-of-the-public-could-support-both-positions",
+      "reason": "Distinguish a conditional majority from the fraction of everyone."
+    },
+    {
+      "source": "model:forum-signals",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.InsuranceSignal.Best",
+        "lean:ResearchLab.InsuranceSignal.Equilibrium",
+        "research/leverage/forum.py"
+      ],
+      "locator": "research/leverage/forum.md#what-an-agreement-reveals",
+      "reason": "Translate the two choices into a pair of best responses."
+    },
+    {
+      "source": "model:forum-signals",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.InsuranceSignal.support",
+        "lean:ResearchLab.InsuranceSignal.separate",
+        "lean:ResearchLab.InsuranceSignal.mix",
+        "lean:ResearchLab.InsuranceSignal.pool"
+      ],
+      "locator": "research/leverage/forum.md#what-an-agreement-reveals",
+      "reason": "Prove optimality of both actions in the three open regions for an interior threshold."
+    },
+    {
+      "source": "claim:forum-backup",
+      "relation": "assumes",
+      "targets": [
+        "assumption:forum-timing"
+      ],
+      "locator": "research/leverage/forum.md#what-an-agreement-reveals",
+      "reason": "Response-contingent value is needed for this result."
+    },
+    {
+      "source": "claim:forum-backup",
+      "relation": "uses",
+      "targets": [
+        "model:forum-signals",
+        "research/leverage/forum-results.json"
+      ],
+      "locator": "research/leverage/forum.md#what-an-agreement-reveals",
+      "reason": "Check exact rational comparisons of the strategy profiles."
+    },
+    {
+      "source": "claim:forum-backup",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Forum.same_participation"
+      ],
+      "locator": "research/leverage/forum.md#what-an-agreement-reveals",
+      "reason": "Compute the middle pair using real-valued mixed responses."
+    },
+    {
+      "source": "research/leverage/forum.md",
+      "relation": "reports",
+      "targets": [
+        "claim:forum-event"
+      ],
+      "locator": "research/leverage/forum.md#what-happened-at-shenzhen",
+      "reason": "Record the separate evidentiary and strategic conclusions."
+    },
+    {
+      "source": "research/leverage/forum.md",
+      "relation": "reports",
+      "targets": [
+        "claim:forum-majority"
+      ],
+      "locator": "research/leverage/forum.md#how-much-of-the-public-could-support-both-positions",
+      "reason": "Record the separate evidentiary and strategic conclusions."
+    },
+    {
+      "source": "research/leverage/forum.md",
+      "relation": "reports",
+      "targets": [
+        "claim:forum-backup"
+      ],
+      "locator": "research/leverage/forum.md#what-an-agreement-reveals",
+      "reason": "Record the separate evidentiary and strategic conclusions."
+    },
+    {
+      "source": "research/leverage/forum.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.strait",
+        "q:worlds.power",
+        "research/leverage/taiwan.md",
+        "research/constraint-tests/policy.md",
+        "research/decision-cases/honghai.md"
+      ],
+      "locator": "research/leverage/forum.md#which-premises-matter",
+      "reason": "The case informs the choice of question. The survey supplies no strategic payoff."
+    },
+    {
+      "source": "research/leverage/forum.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/forum-inputs.json",
+        "research/leverage/test_forum.py"
+      ],
+      "locator": "research/leverage/forum.md#checks",
+      "reason": "Record public sources and independent numerical checks."
+    }
+  ]
+}
