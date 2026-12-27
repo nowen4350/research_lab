@@ -1,0 +1,260 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:desk-establishments",
+      "status": "observed",
+      "title": "May 2023 OEWS employment and annual mean wages by occupation and industry",
+      "test": "Reconcile 20 sectors to the national count and check ownership, missing wages and total pay residuals separately."
+    },
+    {
+      "id": "evidence:desk-activities",
+      "status": "observed",
+      "title": "O*NET 31.1 importance of computer work, handling objects and serving the public",
+      "test": "Check rating dates, suppression and all extensions of each SOC. Compare lawyer and developer scores."
+    },
+    {
+      "id": "evidence:desk-households",
+      "status": "observed",
+      "title": "2023 outgoing CPS earnings, occupation and usual main-job hours",
+      "test": "Rebuild each month using outgoing weights. Reconcile counts and earnings by occupation and pay band. Check allocation and topcode sensitivity."
+    },
+    {
+      "id": "evidence:desk-accounts",
+      "status": "observed",
+      "title": "Employee compensation, intermediate inputs and industry output in the 2023 BEA summary use table",
+      "test": "Verify the output identity, disjoint group members and the private education and hospital boundaries."
+    },
+    {
+      "id": "model:desk-share",
+      "status": "scenario",
+      "title": "Separate direct payroll screens and compensation-weighted gross output comparisons",
+      "test": "Use national totals directly. Sum dollars before dividing in the industry panel and recompute after separating electronics."
+    },
+    {
+      "id": "model:desk-hours",
+      "status": "scenario",
+      "title": "Allocate a fixed number of task hours and calculate labor demand after substitution and review",
+      "test": "Compare fractional allocations with exhaustive small assignments and verify conditional payments sum to the CES cost index."
+    },
+    {
+      "id": "assumption:desk-scope",
+      "status": "scenario",
+      "title": "Major occupation baskets or activity importance cutoffs select candidate duties",
+      "test": "Remove sales, teaching and management. Vary the public-service cutoff and specialty rule. Measure actual task minutes before forecasting."
+    },
+    {
+      "id": "assumption:desk-bill",
+      "status": "scenario",
+      "title": "The selected wage share also applies to avoidable compensation at unchanged output and other inputs",
+      "test": "Use linked employer payroll including benefits, partner income and uncut shifts. Compare matched private ownership and independent weekly earnings."
+    },
+    {
+      "id": "assumption:desk-volume",
+      "status": "scenario",
+      "title": "Half of basket hours can switch at constant within-group rates with proportional human review",
+      "test": "Measure review effort, failed work, ability to substitute, extra workload and availability of required physical capacity."
+    },
+    {
+      "id": "claim:desk-screens",
+      "status": "exploratory",
+      "title": "Similar US pay totals from the core and activity screens overlap on only about 14% of all annualized pay",
+      "test": "Rebuild detailed intersections and vary the cutoffs, including the rule about working with the public."
+    },
+    {
+      "id": "claim:desk-output",
+      "status": "conditional",
+      "title": "The wide direct ceiling reaches 20.73% of matched output and electronics accounts for 30.44% of the split manufacturing activity saving",
+      "test": "Exclude nested categories from the matched total. Subtract 334 from both payroll and accounts before valuing other factories."
+    },
+    {
+      "id": "claim:desk-ranking",
+      "status": "conditional",
+      "title": "Switching the wage measure reverses the close core comparison of systems design and legal services",
+      "test": "Recompare both sectors by quarter, dropping allocated earnings and imposing a common weekly cap."
+    },
+    {
+      "id": "assumption:desk-quotes",
+      "status": "scenario",
+      "title": "Two sealed quotes start at 120 and 100 with full pass-through and the same delivery and qualification requirements",
+      "test": "Check delivered price, able and willing capacity, the eligible product's actual payroll mix and how much both vendors retain."
+    },
+    {
+      "id": "claim:desk-quotes",
+      "status": "conditional",
+      "title": "A rival cut above roughly 14.16% erases the illustrative US electronics lead and half coverage with review cannot erase the original price gap",
+      "test": "Try 10% and 15% rival cuts and deny delivery for a missing physical complement."
+    },
+    {
+      "id": "claim:desk-workload",
+      "status": "conditional",
+      "title": "Half the wide hours can span 25.05% to 39.09% of pay and a uniform switch with 10% review leaves 75.12% of human hours at fixed recipe",
+      "test": "Compare total paid and reviewed hours at different accepted volumes, holding the quality screen fixed."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/desk.md",
+      "relation": "reports",
+      "targets": ["claim:desk-screens", "claim:desk-output", "claim:desk-ranking", "claim:desk-workload", "claim:desk-quotes"],
+      "locator": "research/productive-capacity/desk.md",
+      "reason": "Separate the coverage audit, direct-cost ceilings, rank reversal and conditional labor demand."
+    },
+    {
+      "source": "evidence:desk-establishments",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/desk-files.json#/documents/oesm23nat.zip",
+        "research/productive-capacity/desk-files.json#/documents/oesm23in4.zip",
+        "research/productive-capacity/desk-files.json#/documents/oews-methods.html",
+        "research/productive-capacity/desk_sources.py"
+      ],
+      "locator": "research/productive-capacity/desk.md#who-earns-the-exposed-pay",
+      "reason": "TOT_EMP and A_MEAN for all jobs, developer detail, major groups and activity-matched detail. Keep private 611 and 622 separate from mixed sectors."
+    },
+    {
+      "source": "evidence:desk-activities",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/onet.zip",
+        "research/productive-capacity/desk_sources.py",
+        "research/productive-capacity/bottleneck_data.py"
+      ],
+      "locator": "research/productive-capacity/desk.md#change-the-task-test",
+      "reason": "Reuse the CSV reader and O*NET archive. Read IM rows for 4.A.3.b.1, 4.A.3.a.2 and 4.A.4.a.8 in work_activities, independently of the earlier training calculation."
+    },
+    {
+      "source": "evidence:desk-households",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/desk-files.json#/documents/cps23-layout.txt",
+        "research/productive-capacity/desk-files.json#/documents/cps-changes.html",
+        "research/productive-capacity/bottleneck-files.json#/documents/jan23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/feb23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/mar23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/apr23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/may23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jun23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/jul23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/aug23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/sep23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/oct23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/nov23pub.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/dec23pub.zip",
+        "research/productive-capacity/desk_sources.py"
+      ],
+      "locator": "research/productive-capacity/desk.md#evidence-and-replay",
+      "reason": "Reuse only these monthly archives. Read main-job occupation, PEIO1ICD 7270 and 7380, outgoing weights, hours, weekly earnings and flags without person linkage."
+    },
+    {
+      "source": "evidence:desk-accounts",
+      "relation": "uses",
+      "targets": ["data/collections/production-v1.json#/sources/bea", "research/productive-capacity/desk_sources.py"],
+      "locator": "research/productive-capacity/desk.md#where-a-dollar-goes-furthest",
+      "reason": "The production archive supplies the 2023 summary sheet, V001, T005, VABAS and T018, independently of the 2017 requirements exercise."
+    },
+    {
+      "source": "model:desk-share",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/desk.py", "research/productive-capacity/desk.json",
+        "research/productive-capacity/test_desk.py"
+      ],
+      "locator": "research/productive-capacity/desk.md#where-a-dollar-goes-furthest",
+      "reason": "Occupational wage products, separate pay and output denominators and a manufacturing composition check."
+    },
+    {
+      "source": "model:desk-hours",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/desk.py", "research/productive-capacity/desk.json",
+        "research/productive-capacity/test_desk.py"
+      ],
+      "locator": "research/productive-capacity/desk.md#hours-left-to-do",
+      "reason": "Hours and pay on a common sample feed the allocation and constant-elasticity demand calculations."
+    },
+    {
+      "source": "claim:desk-screens",
+      "relation": "uses",
+      "targets": ["model:desk-share", "evidence:desk-establishments", "evidence:desk-activities"],
+      "locator": "research/productive-capacity/desk.md#change-the-task-test",
+      "reason": "Count a detailed SOC once even if several O*NET extensions match."
+    },
+    {
+      "source": "claim:desk-screens",
+      "relation": "assumes",
+      "targets": ["assumption:desk-scope"],
+      "locator": "research/productive-capacity/desk.md#change-the-task-test",
+      "reason": "The computer, handling and public-service cutoffs define the comparison."
+    },
+    {
+      "source": "claim:desk-output",
+      "relation": "uses",
+      "targets": ["model:desk-share", "evidence:desk-establishments", "evidence:desk-activities", "evidence:desk-accounts"],
+      "locator": "research/productive-capacity/desk.md#where-a-dollar-goes-furthest",
+      "reason": "Weight the pay fractions by compensation and compare with gross output at basic prices."
+    },
+    {
+      "source": "claim:desk-output",
+      "relation": "assumes",
+      "targets": ["assumption:desk-scope", "assumption:desk-bill"],
+      "locator": "research/productive-capacity/desk.md#where-a-dollar-goes-furthest",
+      "reason": "Removing the selected bill requires both the task boundary and the compensation bridge."
+    },
+    {
+      "source": "claim:desk-ranking",
+      "relation": "uses",
+      "targets": ["model:desk-share", "evidence:desk-establishments", "evidence:desk-households", "evidence:desk-accounts"],
+      "locator": "research/productive-capacity/desk.md#where-a-dollar-goes-furthest",
+      "reason": "The legal and systems comparison switches only the within-industry occupational pay weights."
+    },
+    {
+      "source": "claim:desk-ranking",
+      "relation": "assumes",
+      "targets": ["assumption:desk-scope", "assumption:desk-bill"],
+      "locator": "research/productive-capacity/desk.md#where-a-dollar-goes-furthest",
+      "reason": "Both surveys proxy shares of the same compensation totals under the core screen."
+    },
+    {
+      "source": "claim:desk-quotes",
+      "relation": "uses",
+      "targets": ["claim:desk-output"],
+      "locator": "research/productive-capacity/desk.md#could-a-us-supplier-win-the-order",
+      "reason": "Only the computed US activity screen for industry 334 sets a price reduction. No foreign price response is estimated."
+    },
+    {
+      "source": "claim:desk-quotes",
+      "relation": "assumes",
+      "targets": ["assumption:desk-quotes", "assumption:desk-volume"],
+      "locator": "research/productive-capacity/desk.md#could-a-us-supplier-win-the-order",
+      "reason": "The price rule and eligibility gates determine the winner. The partial case uses uniform half coverage and proportional review."
+    },
+    {
+      "source": "claim:desk-workload",
+      "relation": "uses",
+      "targets": ["model:desk-hours", "evidence:desk-households"],
+      "locator": "research/productive-capacity/desk.md#hours-left-to-do",
+      "reason": "Use CPS major groups with positive usual hours to keep both sides of the rate comparable."
+    },
+    {
+      "source": "claim:desk-workload",
+      "relation": "assumes",
+      "targets": ["assumption:desk-scope", "assumption:desk-volume"],
+      "locator": "research/productive-capacity/desk.md#hours-left-to-do",
+      "reason": "Equal within-group rates identify the conditional allocation range. Review and substitution determine residual hours."
+    },
+    {
+      "source": "research/productive-capacity/desk.md",
+      "relation": "context",
+      "targets": ["claim:scarce180-bea", "research/productive-capacity/desk-files.json"],
+      "locator": "research/productive-capacity/desk.md#evidence-and-replay",
+      "reason": "The earlier upstream calculation has a different denominator. The manifest supplies column definitions and the selected entries above pin the sources."
+    },
+    {
+      "source": "q:capacity.factory",
+      "relation": "context",
+      "targets": ["claim:desk-output", "claim:desk-workload"],
+      "locator": "research/productive-capacity/desk.md#hours-left-to-do",
+      "reason": "The ceilings suggest settings to test for accepted-unit cost changes. They do not meet the replication test."
+    }
+  ]
+}
