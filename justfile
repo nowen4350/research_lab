@@ -1213,7 +1213,7 @@ verify-cached-inputmap packages:
 
 verify-inputmap:
     PYTHONPATH=. uv run --locked --offline python research/production-graph/inputmap.py
-    uv run --locked --offline python -m pytest -q research/production-graph/test_inputmap.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_inputmap.py
 
 verify-inputmap-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/inputmap.py --root {{quote(root)}}
