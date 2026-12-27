@@ -1,0 +1,114 @@
+{
+  "directory": "relearn/v1",
+  "as_of": "2026-12-27",
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "search": "lab-papers --json search QUERY --scope abstract --limit 6 on wow, both indexes, all years, newest first. Counts include hits beyond six. First nine queries before live verification, then local searches ahead of each follow-up.",
+    "columns": ["query", "pubmed", "arxiv"],
+    "results": [
+      ["\"DrEureka\"", 0, 2],
+      ["\"DexSim2Real\"", 0, 2],
+      ["\"reward design\" \"sim-to-real\" \"unseen\"", 0, 2],
+      ["\"reward hacking\" \"sim-to-real\" \"robot\"", 0, 1],
+      ["\"reward design\" \"real robot\" \"LLM\"", 0, 0],
+      ["\"FunSearch\" \"generalization\" \"bin packing\"", 0, 1],
+      ["\"automated algorithm design\" \"out of distribution\"", 0, 0],
+      ["\"real-world\" \"human-designed\" \"reward\" \"quadruped\"", 0, 1],
+      ["\"sim-to-real\" \"reward\" \"unseen objects\" \"LLM\"", 0, 0],
+      ["\"sim-to-real\" \"reward generation\" \"real-world\"", 0, 1],
+      ["\"sim-to-real\" \"reward design\" \"real-world\" \"language models\"", 0, 1],
+      ["\"reward hacking\" \"real-world\" \"robot\" \"simulation\"", 0, 3],
+      ["\"zero shot\" \"sim-to-real\" \"unseen\" \"real robot\" \"success rates\"", 0, 0],
+      ["\"automatic reward design\" \"real-world\" \"robot\"", 0, 0],
+      ["\"online bin packing\" \"generalization\" \"LLMs\"", 0, 1],
+      ["\"evolution of heuristics\" \"bin packing\"", 0, 3],
+      ["\"reward generation\" \"unseen\" \"real-world\" \"robot\"", 0, 0],
+      ["\"catch it\" \"dexterous hands\"", 0, 1],
+      ["\"dexterous\" \"sim-to-real\" \"unseen objects\" \"manipulation\" \"success\"", 0, 5],
+      ["\"DexGraspNet\" \"novel objects\"", 0, 1],
+      ["\"sim-to-real\" \"unseen objects\" \"real world\" \"rotation\"", 0, 1],
+      ["\"sim-to-real\" \"real-world\" \"unseen objects\" \"in-hand\"", 0, 1],
+      ["\"openai\" \"dexterous\" \"unseen\" \"reward design\"", 0, 0],
+      ["\"DexGraspNet 2.0\"", 0, 1],
+      ["\"sim-to-real\" \"unseen\" \"quadruped\" \"reward\" \"robot\"", 0, 0],
+      ["\"real-time execution\" \"action chunking\" \"latency\"", 0, 4],
+      ["\"robot\" \"inference latency\" \"real-world\" \"unseen objects\" \"success rate\"", 0, 0],
+      ["\"actuation delay\" \"real world\" \"success\" \"robotic manipulation\"", 0, 0],
+      ["\"inference delay\" \"real-world\" \"action chunking\" \"latency\"", 0, 1]
+    ],
+    "selected": ["arxiv:2502.14457", "arxiv:2406.01967", "arxiv:2506.07339"],
+    "coverage": "Targeted search. Chose matched physical and simulated removals, a generated reward with a human comparator and a delay intervention. Excluded simulator-only, unrelated hardware tasks and algorithm-only scores. No matched sites, wages, trial logs or independent replication in these reports."
+  },
+  "documents": {
+    "watch.pdf": {
+      "url": "https://arxiv.org/pdf/2502.14457v1",
+      "bytes": 3810063,
+      "sha256": "d86ad945734f8e3ccb5c669a11f13b2a86bd2df8958c51644c7090d832a8a53e",
+      "format": "pdf",
+      "scope": "Watch Less, Feel More. Sections V.A–C, Table III and Fig. 3. Only the two strict opening tasks have matching ablations. Use 50 as the denominator even after a failed grasp. Ignore the misprinted conditional percentage after 40/44.",
+      "checks": [
+        {"page": 5, "text": "346 articulated 3D objects"},
+        {"page": 5, "text": "15%/80%"},
+        {"page": 5, "text": "20%/80%"},
+        {"page": 5, "text": "50 experiments"},
+        {"page": 5, "text": "500 runs in total"},
+        {"page": 5, "text": "6/50"},
+        {"page": 5, "text": "7/8 failure cases"},
+        {"page": 6, "text": "unseen objects"},
+        {"page": 6, "text": "Methods OpenDoor+ OpenDrawer+ Train Test Real Train Test Real"},
+        {"page": 6, "text": "W/o Distillation 0.80 0.77 0.62 0.78 0.74 0.60"},
+        {"page": 6, "text": "W/o Imp. Ctr. 0.84 0.82 0.40 0.90 0.90 0.44"},
+        {"page": 6, "text": "W/o Reg. 0.88 0.86 0.64 0.92 0.87 0.70"},
+        {"page": 6, "text": "W/o Rand. 0.91 0.89 0.66 0.93 0.91 0.64"},
+        {"page": 6, "text": "Ours 0.96 0.93 0.80 0.97 0.96 0.84"},
+        {"page": 6, "text": "emergency stop"}
+      ]
+    },
+    "dreureka.pdf": {
+      "url": "https://arxiv.org/pdf/2406.01967v1",
+      "bytes": 34335250,
+      "sha256": "5931e0b03478694579daded847e39fb80115d5d9fa75cd250f059f691fb5f94c",
+      "format": "pdf",
+      "scope": "DrEureka. Tables I, II and XVI. Figure 5 compares Best with Human-Designed. Rows below hold speed in cm/s then distance in cm in that order, read to the nearest unit from vector axes. Default cross-checks Table I and is excluded from the three shifts.",
+      "figure5": {
+        "Default": [183, 132, 500, 417],
+        "Socks": [155, 120, 500, 450],
+        "Grass": [185, 127, 500, 358],
+        "Sidewalk": [169, 138, 500, 450]
+      },
+      "checks": [
+        {"page": 4, "text": "training statistics"},
+        {"page": 5, "text": "5-meter track"},
+        {"page": 5, "text": "16 DR configurations"},
+        {"page": 5, "text": "evaluate all policies in the real world"},
+        {"page": 6, "text": "3 random seeds"},
+        {"page": 6, "text": "Human-Designed [25] 1.32 ± 0.44 4.17 ± 1.57"},
+        {"page": 6, "text": "Our Method (Best) 1.83 ± 0.07 5.00 ± 0.00"},
+        {"page": 6, "text": "Our Method (Average) 1.66 ± 0.25 4.64 ± 0.78"},
+        {"page": 6, "text": "Human-Designed [25] 3.24 ± 1.66 20.00 ± 0.00"},
+        {"page": 6, "text": "Our Method (Average) 4.67 ± 3.55 16.29 ± 6.28"},
+        {"page": 7, "text": "Default Socks Grass Sidewalk"},
+        {"page": 7, "text": "3 hours, compared to 10 and 20"},
+        {"page": 9, "text": "Lack of policy selection mechanism"},
+        {"page": 27, "text": "Yes (DrEureka w.o DR) 1.70 ± 0.11 1.21 ± 0.39"},
+        {"page": 27, "text": "No (Eureka) 1.83 ± 0.05 0.0 ± 0.0"}
+      ]
+    },
+    "rtc.html": {
+      "url": "https://arxiv.org/html/2506.07339v2",
+      "bytes": 304014,
+      "sha256": "8f3bab2eb3bd90c2bdfe821a992589a7b95a2a6ac28a5d154c9d1132e40ca2a2",
+      "format": "html",
+      "scope": "Real-Time Execution of Action Chunking Flow Policies, real-world setup and Fig. 6. Version 2 HTML text, no external figures. Delay injected on top of remote inference. The two temporal ensembles stopped at the higher delays.",
+      "checks": [
+        {"text": "76ms for the baselines and 97ms for RTC"},
+        {"text": "480 episodes"},
+        {"text": "28 hours"},
+        {"text": "+100ms and +200ms"},
+        {"text": "protective stop"},
+        {"text": "best score at all inference delays"}
+      ]
+    }
+  }
+}
