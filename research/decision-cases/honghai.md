@@ -38,3 +38,5 @@ The [nine links](honghai.json) are reviewed translations from Chinese documents.
 ## Checks
 
 Run `just verify-honghai` to check the public arithmetic and evidence locations. Run `just verify-honghai-data .local` with the four PDFs in `.local/window-trace/company/` for 44 text checks and 28 amount matches across the two copies. The [reader](honghai.py) uses integer hundreds of yuan. The [source ledger](honghai.json) records the literature search, hashes, translations and page numbers. The [dependency graph](../../frontier/lineage/honghai.json) separates ownership, equipment, customer and inventory claims.
+
+[Release honghai-v1](../../releases/honghai-v1.json) preserves the reviewed files and their hashes. Run `just replay honghai-v1 honghai`, `just replay honghai-v1 honghai-data` and `just replay honghai-v1 knowledge` with the archive and locked tools.
