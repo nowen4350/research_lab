@@ -1,0 +1,198 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:food180-producers",
+      "title": "2017 US compensation, intermediate purchases and gross output for 10 farm and 22 processing industries",
+      "status": "observed",
+      "test": "Reconcile inputs plus basic value added to output in each column. Separate feed, nonfood crops and contract labor before applying to a site."
+    },
+    {
+      "id": "evidence:food180-accounts",
+      "title": "November 2026 ERS domestic food accounts for 2025 and fresh fruit and vegetable spending",
+      "status": "observed",
+      "test": "Match 231 cents cells between formats. Check the dollar weights separately and exclude imported finished food spending."
+    },
+    {
+      "id": "evidence:food180-pilots",
+      "title": "Reported change in food waste per grocery store across two ordering pilots",
+      "status": "observed",
+      "test": "Obtain department baselines, waste units, comparable control stores, contract fees, recorded hours and sales over the same interval."
+    },
+    {
+      "id": "assumption:food180-output",
+      "title": "Same accepted volume, grade, input prices and compensation rates before and after each change",
+      "status": "scenario",
+      "test": "Replay matched baskets with stockouts, rework, overtime and shifted supplier costs. Compare separately with wage changes at constant hours."
+    },
+    {
+      "id": "assumption:food180-coverage",
+      "title": "A 14.8% waste sensitivity applies to an illustrative grocery basket or just two fresh accounts",
+      "status": "empirical",
+      "test": "Check coverage and the baseline purchase cost behind each avoided kilogram. Repeat at untreated stores and in other departments."
+    },
+    {
+      "id": "assumption:food180-contract",
+      "title": "Flat demand, prepaid deployment and runtime, separable paid shifts and purchases, 30% counter sensitivity and illustrative pass-through",
+      "status": "scenario",
+      "test": "Check go-live dates and signed prices. Keep shifts fixed, charge for checking orders, vary the value of discards and enforce minimum purchases."
+    },
+    {
+      "id": "model:food180-cost",
+      "title": "Compare dollars saved on compensation and purchased inputs per fixed amount of accepted output",
+      "status": "scenario",
+      "test": "Reconstruct weighted ratios from dollar totals, compare both discard baskets and require a strict gain over the prepaid fee."
+    },
+    {
+      "id": "claim:food180-inputs",
+      "title": "A 1% input saving exceeds 5% of compensation in 14 of 22 processing industries and 5 of 10 farm industries",
+      "status": "conditional",
+      "test": "Compare each input bill to five times compensation and retest the ranking at observed yields and deployment costs."
+    },
+    {
+      "id": "claim:food180-pay",
+      "title": "A 5% farm and processing payroll saving amounts to about 47 cents per $100 of domestic food spending",
+      "status": "conditional",
+      "test": "Check the national compensation and spending totals. Replace the common assumption with measured payroll changes at fixed quality."
+    },
+    {
+      "id": "claim:food180-waste",
+      "title": "Equal waste reductions can reverse the gain and a produce-only intervention sharply narrows the grocery opportunity",
+      "status": "conditional",
+      "test": "Match avoided purchases and releasable hours to each affected department. Verify the day 100 tie and day 101 gain at the counter."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/food180.md",
+      "relation": "reports",
+      "targets": ["claim:food180-inputs", "claim:food180-pay", "claim:food180-waste"],
+      "locator": "research/productive-capacity/food180.md",
+      "reason": "Compare separate producer, domestic food dollar and point of sale calculations."
+    },
+    {
+      "source": "evidence:food180-producers",
+      "relation": "uses",
+      "targets": [
+        "data/collections/production-v1.json#/sources/bea",
+        "data/collections/inputs.py",
+        "research/productive-capacity/food180.py"
+      ],
+      "locator": "research/productive-capacity/food180.md#where-a-dollar-of-production-goes",
+      "reason": "Use the collection's 2017 purchase workbook and industry axis, adding the compensation row omitted from the shared projection."
+    },
+    {
+      "source": "evidence:food180-accounts",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/bottleneck-files.json#/documents/ers.zip",
+        "research/productive-capacity/bottleneck-files.json#/documents/ers25.xlsx",
+        "research/productive-capacity/bottleneck-files.json#/documents/ers.html",
+        "research/productive-capacity/bottleneck_data.py",
+        "research/productive-capacity/food180.py"
+      ],
+      "locator": "research/productive-capacity/food180.md#where-a-consumer-dollar-goes",
+      "reason": "Use the primary factor split for pay. Farm receipts overlap it. Use dollar levels to weight the national and fresh comparisons."
+    },
+    {
+      "source": "evidence:food180-pilots",
+      "relation": "uses",
+      "targets": ["research/productive-capacity/bottleneck-files.json#/documents/grocery.pdf"],
+      "locator": "research/productive-capacity/food180.md#how-much-waste-could-actually-disappear",
+      "reason": "Pages 8 to 10 describe pilot scope, risk allocation, average waste reductions, delays and availability changes."
+    },
+    {
+      "source": "assumption:food180-coverage",
+      "relation": "calibrated_by",
+      "targets": ["evidence:food180-pilots"],
+      "locator": "research/productive-capacity/food180.md#when-the-saving-pays-for-itself",
+      "reason": "Use the reported waste rate as a sensitivity. Transfer to purchase dollars or other departments remains untested."
+    },
+    {
+      "source": "model:food180-cost",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/food180.py",
+        "research/productive-capacity/test_food180.py"
+      ],
+      "locator": "research/productive-capacity/food180.md#replay",
+      "reason": "Recompute producer ratios, expense thresholds, avoided cash purchases and consumer weights."
+    },
+    {
+      "source": "model:food180-cost",
+      "relation": "assumes",
+      "targets": ["assumption:food180-output"],
+      "locator": "research/productive-capacity/food180.md#where-a-dollar-of-production-goes",
+      "reason": "A reduction in cost per original dollar compares the same bundle in each case."
+    },
+    {
+      "source": "claim:food180-inputs",
+      "relation": "uses",
+      "targets": [
+        "evidence:food180-producers",
+        "model:food180-cost",
+        "field:research/productive-capacity/food180.json#/producer/farms/input_cut_wins",
+        "field:research/productive-capacity/food180.json#/producer/processing/input_cut_wins"
+      ],
+      "locator": "research/productive-capacity/food180.md#where-a-dollar-of-production-goes",
+      "reason": "Count individual industries separately from the pooled gross output comparison."
+    },
+    {
+      "source": "claim:food180-pay",
+      "relation": "uses",
+      "targets": [
+        "evidence:food180-accounts",
+        "model:food180-cost",
+        "field:research/productive-capacity/food180.json#/domestic/national_both_5_cents",
+        "field:research/productive-capacity/food180.json#/domestic/national_farm_5_cents",
+        "field:research/productive-capacity/food180.json#/domestic/national_processing_5_cents"
+      ],
+      "locator": "research/productive-capacity/food180.md#where-a-consumer-dollar-goes",
+      "reason": "Only sum employee compensation from disjoint industry groups in the same national account."
+    },
+    {
+      "source": "claim:food180-waste",
+      "relation": "uses",
+      "targets": [
+        "evidence:food180-accounts",
+        "model:food180-cost",
+        "research/productive-capacity/scarcity.py",
+        "research/productive-capacity/food180.json",
+        "field:research/productive-capacity/food180.json#/domestic/fresh_combined_home_cents",
+        "field:research/productive-capacity/food180.json#/meals/home/combined/net",
+        "field:research/productive-capacity/food180.json#/waste/counter/coverage_pct_at_10pct_productivity_gain",
+        "field:research/productive-capacity/food180.json#/waste/home/coverage_pct_at_10pct_productivity_gain",
+        "field:research/productive-capacity/food180.json#/waste/counter/min_live_days_waste_only_at_mean_value"
+      ],
+      "locator": "research/productive-capacity/food180.md#when-the-saving-pays-for-itself",
+      "reason": "Vary affected sales, payroll, ingredient values and contract timing. Price changes require a separate pass-through choice."
+    },
+    {
+      "source": "claim:food180-waste",
+      "relation": "assumes",
+      "targets": ["assumption:food180-coverage", "assumption:food180-contract", "assumption:stop180-stop"],
+      "locator": "research/productive-capacity/food180.md#when-the-saving-pays-for-itself",
+      "reason": "Use the worldwide export stop for its calendar only. No production losses are transferred to food costs."
+    },
+    {
+      "source": "research/productive-capacity/food180.md",
+      "relation": "context",
+      "targets": [
+        "https://fooddollar.ers.usda.gov/",
+        "research/productive-capacity/bottleneck-files.json#/documents/apples.html",
+        "research/productive-capacity/bottleneck-files.json#/documents/sigala.json",
+        "pmid:40024032",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4826777",
+        "claim:domestic"
+      ],
+      "locator": "research/productive-capacity/food180.md",
+      "reason": "The ERS FAQ explains industry groups. Machine projections, mixed site outcomes, an abstract-only manual comparison and the earlier income example inform interpretation."
+    },
+    {
+      "source": "q:capacity.factory",
+      "relation": "context",
+      "targets": ["claim:food180-inputs", "claim:food180-pay", "claim:food180-waste"],
+      "locator": "research/productive-capacity/food180.md#what-would-change-the-decision",
+      "reason": "The thresholds identify paid hours, yields and control comparisons to collect. Replicated fixed-quality effects remain open."
+    }
+  ]
+}

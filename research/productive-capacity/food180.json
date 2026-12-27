@@ -1,0 +1,352 @@
+{
+  "inputs": {
+    "ers_2025_cents": {
+      "Food at limited-service restaurants": {
+        "farm": 6.9,
+        "all_pay": 50.1,
+        "pay_by_industry": {
+          "Agribusiness": 0.6,
+          "Crops": 0.4,
+          "Livestock": 0.2,
+          "Forestry, fishing, and agricultural services": 0.3,
+          "Food processing": 3.4,
+          "Transportation and storage": 1.5,
+          "Food wholesale": 1.3,
+          "Food retail": 2.0,
+          "Food services": 34.3,
+          "Energy": 1.1,
+          "Finance and insurance": 2.4,
+          "Legal and accounting": 0.9,
+          "Advertising": 1.7
+        }
+      },
+      "Food at full-service restaurants": {
+        "farm": 6.7,
+        "all_pay": 53.6,
+        "pay_by_industry": {
+          "Agribusiness": 0.6,
+          "Crops": 0.4,
+          "Livestock": 0.2,
+          "Forestry, fishing, and agricultural services": 0.3,
+          "Food processing": 3.4,
+          "Transportation and storage": 1.3,
+          "Food wholesale": 1.2,
+          "Food retail": 2.0,
+          "Food services": 39.3,
+          "Energy": 0.8,
+          "Finance and insurance": 2.0,
+          "Legal and accounting": 0.9,
+          "Advertising": 1.1
+        }
+      },
+      "Food at home": {
+        "farm": 18.9,
+        "all_pay": 47.0,
+        "pay_by_industry": {
+          "Agribusiness": 1.9,
+          "Crops": 0.9,
+          "Livestock": 0.6,
+          "Forestry, fishing, and agricultural services": 0.7,
+          "Food processing": 13.0,
+          "Transportation and storage": 3.6,
+          "Food wholesale": 5.7,
+          "Food retail": 16.0,
+          "Food services": 0.3,
+          "Energy": 0.8,
+          "Finance and insurance": 1.7,
+          "Legal and accounting": 0.8,
+          "Advertising": 0.9
+        }
+      }
+    },
+    "ers_2025_million_usd": {
+      "domestic": {
+        "Food": 2083297.5,
+        "Food at home": 921796.5,
+        "Fresh fruits": 27258.4,
+        "Fresh vegetables": 43137.4
+      },
+      "farm_pay": 31433.8,
+      "processing_pay": 165693.6,
+      "fresh_retail_pay": 13045.3
+    },
+    "bea_2017_pay_inputs_output_million_usd": {
+      "1111A0": [
+        1062,
+        20547,
+        38216
+      ],
+      "1111B0": [
+        3149,
+        48075,
+        67413
+      ],
+      "111200": [
+        2497,
+        10655,
+        18806
+      ],
+      "111300": [
+        5182,
+        11723,
+        29958
+      ],
+      "111400": [
+        5456,
+        9635,
+        19868
+      ],
+      "111900": [
+        4823,
+        17494,
+        27160
+      ],
+      "112120": [
+        2179,
+        28922,
+        38538
+      ],
+      "1121A0": [
+        1231,
+        60750,
+        88052
+      ],
+      "112300": [
+        2521,
+        38756,
+        44568
+      ],
+      "112A00": [
+        2761,
+        10239,
+        33065
+      ],
+      "311210": [
+        1576,
+        12912,
+        16381
+      ],
+      "311221": [
+        1565,
+        7503,
+        9737
+      ],
+      "311225": [
+        538,
+        8064,
+        9471
+      ],
+      "311224": [
+        716,
+        29303,
+        32660
+      ],
+      "311230": [
+        1262,
+        7148,
+        10140
+      ],
+      "311300": [
+        4924,
+        27224,
+        37006
+      ],
+      "311410": [
+        5260,
+        23190,
+        32474
+      ],
+      "311420": [
+        4977,
+        25513,
+        33515
+      ],
+      "311513": [
+        3433,
+        39784,
+        47785
+      ],
+      "311514": [
+        2428,
+        16624,
+        23871
+      ],
+      "31151A": [
+        4483,
+        35245,
+        43719
+      ],
+      "311520": [
+        1312,
+        5797,
+        7772
+      ],
+      "311615": [
+        9788,
+        49784,
+        67560
+      ],
+      "31161A": [
+        15290,
+        123898,
+        148627
+      ],
+      "311700": [
+        2049,
+        10766,
+        13818
+      ],
+      "311810": [
+        10867,
+        28176,
+        43112
+      ],
+      "3118A0": [
+        4624,
+        17962,
+        26376
+      ],
+      "311910": [
+        3548,
+        25905,
+        38776
+      ],
+      "311920": [
+        1465,
+        10425,
+        13770
+      ],
+      "311930": [
+        2398,
+        5905,
+        11788
+      ],
+      "311940": [
+        3198,
+        14974,
+        21727
+      ],
+      "311990": [
+        4562,
+        22783,
+        29809
+      ]
+    }
+  },
+  "producer": {
+    "farms": {
+      "industries": 10,
+      "pay_cut_5_cents": 0.3804,
+      "input_cut_1_cents": 0.6331,
+      "input_cut_wins": 5,
+      "pay_pct_to_match_input_cut": 8.3211
+    },
+    "processing": {
+      "industries": 22,
+      "pay_cut_5_cents": 0.6269,
+      "input_cut_1_cents": 0.7625,
+      "input_cut_wins": 14,
+      "pay_pct_to_match_input_cut": 6.081
+    }
+  },
+  "domestic": {
+    "national_farm_5_cents": 0.0754,
+    "national_processing_5_cents": 0.3977,
+    "national_both_5_cents": 0.4731,
+    "fresh_share_home_pct": 7.6368,
+    "fresh_waste_gross_home_cents": 0.03391,
+    "fresh_combined_home_cents": 0.06648
+  },
+  "pay_cents": {
+    "Food at limited-service restaurants": {
+      "farm_pay": 0.9,
+      "processing_pay": 3.4,
+      "services_pay": 34.3,
+      "retail_pay": 2.0
+    },
+    "Food at full-service restaurants": {
+      "farm_pay": 0.9,
+      "processing_pay": 3.4,
+      "services_pay": 39.3,
+      "retail_pay": 2.0
+    },
+    "Food at home": {
+      "farm_pay": 2.2,
+      "processing_pay": 13.0,
+      "services_pay": 0.3,
+      "retail_pay": 16.0
+    }
+  },
+  "meals": {
+    "counter": {
+      "labor_tenth": {
+        "labor": 3.43,
+        "material": 0.0,
+        "net": 3.43,
+        "price_cut": 3.43
+      },
+      "waste_only": {
+        "labor": 0.0,
+        "material": 0.9,
+        "net": 0.4,
+        "price_cut": 0.2
+      },
+      "combined": {
+        "labor": 1.715,
+        "material": 0.9,
+        "net": 2.115,
+        "price_cut": 1.0575
+      },
+      "no_hours_released": {
+        "labor": 0.0,
+        "material": 0.9,
+        "net": -0.1,
+        "price_cut": -0.05
+      }
+    },
+    "home": {
+      "labor_tenth": {
+        "labor": 1.6,
+        "material": 0.0,
+        "net": 1.6,
+        "price_cut": 1.6
+      },
+      "waste_only": {
+        "labor": 0.0,
+        "material": 0.444,
+        "net": -0.056,
+        "price_cut": -0.028
+      },
+      "combined": {
+        "labor": 0.8,
+        "material": 0.444,
+        "net": 0.744,
+        "price_cut": 0.372
+      },
+      "no_hours_released": {
+        "labor": 0.0,
+        "material": 0.444,
+        "net": -0.556,
+        "price_cut": -0.278
+      }
+    }
+  },
+  "waste": {
+    "counter": {
+      "low_value_net": -0.2,
+      "high_value_net": 1.0,
+      "break_even_usd_per_kg": 1.6667,
+      "pay_pct_for_one_cent_net_at_mean_value": 1.7493,
+      "coverage_pct_at_10pct_productivity_gain": 19.242,
+      "min_live_days_waste_only_at_mean_value": 101
+    },
+    "home": {
+      "low_value_net": -0.352,
+      "high_value_net": 0.24,
+      "break_even_usd_per_kg": 3.3784,
+      "pay_pct_for_one_cent_net_at_mean_value": 6.6,
+      "coverage_pct_at_10pct_productivity_gain": 72.6,
+      "min_live_days_waste_only_at_mean_value": null
+    }
+  }
+}
