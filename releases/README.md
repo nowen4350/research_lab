@@ -37,6 +37,10 @@ The PDF checks in `leverage-v1`, `remedy-time-v1`, `remedy-pdfs-v1`, `constraint
 
 | Check | Inputs |
 | --- | --- |
+| `just replay autonomy-v1 autonomy` | Compare [three productive economies](../research/productive-capacity/autonomy.md), Adobe, robot lines, simulated choices and clinical time. Run 23 tests. |
+| `just replay autonomy-v1 autonomy-data` | Use [33 archived records](autonomy-v1.json) to recheck 176 passages, 140 menus and eight hardware task families. The π₁ record is an excerpt. |
+| `just replay autonomy-v1 cached-autonomy proofs/.lake/packages` | Check ten comparisons with [the Lean reader](../proofs/CheckAutonomy.lean). |
+| `just replay autonomy-v1 knowledge` | Review the graph at the tested commit. |
 | `just replay bottlenecks-v1 bottlenecks` | Compare the [shift threshold](../research/productive-capacity/bottlenecks.md), factory rosters, food costs and paid execution. Run 31 tests. |
 | `just replay bottlenecks-v1 bottlenecks-data` | Use [90 frozen files](bottlenecks-v1.json) to rebuild the CPS, training, USDA and industry comparisons and check 87 source passages. |
 | `just replay bottlenecks-v1 cached-bottlenecks proofs/.lake/packages` | Compare eight numerical rows with the [Lean applications](../proofs/Studies/ScarceInputs.lean). |
