@@ -1,0 +1,91 @@
+{
+  "as_of": "2026-12-27",
+  "directory": "afghandoctrine/v1",
+  "search": {
+    "snapshots": ["full-pubmed26n1767-e21942ab6af869c6", "reading-04566c8439fd6f69"],
+    "command": "lab-papers search QUERY --source both --scope abstract --limit 5",
+    "filters": "All years, newest first, no availability restriction",
+    "hits": {
+      "\"FM 3-24\" Afghanistan": 0,
+      "\"SIGAR\" Afghanistan": 0,
+      "\"Taliban\" \"legitimacy\"": 0,
+      "\"Afghan\" \"counterinsurgency\"": 3
+    },
+    "excluded": ["pmid:29533438", "pmid:22427046", "pmid:22173597"],
+    "gap": "All three titles concern medical care. Neither index supplied a manual or an evaluation. Checked USMC and GovInfo copies on the web."
+  },
+  "web_only": {
+    "fm14": {
+      "title": "Army and Marine Corps, FM 3-24 / MCWP 3-33.5, Insurgencies and Countering Insurgencies, 13 May 2014, part 1",
+      "url": "https://www.marines.mil/portals/1/mcwp%203-33.5_part1.pdf",
+      "pages": [18, 20],
+      "at": "Printed pp. 1-8 and 1-10, legitimacy and control",
+      "limit": "USMC indexed passages checked online. Direct PDF retrieval failed, so no offline content check."
+    }
+  },
+  "documents": {
+    "fm06": {
+      "title": "Army and Marine Corps, FM 3-24 / MCWP 3-33.5, Counterinsurgency, 15 December 2006, final manual, CIE Hub mirror",
+      "url": "https://ciehub.info/ref/FM/3-24_2006.pdf",
+      "issuer_url": "https://www.tecom.marines.mil/Portals/162/Docs/FM3-24%20COIN.pdf",
+      "retrieved": "2026-12-27T19:49:14Z",
+      "format": "pdf",
+      "bytes": 13237396,
+      "sha256": "f9dd19fb652c39041bdc908e7f4128cfab1fa24c8d56d5b963af716e2cc171cf",
+      "checks": [
+        {"page": 33, "text": "15 December 2006"},
+        {"page": 33, "text": "legitimacy is the main objective"},
+        {"page": 33, "text": "combination of consent and coercion"},
+        {"page": 33, "text": "voluntarily accept its governance"}
+      ]
+    },
+    "lessons": {
+      "title": "SIGAR 21-46-LL, What We Need to Learn: Lessons from Twenty Years of Afghanistan Reconstruction, August 2021",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-S-PURL-gpo159506/pdf/GOVPUB-S-PURL-gpo159506.pdf",
+      "retrieved": "2026-12-27T19:46:36Z",
+      "format": "pdf",
+      "bytes": 7324924,
+      "sha256": "f00983dae2687209a2a43b7e10a1b97a518b16d83ced715e8e7e68b2bbca71d9",
+      "checks": [
+        {"page": 90, "text": "approximately 90 percent"},
+        {"page": 90, "text": "formal judiciary officials only heard five cases"},
+        {"page": 90, "text": "Taliban intimidation"},
+        {"page": 90, "text": "district governor for dispute resolution"},
+        {"page": 91, "text": "modicum of legitimacy"}
+      ]
+    },
+    "government": {
+      "title": "SIGAR 23-05-IP, Why the Afghan Government Collapsed, November 2022",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-S-PURL-gpo220710/pdf/GOVPUB-S-PURL-gpo220710.pdf",
+      "retrieved": "2026-12-27T19:46:33Z",
+      "format": "pdf",
+      "bytes": 3387575,
+      "sha256": "1f022bf59ebdd4192876828e9920f785e250ff906aa26497f33a57a66072d9b3",
+      "checks": [
+        {"page": 2, "text": "August 2021"},
+        {"page": 2, "text": "exclusion of the Afghan government"},
+        {"page": 3, "text": "centralization, endemic corruption"},
+        {"page": 16, "text": "April 14, 2021"},
+        {"page": 16, "text": "shock to us"},
+        {"page": 19, "text": "February 29, 2020"},
+        {"page": 19, "text": "joint declaration"}
+      ]
+    },
+    "forces": {
+      "title": "SIGAR 23-16-IP, Why the Afghan Security Forces Collapsed, February 2023, final evaluation",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-S-PURL-gpo220547/pdf/GOVPUB-S-PURL-gpo220547.pdf",
+      "retrieved": "2026-12-27T19:46:34Z",
+      "format": "pdf",
+      "bytes": 4348998,
+      "sha256": "20be6b7c10f634fd3cb505727f09d2ea42c95d56c807ee722dac1a4679f9f8ea",
+      "checks": [
+        {"page": 2, "text": "paying their salaries"},
+        {"page": 3, "text": "direct attacks and negotiated surrenders"},
+        {"page": 4, "text": "six short-term factors"},
+        {"page": 4, "text": "eight systemic factors"},
+        {"page": 17, "text": "negotiated surrenders multiplied"},
+        {"page": 45, "text": "maintenance contractors"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:afghandoctrine-marjah",
+      "title": "SIGAR recorded a local official’s account of five formal cases and referrals in Marjah",
+      "status": "observed",
+      "test": "Check 21-46-LL p. 74 n. 415 against the local docket and governor’s referrals. Do not assign the national informal share to the Taliban."
+    },
+    {
+      "id": "assumption:afghandoctrine-followup",
+      "title": "The official could observe subsequent attendance for the referrals he described",
+      "status": "empirical",
+      "test": "Match referral and attendance records for that year. A linked visit missing from the account defeats the categorical premise."
+    },
+    {
+      "id": "claim:afghandoctrine-referrals",
+      "title": "A visit to the governor followed by no attendance fits both delay and selective intimidation",
+      "status": "conditional",
+      "test": "Enumerate three sufficient barriers and reverse the follow-up observation. Check whether nonvisitors faced different constraints."
+    },
+    {
+      "id": "claim:afghandoctrine-collapse",
+      "title": "US doctrine distinguished consent from control. SIGAR attributed collapse to interacting political, material and expectation changes.",
+      "status": "observed",
+      "test": "Compare the manuals to both final evaluations. Look for independent observations of beliefs before material changes and a representative measure of preference."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/afghandoctrine.md",
+      "relation": "reports",
+      "targets": ["claim:afghandoctrine-referrals", "claim:afghandoctrine-collapse"],
+      "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
+      "reason": "Use local service choices and later political decisions to assess how much observed compliance reveals."
+    },
+    {
+      "source": "research/leverage/afghandoctrine.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/afghandoctrine.json",
+        "research/leverage/afghandoctrine-files.json",
+        "research/leverage/afghandoctrine.py",
+        "research/leverage/test_afghandoctrine.py"
+      ],
+      "locator": "research/leverage/afghandoctrine.md#replay",
+      "reason": "Keep the web-only revision distinct from four frozen PDFs. Test dates, roles, missing observations and alternative explanations."
+    },
+    {
+      "source": "evidence:afghandoctrine-marjah",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/afghandoctrine-files.json#/documents/lessons",
+        "field:research/leverage/afghandoctrine.json#/marjah/formal_cases_heard"
+      ],
+      "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
+      "reason": "Separate the official’s recollection in note 415 from the national estimates in notes 411–412 and the inspector’s inference on p. 75."
+    },
+    {
+      "source": "assumption:afghandoctrine-followup",
+      "relation": "calibrated_by",
+      "targets": ["evidence:afghandoctrine-marjah"],
+      "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
+      "reason": "The witness reported a categorical result without providing linked registers."
+    },
+    {
+      "source": "claim:afghandoctrine-referrals",
+      "relation": "assumes",
+      "targets": ["assumption:afghandoctrine-followup"],
+      "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
+      "reason": "A missing record could otherwise look like a failure to attend."
+    },
+    {
+      "source": "claim:afghandoctrine-referrals",
+      "relation": "uses",
+      "targets": ["evidence:afghandoctrine-marjah", "research/leverage/afghandoctrine.py"],
+      "locator": "research/leverage/afghandoctrine.md#five-cases-in-marjah",
+      "reason": "The three binary barriers illustrate observational ambiguity for a reported referral."
+    },
+    {
+      "source": "claim:afghandoctrine-collapse",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/afghandoctrine-files.json#/documents/fm06",
+        "research/leverage/afghandoctrine-files.json#/documents/government",
+        "research/leverage/afghandoctrine-files.json#/documents/forces",
+        "research/leverage/afghandoctrine.json"
+      ],
+      "locator": "research/leverage/afghandoctrine.md#why-the-republic-and-its-forces-fell",
+      "reason": "Compare 2006 paragraph 1-113 and the web-only 2014 pp. 1-8 and 1-10 with 23-05-IP pp. 8 and 11 and 23-16-IP highlights, transmittal and pp. 10 and 38."
+    }
+  ]
+}
