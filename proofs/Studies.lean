@@ -99,3 +99,4 @@ import Studies.WindowLoss
 import Studies.Forum
 import Studies.QueueEntry
 import Studies.ActiveLines
+import Studies.SoftwareInputs

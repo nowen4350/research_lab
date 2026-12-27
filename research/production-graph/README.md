@@ -4,6 +4,7 @@ Start with a reported transaction, a documented component or a quantity of mater
 
 | Question | Result | What to check next |
 | --- | --- | --- |
+| [What supplies a software purchase?](inputmap.md) | Follow 101 inputs to possible industries and check what a national share says about one customer. | [Replay](inputmap.md#replay) and inspect the assumptions. |
 | [Which companies recur across buyers?](distribution.md) | Ingram Micro appears under 14 prime recipients between its 2016 and 2021 changes of ownership. Nine were present before the first deal. | Review an acquisition sample chosen independently of award counts. Check the product on an invoice before inferring its source. |
 | [What do the procurement and paper records show?](procurement.md) | Of 27 mainland-coded subrecipient IDs in the FY2011–26 files, none spans both multiple prime IDs and multiple fiscal years. The US subsidiary checks find connections that country codes miss. | Verify the roles of buyer, reseller, fabricator and owner separately. No estimate of current military dependence follows. |
 | [What can contract descriptions add?](brands.md) | Three awards mention Lexmark alongside device wording under other recipient names. One follows the sale to Xerox. No selected chip maker or mark appears in either window of component descriptions. | Independently check invoices and model numbers before inferring a manufacturer. |

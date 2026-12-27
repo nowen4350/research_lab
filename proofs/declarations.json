@@ -4091,6 +4091,42 @@
         "ResearchLab.fee_threshold"
       ]
     },
+    "ResearchLab.InputShift.allocation": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/InputShift.lean",
+      "uses": []
+    },
+    "ResearchLab.InputShift.any_share": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/ResearchLab/Economics/InputShift.lean",
+      "uses": [
+        "ResearchLab.InputShift.allocation"
+      ]
+    },
+    "ResearchLab.InputShift.change": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/InputShift.lean",
+      "uses": []
+    },
+    "ResearchLab.InputShift.feasible_iff": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/InputShift.lean",
+      "uses": [
+        "ResearchLab.InputShift.allocation"
+      ]
+    },
+    "ResearchLab.InputShift.increase_iff": {
+      "kind": "theorem",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/InputShift.lean",
+      "uses": [
+        "ResearchLab.InputShift.change"
+      ]
+    },
     "ResearchLab.InsuranceSignal.Best": {
       "kind": "def",
       "line": 11,
@@ -18298,6 +18334,24 @@
         "Studies.Software.splitBatch"
       ]
     },
+    "Studies.SoftwareInputs.power": {
+      "kind": "theorem",
+      "line": 10,
+      "path": "proofs/Studies/SoftwareInputs.lean",
+      "uses": [
+        "ResearchLab.InputShift.change",
+        "ResearchLab.InputShift.increase_iff"
+      ]
+    },
+    "Studies.SoftwareInputs.programming": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/Studies/SoftwareInputs.lean",
+      "uses": [
+        "ResearchLab.InputShift.allocation",
+        "ResearchLab.InputShift.any_share"
+      ]
+    },
     "Studies.SolarPower.bypass": {
       "kind": "theorem",
       "line": 55,
@@ -20324,6 +20378,7 @@
     "proofs/ResearchLab/Economics/Geography.lean": "6d3f3e2e7d1059ccdb193e7c3a5fca578137fd300b9ccd627967e3556c59f7dd",
     "proofs/ResearchLab/Economics/GrowthTrade.lean": "50e0ee4b88d5623db682b287c81350f7d134d9f7b9972739b130219614ae8730",
     "proofs/ResearchLab/Economics/Incidence.lean": "6b1f25d36d3980c70213c257682ea5c773f405bd39595ea24dab4314ed250ffe",
+    "proofs/ResearchLab/Economics/InputShift.lean": "cc08a881def9e98b76e3c258f3841138af6518f61bc04335dd0714ddb664e601",
     "proofs/ResearchLab/Economics/InsuranceSignal.lean": "19414c1cd3343b5f4bd29010273ef23fa315821c593bfd0aa32c6f340f7a58be",
     "proofs/ResearchLab/Economics/Intensity.lean": "a3e5382397bd0c52d5e8202355d452382ed97376d17f34c81aa286b3999f94c1",
     "proofs/ResearchLab/Economics/InvestmentShare.lean": "f3d6878ce852e12ed4b44a8b46db27b35643f4b8998bd90c04515e8124ad17b4",
@@ -20482,6 +20537,7 @@
     "proofs/Studies/Shipments.lean": "97dd91a5898a5b00751069d413cd54c676490b4bc3cfde25a2e5e9ff831a010a",
     "proofs/Studies/ShopFloor.lean": "63b879abf659bf84260475c1a07a3fab7921be435932153df52150206bf25ad7",
     "proofs/Studies/Software.lean": "ee702e487ed78fbc9fd0e7e04732558960ccef8ac9797da7455d569746e3d46f",
+    "proofs/Studies/SoftwareInputs.lean": "637933db881879422c3de4194f86fdc8051dda0260ad8dcf4abbff1c7ab16362",
     "proofs/Studies/SolarPower.lean": "b6c3f35aa8d50f9e5e2420218df22992f44e766637c69eef1a6b91af314ac55e",
     "proofs/Studies/Staging.lean": "cfc372b99a5599b5b7938ebe30c8fe117c4ba73dffa8f2acbfea6df04b2b783c",
     "proofs/Studies/Strait.lean": "957cc765e606ec4ceb53093a5c114c085cd8ca4215ef456ee80aae109908eb9e",

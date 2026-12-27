@@ -1,0 +1,146 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:inputmap-table",
+      "title": "The 2017 supply block has 356 positive producer industries for custom programming. The primary industry contributes 116107 of 269868 million dollars.",
+      "status": "observed",
+      "test": "Rebuild the positive output cells from the original supply sheet. Verify the ownership, own-use and import boundary before matching buyers."
+    },
+    {
+      "id": "claim:inputmap-buyer",
+      "title": "A one percent group can obtain any fraction of its recorded programming output from the primary industry under aggregate balance alone.",
+      "status": "conditional",
+      "test": "Enumerate feasible two-by-two allocations, then impose independent evidence of customer eligibility."
+    },
+    {
+      "id": "claim:inputmap-shift",
+      "title": "Removing 0.5 of a unit of programming demand and adding 0.125 of hosting raises the power requirement and lowers the grain requirement at fixed 2017 coefficients.",
+      "status": "conditional",
+      "test": "Change the replacement ratio and output volume. Obtain matched physical meter and demand data before interpreting this as a technology effect."
+    },
+    {
+      "id": "assumption:inputmap-population",
+      "title": "The group is a slice of the same positive domestic output value. Additional restrictions on cells are unknown.",
+      "status": "scenario",
+      "test": "Compare the same population, period, units and market boundary before conditioning on a buyer."
+    },
+    {
+      "id": "assumption:inputmap-bundle",
+      "title": "The same accepted service can be delivered with 0.5 programming and 0.125 additional hosting in 2017 final-demand units at unchanged upstream coefficients.",
+      "status": "scenario",
+      "test": "Measure changes in accepted services, production technology, prices, capital orders and paid operation in a paired comparison."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/production-graph/inputmap.md",
+      "relation": "reports",
+      "targets": [
+        "claim:inputmap-buyer",
+        "claim:inputmap-shift"
+      ],
+      "locator": "research/production-graph/inputmap.md#which-graph-answers-which-question",
+      "reason": "Keep the allocation range separate from the accounting scenario."
+    },
+    {
+      "source": "research/production-graph/inputmap.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/inputmap.py",
+        "research/production-graph/test_inputmap.py",
+        "research/production-graph/inputmap.json",
+        "proofs/CheckSoftwareInputs.lean",
+        "data/collections/gleif-v1.json",
+        "data/collections/gleif.py",
+        "research/production-graph/inputs.md",
+        "research/production-graph/procurement.md",
+        "research/production-graph/product_graph.py"
+      ],
+      "locator": "research/production-graph/inputmap.md#replay",
+      "reason": "Distinguish the legal and physical catalogs, purchase and output accounts, open hypotheses and executable comparisons."
+    },
+    {
+      "source": "evidence:inputmap-table",
+      "relation": "uses",
+      "targets": [
+        "data/collections/production-v1.json#/sources/bea",
+        "data/collections/inputs.py",
+        "research/production-graph/inputmap.py",
+        "field:research/production-graph/inputmap.json#/benchmark/supply/541511/industries",
+        "field:research/production-graph/inputmap.json#/benchmark/supply/541511/largest_m",
+        "field:research/production-graph/inputmap.json#/benchmark/supply/541511/total_m",
+        "field:research/production-graph/inputmap.json#/benchmark/paths/541511/inputs",
+        "field:research/production-graph/inputmap.json#/benchmark/paths/518200/inputs"
+      ],
+      "locator": "research/production-graph/inputmap.md#following-one-purchase",
+      "reason": "Read the Use and Supply industry blocks separately. Multiple possible producers do not multiply purchases."
+    },
+    {
+      "source": "claim:inputmap-buyer",
+      "relation": "uses",
+      "targets": [
+        "evidence:inputmap-table",
+        "lean:ResearchLab.InputShift.allocation",
+        "field:research/production-graph/inputmap.json#/programming_one_percent_group/0",
+        "field:research/production-graph/inputmap.json#/programming_one_percent_group/1"
+      ],
+      "locator": "research/production-graph/inputmap.md#when-a-prior-says-little",
+      "reason": "Hold the national margins fixed as the buyer assignment varies."
+    },
+    {
+      "source": "claim:inputmap-buyer",
+      "relation": "assumes",
+      "targets": [
+        "assumption:inputmap-population"
+      ],
+      "locator": "research/production-graph/inputmap.md#when-a-prior-says-little",
+      "reason": "Only nonnegativity and the margins constrain the hypothetical allocation."
+    },
+    {
+      "source": "claim:inputmap-buyer",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.InputShift.feasible_iff",
+        "lean:ResearchLab.InputShift.any_share",
+        "lean:Studies.SoftwareInputs.programming"
+      ],
+      "locator": "research/production-graph/inputmap.md#when-a-prior-says-little",
+      "reason": "Both source groups have capacity for the whole slice."
+    },
+    {
+      "source": "claim:inputmap-shift",
+      "relation": "uses",
+      "targets": [
+        "data/collections/production-v1.json#/sources/bea",
+        "data/collections/inputs.py",
+        "research/production-graph/inputmap.py",
+        "lean:ResearchLab.InputShift.change",
+        "field:research/production-graph/inputmap.json#/half_removed_eighth_added/221100/change_pct",
+        "field:research/production-graph/inputmap.json#/half_removed_eighth_added/1111B0/change_pct",
+        "field:research/production-graph/inputmap.json#/half_removed_eighth_added/334413/change_pct",
+        "example:proofs/CheckSoftwareInputs.lean:9"
+      ],
+      "locator": "research/production-graph/inputmap.md#replacing-some-programming-with-hosting",
+      "reason": "Compare programming and hosting columns at one price basis without adding direct purchases."
+    },
+    {
+      "source": "claim:inputmap-shift",
+      "relation": "assumes",
+      "targets": [
+        "assumption:inputmap-bundle"
+      ],
+      "locator": "research/production-graph/inputmap.md#replacing-some-programming-with-hosting",
+      "reason": "The change in final demand is illustrative. There is no forecast of energy consumption."
+    },
+    {
+      "source": "claim:inputmap-shift",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.InputShift.increase_iff",
+        "lean:Studies.SoftwareInputs.power"
+      ],
+      "locator": "research/production-graph/inputmap.md#replacing-some-programming-with-hosting",
+      "reason": "Use the two positive power coefficients at their printed precision to compute the threshold."
+    }
+  ]
+}

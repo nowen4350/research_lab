@@ -239,6 +239,7 @@ verify-proofs:
     cd proofs && lake env lean CheckShiftingPower.lean
     cd proofs && lake env lean CheckQueueEntry.lean
     cd proofs && lake env lean CheckActiveLines.lean
+    cd proofs && lake env lean CheckSoftwareInputs.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1203,3 +1204,16 @@ verify-reach-data root=".local":
     just verify-automakers-data {{quote(root)}}
     just verify-steelgraph-data {{quote(root)}}
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reach.py --root {{quote(root)}}
+
+verify-cached-inputmap packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.SoftwareInputs && lake env lean CheckSoftwareInputs.lean
+
+verify-inputmap:
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/inputmap.py
+    uv run --locked --offline python -m pytest -q research/production-graph/test_inputmap.py
+
+verify-inputmap-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/inputmap.py --root {{quote(root)}}

@@ -119,3 +119,4 @@ import ResearchLab.Economics.InsuranceSignal
 import ResearchLab.Economics.ShiftingPower
 import ResearchLab.Economics.FreeEntry
 import ResearchLab.Economics.SpatialCost
+import ResearchLab.Economics.InputShift
