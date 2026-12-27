@@ -1,0 +1,137 @@
+{
+  "nodes": [
+    {
+      "id": "claim:delegation-iraq",
+      "title": "A Blackwater leader ignored orders and the four later pardons concerned other people",
+      "status": "observed",
+      "test": "Match the shift leader against the four appellants, subsequent prison sentences and grantees. Check who actually issued the orders."
+    },
+    {
+      "id": "claim:delegation-mali",
+      "title": "The reported move to Africa Corps gave Russian superiors a larger approval role in Mali",
+      "status": "conditional",
+      "test": "Seek paired denials and compliance before and after the handover. Check whether the same people and decisions were covered."
+    },
+    {
+      "id": "claim:delegation-harm",
+      "title": "Cheaper software can raise or lower violence under different financing and review constraints",
+      "status": "conditional",
+      "test": "Track switching after a refusal and civilian harm in a fixed population, including work moved to another provider."
+    },
+    {
+      "id": "assumption:delegation-review",
+      "title": "Entry or timely oversight responds to lower software cost and the decision maker may favor or oppose restraint",
+      "status": "scenario",
+      "test": "Compare applications, review delays and implemented vetoes at unchanged eligibility. Check the sponsor’s objective separately."
+    },
+    {
+      "id": "evidence:delegation-contract",
+      "title": "US payment, embassy direction, Iraqi licensing and US criminal proceedings",
+      "status": "observed",
+      "test": "Distinguish the license decision and nonrenewal notice from an effective exit. Check the separate federal proceedings by person."
+    },
+    {
+      "id": "evidence:delegation-handover",
+      "title": "Malian accounts of financing, approval and institutional succession",
+      "status": "observed",
+      "test": "Review the interview notes, distinguish the two reports by one organization and check Malian payments independently."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/delegation.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delegation-iraq",
+        "claim:delegation-mali",
+        "claim:delegation-harm"
+      ],
+      "locator": "research/leverage/delegation.md#replay",
+      "reason": "Compare decisions in two histories and distinguish an unmeasured software scenario."
+    },
+    {
+      "source": "research/leverage/delegation.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/delegation.json",
+        "research/leverage/delegation-files.json",
+        "research/leverage/delegation.py",
+        "research/leverage/test_delegation.py"
+      ],
+      "locator": "research/leverage/delegation.md#replay",
+      "reason": "Preserve the dated coding, local source checks and falsifying examples."
+    },
+    {
+      "source": "evidence:delegation-contract",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/delegation-files.json#/documents/cbo",
+        "research/leverage/delegation-files.json#/documents/hearing",
+        "research/leverage/delegation-files.json#/documents/court",
+        "research/leverage/delegation-files.json#/documents/license",
+        "research/leverage/delegation-files.json#/documents/sentences",
+        "research/leverage/delegation-files.json#/documents/pardons"
+      ],
+      "locator": "research/leverage/delegation.md#iraq",
+      "reason": "Compare the payer and the company’s description of direction with the opinion, host decision, dated sentences and clemency."
+    },
+    {
+      "source": "claim:delegation-iraq",
+      "relation": "uses",
+      "targets": [
+        "evidence:delegation-contract",
+        "research/leverage/delegation.json",
+        "research/leverage/delegation.py"
+      ],
+      "locator": "research/leverage/delegation.md#iraq",
+      "reason": "The command breach and the pardons refer to different people. Match the two sets using the archived records."
+    },
+    {
+      "source": "evidence:delegation-handover",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/delegation-files.json#/documents/sentry",
+        "research/leverage/delegation-files.json#/documents/followup"
+      ],
+      "locator": "research/leverage/delegation.md#mali",
+      "reason": "Read the Malian funding and clearance accounts alongside the successor’s reported approval requirement."
+    },
+    {
+      "source": "claim:delegation-mali",
+      "relation": "uses",
+      "targets": [
+        "evidence:delegation-handover",
+        "research/leverage/delegation.json"
+      ],
+      "locator": "research/leverage/delegation.md#mali",
+      "reason": "Personnel continuity and a change of authority support an institutional shift. Compliance remains unobserved."
+    },
+    {
+      "source": "research/leverage/delegation.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/delegation-files.json#/documents/russia"
+      ],
+      "locator": "research/leverage/delegation.md#mali",
+      "reason": "The AP account concerns organization funding and the mutiny settlement in Russia. Neither establishes a Mali-specific decision."
+    },
+    {
+      "source": "claim:delegation-harm",
+      "relation": "assumes",
+      "targets": [
+        "assumption:delegation-review"
+      ],
+      "locator": "research/leverage/delegation.md#would-cheaper-ai-increase-violence",
+      "reason": "The direction depends on which constraint changes and whose decision binds."
+    },
+    {
+      "source": "research/leverage/delegation.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power"
+      ],
+      "locator": "research/leverage/delegation.md#would-cheaper-ai-increase-violence",
+      "reason": "The leverage question motivates testing whether a refusal takes effect. These histories do not measure a software shock."
+    }
+  ]
+}
