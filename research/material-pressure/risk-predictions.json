@@ -1,0 +1,75 @@
+{
+  "plan": "36089c789c4bf01dd8312632e96b0025a1ee37d45f5a6f30299559dc3977ed55",
+  "files": {
+    "risk_data.py": "a4f26ff5bc618d9362283510615880af9d248a8d6c20d22b92e6d4abf41c3da6",
+    "risk_predict.py": "1e5011d434d7a71356fcf8524d480fe85183ce69238b50ffa97042ed394f8b71",
+    "risk-evidence.json": "18d56c88f71658db3291e2059ae3d8332170772ba806088ff0fe749a52dfcbd6",
+    "../continuity/annual_mines.py": "bd9e709004b28098070a6c134b852f03c57853049970843eada1b147ac96bf2e"
+  },
+  "previous_sources": "729e7548c3a62dca2665d54cd1b93d50110e3f9487a5bdc74a687f509604ab98",
+  "numpy": "2.5.5",
+  "fits": 126,
+  "max_steps": 7,
+  "predictions": 73314,
+  "per_model": {
+    "context": 10752,
+    "history": 10752,
+    "lead": 8802,
+    "physical": 10752,
+    "pressure": 10752,
+    "prices": 10752,
+    "usa": 10752
+  },
+  "audit": {
+    "evidence": {
+      "reused": 55,
+      "new": 20,
+      "passages": 29
+    },
+    "events": {
+      "prio-acd": 2816,
+      "nonstate": 1821,
+      "onesided": 1408
+    },
+    "copper": {
+      "rows": 147018,
+      "ambiguous": 10,
+      "unknown": 1,
+      "unique": 2398
+    },
+    "countries": 169,
+    "wgi_regions": 207,
+    "wgi_without_mapping": 38,
+    "flow": {
+      "test_complete": 1792,
+      "test_start": 1859,
+      "train_complete": 1457,
+      "train_start": 1521
+    },
+    "loss": {
+      "test_ln_income": 67,
+      "test_ln_population": 11,
+      "train_ge": 1,
+      "train_ln_income": 63,
+      "train_ln_population": 9
+    },
+    "mine_coverage": {
+      "test_mine_absent": 1194,
+      "test_mine_nil": 21,
+      "test_mine_positive": 573,
+      "test_mine_unknown": 4,
+      "test_refinery_absent": 1309,
+      "test_refinery_nil": 18,
+      "test_refinery_positive": 462,
+      "test_refinery_unknown": 3,
+      "train_mine_absent": 1010,
+      "train_mine_nil": 20,
+      "train_mine_positive": 427,
+      "train_refinery_absent": 1067,
+      "train_refinery_nil": 15,
+      "train_refinery_positive": 375
+    }
+  },
+  "prediction_digest": "92f0ca59700c512481cda23531fc05350f7d3e9769adc3f821053b4f99fcd486",
+  "lock_digest": "6bb6dadcfb025f25f3955942465046a98264b041f2b421c88a67fa7a3773a707"
+}
