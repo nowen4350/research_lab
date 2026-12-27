@@ -1,0 +1,68 @@
+{
+  "parent": "6bb6dadcfb025f25f3955942465046a98264b041f2b421c88a67fa7a3773a707",
+  "correction": {
+    "repair.py": "4f3abfdb02ad778a7f485ddda16cb273837b79306cd4c6f6e51be549d7898085",
+    "repair-plan.md": "c8f9b1c0c427f5a62573165a1de3896858b0c80682c01886533e379d3f7108d4",
+    "repair_predict.py": "4cac300ba5e0afaf80cfa40f1491f613aea468a450a17be21ba180cdb8bbeebf"
+  },
+  "record_check": {
+    "rows": {
+      "ok": 89869,
+      "outside": 1810,
+      "fixed": 119,
+      "out": 170382
+    },
+    "stages": {
+      "Mine production of copper": 5,
+      "Mine production of gold": 18,
+      "Mine production of lead": 5,
+      "Mine production of zinc": 9,
+      "Production of crude petroleum": 36,
+      "Production of diamond": 20,
+      "Production of natural gas": 20,
+      "Production of primary magnesium metal": 1,
+      "Production of refined copper": 5
+    },
+    "inputs": 82,
+    "source_digest": "db28400df2ba1c05368e292c80233d313431a2d336ed90936f0ff923fcab6670"
+  },
+  "prediction_changes": 3351,
+  "new": {
+    "plan": "36089c789c4bf01dd8312632e96b0025a1ee37d45f5a6f30299559dc3977ed55",
+    "files": {
+      "risk_data.py": "a4f26ff5bc618d9362283510615880af9d248a8d6c20d22b92e6d4abf41c3da6",
+      "risk_predict.py": "1e5011d434d7a71356fcf8524d480fe85183ce69238b50ffa97042ed394f8b71",
+      "risk-evidence.json": "18d56c88f71658db3291e2059ae3d8332170772ba806088ff0fe749a52dfcbd6",
+      "../continuity/annual_mines.py": "bd9e709004b28098070a6c134b852f03c57853049970843eada1b147ac96bf2e"
+    },
+    "previous_sources": "729e7548c3a62dca2665d54cd1b93d50110e3f9487a5bdc74a687f509604ab98",
+    "numpy": "2.5.5",
+    "fits": 126,
+    "max_steps": 7,
+    "predictions": 73314,
+    "per_model": {
+      "context": 10752,
+      "history": 10752,
+      "lead": 8802,
+      "physical": 10752,
+      "pressure": 10752,
+      "prices": 10752,
+      "usa": 10752
+    },
+    "audit": {
+      "copper": {
+        "rows": 147018,
+        "ambiguous": 0,
+        "unknown": 1,
+        "unique": 2418
+      },
+      "changed_local_inputs": {
+        "mine": 6,
+        "refinery": 6
+      }
+    },
+    "prediction_digest": "3c51bec2320194e8ec0419b242fce77452e6129cbbbab9f87e7fbf508cc7a7c6",
+    "lock_digest": "2a6f11d4e51a78a06042ad1df65fdbe69524307fcf66101b96a5a698cdf490de"
+  },
+  "correction_lock": "c47a4bbbef2bdc59e2dd367a911d4a965dac6149566d2e459afdaa19e2081b7a"
+}
