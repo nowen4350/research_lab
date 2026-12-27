@@ -1,0 +1,79 @@
+{
+  "as_of": "2026-12-27 UTC",
+  "library": {
+    "pubmed": "full-pubmed26n1767-e21942ab6af869c6",
+    "arxiv": "reading-04566c8439fd6f69",
+    "scope": "lab-papers search QUERY --scope abstract --limit N, both indexes, all years, newest, before web. Query, N, PubMed count, arXiv count.",
+    "results": [
+      [
+        "\"steel production\" satellite emissions",
+        6,
+        0,
+        0
+      ],
+      [
+        "\"steel plants\" emissions China",
+        4,
+        10,
+        0
+      ]
+    ],
+    "gap": "First four of second query (PMIDs 41370956, 41264878, 36240454, 35971697) did not supply a matched bilateral crude-steel ledger. No title hit used as evidence. Library does not cover company and regulatory tables systematically."
+  },
+  "documents": {
+    "worldsteel.html": {
+      "url": "https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2025/",
+      "bytes": 445105,
+      "sha256": "3f501cc493c97663af5229598e70fd5dd5e3f15be8d170c7526d195e83dd51aa",
+      "scope": "World Steel in Figures 2025. Crude steel production by process, 2024. Both rows flagged e. China excludes the separate Taiwan, China row."
+    },
+    "method.pdf": {
+      "url": "https://raw.githubusercontent.com/climatetracecoalition/emissions-methodology/main/Sector-Methodologies/1-Sectors/manufacturing/iron-and-steel-manufacturing/IronandSteelProductionEmissions-ManufacturingandIndustrialProcessesSector-v5.11.0.pdf",
+      "bytes": 1910287,
+      "sha256": "22fca8f19319c35d63e7a958b63fe920bd3d1aef8b42a894070fe3b99d7b5300",
+      "scope": "Climate TRACE / TransitionZero, Iron and Steel V5.11, September 2026. Sections 2.1–2.2 and 4.3. Method reference, no release identifier in site rows."
+    },
+    "ussteel.pdf": {
+      "url": "https://www.ussteel.com/documents/40705/12209565/FINAL%2BUSS_2024%2BAnnual%2BReport_with10K_%28no%2Bexhibits%29.pdf/113ee2e8-e195-469e-25dd-4406df13824e?download=true&t=1768301041262&version=1.0",
+      "bytes": 16166247,
+      "sha256": "1c71bd1aafd904ba3dcc0d978bf88efcbd2130135532dd4120087c19256f74e9",
+      "scope": "US Steel 2024 annual report. PDF pp. 14–15, 24–25, 126. Net tons, works and operating scope, idle works and unaudited five-year operating summary."
+    },
+    "ussghg.pdf": {
+      "url": "https://www.ussteel.com/documents/d/home/uss_2024-sustainability-report_final",
+      "bytes": 24082054,
+      "sha256": "ad29bcc9a1191a57fc0d99f56062ac024ff2e114b7b0063c6ff2dc2d1e85cd6a",
+      "scope": "US Steel 2024 sustainability report. PDF pp. 117–118. Corporate total and North American segment Scope 1 intensities, with perimeter notes."
+    },
+    "baocn.pdf": {
+      "url": "https://dataclouds.cninfo.com.cn/shgonggao/2025/2025-04-26/6f27dbe121e511f0921ffa163e957f7a.pdf",
+      "bytes": 1999933,
+      "sha256": "0f607360d5977d9ede8ade0fc4c9de176545b04c30ec269059dd7754b4ebebaa",
+      "scope": "Baoshan Iron & Steel Co 2024 annual report. PDF pp. 5, 21, 59–60, 131, 226–227. Bases, steel, NOx actuals, direct and indirect Baowu stake, subsidiary holdings."
+    },
+    "baoghg.pdf": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223329096.PDF",
+      "bytes": 42195727,
+      "sha256": "ddaab24226ef441abc5acb6af96ea036e7e016bc1bc41bd12bc9dcb14ca687e4",
+      "scope": "Baoshan 2024 sustainability report. PDF pp. 40 and 80, four steel bases, 2024 column. The two direct values disagree. Retain both. Row order in each saved vector is combined, direct, indirect (10,000 t CO2e), then combined intensity per tonne of crude steel."
+    },
+    "epa.zip": {
+      "url": "https://www.epa.gov/system/files/other-files/2024-10/2023_data_summary_spreadsheets.zip",
+      "bytes": 28389973,
+      "sha256": "895349c8008b7962dba68659c8187cec6b340d68be84ccb3f0e7fb6037bf8345",
+      "scope": "US EPA GHGRP, 2023, October 2024 summary release. ghgp_data_2023.xlsx, Direct Point Emitters A, C, O. Non-biogenic CO2, all reported subparts."
+    },
+    "USA.json": {
+      "url": "https://api.climatetrace.org/v6/assets?countries=USA&subsectors=iron-and-steel&year=2024&limit=1000&gas=co2",
+      "bytes": 35986,
+      "sha256": "6a43d225ab14c45998033722e2fdbbb79d0ac24ba3cdcfb302c58a922aba1755",
+      "scope": "Climate TRACE v6 asset API, 2024. Stored deterministic projection only. See project() in steelgraph.py. Omits thumbnails, owner names and unrelated metadata. Single page below limit."
+    },
+    "CHN.json": {
+      "url": "https://api.climatetrace.org/v6/assets?countries=CHN&subsectors=iron-and-steel&year=2024&limit=1000&gas=co2",
+      "bytes": 194059,
+      "sha256": "a97f7ba02b6659bd38bbee472b8615196cb749ec92757e5b844fc791145b019a",
+      "scope": "Climate TRACE v6 asset API, 2024. Stored deterministic projection only. See project() in steelgraph.py. Omits thumbnails, owner names and unrelated metadata. Single page below limit."
+    }
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "inputs": {
+    "US_kt_net_2024_2023": {
+      "Gary": [5665.0, 5587.0],
+      "Mon Valley": [2724.0, 2650.0],
+      "Granite City": [0, 1162.0],
+      "Great Lakes": [0, 0],
+      "Mini Mill": [2838.0, 2953.0],
+      "Tubular": [575.0, 568.0]
+    },
+    "US_Kosice_kt_net_2024_2023": [3832.0, 4395.0],
+    "US_world_kt_net_2024_2023": [15634.0, 17315.0],
+    "US_scope1_corporate_Mt": 22.83,
+    "US_scope1_intensities": [1.68, 0.2, 0.37],
+    "EPA_CO2_t_2023": {
+      "Mini Mill": 380121.7,
+      "Granite City": 1697022.5,
+      "Mon Valley": 3575970.5,
+      "Tubular": 202867.7,
+      "Gary": 10812591.6
+    },
+    "CN_capacity_output_10kt": [5473.0, 5321.0],
+    "CN_four_bases_ghg": {
+      "p40": [
+        10622.0,
+        10635.0,
+        -14.0,
+        2.0
+      ],
+      "p80": [
+        10622.0,
+        10634.0,
+        -14.0,
+        2.0
+      ]
+    },
+    "CN_nox_t": {
+      "Baoshan": 6496.7,
+      "Qingshan": 4123.4,
+      "Dongshan": 5513.0,
+      "Meishan": 1961.6
+    },
+    "CN_issuer_pct": {
+      "Baoshan": 100,
+      "Qingshan": 100.0,
+      "Dongshan": 90.0,
+      "Meishan": 77.04
+    },
+    "Baowu_pct": 63.1,
+    "worldsteel": {
+      "USA": {
+        "Mt": 79.5,
+        "oxygen_pct": 28.2,
+        "electric_pct": 71.8
+      },
+      "CHN": {
+        "Mt": 1005.1,
+        "oxygen_pct": 89.9,
+        "electric_pct": 10.2
+      }
+    },
+    "trace": {
+      "USA": {
+        "sites": {
+          "Mini Mill": {
+            "asset": 1567109,
+            "owners": [
+              "E100001010266"
+            ],
+            "route": "EAF",
+            "steel_t": 3249220,
+            "co2_t": 558866
+          },
+          "Mon Valley": {
+            "asset": 1567142,
+            "owners": [
+              "E100000001319"
+            ],
+            "route": "BF/BOF",
+            "steel_t": 1808446,
+            "co2_t": 2531825
+          },
+          "Tubular": {
+            "asset": 1567143,
+            "owners": [
+              "E100000001319"
+            ],
+            "route": "EAF",
+            "steel_t": 1122842,
+            "co2_t": 193129
+          },
+          "Gary": {
+            "asset": 1567144,
+            "owners": [
+              "E100000001319"
+            ],
+            "route": "BF/BOF",
+            "steel_t": 5081506,
+            "co2_t": 7114108
+          },
+          "Granite City": {
+            "asset": 1567145,
+            "owners": [
+              "E100000001319"
+            ],
+            "route": "BF/BOF",
+            "steel_t": 743199,
+            "co2_t": 1040479
+          },
+          "Great Lakes": {
+            "asset": 1567313,
+            "owners": [
+              "E100000001319"
+            ],
+            "route": "BOF",
+            "steel_t": 0,
+            "co2_t": 0
+          }
+        },
+        "routes": {
+          "BF/BOF": [7, 7, 17269669, 24177536],
+          "BF/BOF,EAF": [1, 1, 5057562, 6636603],
+          "BOF": [2, 1, 649125, 941232],
+          "DRI-EAF": [1, 1, 2453713, 557484],
+          "EAF": [64, 60, 54022074, 11270360]
+        },
+        "steel_t": 79452144,
+        "co2_t": 43583215,
+        "points": 75,
+        "positive_points": 70,
+        "distinct_owner_ids": 31,
+        "repeated_owner_ids": 9,
+        "owner_edges": 73,
+        "no_owner": 2,
+        "no_owner_t": 1044301,
+        "multi_owner": 0,
+        "multi_owner_t": 0
+      },
+      "CHN": {
+        "sites": {
+          "Dongshan": {
+            "asset": 1566499,
+            "owners": [
+              "E100000121815"
+            ],
+            "route": "BF/BOF,DRI-EAF",
+            "steel_t": 8708048,
+            "co2_t": 16545291
+          },
+          "Qingshan": {
+            "asset": 1566560,
+            "owners": [
+              "E100000123212"
+            ],
+            "route": "BF/BOF",
+            "steel_t": 13681607,
+            "co2_t": 25995053
+          },
+          "Meishan": {
+            "asset": 1566601,
+            "owners": [
+              "E100000122373"
+            ],
+            "route": "BF/BOF",
+            "steel_t": 6821205,
+            "co2_t": 12960290
+          },
+          "Baoshan": {
+            "asset": 32440567,
+            "owners": [
+              "E100000122571"
+            ],
+            "route": "BF/BOF,EAF",
+            "steel_t": 15065845,
+            "co2_t": 24352667
+          }
+        },
+        "routes": {
+          "BF/BOF": [222, 191, 583930887, 1109468686],
+          "BF/BOF,DRI-EAF": [1, 1, 8708048, 16545291],
+          "BF/BOF,EAF": [40, 37, 187179983, 299695684],
+          "BOF": [5, 2, 1777453, 3061513],
+          "BOF,EAF": [1, 1, 1463504, 1568341],
+          "DRI-EAF": [2, 2, 2684690, 2193653],
+          "EAF": [137, 126, 85118420, 25626991],
+          "IF": [1, 1, 149744, 76600]
+        },
+        "steel_t": 871012729,
+        "co2_t": 1458236758,
+        "points": 408,
+        "positive_points": 361,
+        "distinct_owner_ids": 403,
+        "repeated_owner_ids": 6,
+        "owner_edges": 410,
+        "no_owner": 0,
+        "no_owner_t": 0,
+        "multi_owner": 1,
+        "multi_owner_t": 1052834
+      }
+    }
+  },
+  "results": {
+    "all_routes": {
+      "extra_t": {
+        "USA": 795000,
+        "CHN": 10051000
+      },
+      "growth_pct": {
+        "USA": 1,
+        "CHN": 1
+      },
+      "US_over_CN_for_level_tie": 12.642767,
+      "CN_over_US_for_growth_tie": 1.0,
+      "US_minus_CN_t_full_US_half_CN": -4230500,
+      "full_US_half_CN_rounding_range_t": [
+        -4231250,
+        -4229750
+      ]
+    },
+    "electric_only": {
+      "extra_t": {
+        "USA": 570810,
+        "CHN": 1025202
+      },
+      "growth_pct": {
+        "USA": 0.718,
+        "CHN": 0.102
+      },
+      "US_over_CN_for_level_tie": 1.796048,
+      "CN_over_US_for_growth_tie": 7.039216,
+      "US_minus_CN_t_full_US_half_CN": 58209,
+      "full_US_half_CN_rounding_range_t": [54914, 61504]
+    },
+    "trace_CN_over_US": {
+      "steel_t": 10.9627,
+      "co2_t": 33.4587
+    },
+    "countries": {
+      "USA": {
+        "sites": 75,
+        "positive": 70,
+        "asset_output_over_national_pct": 99.9398,
+        "asset_tCO2_per_t": 0.5485,
+        "BF_BOF_tCO2_per_t": 1.4,
+        "EAF_tCO2_per_t": 0.2086,
+        "issuer_t": 10706594,
+        "issuer_share_pct": 13.4674,
+        "matched_model_t": 12005213,
+        "matched_model_CO2_t": 11438407,
+        "signed_gap_t": 1298619,
+        "scaled_matched_t": 12012444,
+        "scaled_min_reassigned_t": 2017994,
+        "scaled_min_L1_t": 4035988,
+        "foreign_t": 3476332,
+        "foreign_share_of_issuer_pct": 24.5107,
+        "site_gap_t": {
+          "Gary": -57696,
+          "Mon Valley": -662725,
+          "Granite City": 743199,
+          "Great Lakes": 0,
+          "Mini Mill": 674630,
+          "Tubular": 601211
+        },
+        "site_L1_t": 2739460,
+        "min_reassigned_ex_mini_t": 1343905,
+        "EPA_CO2_per_t_2023": {
+          "Mini Mill": 0.1419,
+          "Granite City": 1.6099,
+          "Mon Valley": 1.4875,
+          "Tubular": 0.3937,
+          "Gary": 2.1333
+        }
+      },
+      "CHN": {
+        "sites": 409,
+        "positive": 361,
+        "asset_output_over_national_pct": 86.6593,
+        "asset_tCO2_per_t": 1.6742,
+        "BF_BOF_tCO2_per_t": 1.9,
+        "EAF_tCO2_per_t": 0.3011,
+        "issuer_t": 53210000,
+        "issuer_share_pct": 5.294,
+        "matched_model_t": 44276705,
+        "matched_model_CO2_t": 79853301,
+        "signed_gap_t": -8933295,
+        "scaled_matched_t": 51092843,
+        "scaled_min_reassigned_t": 1867209,
+        "scaled_min_L1_t": 3734418,
+        "four_base_output_interval_t": [52962593, 53245615],
+        "min_reassigned_printed_total_t": 1879678,
+        "direct_tCO2e_per_issuer_t": {
+          "p40": 1.9987,
+          "p80": 1.9985
+        },
+        "nox_t": 18094.7,
+        "nox_kg_per_model_t": {
+          "Baoshan": 0.4312,
+          "Qingshan": 0.3014,
+          "Dongshan": 0.6331,
+          "Meishan": 0.2876
+        },
+        "nox_rate_ratio": 2.2015,
+        "nox_share_distance_pct": 12.6775,
+        "stake_weighted_model_t": 41839752
+      }
+    }
+  }
+}

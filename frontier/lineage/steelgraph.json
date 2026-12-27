@@ -1,0 +1,211 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:steelgraph-process",
+      "title": "2024 territorial crude steel and estimated electric shares",
+      "status": "observed",
+      "test": "Check the two flagged process rows against the 2025 edition, keeping Taiwan separate and preserving rounding."
+    },
+    {
+      "id": "evidence:steelgraph-assets",
+      "title": "Reported model outputs, route labels and ownership IDs for US and Chinese steel assets",
+      "status": "observed",
+      "test": "Reproduce all 484 activity-factor identities, duplicate and owner counts, and the ten site crosswalks. Inspect changes in the calibration and coverage rules."
+    },
+    {
+      "id": "evidence:steelgraph-works",
+      "title": "Issuer output schedules, operating perimeters, Baoshan interests and four-base greenhouse gas denominator",
+      "status": "observed",
+      "test": "Reconcile the two US operating years to worldwide less Slovakia, verify idle dates and compare the four-base denominator with issuer tonnage."
+    },
+    {
+      "id": "assumption:steelgraph-sites",
+      "title": "Reviewed sites represent disjoint reporting groups within the national totals",
+      "status": "empirical",
+      "test": "Check closures, the second Big River mill, omitted production and reports with more precise boundaries. Rerun without the mini mill."
+    },
+    {
+      "id": "model:steelgraph-allocation",
+      "title": "Minimum movement after national rescaling under ordinary rounding",
+      "status": "scenario",
+      "test": "Compare the excess and shortage bound with complete feasible allocations before reducing observation intervals."
+    },
+    {
+      "id": "claim:steelgraph-floor",
+      "title": "Even forcing national totals leaves at least 2.017 million US and 1.867 million Chinese tonnes to reassign",
+      "status": "conditional",
+      "test": "Repeat with independently weighed tonnes for the same works, then recompute both floors under a new asset vintage."
+    },
+    {
+      "id": "claim:steelgraph-emissions",
+      "title": "Observed emissions reports have varying boundaries and a single rate cannot preserve the reviewed allocations",
+      "status": "exploratory",
+      "test": "Match audited production, controls, captive power and emissions per route. Check the five US 2023 ratios and the four Chinese 2024 NOx shares separately."
+    },
+    {
+      "id": "claim:steelgraph-perimeter",
+      "title": "Slovakia supplied 24.51% of US Steel output and equity weighting lowers Baoshan's modeled exposure",
+      "status": "exploratory",
+      "test": "Reconcile both issuers by year-end subsidiary, voting control, equity share and location. Check changes in stakes during the year."
+    },
+    {
+      "id": "assumption:steelgraph-use",
+      "title": "A one percent usable capacity gain passes through on eligible adopting tonnes with unchanged utilization and complementary resources",
+      "status": "scenario",
+      "test": "Collect qualified output, energy and paid orders by route and track whether quotas bind or buyers displace other mills."
+    },
+    {
+      "id": "claim:steelgraph-gains",
+      "title": "Electric-only eligibility lowers the US adoption ratio needed to lead in tonnes from 12.643 to 1.796",
+      "status": "conditional",
+      "test": "Check the crossover in tonnes and in growth with route-specific effective take-up before assigning gains to owners."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:steelgraph-process",
+      "relation": "uses",
+      "targets": ["research/production-graph/steelgraph-files.json#/documents/worldsteel.html"],
+      "locator": "research/production-graph/steelgraph.md#a-test-that-can-reverse-the-ordering",
+      "reason": "The 2024 production-by-process rows supply the common denominators and electric scenario shares."
+    },
+    {
+      "source": "evidence:steelgraph-assets",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/steelgraph-files.json#/documents/USA.json",
+        "research/production-graph/steelgraph-files.json#/documents/CHN.json",
+        "research/production-graph/steelgraph-files.json#/documents/method.pdf"
+      ],
+      "locator": "research/production-graph/steelgraph.md#which-evidence-is-independent",
+      "reason": "Use 2024 asset activities and immediate labels once per source. Pages 4–15 and 29 describe shared production inputs and regulatory comparisons."
+    },
+    {
+      "source": "evidence:steelgraph-works",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/steelgraph-files.json#/documents/ussteel.pdf",
+        "research/production-graph/steelgraph-files.json#/documents/baocn.pdf",
+        "research/production-graph/steelgraph-files.json#/documents/baoghg.pdf"
+      ],
+      "locator": "research/production-graph/steelgraph.md#can-the-plants-reproduce-the-filings",
+      "reason": "US annual pp. 14–15, 24–25 and 126, Baoshan annual pp. 5, 21, 131, 226–227 and sustainability pp. 40 and 80 establish the grouping and units. Preserve the conflicting direct values."
+    },
+    {
+      "source": "assumption:steelgraph-sites",
+      "relation": "calibrated_by",
+      "targets": ["evidence:steelgraph-assets", "evidence:steelgraph-works"],
+      "locator": "research/production-graph/steelgraph.md#can-the-plants-reproduce-the-filings",
+      "reason": "Site names and operating scope motivate the matches. Legal control, dates and granularity can disagree."
+    },
+    {
+      "source": "model:steelgraph-allocation",
+      "relation": "uses",
+      "targets": ["research/production-graph/steelgraph.py"],
+      "locator": "research/production-graph/steelgraph.md#can-the-plants-reproduce-the-filings",
+      "reason": "Sum forced excess and shortage separately at conservative rounding endpoints and take the larger."
+    },
+    {
+      "source": "claim:steelgraph-floor",
+      "relation": "uses",
+      "targets": [
+        "model:steelgraph-allocation",
+        "evidence:steelgraph-process",
+        "field:research/production-graph/steelgraph.json#/results/countries/USA/scaled_min_reassigned_t",
+        "field:research/production-graph/steelgraph.json#/results/countries/CHN/scaled_min_reassigned_t"
+      ],
+      "locator": "research/production-graph/steelgraph.md#can-the-plants-reproduce-the-filings",
+      "reason": "Condition on a common national denominator and allow the rest of each country to absorb residuals."
+    },
+    {
+      "source": "claim:steelgraph-floor",
+      "relation": "assumes",
+      "targets": ["assumption:steelgraph-sites"],
+      "locator": "research/production-graph/steelgraph.md#can-the-plants-reproduce-the-filings",
+      "reason": "Overlapping plants or different crude-steel boundaries would invalidate addition across groups."
+    },
+    {
+      "source": "claim:steelgraph-emissions",
+      "relation": "uses",
+      "targets": [
+        "evidence:steelgraph-works",
+        "evidence:steelgraph-assets",
+        "research/production-graph/steelgraph-files.json#/documents/epa.zip",
+        "research/production-graph/steelgraph-files.json#/documents/ussghg.pdf",
+        "research/production-graph/steelgraph.py"
+      ],
+      "locator": "research/production-graph/steelgraph.md#which-evidence-is-independent",
+      "reason": "Pair EPA column O with 2023 production, US 2024 sustainability pp. 117–118 with its stated coverage and Baoshan annual pp. 59–60 with the four modeled bases."
+    },
+    {
+      "source": "claim:steelgraph-emissions",
+      "relation": "assumes",
+      "targets": ["assumption:steelgraph-sites"],
+      "locator": "research/production-graph/steelgraph.md#which-evidence-is-independent",
+      "reason": "The measured-ratio diagnostic uses the reviewed facility links and retains reporting-boundary uncertainty."
+    },
+    {
+      "source": "claim:steelgraph-perimeter",
+      "relation": "uses",
+      "targets": ["evidence:steelgraph-works", "evidence:steelgraph-assets", "research/production-graph/steelgraph.py"],
+      "locator": "research/production-graph/steelgraph.md#where-does-ownership-change-the-count",
+      "reason": "Separate US Steel's Slovak operation from US output and apply Baoshan's year-end shares only to the matched modeled tonnes."
+    },
+    {
+      "source": "claim:steelgraph-perimeter",
+      "relation": "assumes",
+      "targets": ["assumption:steelgraph-sites"],
+      "locator": "research/production-graph/steelgraph.md#where-does-ownership-change-the-count",
+      "reason": "The equity calculation assumes that each modeled base belongs to its mapped operating entity."
+    },
+    {
+      "source": "claim:steelgraph-gains",
+      "relation": "uses",
+      "targets": ["evidence:steelgraph-process", "research/production-graph/steelgraph.py"],
+      "locator": "research/production-graph/steelgraph.md#a-test-that-can-reverse-the-ordering",
+      "reason": "Only the national production levels and electric shares enter the two break-even calculations."
+    },
+    {
+      "source": "claim:steelgraph-gains",
+      "relation": "assumes",
+      "targets": ["assumption:steelgraph-use"],
+      "locator": "research/production-graph/steelgraph.md#a-test-that-can-reverse-the-ordering",
+      "reason": "Adoption, utilization and complementary capacity determine the realized gain."
+    },
+    {
+      "source": "research/production-graph/steelgraph.md",
+      "relation": "reports",
+      "targets": ["claim:steelgraph-floor", "claim:steelgraph-emissions", "claim:steelgraph-gains", "claim:steelgraph-perimeter"],
+      "locator": "research/production-graph/steelgraph.md",
+      "reason": "Keep the allocation bound, emissions evidence and hypothetical adoption ranking separate."
+    },
+    {
+      "source": "research/production-graph/steelgraph.md",
+      "relation": "uses",
+      "targets": ["research/production-graph/steelgraph-files.json", "research/production-graph/steelgraph.json"],
+      "locator": "research/production-graph/steelgraph.md#replay",
+      "reason": "The full replay verifies all nine documents and the tracked summaries."
+    },
+    {
+      "source": "research/production-graph/steelgraph.md",
+      "relation": "context",
+      "targets": ["research/domestic-output/physical.md", "research/company-evidence/air.md", "research/productive-capacity/capital.md"],
+      "locator": "research/production-graph/steelgraph.md#a-test-that-can-reverse-the-ordering",
+      "reason": "Previous physical levels, ambiguity of pollution signatures and feasibility conditions motivate the comparison. Recompute all numeric inputs here."
+    },
+    {
+      "source": "q:worlds.capital",
+      "relation": "uses",
+      "targets": ["claim:steelgraph-gains", "claim:steelgraph-floor"],
+      "locator": "research/production-graph/steelgraph.md#a-test-that-can-reverse-the-ordering",
+      "reason": "Compare annual physical responses while testing how much information about the mills survives national aggregation."
+    },
+    {
+      "source": "q:capacity.light",
+      "relation": "context",
+      "targets": ["claim:steelgraph-emissions"],
+      "locator": "research/production-graph/steelgraph.md#which-evidence-is-independent",
+      "reason": "National production contributes to facility estimates and cannot provide an independent satellite skill test."
+    }
+  ]
+}
