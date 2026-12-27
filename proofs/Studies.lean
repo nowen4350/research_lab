@@ -80,3 +80,6 @@ import Studies.RobotDeadline
 import Studies.ExecutionScale
 import Studies.EasternPower
 import Studies.HourlyService
+import Studies.ThreatRanking
+import Studies.LicenseDemand
+import Studies.CrisisWindow

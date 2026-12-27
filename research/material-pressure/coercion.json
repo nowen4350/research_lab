@@ -1,0 +1,2827 @@
+{
+  "stress": {
+    "recode": {
+      "edits": 5,
+      "negativeLower": 2,
+      "worstLower": -482,
+      "worstUpper": 1340
+    },
+    "dropSender": [
+      30,
+      3004,
+      403
+    ],
+    "dropTarget": [
+      55,
+      2587,
+      483
+    ],
+    "dropHigher": 503
+  },
+  "scale": 1000000,
+  "order": [
+    "base",
+    "issue",
+    "context",
+    "coverage",
+    "pressure",
+    "commitment"
+  ],
+  "counts": [
+    "rows",
+    "scored",
+    "positive"
+  ],
+  "calls": [
+    [
+      5543,
+      true
+    ],
+    [
+      -1926,
+      false
+    ],
+    [
+      -9630,
+      false
+    ],
+    [
+      13122,
+      true
+    ],
+    [
+      4033,
+      true
+    ]
+  ],
+  "panels": {
+    "world": {
+      "direct": {
+        "counts": [
+          570,
+          401,
+          172
+        ],
+        "predicted": [
+          396923,
+          389369,
+          396034,
+          402681,
+          362082,
+          350930
+        ],
+        "brier": [
+          245973,
+          235305,
+          222684,
+          229641,
+          224098,
+          233257
+        ],
+        "coverageGain": {
+          "known": 5543,
+          "lower": -16973,
+          "upper": 14541
+        },
+        "contextGain": {
+          "known": -1414,
+          "lower": -26596,
+          "upper": 12963
+        },
+        "withinGain": {
+          "known": 1689,
+          "lower": -1174,
+          "upper": 2796
+        },
+        "talkGain": {
+          "known": -9159,
+          "lower": -15618,
+          "upper": 787
+        }
+      },
+      "broad": {
+        "counts": [
+          570,
+          401,
+          233
+        ],
+        "predicted": [
+          575385,
+          579048,
+          583729,
+          587778,
+          553541,
+          531897
+        ],
+        "brier": [
+          243463,
+          244454,
+          232180,
+          242499,
+          231696,
+          227603
+        ],
+        "coverageGain": {
+          "known": 10804,
+          "lower": -9122,
+          "upper": 23732
+        },
+        "contextGain": {
+          "known": 484,
+          "lower": -24363,
+          "upper": 20593
+        },
+        "withinGain": {
+          "known": 3656,
+          "lower": 631,
+          "upper": 4064
+        },
+        "talkGain": {
+          "known": 4092,
+          "lower": -16105,
+          "upper": 17212
+        }
+      },
+      "imposed": {
+        "counts": [
+          570,
+          570,
+          283
+        ],
+        "predicted": [
+          412844,
+          377870,
+          386998,
+          412331,
+          443644,
+          442836
+        ],
+        "brier": [
+          256985,
+          290490,
+          284242,
+          277444,
+          275971,
+          285601
+        ],
+        "coverageGain": {
+          "known": 1473,
+          "lower": 1473,
+          "upper": 1473
+        },
+        "contextGain": {
+          "known": 8271,
+          "lower": 8271,
+          "upper": 8271
+        },
+        "withinGain": {
+          "known": -1840,
+          "lower": -1840,
+          "upper": -1840
+        },
+        "talkGain": {
+          "known": -9630,
+          "lower": -9630,
+          "upper": -9630
+        }
+      },
+      "support": {
+        "moving": [
+          453,
+          313,
+          118
+        ],
+        "higher": [
+          45,
+          41,
+          25
+        ],
+        "lowerOrEqual": [
+          408,
+          272,
+          93
+        ],
+        "senderCuts": [
+          34,
+          240,
+          1822,
+          8389
+        ],
+        "targetCuts": [
+          144,
+          22,
+          4526,
+          6176
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            283,
+            159,
+            48
+          ],
+          "higher": [
+            21,
+            18,
+            13
+          ],
+          "coverageGain": 20296,
+          "withinGain": 2331
+        },
+        "nonTrade": {
+          "counts": [
+            260,
+            235,
+            129
+          ],
+          "higher": [
+            39,
+            35,
+            20
+          ],
+          "coverageGain": -1926,
+          "withinGain": -324
+        },
+        "nonUS": {
+          "counts": [
+            227,
+            139,
+            70
+          ],
+          "higher": [
+            22,
+            21,
+            11
+          ],
+          "coverageGain": 147,
+          "withinGain": 1741
+        },
+        "stageAgrees": {
+          "counts": [
+            394,
+            394,
+            168
+          ],
+          "higher": [
+            38,
+            38,
+            23
+          ],
+          "coverageGain": 4775,
+          "withinGain": 1003
+        },
+        "stageDisagrees": {
+          "counts": [
+            7,
+            7,
+            4
+          ],
+          "higher": [
+            3,
+            3,
+            2
+          ],
+          "coverageGain": 48804,
+          "withinGain": 45095
+        },
+        "threatOnly": {
+          "counts": [
+            287,
+            242,
+            124
+          ],
+          "higher": [
+            24,
+            23,
+            12
+          ],
+          "coverageGain": -4149,
+          "withinGain": -438
+        },
+        "trade": {
+          "counts": [
+            310,
+            166,
+            43
+          ],
+          "higher": [
+            6,
+            6,
+            5
+          ],
+          "coverageGain": 16118,
+          "withinGain": 4540
+        },
+        "unique": {
+          "counts": [
+            570,
+            401,
+            172
+          ],
+          "higher": [
+            45,
+            41,
+            25
+          ],
+          "coverageGain": 5543,
+          "withinGain": 1689
+        }
+      },
+      "cells": [
+        [
+          4,
+          4,
+          4,
+          2,
+          2,
+          1,
+          "1/13"
+        ],
+        [
+          8,
+          7,
+          7,
+          7,
+          5,
+          4,
+          "824321/256077250"
+        ],
+        [
+          19,
+          18,
+          8,
+          13,
+          12,
+          8,
+          "5467454419/16789000800"
+        ],
+        [
+          23,
+          19,
+          5,
+          7,
+          7,
+          1,
+          "2660712/48650875"
+        ],
+        [
+          31,
+          15,
+          5,
+          1,
+          1,
+          1,
+          "38354931/1260169625"
+        ],
+        [
+          82,
+          28,
+          8,
+          1,
+          1,
+          1,
+          "8401037/66320100"
+        ],
+        [
+          111,
+          100,
+          45,
+          11,
+          9,
+          4,
+          "76551737/460216575"
+        ],
+        [
+          131,
+          83,
+          14,
+          2,
+          2,
+          2,
+          "29728559261/116135179875"
+        ]
+      ]
+    },
+    "primary": {
+      "direct": {
+        "counts": [
+          51,
+          50,
+          8
+        ],
+        "predicted": [
+          396923,
+          386886,
+          305566,
+          263177,
+          232902
+        ],
+        "brier": [
+          190533,
+          182320,
+          162226,
+          152631,
+          139509
+        ],
+        "coverageGain": {
+          "known": 13122,
+          "lower": 12865,
+          "upper": 12865
+        },
+        "contextGain": {
+          "known": 22716,
+          "lower": 21388,
+          "upper": 23430
+        },
+        "withinGain": {
+          "known": 937,
+          "lower": 918,
+          "upper": 918
+        }
+      },
+      "broad": {
+        "counts": [
+          51,
+          50,
+          14
+        ],
+        "predicted": [
+          575385,
+          580202,
+          550151,
+          539666,
+          522242
+        ],
+        "brier": [
+          288852,
+          292488,
+          292865,
+          294416,
+          292413
+        ],
+        "coverageGain": {
+          "known": 2003,
+          "lower": 1964,
+          "upper": 1964
+        },
+        "contextGain": {
+          "known": 453,
+          "lower": -107,
+          "upper": 891
+        },
+        "withinGain": {
+          "known": 793,
+          "lower": 777,
+          "upper": 777
+        }
+      },
+      "imposed": {
+        "counts": [
+          51,
+          51,
+          30
+        ],
+        "predicted": [
+          412844,
+          393717,
+          396448,
+          404822,
+          400122
+        ],
+        "brier": [
+          272977,
+          297099,
+          307449,
+          308403,
+          308051
+        ],
+        "coverageGain": {
+          "known": 352,
+          "lower": 352,
+          "upper": 352
+        },
+        "contextGain": {
+          "known": -603,
+          "lower": -603,
+          "upper": -603
+        },
+        "withinGain": {
+          "known": 5436,
+          "lower": 5436,
+          "upper": 5436
+        }
+      },
+      "support": {
+        "moving": [
+          24,
+          24,
+          4
+        ],
+        "higher": [
+          3,
+          3,
+          1
+        ],
+        "lowerOrEqual": [
+          43,
+          43,
+          4
+        ],
+        "senderCuts": [
+          1,
+          50,
+          null,
+          null
+        ],
+        "targetCuts": [
+          20,
+          20,
+          8278,
+          15346
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            30,
+            29,
+            6
+          ],
+          "higher": [
+            3,
+            3,
+            1
+          ],
+          "coverageGain": 14431,
+          "withinGain": -232
+        },
+        "nonTrade": {
+          "counts": [
+            28,
+            28,
+            6
+          ],
+          "higher": [
+            3,
+            3,
+            1
+          ],
+          "coverageGain": 14943,
+          "withinGain": 1673
+        },
+        "nonUS": {
+          "counts": [
+            31,
+            30,
+            7
+          ],
+          "higher": [
+            3,
+            3,
+            1
+          ],
+          "coverageGain": 8278,
+          "withinGain": 1204
+        },
+        "outsideTies": {
+          "counts": [
+            36,
+            36,
+            4
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 13392,
+          "withinGain": 0
+        },
+        "stageAgrees": {
+          "counts": [
+            44,
+            44,
+            8
+          ],
+          "higher": [
+            3,
+            3,
+            1
+          ],
+          "coverageGain": 13351,
+          "withinGain": 659
+        },
+        "stageDisagrees": {
+          "counts": [
+            6,
+            6,
+            0
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 11442,
+          "withinGain": 0
+        },
+        "threatOnly": {
+          "counts": [
+            21,
+            21,
+            2
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 11314,
+          "withinGain": 0
+        },
+        "tiesFlag": {
+          "counts": [
+            15,
+            14,
+            4
+          ],
+          "higher": [
+            3,
+            3,
+            1
+          ],
+          "coverageGain": 12428,
+          "withinGain": 2869
+        },
+        "trade": {
+          "counts": [
+            23,
+            22,
+            2
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 10804,
+          "withinGain": 0
+        },
+        "unSecurityCouncil": {
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 152764,
+          "withinGain": 0
+        },
+        "unique": {
+          "counts": [
+            43,
+            42,
+            8
+          ],
+          "higher": [
+            3,
+            3,
+            1
+          ],
+          "coverageGain": 10544,
+          "withinGain": 1115
+        }
+      },
+      "cells": [
+        [
+          21,
+          21,
+          3,
+          3,
+          3,
+          1,
+          "2660712/48650875"
+        ]
+      ]
+    },
+    "target": {
+      "direct": {
+        "counts": [
+          36,
+          20,
+          3
+        ],
+        "predicted": [
+          396923,
+          385932,
+          377942,
+          391734,
+          360196
+        ],
+        "brier": [
+          188471,
+          182077,
+          194156,
+          213590,
+          209557
+        ],
+        "coverageGain": {
+          "known": 4033,
+          "lower": -28621,
+          "upper": 16461
+        },
+        "contextGain": {
+          "known": -15402,
+          "lower": -47530,
+          "upper": 19398
+        },
+        "withinGain": {
+          "known": -8314,
+          "lower": -4619,
+          "upper": -4619
+        }
+      },
+      "broad": {
+        "counts": [
+          36,
+          20,
+          6
+        ],
+        "predicted": [
+          575385,
+          580645,
+          595226,
+          617698,
+          593748
+        ],
+        "brier": [
+          285837,
+          283488,
+          339461,
+          365660,
+          383428
+        ],
+        "coverageGain": {
+          "known": -17768,
+          "lower": -33839,
+          "upper": 14261
+        },
+        "contextGain": {
+          "known": -43967,
+          "lower": -54379,
+          "upper": -238
+        },
+        "withinGain": {
+          "known": -5135,
+          "lower": -2853,
+          "upper": -2853
+        }
+      },
+      "imposed": {
+        "counts": [
+          36,
+          33,
+          19
+        ],
+        "predicted": [
+          412844,
+          356917,
+          367213,
+          389212,
+          414841
+        ],
+        "brier": [
+          270802,
+          322748,
+          311886,
+          292434,
+          281205
+        ],
+        "coverageGain": {
+          "known": 11229,
+          "lower": 5890,
+          "upper": 16294
+        },
+        "contextGain": {
+          "known": 30681,
+          "lower": 20102,
+          "upper": 39871
+        },
+        "withinGain": {
+          "known": 3748,
+          "lower": 3436,
+          "upper": 3436
+        }
+      },
+      "support": {
+        "moving": [
+          5,
+          5,
+          1
+        ],
+        "higher": [
+          5,
+          5,
+          1
+        ],
+        "lowerOrEqual": [
+          23,
+          11,
+          2
+        ],
+        "senderCuts": [
+          6,
+          14,
+          -6551,
+          35979
+        ],
+        "targetCuts": [
+          1,
+          20,
+          null,
+          null
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            19,
+            6,
+            1
+          ],
+          "higher": [
+            2,
+            2,
+            0
+          ],
+          "coverageGain": -12848,
+          "withinGain": 0
+        },
+        "nonTrade": {
+          "counts": [
+            11,
+            11,
+            2
+          ],
+          "higher": [
+            5,
+            5,
+            1
+          ],
+          "coverageGain": -4730,
+          "withinGain": -15116
+        },
+        "nonUS": {
+          "counts": [
+            16,
+            6,
+            1
+          ],
+          "higher": [
+            1,
+            1,
+            1
+          ],
+          "coverageGain": 35979,
+          "withinGain": 0
+        },
+        "outsideTies": {
+          "counts": [
+            8,
+            3,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": -10597,
+          "withinGain": 0
+        },
+        "stageAgrees": {
+          "counts": [
+            19,
+            19,
+            2
+          ],
+          "higher": [
+            5,
+            5,
+            1
+          ],
+          "coverageGain": 9105,
+          "withinGain": -1456
+        },
+        "stageDisagrees": {
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": -92321,
+          "withinGain": 0
+        },
+        "threatOnly": {
+          "counts": [
+            14,
+            14,
+            2
+          ],
+          "higher": [
+            3,
+            3,
+            1
+          ],
+          "coverageGain": 11268,
+          "withinGain": -1318
+        },
+        "tiesFlag": {
+          "counts": [
+            28,
+            17,
+            2
+          ],
+          "higher": [
+            5,
+            5,
+            1
+          ],
+          "coverageGain": 6615,
+          "withinGain": -1628
+        },
+        "trade": {
+          "counts": [
+            25,
+            9,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 14744,
+          "withinGain": 0
+        },
+        "unique": {
+          "counts": [
+            34,
+            19,
+            3
+          ],
+          "higher": [
+            5,
+            5,
+            1
+          ],
+          "coverageGain": 1060,
+          "withinGain": -8751
+        }
+      },
+      "cells": [
+        [
+          3,
+          3,
+          1,
+          2,
+          2,
+          0,
+          "76551737/460216575"
+        ]
+      ]
+    },
+    "legacy": {
+      "direct": {
+        "counts": [
+          52,
+          33,
+          7
+        ],
+        "predicted": [
+          396923,
+          385499,
+          372138,
+          387080,
+          370234,
+          369931
+        ],
+        "brier": [
+          201278,
+          198390,
+          197691,
+          203580,
+          200754,
+          197006
+        ],
+        "coverageGain": {
+          "known": 2826,
+          "lower": -15956,
+          "upper": 10806
+        },
+        "contextGain": {
+          "known": -3063,
+          "lower": -38337,
+          "upper": 25158
+        },
+        "withinGain": {
+          "known": -7470,
+          "lower": -6578,
+          "upper": -3968
+        },
+        "talkGain": {
+          "known": 3748,
+          "lower": -7279,
+          "upper": 10466
+        }
+      },
+      "broad": {
+        "counts": [
+          52,
+          33,
+          18
+        ],
+        "predicted": [
+          575385,
+          580846,
+          558787,
+          575056,
+          561804,
+          557287
+        ],
+        "brier": [
+          248830,
+          242107,
+          302275,
+          321557,
+          336837,
+          345799
+        ],
+        "coverageGain": {
+          "known": -15280,
+          "lower": -25828,
+          "upper": 3458
+        },
+        "contextGain": {
+          "known": -34562,
+          "lower": -57817,
+          "upper": 4513
+        },
+        "withinGain": {
+          "known": -918,
+          "lower": -2019,
+          "upper": 1230
+        },
+        "talkGain": {
+          "known": -8962,
+          "lower": -23633,
+          "upper": 11496
+        }
+      },
+      "imposed": {
+        "counts": [
+          52,
+          52,
+          27
+        ],
+        "predicted": [
+          412844,
+          365667,
+          404287,
+          435786,
+          468162,
+          463354
+        ],
+        "brier": [
+          260948,
+          282626,
+          260376,
+          232225,
+          224638,
+          233071
+        ],
+        "coverageGain": {
+          "known": 7587,
+          "lower": 7587,
+          "upper": 7587
+        },
+        "contextGain": {
+          "known": 35738,
+          "lower": 35738,
+          "upper": 35738
+        },
+        "withinGain": {
+          "known": 883,
+          "lower": 883,
+          "upper": 883
+        },
+        "talkGain": {
+          "known": -8434,
+          "lower": -8434,
+          "upper": -8434
+        }
+      },
+      "support": {
+        "moving": [
+          22,
+          18,
+          4
+        ],
+        "higher": [
+          9,
+          9,
+          2
+        ],
+        "lowerOrEqual": [
+          30,
+          16,
+          3
+        ],
+        "senderCuts": [
+          6,
+          17,
+          -3398,
+          12074
+        ],
+        "targetCuts": [
+          9,
+          21,
+          -184,
+          5798
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            27,
+            9,
+            3
+          ],
+          "higher": [
+            5,
+            5,
+            1
+          ],
+          "coverageGain": -15023,
+          "withinGain": -8057
+        },
+        "nonTrade": {
+          "counts": [
+            20,
+            18,
+            4
+          ],
+          "higher": [
+            8,
+            8,
+            2
+          ],
+          "coverageGain": 3349,
+          "withinGain": -4874
+        },
+        "nonUS": {
+          "counts": [
+            25,
+            12,
+            4
+          ],
+          "higher": [
+            3,
+            3,
+            1
+          ],
+          "coverageGain": 7882,
+          "withinGain": -4744
+        },
+        "stageAgrees": {
+          "counts": [
+            33,
+            33,
+            7
+          ],
+          "higher": [
+            9,
+            9,
+            2
+          ],
+          "coverageGain": 2826,
+          "withinGain": -6972
+        },
+        "threatOnly": {
+          "counts": [
+            25,
+            24,
+            4
+          ],
+          "higher": [
+            4,
+            4,
+            1
+          ],
+          "coverageGain": 9520,
+          "withinGain": -6983
+        },
+        "trade": {
+          "counts": [
+            32,
+            15,
+            3
+          ],
+          "higher": [
+            1,
+            1,
+            0
+          ],
+          "coverageGain": 2199,
+          "withinGain": -10584
+        },
+        "unique": {
+          "counts": [
+            52,
+            33,
+            7
+          ],
+          "higher": [
+            9,
+            9,
+            2
+          ],
+          "coverageGain": 2826,
+          "withinGain": -7470
+        }
+      },
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          3,
+          3,
+          1,
+          "2660712/48650875"
+        ],
+        [
+          3,
+          3,
+          0,
+          2,
+          2,
+          0,
+          "76551737/460216575"
+        ],
+        [
+          3,
+          3,
+          1,
+          2,
+          0,
+          0,
+          "824321/256077250"
+        ],
+        [
+          7,
+          5,
+          1,
+          1,
+          1,
+          0,
+          "29728559261/116135179875"
+        ]
+      ]
+    },
+    "other": {
+      "direct": {
+        "counts": [
+          54,
+          53,
+          7
+        ],
+        "predicted": [
+          396923,
+          416253,
+          440431,
+          532614,
+          553926
+        ],
+        "brier": [
+          184776,
+          196703,
+          221168,
+          298981,
+          327362
+        ],
+        "coverageGain": {
+          "known": -28381,
+          "lower": -28813,
+          "upper": -27274
+        },
+        "contextGain": {
+          "known": -106194,
+          "lower": -108074,
+          "upper": -101059
+        },
+        "withinGain": {
+          "known": -4401,
+          "lower": -4330,
+          "upper": -4301
+        }
+      },
+      "broad": {
+        "counts": [
+          54,
+          53,
+          33
+        ],
+        "predicted": [
+          575385,
+          566561,
+          604222,
+          719469,
+          752774
+        ],
+        "brier": [
+          237192,
+          242272,
+          263164,
+          261534,
+          284034
+        ],
+        "coverageGain": {
+          "known": -22500,
+          "lower": -23496,
+          "upper": -21596
+        },
+        "contextGain": {
+          "known": -20870,
+          "lower": -25461,
+          "upper": -18017
+        },
+        "withinGain": {
+          "known": -18848,
+          "lower": -18596,
+          "upper": -18470
+        }
+      },
+      "imposed": {
+        "counts": [
+          54,
+          51,
+          50
+        ],
+        "predicted": [
+          412844,
+          457280,
+          519889,
+          640542,
+          670567
+        ],
+        "brier": [
+          341334,
+          288808,
+          235645,
+          156450,
+          145383
+        ],
+        "coverageGain": {
+          "known": 11067,
+          "lower": 7412,
+          "upper": 11245
+        },
+        "contextGain": {
+          "known": 90262,
+          "lower": 80374,
+          "upper": 86604
+        },
+        "withinGain": {
+          "known": -655,
+          "lower": -618,
+          "upper": -618
+        }
+      },
+      "support": {
+        "moving": [
+          46,
+          45,
+          6
+        ],
+        "higher": [
+          32,
+          31,
+          4
+        ],
+        "lowerOrEqual": [
+          21,
+          21,
+          3
+        ],
+        "senderCuts": [
+          4,
+          38,
+          -35233,
+          -11657
+        ],
+        "targetCuts": [
+          21,
+          7,
+          -43168,
+          -15713
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            50,
+            49,
+            7
+          ],
+          "higher": [
+            32,
+            31,
+            4
+          ],
+          "coverageGain": -31226,
+          "withinGain": -4761
+        },
+        "nonTrade": {
+          "counts": [
+            47,
+            46,
+            6
+          ],
+          "higher": [
+            32,
+            31,
+            4
+          ],
+          "coverageGain": -32077,
+          "withinGain": -5071
+        },
+        "nonUS": {
+          "counts": [
+            9,
+            9,
+            0
+          ],
+          "higher": [
+            4,
+            4,
+            0
+          ],
+          "coverageGain": -16245,
+          "withinGain": -26186
+        },
+        "outsideTies": {
+          "counts": [
+            53,
+            52,
+            7
+          ],
+          "higher": [
+            32,
+            31,
+            4
+          ],
+          "coverageGain": -28926,
+          "withinGain": -4486
+        },
+        "stageAgrees": {
+          "counts": [
+            50,
+            50,
+            7
+          ],
+          "higher": [
+            31,
+            31,
+            4
+          ],
+          "coverageGain": -30602,
+          "withinGain": -4650
+        },
+        "threatOnly": {
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 0,
+          "withinGain": 0
+        },
+        "tiesFlag": {
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 0,
+          "withinGain": 0
+        },
+        "trade": {
+          "counts": [
+            7,
+            7,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": -4092,
+          "withinGain": 0
+        },
+        "unSecurityCouncil": {
+          "counts": [
+            46,
+            45,
+            6
+          ],
+          "higher": [
+            32,
+            31,
+            4
+          ],
+          "coverageGain": -34081,
+          "withinGain": -5184
+        },
+        "unique": {
+          "counts": [
+            50,
+            49,
+            7
+          ],
+          "higher": [
+            29,
+            28,
+            4
+          ],
+          "coverageGain": -24120,
+          "withinGain": -4021
+        }
+      },
+      "cells": [
+        [
+          5,
+          5,
+          0,
+          4,
+          4,
+          0,
+          "5467454419/16789000800"
+        ],
+        [
+          28,
+          27,
+          4,
+          9,
+          9,
+          2,
+          "824321/256077250"
+        ]
+      ]
+    },
+    "toUS": {
+      "direct": {
+        "counts": [
+          20,
+          20,
+          1
+        ],
+        "predicted": [
+          396923,
+          362089,
+          307984,
+          258374,
+          219516
+        ],
+        "brier": [
+          167856,
+          140134,
+          122863,
+          105055,
+          84666
+        ],
+        "coverageGain": {
+          "known": 20388,
+          "lower": 20388,
+          "upper": 20388
+        },
+        "contextGain": {
+          "known": 38197,
+          "lower": 38197,
+          "upper": 38197
+        },
+        "withinGain": {
+          "known": 0,
+          "lower": 0,
+          "upper": 0
+        }
+      },
+      "broad": {
+        "counts": [
+          20,
+          20,
+          2
+        ],
+        "predicted": [
+          575385,
+          591720,
+          621256,
+          640054,
+          626022
+        ],
+        "brier": [
+          315991,
+          333972,
+          410812,
+          445997,
+          445979
+        ],
+        "coverageGain": {
+          "known": 18,
+          "lower": 18,
+          "upper": 18
+        },
+        "contextGain": {
+          "known": -35167,
+          "lower": -35167,
+          "upper": -35167
+        },
+        "withinGain": {
+          "known": 0,
+          "lower": 0,
+          "upper": 0
+        }
+      },
+      "imposed": {
+        "counts": [
+          20,
+          20,
+          10
+        ],
+        "predicted": [
+          412844,
+          351230,
+          352067,
+          358540,
+          356494
+        ],
+        "brier": [
+          257596,
+          295307,
+          319630,
+          323479,
+          333777
+        ],
+        "coverageGain": {
+          "known": -10298,
+          "lower": -10298,
+          "upper": -10298
+        },
+        "contextGain": {
+          "known": -14147,
+          "lower": -14147,
+          "upper": -14147
+        },
+        "withinGain": {
+          "known": 0,
+          "lower": 0,
+          "upper": 0
+        }
+      },
+      "support": {
+        "moving": [
+          0,
+          0,
+          0
+        ],
+        "higher": [
+          0,
+          0,
+          0
+        ],
+        "lowerOrEqual": [
+          18,
+          18,
+          0
+        ],
+        "senderCuts": [
+          1,
+          20,
+          null,
+          null
+        ],
+        "targetCuts": [
+          1,
+          20,
+          null,
+          null
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            10,
+            10,
+            0
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 28178,
+          "withinGain": 0
+        },
+        "nonTrade": {
+          "counts": [
+            6,
+            6,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 33089,
+          "withinGain": 0
+        },
+        "outsideTies": {
+          "counts": [
+            16,
+            16,
+            0
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 21377,
+          "withinGain": 0
+        },
+        "stageAgrees": {
+          "counts": [
+            18,
+            18,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 21382,
+          "withinGain": 0
+        },
+        "stageDisagrees": {
+          "counts": [
+            2,
+            2,
+            0
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 11442,
+          "withinGain": 0
+        },
+        "threatOnly": {
+          "counts": [
+            10,
+            10,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 12598,
+          "withinGain": 0
+        },
+        "tiesFlag": {
+          "counts": [
+            4,
+            4,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 16434,
+          "withinGain": 0
+        },
+        "trade": {
+          "counts": [
+            14,
+            14,
+            0
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 14945,
+          "withinGain": 0
+        },
+        "unique": {
+          "counts": [
+            12,
+            12,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 16210,
+          "withinGain": 0
+        }
+      },
+      "cells": []
+    },
+    "fromUS": {
+      "direct": {
+        "counts": [
+          20,
+          14,
+          2
+        ],
+        "predicted": [
+          396923,
+          394788,
+          401047,
+          423094,
+          392492
+        ],
+        "brier": [
+          186998,
+          191899,
+          197540,
+          215601,
+          225258
+        ],
+        "coverageGain": {
+          "known": -9658,
+          "lower": -44773,
+          "upper": 11399
+        },
+        "contextGain": {
+          "known": -27718,
+          "lower": -41296,
+          "upper": -9902
+        },
+        "withinGain": {
+          "known": -11877,
+          "lower": -8314,
+          "upper": -8314
+        }
+      },
+      "broad": {
+        "counts": [
+          20,
+          14,
+          5
+        ],
+        "predicted": [
+          575385,
+          576531,
+          569815,
+          591825,
+          561501
+        ],
+        "brier": [
+          277221,
+          264161,
+          283219,
+          292614,
+          327810
+        ],
+        "coverageGain": {
+          "known": -35196,
+          "lower": -52134,
+          "upper": 7736
+        },
+        "contextGain": {
+          "known": -44590,
+          "lower": -48646,
+          "upper": -12239
+        },
+        "withinGain": {
+          "known": -7335,
+          "lower": -5135,
+          "upper": -5135
+        }
+      },
+      "imposed": {
+        "counts": [
+          20,
+          18,
+          9
+        ],
+        "predicted": [
+          412844,
+          385353,
+          400469,
+          437857,
+          471844
+        ],
+        "brier": [
+          257596,
+          279900,
+          292811,
+          258963,
+          239130
+        ],
+        "coverageGain": {
+          "known": 19833,
+          "lower": 14476,
+          "upper": 25092
+        },
+        "contextGain": {
+          "known": 53681,
+          "lower": 42948,
+          "upper": 60855
+        },
+        "withinGain": {
+          "known": 6871,
+          "lower": 6184,
+          "upper": 6184
+        }
+      },
+      "support": {
+        "moving": [
+          5,
+          5,
+          1
+        ],
+        "higher": [
+          4,
+          4,
+          0
+        ],
+        "lowerOrEqual": [
+          14,
+          8,
+          2
+        ],
+        "senderCuts": [
+          1,
+          14,
+          null,
+          null
+        ],
+        "targetCuts": [
+          1,
+          14,
+          null,
+          null
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            9,
+            5,
+            1
+          ],
+          "higher": [
+            2,
+            2,
+            0
+          ],
+          "coverageGain": -15418,
+          "withinGain": 0
+        },
+        "nonTrade": {
+          "counts": [
+            9,
+            9,
+            1
+          ],
+          "higher": [
+            4,
+            4,
+            0
+          ],
+          "coverageGain": -27847,
+          "withinGain": -18475
+        },
+        "outsideTies": {
+          "counts": [
+            6,
+            2,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": -15895,
+          "withinGain": 0
+        },
+        "stageAgrees": {
+          "counts": [
+            13,
+            13,
+            1
+          ],
+          "higher": [
+            4,
+            4,
+            0
+          ],
+          "coverageGain": -3299,
+          "withinGain": -2128
+        },
+        "stageDisagrees": {
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": -92321,
+          "withinGain": 0
+        },
+        "threatOnly": {
+          "counts": [
+            9,
+            9,
+            1
+          ],
+          "higher": [
+            2,
+            2,
+            0
+          ],
+          "coverageGain": -6457,
+          "withinGain": -2050
+        },
+        "tiesFlag": {
+          "counts": [
+            14,
+            12,
+            1
+          ],
+          "higher": [
+            4,
+            4,
+            0
+          ],
+          "coverageGain": -8618,
+          "withinGain": -2306
+        },
+        "trade": {
+          "counts": [
+            11,
+            5,
+            1
+          ],
+          "higher": [
+            0,
+            0,
+            0
+          ],
+          "coverageGain": 23083,
+          "withinGain": 0
+        },
+        "unique": {
+          "counts": [
+            18,
+            13,
+            2
+          ],
+          "higher": [
+            4,
+            4,
+            0
+          ],
+          "coverageGain": -15057,
+          "withinGain": -12790
+        }
+      },
+      "cells": [
+        [
+          3,
+          3,
+          1,
+          2,
+          2,
+          0,
+          "76551737/460216575"
+        ]
+      ]
+    },
+    "worldTrade": {
+      "direct": {
+        "counts": [
+          310,
+          166,
+          43
+        ],
+        "predicted": [
+          396923,
+          333477,
+          329447,
+          348057,
+          292755,
+          292865
+        ],
+        "brier": [
+          210949,
+          197478,
+          195662,
+          212012,
+          195894,
+          204559
+        ],
+        "coverageGain": {
+          "known": 16118,
+          "lower": -23714,
+          "upper": 24175
+        },
+        "contextGain": {
+          "known": -232,
+          "lower": -38455,
+          "upper": 19463
+        },
+        "withinGain": {
+          "known": 4540,
+          "lower": 1145,
+          "upper": 2967
+        },
+        "talkGain": {
+          "known": -8665,
+          "lower": -18327,
+          "upper": 5843
+        }
+      },
+      "broad": {
+        "counts": [
+          310,
+          166,
+          94
+        ],
+        "predicted": [
+          575385,
+          605010,
+          593499,
+          608186,
+          554506,
+          524452
+        ],
+        "brier": [
+          245692,
+          247110,
+          234974,
+          253100,
+          237510,
+          224743
+        ],
+        "coverageGain": {
+          "known": 15591,
+          "lower": -18046,
+          "upper": 34451
+        },
+        "contextGain": {
+          "known": -2536,
+          "lower": -38495,
+          "upper": 29572
+        },
+        "withinGain": {
+          "known": 3553,
+          "lower": 936,
+          "upper": 2765
+        },
+        "talkGain": {
+          "known": 12767,
+          "lower": -23494,
+          "upper": 29570
+        }
+      },
+      "imposed": {
+        "counts": [
+          310,
+          310,
+          186
+        ],
+        "predicted": [
+          412844,
+          300045,
+          311566,
+          338531,
+          378155,
+          369324
+        ],
+        "brier": [
+          275027,
+          329973,
+          322144,
+          310999,
+          299472,
+          310788
+        ],
+        "coverageGain": {
+          "known": 11527,
+          "lower": 11527,
+          "upper": 11527
+        },
+        "contextGain": {
+          "known": 22672,
+          "lower": 22672,
+          "upper": 22672
+        },
+        "withinGain": {
+          "known": 880,
+          "lower": 880,
+          "upper": 880
+        },
+        "talkGain": {
+          "known": -11316,
+          "lower": -11316,
+          "upper": -11316
+        }
+      },
+      "support": {
+        "moving": [
+          254,
+          136,
+          36
+        ],
+        "higher": [
+          6,
+          6,
+          5
+        ],
+        "lowerOrEqual": [
+          248,
+          130,
+          31
+        ],
+        "senderCuts": [
+          26,
+          101,
+          703,
+          17901
+        ],
+        "targetCuts": [
+          46,
+          21,
+          14295,
+          17821
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            186,
+            75,
+            9
+          ],
+          "higher": [
+            2,
+            2,
+            1
+          ],
+          "coverageGain": 27315,
+          "withinGain": -1105
+        },
+        "nonUS": {
+          "counts": [
+            128,
+            47,
+            13
+          ],
+          "higher": [
+            2,
+            2,
+            2
+          ],
+          "coverageGain": -856,
+          "withinGain": 4061
+        },
+        "stageAgrees": {
+          "counts": [
+            164,
+            164,
+            42
+          ],
+          "higher": [
+            5,
+            5,
+            4
+          ],
+          "coverageGain": 14859,
+          "withinGain": 2687
+        },
+        "stageDisagrees": {
+          "counts": [
+            2,
+            2,
+            1
+          ],
+          "higher": [
+            1,
+            1,
+            1
+          ],
+          "coverageGain": 119358,
+          "withinGain": 111609
+        },
+        "threatOnly": {
+          "counts": [
+            124,
+            91,
+            34
+          ],
+          "higher": [
+            4,
+            4,
+            4
+          ],
+          "coverageGain": 6890,
+          "withinGain": 8321
+        },
+        "trade": {
+          "counts": [
+            310,
+            166,
+            43
+          ],
+          "higher": [
+            6,
+            6,
+            5
+          ],
+          "coverageGain": 16118,
+          "withinGain": 4540
+        },
+        "unique": {
+          "counts": [
+            310,
+            166,
+            43
+          ],
+          "higher": [
+            6,
+            6,
+            5
+          ],
+          "coverageGain": 16118,
+          "withinGain": 4540
+        }
+      },
+      "cells": [
+        [
+          4,
+          4,
+          4,
+          2,
+          2,
+          1,
+          "1/13"
+        ],
+        [
+          31,
+          15,
+          5,
+          1,
+          1,
+          1,
+          "38354931/1260169625"
+        ],
+        [
+          82,
+          28,
+          8,
+          1,
+          1,
+          1,
+          "8401037/66320100"
+        ],
+        [
+          131,
+          83,
+          14,
+          2,
+          2,
+          2,
+          "29728559261/116135179875"
+        ]
+      ]
+    },
+    "worldOther": {
+      "direct": {
+        "counts": [
+          260,
+          235,
+          129
+        ],
+        "predicted": [
+          396923,
+          428849,
+          443070,
+          441266,
+          411053,
+          391946
+        ],
+        "brier": [
+          270713,
+          262026,
+          241772,
+          242094,
+          244020,
+          253528
+        ],
+        "coverageGain": {
+          "known": -1926,
+          "lower": -8935,
+          "upper": 3054
+        },
+        "contextGain": {
+          "known": -2249,
+          "lower": -12456,
+          "upper": 5214
+        },
+        "withinGain": {
+          "known": -324,
+          "lower": -3940,
+          "upper": 2593
+        },
+        "talkGain": {
+          "known": -9507,
+          "lower": -12390,
+          "upper": -5241
+        }
+      },
+      "broad": {
+        "counts": [
+          260,
+          235,
+          139
+        ],
+        "predicted": [
+          575385,
+          560710,
+          576828,
+          573362,
+          552859,
+          537157
+        ],
+        "brier": [
+          241889,
+          242577,
+          230206,
+          235011,
+          227588,
+          229624
+        ],
+        "coverageGain": {
+          "known": 7422,
+          "lower": 1519,
+          "upper": 10952
+        },
+        "contextGain": {
+          "known": 2617,
+          "lower": -7514,
+          "upper": 9887
+        },
+        "withinGain": {
+          "known": 3728,
+          "lower": 267,
+          "upper": 5614
+        },
+        "talkGain": {
+          "known": -2036,
+          "lower": -7296,
+          "upper": 2477
+        }
+      },
+      "imposed": {
+        "counts": [
+          260,
+          260,
+          97
+        ],
+        "predicted": [
+          412844,
+          470662,
+          476936,
+          500322,
+          521727,
+          530485
+        ],
+        "brier": [
+          235472,
+          243413,
+          239051,
+          237437,
+          247950,
+          255570
+        ],
+        "coverageGain": {
+          "known": -10513,
+          "lower": -10513,
+          "upper": -10513
+        },
+        "contextGain": {
+          "known": -8899,
+          "lower": -8899,
+          "upper": -8899
+        },
+        "withinGain": {
+          "known": -5083,
+          "lower": -5083,
+          "upper": -5083
+        },
+        "talkGain": {
+          "known": -7620,
+          "lower": -7620,
+          "upper": -7620
+        }
+      },
+      "support": {
+        "moving": [
+          199,
+          177,
+          82
+        ],
+        "higher": [
+          39,
+          35,
+          20
+        ],
+        "lowerOrEqual": [
+          160,
+          142,
+          62
+        ],
+        "senderCuts": [
+          20,
+          139,
+          -5763,
+          2580
+        ],
+        "targetCuts": [
+          134,
+          6,
+          -3100,
+          -885
+        ]
+      },
+      "splits": {
+        "applied": {
+          "counts": [
+            97,
+            84,
+            39
+          ],
+          "higher": [
+            19,
+            16,
+            12
+          ],
+          "coverageGain": 14029,
+          "withinGain": 5398
+        },
+        "nonTrade": {
+          "counts": [
+            260,
+            235,
+            129
+          ],
+          "higher": [
+            39,
+            35,
+            20
+          ],
+          "coverageGain": -1926,
+          "withinGain": -324
+        },
+        "nonUS": {
+          "counts": [
+            99,
+            92,
+            57
+          ],
+          "higher": [
+            20,
+            19,
+            9
+          ],
+          "coverageGain": 659,
+          "withinGain": 556
+        },
+        "stageAgrees": {
+          "counts": [
+            230,
+            230,
+            126
+          ],
+          "higher": [
+            33,
+            33,
+            19
+          ],
+          "coverageGain": -2416,
+          "withinGain": -198
+        },
+        "stageDisagrees": {
+          "counts": [
+            5,
+            5,
+            3
+          ],
+          "higher": [
+            2,
+            2,
+            1
+          ],
+          "coverageGain": 20582,
+          "withinGain": 18489
+        },
+        "threatOnly": {
+          "counts": [
+            163,
+            151,
+            90
+          ],
+          "higher": [
+            20,
+            19,
+            8
+          ],
+          "coverageGain": -10802,
+          "withinGain": -5716
+        },
+        "unique": {
+          "counts": [
+            260,
+            235,
+            129
+          ],
+          "higher": [
+            39,
+            35,
+            20
+          ],
+          "coverageGain": -1926,
+          "withinGain": -324
+        }
+      },
+      "cells": [
+        [
+          8,
+          7,
+          7,
+          7,
+          5,
+          4,
+          "824321/256077250"
+        ],
+        [
+          19,
+          18,
+          8,
+          13,
+          12,
+          8,
+          "5467454419/16789000800"
+        ],
+        [
+          23,
+          19,
+          5,
+          7,
+          7,
+          1,
+          "2660712/48650875"
+        ],
+        [
+          111,
+          100,
+          45,
+          11,
+          9,
+          4,
+          "76551737/460216575"
+        ]
+      ]
+    }
+  },
+  "certificates": {
+    "trade0": [
+      4,
+      4,
+      4,
+      2,
+      2,
+      1,
+      1,
+      13
+    ],
+    "trade1": [
+      31,
+      15,
+      5,
+      1,
+      1,
+      1,
+      38354931,
+      1260169625
+    ],
+    "trade2": [
+      82,
+      28,
+      8,
+      1,
+      1,
+      1,
+      8401037,
+      66320100
+    ],
+    "trade3": [
+      131,
+      83,
+      14,
+      2,
+      2,
+      2,
+      29728559261,
+      116135179875
+    ],
+    "toUS": [
+      20,
+      20,
+      1,
+      0,
+      0,
+      0
+    ],
+    "fromUS": [
+      20,
+      14,
+      2,
+      3,
+      3,
+      1,
+      2,
+      2,
+      0,
+      76551737,
+      460216575
+    ],
+    "worldTrade": [
+      310,
+      166,
+      43,
+      6,
+      6,
+      5,
+      1145,
+      2968
+    ],
+    "targetLoss": [
+      4619,
+      4618
+    ],
+    "bilateralLoss": [
+      8314,
+      8313
+    ]
+  }
+}

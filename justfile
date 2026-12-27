@@ -228,6 +228,7 @@ verify-proofs:
     cd proofs && lake env lean CheckGrowth.lean
     cd proofs && lake env lean CheckControllers.lean
     cd proofs && lake env lean CheckGridService.lean
+    cd proofs && lake env lean CheckBargain.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -731,6 +732,23 @@ verify-cached-grid packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.EasternPower Studies.HourlyService && lake env lean CheckGridService.lean
+
+verify-bargain:
+    PYTHONPATH=. uv run --locked --offline python research/material-pressure/coercion.py --check
+    PYTHONPATH=. uv run --locked --offline python research/material-pressure/license_demand.py --check
+    PYTHONPATH=. uv run --locked --offline python research/material-pressure/shifting.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/material-pressure/test_coercion.py research/material-pressure/test_license_demand.py research/material-pressure/test_shifting.py
+
+verify-bargain-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/material-pressure/coercion.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/material-pressure/license_demand.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/material-pressure/shifting.py --root {{quote(root)}}
+
+verify-cached-bargain packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.ThreatRanking Studies.LicenseDemand Studies.CrisisWindow && lake env lean CheckBargain.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py
