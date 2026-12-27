@@ -4,6 +4,10 @@
 
 [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+## When machines also make the next generation
+
+[Capital reproduction and consumption](reproduction.md) separates a free blueprint, cheap customization and paid execution. The [two specialists](specialists.md) can become more reliant on trade or entirely self-sufficient depending on what spreads with the program. In the [cutoff experiment](exit.md) a small change in the delivery guarantee can restore almost the entire gain. The [growth checks](reproduction.md#checks) verify the conditional theorems and 225 exact optimization results. The technologies and periods are hypothetical.
+
 ## Payments, ownership and competition
 
 A [US software balance of $80.833 billion](payments.md) includes just $2.066 billion directly with mainland China. The same exercise shows why an owner can recover part of a lost fee. [Two official series](accounts.md) put China on different sides of the US for broad exports. In [198 third markets](markets.md), the rule following large existing US customers beats a rule based on overlap with China on dollars lost in 15 of 16 five-year comparisons. Divide each portfolio's exposure by initial sales and each rule wins eight.

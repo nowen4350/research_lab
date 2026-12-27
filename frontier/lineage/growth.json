@@ -1,0 +1,659 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:growth-menus",
+      "title": "Each feasible activity obeys the same nonnegative weighted production bound",
+      "status": "scenario",
+      "test": "Test the bound against newly introduced recipes, exogenous deliveries and capacity consumed each date."
+    },
+    {
+      "id": "claim:growth-ceiling",
+      "title": "One set of weights bounds weighted capital plus dated consumption at every horizon",
+      "status": "conditional",
+      "test": "Check terminal units and find a feasible plan exceeding the proposed certificate."
+    },
+    {
+      "id": "assumption:growth-external",
+      "title": "Each addition requires its own service from a bounded outside supplier",
+      "status": "scenario",
+      "test": "Check whether the requirement is reusable, paid on the whole stock or expandable along with equipment."
+    },
+    {
+      "id": "claim:growth-limits",
+      "title": "Every finite period can match the free path while any fixed positive outside charge gives a vanishing long-run share",
+      "status": "conditional",
+      "test": "Check service supply growth and the order of the two limits, then allow the supplier to expand."
+    },
+    {
+      "id": "assumption:growth-preferences",
+      "title": "One planner values log services and terminal stock, with nonnegative investment and no liquidation",
+      "status": "scenario",
+      "test": "Vary the continuation weight, service quality, remaining horizon and distribution of income."
+    },
+    {
+      "id": "model:growth-plan",
+      "title": "The same share policy maximizes log value for each finite horizon under the continuation rule",
+      "status": "scenario",
+      "test": "Compare with arbitrary feasible paths and test the no-investment corner."
+    },
+    {
+      "id": "claim:growth-today",
+      "title": "A higher reproduction rate cuts current service by 18.2% and raises next service by 11.6% in one plan",
+      "status": "conditional",
+      "test": "Check the service multiplier threshold and low continuation weight."
+    },
+    {
+      "id": "assumption:growth-recipes",
+      "title": "Two paired technologies have equal autarky and opposite specialization with free reverse shipments",
+      "status": "scenario",
+      "test": "Measure all four relative rates, lag and component delivery separately before applying to a country."
+    },
+    {
+      "id": "model:growth-flow",
+      "title": "Shadow weights and an attainable path bound balanced expansion under directional losses",
+      "status": "scenario",
+      "test": "Check mixed production and reverse shipments, including zero and perfectly delivered inputs."
+    },
+    {
+      "id": "claim:growth-frontier",
+      "title": "A gain needs the product of delivery fractions above one sixth. Reversing loss can triple relative stock without changing relative weighted value.",
+      "status": "conditional",
+      "test": "Compare balanced and inherited stock paths, aggregate and location-specific results."
+    },
+    {
+      "id": "assumption:growth-horizon",
+      "title": "Six short rounds, survival 90%, known technology, no consumption or transfers, old stock stays put",
+      "status": "scenario",
+      "test": "Repeat with other stocks, aging, delivery dates, demand for final output and possible side payments."
+    },
+    {
+      "id": "assumption:growth-design",
+      "title": "The common design bill recurs per component and local physical productivity may remain distinct",
+      "status": "scenario",
+      "test": "Separate initial setup and marginal effort. Check whether the AI also teaches the best physical methods."
+    },
+    {
+      "id": "model:growth-solver",
+      "title": "A dated primal program and equal rational dual values certify terminal production and distribution bounds",
+      "status": "scenario",
+      "test": "Rebuild the dated matrix and independently vary which inventory and shipment is usable."
+    },
+    {
+      "id": "claim:growth-dependence",
+      "title": "Cutting design effort by 99.9% raises the linked premium from 15.8% to 57.2% while full diffusion removes it",
+      "status": "conditional",
+      "test": "Retain the same stock and re-optimize isolation under each technology."
+    },
+    {
+      "id": "claim:growth-direction",
+      "title": "Opposite directional losses give the same joint maximum and opposite vetoes",
+      "status": "conditional",
+      "test": "Check the extrema on the optimum face, each separate domestic program and the protected solutions."
+    },
+    {
+      "id": "assumption:growth-stop",
+      "title": "A cutoff can follow any dispatch and each side must be able to reach its own isolated optimum",
+      "status": "scenario",
+      "test": "Change the observer's timing, security floor or availability of buffers, credit and returned cargo."
+    },
+    {
+      "id": "assumption:growth-landing",
+      "title": "Already dispatched cargo delivers a known minimum by the scheduled date and domestic effort can be redirected",
+      "status": "scenario",
+      "test": "Verify delivery terms against actual suspension outcomes including firms declining to ship."
+    },
+    {
+      "id": "claim:growth-gate",
+      "title": "A first shipment can be protected exactly when weighted conversion covers the compounded cost of delay under the paired rules",
+      "status": "conditional",
+      "test": "Check the product condition against independent time-expanded LPs, equality and one-sided guarantees."
+    },
+    {
+      "id": "claim:growth-clock",
+      "title": "At 48% protected, cheaper design opens a protected exchange for eight rounds of transit and blocks it for nine",
+      "status": "conditional",
+      "test": "Test depreciation in transit, initial slack and the gross return to domestic investment."
+    },
+    {
+      "id": "claim:growth-promise",
+      "title": "At one extra period 41% protection gives no gain, 42% gives 99.48%. A 1% relaxation without cargo protection gives 66.25%.",
+      "status": "conditional",
+      "test": "Maximize a common fallback retaining the unrestricted solution, then add a period or change aging."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/reproduction.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-ceiling"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#a-check-that-stacks",
+      "reason": "A common upper bound survives changes of production mix."
+    },
+    {
+      "source": "claim:growth-ceiling",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-menus"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#a-check-that-stacks",
+      "reason": "Every available choice has to satisfy the claimed inequality."
+    },
+    {
+      "source": "claim:growth-ceiling",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Reproduction.total",
+        "lean:ResearchLab.Reproduction.menu",
+        "lean:ResearchLab.Reproduction.period",
+        "lean:ResearchLab.Reproduction.budget",
+        "lean:ResearchLab.Reproduction.sharp",
+        "lean:ResearchLab.Reproduction.free"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#a-check-that-stacks",
+      "reason": "Aggregate physical inequalities and compound outside additions."
+    },
+    {
+      "source": "research/capital-worlds/reproduction.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/reproduction-evidence.json#/documents/balance.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/ak.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/quantecon.html",
+        "claim:autonomy-ambiguity"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#name-the-scarce-input",
+      "reason": "Activity and investment models motivate the comparison. No imputed cost coefficients."
+    },
+    {
+      "source": "research/capital-worlds/reproduction.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-limits"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#cheap-and-free-can-look-identical",
+      "reason": "An outside service can end the apparent doublings."
+    },
+    {
+      "source": "claim:growth-limits",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-external"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#cheap-and-free-can-look-identical",
+      "reason": "Service is charged on additions separately from ongoing use."
+    },
+    {
+      "source": "claim:growth-limits",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Recurring.early",
+        "lean:ResearchLab.Recurring.zero",
+        "lean:ResearchLab.Recurring.positive",
+        "lean:ResearchLab.Recurring.at_most",
+        "lean:ResearchLab.Recurring.cheap_first",
+        "lean:ResearchLab.Recurring.long_first",
+        "lean:ResearchLab.Recurring.geometric",
+        "lean:ResearchLab.Recurring.unconstrained",
+        "lean:ResearchLab.Reproduction.linear",
+        "lean:ResearchLab.Reproduction.finite",
+        "lean:Studies.GrowthCases.copies"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#cheap-and-free-can-look-identical",
+      "reason": "The stock matches early, then its share vanishes for fixed positive p. Growing supply changes the bound."
+    },
+    {
+      "source": "claim:growth-limits",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/reproduction.py",
+        "research/capital-worlds/reproduction.json",
+        "field:research/capital-worlds/reproduction.json#/moving/3~12/4"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#cheap-and-free-can-look-identical",
+      "reason": "Compute copies at six dates for fixed and growing supply."
+    },
+    {
+      "source": "research/capital-worlds/reproduction.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-today"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#why-consumption-can-fall",
+      "reason": "Investment can divert useful services from the first date."
+    },
+    {
+      "source": "model:growth-plan",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-preferences"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#why-consumption-can-fall",
+      "reason": "Logarithmic continuation and terminal stock drive this optimizer."
+    },
+    {
+      "source": "model:growth-plan",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Saving.interior",
+        "lean:ResearchLab.Saving.no_new",
+        "lean:ResearchLab.Saving.log_line",
+        "lean:ResearchLab.Saving.unit_bound",
+        "lean:ResearchLab.Saving.optimal",
+        "lean:ResearchLab.Saving.attained"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#why-consumption-can-fall",
+      "reason": "Upper bound every positive feasible history and attain that bound."
+    },
+    {
+      "source": "claim:growth-today",
+      "relation": "uses",
+      "targets": [
+        "model:growth-plan",
+        "research/capital-worlds/reproduction.py",
+        "research/capital-worlds/reproduction.json",
+        "field:research/capital-worlds/reproduction.json#/certificates/choices/0"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#why-consumption-can-fall",
+      "reason": "Apply the maximizing policy at each service productivity and discount."
+    },
+    {
+      "source": "claim:growth-today",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GrowthCases.services"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#why-consumption-can-fall",
+      "reason": "Rational instances, service threshold and corner solution."
+    },
+    {
+      "source": "research/capital-worlds/reproduction.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/reproduction-evidence.json#/documents/log.html"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#why-consumption-can-fall",
+      "reason": "General dynamic choice example. Utility and time units are illustrative."
+    },
+    {
+      "source": "research/capital-worlds/reproduction.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/reproduction-evidence.json#/documents/industry.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/growth2.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/limits.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/jones-later.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/popper.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/vet.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/investment.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/perspective.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/empirical.pdf",
+        "research/capital-worlds/reproduction-evidence.json#/documents/ai-capital.pdf",
+        "claim:pay-loss"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#which-competing-explanations-to-test",
+      "reason": "Alternative explanations and scope exclusions for replication, ownership and labor."
+    },
+    {
+      "source": "research/capital-worlds/reproduction.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/test_reproduction.py",
+        "research/capital-worlds/test_transition.py",
+        "research/capital-worlds/reproduction.py",
+        "proofs/CheckGrowth.lean",
+        "lean:Studies.GrowthCases.comparison",
+        "research/capital-worlds/reproduction.json",
+        "field:research/capital-worlds/reproduction.json#/certificates/turnover/2"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#checks",
+      "reason": "Check exact rows, properties and replay inputs."
+    },
+    {
+      "source": "research/capital-worlds/reproduction.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/reproduction.json",
+        "research/capital-worlds/reproduction-evidence.json",
+        "research/capital-worlds/transition.json",
+        "research/capital-worlds/assurance.json",
+        "research/capital-worlds/specialists.md",
+        "research/capital-worlds/exit.md",
+        "q:worlds.capital"
+      ],
+      "locator": "research/capital-worlds/reproduction.md#checks",
+      "reason": "Separate tables, input manifest, formal applications and remaining empirical decision."
+    },
+    {
+      "source": "research/capital-worlds/specialists.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-frontier"
+      ],
+      "locator": "research/capital-worlds/specialists.md#exact-balanced-growth",
+      "reason": "Attainability and a global upper bound pin down the physical growth rate."
+    },
+    {
+      "source": "model:growth-flow",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-recipes"
+      ],
+      "locator": "research/capital-worlds/specialists.md#a-two-location-economy",
+      "reason": "The two pairs have fixed input proportions and tradable new capacity."
+    },
+    {
+      "source": "model:growth-flow",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.GrowthTrade.bound",
+        "lean:ResearchLab.GrowthTrade.possible_weights",
+        "lean:ResearchLab.GrowthTrade.formula",
+        "lean:ResearchLab.GrowthTrade.scale_value",
+        "lean:ResearchLab.GrowthTrade.local_path",
+        "lean:ResearchLab.GrowthTrade.specialized",
+        "lean:ResearchLab.GrowthTrade.optimal",
+        "lean:ResearchLab.GrowthTrade.composition",
+        "lean:ResearchLab.GrowthTrade.trade_gain",
+        "lean:ResearchLab.GrowthTrade.horizon",
+        "lean:ResearchLab.GrowthTrade.binding",
+        "lean:ResearchLab.Reproduction.kit"
+      ],
+      "locator": "research/capital-worlds/specialists.md#exact-balanced-growth",
+      "reason": "Bound every activity and construct proportional expansion."
+    },
+    {
+      "source": "claim:growth-frontier",
+      "relation": "uses",
+      "targets": [
+        "model:growth-flow",
+        "research/capital-worlds/reproduction.py",
+        "research/capital-worlds/reproduction.json",
+        "field:research/capital-worlds/reproduction.json#/per_attempt/1|1/physical_U_to_F"
+      ],
+      "locator": "research/capital-worlds/specialists.md#same-growth-different-geography",
+      "reason": "Compare losses at the same product and vary direction."
+    },
+    {
+      "source": "claim:growth-frontier",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GrowthCases.inverse",
+        "lean:Studies.GrowthCases.direction"
+      ],
+      "locator": "research/capital-worlds/specialists.md#same-growth-different-geography",
+      "reason": "Check harmonic requirements, quantities and weights."
+    },
+    {
+      "source": "research/capital-worlds/specialists.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/reproduction-evidence.json#/documents/trade.pdf",
+        "research/capital-worlds/trade.md",
+        "claim:fleets-scale",
+        "claim:vintage-access"
+      ],
+      "locator": "research/capital-worlds/specialists.md#a-two-location-economy",
+      "reason": "Inputs for a future empirical application require separate stock and production evidence."
+    },
+    {
+      "source": "research/capital-worlds/specialists.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-dependence"
+      ],
+      "locator": "research/capital-worlds/specialists.md#six-investment-decisions",
+      "reason": "Compare the premium over each technology's own closed optimum."
+    },
+    {
+      "source": "model:growth-solver",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-horizon"
+      ],
+      "locator": "research/capital-worlds/specialists.md#six-investment-decisions",
+      "reason": "Physical objective, initial stock and rules for distributing capacity."
+    },
+    {
+      "source": "model:growth-solver",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Reproduction.dual"
+      ],
+      "locator": "research/capital-worlds/specialists.md#six-investment-decisions",
+      "reason": "Use weak duality for each maximization and matching feasible plan."
+    },
+    {
+      "source": "model:growth-solver",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/transition.py",
+        "research/capital-worlds/allocations.json",
+        "research/capital-worlds/test_transition.py"
+      ],
+      "locator": "research/capital-worlds/specialists.md#would-both-sides-agree",
+      "reason": "Rebuild each base matrix and check 162 exact pairs."
+    },
+    {
+      "source": "claim:growth-dependence",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-design"
+      ],
+      "locator": "research/capital-worlds/specialists.md#six-investment-decisions",
+      "reason": "This is per-unit work. Full diffusion is a distinct intervention."
+    },
+    {
+      "source": "claim:growth-dependence",
+      "relation": "uses",
+      "targets": [
+        "model:growth-solver",
+        "research/capital-worlds/reproduction.py",
+        "research/capital-worlds/transition.json",
+        "field:research/capital-worlds/reproduction.json#/design/paid/2",
+        "field:research/capital-worlds/reproduction.json#/design/cheap/2",
+        "field:research/capital-worlds/reproduction.json#/design/spread/2"
+      ],
+      "locator": "research/capital-worlds/specialists.md#six-investment-decisions",
+      "reason": "Compare domestic and exchange optima at four technologies."
+    },
+    {
+      "source": "research/capital-worlds/specialists.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-direction"
+      ],
+      "locator": "research/capital-worlds/specialists.md#would-both-sides-agree",
+      "reason": "A common gain can be refused by different parties."
+    },
+    {
+      "source": "claim:growth-direction",
+      "relation": "uses",
+      "targets": [
+        "model:growth-solver",
+        "field:research/capital-worlds/transition.json#/cases/M_loss/display/1",
+        "field:research/capital-worlds/transition.json#/cases/H_loss/display/2",
+        "field:research/capital-worlds/transition.json#/cases/below_cut_mismatch/display/0"
+      ],
+      "locator": "research/capital-worlds/specialists.md#would-both-sides-agree",
+      "reason": "Check veto and recovery by location and starting mix."
+    },
+    {
+      "source": "claim:growth-direction",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GrowthCases.distribution"
+      ],
+      "locator": "research/capital-worlds/specialists.md#would-both-sides-agree",
+      "reason": "Compare bounds and reservation values for the two directions."
+    },
+    {
+      "source": "research/capital-worlds/specialists.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/transition.json",
+        "research/capital-worlds/reproduction.md",
+        "research/capital-worlds/exit.md",
+        "claim:pay-loss",
+        "q:worlds.capital"
+      ],
+      "locator": "research/capital-worlds/specialists.md#a-test-for-the-united-states-and-china",
+      "reason": "The site-level measurements needed to identify an economy remain open."
+    },
+    {
+      "source": "research/capital-worlds/exit.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-gate"
+      ],
+      "locator": "research/capital-worlds/exit.md#a-threshold-before-the-first-shipment",
+      "reason": "One protected physical opening requires a product threshold."
+    },
+    {
+      "source": "claim:growth-gate",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-stop",
+        "assumption:growth-landing",
+        "assumption:growth-recipes"
+      ],
+      "locator": "research/capital-worlds/exit.md#the-decision",
+      "reason": "The observer sees departures before deciding. Continuations are separate after a stop."
+    },
+    {
+      "source": "claim:growth-gate",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Assurance.account",
+        "lean:ResearchLab.Assurance.cover",
+        "lean:ResearchLab.Assurance.first_iff",
+        "lean:ResearchLab.Assurance.frozen",
+        "lean:ResearchLab.Assurance.buffer",
+        "lean:ResearchLab.Assurance.rebuildable",
+        "lean:ResearchLab.Assurance.sized",
+        "lean:ResearchLab.Assurance.launch",
+        "lean:Studies.Delivery.outward",
+        "lean:Studies.Delivery.gate",
+        "lean:Studies.Delivery.threshold",
+        "lean:Studies.Delivery.factory",
+        "lean:Studies.Delivery.compute",
+        "lean:Studies.Delivery.opening"
+      ],
+      "locator": "research/capital-worlds/exit.md#proof-and-scope",
+      "reason": "Prove exclusion, opening feasibility and the signed changes to weighted stocks."
+    },
+    {
+      "source": "research/capital-worlds/exit.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-clock"
+      ],
+      "locator": "research/capital-worlds/exit.md#why-cheap-design-can-change-the-sign",
+      "reason": "The sign of the first-exchange effect can change with the lag."
+    },
+    {
+      "source": "claim:growth-clock",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-design"
+      ],
+      "locator": "research/capital-worlds/exit.md#why-cheap-design-can-change-the-sign",
+      "reason": "The common marginal cost changes local expansion as well as specialization."
+    },
+    {
+      "source": "claim:growth-clock",
+      "relation": "uses",
+      "targets": [
+        "claim:growth-gate",
+        "research/capital-worlds/reproduction.py",
+        "field:research/capital-worlds/reproduction.json#/minimum/2/2",
+        "field:research/capital-worlds/reproduction.json#/minimum/3/2",
+        "field:research/capital-worlds/reproduction.json#/minimum/8/2",
+        "field:research/capital-worlds/reproduction.json#/minimum/9/2"
+      ],
+      "locator": "research/capital-worlds/exit.md#why-cheap-design-can-change-the-sign",
+      "reason": "Vary delays, outside returns and aging rates in the threshold expression."
+    },
+    {
+      "source": "claim:growth-clock",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GrowthCases.condition",
+        "lean:Studies.GrowthCases.reversal"
+      ],
+      "locator": "research/capital-worlds/exit.md#proof-and-scope",
+      "reason": "Check both sides of the design and aging switches."
+    },
+    {
+      "source": "research/capital-worlds/exit.md",
+      "relation": "reports",
+      "targets": [
+        "claim:growth-promise"
+      ],
+      "locator": "research/capital-worlds/exit.md#allow-small-losses",
+      "reason": "Protected output and the price of a full guarantee."
+    },
+    {
+      "source": "claim:growth-promise",
+      "relation": "assumes",
+      "targets": [
+        "assumption:growth-stop",
+        "assumption:growth-landing"
+      ],
+      "locator": "research/capital-worlds/exit.md#the-decision",
+      "reason": "Require security after every decision and distinguish delivery fractions from probabilities."
+    },
+    {
+      "source": "claim:growth-promise",
+      "relation": "uses",
+      "targets": [
+        "model:growth-solver",
+        "research/capital-worlds/assurance.py",
+        "research/capital-worlds/promises.json",
+        "research/capital-worlds/assurance.json",
+        "field:research/capital-worlds/assurance.json#/checks/20/6",
+        "field:research/capital-worlds/assurance.json#/checks/21/6",
+        "field:research/capital-worlds/assurance.json#/checks/26/6",
+        "field:research/capital-worlds/assurance.json#/checks/56/5",
+        "field:research/capital-worlds/reproduction.json#/half_delivery/1/4",
+        "field:research/capital-worlds/reproduction.json#/half_delivery/6/4",
+        "research/capital-worlds/reproduction.py"
+      ],
+      "locator": "research/capital-worlds/exit.md#checking-the-optimizer",
+      "reason": "Check all 63 extra matrices including the inverse floor at the world optimum."
+    },
+    {
+      "source": "claim:growth-promise",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.GrowthCases.crossing"
+      ],
+      "locator": "research/capital-worlds/exit.md#proof-and-scope",
+      "reason": "Compare exact optima and shares for selected plans."
+    },
+    {
+      "source": "claim:growth-promise",
+      "relation": "context",
+      "targets": [
+        "claim:growth-gate"
+      ],
+      "locator": "research/capital-worlds/exit.md#checking-the-optimizer",
+      "reason": "An independent consistency check compares optimizer to threshold for 41 programs."
+    },
+    {
+      "source": "research/capital-worlds/exit.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/assurance.json",
+        "research/capital-worlds/specialists.md",
+        "research/capital-worlds/reproduction.md",
+        "claim:cargo-sale",
+        "claim:risk-comparison",
+        "q:worlds.power"
+      ],
+      "locator": "research/capital-worlds/exit.md#what-to-observe",
+      "reason": "Incidence, forecasting and enforceable rights need independent evidence."
+    }
+  ]
+}

@@ -225,6 +225,7 @@ verify-proofs:
     cd proofs && lake env lean CheckVintage.lean
     cd proofs && lake env lean CheckPayments.lean
     cd proofs && lake env lean CheckPressure.lean
+    cd proofs && lake env lean CheckGrowth.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -681,6 +682,23 @@ verify-cached-pressure packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.WarningBlend Studies.AdjustedWarnings Studies.Copper Studies.Cargo && lake env lean CheckPressure.lean
+
+verify-growth:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/transition.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/assurance.py --check
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reproduction.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_transition.py research/capital-worlds/test_reproduction.py
+
+verify-growth-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. uv run --locked --offline --with scipy==1.18.1 --with numpy==2.5.5 python research/capital-worlds/transition.py --resolve
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. uv run --locked --offline --with scipy==1.18.1 --with numpy==2.5.5 python research/capital-worlds/assurance.py --resolve
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reproduction.py --root {{quote(root)}}
+
+verify-cached-growth packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Delivery Studies.GrowthCases && lake env lean CheckGrowth.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

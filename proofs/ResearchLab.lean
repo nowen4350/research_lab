@@ -93,3 +93,8 @@ import ResearchLab.Economics.MarketOverlap
 import ResearchLab.Economics.ScoreBlend
 import ResearchLab.Economics.CapitalInputs
 import ResearchLab.Economics.Attribution
+import ResearchLab.Economics.Reproduction
+import ResearchLab.Economics.GrowthTrade
+import ResearchLab.Economics.Saving
+import ResearchLab.Economics.Recurring
+import ResearchLab.Economics.Assurance
