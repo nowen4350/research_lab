@@ -25,7 +25,7 @@ PRED = DIR / "workload-lock.json"
 def address(ident):
     if not re.fullmatch(r"[a-z0-9-]+/[\w.-]+", ident):
         raise ValueError("Unexpected model name")
-    return f"https://openrouter.ai/{ident}/providers"
+    return f"https://openrouter.ai/{ident}#providers"
 
 
 def collect(root, label):
