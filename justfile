@@ -236,6 +236,7 @@ verify-proofs:
     cd proofs && lake env lean CheckWindowUnits.lean
     cd proofs && lake env lean CheckWindowLoss.lean
     cd proofs && lake env lean CheckForum.lean
+    cd proofs && lake env lean CheckShiftingPower.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1069,3 +1070,17 @@ verify-ai-trade:
 
 verify-ai-trade-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/ai_trade.py --raw {{quote(root)}}/ai-payoffs/v1 --archive {{quote(root)}}/ai-payoffs/v1
+
+# Continuation prices, transferable surplus, certification and the outside game.
+verify-shifting:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/shifting_power.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_shifting_power.py
+
+verify-shifting-data root=".local":
+    uv run --locked --offline --with fonttools==4.69.1 python research/leverage/shifting_evidence.py {{quote(root)}} --archive {{quote(root)}}/crisis-bargaining/v1
+
+verify-cached-shifting packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build ResearchLab.Economics.ShiftingPower && lake env lean CheckShiftingPower.lean
