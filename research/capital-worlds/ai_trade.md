@@ -130,6 +130,8 @@ With zero buyer loss there is no strictly profitable response through restoratio
 
 ## Replay
 
+Run `just verify-ai-trade` for public calculations and tests. For the pinned layout, `just verify-ai-trade-data .local` reads the twelve SHA-256 objects and jetson.html together under `.local/ai-payoffs/v1/`.
+
 From the repository root in the locked environment, the first command uses Git only. The last also checks twelve existing archive objects by reference and one new file under `.local/ai-payoffs/v1`. See the [input manifest](ai_trade_inputs.json), [calculation](ai_trade.py), [tests](test_ai_trade.py) and [lineage](../../frontier/lineage/ai-trade.json).
 
 ```sh

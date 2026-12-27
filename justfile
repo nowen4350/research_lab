@@ -1061,3 +1061,11 @@ verify-cached-forum packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.Forum && lake env lean CheckForum.lean
+
+# US and Chinese robot orders, software gains, alternative suppliers and retaliation.
+verify-ai-trade:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/ai_trade.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_ai_trade.py
+
+verify-ai-trade-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/ai_trade.py --raw {{quote(root)}}/ai-payoffs/v1 --archive {{quote(root)}}/ai-payoffs/v1
