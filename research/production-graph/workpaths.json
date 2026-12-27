@@ -1,0 +1,202 @@
+{
+  "sources": {
+    "work": "workpaths.md",
+    "inputs": "inputmap.md#replacing-some-programming-with-hosting",
+    "worker_day": "workerfood.md#what-changes-after-the-hour",
+    "worker_grain": "workerfood.md#from-flour-to-a-harvested-acre",
+    "bea_use": "../../data/collections/production-v1.json#/sources/bea",
+    "bea_supply": "../../data/collections/production-v1.json#/sources/bea",
+    "wp_case": "taskinputs.md#count-every-attempt",
+    "wp_active": "taskinputs.md#counterexample-in-active-minutes",
+    "wp_service": "cloudchain.md#where-the-trace-stops",
+    "wp_energy": "cloudchain.md#a-coding-comparison"
+  },
+  "edges": [
+    [
+      "work:accepted change",
+      "counterfactual",
+      "recipe:without assistant",
+      "work"
+    ],
+    [
+      "work:accepted change",
+      "counterfactual",
+      "recipe:with assistant",
+      "work"
+    ],
+    [
+      "recipe:without assistant",
+      "requires",
+      "activity:human development and review",
+      "work"
+    ],
+    [
+      "recipe:with assistant",
+      "retains",
+      "activity:human development and review",
+      "work"
+    ],
+    [
+      "recipe:with assistant",
+      "adds",
+      "service:coding assistant",
+      "work"
+    ],
+    [
+      "activity:human development and review",
+      "uses",
+      "input:developer time",
+      "work"
+    ],
+    [
+      "activity:human development and review",
+      "uses",
+      "equipment:workstation",
+      "work"
+    ],
+    [
+      "equipment:workstation",
+      "draws",
+      "input:electricity",
+      "work"
+    ],
+    [
+      "input:developer time",
+      "allocated_to_person_day_only",
+      "account:household",
+      "worker_day"
+    ],
+    [
+      "account:household",
+      "illustrative_food",
+      "product:flour",
+      "worker_day"
+    ],
+    [
+      "product:flour",
+      "grain_equivalent",
+      "crop:wheat",
+      "worker_grain"
+    ],
+    [
+      "crop:wheat",
+      "harvest_equivalent",
+      "land:wheat acres",
+      "worker_grain"
+    ],
+    [
+      "work:accepted change",
+      "held_constant",
+      "service:operation of shipped code",
+      "work"
+    ],
+    [
+      "recipe:without assistant",
+      "accounting_example",
+      "industry:541511",
+      "inputs"
+    ],
+    [
+      "recipe:with assistant",
+      "accounting_example",
+      "industry:541511",
+      "inputs"
+    ],
+    [
+      "recipe:with assistant",
+      "incremental_accounting_example",
+      "industry:518200",
+      "inputs"
+    ],
+    [
+      "industry:541511",
+      "purchased_category_US_2017",
+      "commodity:518200",
+      "inputs"
+    ],
+    [
+      "commodity:518200",
+      "largest_industry_share_US_2017",
+      "industry:518200",
+      "inputs"
+    ],
+    [
+      "industry:518200",
+      "purchased_category_US_2017",
+      "commodity:221100",
+      "inputs"
+    ],
+    [
+      "industry:541511",
+      "purchased_category_US_2017",
+      "commodity:221100",
+      "inputs"
+    ],
+    [
+      "input:developer time",
+      "proxy_per_test_pass",
+      "trial:Google logging change",
+      "wp_case"
+    ],
+    [
+      "input:developer time",
+      "separate_active_time_sample",
+      "trial:METR completed issues",
+      "wp_active"
+    ],
+    [
+      "service:coding assistant",
+      "example_service",
+      "service:Claude Code",
+      "wp_service"
+    ],
+    [
+      "service:coding assistant",
+      "separate_measurement_example",
+      "benchmark:HumanEval on A10",
+      "wp_energy"
+    ],
+    [
+      "benchmark:HumanEval on A10",
+      "measures_gpu_only",
+      "input:electricity",
+      "wp_energy"
+    ]
+  ],
+  "targets": [
+    "land:wheat acres",
+    "commodity:221100",
+    "equipment:workstation",
+    "service:coding assistant",
+    "service:operation of shipped code",
+    "trial:Google logging change",
+    "trial:METR completed issues",
+    "company:Ozinga",
+    "chip:Trainium2",
+    "company:Indiana Michigan Power Company",
+    "benchmark:HumanEval on A10"
+  ],
+  "scenario": {
+    "volume_factor": 1.2,
+    "avoidable_workstation_W": 60,
+    "allocated_hours_per_person_day": 8
+  },
+  "calculation": {
+    "hours_ratio_at_volume": [
+      0.9534,
+      1.07748
+    ],
+    "volume_for_equal_hours": [
+      1.1137,
+      1.25866
+    ],
+    "allocated_wheat_oz_per_pass_difference": [
+      0.17486,
+      0.37218
+    ],
+    "break_even_extra_wh_per_pass_at_fixed_volume": [
+      11.6146,
+      24.7195
+    ]
+  }
+}

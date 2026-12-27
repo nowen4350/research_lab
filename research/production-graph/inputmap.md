@@ -51,3 +51,5 @@ PYTHONPATH=. uv run --locked --offline python research/production-graph/inputmap
 ```
 
 On 27 December 2026 the local PubMed full-pubmed26n1767-e21942ab6af869c6 and arXiv reading-04566c8439fd6f69 indexes had no title or abstract match for the exact conjunction of “input-output”, “software” and “household”. The broader abstract pair “production networks” and “reconstruction” returned five, including [cross-country transfer](https://arxiv.org/abs/2612.01820). “Rebound”, “artificial intelligence” and “electricity” gave two including [a sector-level scenario study](https://arxiv.org/abs/2607.04016). These are research leads. Neither supplies our coefficients, paired hours and energy for an accepted change, or a validation set for the nine candidate industries.
+
+[Release inputmap-v1](../../releases/inputmap-v1.json) pins this calculation. Run `just replay inputmap-v1 inputmap`, `just replay inputmap-v1 inputmap-data`, `just replay inputmap-v1 cached-inputmap proofs/.lake/packages` and `just replay inputmap-v1 knowledge` with the pinned environment and inputs.

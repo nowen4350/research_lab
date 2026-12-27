@@ -1217,3 +1217,35 @@ verify-inputmap:
 
 verify-inputmap-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/production-graph/inputmap.py --root {{quote(root)}}
+
+verify-workerfood:
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/workerfood.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_workerfood.py
+
+verify-workerfood-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/workerfood.py --root {{quote(root)}}
+
+verify-taskinputs:
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/taskinputs.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_taskinputs.py
+
+verify-taskinputs-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/taskinputs.py --root {{quote(root)}}
+
+verify-cloudchain:
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/cloudchain.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_cloudchain.py
+
+verify-cloudchain-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/cloudchain.py --root {{quote(root)}}
+
+verify-workpaths:
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/workpaths.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/production-graph/test_workpaths.py
+
+verify-workpaths-data root=".local":
+    just verify-taskinputs-data {{quote(root)}}
+    just verify-cloudchain-data {{quote(root)}}
+    just verify-workerfood-data {{quote(root)}}
+    just verify-inputmap-data {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/production-graph/workpaths.py --check --root {{quote(root)}}

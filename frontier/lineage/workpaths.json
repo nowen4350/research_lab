@@ -1,0 +1,140 @@
+{
+  "nodes": [
+    {
+      "id": "claim:workpaths-days",
+      "title": "In the bounded trial example a 20% rise in passes leaves the sign of total labor open. An allocation of wheat to the task can shrink even if actual consumption is fixed.",
+      "status": "conditional",
+      "test": "Measure hours per independent acceptance and responses in new orders, redeployment and meals."
+    },
+    {
+      "id": "claim:workpaths-power",
+      "title": "At fixed passes and 60 avoidable workstation watts the extra-energy threshold ranges from 11.61 to 24.72 Wh per pass.",
+      "status": "conditional",
+      "test": "Measure actual idle savings, substitution and added remote energy together. Test no savings at idle."
+    },
+    {
+      "id": "claim:workpaths-route",
+      "title": "A coding product connects to a concrete supplier through a cloud company. The serving site remains unknown.",
+      "status": "observed",
+      "test": "Obtain dated request and building identifiers, keeping candidate edges out of the verified route."
+    },
+    {
+      "id": "assumption:workpaths-stable",
+      "title": "A task uses the trial ratio after the chosen output expansion. Labor time is occupied and an eight hour allocation is illustrative.",
+      "status": "scenario",
+      "test": "Vary demand and check reviewer time, task composition and deployment success."
+    },
+    {
+      "id": "assumption:workpaths-watts",
+      "title": "Workstation consumption falls by 60 W throughout the saved time and other changes enter the separately metered difference.",
+      "status": "scenario",
+      "test": "Measure local consumption during the alternative activity and at idle."
+    },
+    {
+      "id": "evidence:workpaths-transfer",
+      "title": "The cross-country firm graph study reports 1.20 and 0.06 percent precision for two comparison networks.",
+      "status": "observed",
+      "test": "Check Table 2, its target density, missing edges and truncated population. Do not transfer these values to a named buyer."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/production-graph/workpaths.md",
+      "relation": "reports",
+      "targets": [
+        "claim:workpaths-days",
+        "claim:workpaths-power",
+        "claim:workpaths-route"
+      ],
+      "locator": "research/production-graph/workpaths.md#one-task-three-boundaries",
+      "reason": "Separate what happens to hours, energy and suppliers."
+    },
+    {
+      "source": "research/production-graph/workpaths.md",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/workpaths.py",
+        "research/production-graph/workpaths.json",
+        "research/production-graph/test_workpaths.py",
+        "research/production-graph/inputmap.py",
+        "research/production-graph/product_graph.py",
+        "research/data-centers/components.json",
+        "research/production-graph/workpaths-files.json"
+      ],
+      "locator": "research/production-graph/workpaths.md#replay",
+      "reason": "Trace conditional examples without inferring a transaction."
+    },
+    {
+      "source": "claim:workpaths-days",
+      "relation": "uses",
+      "targets": [
+        "claim:taskinputs-logging",
+        "claim:taskinputs-active",
+        "claim:workerfood-day",
+        "claim:workerfood-hour",
+        "research/production-graph/workpaths.py",
+        "field:research/production-graph/workpaths.json#/calculation/hours_ratio_at_volume/0",
+        "field:research/production-graph/workpaths.json#/calculation/hours_ratio_at_volume/1",
+        "field:research/production-graph/workpaths.json#/calculation/allocated_wheat_oz_per_pass_difference/0",
+        "field:research/production-graph/workpaths.json#/calculation/allocated_wheat_oz_per_pass_difference/1"
+      ],
+      "locator": "research/production-graph/workpaths.md#one-task-three-boundaries",
+      "reason": "Hold a fixed person-day when changing the hours allocated to the task."
+    },
+    {
+      "source": "claim:workpaths-days",
+      "relation": "assumes",
+      "targets": [
+        "assumption:workpaths-stable"
+      ],
+      "locator": "research/production-graph/workpaths.md#one-task-three-boundaries",
+      "reason": "Compare total activity at a stated volume."
+    },
+    {
+      "source": "claim:workpaths-power",
+      "relation": "uses",
+      "targets": [
+        "claim:taskinputs-logging",
+        "evidence:cloudchain-gpu",
+        "research/production-graph/workpaths.py",
+        "field:research/production-graph/workpaths.json#/calculation/break_even_extra_wh_per_pass_at_fixed_volume/0",
+        "field:research/production-graph/workpaths.json#/calculation/break_even_extra_wh_per_pass_at_fixed_volume/1"
+      ],
+      "locator": "research/production-graph/workpaths.md#one-task-three-boundaries",
+      "reason": "Keep measured GPU workloads separate from the conditional threshold."
+    },
+    {
+      "source": "claim:workpaths-power",
+      "relation": "assumes",
+      "targets": [
+        "assumption:workpaths-watts",
+        "assumption:taskinputs-clock"
+      ],
+      "locator": "research/production-graph/workpaths.md#one-task-three-boundaries",
+      "reason": "A fixed-volume scenario uses avoidable local consumption."
+    },
+    {
+      "source": "claim:workpaths-route",
+      "relation": "uses",
+      "targets": [
+        "claim:cloudchain-route",
+        "claim:cloudchain-installation",
+        "claim:inputmap-buyer",
+        "evidence:workpaths-transfer",
+        "research/production-graph/workpaths.json",
+        "research/production-graph/cloudchain.json"
+      ],
+      "locator": "research/production-graph/workpaths.md#read-the-links",
+      "reason": "Only the firm and project paths are documented. The reconstruction example cautions against hidden contracts."
+    },
+    {
+      "source": "evidence:workpaths-transfer",
+      "relation": "uses",
+      "targets": [
+        "research/production-graph/workpaths-files.json#/transfer"
+      ],
+      "locator": "research/production-graph/workpaths.md#read-the-links",
+      "reason": "Read the cross-country precision entries with the density rule."
+    }
+  ]
+}
