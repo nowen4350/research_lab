@@ -439,6 +439,15 @@
       ],
       "locator": "research/decision-cases/README.md#what-will-fail-in-2027",
       "reason": "Separate the scope, data and failure test for this result."
+    },
+    {
+      "source": "research/decision-cases/README.md",
+      "relation": "uses",
+      "targets": [
+        "releases/decision-cases-v1.json"
+      ],
+      "locator": "research/decision-cases/README.md#checks",
+      "reason": "Replay the public scores, archived inputs, sealed follow-up, stock proof and knowledge graph from the tested revision."
     }
   ]
 }

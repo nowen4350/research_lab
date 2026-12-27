@@ -126,3 +126,5 @@ The second command takes the manifest filenames under `.local/decisions/v1/`. It
 PYTHONPATH=. uv run --locked --offline python research/decision-cases/replay_cases.py \
   --root .local/decisions/v1 --future .local/decisions/future
 ```
+
+[Release decision-cases-v1](../../releases/decision-cases-v1.json) pins the checked code and 23 saved inputs. With the [restored archive](../../releases/), run `just replay decision-cases-v1 decision-cases`, `just replay decision-cases-v1 decision-cases-data`, `just replay decision-cases-v1 knowledge` and `just replay decision-cases-v1 cached-decision-cases proofs/.lake/packages`.
