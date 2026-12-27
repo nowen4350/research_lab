@@ -65,6 +65,12 @@
       "title": "BMW reports more than 90,000 components moved and Figure describes intervention and placement targets for the same pilot",
       "status": "observed",
       "test": "Reconcile deployment dates with scheduled and operating hours. Collect shift-level interventions, quality escapes, time to repair and corresponding accepted line output."
+    },
+    {
+      "id": "claim:robotics-delay",
+      "title": "At the printed rates the second recovery scenario can absorb less than 4,662 extra serial microseconds per attempt",
+      "status": "conditional",
+      "test": "Measure incremental wall time on first attempts. Include parallel work only when it actually delays completion, and vary the event counts across the rounding range."
     }
   ],
   "links": [
@@ -209,6 +215,49 @@
       "targets": ["claim:robotics-reversal", "claim:robotics-body-shop"],
       "locator": "research/productive-capacity/robotics.md#a-discriminating-test",
       "reason": "The experiment specifies which recovery times, labor and accepted volumes would discriminate. Replicated costs remain open."
+    },
+    {
+      "source": "research/productive-capacity/robotics.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robotics-delay"
+      ],
+      "locator": "research/productive-capacity/robotics.md#the-price-of-serial-delay",
+      "reason": "State separately the critical delay under open dispatch."
+    },
+    {
+      "source": "claim:robotics-delay",
+      "relation": "uses",
+      "targets": [
+        "model:robotics-line",
+        "claim:robotics-errors",
+        "lean:Studies.Autonomy.faster",
+        "lean:Studies.Autonomy.comparison",
+        "proofs/CheckAutonomy.lean",
+        "research/productive-capacity/autonomy.py",
+        "research/productive-capacity/autonomy.json",
+        "field:research/productive-capacity/robotics.json#/scenario/serial_delay_us/1"
+      ],
+      "locator": "research/productive-capacity/robotics.md#the-price-of-serial-delay",
+      "reason": "The second scenario and checked delay row specify a million first attempts, one versus six cycles and 1,000 cycles per hour."
+    },
+    {
+      "source": "claim:robotics-delay",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Autonomy.latency"
+      ],
+      "locator": "research/productive-capacity/robotics.md#the-price-of-serial-delay",
+      "reason": "An added delay blocks every first attempt, partial recovery and downstream constraints excluded. The theorem allows 400 through 600 additional multiple picks."
+    },
+    {
+      "source": "research/productive-capacity/robotics.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/sim-choice.md"
+      ],
+      "locator": "research/productive-capacity/robotics.md#the-price-of-serial-delay",
+      "reason": "Separate changing the controller from correcting errors along a production line."
     }
   ]
 }

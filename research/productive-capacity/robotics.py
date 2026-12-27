@@ -110,6 +110,12 @@ def results(documents):
             **comparison(control, treatment, miss, multi),
             "hours_saved_rounding_bounds": bounds,
         }
+    # Unbuffered serial delay between decisions. Convert each lost cycle to
+    # microseconds, spreading the net change over all initial attempts.
+    delay = [
+        Fraction((fewer - 6 * d) * 3_600_000_000, CYCLES_PER_HOUR * JOBS)
+        for d in (extra + PER_BP, extra, extra - PER_BP)
+    ]
     return {
         "fleet_failure_drop_pp": rounded(100 * change),
         "workcell": {
@@ -120,6 +126,7 @@ def results(documents):
         },
         "scenario": {
             "tie_delay_ratio": rounded(Fraction(fewer, extra)),
+            "serial_delay_us": [rounded(v) for v in delay],
             "recovery_cycles": costs,
             "six_with_dispatch_900": comparison(control, treatment, 1, 6, 900),
             "instant_recovery": comparison(control, treatment, 0, 0),

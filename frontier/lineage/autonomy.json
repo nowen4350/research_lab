@@ -1,0 +1,239 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:autonomy-supply",
+      "title": "One self-maintaining machine, at most one copy per round, common orders and three kit budgets",
+      "status": "scenario",
+      "test": "Inspect supplier inventory, expiration, maintenance, available technologies, competing final demand and elapsed time at each scale."
+    },
+    {
+      "id": "model:autonomy-copy",
+      "title": "Each round adds the minimum of orders, active machines and complete kits",
+      "status": "scenario",
+      "test": "Cross-check every three-round order sequence up to nine additions per round. Alter partial orders and test conservation of kits."
+    },
+    {
+      "id": "claim:autonomy-ambiguity",
+      "title": "Identical first three rounds permit 8, 36 or 1,024 units by round ten under full orders",
+      "status": "conditional",
+      "test": "Find an order that distinguishes the three by the third round or replace the assumed unobservable kit supply with observed receipts."
+    },
+    {
+      "id": "claim:autonomy-probe",
+      "title": "After full first orders, five is the smallest fourth order distinguishing all three with honest supply",
+      "status": "conditional",
+      "test": "Check every smaller order, delayed replenishment and strategic borrowing against simultaneous delivery commitments."
+    },
+    {
+      "id": "evidence:autonomy-history",
+      "title": "Reconstructed prices and per capita lighting use at three century endpoints",
+      "status": "observed",
+      "test": "Match price bases, quantity units and geography in Table 2 against the study text. Check later historical reconstructions independently."
+    },
+    {
+      "id": "assumption:autonomy-rule",
+      "title": "Extend the 1800 to 1900 log quantity response using the realized price in 2000",
+      "status": "scenario",
+      "test": "Test a model that includes income, shifting technology, coverage and saturation on an independent service."
+    },
+    {
+      "id": "claim:autonomy-extrapolation",
+      "title": "The early log response applied at the later price overstates the reported 2000 endpoint by 27.25 times",
+      "status": "conditional",
+      "test": "Recompute from the three prices and per person quantities. Exclude this mechanism as a software elasticity unless an independent test supports it."
+    },
+    {
+      "id": "claim:autonomy-printer",
+      "title": "The RepRap paper reports self-made part shares of 48 or 13 percent under different fastener conventions",
+      "status": "observed",
+      "test": "Audit material, time and supplier requirements of one working replication with and without fasteners."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/autonomy.md",
+      "relation": "reports",
+      "targets": [
+        "claim:autonomy-ambiguity",
+        "claim:autonomy-probe",
+        "claim:autonomy-extrapolation",
+        "claim:autonomy-printer"
+      ],
+      "locator": "research/productive-capacity/autonomy.md",
+      "reason": "Separate hypothetical duplication, measured endpoints and a physical illustration."
+    },
+    {
+      "source": "model:autonomy-copy",
+      "relation": "assumes",
+      "targets": [
+        "assumption:autonomy-supply"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-factory-that-can-copy-itself",
+      "reason": "Only additions consume kits. Equipment never retires and unfilled orders have no other effect."
+    },
+    {
+      "source": "model:autonomy-copy",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy.py",
+        "research/productive-capacity/test_autonomy.py",
+        "lean:ResearchLab.Autonomy.active",
+        "lean:Studies.Autonomy.inventory",
+        "lean:Studies.Autonomy.flow",
+        "lean:Studies.Autonomy.scalable",
+        "lean:Studies.Autonomy.full"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-factory-that-can-copy-itself",
+      "reason": "The three kit supplies and requested doublings agree in the two implementations."
+    },
+    {
+      "source": "claim:autonomy-ambiguity",
+      "relation": "uses",
+      "targets": [
+        "model:autonomy-copy",
+        "field:research/productive-capacity/autonomy.json#/forecast/worst_absolute_error",
+        "field:research/productive-capacity/autonomy.json#/certificates/scalable/10",
+        "field:research/productive-capacity/autonomy.json#/certificates/flow/10",
+        "field:research/productive-capacity/autonomy.json#/certificates/stock/10"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-factory-that-can-copy-itself",
+      "reason": "Use all ten rounds after common histories and require a common estimate."
+    },
+    {
+      "source": "claim:autonomy-ambiguity",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Autonomy.ceiling",
+        "lean:ResearchLab.Autonomy.same_start",
+        "lean:ResearchLab.Autonomy.miss",
+        "lean:Studies.Autonomy.identical",
+        "lean:Studies.Autonomy.ten",
+        "lean:Studies.Autonomy.unavoidable"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#checks",
+      "reason": "Feasible additions agree up to four active machines. Under full orders the extremes differ by 1,016 whole machines."
+    },
+    {
+      "source": "claim:autonomy-probe",
+      "relation": "uses",
+      "targets": [
+        "model:autonomy-copy",
+        "field:research/productive-capacity/autonomy.json#/forecast/fourth_order"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-factory-that-can-copy-itself",
+      "reason": "First order one, two, four, then vary the number requested."
+    },
+    {
+      "source": "claim:autonomy-probe",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Autonomy.test_size"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#checks",
+      "reason": "With eight machines, the residual permissions are zero, four and eight."
+    },
+    {
+      "source": "model:autonomy-copy",
+      "relation": "uses",
+      "targets": [
+        "proofs/CheckAutonomy.lean",
+        "lean:Studies.Autonomy.comparison"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#checks",
+      "reason": "The reader compares the complete histories with generated numbers. Other rows test the companion examples."
+    },
+    {
+      "source": "claim:autonomy-printer",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json#/documents/reprap.pdf"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#what-could-be-reproduced",
+      "reason": "Pages 12 and 13 describe the replication, parts made and two denominators."
+    },
+    {
+      "source": "evidence:autonomy-history",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json#/documents/light.pdf",
+        "research/productive-capacity/autonomy.py",
+        "field:research/productive-capacity/autonomy.json#/inputs/lighting/2000/1"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-real-price-collapse",
+      "reason": "Read the price column and final per capita column in each row on PDF page 13. Use the historical scope on page 8."
+    },
+    {
+      "source": "claim:autonomy-extrapolation",
+      "relation": "assumes",
+      "targets": [
+        "assumption:autonomy-rule"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-real-price-collapse",
+      "reason": "Retrospective two-point continuation at known prices."
+    },
+    {
+      "source": "claim:autonomy-extrapolation",
+      "relation": "uses",
+      "targets": [
+        "evidence:autonomy-history",
+        "research/productive-capacity/test_autonomy.py",
+        "field:research/productive-capacity/autonomy.json#/lighting/extrapolated_over_actual_2000"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-real-price-collapse",
+      "reason": "Apply the earlier slope to the later price ratio, divide by final observed use and keep income separate."
+    },
+    {
+      "source": "research/productive-capacity/autonomy.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json#/documents/growth2.pdf",
+        "research/productive-capacity/autonomy-files.json#/documents/balance.pdf",
+        "research/productive-capacity/autonomy-files.json#/documents/limits.pdf",
+        "research/mandate-comparison/README.md",
+        "research/productive-capacity/income.md",
+        "research/productive-capacity/scarce180.md"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#what-could-be-reproduced",
+      "reason": "These motivate possible supply rules, ownership and payoffs. No parameter is taken from them."
+    },
+    {
+      "source": "research/productive-capacity/autonomy.md",
+      "relation": "context",
+      "targets": [
+        "claim:adobe-reversal",
+        "claim:sim-choice-gain",
+        "claim:robotics-delay",
+        "claim:simulation-months"
+      ],
+      "locator": "research/productive-capacity/autonomy.md",
+      "reason": "Separate experiments ask what happens when each constraint in turn disappears."
+    },
+    {
+      "source": "q:worlds.ensemble",
+      "relation": "context",
+      "targets": [
+        "claim:autonomy-ambiguity"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-factory-that-can-copy-itself",
+      "reason": "A common short history can leave very different productive capacity at a later horizon."
+    },
+    {
+      "source": "q:worlds.demand",
+      "relation": "context",
+      "targets": [
+        "claim:autonomy-extrapolation"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#a-real-price-collapse",
+      "reason": "Apply the stress test separately to a current service with two dated periods."
+    },
+    {
+      "source": "research/productive-capacity/autonomy.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json"
+      ],
+      "locator": "research/productive-capacity/autonomy.md#checks",
+      "reason": "The ledger records the scope and retrieval limits for reproduction. The calculation uses the specific entries and fields linked separately."
+    }
+  ]
+}

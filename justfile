@@ -221,6 +221,7 @@ verify-proofs:
     cd proofs && lake env lean CheckCommitment.lean
     cd proofs && lake env lean CheckStop180.lean
     cd proofs && lake env lean CheckScarceInputs.lean
+    cd proofs && lake env lean CheckAutonomy.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -608,6 +609,25 @@ verify-cached-bottlenecks packages:
     mkdir -p proofs/.lake
     ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
     cd proofs && lake build Studies.ScarceInputs && lake env lean CheckScarceInputs.lean
+
+verify-autonomy:
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/autonomy.py --check
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/adobe.py --check
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/robotics.py --check
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/sim_replay.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/productive-capacity/test_autonomy.py research/productive-capacity/test_adobe.py research/productive-capacity/test_robotics.py research/productive-capacity/test_sim_replay.py
+
+verify-autonomy-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/autonomy.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/adobe.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/robotics.py --root {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/productive-capacity/sim_replay.py --root {{quote(root)}}
+
+verify-cached-autonomy packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Autonomy && lake env lean CheckAutonomy.lean
 
 verify-commitment:
     uv run --locked --offline python research/trade-stop/order_commitment.py

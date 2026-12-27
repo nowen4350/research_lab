@@ -239,6 +239,69 @@
       "path": "proofs/ResearchLab/Economics/Adjustment.lean",
       "uses": []
     },
+    "ResearchLab.Autonomy.active": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": []
+    },
+    "ResearchLab.Autonomy.ceiling": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.active"
+      ]
+    },
+    "ResearchLab.Autonomy.cheaper_quote": {
+      "kind": "theorem",
+      "line": 69,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.contribution"
+      ]
+    },
+    "ResearchLab.Autonomy.contribution": {
+      "kind": "def",
+      "line": 64,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": []
+    },
+    "ResearchLab.Autonomy.miss": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": []
+    },
+    "ResearchLab.Autonomy.parity": {
+      "kind": "theorem",
+      "line": 78,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.contribution"
+      ]
+    },
+    "ResearchLab.Autonomy.same_start": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.active",
+        "ResearchLab.Autonomy.ceiling"
+      ]
+    },
+    "ResearchLab.Autonomy.separates": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": []
+    },
+    "ResearchLab.Autonomy.transfer": {
+      "kind": "theorem",
+      "line": 47,
+      "path": "proofs/ResearchLab/Economics/Autonomy.lean",
+      "uses": []
+    },
     "ResearchLab.Bilateral.Project": {
       "kind": "structure",
       "line": 13,
@@ -8128,6 +8191,154 @@
         "ResearchLab.Reserves.required"
       ]
     },
+    "Studies.Autonomy.actual": {
+      "kind": "def",
+      "line": 46,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": []
+    },
+    "Studies.Autonomy.bids": {
+      "kind": "theorem",
+      "line": 75,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.contribution",
+        "Studies.Autonomy.demand"
+      ]
+    },
+    "Studies.Autonomy.comparison": {
+      "kind": "def",
+      "line": 95,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.active",
+        "ResearchLab.Autonomy.contribution",
+        "Studies.Autonomy.actual",
+        "Studies.Autonomy.demand",
+        "Studies.Autonomy.flow",
+        "Studies.Autonomy.full",
+        "Studies.Autonomy.inventory",
+        "Studies.Autonomy.proxy",
+        "Studies.Autonomy.scalable"
+      ]
+    },
+    "Studies.Autonomy.demand": {
+      "kind": "def",
+      "line": 73,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": []
+    },
+    "Studies.Autonomy.faster": {
+      "kind": "def",
+      "line": 86,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": []
+    },
+    "Studies.Autonomy.flow": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": []
+    },
+    "Studies.Autonomy.full": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": []
+    },
+    "Studies.Autonomy.identical": {
+      "kind": "theorem",
+      "line": 14,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.active",
+        "ResearchLab.Autonomy.same_start",
+        "Studies.Autonomy.flow",
+        "Studies.Autonomy.inventory",
+        "Studies.Autonomy.scalable"
+      ]
+    },
+    "Studies.Autonomy.inventory": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": []
+    },
+    "Studies.Autonomy.latency": {
+      "kind": "theorem",
+      "line": 89,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "Studies.Autonomy.faster"
+      ]
+    },
+    "Studies.Autonomy.outlier": {
+      "kind": "theorem",
+      "line": 49,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "Studies.Autonomy.actual",
+        "Studies.Autonomy.proxy"
+      ]
+    },
+    "Studies.Autonomy.proxy": {
+      "kind": "def",
+      "line": 47,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "Studies.Autonomy.actual"
+      ]
+    },
+    "Studies.Autonomy.scalable": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": []
+    },
+    "Studies.Autonomy.ten": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.active",
+        "Studies.Autonomy.flow",
+        "Studies.Autonomy.full",
+        "Studies.Autonomy.inventory",
+        "Studies.Autonomy.scalable"
+      ]
+    },
+    "Studies.Autonomy.test_size": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.active",
+        "Studies.Autonomy.flow",
+        "Studies.Autonomy.full",
+        "Studies.Autonomy.inventory",
+        "Studies.Autonomy.scalable"
+      ]
+    },
+    "Studies.Autonomy.tight": {
+      "kind": "theorem",
+      "line": 63,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.transfer"
+      ]
+    },
+    "Studies.Autonomy.unavoidable": {
+      "kind": "theorem",
+      "line": 39,
+      "path": "proofs/Studies/Autonomy.lean",
+      "uses": [
+        "ResearchLab.Autonomy.active",
+        "ResearchLab.Autonomy.miss",
+        "Studies.Autonomy.full",
+        "Studies.Autonomy.inventory",
+        "Studies.Autonomy.scalable"
+      ]
+    },
     "Studies.AwardSelection.cheaper": {
       "kind": "theorem",
       "line": 23,
@@ -13840,6 +14051,7 @@
   "sources": {
     "proofs/ResearchLab/Economics/AccessPrice.lean": "e1231172751940f3c11fb4985008ca25b94f7fb4433f7f32c2b4e61edb7fc6fc",
     "proofs/ResearchLab/Economics/Adjustment.lean": "951bff4876ae8ff1159928d123c0afa12fd6409c5004f650dfa470e848749eb0",
+    "proofs/ResearchLab/Economics/Autonomy.lean": "0459dceb8150fcf56a87555e8a87fee10b1fef4325a958f346e0661d630aacb6",
     "proofs/ResearchLab/Economics/Bilateral.lean": "55c6e8e4c5a9fff5956b1b5b0c1e3703b28300e51f1bbc3d15af6846fca4230b",
     "proofs/ResearchLab/Economics/Buffer.lean": "12edc2ca6b6ad5015986817da57a8c11b7ba204c5b6f2b512ea1130d6005ed41",
     "proofs/ResearchLab/Economics/BundledCounts.lean": "70a4ff340427bb05a7fa0b2cebf970b2f16536286ed813ff58861fdbd40752ee",
@@ -13929,6 +14141,7 @@
     "proofs/Studies/Agreement.lean": "42ccbc040a8286a9a72ac4c4a5ce8880073c1109e9777c9acd7233f81570c112",
     "proofs/Studies/AnnualMass.lean": "4b84076d6ee319c7cc19b9baa9ba186f9d989fb6825a16ab1e613b1d231e285b",
     "proofs/Studies/Assembly.lean": "3cbb56a1e257f8906de3ed390721df2ea2fbc8eaa2614980e5fe4c4479a74e5f",
+    "proofs/Studies/Autonomy.lean": "477560c2000ac1550350a992194816e99597c49db1ad8f06646abe4c4d3b3d5d",
     "proofs/Studies/AwardSelection.lean": "9be2c12320c44a7823ee641a5ca182a5b5d2e23dd0122bebf35db51487825b8f",
     "proofs/Studies/BackupMenu.lean": "b70742760011aaa36e30485cec7c5986ba40f9216389e849bc79e55afabbbe69",
     "proofs/Studies/Backups.lean": "cc089605239eff5293c121ef9a5eec8088616bde78c21a1e863b949de8639b27",

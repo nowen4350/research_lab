@@ -1,0 +1,222 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:simulation-portfolio",
+      "title": "Uniform sampling without replacement and one or two false winners in a thousand alternatives",
+      "status": "scenario",
+      "test": "Use correlated search, a perfect ordering or a second error that consumes the backup. Compare the choices under each change."
+    },
+    {
+      "id": "model:simulation-search",
+      "title": "Count menus containing a real winner before and after exact independent checks of two candidates",
+      "status": "scenario",
+      "test": "Compare counts with direct enumeration for every portfolio of sizes one through eight."
+    },
+    {
+      "id": "claim:simulation-failure",
+      "title": "One error makes the whole simulated menu look successful while selecting a worthless option",
+      "status": "conditional",
+      "test": "Check truth on the winning alternatives separately from a random sample. Rerun after granting exact scores."
+    },
+    {
+      "id": "assumption:simulation-bounds",
+      "title": "A common score unit and valid one-sided error bounds on both the selected option and each comparator",
+      "status": "scenario",
+      "test": "Check simultaneous coverage at the selected extremes when the candidate menu changes."
+    },
+    {
+      "id": "claim:simulation-transfer",
+      "title": "The sum of the two one-sided errors is a sharp upper bound on the real loss of a simulated winner",
+      "status": "conditional",
+      "test": "Test the binding tie at 98. Seek a selection for which either endpoint error exceeds the claimed allowance."
+    },
+    {
+      "id": "evidence:simulation-time",
+      "title": "The Pfizer stage table estimates overall and program months saved during a typical year",
+      "status": "observed",
+      "test": "Reconcile both columns across all therapeutic areas and inspect the assumed alternative schedule with independent dated records."
+    },
+    {
+      "id": "claim:simulation-months",
+      "title": "The late oncology row has 76 overall and zero cycle months. The pooled rate differs from the sum of stage means",
+      "status": "observed",
+      "test": "Ask for pairings between early and late programs and the aggregation behind the headline. Recheck all reported totals and the denominator."
+    },
+    {
+      "id": "claim:simulation-assets",
+      "title": "The recent clinical pipeline abstract reports 129 AI-enabled assets with five at or beyond entry to Phase 3",
+      "status": "observed",
+      "test": "Verify entry definition and censoring. Request phase-specific risk sets before comparing with earlier estimates."
+    },
+    {
+      "id": "claim:simulation-outcomes",
+      "title": "Separate clinical examples report early safety, clinical events and follow-up on benefit after approval",
+      "status": "observed",
+      "test": "Check the endpoints, observation windows, samples and unresolved follow-up separately. Revisit the same programs with later results."
+    },
+    {
+      "id": "claim:simulation-physics",
+      "title": "A published two-dimensional turbulence comparison reports 40 to 80 fold computational speedups",
+      "status": "observed",
+      "test": "Check error targets, grid resolution and hardware. Measure how much time the accelerated solver takes in an end-to-end application."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/simulation.md",
+      "relation": "reports",
+      "targets": [
+        "claim:simulation-failure",
+        "claim:simulation-transfer",
+        "claim:simulation-months",
+        "claim:simulation-assets",
+        "claim:simulation-outcomes",
+        "claim:simulation-physics"
+      ],
+      "locator": "research/productive-capacity/simulation.md",
+      "reason": "Keep a constructed scoring failure separate from observed timing and follow-up."
+    },
+    {
+      "source": "model:simulation-search",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy.py",
+        "research/productive-capacity/test_autonomy.py",
+        "lean:Studies.Autonomy.actual",
+        "lean:Studies.Autonomy.proxy"
+      ],
+      "locator": "research/productive-capacity/simulation.md#can-a-better-search-deliver-a-worse-answer",
+      "reason": "Scores 100 and 0 with a single artificial 101 determine the printed winner. A second case adds another error."
+    },
+    {
+      "source": "model:simulation-search",
+      "relation": "assumes",
+      "targets": [
+        "assumption:simulation-portfolio"
+      ],
+      "locator": "research/productive-capacity/simulation.md#can-a-better-search-deliver-a-worse-answer",
+      "reason": "Choose distinct alternatives with a common inclusion rule and allow an exact check of only the first two."
+    },
+    {
+      "source": "claim:simulation-failure",
+      "relation": "uses",
+      "targets": [
+        "model:simulation-search",
+        "field:research/productive-capacity/autonomy.json#/choices/200/winner_good_pct",
+        "field:research/productive-capacity/autonomy.json#/choices/1000/winner_good_pct",
+        "field:research/productive-capacity/autonomy.json#/two_shared_errors/good_in_first_two_pct",
+        "lean:Studies.Autonomy.comparison",
+        "proofs/CheckAutonomy.lean"
+      ],
+      "locator": "research/productive-capacity/simulation.md#can-a-better-search-deliver-a-worse-answer",
+      "reason": "Read the sample and exhaustive choice results. Lean checks the full single-error ordering and four scores."
+    },
+    {
+      "source": "claim:simulation-failure",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Autonomy.outlier"
+      ],
+      "locator": "research/productive-capacity/simulation.md#when-is-a-simulation-good-enough",
+      "reason": "999 scores are exact and the last exceeds every valid score."
+    },
+    {
+      "source": "claim:simulation-transfer",
+      "relation": "assumes",
+      "targets": [
+        "assumption:simulation-bounds"
+      ],
+      "locator": "research/productive-capacity/simulation.md#when-is-a-simulation-good-enough",
+      "reason": "For a uniform performance guarantee both inequalities must hold for the final choice and every comparator of interest."
+    },
+    {
+      "source": "claim:simulation-transfer",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Autonomy.transfer",
+        "lean:ResearchLab.Autonomy.separates",
+        "lean:Studies.Autonomy.tight"
+      ],
+      "locator": "research/productive-capacity/simulation.md#when-is-a-simulation-good-enough",
+      "reason": "Apply the two inequalities to the selected pair and compare their gap with the sum of the two error allowances."
+    },
+    {
+      "source": "evidence:simulation-time",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json#/documents/midd.xml",
+        "research/productive-capacity/autonomy-files.json#/documents/midd.html",
+        "research/productive-capacity/autonomy.py",
+        "field:research/productive-capacity/autonomy.json#/inputs/portfolio/late/oncology/1"
+      ],
+      "locator": "research/productive-capacity/simulation.md#where-did-time-actually-go",
+      "reason": "Parse the same Table 2 in XML and check legible labels in HTML. Count the time study once."
+    },
+    {
+      "source": "claim:simulation-months",
+      "relation": "uses",
+      "targets": [
+        "evidence:simulation-time",
+        "research/productive-capacity/test_autonomy.py",
+        "field:research/productive-capacity/autonomy.json#/portfolio/overall_months",
+        "field:research/productive-capacity/autonomy.json#/portfolio/cycle_months",
+        "field:research/productive-capacity/autonomy.json#/portfolio/cycle_per_program",
+        "field:research/productive-capacity/autonomy.json#/portfolio/sum_of_stage_means"
+      ],
+      "locator": "research/productive-capacity/simulation.md#where-did-time-actually-go",
+      "reason": "Compare the row, pooled total and sum of stage averages without assuming paired programs."
+    },
+    {
+      "source": "claim:simulation-assets",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json#/documents/42874241.json",
+        "research/productive-capacity/autonomy-files.json#/documents/38692505.json"
+      ],
+      "locator": "research/productive-capacity/simulation.md#what-might-still-require-independent-observations",
+      "reason": "Keep two separately defined clinical cohorts and their denominators apart."
+    },
+    {
+      "source": "claim:simulation-outcomes",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json#/documents/40461817.json",
+        "research/productive-capacity/autonomy-files.json#/documents/28514624.json",
+        "research/productive-capacity/autonomy-files.json#/documents/38583175.json"
+      ],
+      "locator": "research/productive-capacity/simulation.md#what-might-still-require-independent-observations",
+      "reason": "The first clinical trial used an AI-discovered treatment. The other papers illustrate the independent question of the endpoint."
+    },
+    {
+      "source": "claim:simulation-physics",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json#/documents/fluid.pdf"
+      ],
+      "locator": "research/productive-capacity/simulation.md#when-is-a-simulation-good-enough",
+      "reason": "The solver comparison is limited to the stated examples and TPU timing."
+    },
+    {
+      "source": "research/productive-capacity/simulation.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/autonomy-files.json#/documents/m15.pdf",
+        "research/productive-capacity/autonomy-files.json#/documents/proxy.html",
+        "research/productive-capacity/autonomy.md",
+        "research/productive-capacity/sim-choice.md"
+      ],
+      "locator": "research/productive-capacity/simulation.md",
+      "reason": "External validation, proxy optimization, productive expansion and robot evaluation motivate the comparisons."
+    },
+    {
+      "source": "q:worlds.validation",
+      "relation": "context",
+      "targets": [
+        "claim:simulation-transfer",
+        "claim:simulation-failure"
+      ],
+      "locator": "research/productive-capacity/simulation.md#when-is-a-simulation-good-enough",
+      "reason": "Testing the selected options may be valuable even when average model accuracy is high."
+    }
+  ]
+}

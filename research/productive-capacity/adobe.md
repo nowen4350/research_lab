@@ -45,6 +45,12 @@ Even [winning ties](income.md#an-optional-price-model) at 20¢ gives Adobe at mo
 
 Suppose the whole pool previously supported one [individual Creative Cloud Pro annual contract billed monthly](https://helpx.adobe.com/account/individual/subscriptions-and-plans/plan-types-and-eligibility/changes-to-individual-plan.html) at $69.99 before tax. The old bill was $839.88. At 9¢ contribution, **9,332 paid ads tie that bill and 9,333 beat it**. Both require more buyers or uses. With 8,000 ads, the old plan would need $119.88 of avoidable costs for equal contribution. Actual costs are unknown. Fixed expenses and any savings in software development sit outside this comparison.
 
+## What the proof assumes
+
+In [the price model](../../proofs/ResearchLab/Economics/Autonomy.lean), contribution is zero on declined jobs. Whole-cent prices must beat a single binding quote. `cheaper_quote` bounds every new bid by the old optimum at a fixed cost and demand schedule, even with more sales. `parity` gives zero if the rival can quote at or below Adobe’s cost. [Studies.Autonomy.bids](../../proofs/Studies/Autonomy.lean) checks all three maxima over **every** whole-cent bid with the two demand tiers above. The [Lean reader](../../proofs/CheckAutonomy.lean) checks the [scenario inputs](autonomy.json) via `just verify-proofs`. A new demand schedule, a differentiated service or discriminatory pricing requires another calculation.
+
+A 99.9% cut can leave a barrier to tiny runs. A hypothetical $10,000 setup becomes $10. Spread across ten ads that still costs $1 each. Across 8,000 ads it costs 0.125¢ each. At zero, a single client has the same access to the design as a giant agency.
+
 ## What to measure at renewal
 
 Start with 100 real briefs. Freeze specifications, budgets and deadlines. Obtain binding all-in bids from Adobe, a rival and direct execution. Blind clients to origin, score acceptance including a requested revision, then reveal prices and record actual orders. Any route that fails a brief another passes breaks the equal-output premise for that brief.

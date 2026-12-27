@@ -1,0 +1,208 @@
+{
+  "inputs": {
+    "lighting": {
+      "1800": [
+        8000.0,
+        1.1
+      ],
+      "1900": [
+        250.0,
+        255.0
+      ],
+      "2000": [
+        2.5,
+        13000.0
+      ]
+    },
+    "portfolio": {
+      "late": {
+        "all": [
+          31,
+          679,
+          221
+        ],
+        "oncology": [
+          5,
+          76,
+          0
+        ]
+      },
+      "early": {
+        "all": [
+          11,
+          51,
+          33
+        ],
+        "oncology": [
+          4,
+          12,
+          12
+        ]
+      }
+    }
+  },
+  "certificates": {
+    "stock": [
+      1,
+      2,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "flow": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36
+    ],
+    "scalable": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "scores": [
+      100,
+      100,
+      0,
+      101
+    ],
+    "tiers": [
+      30,
+      5000,
+      20,
+      3000
+    ],
+    "initial": [
+      30,
+      10,
+      29,
+      5000,
+      95000
+    ],
+    "cheaper_outside": [
+      20,
+      10,
+      19,
+      8000,
+      72000
+    ],
+    "adobe_cost_falls": [
+      20,
+      7,
+      19,
+      8000,
+      96000
+    ],
+    "parity": [
+      10,
+      10,
+      0
+    ],
+    "robot": [
+      1000000,
+      1000,
+      4295,
+      500,
+      400,
+      600,
+      1,
+      6,
+      2502,
+      4662,
+      6822
+    ]
+  },
+  "lighting": {
+    "earlier_price_factor": 32.0,
+    "later_price_factor": 100.0,
+    "earlier_use_factor": 231.81818,
+    "later_use_factor": 50.98039,
+    "earlier_price_times_use_factor": 7.24432,
+    "later_price_times_use_factor": 0.5098,
+    "extrapolated_over_actual_2000": 27.24814
+  },
+  "portfolio": {
+    "programs": 42,
+    "overall_months": 730,
+    "cycle_months": 254,
+    "cycle_per_program": 6.048,
+    "cycle_sum_over_overall_sum_pct": 34.795,
+    "sum_of_stage_means": 10.129
+  },
+  "forecast": {
+    "fourth_order": 5,
+    "fourth_stocks": [
+      8,
+      12,
+      13
+    ],
+    "midpoint": 516.0,
+    "worst_absolute_error": 508.0,
+    "ratio": 128.0
+  },
+  "choices": {
+    "1": {
+      "sim_pass_pct": 1.1,
+      "winner_good_pct": 1.0,
+      "good_in_first_two_pct": 1.0,
+      "perfect_simulator_pct": 1.0
+    },
+    "10": {
+      "sim_pass_pct": 10.516254,
+      "winner_good_pct": 9.516254,
+      "good_in_first_two_pct": 9.603155,
+      "perfect_simulator_pct": 9.603155
+    },
+    "100": {
+      "sim_pass_pct": 68.811549,
+      "winner_good_pct": 58.811549,
+      "good_in_first_two_pct": 65.307229,
+      "perfect_simulator_pct": 65.307229
+    },
+    "200": {
+      "sim_pass_pct": 91.528294,
+      "winner_good_pct": 71.528294,
+      "good_in_first_two_pct": 89.383559,
+      "perfect_simulator_pct": 89.383559
+    },
+    "500": {
+      "sim_pass_pct": 99.953812,
+      "winner_good_pct": 49.953812,
+      "good_in_first_two_pct": 99.906681,
+      "perfect_simulator_pct": 99.906681
+    },
+    "1000": {
+      "sim_pass_pct": 100.0,
+      "winner_good_pct": 0.0,
+      "good_in_first_two_pct": 100.0,
+      "perfect_simulator_pct": 100.0
+    }
+  },
+  "two_shared_errors": {
+    "sim_pass_pct": 100.0,
+    "winner_good_pct": 0.0,
+    "good_in_first_two_pct": 0.0,
+    "perfect_simulator_pct": 100.0
+  }
+}

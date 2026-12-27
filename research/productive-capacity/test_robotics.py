@@ -73,3 +73,12 @@ def test_concurrent_dispatch_and_instant_recovery():
         CONTROL.hours(1, 6, 0)
     with pytest.raises(ValueError):
         TREATMENT.hours(-1, 6)
+
+
+def test_serial_delay_is_per_attempt():
+    delays = results(read(LEDGER)["documents"])["scenario"]["serial_delay_us"]
+    assert delays == [2502, 4662, 6822]
+    # The nominal saving is entirely consumed by 4.662 ms on each of 1M parcels.
+    gap = CONTROL.hours(1, 6) - TREATMENT.hours(1, 6)
+    assert gap == Fraction(4662 * 1_000_000, 3_600_000_000)
+    assert 2502 < 4662 < 5000 < 6822

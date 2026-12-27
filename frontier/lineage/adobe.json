@@ -192,6 +192,39 @@
       "targets": ["claim:adobe-reversal"],
       "locator": "research/productive-capacity/adobe.md#what-a-cheaper-outside-offer-changes",
       "reason": "This extension lets accepted volume respond to the price and measures supplier contribution after execution."
+    },
+    {
+      "source": "model:adobe-offer",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.Autonomy.contribution",
+        "lean:Studies.Autonomy.demand"
+      ],
+      "locator": "research/productive-capacity/adobe.md#what-the-proof-assumes",
+      "reason": "Use the two stated demand tiers, whole-cent bids, a buyer who sends ties outside and the option of declining a loss."
+    },
+    {
+      "source": "claim:adobe-reversal",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Autonomy.cheaper_quote",
+        "lean:ResearchLab.Autonomy.parity",
+        "lean:Studies.Autonomy.bids"
+      ],
+      "locator": "research/productive-capacity/adobe.md#what-the-proof-assumes",
+      "reason": "With unchanged tiers and cost, every bid that wins after the quote cut could already have won. The third maximum separately changes execution cost."
+    },
+    {
+      "source": "claim:adobe-reversal",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/autonomy.py",
+        "research/productive-capacity/autonomy.json",
+        "proofs/CheckAutonomy.lean",
+        "lean:Studies.Autonomy.comparison"
+      ],
+      "locator": "research/productive-capacity/adobe.md#what-the-proof-assumes",
+      "reason": "Compare the two price tiers, three maxima and parity inputs against the submitted scenarios."
     }
   ]
 }

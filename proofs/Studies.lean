@@ -65,3 +65,4 @@ import Studies.Monitor
 import Studies.Redirect
 import Studies.AwardSelection
 import Studies.ScarceInputs
+import Studies.Autonomy

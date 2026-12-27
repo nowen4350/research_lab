@@ -1,0 +1,176 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:sim-choice-paired",
+      "title": "Published simulation and physical success rates for Google Robot and WidowX in Tables IV and V",
+      "status": "observed",
+      "test": "Check row order, headers, printed precision, superscript, early termination and composition of the reported means on PDF page 19."
+    },
+    {
+      "id": "assumption:sim-choice-rule",
+      "title": "Simulated winners are available at equal cost, tasks are equally weighted and policy switches are free",
+      "status": "scenario",
+      "test": "Preserve the actual task mix and switching delay in a deployment test. Compare decisions with and without an independently checked second option."
+    },
+    {
+      "id": "model:sim-choice-menu",
+      "title": "Choose by simulated rank before reading physical outcomes and enumerate every nonempty menu",
+      "status": "scenario",
+      "test": "Rebuild the locked digest before scoring. Perturb a ranking and require rejection, then check synthetic menus with ties and only one candidate."
+    },
+    {
+      "id": "claim:sim-choice-gain",
+      "title": "Google task specialization gains 8.05 points with Visual Matching and loses 1.35 with Variant Aggregation",
+      "status": "exploratory",
+      "test": "Delete a task or the stopped checkpoint, vary cell error and repeat on new hardware with choices frozen before evaluation."
+    },
+    {
+      "id": "claim:sim-choice-size",
+      "title": "Variant Aggregation loses physical success between menus of three and six choices",
+      "status": "exploratory",
+      "test": "Reweight subsets by realistic availability or score another robot. Test the accuracy and time cost of a physical comparison of the first two."
+    },
+    {
+      "id": "claim:sim-choice-scenes",
+      "title": "The YUBI comparisons report eight of nine correct rankings on clean scenes versus six with random frame removal",
+      "status": "observed",
+      "test": "Repeat removals and capture seeds on unrelated settings. Check ties and names of the task-specific policies."
+    },
+    {
+      "id": "claim:sim-choice-adapt",
+      "title": "LoopROS reports target-switching performance recovering from 50 to 90 percent after five rounds",
+      "status": "observed",
+      "test": "Check the per-round denominator and separate other robot tests and simulated episodes. Reproduce across new sites and use scheduled time."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/productive-capacity/sim-choice.md",
+      "relation": "reports",
+      "targets": [
+        "claim:sim-choice-gain",
+        "claim:sim-choice-size",
+        "claim:sim-choice-scenes",
+        "claim:sim-choice-adapt"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md",
+      "reason": "Differentiate the prespecified choice test, screen comparisons and other preprints."
+    },
+    {
+      "source": "evidence:sim-choice-paired",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/sim-choice-files.json#/documents/simpler.pdf"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#a-retrospective-test",
+      "reason": "Read controller and task headers in Tables IV and V and footnote 2 on PDF page 18."
+    },
+    {
+      "source": "model:sim-choice-menu",
+      "relation": "uses",
+      "targets": [
+        "evidence:sim-choice-paired",
+        "research/productive-capacity/sim-choice-protocol.md",
+        "research/productive-capacity/sim-choice-lock.json",
+        "research/productive-capacity/sim_choice.py",
+        "research/productive-capacity/sim_replay.py",
+        "research/productive-capacity/test_sim_replay.py"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#a-retrospective-test",
+      "reason": "Freeze the simulated decisions and use the same eligibility and printed physical rates for each comparison."
+    },
+    {
+      "source": "model:sim-choice-menu",
+      "relation": "assumes",
+      "targets": [
+        "assumption:sim-choice-rule"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#a-retrospective-test",
+      "reason": "Each job can use a different candidate on the same robot."
+    },
+    {
+      "source": "claim:sim-choice-gain",
+      "relation": "uses",
+      "targets": [
+        "model:sim-choice-menu",
+        "field:research/productive-capacity/sim-choice-results.json#/setups/google_visual/selected_minus_fixed_pp",
+        "field:research/productive-capacity/sim-choice-results.json#/setups/google_variant/selected_minus_fixed_pp",
+        "field:research/productive-capacity/sim-choice-results.json#/both_visual/selected",
+        "field:research/productive-capacity/sim-choice-results.json#/post_hoc/google_visual/different_choices"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#checks-after-scoring",
+      "reason": "The denominator is four job families per robot. A rate perturbation can affect the comparison only when different controllers were chosen."
+    },
+    {
+      "source": "claim:sim-choice-size",
+      "relation": "uses",
+      "targets": [
+        "model:sim-choice-menu",
+        "field:research/productive-capacity/sim-choice-results.json#/setups/google_variant/by_menu_size/2",
+        "field:research/productive-capacity/sim-choice-results.json#/setups/google_variant/by_menu_size/5",
+        "field:research/productive-capacity/sim-choice-results.json#/setups/google_variant/two"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#can-additional-options-hurt",
+      "reason": "Use every subset once at fixed width. Two perfect checks are a hindsight bound."
+    },
+    {
+      "source": "claim:sim-choice-adapt",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/sim-choice-files.json#/documents/loop.html"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#newer-hardware-evidence",
+      "reason": "Figure 7 and the six-object experiment have a separate denominator from Figure 6 and Table S3."
+    },
+    {
+      "source": "claim:sim-choice-scenes",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/sim-choice-files.json#/documents/yubi.pdf"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#newer-hardware-evidence",
+      "reason": "The paired reconstruction comparison in Figure 4 and Table I has task-specific controllers."
+    },
+    {
+      "source": "research/productive-capacity/sim-choice.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/sim-choice-files.json#/documents/dojo.html",
+        "research/productive-capacity/robotics.md",
+        "research/productive-capacity/simulation.md"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#newer-hardware-evidence",
+      "reason": "Separate scene coverage, endpoint success and physical line time. RoboDojo excludes a matched task interpretation."
+    },
+    {
+      "source": "research/productive-capacity/sim-choice-protocol.md",
+      "relation": "uses",
+      "targets": [
+        "research/productive-capacity/sim-choice-files.json#/documents/simpler.pdf",
+        "research/productive-capacity/sim_choice.py",
+        "research/productive-capacity/sim-choice-lock.json"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#a-retrospective-test",
+      "reason": "The reference, named rules and prior exposure were fixed at the same commit."
+    },
+    {
+      "source": "q:worlds.validation",
+      "relation": "context",
+      "targets": [
+        "claim:sim-choice-size"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#can-additional-options-hurt",
+      "reason": "Specify the price and accuracy of the additional hardware check before using the risk bound."
+    },
+    {
+      "source": "research/productive-capacity/sim-choice.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/sim-choice-files.json",
+        "research/productive-capacity/sim-choice-results.json"
+      ],
+      "locator": "research/productive-capacity/sim-choice.md#replay",
+      "reason": "The ledger records the scope and retrieval limits for reproduction. The calculation uses the specific entries and fields linked separately."
+    }
+  ]
+}

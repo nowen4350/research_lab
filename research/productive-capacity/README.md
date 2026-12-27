@@ -1,5 +1,7 @@
 # Which bottleneck would cheaper software actually remove?
 
+**[What can the next machine make?](autonomy.md)** Give the buyer instant custom software and let the AI run the business. Compare [Adobe](adobe.md), [robots on a line](robotics.md), [simulation choices on hardware](sim-choice.md) and [clinical outcomes](simulation.md). Run `just verify-autonomy` from Git, `just verify-autonomy-data .local` on the archive and `just verify-proofs` for the [ten comparisons](../../proofs/CheckAutonomy.lean).
+
 **[Can a faster kitchen release a factory shift?](bottlenecks.md)** Compare [emergency staffing](labor180.md), [food costs and waste](food180.md) and [free software, paid execution and bargaining](scarce180.md). Run `just verify-bottlenecks` from Git. Use `just verify-bottlenecks-data .local` for the private inputs and `just verify-proofs` for [the eight comparisons](../../proofs/CheckScarceInputs.lean).
 
 [Can the smaller line gain more?](expansion.md) A common optional investment can reverse the ranking of gains while the larger line retains its advantage in feasible output. [Studies.Expansion](../../proofs/Studies/Expansion.lean) gives the exact range of prices under equal terms.

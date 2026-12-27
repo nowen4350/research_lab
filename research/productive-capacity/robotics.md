@@ -8,7 +8,7 @@ Give every warehouse and competitor instant, free software. Turn on the AI. It r
 
 **Production.** Amazon’s Robin fleet tested different ways to choose the next parcel. With centered picks, the heuristic failed on 89,378 of 1,158,353 attempts. Learned ranking failed on 72,789 of 1,160,005, a **1.44 percentage point** reduction. These are two arms of [Li et al., 2023, Table III, p. 9](https://arxiv.org/pdf/2305.10272v2#page=9). The broader deployment exceeded 200 million picks. Hardware varied and the authors identified worn suction cups among failures ([pp. 2, 8](https://arxiv.org/pdf/2305.10272v2#page=8)).
 
-**Test cells.** A later Amazon team tried adjusting the pick itself. The control already used learned ranking. In one million physical picks per arm, misses fell from 22,310 to 18,015, down 19.25%. Multiple-item picks rose from 0.84% to 0.89%. A miss can require another attempt or human help. [Li et al., 2025, pp. 6–8, Tables 2–3](https://arxiv.org/pdf/2506.09765v1#page=6) give no matched time lost per event. Both studies come from the operator. Different controls and possible changes in parcel mix and hardware preclude reading them as a time series.
+**Test cells.** A later Amazon team tried adjusting the pick itself. The control already used learned ranking. In one million physical picks per arm, misses fell from 22,310 to 18,015, down 19.25%. Multiple-item picks rose from 0.84% to 0.89%. A miss can require another attempt or human help. [Li et al., 2025, pp. 6–8, Tables 2–3](https://arxiv.org/pdf/2506.09765v1#page=6) give no matched time lost per event. The prose labels both groups C in one comparison. The calculation uses the C and T rows in the tables. Both studies come from the operator. Different controls and possible changes in parcel mix and hardware preclude reading them as a time series.
 
 ## The time a buyer can afford
 
@@ -29,6 +29,12 @@ At the printed rates the buyer avoids 4,295 misses and gets 500 extra multiple p
 Dispatch runs concurrently with enough buffer. In row two the extra bill for inference, training, handling and spares must fall below the value of 1.295 released hours to win on time alone. At a 99.9% price cut include 0.1% of the incremental software bill. A buyer can decline the slower switch.
 
 Grant perfect sensing, fast accurate physics, autonomous repair and correct quality decisions too. The AI can foresee trouble, reroute work and restore the equipment. If both policies lose zero time to these errors, their difference disappears. A shared limit of 900 departures per hour still binds. If the AI also changes the normal cycle or expands dispatch, measure both again. This example sets no ceiling on a redesigned line.
+
+## The price of serial delay
+
+At one cycle per miss and six per multiple pick, the apparent improvement buys 1.295 hours per million first attempts. A controller that holds up **every** such attempt by another 4.662 milliseconds uses up that entire saving. Latency hidden by other work does not count. With 400–600 additional multiple picks, extra serial delay below 2.502 ms always wins on time, while 6.822 ms or more never wins. These figures ignore any other change in the normal cycle and assume open dispatch.
+
+[Studies.Autonomy.latency](../../proofs/Studies/Autonomy.lean) proves the bounds in whole microseconds for the `faster` predicate, with exactly the recovery and rounding assumptions above. The [reader](../../proofs/CheckAutonomy.lean) compares the counts, cycle assumptions and cutoffs with [the joint calculation](autonomy.json) in `just verify-proofs`. For a different test, [choose a controller in simulation and score its performance on hardware](sim-choice.md).
 
 ## What robots have learned
 

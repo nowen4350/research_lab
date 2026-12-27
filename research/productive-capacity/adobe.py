@@ -89,6 +89,7 @@ def results(documents):
     cheaper = offer(DEMAND, 20, 10)
     unit = cheaper["price_cents"] - cheaper["cost_cents"]
     return {
+        "buyer_tiers": [list(tier) for tier in DEMAND],
         "accounts_usd_millions": years,
         "pro_annual_cents_billed_monthly": annual,
         "scenarios": {
