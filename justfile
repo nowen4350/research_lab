@@ -1194,3 +1194,12 @@ verify-controlgame:
 
 verify-controlgame-data root=".local":
     PYTHONPATH=. uv run --locked --offline --with cryptography==51.0.1 --with fonttools==4.69.1 python -m research.leverage.controlgame --root {{quote(root)}}
+
+verify-reach:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reach.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_reach.py
+
+verify-reach-data root=".local":
+    just verify-automakers-data {{quote(root)}}
+    just verify-steelgraph-data {{quote(root)}}
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/reach.py --root {{quote(root)}}

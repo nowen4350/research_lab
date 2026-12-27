@@ -87,3 +87,5 @@ uv run --locked --offline --with cryptography==51.0.1 --with fonttools==4.69.1 p
 ```
 
 27 December 2026. First searched PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69` via `lab-papers --json search QUERY --scope abstract --limit 4`, newest first, all dates. `"export controls" semiconductor China` returned arXiv 2604.08353 and PMID 39465280. `"semiconductor equipment" "export controls"` returned none. Title screening supplied no premise. Online verification covered CSIS, agency texts, CNINFO and issuer filings. The chamber series is worldwide and firm-selected. Product-level licence decisions, failed trials, yields and usable installed stocks remain missing.
+
+[Release controlgame-v1](../../releases/controlgame-v1.json) pins this calculation. Run `just replay controlgame-v1 controlgame`, `just replay controlgame-v1 controlgame-data` and `just replay controlgame-v1 knowledge` with the pinned environment and inputs.

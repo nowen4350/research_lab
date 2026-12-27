@@ -1,0 +1,161 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:reach-fraction",
+      "title": "Adopting lines have enough demand and physical inputs. Other lines realize the same fraction of their national pilot improvement.",
+      "status": "scenario",
+      "test": "Measure refusals, actual accepted increments per eligible line, shifts in orders, displacement and geographic differences before imposing equal fractions."
+    },
+    {
+      "id": "claim:reach-spectrum",
+      "title": "At half the US proportional gain on electric steel, China would still gain more tonnes above 1.36% relative transfer to other routes.",
+      "status": "conditional",
+      "test": "Compare independent groups by furnace route and repeat across the 16 rounding corners. Drop the improvement on unlike routes."
+    },
+    {
+      "id": "claim:reach-comparability",
+      "title": "The three companies account arithmetically for 69% or 56% of different measures of the national decline.",
+      "status": "conditional",
+      "test": "Obtain comparable 2025 enterprise coverage under the 2026 frame, match the three groups and verify overlap and revisions."
+    },
+    {
+      "id": "claim:reach-persistence",
+      "title": "The US leads the selected firms in Jan–Oct 2027. A level forecast beats repeating the decline in the pooled share.",
+      "status": "exploratory",
+      "test": "Score first issuer releases through December 2027 against the frozen primary and rival. Preserve missing periods and revisions."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/reach.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reach-spectrum",
+        "claim:reach-comparability",
+        "claim:reach-persistence"
+      ],
+      "locator": "research/capital-worlds/reach.md#replay",
+      "reason": "Separate the two adoption scenarios from coverage and the future test."
+    },
+    {
+      "source": "research/capital-worlds/reach.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/reach.py",
+        "research/capital-worlds/test_reach.py",
+        "research/capital-worlds/reach-lock.json"
+      ],
+      "locator": "research/capital-worlds/reach.md#replay",
+      "reason": "Verify point thresholds, rounding corners, initial levels and both forward calls."
+    },
+    {
+      "source": "claim:reach-spectrum",
+      "relation": "uses",
+      "targets": [
+        "claim:automakers-break",
+        "claim:steelgraph-gains",
+        "research/production-graph/steelgraph.json",
+        "research/capital-worlds/automakers.json",
+        "research/capital-worlds/reach.py",
+        "lean:ResearchLab.SpatialCost.exposed"
+      ],
+      "locator": "research/capital-worlds/reach.md#two-reversals",
+      "reason": "Retain each outcome in its original unit. The lower Chinese improvement is a sensitivity for steel."
+    },
+    {
+      "source": "claim:reach-spectrum",
+      "relation": "assumes",
+      "targets": [
+        "assumption:reach-fraction"
+      ],
+      "locator": "research/capital-worlds/reach.md#two-reversals",
+      "reason": "Equal relative spread holds within a row of the comparison."
+    },
+    {
+      "source": "claim:reach-spectrum",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.SpatialCost.coverage_iff",
+        "lean:Studies.ActiveLines.threshold"
+      ],
+      "locator": "research/capital-worlds/reach.md#two-reversals",
+      "reason": "Use the general inequality on two different eligible groups with positive residual differences. Lean checks the automobile constants only."
+    },
+    {
+      "source": "claim:reach-comparability",
+      "relation": "uses",
+      "targets": [
+        "evidence:automakers-production",
+        "evidence:automakers-national",
+        "research/capital-worlds/automakers-files.json#/documents/cn10.html",
+        "research/capital-worlds/automakers-files.json#/documents/cn26.html",
+        "research/capital-worlds/reach.py"
+      ],
+      "locator": "research/capital-worlds/reach.md#a-trap-in-the-national-numbers",
+      "reason": "Contrast growth of the two published levels with note 2 about changes in the frame."
+    },
+    {
+      "source": "claim:reach-persistence",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/reach-lock.json",
+        "research/capital-worlds/reach.py",
+        "claim:automakers-score",
+        "evidence:automakers-production"
+      ],
+      "locator": "research/capital-worlds/reach.md#the-next-test",
+      "reason": "Freeze a level and one extrapolation, with no attribution to automation."
+    },
+    {
+      "source": "research/capital-worlds/reach.md",
+      "relation": "uses",
+      "targets": [
+        "claim:steelgraph-emissions",
+        "claim:steelgraph-floor"
+      ],
+      "locator": "research/capital-worlds/reach.md#a-trap-in-the-national-numbers",
+      "reason": "An independent test must not use an invertible emission factor twice."
+    },
+    {
+      "source": "research/capital-worlds/reach.md",
+      "relation": "uses",
+      "targets": [
+        "claim:control-per",
+        "claim:desk-prices",
+        "claim:returns-sites",
+        "claim:incidence-residence",
+        "claim:relearn-priority",
+        "claim:relearn-premium",
+        "claim:doctoral-portability",
+        "claim:controlgame-vintage",
+        "claim:controlgame-software",
+        "claim:spillover-calendar",
+        "claim:spillover-announcements"
+      ],
+      "locator": "research/capital-worlds/reach.md#where-the-advantage-could-move",
+      "reason": "Check which joint comparisons rely on changing tasks, ownership, qualification, timing and bargaining assumptions."
+    },
+    {
+      "source": "research/capital-worlds/reach.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "q:worlds.capital",
+        "q:worlds.review",
+        "q:worlds.strait",
+        "research/capital-worlds/automakers.md",
+        "research/production-graph/steelgraph.md",
+        "research/capital-worlds/execution.md",
+        "research/trade-stop/desk_prices.md",
+        "research/capital-worlds/returns.md",
+        "research/capital-worlds/incidence.md",
+        "research/productive-capacity/relearn.md",
+        "research/productive-capacity/doctoral.md",
+        "research/leverage/controlgame.md",
+        "research/leverage/spillover.md"
+      ],
+      "locator": "research/capital-worlds/reach.md#replay",
+      "reason": "The underlying papers supply the measurement details, limitations and original searches."
+    }
+  ]
+}

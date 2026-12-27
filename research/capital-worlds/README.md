@@ -4,6 +4,8 @@
 
 [Robot trade and retaliation](ai_trade.md) · [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)
 
+**[Does near-free software favor China or the US?](reach.md)** Compare two physical industries, firm selection, political leverage and a [frozen 2027 prediction](reach.md#the-next-test).
+
 [Read the combined assessment of cheap office work](office.md) for the evidence on scarce inputs, worker income, national exposure and bargaining.
 
 **[Does cheap software favor a monopoly?](returns.md)** Moving production to a boundary changes the cost curve. Cutting setup can favor two sites. [Replay the study](returns.md#replay).
