@@ -127,6 +127,8 @@ On the PN51, 32 machines over 31,250 shifts produced 1,000,000 dependent encount
 
 Run `just verify-world-check` from Git for the [computed values](world-results.json), [encounter tests](test_world_kernel.py) and [application tests](test_world_check.py). Run `just verify-world-check-data .local` with the twelve [source records](world-evidence.json) under `.local/world-check/v1/`. The replay checks 43 passages, hashes both embedded NASA tables and recomputes counts from seven CSVs. The NASA table transcription is manual. The image hashes identify the tables for review. Run `just verify-proofs` for the [declaration checks](../../proofs/CheckWorldSignals.lean). The [guide](world_kernel.md#compare-count-and-replay) gives the separate timing command.
 
+The [pinned release](../../releases/world-check-v1.json) records the tested Git revision and twelve input digests. Run `just replay world-check-v1 world-check` for the original public checks, `just replay world-check-v1 world-check-data` with the private archive and `just replay world-check-v1 knowledge` for the original graph.
+
 The evidence archive contains five full PDFs, the publisher's source archive and six short receipts. RAND and GAO blocked full local archival downloads. The 1956 RAND item was available as an abstract. The Nature HTML receipt supplements the full Cambridge PDF where local page extraction failed. The summary, primary source, data file and later slides are linked as overlapping evidence. There is one NASA design comparison and one printer study.
 
 The local search used `full-pubmed26n1767-e21942ab6af869c6` and `reading-04566c8439fd6f69`, abstract scope, all years, newest first and four results per query. These six queries returned zero.
