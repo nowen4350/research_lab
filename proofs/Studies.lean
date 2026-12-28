@@ -109,3 +109,4 @@ import Studies.Throughput
 import Studies.RobotFleet
 import Studies.Bipeds
 import Studies.Humanoids
+import Studies.WorldSignals

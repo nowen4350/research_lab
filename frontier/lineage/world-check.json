@@ -1,0 +1,623 @@
+{
+  "nodes": [
+    {
+      "id": "model:world-kernel",
+      "title": "Observed signal, chosen intention, execution, transition and report with a retained common shock",
+      "status": "scenario",
+      "test": "Check exact path weights against ticket counts and prevent either actor seeing hidden fields."
+    },
+    {
+      "id": "assumption:world-order",
+      "title": "Fixed ordering and repair policies with shared outages and persistent state",
+      "status": "scenario",
+      "test": "Vary who learns of the outage and whether an order can be retried before the deadline."
+    },
+    {
+      "id": "claim:world-orders",
+      "title": "Two orders sharing the port are filled together with probability one eighth in the example",
+      "status": "conditional",
+      "test": "Redraw the port status for the second order or reveal it before commitment."
+    },
+    {
+      "id": "claim:world-selection",
+      "title": "Conditioning on selection into repair can reverse the ranking under assignment",
+      "status": "conditional",
+      "test": "Check both policies on the same distribution and break the link between risk and selection."
+    },
+    {
+      "id": "assumption:world-selection",
+      "title": "The synthetic severity mix and conditional transitions survive assignment",
+      "status": "scenario",
+      "test": "Vary site mix and allow crews to change effort after assignment."
+    },
+    {
+      "id": "model:world-check",
+      "title": "Observation rules and projections for incomplete or paired records",
+      "status": "scenario",
+      "test": "Enumerate small tables independently, vary supplier information and replay both clocks."
+    },
+    {
+      "id": "model:world-pair",
+      "title": "Projection of a pair of integer margins in each truth stratum",
+      "status": "scenario",
+      "test": "Exhaust all small tables and strict payoff boundaries. Reject incompatible counts."
+    },
+    {
+      "id": "assumption:world-inspection",
+      "title": "A synthetic million inspections share the given margins in both truth strata",
+      "status": "scenario",
+      "test": "Change the fault rate and verify that the joint count is feasible for the same items."
+    },
+    {
+      "id": "claim:world-inspection",
+      "title": "For the synthetic margins a count of 8000 through 15999 pairs forces a strict majority",
+      "status": "conditional",
+      "test": "Try totals just outside both endpoints, including a possible tie."
+    },
+    {
+      "id": "evidence:excite-bracket",
+      "title": "EXCITE design quotes, selective physical measurements and a later workflow summary",
+      "status": "observed",
+      "test": "Read Tables 1 and 2 as different comparisons and check the missing tests and printed precision."
+    },
+    {
+      "id": "assumption:excite-quote",
+      "title": "Use the displayed 200 g cap, mode above 100 Hz and the reported quotes",
+      "status": "scenario",
+      "test": "Tighten the cap by one gram and solicit another fourth-design bid."
+    },
+    {
+      "id": "assumption:excite-timing",
+      "title": "The buyer gets one cheapest order and a machining withdrawal can become visible before or after commitment",
+      "status": "scenario",
+      "test": "Allow rebooking or a second supplier within the window."
+    },
+    {
+      "id": "claim:excite-routes",
+      "title": "Two generated designs and zero human iterations clear the quoted screen. A supplier withdrawal makes timing matter",
+      "status": "conditional",
+      "test": "Verify the three and 21 day paths, log refusals and test acceptance in a new lot."
+    },
+    {
+      "id": "claim:excite-rank",
+      "title": "Adding the second predicted load candidate raises the best measured yield load by 1285 N in the paired sample",
+      "status": "conditional",
+      "test": "Repeat blind tests on a new part, including the previously missing comparison."
+    },
+    {
+      "id": "evidence:printer-frames",
+      "title": "Four image confusion matrices, a separate print trace and six spanner demonstrations",
+      "status": "observed",
+      "test": "Check class encoding against Figure 4c, avoid joining the demonstrations to the test images."
+    },
+    {
+      "id": "assumption:printer-review",
+      "title": "The target is a raised offset on a recorded frame. One hit earns one unit and a false flag loses four in the example",
+      "status": "scenario",
+      "test": "Vary the cost from zero through the break-even values and change the target to accepted parts."
+    },
+    {
+      "id": "assumption:printer-time",
+      "title": "The most recent filtered output can be read at its recorded timestamp plus an imposed delay",
+      "status": "scenario",
+      "test": "Compare receipt and actuation times on other printers and examine a different start rule."
+    },
+    {
+      "id": "claim:printer-gain",
+      "title": "A rule with positive predicted gain under conditional independence loses 53 points on recorded pairs",
+      "status": "conditional",
+      "test": "Pair all 621 raw records and compare the two marginal tables with the true count of pairs."
+    },
+    {
+      "id": "claim:printer-interval",
+      "title": "The observed flag margins and 282 pairs allow 204 through 236 true pairs. The gain threshold is 226",
+      "status": "conditional",
+      "test": "Compare every integer solution to the Lean interval and to the actual paired observation."
+    },
+    {
+      "id": "claim:printer-filter",
+      "title": "On the filtered trace a second requirement loses 50 hits and prevents zero false reports at four delays",
+      "status": "conditional",
+      "test": "Align each receiver with its own timestamps and repeat on independent print runs."
+    },
+    {
+      "id": "claim:printer-images",
+      "title": "The four reported correctness counts permit 35258 through 74107 all-correct labels on the same 94629 images",
+      "status": "conditional",
+      "test": "Construct nested and disjoint error sets. Seek per-image joint predictions."
+    },
+    {
+      "id": "evidence:world-doctrine",
+      "title": "Two NATO strategies and four RAND papers distinguish possible responses, attribution, perception and uncertainty",
+      "status": "observed",
+      "test": "Check the original paragraphs and seek time-stamped decisions before estimating behavior."
+    },
+    {
+      "id": "evidence:world-incidents",
+      "title": "GAO describes test inputs in 1979 and a faulty communication component in 1980",
+      "status": "observed",
+      "test": "Compare origin logs and distinct downstream reports. Count independent incidents separately."
+    },
+    {
+      "id": "assumption:world-receiver",
+      "title": "The receiver sees only a message pair, with a fixed same-message review rule",
+      "status": "scenario",
+      "test": "Expose origins or allow the receiver to observe the earlier decision."
+    },
+    {
+      "id": "claim:world-histories",
+      "title": "Five histories can trigger the same review. Removing two message errors leaves three histories",
+      "status": "conditional",
+      "test": "Keep a quiet control, repair each source separately and check the public signal at the receiver."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world_check.py",
+        "research/capital-worlds/test_world_check.py",
+        "research/capital-worlds/world-results.json",
+        "research/capital-worlds/world-evidence.json",
+        "proofs/CheckWorldSignals.lean"
+      ],
+      "locator": "research/capital-worlds/world-check.md#checks",
+      "reason": "Replay paired data separately from calculated examples and check the named declarations."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.ensemble",
+        "research/capital-worlds/robot-game.md",
+        "research/productive-capacity/worlds.md",
+        "research/leverage/taiwan.md"
+      ],
+      "locator": "research/capital-worlds/world-check.md#running-a-large-model",
+      "reason": "Compare timing, composition and strategic response. No previous magnitudes carry over."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "context",
+      "targets": [
+        "research/productive-capacity/robotics.md"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Compare recovery time and quality tradeoffs."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world_kernel.md"
+      ],
+      "locator": "research/capital-worlds/world-check.md#running-a-large-model",
+      "reason": "Follow the observation and execution contract."
+    },
+    {
+      "source": "research/capital-worlds/world_kernel.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world_kernel.py",
+        "research/capital-worlds/test_world_kernel.py"
+      ],
+      "locator": "research/capital-worlds/world_kernel.md#compare-count-and-replay",
+      "reason": "Run the examples, exhaustive ticket check and seeded streaming replay."
+    },
+    {
+      "source": "research/capital-worlds/world_kernel.md",
+      "relation": "reports",
+      "targets": [
+        "claim:world-orders"
+      ],
+      "locator": "research/capital-worlds/world_kernel.md#two-orders-share-one-port",
+      "reason": "Two deliveries share the same outage status."
+    },
+    {
+      "source": "research/capital-worlds/world_kernel.md",
+      "relation": "reports",
+      "targets": [
+        "claim:world-selection"
+      ],
+      "locator": "research/capital-worlds/world_kernel.md#compare-count-and-replay",
+      "reason": "Compare conditioning and assignment on the same population."
+    },
+    {
+      "source": "model:world-kernel",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world_kernel.py",
+        "research/capital-worlds/test_world_kernel.py"
+      ],
+      "locator": "research/capital-worlds/world_kernel.md#information-and-actions",
+      "reason": "The policy gets only actor and signal. Track failure after intention."
+    },
+    {
+      "source": "claim:world-orders",
+      "relation": "assumes",
+      "targets": [
+        "assumption:world-order"
+      ],
+      "locator": "research/capital-worlds/world_kernel.md#compare-count-and-replay",
+      "reason": "Keep the structural rules fixed during this demonstration."
+    },
+    {
+      "source": "claim:world-orders",
+      "relation": "uses",
+      "targets": [
+        "model:world-kernel"
+      ],
+      "locator": "research/capital-worlds/world_kernel.md#compare-count-and-replay",
+      "reason": "Project exact joint paths onto the event being scored."
+    },
+    {
+      "source": "claim:world-selection",
+      "relation": "assumes",
+      "targets": [
+        "assumption:world-selection"
+      ],
+      "locator": "research/capital-worlds/world_kernel.md#compare-count-and-replay",
+      "reason": "Keep the structural rules fixed during this demonstration."
+    },
+    {
+      "source": "claim:world-selection",
+      "relation": "uses",
+      "targets": [
+        "model:world-kernel"
+      ],
+      "locator": "research/capital-worlds/world_kernel.md#compare-count-and-replay",
+      "reason": "Project exact joint paths onto the event being scored."
+    },
+    {
+      "source": "model:world-check",
+      "relation": "uses",
+      "targets": [
+        "model:world-kernel",
+        "research/capital-worlds/world_check.py",
+        "research/capital-worlds/test_world_check.py"
+      ],
+      "locator": "research/capital-worlds/world-check.md#checks",
+      "reason": "Build and test the two-stage cases and score policy choices with integer or rational weights."
+    },
+    {
+      "source": "model:world-pair",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world_check.py",
+        "research/capital-worlds/test_world_check.py"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "Test feasibility and strictness against direct enumeration."
+    },
+    {
+      "source": "model:world-pair",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Corroboration.range_iff",
+        "lean:ResearchLab.Corroboration.sharp",
+        "lean:ResearchLab.Corroboration.robust_iff"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "Rows have nonnegative counts bounded by stratum size. Check for an empty interval before applying the payoff test."
+    },
+    {
+      "source": "evidence:excite-bracket",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world-evidence.json#/documents/spie.pdf",
+        "research/capital-worlds/world-evidence.json#/documents/nasa24.pdf"
+      ],
+      "locator": "research/capital-worlds/world-check.md#when-a-drawing-opens-a-route",
+      "reason": "Two reports describe one study. Review prototype comparisons separately from design iterations."
+    },
+    {
+      "source": "evidence:printer-frames",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world-evidence.json#/documents/printer.pdf",
+        "research/capital-worlds/world-evidence.json#/documents/spanners.txt",
+        "research/capital-worlds/world-evidence.json#/documents/raw-printer.zip"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Keep classification, the uncorrected trace and print demonstrations separate within one study."
+    },
+    {
+      "source": "evidence:world-doctrine",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world-evidence.json#/documents/systems.txt",
+        "research/capital-worlds/world-evidence.json#/documents/balance.txt",
+        "research/capital-worlds/world-evidence.json#/documents/interpret.txt",
+        "research/capital-worlds/world-evidence.json#/documents/kinds.txt",
+        "research/capital-worlds/world-evidence.json#/documents/mc2.pdf",
+        "research/capital-worlds/world-evidence.json#/documents/mc3.pdf"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-the-cold-war-records-change",
+      "reason": "Locate statements about intent, attribution, response options and uncertainty."
+    },
+    {
+      "source": "evidence:world-incidents",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/world-evidence.json#/documents/incidents.txt"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-the-cold-war-records-change",
+      "reason": "Check page 23 for input and transmission failures."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "reports",
+      "targets": [
+        "claim:world-inspection"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "Examine the given margins and one extra count, with equal unit payoffs."
+    },
+    {
+      "source": "claim:world-inspection",
+      "relation": "uses",
+      "targets": [
+        "model:world-pair",
+        "model:world-check",
+        "field:research/capital-worlds/world-results.json#/inspection/population",
+        "field:research/capital-worlds/world-results.json#/inspection/both",
+        "field:research/capital-worlds/world-results.json#/inspection/true_low",
+        "field:research/capital-worlds/world-results.json#/inspection/true_high",
+        "field:research/capital-worlds/world-results.json#/inspection/strict_first",
+        "field:research/capital-worlds/world-results.json#/inspection/strict_last"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "Examine the given margins and one extra count, with equal unit payoffs."
+    },
+    {
+      "source": "claim:world-inspection",
+      "relation": "assumes",
+      "targets": [
+        "assumption:world-inspection"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "Examine the given margins and one extra count, with equal unit payoffs."
+    },
+    {
+      "source": "claim:world-inspection",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.WorldSignals.identified",
+        "lean:Studies.WorldSignals.majority"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "Examine the given margins and one extra count, with equal unit payoffs."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "reports",
+      "targets": [
+        "claim:excite-routes"
+      ],
+      "locator": "research/capital-worlds/world-check.md#when-a-drawing-opens-a-route",
+      "reason": "Screen at reported precision and compare a late and early refusal with one order."
+    },
+    {
+      "source": "claim:excite-routes",
+      "relation": "uses",
+      "targets": [
+        "model:world-check",
+        "evidence:excite-bracket",
+        "field:research/capital-worlds/world-results.json#/brackets/human",
+        "field:research/capital-worlds/world-results.json#/brackets/generated",
+        "field:research/capital-worlds/world-results.json#/brackets/generated_week"
+      ],
+      "locator": "research/capital-worlds/world-check.md#when-a-drawing-opens-a-route",
+      "reason": "Screen at reported precision and compare a late and early refusal with one order."
+    },
+    {
+      "source": "claim:excite-routes",
+      "relation": "assumes",
+      "targets": [
+        "assumption:excite-quote",
+        "assumption:excite-timing"
+      ],
+      "locator": "research/capital-worlds/world-check.md#when-a-drawing-opens-a-route",
+      "reason": "Screen at reported precision and compare a late and early refusal with one order."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "reports",
+      "targets": [
+        "claim:excite-rank"
+      ],
+      "locator": "research/capital-worlds/world-check.md#when-a-drawing-opens-a-route",
+      "reason": "Rank only variants with paired measurements and compare adding a second physical test."
+    },
+    {
+      "source": "claim:excite-rank",
+      "relation": "uses",
+      "targets": [
+        "model:world-check",
+        "evidence:excite-bracket",
+        "field:research/capital-worlds/world-results.json#/brackets/observed_top_n",
+        "field:research/capital-worlds/world-results.json#/brackets/second_test_gain_n",
+        "field:research/capital-worlds/world-results.json#/brackets/first_days",
+        "field:research/capital-worlds/world-results.json#/brackets/second_days"
+      ],
+      "locator": "research/capital-worlds/world-check.md#when-a-drawing-opens-a-route",
+      "reason": "Rank only variants with paired measurements and compare adding a second physical test."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "reports",
+      "targets": [
+        "claim:printer-gain"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Compare the observed pair indicators with conditional independence at the chosen cost."
+    },
+    {
+      "source": "claim:printer-gain",
+      "relation": "uses",
+      "targets": [
+        "model:world-check",
+        "evidence:printer-frames",
+        "field:research/capital-worlds/world-results.json#/printer/frames",
+        "field:research/capital-worlds/world-results.json#/printer/raised_both",
+        "field:research/capital-worlds/world-results.json#/printer/baseline_both",
+        "field:research/capital-worlds/world-results.json#/printer/raised_low_flow",
+        "field:research/capital-worlds/world-results.json#/printer/baseline_low_flow",
+        "field:research/capital-worlds/world-results.json#/printer/score_actual",
+        "field:research/capital-worlds/world-results.json#/printer/score_low_flow"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Compare the observed pair indicators with conditional independence at the chosen cost."
+    },
+    {
+      "source": "claim:printer-gain",
+      "relation": "assumes",
+      "targets": [
+        "assumption:printer-review"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Compare the observed pair indicators with conditional independence at the chosen cost."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "reports",
+      "targets": [
+        "claim:printer-interval"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "The observed rows have 300 and 321 frames. Hide pair truth and retain 282 pairs."
+    },
+    {
+      "source": "claim:printer-interval",
+      "relation": "uses",
+      "targets": [
+        "model:world-pair",
+        "evidence:printer-frames",
+        "field:research/capital-worlds/world-results.json#/printer/minimum_raised_both",
+        "field:research/capital-worlds/world-results.json#/printer/maximum_raised_both"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "The observed rows have 300 and 321 frames. Hide pair truth and retain 282 pairs."
+    },
+    {
+      "source": "claim:printer-interval",
+      "relation": "assumes",
+      "targets": [
+        "assumption:printer-review"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "The observed rows have 300 and 321 frames. Hide pair truth and retain 282 pairs."
+    },
+    {
+      "source": "claim:printer-interval",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.WorldSignals.printer_range",
+        "lean:Studies.WorldSignals.printer_gain",
+        "lean:Studies.WorldSignals.printer_robust"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-can-be-proved-before-pairing-the-records",
+      "reason": "The observed rows have 300 and 321 frames. Hide pair truth and retain 282 pairs."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "reports",
+      "targets": [
+        "claim:printer-filter"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Score the latest available output on each raw timestamp without looking ahead."
+    },
+    {
+      "source": "claim:printer-filter",
+      "relation": "uses",
+      "targets": [
+        "model:world-check",
+        "evidence:printer-frames",
+        "field:research/capital-worlds/world-results.json#/filtered/0/frames",
+        "field:research/capital-worlds/world-results.json#/filtered/0/low_hit",
+        "field:research/capital-worlds/world-results.json#/filtered/0/low_false",
+        "field:research/capital-worlds/world-results.json#/filtered/0/pair_hit",
+        "field:research/capital-worlds/world-results.json#/filtered/0/pair_false",
+        "field:research/capital-worlds/world-results.json#/filtered/1/frames",
+        "field:research/capital-worlds/world-results.json#/filtered/1/low_hit",
+        "field:research/capital-worlds/world-results.json#/filtered/1/low_false",
+        "field:research/capital-worlds/world-results.json#/filtered/1/pair_hit",
+        "field:research/capital-worlds/world-results.json#/filtered/1/pair_false",
+        "field:research/capital-worlds/world-results.json#/filtered/6/frames",
+        "field:research/capital-worlds/world-results.json#/filtered/6/low_hit",
+        "field:research/capital-worlds/world-results.json#/filtered/6/low_false",
+        "field:research/capital-worlds/world-results.json#/filtered/6/pair_hit",
+        "field:research/capital-worlds/world-results.json#/filtered/6/pair_false",
+        "field:research/capital-worlds/world-results.json#/filtered/12/frames",
+        "field:research/capital-worlds/world-results.json#/filtered/12/low_hit",
+        "field:research/capital-worlds/world-results.json#/filtered/12/low_false",
+        "field:research/capital-worlds/world-results.json#/filtered/12/pair_hit",
+        "field:research/capital-worlds/world-results.json#/filtered/12/pair_false"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Score the latest available output on each raw timestamp without looking ahead."
+    },
+    {
+      "source": "claim:printer-filter",
+      "relation": "assumes",
+      "targets": [
+        "assumption:printer-time"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Score the latest available output on each raw timestamp without looking ahead."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "reports",
+      "targets": [
+        "claim:printer-images"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Use four matrices for the same test set and allow arbitrary overlap of mistakes."
+    },
+    {
+      "source": "claim:printer-images",
+      "relation": "uses",
+      "targets": [
+        "model:world-check",
+        "evidence:printer-frames",
+        "field:research/capital-worlds/world-results.json#/printer/images",
+        "field:research/capital-worlds/world-results.json#/printer/all_low",
+        "field:research/capital-worlds/world-results.json#/printer/all_high"
+      ],
+      "locator": "research/capital-worlds/world-check.md#how-much-does-a-second-warning-buy",
+      "reason": "Use four matrices for the same test set and allow arbitrary overlap of mistakes."
+    },
+    {
+      "source": "research/capital-worlds/world-check.md",
+      "relation": "reports",
+      "targets": [
+        "claim:world-histories"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-the-cold-war-records-change",
+      "reason": "Motivate distinct channels from historical records and vary single channels in the constructed example."
+    },
+    {
+      "source": "claim:world-histories",
+      "relation": "uses",
+      "targets": [
+        "model:world-check",
+        "evidence:world-doctrine",
+        "evidence:world-incidents"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-the-cold-war-records-change",
+      "reason": "Motivate distinct channels from historical records and vary single channels in the constructed example."
+    },
+    {
+      "source": "claim:world-histories",
+      "relation": "assumes",
+      "targets": [
+        "assumption:world-receiver"
+      ],
+      "locator": "research/capital-worlds/world-check.md#what-the-cold-war-records-change",
+      "reason": "Motivate distinct channels from historical records and vary single channels in the constructed example."
+    }
+  ]
+}

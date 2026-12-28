@@ -1,0 +1,123 @@
+{
+  "review": {
+    "baseline": [
+      "deliberate",
+      "routine",
+      "accident",
+      "test_input",
+      "shared_relay"
+    ],
+    "isolate_test": [
+      "deliberate",
+      "routine",
+      "accident",
+      "shared_relay"
+    ],
+    "repair_relay": [
+      "deliberate",
+      "routine",
+      "accident",
+      "test_input"
+    ],
+    "both": [
+      "deliberate",
+      "routine",
+      "accident"
+    ]
+  },
+  "inspection": {
+    "population": 1000000,
+    "independent": "900/911",
+    "copied": "10/21",
+    "unknown_low": "80/179",
+    "unknown_high": "1",
+    "both": 8199,
+    "true_low": 8000,
+    "true_high": 8199,
+    "strict_first": 8000,
+    "strict_last": 15999
+  },
+  "brackets": {
+    "human": 0,
+    "generated": 2,
+    "generated_week": 1,
+    "predicted_top": "AM-A6061",
+    "observed_top": "CNC3",
+    "observed_top_n": 7424,
+    "second_test_gain_n": 1285,
+    "first_days": 21,
+    "second_days": 3,
+    "mode_abs_errors_hz": [
+      4,
+      5,
+      1
+    ],
+    "week": {
+      "order": "CNC",
+      "available": "CNC"
+    },
+    "early_notice_week": {
+      "order": null,
+      "available": null
+    },
+    "early_notice": {
+      "order": "AM",
+      "available": "AM"
+    },
+    "late_notice": {
+      "order": "CNC",
+      "available": null
+    }
+  },
+  "printer": {
+    "images": 94629,
+    "all_low": 35258,
+    "all_high": 74107,
+    "all_independent": "40379272272690025664/80185714374466864881",
+    "frames": 621,
+    "raised_both": 215,
+    "baseline_both": 67,
+    "raised_low_flow": 249,
+    "baseline_low_flow": 78,
+    "minimum_raised_both": 204,
+    "maximum_raised_both": 236,
+    "independent_both": "616929/2675",
+    "score_independent": "152179/2675",
+    "score_actual": -53,
+    "score_low_flow": -63
+  },
+  "filtered": {
+    "0": {
+      "frames": 609,
+      "raised": 300,
+      "low_hit": 260,
+      "low_false": 0,
+      "pair_hit": 210,
+      "pair_false": 0
+    },
+    "1": {
+      "frames": 607,
+      "raised": 300,
+      "low_hit": 260,
+      "low_false": 0,
+      "pair_hit": 210,
+      "pair_false": 0
+    },
+    "6": {
+      "frames": 598,
+      "raised": 300,
+      "low_hit": 251,
+      "low_false": 9,
+      "pair_hit": 201,
+      "pair_false": 9
+    },
+    "12": {
+      "frames": 588,
+      "raised": 300,
+      "low_hit": 241,
+      "low_false": 19,
+      "pair_hit": 191,
+      "pair_false": 19
+    }
+  }
+}

@@ -60,6 +60,10 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Robot forecasts and the price of knowing a rival bid](robot-game.md) tests four published stock paths and solves a market for information over ten procurement rounds. Run `just verify-robot-game` and `just verify-scale-signal` for the [checks](robot-game.md#checks).
 
+## What if software can find another way to make a part?
+
+[Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).
+
 ## How many robots can be in service by 2030?
 
 [China at five million and the US at one million](robot-fleet.md) need 1.80 and 3.90 times their respective 2025 installation rates with twelve-year service. [TwoMarkets.schedule_iff](../../proofs/ResearchLab/Economics/TwoMarkets.lean) checks both orders against the same expiring slots. [RobotFleet.regional_iff](../../proofs/Studies/RobotFleet.lean) gives the exact remaining requirement for any two surviving fleets under the four annual regional limits. [Replay](robot-fleet.md#replay) with `just verify-robot-fleet`.

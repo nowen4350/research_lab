@@ -249,6 +249,7 @@ verify-proofs:
     cd proofs && lake env lean CheckRobotFleet.lean
     cd proofs && lake env lean CheckBipeds.lean
     cd proofs && lake env lean CheckHumanoids.lean
+    cd proofs && lake env lean CheckWorldSignals.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -660,6 +661,14 @@ verify-vintage:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/vintage.py --check
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_trade.py --check
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_vintage.py research/capital-worlds/test_robot_trade.py
+
+# Separate a policy decision, physical execution and what a receiver can observe.
+verify-world-check:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/world_check.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_world_kernel.py research/capital-worlds/test_world_check.py
+
+verify-world-check-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/world_check.py --root {{quote(root)}}
 
 # Endogenize the capacity choice before a vendor names a price.
 verify-scale-signal:
