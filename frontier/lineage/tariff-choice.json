@@ -1,0 +1,298 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:tariff-pairs",
+      "title": "Matched 2014-baseline welfare simulations published in the Pujolas and Rossbach preprint",
+      "test": "Pair Tables 4 and 7, then 5 and 6. Verify the duplicate and exclude the free-trade rows.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:tariff-timing",
+      "title": "Examples of a conditional response and a revised tariff list in 2018",
+      "test": "Check the step to which each announcement refers and identify any revisions to the proposed list.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:tariff-political",
+      "title": "Published account of Chinese targeting and US electoral geography",
+      "test": "Check that the abstract addresses Chinese tariff selection, not American welfare preferences.",
+      "status": "observed"
+    },
+    {
+      "id": "model:tariff-inverse",
+      "title": "Recover all weights supporting a weak best response given attainable alternatives",
+      "test": "Compare exact interval endpoints against independently scored actions and the actual reply probabilities.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:tariff-hold",
+      "title": "Declining the initial move preserves the baseline for both sides",
+      "test": "Reconstruct what China would have done otherwise. A prior commitment or separate escalation invalidates this benchmark.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:relative-weight",
+      "title": "Single linear value of changes in national welfare percentages",
+      "test": "Compare the ranking to a model with targeted domestic transfers, delay or prospective concessions.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:tariff-menu",
+      "title": "The equilibrium pair is an attainable alternative for the US decision maker",
+      "test": "Identify a credible matching Chinese response and a way to implement the alternative US schedule. Otherwise remove this comparison.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:tariff-attempt",
+      "title": "Attempt only for a positive Chinese net gain with effort cost paid up front",
+      "test": "Compare announced responses with duties that entered into force and estimate the cost of making a threat.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:reply-loss",
+      "title": "Reply uncertainty alone cannot rationalize the historical increases under own welfare",
+      "test": "Check both endpoint losses with allowance for rounding in every matched case.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:reply-threshold",
+      "title": "The response can change the US decision under relative preferences at displayed precision",
+      "test": "Test the response cost, the two execution paths, ties and the contact point of the two rounding intervals.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:tariff-comparison",
+      "title": "No relative weight supports the historical joint outcome against both alternatives",
+      "test": "Check all adverse rounding bounds, the common one-tenth comparison and feasibility of the equilibrium response.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:tariff-pairs",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-inputs.json#/documents/paper.pdf"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#work-backward-from-one-finding",
+      "reason": "Pair Tables 4 and 7, then 5 and 6. Verify the duplicate and exclude the free-trade rows."
+    },
+    {
+      "source": "evidence:tariff-timing",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-inputs.json#/documents/beijing.html",
+        "research/capital-worlds/tariff-inputs.json#/documents/ustr.html"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-would-distinguish-the-stories",
+      "reason": "Check the step to which each announcement refers and identify any revisions to the proposed list."
+    },
+    {
+      "source": "evidence:tariff-political",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-inputs.json#/documents/electoral.html"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-would-distinguish-the-stories",
+      "reason": "Check that the abstract addresses Chinese tariff selection, not American welfare preferences."
+    },
+    {
+      "source": "research/capital-worlds/tariff-choice.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff_choice.py",
+        "research/capital-worlds/test_tariff_choice.py",
+        "research/capital-worlds/tariff-inputs.json",
+        "research/capital-worlds/tariff-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#replay",
+      "reason": "Reconstruct each welfare comparison from a versioned preprint and test the inverse intervals."
+    },
+    {
+      "source": "research/capital-worlds/tariff-choice.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "research/leverage/shifting.md",
+        "research/leverage/truces.md"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-would-distinguish-the-stories",
+      "reason": "Distinguish the ability to make a threat from an implemented choice."
+    },
+    {
+      "source": "evidence:tariff-pairs",
+      "relation": "context",
+      "targets": [
+        "arxiv:2411.15092"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#work-backward-from-one-finding",
+      "reason": "Read version 2 for the multi-sector welfare changes. The reported outcomes are simulations."
+    },
+    {
+      "source": "model:tariff-inverse",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff_choice.py",
+        "research/capital-worlds/test_tariff_choice.py",
+        "research/capital-worlds/world_kernel.py",
+        "research/capital-worlds/tariff-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-uncertainty-can-explain",
+      "reason": "Pass the announced move to the responder, separate intention from execution and compare contingent welfare."
+    },
+    {
+      "source": "assumption:tariff-hold",
+      "relation": "context",
+      "targets": [
+        "evidence:tariff-timing"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-would-distinguish-the-stories",
+      "reason": "A dated conditional response motivates checking the baseline."
+    },
+    {
+      "source": "assumption:relative-weight",
+      "relation": "context",
+      "targets": [
+        "evidence:tariff-political"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-would-distinguish-the-stories",
+      "reason": "Electoral targeting is an alternative to a single aggregate objective."
+    },
+    {
+      "source": "assumption:tariff-menu",
+      "relation": "context",
+      "targets": [
+        "evidence:tariff-timing"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-would-distinguish-the-stories",
+      "reason": "Check whether each foreign response could be induced."
+    },
+    {
+      "source": "assumption:tariff-attempt",
+      "relation": "context",
+      "targets": [
+        "evidence:tariff-timing"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-would-distinguish-the-stories",
+      "reason": "An announced response might fail or change before implementation."
+    },
+    {
+      "source": "research/capital-worlds/tariff-choice.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reply-loss"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-uncertainty-can-explain",
+      "reason": "Reply uncertainty alone cannot rationalize the historical increases under own welfare"
+    },
+    {
+      "source": "claim:reply-loss",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-inverse",
+        "evidence:tariff-pairs"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-uncertainty-can-explain",
+      "reason": "Check both endpoint losses with allowance for rounding in every matched case."
+    },
+    {
+      "source": "claim:reply-loss",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-hold"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-uncertainty-can-explain",
+      "reason": "Check both endpoint losses with allowance for rounding in every matched case."
+    },
+    {
+      "source": "claim:reply-loss",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.TariffChoice.reply_mix"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-lean-verified",
+      "reason": "Check both endpoint losses with allowance for rounding in every matched case."
+    },
+    {
+      "source": "research/capital-worlds/tariff-choice.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reply-threshold"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#a-strategic-reply",
+      "reason": "The response can change the US decision under relative preferences at displayed precision"
+    },
+    {
+      "source": "claim:reply-threshold",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-inverse",
+        "evidence:tariff-pairs"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#a-strategic-reply",
+      "reason": "Test the response cost, the two execution paths, ties and the contact point of the two rounding intervals."
+    },
+    {
+      "source": "claim:reply-threshold",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-hold",
+        "assumption:relative-weight",
+        "assumption:tariff-attempt"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#a-strategic-reply",
+      "reason": "Test the response cost, the two execution paths, ties and the contact point of the two rounding intervals."
+    },
+    {
+      "source": "research/capital-worlds/tariff-choice.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-comparison"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#which-alternative-was-available",
+      "reason": "No relative weight supports the historical joint outcome against both alternatives"
+    },
+    {
+      "source": "claim:tariff-comparison",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-inverse",
+        "evidence:tariff-pairs"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#which-alternative-was-available",
+      "reason": "Check all adverse rounding bounds, the common one-tenth comparison and feasibility of the equilibrium response."
+    },
+    {
+      "source": "claim:tariff-comparison",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-hold",
+        "assumption:relative-weight",
+        "assumption:tariff-menu"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#which-alternative-was-available",
+      "reason": "Check all adverse rounding bounds, the common one-tenth comparison and feasibility of the equilibrium response."
+    },
+    {
+      "source": "claim:tariff-comparison",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.InverseChoice.better_alternative",
+        "lean:ResearchLab.InverseChoice.two_axes",
+        "lean:Studies.TariffChoice.printed"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-lean-verified",
+      "reason": "Check all adverse rounding bounds, the common one-tenth comparison and feasibility of the equilibrium response."
+    },
+    {
+      "source": "research/capital-worlds/tariff-choice.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-timing",
+        "evidence:tariff-political"
+      ],
+      "locator": "research/capital-worlds/tariff-choice.md#what-would-distinguish-the-stories",
+      "reason": "Ground the discussion of actual stages, list revisions and electoral targeting. The payoff calculations do not use these sources."
+    }
+  ]
+}

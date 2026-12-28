@@ -4794,6 +4794,20 @@
       "path": "proofs/ResearchLab/Economics/Intensity.lean",
       "uses": []
     },
+    "ResearchLab.InverseChoice.better_alternative": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/InverseChoice.lean",
+      "uses": []
+    },
+    "ResearchLab.InverseChoice.two_axes": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/InverseChoice.lean",
+      "uses": [
+        "ResearchLab.InverseChoice.better_alternative"
+      ]
+    },
     "ResearchLab.InvestmentShare.envelope": {
       "kind": "theorem",
       "line": 49,
@@ -20454,6 +20468,20 @@
         "Studies.Survival.secure"
       ]
     },
+    "Studies.TariffChoice.printed": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/Studies/TariffChoice.lean",
+      "uses": [
+        "ResearchLab.InverseChoice.two_axes"
+      ]
+    },
+    "Studies.TariffChoice.reply_mix": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/TariffChoice.lean",
+      "uses": []
+    },
     "Studies.ThaiClock.ceiling_at_three_quarters": {
       "kind": "theorem",
       "line": 32,
@@ -22037,6 +22065,7 @@
     "proofs/ResearchLab/Economics/InputShift.lean": "cc08a881def9e98b76e3c258f3841138af6518f61bc04335dd0714ddb664e601",
     "proofs/ResearchLab/Economics/InsuranceSignal.lean": "19414c1cd3343b5f4bd29010273ef23fa315821c593bfd0aa32c6f340f7a58be",
     "proofs/ResearchLab/Economics/Intensity.lean": "a3e5382397bd0c52d5e8202355d452382ed97376d17f34c81aa286b3999f94c1",
+    "proofs/ResearchLab/Economics/InverseChoice.lean": "d62794f803b59b031f6bd68b1885bfe50e32826f429639c315daefffceb63d9a",
     "proofs/ResearchLab/Economics/InvestmentShare.lean": "f3d6878ce852e12ed4b44a8b46db27b35643f4b8998bd90c04515e8124ad17b4",
     "proofs/ResearchLab/Economics/JobQueue.lean": "2bc7dc5e7b86b706d83c3c1a50fb567a5ba64845c6f80aa1eacbdcb8ee5ce3a6",
     "proofs/ResearchLab/Economics/JointOutput.lean": "b62bac950410923377e28629ec06a1021b093d38c69671a97e9c842c2e9b4f38",
@@ -22219,6 +22248,7 @@
     "proofs/Studies/Supply.lean": "53e02228c73b986d89d2e8a5e664b6f691e59d7b75b4f13dcea3772fe6277a7a",
     "proofs/Studies/SupplyReview.lean": "f41d11a80494f59a9bfd83a041186bfa386eea164eef1513cdfd827351648797",
     "proofs/Studies/Survival.lean": "0b77d1e6a4720f21f7c63492fe2505da93ab92132c2e7cb95c8728eedb7dd121",
+    "proofs/Studies/TariffChoice.lean": "4f1cac310bc16ff5347cee53eee8d237cdb2d17194f8052dc4cff697190992ee",
     "proofs/Studies/ThaiClock.lean": "b30bd3ac7c576a25e94e454640869991f691f8df86e9874362b380716aff2311",
     "proofs/Studies/ThreatRanking.lean": "980f6ebea2227e6d661943de89160b9ff8a7a8c0b646bdd0d0db94b5d6573645",
     "proofs/Studies/Throughput.lean": "5483b3fffa8f28ed087cc62f53b7ce64ae77c65baf707498c535293d8c9d4232",

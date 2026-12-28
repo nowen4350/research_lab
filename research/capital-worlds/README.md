@@ -74,6 +74,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 ## What if software can find another way to make a part?
 
+[What can a tariff decision reveal?](tariff-choice.md) Work backward from seven US–China tariff simulations. [The Lean comparison](../../proofs/Studies/TariffChoice.lean) checks when uncertain retaliation and alternative schedules can explain a choice. [Replay](tariff-choice.md#replay) with `just verify-tariff-choice`.
+
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).
 
 ## How many robots can be in service by 2030?

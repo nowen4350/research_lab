@@ -254,6 +254,7 @@ verify-proofs:
     cd proofs && lake env lean CheckOvernight.lean
     cd proofs && lake env lean CheckBuckBoost.lean
     cd proofs && lake env lean CheckPadLoop.lean
+    cd proofs && lake env lean CheckTariffChoice.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -681,6 +682,14 @@ verify-decision-records:
 
 verify-decision-records-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/decision_records.py --root {{quote(root)}}
+
+# Inverse choices in a US-China tariff study.
+verify-tariff-choice:
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/tariff_choice.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_tariff_choice.py
+
+verify-tariff-choice-data root=".local":
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/tariff_choice.py --root {{quote(root)}}
 
 # Annual regional flows and Brazilian export tonnage.
 verify-buyers:

@@ -1,0 +1,123 @@
+{
+  "version": "target-game/v1",
+  "search": {
+    "snapshots": [
+      "full-pubmed26n1767-e21942ab6af869c6",
+      "reading-04566c8439fd6f69"
+    ],
+    "scope": "Both indexes, abstracts, newest four, unrestricted dates. Selected a study of US and Chinese tariff strategies with both unilateral and joint outcomes. Exploratory case selection after reading the results.",
+    "queries": [
+      {
+        "query": "\"soybean\" \"trade war\" \"tariff\"",
+        "hits": 0
+      },
+      {
+        "query": "\"soybean\" \"trade war\" \"equilibrium\"",
+        "hits": 0
+      },
+      {
+        "query": "\"tariffs\" \"Nash equilibrium\"",
+        "hits": 7,
+        "seen": [
+          "arxiv:2611.16495",
+          "pmid:42365074",
+          "pmid:41149034",
+          "arxiv:2411.15092"
+        ]
+      },
+      {
+        "query": "\"economic coercion\" \"experiment\"",
+        "hits": 0
+      },
+      {
+        "query": "\"reference points\" \"contracts\" \"shading\"",
+        "hits": 0
+      },
+      {
+        "query": "\"tariffs\" \"electoral\" \"retaliation\"",
+        "hits": 0
+      }
+    ],
+    "followup": "Followed the preprint's citation on p. 35 (PDF p. 36) to the Cambridge abstract. US and Chinese official publications give historical timing."
+  },
+  "documents": {
+    "paper.pdf": {
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2411.15092v2",
+      "scope": "Pujolas and Rossbach, Trade Wars with Trade Deficits, arXiv:2411.15092v2, December 2024, PDF pages. Exclude free-trade benchmarks from the comparisons.",
+      "checks": [
+        {
+          "page": 30,
+          "text": "0.025 0.008 −0.138 0.039 −0.003 −0.132"
+        },
+        {
+          "page": 33,
+          "text": "Nash Tariffs"
+        },
+        {
+          "page": 34,
+          "text": "Nash Tariffs"
+        },
+        {
+          "page": 35,
+          "text": "only tariff increases between 2014 and 2019"
+        },
+        {
+          "page": 36,
+          "text": "Margalit"
+        },
+        {
+          "page": 37,
+          "text": "US-CHN Deficit"
+        }
+      ],
+      "bytes": 1037811,
+      "sha256": "fb1ad9d3e9fff7629f89e842c7b2b3aeb3f9a10edf2a000362737761511a1ddf"
+    },
+    "beijing.html": {
+      "format": "html",
+      "url": "https://english.www.gov.cn/state_council/ministries/2018/07/05/content_281476210069328.htm",
+      "scope": "Chinese government hosting Xinhua, July 5, 2018. Conditional announcement before July 6.",
+      "checks": [
+        {
+          "text": "implemented immediately after the new US tariffs take effect"
+        },
+        {
+          "text": "545 items"
+        }
+      ],
+      "bytes": 13361,
+      "sha256": "636df05ff82d57b234d478ae1e2df13bf4714873ce98b155fa0784b9e48a930d"
+    },
+    "ustr.html": {
+      "format": "html",
+      "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/september/ustr-finalizes-tariffs-200",
+      "scope": "USTR September 18, 2018. Consultation and removals.",
+      "checks": [
+        {
+          "text": "fully or partially remove 297 tariff lines"
+        },
+        {
+          "text": "certain chemical inputs"
+        }
+      ],
+      "bytes": 27902,
+      "sha256": "eef96c1cd1a3de4d15ab11da2d1e89e7bb3aa7b9cf8dff95eca36a9f78f2816f"
+    },
+    "electoral.html": {
+      "format": "html",
+      "url": "https://www.cambridge.org/core/journals/international-organization/article/abs/tariffs-as-electoral-weapons-the-political-geography-of-the-uschina-trade-war/2E5E7846A558CFA69CE9648EC18FE581",
+      "scope": "Kim and Margalit, International Organization, 2021. Publisher abstract only. Evidence about China's target selection, no preference estimate.",
+      "checks": [
+        {
+          "text": "production concentrated in Republican-supporting counties"
+        },
+        {
+          "text": "closely contested Congressional districts"
+        }
+      ],
+      "bytes": 1134636,
+      "sha256": "137bab9d6a8ecf86ddb4fe71ebb9808dcf3a8d7df481e1196d988dddf6fba79c"
+    }
+  }
+}

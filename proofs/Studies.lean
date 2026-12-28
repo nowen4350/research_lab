@@ -114,3 +114,4 @@ import Studies.WorldSignals
 import Studies.Overnight
 import Studies.BuckBoost
 import Studies.PadLoop
+import Studies.TariffChoice

@@ -133,3 +133,4 @@ import ResearchLab.Economics.TimeRecovery
 import ResearchLab.Economics.TwoMarkets
 import ResearchLab.Ramp
 import ResearchLab.FieldEnergy
+import ResearchLab.Economics.InverseChoice
