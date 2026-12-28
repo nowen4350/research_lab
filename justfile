@@ -252,6 +252,7 @@ verify-proofs:
     cd proofs && lake env lean CheckHumanoids.lean
     cd proofs && lake env lean CheckWorldSignals.lean
     cd proofs && lake env lean CheckOvernight.lean
+    cd proofs && lake env lean CheckBuckBoost.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -679,6 +680,14 @@ verify-decision-records:
 
 verify-decision-records-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/decision_records.py --root {{quote(root)}}
+
+# Converter ripple, capacitor bias and the measured waveform.
+verify-proof-bench:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/buck_boost.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_buck_boost.py
+
+verify-proof-bench-data root=".local":
+    PYTHONPATH=. uv run --locked --offline --with pillow==13.0.0 python research/capital-worlds/buck_boost.py --root {{quote(root)}}
 
 # One night of physical feedback and an iterative two-player solver.
 verify-overnight:

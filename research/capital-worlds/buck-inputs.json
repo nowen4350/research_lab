@@ -1,0 +1,421 @@
+{
+  "version": "proof-bench/v1",
+  "documents": {
+    "ti-stage.pdf": {
+      "scope": "SLVA721A, §§1–5, especially Eqs. 8, 9, 11. Set switch drops and ESR to zero to isolate charge.",
+      "format": "pdf",
+      "url": "https://www.ti.com/lit/an/slva721a/slva721a.pdf",
+      "checks": [
+        {
+          "page": 3,
+          "text": "volt-second balance and the capacitor charge balance"
+        },
+        {
+          "page": 4,
+          "text": "maximum inductor current"
+        },
+        {
+          "page": 5,
+          "text": "Estimate the output voltage ripple"
+        }
+      ],
+      "bytes": 441437,
+      "sha256": "b5029047f3fab5541e906b8e0bc101d3bcea79e06cc7fec09c88cc02a500a83c"
+    },
+    "ti-board.pdf": {
+      "scope": "TIDUE82A, Table 1-1, Figs. 2-3 and 3-5. The ripple figure specifies load. It does not specify input voltage.",
+      "format": "pdf",
+      "url": "https://www.ti.com/lit/ug/tidue82a/tidue82a.pdf",
+      "checks": [
+        {
+          "page": 2,
+          "text": "8 V to 16 V"
+        },
+        {
+          "page": 2,
+          "text": "–12 V"
+        },
+        {
+          "page": 2,
+          "text": "Output ripple voltage 1%"
+        },
+        {
+          "page": 4,
+          "text": "22uF C2 22uF C3 22uF C4"
+        },
+        {
+          "page": 4,
+          "text": "12µH L1"
+        },
+        {
+          "page": 6,
+          "text": "Ripple at 1.2 A"
+        }
+      ],
+      "bytes": 951116,
+      "sha256": "0681fe1abddb881cc1e83d8b7640452fb71c6f0fb6f804b11b7130c531acb765"
+    },
+    "ti-bom.pdf": {
+      "scope": "TIDM956 variant 001. Match the output bank and L1 by designator. The small bypass C5 stays nominal in both calculations.",
+      "format": "pdf",
+      "url": "https://www.ti.com/lit/df/tidm956/tidm956.pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "C1, C5, C9, C13"
+        },
+        {
+          "page": 1,
+          "text": "22 uF, 35 V"
+        },
+        {
+          "page": 1,
+          "text": "C2, C3, C4 C3216X5R1V226M 160AC 3 TDK"
+        },
+        {
+          "page": 1,
+          "text": "L1 744770112"
+        }
+      ],
+      "bytes": 145163,
+      "sha256": "be3ff4b429c38506b253ffa57790c63f19294a38da7535da35a9134bf41bb9d7"
+    },
+    "tdk-bias.pdf": {
+      "scope": "TDK C3216X5R1V226M160AC, Chinese sheet dated 2021-05-18, distributor mirror. P. 2 center right, reference curve only.",
+      "format": "pdf",
+      "url": "https://taoic.oss-cn-hangzhou.aliyuncs.com/7848/product/XTLDZ_1646306832000.pdf",
+      "checks": [
+        {
+          "page": 2,
+          "text": "C3216X5R1V226M160AC"
+        },
+        {
+          "page": 2,
+          "text": "DC偏置特性"
+        },
+        {
+          "page": 2,
+          "text": "并不保证产品的特性"
+        }
+      ],
+      "bytes": 276678,
+      "sha256": "6704a21f8eab11c0a698682f34d04212e02adece2dccf33eb01fb86cae92e215"
+    },
+    "ti-chip.pdf": {
+      "scope": "TPS62933 data sheet §9.3. Fixed PWM is a model condition. Check mode and current limits separately.",
+      "format": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "Cycle-by-cycle OC limit"
+        },
+        {
+          "page": 18,
+          "text": "PFM) mode at light load currents"
+        }
+      ],
+      "bytes": 4034940,
+      "sha256": "16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6"
+    },
+    "ti-probe.pdf": {
+      "scope": "SSZTB25, Figs. 1–3. Measurement setup can contribute to observed span.",
+      "format": "pdf",
+      "url": "https://www.ti.com/lit/ta/ssztb25/ssztb25.pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "equivalent series resistance"
+        },
+        {
+          "page": 1,
+          "text": "ground-wire loop picking up noise"
+        },
+        {
+          "page": 2,
+          "text": "noise pickup is less severe"
+        }
+      ],
+      "bytes": 1387614,
+      "sha256": "a4336d63e1ee836949502326ce8ade49760d3468e99d5752ec6c7052378037d3"
+    },
+    "ripple.pdf": {
+      "scope": "Lucanu et al., Electronics 14 (2025) 2406, §§4–5, Eqs. 37–46 and Tables 5, 7. The DCM runs have fixed output and changing input.",
+      "format": "pdf",
+      "url": "https://mdpi-res.com/d_attachment/electronics/electronics-14-02406/article_deploy/electronics-14-02406.pdf",
+      "checks": [
+        {
+          "page": 9,
+          "text": "ratio is given"
+        },
+        {
+          "page": 10,
+          "text": "independent of the duty cycle"
+        },
+        {
+          "page": 13,
+          "text": "2 µH 370 µF 100 KHz"
+        },
+        {
+          "page": 16,
+          "text": "experiment 40 mV 40 mV 40 mV 41 mV"
+        }
+      ],
+      "bytes": 3337091,
+      "sha256": "7916d57572bf7033e84bd53d67049c0eaa480296a3549eae1253df0adc547d51"
+    },
+    "analog.pdf": {
+      "scope": "Zhang and Pong, November 2026 preprint. Scope of the ideal filter demonstration.",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2611.31159",
+      "checks": [
+        {
+          "page": 1,
+          "text": "ideal RC low-pass filter"
+        },
+        {
+          "page": 1,
+          "text": "transfer function, and low-pass behaviour"
+        }
+      ],
+      "bytes": 176396,
+      "sha256": "83b7cdd706b3876775174fac6c0d19c78d135fd0f2ce5381cb7841bf89d45f3d"
+    },
+    "formalgen.pdf": {
+      "scope": "Marom and Buehler, November 2026 preprint. Workflow precedent in materials.",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2611.41809",
+      "checks": [
+        {
+          "page": 1,
+          "text": "use Lean to check behavioral claims before finite-element testing"
+        }
+      ],
+      "bytes": 7828042,
+      "sha256": "dd2c9b316df7535c65541bea7dc37bd2ed91b80ad0b477b7f60553cfd8ff174f"
+    },
+    "control.pdf": {
+      "scope": "Doll and Shames, July 2026 preprint. Reusable control theory machinery.",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2607.19727",
+      "checks": [
+        {
+          "page": 1,
+          "text": "Lyapunov stability theory and the small-gain theorem"
+        },
+        {
+          "page": 1,
+          "text": "hy- brid systems"
+        }
+      ],
+      "bytes": 471066,
+      "sha256": "82ba931900825303f66577b5ec320552d464d70329d033752c65e4c9e3d5732b"
+    },
+    "rl.pdf": {
+      "scope": "Braun, December 2026 preprint. Proof feedback during search.",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2612.08936",
+      "checks": [
+        {
+          "page": 1,
+          "text": "Lean 4 checks every proof"
+        },
+        {
+          "page": 1,
+          "text": "best-first search"
+        }
+      ],
+      "bytes": 892337,
+      "sha256": "16d1f67b5281a7d3f1ad9aafd54dd6e48b4676aeae3bfaa284384c40e40a706e"
+    }
+  },
+  "search": {
+    "snapshots": [
+      "full-pubmed26n1767-e21942ab6af869c6",
+      "reading-04566c8439fd6f69"
+    ],
+    "filters": "Both sources, all years, abstract field including titles, newest first, inspect at most four titles per query. Counts are library matches, not unique evidence.",
+    "queries": [
+      {
+        "query": "\"Lean\" \"circuit\" \"theorem prover\"",
+        "matches": 1,
+        "inspected": [
+          "arxiv:2611.31159"
+        ]
+      },
+      {
+        "query": "\"formal verification\" \"analog\" \"circuits\"",
+        "matches": 1,
+        "inspected": [
+          "arxiv:2001.06702"
+        ]
+      },
+      {
+        "query": "\"printed circuit board\" \"formal verification\"",
+        "matches": 0,
+        "inspected": []
+      },
+      {
+        "query": "\"Lean\" \"robot\" \"verification\"",
+        "matches": 0,
+        "inspected": []
+      },
+      {
+        "query": "\"Lean\" \"physics\" \"formalization\"",
+        "matches": 16,
+        "inspected": [
+          "arxiv:2611.41809",
+          "arxiv:2611.07395",
+          "arxiv:2610.18440",
+          "arxiv:2610.17090"
+        ]
+      },
+      {
+        "query": "\"robot\" \"barrier certificates\" \"control\"",
+        "matches": 14,
+        "inspected": [
+          "pmid:42154706",
+          "arxiv:2502.11370",
+          "arxiv:2410.05798",
+          "arxiv:2409.12616"
+        ]
+      },
+      {
+        "query": "\"Lean\" \"reinforcement learning\" \"theorem proving\"",
+        "matches": 30,
+        "inspected": [
+          "arxiv:2612.08936",
+          "arxiv:2610.38174",
+          "arxiv:2606.26442",
+          "arxiv:2606.20068"
+        ]
+      },
+      {
+        "query": "\"circuit\" \"certified\" \"interval arithmetic\"",
+        "matches": 2,
+        "inspected": [
+          "arxiv:2612.16378",
+          "arxiv:2610.20371"
+        ]
+      },
+      {
+        "query": "\"Lean\" \"control theory\" \"Lyapunov\"",
+        "matches": 2,
+        "inspected": [
+          "arxiv:2608.29479",
+          "arxiv:2607.19727"
+        ]
+      },
+      {
+        "query": "\"PCB\" \"verification\" \"automated\"",
+        "matches": 5,
+        "inspected": [
+          "arxiv:2609.27466",
+          "arxiv:2607.01609",
+          "pmid:41751677",
+          "pmid:36029819"
+        ]
+      },
+      {
+        "query": "\"buck-boost\" \"formal verification\"",
+        "matches": 0,
+        "inspected": []
+      },
+      {
+        "query": "\"buck-boost\" \"continuous conduction\" \"ripple\"",
+        "matches": 1,
+        "inspected": [
+          "pmid:39237808"
+        ]
+      },
+      {
+        "query": "\"buck boost\" \"reachability\"",
+        "matches": 0,
+        "inspected": []
+      },
+      {
+        "query": "\"DC-DC converter\" \"theorem prover\"",
+        "matches": 0,
+        "inspected": []
+      },
+      {
+        "query": "\"DC-DC\" \"formal verification\" \"controller\"",
+        "matches": 0,
+        "inspected": []
+      },
+      {
+        "query": "\"buck-boost\" \"parasitic\" \"losses\"",
+        "matches": 0,
+        "inspected": []
+      },
+      {
+        "query": "\"output voltage ripple\" \"buck-boost\"",
+        "matches": 1,
+        "inspected": [
+          "pmid:39237808"
+        ]
+      }
+    ],
+    "gap": "Positive-output ZETA hit excluded. The library missed Lucanu et al. Found via web. Manufacturer documents, image legends and limited access to mirrored curves required direct review."
+  },
+  "figures": {
+    "ti-board.pdf": {
+      "page": 6,
+      "object": "/I2",
+      "channel_mv_div": 50,
+      "us_div": 2,
+      "frequency_readout_khz": 498.907,
+      "x_interval_px": [
+        20,
+        998
+      ],
+      "y_interval_px": [
+        1,
+        638
+      ],
+      "divisions": 10,
+      "load_a": 1.2
+    },
+    "tdk-bias.pdf": {
+      "page": 2,
+      "object": "/I13",
+      "x_interval_px": [
+        50,
+        540
+      ],
+      "volts": [
+        0,
+        35
+      ],
+      "y_interval_px": [
+        10,
+        230
+      ],
+      "uf": [
+        25,
+        0
+      ]
+    }
+  },
+  "table7": {
+    "source": "ripple.pdf",
+    "output_v": 10,
+    "inductance_uh": 2,
+    "capacitance_uf": 370,
+    "frequency_khz": 100,
+    "load_ohm": 5,
+    "duty_pct": [
+      30,
+      40,
+      50,
+      60
+    ],
+    "measured_mv": [
+      40,
+      40,
+      40,
+      41
+    ],
+    "published_mv": 39.846
+  }
+}

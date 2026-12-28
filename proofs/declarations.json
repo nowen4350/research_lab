@@ -7679,6 +7679,63 @@
         "ResearchLab.QuotaContest.quota"
       ]
     },
+    "ResearchLab.Ramp.charge": {
+      "kind": "def",
+      "line": 38,
+      "path": "proofs/ResearchLab/Ramp.lean",
+      "uses": []
+    },
+    "ResearchLab.Ramp.charge_bounds": {
+      "kind": "theorem",
+      "line": 47,
+      "path": "proofs/ResearchLab/Ramp.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge"
+      ]
+    },
+    "ResearchLab.Ramp.early_peak": {
+      "kind": "theorem",
+      "line": 67,
+      "path": "proofs/ResearchLab/Ramp.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge"
+      ]
+    },
+    "ResearchLab.Ramp.end_peak": {
+      "kind": "theorem",
+      "line": 59,
+      "path": "proofs/ResearchLab/Ramp.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge",
+        "ResearchLab.Ramp.charge_bounds"
+      ]
+    },
+    "ResearchLab.Ramp.fraction_bounds": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/ResearchLab/Ramp.lean",
+      "uses": []
+    },
+    "ResearchLab.Ramp.from_balance": {
+      "kind": "theorem",
+      "line": 41,
+      "path": "proofs/ResearchLab/Ramp.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge"
+      ]
+    },
+    "ResearchLab.Ramp.peak_limit": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Ramp.lean",
+      "uses": []
+    },
+    "ResearchLab.Ramp.span_sum": {
+      "kind": "theorem",
+      "line": 87,
+      "path": "proofs/ResearchLab/Ramp.lean",
+      "uses": []
+    },
     "ResearchLab.RateAudit.CanErase": {
       "kind": "def",
       "line": 8,
@@ -12899,6 +12956,52 @@
         "Studies.Bipeds.live",
         "Studies.Bipeds.live_mono",
         "Studies.Bipeds.possible"
+      ]
+    },
+    "Studies.BuckBoost.corners": {
+      "kind": "theorem",
+      "line": 64,
+      "path": "proofs/Studies/BuckBoost.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge"
+      ]
+    },
+    "Studies.BuckBoost.envelope": {
+      "kind": "theorem",
+      "line": 12,
+      "path": "proofs/Studies/BuckBoost.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge",
+        "ResearchLab.Ramp.charge_bounds",
+        "ResearchLab.Ramp.fraction_bounds",
+        "ResearchLab.Ramp.peak_limit"
+      ]
+    },
+    "Studies.BuckBoost.false_pass": {
+      "kind": "theorem",
+      "line": 73,
+      "path": "proofs/Studies/BuckBoost.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge",
+        "ResearchLab.Ramp.early_peak"
+      ]
+    },
+    "Studies.BuckBoost.minimum_bank": {
+      "kind": "theorem",
+      "line": 45,
+      "path": "proofs/Studies/BuckBoost.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge",
+        "Studies.BuckBoost.envelope"
+      ]
+    },
+    "Studies.BuckBoost.zero_valley": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/Studies/BuckBoost.lean",
+      "uses": [
+        "ResearchLab.Ramp.charge",
+        "ResearchLab.Ramp.early_peak"
       ]
     },
     "Studies.CapacityChoice.base": {
@@ -21942,6 +22045,7 @@
     "proofs/ResearchLab/Information/Rollout.lean": "63d88962bbee692e902789b68418111fe19bb4c17db0a6f3b16cc2f5470bd07d",
     "proofs/ResearchLab/Information/ThresholdMenu.lean": "793ea8f3be41b7d5bc0f21bb822d980f5ea6b65ef69894e29dda803db70cf8c2",
     "proofs/ResearchLab/Projection.lean": "d9c7302d6eff727afcd0aa87ac3b6645a3ac53c3b7fd2e9912a2fd320e9fa6bc",
+    "proofs/ResearchLab/Ramp.lean": "fa19ce44065bd6532f6f516aad7b85524030b427966ac435808e26788a17a629",
     "proofs/Studies/Access.lean": "3898aca188aa51189c958f14d94cc769de8b80d622f5139ee4a97e22673eade5",
     "proofs/Studies/ActiveLines.lean": "285293091024782ab2dc01c8ba6b3bbb329eb59e42c664f6c1df0aaeb1cc97a5",
     "proofs/Studies/AdjustedWarnings.lean": "a0f9f5ac43f71167f8c8ff8704e2271a6203522cd2a08ec088f6b69657e53ff8",
@@ -21955,6 +22059,7 @@
     "proofs/Studies/BackupMenu.lean": "b70742760011aaa36e30485cec7c5986ba40f9216389e849bc79e55afabbbe69",
     "proofs/Studies/Backups.lean": "cc089605239eff5293c121ef9a5eec8088616bde78c21a1e863b949de8639b27",
     "proofs/Studies/Bipeds.lean": "398f37c7a7cb364bb9fe8fbbd381594ff517e9cceede78aaec613ccc67d3f0c9",
+    "proofs/Studies/BuckBoost.lean": "0c030d6caaea710779b69ebfafc35215741f8ef0d1e1248f076fe11f58fd0f5e",
     "proofs/Studies/CapacityChoice.lean": "2c595b6e656d51a8a5412569caa9a5757199130cf19a6b30f82ab1491b5e2b07",
     "proofs/Studies/CapitalShift.lean": "4a36ea393c53bae565769c9c8d5d317f9498041b2d0ec8ae3ad4492dcc2c67a3",
     "proofs/Studies/Cargo.lean": "2e3503d3f5d40f409a18e23957ca8056a263009ebad283b60f9d52038dcf0f5f",

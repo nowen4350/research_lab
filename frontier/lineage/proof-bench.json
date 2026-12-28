@@ -1,0 +1,519 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:ti-inversion",
+      "title": "TIDA-050053 design and component identities",
+      "test": "Match the output bank designators and the inductor before applying the table specification.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:tdk-dc",
+      "title": "TDK reference curve at 12 V for C2 through C4",
+      "test": "Digitize DC bias in the right center graph on page 2. Check manufacturer and part rev.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:ti-channel",
+      "title": "TI Figure 3-5 and a warning about probe pickup",
+      "test": "Use only the nine complete cycles away from the label and compare the time grid with the frequency display.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:inverting-stage",
+      "title": "Current balances, mode changes and an estimate of capacitive ripple",
+      "test": "Read SLVA721A equations 8 to 11 and check the actual converter mode against the data sheet.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:lucanu-ramp",
+      "title": "Alternative formulas and four reported buck–boost measurements",
+      "test": "Match equations 39 and 45 and check the row labeling against the text and Table 7.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:physical-checkers",
+      "title": "Preprints on proof search, circuits, control theory and materials design",
+      "test": "Check which systems carry theorem guarantees, which use numerical testing and which still need measurement.",
+      "status": "observed"
+    },
+    {
+      "id": "assumption:inverting-ccm",
+      "title": "Periodic ideal triangular current with constant load and a fixed voltage in the slope equations",
+      "test": "Check whether saturation, varying voltage, a skipped pulse or a zero-current dwell invalidates the ramp.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:rail-box",
+      "title": "8 to 16 V, 0.4 to 1.2 A, 12 V magnitude, L f at least 5 and a 120 mV budget",
+      "test": "The lower load bound and product floor are scenarios. Test measured inductance, mode and frequency.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:bias-transfer",
+      "title": "The TDK bias curve applies to three fitted parts with 0.1 µF of bypass capacitance",
+      "test": "Measure the actual bank under operating voltage, waveform, temperature and lot variation.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:scope-calibration",
+      "title": "12 V input and 500 kHz for the nominal comparison with a 1.2 A trace",
+      "test": "Check the missing input voltage, scales, edge timing and scope bandwidth against simultaneous raw data.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:rail-reserve",
+      "title": "450 kHz and an optional 40 mV allowance for other voltage excursions",
+      "test": "Replace this stress case with a frequency guarantee and a measured residual span.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:dwell-load",
+      "title": "Fixed 10 V output and 5 ohm load with variable input and a zero-current dwell",
+      "test": "Test whether delivery finishes before the next cycle and inspect the ambiguous row heading in Table 5.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:triangular-delivery",
+      "title": "Maximum integrated capacitor charge under a falling current ramp",
+      "test": "Integrate clipped triangles and trapezoids separately and challenge the switch-edge estimate.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:trace-bias",
+      "title": "Read DC bias and a switch-aligned scope image",
+      "test": "Repeat with alternate color thresholds, axes and interior intervals.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:rail-cutoff",
+      "title": "Capacitance times frequency of at least six is necessary and sufficient in the stated units and family",
+      "test": "Check two current endpoints, a real interior point, the worst charge corner and the budget scaling.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:rail-false-pass",
+      "title": "A 3 µF trial meets the endpoint test but misses the 120 mV limit inside the cycle",
+      "test": "Check 16 V and 0.4 A against the analytic maximum at 61/80.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:dwell-comparison",
+      "title": "Zero valley gives the published invariant ripple for the four duty choices",
+      "test": "Recompute the delivery fraction and compare 39.846 mV to all four measurements.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:bias-trace",
+      "title": "Using the bias curve brings calculated swing much closer to the TI screenshot",
+      "test": "Re-read the centerline span and infer the bank independently of the peaks using the on-time slope.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:bank-count",
+      "title": "At 450 kHz the bias estimate takes three parts with zero reserve and four with 40 mV reserved",
+      "test": "Change capacitance within the figure-reading range and check both margins. The result excludes stability qualification.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/proof-bench.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck_boost.py",
+        "research/capital-worlds/test_buck_boost.py",
+        "research/capital-worlds/buck-inputs.json",
+        "research/capital-worlds/buck-results.json"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#replay",
+      "reason": "Check charge extrema, digitization, input versions and arithmetic."
+    },
+    {
+      "source": "research/capital-worlds/proof-bench.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.factory",
+        "q:worlds.ensemble",
+        "research/capital-worlds/overnight.md"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#what-an-automated-search-can-use",
+      "reason": "Follow up on the value of basing the next design decision on physical measurements."
+    },
+    {
+      "source": "evidence:ti-inversion",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck-inputs.json#/documents/ti-board.pdf",
+        "research/capital-worlds/buck-inputs.json#/documents/ti-bom.pdf"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#a-check-on-a-real-board",
+      "reason": "Match the output bank designators and the inductor before applying the table specification."
+    },
+    {
+      "source": "evidence:tdk-dc",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck-inputs.json#/documents/tdk-bias.pdf"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#reading-the-figures",
+      "reason": "Digitize DC bias in the right center graph on page 2. Check manufacturer and part rev."
+    },
+    {
+      "source": "evidence:ti-channel",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck-inputs.json#/documents/ti-board.pdf",
+        "research/capital-worlds/buck-inputs.json#/documents/ti-probe.pdf"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#reading-the-figures",
+      "reason": "Use only the nine complete cycles away from the label and compare the time grid with the frequency display."
+    },
+    {
+      "source": "evidence:inverting-stage",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck-inputs.json#/documents/ti-stage.pdf",
+        "research/capital-worlds/buck-inputs.json#/documents/ti-chip.pdf"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-peak-between-switch-edges",
+      "reason": "Read SLVA721A equations 8 to 11 and check the actual converter mode against the data sheet."
+    },
+    {
+      "source": "evidence:lucanu-ramp",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck-inputs.json#/documents/ripple.pdf"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#an-independent-comparison",
+      "reason": "Match equations 39 and 45 and check the row labeling against the text and Table 7."
+    },
+    {
+      "source": "evidence:physical-checkers",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck-inputs.json#/documents/analog.pdf",
+        "research/capital-worlds/buck-inputs.json#/documents/control.pdf",
+        "research/capital-worlds/buck-inputs.json#/documents/formalgen.pdf",
+        "research/capital-worlds/buck-inputs.json#/documents/rl.pdf"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#what-an-automated-search-can-use",
+      "reason": "Check which systems carry theorem guarantees, which use numerical testing and which still need measurement."
+    },
+    {
+      "source": "research/capital-worlds/proof-bench.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:physical-checkers"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#what-an-automated-search-can-use",
+      "reason": "Separate workflow precedents from the actual converter results."
+    },
+    {
+      "source": "assumption:inverting-ccm",
+      "relation": "context",
+      "targets": [
+        "evidence:inverting-stage"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-peak-between-switch-edges",
+      "reason": "Test the simplified ideal conditions before interpreting the proof as a circuit bound."
+    },
+    {
+      "source": "assumption:rail-box",
+      "relation": "context",
+      "targets": [
+        "evidence:ti-inversion"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Use the documented input range and maximum load. Interpret one percent as peak to peak."
+    },
+    {
+      "source": "assumption:bias-transfer",
+      "relation": "context",
+      "targets": [
+        "evidence:tdk-dc",
+        "evidence:ti-inversion"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#a-check-on-a-real-board",
+      "reason": "This is a typical estimate and cannot establish a minimum."
+    },
+    {
+      "source": "model:triangular-delivery",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck_boost.py",
+        "research/capital-worlds/test_buck_boost.py",
+        "lean:ResearchLab.Ramp.charge"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-peak-between-switch-edges",
+      "reason": "Evaluate balances and extrema in two conduction regimes."
+    },
+    {
+      "source": "model:trace-bias",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/buck_boost.py",
+        "research/capital-worlds/test_buck_boost.py"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#reading-the-figures",
+      "reason": "Locate and calibrate the channel rasters from two PDFs."
+    },
+    {
+      "source": "research/capital-worlds/proof-bench.md",
+      "relation": "reports",
+      "targets": [
+        "claim:rail-cutoff"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Check two current endpoints, a real interior point, the worst charge corner and the budget scaling."
+    },
+    {
+      "source": "claim:rail-cutoff",
+      "relation": "uses",
+      "targets": [
+        "model:triangular-delivery",
+        "evidence:inverting-stage",
+        "evidence:ti-inversion",
+        "field:research/capital-worlds/buck-results.json#/envelope/peak_a",
+        "field:research/capital-worlds/buck-results.json#/envelope/valley_a",
+        "field:research/capital-worlds/buck-results.json#/envelope/min_500_uf",
+        "field:research/capital-worlds/buck-results.json#/envelope/min_450_uf",
+        "field:research/capital-worlds/buck-results.json#/envelope/min_450_reserve40_uf"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Check two current endpoints, a real interior point, the worst charge corner and the budget scaling."
+    },
+    {
+      "source": "claim:rail-cutoff",
+      "relation": "assumes",
+      "targets": [
+        "assumption:inverting-ccm",
+        "assumption:rail-box"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Check two current endpoints, a real interior point, the worst charge corner and the budget scaling."
+    },
+    {
+      "source": "claim:rail-cutoff",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Ramp.fraction_bounds",
+        "lean:ResearchLab.Ramp.peak_limit",
+        "lean:ResearchLab.Ramp.from_balance",
+        "lean:ResearchLab.Ramp.charge_bounds",
+        "lean:Studies.BuckBoost.envelope",
+        "lean:Studies.BuckBoost.corners",
+        "lean:Studies.BuckBoost.minimum_bank"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Check two current endpoints, a real interior point, the worst charge corner and the budget scaling."
+    },
+    {
+      "source": "research/capital-worlds/proof-bench.md",
+      "relation": "reports",
+      "targets": [
+        "claim:rail-false-pass"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-peak-between-switch-edges",
+      "reason": "Check 16 V and 0.4 A against the analytic maximum at 61/80."
+    },
+    {
+      "source": "claim:rail-false-pass",
+      "relation": "uses",
+      "targets": [
+        "model:triangular-delivery",
+        "evidence:inverting-stage",
+        "evidence:lucanu-ramp",
+        "field:research/capital-worlds/buck-results.json#/trial/valley_a",
+        "field:research/capital-worlds/buck-results.json#/trial/peak_a",
+        "field:research/capital-worlds/buck-results.json#/trial/endpoint_mv",
+        "field:research/capital-worlds/buck-results.json#/trial/peak_at",
+        "field:research/capital-worlds/buck-results.json#/trial/ripple_mv"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-peak-between-switch-edges",
+      "reason": "Check 16 V and 0.4 A against the analytic maximum at 61/80."
+    },
+    {
+      "source": "claim:rail-false-pass",
+      "relation": "assumes",
+      "targets": [
+        "assumption:inverting-ccm"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-peak-between-switch-edges",
+      "reason": "Check 16 V and 0.4 A against the analytic maximum at 61/80."
+    },
+    {
+      "source": "claim:rail-false-pass",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Ramp.from_balance",
+        "lean:ResearchLab.Ramp.end_peak",
+        "lean:ResearchLab.Ramp.early_peak",
+        "lean:Studies.BuckBoost.false_pass"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-peak-between-switch-edges",
+      "reason": "Check 16 V and 0.4 A against the analytic maximum at 61/80."
+    },
+    {
+      "source": "research/capital-worlds/proof-bench.md",
+      "relation": "reports",
+      "targets": [
+        "claim:dwell-comparison"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#an-independent-comparison",
+      "reason": "Recompute the delivery fraction and compare 39.846 mV to all four measurements."
+    },
+    {
+      "source": "claim:dwell-comparison",
+      "relation": "uses",
+      "targets": [
+        "model:triangular-delivery",
+        "evidence:lucanu-ramp",
+        "field:research/capital-worlds/buck-results.json#/table7/delivery_fraction",
+        "field:research/capital-worlds/buck-results.json#/table7/calculated_mv",
+        "field:research/capital-worlds/buck-results.json#/table7/rows",
+        "field:research/capital-worlds/buck-results.json#/table7/largest_abs_error_mv"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#an-independent-comparison",
+      "reason": "Recompute the delivery fraction and compare 39.846 mV to all four measurements."
+    },
+    {
+      "source": "claim:dwell-comparison",
+      "relation": "assumes",
+      "targets": [
+        "assumption:dwell-load"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#an-independent-comparison",
+      "reason": "Recompute the delivery fraction and compare 39.846 mV to all four measurements."
+    },
+    {
+      "source": "claim:dwell-comparison",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Ramp.early_peak",
+        "lean:Studies.BuckBoost.zero_valley"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#an-independent-comparison",
+      "reason": "Recompute the delivery fraction and compare 39.846 mV to all four measurements."
+    },
+    {
+      "source": "research/capital-worlds/proof-bench.md",
+      "relation": "reports",
+      "targets": [
+        "claim:bias-trace"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#a-check-on-a-real-board",
+      "reason": "Re-read the centerline span and infer the bank independently of the peaks using the on-time slope."
+    },
+    {
+      "source": "claim:bias-trace",
+      "relation": "uses",
+      "targets": [
+        "model:trace-bias",
+        "model:triangular-delivery",
+        "evidence:tdk-dc",
+        "evidence:ti-inversion",
+        "evidence:ti-channel",
+        "field:research/capital-worlds/buck-results.json#/figures/bias/column",
+        "field:research/capital-worlds/buck-results.json#/figures/bias/row",
+        "field:research/capital-worlds/buck-results.json#/figures/bias/typical_uf",
+        "field:research/capital-worlds/buck-results.json#/figures/bias/low_uf",
+        "field:research/capital-worlds/buck-results.json#/figures/bias/high_uf",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/cycles",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/median_mv",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/min_mv",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/max_mv",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/median_high",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/grid_khz",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/slope_grid_uf",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/slope_counter_uf",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/mask_min_mv",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/mask_max_mv",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/slope_min_uf",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/slope_max_uf",
+        "field:research/capital-worlds/buck-results.json#/comparison/nameplate/bank_uf",
+        "field:research/capital-worlds/buck-results.json#/comparison/nameplate/ripple_mv",
+        "field:research/capital-worlds/buck-results.json#/comparison/nameplate/trace_minus_model_mv",
+        "field:research/capital-worlds/buck-results.json#/comparison/at_bias/bank_uf",
+        "field:research/capital-worlds/buck-results.json#/comparison/at_bias/ripple_mv",
+        "field:research/capital-worlds/buck-results.json#/comparison/at_bias/trace_minus_model_mv"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#a-check-on-a-real-board",
+      "reason": "Re-read the centerline span and infer the bank independently of the peaks using the on-time slope."
+    },
+    {
+      "source": "claim:bias-trace",
+      "relation": "assumes",
+      "targets": [
+        "assumption:inverting-ccm",
+        "assumption:bias-transfer",
+        "assumption:scope-calibration"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#a-check-on-a-real-board",
+      "reason": "Re-read the centerline span and infer the bank independently of the peaks using the on-time slope."
+    },
+    {
+      "source": "claim:bias-trace",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Ramp.from_balance",
+        "lean:ResearchLab.Ramp.end_peak"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#a-check-on-a-real-board",
+      "reason": "Re-read the centerline span and infer the bank independently of the peaks using the on-time slope."
+    },
+    {
+      "source": "research/capital-worlds/proof-bench.md",
+      "relation": "reports",
+      "targets": [
+        "claim:bank-count"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Change capacitance within the figure-reading range and check both margins. The result excludes stability qualification."
+    },
+    {
+      "source": "claim:bank-count",
+      "relation": "uses",
+      "targets": [
+        "claim:rail-cutoff",
+        "evidence:tdk-dc",
+        "evidence:ti-inversion",
+        "model:trace-bias",
+        "model:triangular-delivery",
+        "field:research/capital-worlds/buck-results.json#/comparison/nameplate/bank_uf",
+        "field:research/capital-worlds/buck-results.json#/comparison/nameplate/worst_450_mv",
+        "field:research/capital-worlds/buck-results.json#/comparison/nameplate/residual_budget_mv",
+        "field:research/capital-worlds/buck-results.json#/comparison/nameplate/chips_450",
+        "field:research/capital-worlds/buck-results.json#/comparison/nameplate/chips_450_reserve40",
+        "field:research/capital-worlds/buck-results.json#/comparison/at_bias/bank_uf",
+        "field:research/capital-worlds/buck-results.json#/comparison/at_bias/worst_450_mv",
+        "field:research/capital-worlds/buck-results.json#/comparison/at_bias/residual_budget_mv",
+        "field:research/capital-worlds/buck-results.json#/comparison/at_bias/chips_450",
+        "field:research/capital-worlds/buck-results.json#/comparison/at_bias/chips_450_reserve40"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Change capacitance within the figure-reading range and check both margins. The result excludes stability qualification."
+    },
+    {
+      "source": "claim:bank-count",
+      "relation": "assumes",
+      "targets": [
+        "assumption:rail-reserve",
+        "assumption:bias-transfer",
+        "assumption:rail-box",
+        "assumption:inverting-ccm"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Change capacitance within the figure-reading range and check both margins. The result excludes stability qualification."
+    },
+    {
+      "source": "claim:bank-count",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Ramp.span_sum",
+        "lean:Studies.BuckBoost.minimum_bank"
+      ],
+      "locator": "research/capital-worlds/proof-bench.md#the-design-decision",
+      "reason": "Change capacitance within the figure-reading range and check both margins. The result excludes stability qualification."
+    }
+  ]
+}
