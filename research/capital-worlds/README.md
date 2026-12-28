@@ -54,6 +54,10 @@ A [US software balance of $80.833 billion](payments.md) includes just $2.066 bil
 
 Use [the payment and market replay](payments.md#checks) for all three notes. The [earlier fleet checks](#checks) address physical capacity.
 
+## Can either country field 100 million bipeds?
+
+[Unitree, Figure and Tesla](bipeds.md) put the two-legged target in physical units. [Bipeds.checkpoint](../../proofs/Studies/Bipeds.lean) shows when 100 million survivors in 2040 require two million new acceptances in 2030 under a doubling limit, ten years of service and an annual ceiling of eleven million. [Replay](bipeds.md#proof-and-replay) with `just verify-bipeds`.
+
 ## How many robots can be in service by 2030?
 
 [China at five million and the US at one million](robot-fleet.md) need 1.80 and 3.90 times their respective 2025 installation rates with twelve-year service. [TwoMarkets.schedule_iff](../../proofs/ResearchLab/Economics/TwoMarkets.lean) checks both orders against the same expiring slots. [RobotFleet.regional_iff](../../proofs/Studies/RobotFleet.lean) gives the exact remaining requirement for any two surviving fleets under the four annual regional limits. [Replay](robot-fleet.md#replay) with `just verify-robot-fleet`.

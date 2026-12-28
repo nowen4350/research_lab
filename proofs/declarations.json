@@ -12463,6 +12463,73 @@
         "Studies.Backups.square"
       ]
     },
+    "Studies.Bipeds.budget": {
+      "kind": "def",
+      "line": 38,
+      "path": "proofs/Studies/Bipeds.lean",
+      "uses": []
+    },
+    "Studies.Bipeds.checkpoint": {
+      "kind": "theorem",
+      "line": 50,
+      "path": "proofs/Studies/Bipeds.lean",
+      "uses": [
+        "ResearchLab.CopyDeadline.installed",
+        "Studies.Bipeds.budget",
+        "Studies.Bipeds.live",
+        "Studies.Bipeds.more_seed",
+        "Studies.Bipeds.possible",
+        "Studies.Bipeds.possible_iff"
+      ]
+    },
+    "Studies.Bipeds.live": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/Bipeds.lean",
+      "uses": [
+        "ResearchLab.Flow.total"
+      ]
+    },
+    "Studies.Bipeds.live_mono": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/Bipeds.lean",
+      "uses": [
+        "ResearchLab.Flow.total",
+        "Studies.Bipeds.live"
+      ]
+    },
+    "Studies.Bipeds.more_seed": {
+      "kind": "theorem",
+      "line": 40,
+      "path": "proofs/Studies/Bipeds.lean",
+      "uses": [
+        "Studies.Bipeds.budget",
+        "Studies.Bipeds.live",
+        "Studies.Bipeds.possible"
+      ]
+    },
+    "Studies.Bipeds.possible": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/Studies/Bipeds.lean",
+      "uses": [
+        "Studies.Bipeds.live"
+      ]
+    },
+    "Studies.Bipeds.possible_iff": {
+      "kind": "theorem",
+      "line": 27,
+      "path": "proofs/Studies/Bipeds.lean",
+      "uses": [
+        "ResearchLab.CopyDeadline.installed",
+        "ResearchLab.CopyDeadline.limited",
+        "ResearchLab.CopyDeadline.optimal",
+        "Studies.Bipeds.live",
+        "Studies.Bipeds.live_mono",
+        "Studies.Bipeds.possible"
+      ]
+    },
     "Studies.CapacityChoice.base": {
       "kind": "abbrev",
       "line": 10,
@@ -21278,6 +21345,7 @@
     "proofs/Studies/AwardSelection.lean": "9be2c12320c44a7823ee641a5ca182a5b5d2e23dd0122bebf35db51487825b8f",
     "proofs/Studies/BackupMenu.lean": "b70742760011aaa36e30485cec7c5986ba40f9216389e849bc79e55afabbbe69",
     "proofs/Studies/Backups.lean": "cc089605239eff5293c121ef9a5eec8088616bde78c21a1e863b949de8639b27",
+    "proofs/Studies/Bipeds.lean": "398f37c7a7cb364bb9fe8fbbd381594ff517e9cceede78aaec613ccc67d3f0c9",
     "proofs/Studies/CapacityChoice.lean": "2c595b6e656d51a8a5412569caa9a5757199130cf19a6b30f82ab1491b5e2b07",
     "proofs/Studies/CapitalShift.lean": "4a36ea393c53bae565769c9c8d5d317f9498041b2d0ec8ae3ad4492dcc2c67a3",
     "proofs/Studies/Cargo.lean": "2e3503d3f5d40f409a18e23957ca8056a263009ebad283b60f9d52038dcf0f5f",

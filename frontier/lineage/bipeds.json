@@ -1,0 +1,271 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:biped-growth",
+      "title": "Annual acceptances can at most double and all rates up to the calendar limits are available",
+      "status": "scenario",
+      "test": "Compare consecutive domestic acceptance cohorts. Allow faster commissioning or binding constraints on later output."
+    },
+    {
+      "id": "assumption:biped-service",
+      "title": "Units enter service once and retire at the same age with no downtime",
+      "status": "scenario",
+      "test": "Reconstruct exit and refurbishment dates, hours and exports by serial number for individual vintages."
+    },
+    {
+      "id": "assumption:biped-slots",
+      "title": "Each announced humanoid slot yields a distinct domestically accepted biped at the chosen utilization",
+      "status": "scenario",
+      "test": "Check qualified designs, opening date, exports, customer returns and shared equipment use. Reduce the usable fraction."
+    },
+    {
+      "id": "evidence:biped-china",
+      "title": "Unitree output, orders and proposed expansion, product specifications, and a broader Chinese production forecast",
+      "status": "observed",
+      "test": "Verify the issuer tables by product and period. Compare realized bipedal output by user market."
+    },
+    {
+      "id": "evidence:biped-us",
+      "title": "Tesla design rates and October status, Figure cycle time and annual design",
+      "status": "observed",
+      "test": "Measure accepted throughput, parallel lines, interventions and rework in production records."
+    },
+    {
+      "id": "evidence:biped-forecast",
+      "title": "Morgan Stanley's May 2025 country forecasts of 2050 humanoids in use",
+      "status": "observed",
+      "test": "Check the forecast category and underlying definition before equating a humanoid with a qualifying biped."
+    },
+    {
+      "id": "model:biped-ramp",
+      "title": "Maximum of surviving cohorts under dated annual limits and a bound on growth",
+      "status": "scenario",
+      "test": "Enumerate all small paths, including lost years and shrinking limits. Recheck the smallest attainable seed."
+    },
+    {
+      "id": "claim:biped-checkpoint",
+      "title": "Two million acceptances in 2030 are necessary and sufficient within the 11-million doubling scenario for 100 million in 2040",
+      "status": "conditional",
+      "test": "Check both adjacent seeds and recompute after changing limits, growth or service life."
+    },
+    {
+      "id": "claim:biped-scale",
+      "title": "Ten million annual entries require 134 mature projects or 194 projects built at the start of the final decade under the proposed ramp",
+      "status": "conditional",
+      "test": "Verify the 75,000 mix, two construction years and actual acceptance at full output. Compare the 80% case."
+    },
+    {
+      "id": "claim:biped-outside",
+      "title": "Under the 2050 country forecasts only China can reach 100 million with some qualifying share",
+      "status": "conditional",
+      "test": "Count distinct two-legged units in service and compare the threshold with the observed share."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/bipeds.md",
+      "relation": "reports",
+      "targets": [
+        "claim:biped-checkpoint"
+      ],
+      "reason": "Distinguish annual throughput, surviving stock and cumulative output.",
+      "locator": "research/capital-worlds/bipeds.md#a-deadline-we-can-prove"
+    },
+    {
+      "source": "research/capital-worlds/bipeds.md",
+      "relation": "reports",
+      "targets": [
+        "claim:biped-scale"
+      ],
+      "reason": "Count whole plants and separate two product lines.",
+      "locator": "research/capital-worlds/bipeds.md#china-and-unitree"
+    },
+    {
+      "source": "research/capital-worlds/bipeds.md",
+      "relation": "reports",
+      "targets": [
+        "claim:biped-outside"
+      ],
+      "reason": "An external forecast supplies totals only.",
+      "locator": "research/capital-worlds/bipeds.md#a-check-against-an-outside-forecast"
+    },
+    {
+      "source": "research/capital-worlds/bipeds.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/bipeds.py",
+        "research/capital-worlds/test_bipeds.py",
+        "research/capital-worlds/bipeds.json",
+        "proofs/CheckBipeds.lean",
+        "research/capital-worlds/biped-files.json"
+      ],
+      "reason": "Compare the replayed results, guard cases and input versions.",
+      "locator": "research/capital-worlds/bipeds.md#proof-and-replay"
+    },
+    {
+      "source": "research/capital-worlds/bipeds.md",
+      "relation": "context",
+      "targets": [
+        "claim:robotics-body-shop"
+      ],
+      "reason": "Pilot hours do not identify service life.",
+      "locator": "research/capital-worlds/bipeds.md#united-states-and-the-scale-of-the-bet"
+    },
+    {
+      "source": "research/capital-worlds/bipeds.md",
+      "relation": "context",
+      "targets": [
+        "claim:factory-dates"
+      ],
+      "reason": "The earlier copying hypothesis motivates an independent test on additions.",
+      "locator": "research/capital-worlds/bipeds.md#proof-and-replay"
+    },
+    {
+      "source": "evidence:biped-china",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/biped-files.json#/documents/unitree.pdf",
+        "research/capital-worlds/biped-files.json#/documents/altmarch.pdf",
+        "research/capital-worlds/biped-files.json#/documents/july.html",
+        "research/capital-worlds/biped-files.json#/documents/ministry.html",
+        "research/capital-worlds/biped-files.json#/documents/g1.html",
+        "research/capital-worlds/biped-files.json#/documents/r1.html"
+      ],
+      "reason": "Check Chinese-language product cohorts and capacity, the broader market and two specific designs.",
+      "locator": "research/capital-worlds/bipeds.md#china-and-unitree"
+    },
+    {
+      "source": "evidence:biped-us",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/biped-files.json#/documents/tesla1.pdf",
+        "research/capital-worlds/biped-files.json#/documents/tesla3.pdf",
+        "research/capital-worlds/biped-files.json#/documents/figure.html",
+        "research/capital-worlds/biped-files.json#/documents/target.html"
+      ],
+      "reason": "Compare stated capacity, observed stage, cycle time and delivered counts.",
+      "locator": "research/capital-worlds/bipeds.md#united-states-and-the-scale-of-the-bet"
+    },
+    {
+      "source": "evidence:biped-forecast",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/biped-files.json#/documents/outlook.html"
+      ],
+      "reason": "Use the country totals for the broader category.",
+      "locator": "research/capital-worlds/bipeds.md#a-check-against-an-outside-forecast"
+    },
+    {
+      "source": "assumption:biped-slots",
+      "relation": "context",
+      "targets": [
+        "evidence:biped-china",
+        "evidence:biped-us"
+      ],
+      "reason": "Issuer statements motivate the scale comparison without establishing realized numbers.",
+      "locator": "research/capital-worlds/bipeds.md#china-and-unitree"
+    },
+    {
+      "source": "assumption:biped-growth",
+      "relation": "context",
+      "targets": [
+        "evidence:biped-us",
+        "evidence:biped-china"
+      ],
+      "reason": "Manufacturer targets motivate the ceilings. The growth bound is a stress assumption.",
+      "locator": "research/capital-worlds/bipeds.md#a-deadline-we-can-prove"
+    },
+    {
+      "source": "model:biped-ramp",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/bipeds.py",
+        "lean:Studies.Bipeds.live",
+        "lean:Studies.Bipeds.possible",
+        "lean:Studies.Bipeds.budget"
+      ],
+      "reason": "Existing annual limits, integer growth and the last surviving cohorts define the feasible class.",
+      "locator": "research/capital-worlds/bipeds.md#proof-and-replay"
+    },
+    {
+      "source": "model:biped-ramp",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Bipeds.live_mono",
+        "lean:Studies.Bipeds.possible_iff",
+        "lean:Studies.Bipeds.more_seed"
+      ],
+      "reason": "A pointwise maximizing path also maximizes the sum over eligible years.",
+      "locator": "research/capital-worlds/bipeds.md#proof-and-replay"
+    },
+    {
+      "source": "claim:biped-checkpoint",
+      "relation": "uses",
+      "targets": [
+        "model:biped-ramp",
+        "field:research/capital-worlds/bipeds.json#/goal",
+        "field:research/capital-worlds/bipeds.json#/cases/limited_double/first_2030",
+        "field:research/capital-worlds/bipeds.json#/cases/limited_double/stock_2040/10",
+        "field:research/capital-worlds/bipeds.json#/cases/larger_double/first_2030"
+      ],
+      "reason": "Use calendar years after the seed and ten years of qualifying entries.",
+      "locator": "research/capital-worlds/bipeds.md#a-deadline-we-can-prove"
+    },
+    {
+      "source": "claim:biped-checkpoint",
+      "relation": "assumes",
+      "targets": [
+        "assumption:biped-growth",
+        "assumption:biped-service"
+      ],
+      "reason": "Fix growth and duration while varying the final annual ceiling.",
+      "locator": "research/capital-worlds/bipeds.md#a-deadline-we-can-prove"
+    },
+    {
+      "source": "claim:biped-checkpoint",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Bipeds.checkpoint"
+      ],
+      "reason": "Treat annual domestic additions as the rates and require 100 million retained units at year ten.",
+      "locator": "research/capital-worlds/bipeds.md#a-deadline-we-can-prove"
+    },
+    {
+      "source": "claim:biped-scale",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/bipeds.py",
+        "evidence:biped-china",
+        "evidence:biped-us",
+        "field:research/capital-worlds/bipeds.json#/unitree/sites_at_full_rate",
+        "field:research/capital-worlds/bipeds.json#/unitree/sites_started_together",
+        "field:research/capital-worlds/bipeds.json#/g1_motors",
+        "field:research/capital-worlds/bipeds.json#/figure_lines"
+      ],
+      "reason": "Apply the proposed ramp, optional designs and plant counts to the ten-year replacement volume.",
+      "locator": "research/capital-worlds/bipeds.md#china-and-unitree"
+    },
+    {
+      "source": "claim:biped-scale",
+      "relation": "assumes",
+      "targets": [
+        "assumption:biped-slots",
+        "assumption:biped-service"
+      ],
+      "reason": "Arithmetic equivalents use the stated output and service life.",
+      "locator": "research/capital-worlds/bipeds.md#china-and-unitree"
+    },
+    {
+      "source": "claim:biped-outside",
+      "relation": "uses",
+      "targets": [
+        "evidence:biped-forecast",
+        "research/capital-worlds/bipeds.py",
+        "field:research/capital-worlds/bipeds.json#/china_min_biped_basis_points",
+        "field:research/capital-worlds/bipeds.json#/us_all_humanoids_2050"
+      ],
+      "reason": "Test which category fractions could meet the goal under this forecast.",
+      "locator": "research/capital-worlds/bipeds.md#a-check-against-an-outside-forecast"
+    }
+  ]
+}
