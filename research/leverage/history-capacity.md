@@ -119,7 +119,7 @@ Even a site supplied only with raw materials that could rebuild all its machiner
 
 ## Replay
 
-Start with `just verify-history-capacity` from Git. It recomputes the scenarios and tests the optimizer against a separate search over all actions for 21,324 small schedules, plus 105 checks with uncertain duration. `just verify-proofs` checks the Lean results. The [input ledger](history-inputs.json) and [aggregate results](history-results.json) accompany the [reader](history_capacity.py) and [tests](test_history_capacity.py).
+The [frozen release](../../releases/history-capacity-v1.json) pins the tested code and inputs. Start with `just verify-history-capacity` from Git. It recomputes the scenarios and tests the optimizer against a separate search over all actions for 21,324 small schedules, plus 105 checks with uncertain duration. `just verify-proofs` checks the Lean results. The [input ledger](history-inputs.json) and [aggregate results](history-results.json) accompany the [reader](history_capacity.py) and [tests](test_history_capacity.py).
 
 Run `just verify-history-capacity-data .local` with 32 private inputs under `.local/history-capacity/v1/`. It checks digests, 58 text and field markers, the two US volumes, the cargo file and the transcribed robot table. The US reader reuses [the diplomatic archive parser](../capital-worlds/decision_records.py). For example, search 529 US documents with
 
