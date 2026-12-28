@@ -106,3 +106,4 @@ import Studies.Agency
 import Studies.AsiaIndex
 import Studies.FactoryLoop
 import Studies.Throughput
+import Studies.RobotFleet

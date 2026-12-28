@@ -246,6 +246,7 @@ verify-proofs:
     cd proofs && lake env lean CheckAsiaIndex.lean
     cd proofs && lake env lean CheckFactoryLoop.lean
     cd proofs && lake env lean CheckThroughput.lean
+    cd proofs && lake env lean CheckRobotFleet.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -657,6 +658,14 @@ verify-vintage:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/vintage.py --check
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_trade.py --check
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_vintage.py research/capital-worlds/test_robot_trade.py
+
+# Compare 2030 deployment targets against annual national and shared ceilings.
+verify-robot-fleet:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_fleet.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_robot_fleet.py
+
+verify-robot-fleet-data root=".local":
+    PYTHONPATH=. uv run --locked --offline --with cryptography==51.0.1 python research/capital-worlds/robot_fleet.py --root {{quote(root)}} --check
 
 verify-vintage-data root=".local":
     PYTHONPATH=. uv run --locked --offline --with cryptography==51.0.1 python research/capital-worlds/vintage.py --root {{quote(root)}}

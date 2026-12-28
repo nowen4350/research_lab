@@ -54,6 +54,10 @@ A [US software balance of $80.833 billion](payments.md) includes just $2.066 bil
 
 Use [the payment and market replay](payments.md#checks) for all three notes. The [earlier fleet checks](#checks) address physical capacity.
 
+## How many robots can be in service by 2030?
+
+[China at five million and the US at one million](robot-fleet.md) need 1.80 and 3.90 times their respective 2025 installation rates with twelve-year service. [TwoMarkets.schedule_iff](../../proofs/ResearchLab/Economics/TwoMarkets.lean) checks both orders against the same expiring slots. [RobotFleet.regional_iff](../../proofs/Studies/RobotFleet.lean) gives the exact remaining requirement for any two surviving fleets under the four annual regional limits. [Replay](robot-fleet.md#replay) with `just verify-robot-fleet`.
+
 ## A one-year decision
 
 Give every buyer a free program that runs the line, writes any needed code and integrates itself. Keep the hardware. Assume charged computation is available in sufficient quantity and that output gains are measured after interruptions and rework. Take the [estimated 2025 industrial robot stocks](https://www.jara.jp/data/dl/Operational_stock_2025.pdf#page=1) and [annual installation cohorts](https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf#page=15) in each country. Ask how many machines buyers would have needed **in place of** the final year's actual purchases. This is a counterfactual with a known service requirement. Each buyer knows the update, surviving stock and availability before committing. Suppliers fill every order in this first calculation.

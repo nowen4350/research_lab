@@ -1,0 +1,225 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:robot-fleet",
+      "title": "IFR reported 2025 regional totals and published outlook for four installation years",
+      "status": "observed",
+      "test": "Check the extra chart images on pages 22 and 23 and the exact totals on pages 4 and 5. Replace the outlook with realizations as they appear."
+    },
+    {
+      "id": "assumption:robot-fleet-outlook",
+      "title": "Treat the outlook as limits on installations and allow priority access or unchanged market shares",
+      "status": "scenario",
+      "test": "Compare observed ceilings, accepted orders and reallocations, separating the two allocations. The outlook itself is a demand projection."
+    },
+    {
+      "id": "assumption:robot-fleet-service",
+      "title": "Retain installations to a common age, compare longer service lives and an unchanged opening fleet",
+      "status": "scenario",
+      "test": "Obtain user-site retirement and refurbishment records and check for early exits, secondhand imports and revisions."
+    },
+    {
+      "id": "model:robot-fleet",
+      "title": "Two deployment orders with annual local and joint limits and a shared final pool",
+      "status": "scenario",
+      "test": "Enumerate small schedules. Test whether commitments alter future available slots or installed units leave before the deadline."
+    },
+    {
+      "id": "claim:robot-fleet-pace",
+      "title": "Five million in China and one million in the US require 1.80 and 3.90 times their 2025 installation rates through 2030",
+      "status": "conditional",
+      "test": "Recompute the fourteen comparisons with unrounded cohorts and changed service lives."
+    },
+    {
+      "id": "claim:robot-fleet-pool",
+      "title": "Under twelve-year service and full regional priority the two targets require a 1,411,258-unit final pool",
+      "status": "conditional",
+      "test": "Test actual 2026 slots and the calendar after reassignment. Vary retention and verify the joint threshold at one unit below and at equality."
+    },
+    {
+      "id": "claim:robot-fleet-share",
+      "title": "Holding shares in the extended outlook gives China over four million and the US under half a million",
+      "status": "conditional",
+      "test": "Compare the next national shares and regional volumes and track exits from the 2019–25 cohorts."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/robot-fleet.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robot-fleet-pace"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#how-much-acceleration-has-actually-happened",
+      "reason": "Compare rolling historical multipliers with the forward installation requirement."
+    },
+    {
+      "source": "research/capital-worlds/robot-fleet.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robot-fleet-pool",
+        "claim:robot-fleet-share"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#which-targets-can-coexist",
+      "reason": "Separate the common pool from the share allocation and compare retirement ages."
+    },
+    {
+      "source": "research/capital-worlds/robot-fleet.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot_fleet.py",
+        "research/capital-worlds/robot-fleet.json",
+        "research/capital-worlds/test_robot_fleet.py",
+        "proofs/CheckRobotFleet.lean"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#replay",
+      "reason": "Keep the executable comparison, small exact tests, saved outputs and axiom checks together."
+    },
+    {
+      "source": "evidence:robot-fleet",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/slides.pdf",
+        "research/capital-worlds/fleet-evidence.json#/documents/wr26.pdf",
+        "research/capital-worlds/robot_fleet.py"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#which-targets-can-coexist",
+      "reason": "Read the four annual outlook bars by market and verify the two 2025 market totals from text."
+    },
+    {
+      "source": "assumption:robot-fleet-service",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/fleet-evidence.json#/documents/methods25.pdf",
+        "assumption:fleets-life"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#what-must-be-installed",
+      "reason": "The twelve-year rule defines the baseline. The other ages are sensitivities."
+    },
+    {
+      "source": "assumption:robot-fleet-outlook",
+      "relation": "context",
+      "targets": [
+        "evidence:robot-fleet"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#which-targets-can-coexist",
+      "reason": "The scenario promotes the reported outlook to a cap to ask a conditional question."
+    },
+    {
+      "source": "model:robot-fleet",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot_fleet.py",
+        "lean:ResearchLab.TwoMarkets.Room",
+        "lean:ResearchLab.TwoMarkets.add",
+        "lean:ResearchLab.TwoMarkets.fits",
+        "lean:ResearchLab.TwoMarkets.schedule",
+        "lean:ResearchLab.TwoMarkets.total"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#what-lean-establishes",
+      "reason": "Clip each annual limit before totaling the three delivery bounds."
+    },
+    {
+      "source": "model:robot-fleet",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.TwoMarkets.split_iff",
+        "lean:ResearchLab.TwoMarkets.schedule_iff"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#what-lean-establishes",
+      "reason": "All slots expire and completed units remain usable. Only the final totals must be met."
+    },
+    {
+      "source": "claim:robot-fleet-pace",
+      "relation": "uses",
+      "targets": [
+        "evidence:fleets-age",
+        "evidence:fleets-stock",
+        "research/capital-worlds/vintage.json",
+        "research/capital-worlds/vintage.py",
+        "research/capital-worlds/robot_fleet.py",
+        "field:research/capital-worlds/robot-fleet.json#/targets/CN/total",
+        "field:research/capital-worlds/robot-fleet.json#/targets/US/total"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#what-must-be-installed",
+      "reason": "Reuse the three exact annual installation counts and the earlier chart intervals for both buyers."
+    },
+    {
+      "source": "claim:robot-fleet-pace",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fleets-life"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#what-must-be-installed",
+      "reason": "Apply the twelve-year count to a five-year deadline."
+    },
+    {
+      "source": "claim:robot-fleet-pool",
+      "relation": "uses",
+      "targets": [
+        "model:robot-fleet",
+        "evidence:robot-fleet",
+        "evidence:fleets-age",
+        "evidence:fleets-stock",
+        "research/capital-worlds/vintage.py",
+        "lean:Studies.RobotFleet.regional",
+        "lean:Studies.RobotFleet.shared",
+        "lean:Studies.RobotFleet.regions",
+        "lean:Studies.RobotFleet.worldwide",
+        "field:research/capital-worlds/robot-fleet.json#/final_year/12/together",
+        "field:research/capital-worlds/robot-fleet.json#/final_year/12/global_only",
+        "field:research/capital-worlds/robot-fleet.json#/final_year/15/together",
+        "field:research/capital-worlds/robot-fleet.json#/final_year/16/together",
+        "field:research/capital-worlds/robot-fleet.json#/final_year/retain_reported_stock/us_five"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#which-targets-can-coexist",
+      "reason": "Compare the remaining installation orders for each retained cohort set to the same dated forecasts."
+    },
+    {
+      "source": "claim:robot-fleet-pool",
+      "relation": "assumes",
+      "targets": [
+        "assumption:robot-fleet-outlook",
+        "assumption:robot-fleet-service"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#which-targets-can-coexist",
+      "reason": "The priority assumption grants every early regional installation and a freely allocated final pool."
+    },
+    {
+      "source": "claim:robot-fleet-pool",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.RobotFleet.regional_iff",
+        "lean:Studies.RobotFleet.global_iff",
+        "lean:Studies.RobotFleet.us_five"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#what-lean-establishes",
+      "reason": "The calendars use the displayed outlook labels in whole units. The initial US count bounds retention for the five-million test."
+    },
+    {
+      "source": "claim:robot-fleet-share",
+      "relation": "uses",
+      "targets": [
+        "evidence:robot-fleet",
+        "evidence:fleets-stock",
+        "evidence:fleets-age",
+        "research/capital-worlds/robot_fleet.py",
+        "research/capital-worlds/vintage.py",
+        "field:research/capital-worlds/robot-fleet.json#/share_held/CN/final",
+        "field:research/capital-worlds/robot-fleet.json#/share_held/US/final"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#which-targets-can-coexist",
+      "reason": "Floor each allocation separately using the 2025 user-market fraction."
+    },
+    {
+      "source": "claim:robot-fleet-share",
+      "relation": "assumes",
+      "targets": [
+        "assumption:robot-fleet-outlook",
+        "assumption:fleets-life"
+      ],
+      "locator": "research/capital-worlds/robot-fleet.md#which-targets-can-coexist",
+      "reason": "Repeat the final regional volumes in 2030 and hold both 2025 national shares fixed."
+    }
+  ]
+}

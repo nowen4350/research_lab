@@ -10566,6 +10566,69 @@
         "ResearchLab.TwoDates.quota"
       ]
     },
+    "ResearchLab.TwoMarkets.Room": {
+      "kind": "structure",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/TwoMarkets.lean",
+      "uses": []
+    },
+    "ResearchLab.TwoMarkets.add": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/TwoMarkets.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room"
+      ]
+    },
+    "ResearchLab.TwoMarkets.fits": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/TwoMarkets.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room"
+      ]
+    },
+    "ResearchLab.TwoMarkets.schedule": {
+      "kind": "def",
+      "line": 32,
+      "path": "proofs/ResearchLab/Economics/TwoMarkets.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room",
+        "ResearchLab.TwoMarkets.fits"
+      ]
+    },
+    "ResearchLab.TwoMarkets.schedule_iff": {
+      "kind": "theorem",
+      "line": 63,
+      "path": "proofs/ResearchLab/Economics/TwoMarkets.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room",
+        "ResearchLab.TwoMarkets.add",
+        "ResearchLab.TwoMarkets.fits",
+        "ResearchLab.TwoMarkets.schedule",
+        "ResearchLab.TwoMarkets.split_iff",
+        "ResearchLab.TwoMarkets.total"
+      ]
+    },
+    "ResearchLab.TwoMarkets.split_iff": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/TwoMarkets.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room",
+        "ResearchLab.TwoMarkets.add",
+        "ResearchLab.TwoMarkets.fits"
+      ]
+    },
+    "ResearchLab.TwoMarkets.total": {
+      "kind": "def",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/TwoMarkets.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room",
+        "ResearchLab.TwoMarkets.add"
+      ]
+    },
     "ResearchLab.UnitValues.baseline": {
       "kind": "theorem",
       "line": 66,
@@ -18013,6 +18076,80 @@
       "path": "proofs/Studies/RobotDeadline.lean",
       "uses": []
     },
+    "Studies.RobotFleet.global_iff": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/Studies/RobotFleet.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room",
+        "ResearchLab.TwoMarkets.fits",
+        "ResearchLab.TwoMarkets.schedule",
+        "ResearchLab.TwoMarkets.schedule_iff",
+        "ResearchLab.TwoMarkets.total",
+        "Studies.RobotFleet.shared",
+        "Studies.RobotFleet.worldwide"
+      ]
+    },
+    "Studies.RobotFleet.regional": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/RobotFleet.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room"
+      ]
+    },
+    "Studies.RobotFleet.regional_iff": {
+      "kind": "theorem",
+      "line": 22,
+      "path": "proofs/Studies/RobotFleet.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room",
+        "ResearchLab.TwoMarkets.fits",
+        "ResearchLab.TwoMarkets.schedule",
+        "ResearchLab.TwoMarkets.schedule_iff",
+        "ResearchLab.TwoMarkets.total",
+        "Studies.RobotFleet.regional",
+        "Studies.RobotFleet.regions",
+        "Studies.RobotFleet.shared"
+      ]
+    },
+    "Studies.RobotFleet.regions": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/Studies/RobotFleet.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room",
+        "Studies.RobotFleet.regional",
+        "Studies.RobotFleet.shared"
+      ]
+    },
+    "Studies.RobotFleet.shared": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/RobotFleet.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room"
+      ]
+    },
+    "Studies.RobotFleet.us_five": {
+      "kind": "theorem",
+      "line": 37,
+      "path": "proofs/Studies/RobotFleet.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.schedule",
+        "Studies.RobotFleet.global_iff",
+        "Studies.RobotFleet.worldwide"
+      ]
+    },
+    "Studies.RobotFleet.worldwide": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/Studies/RobotFleet.lean",
+      "uses": [
+        "ResearchLab.TwoMarkets.Room",
+        "Studies.RobotFleet.shared"
+      ]
+    },
     "Studies.RobotParts.Part": {
       "kind": "inductive",
       "line": 5,
@@ -21115,6 +21252,7 @@
     "proofs/ResearchLab/Economics/SupportRisk.lean": "4ec5cbd0441f0ebfbbf93fb345bc74b269a992a2ea3ef6e8b81f40a767e8753e",
     "proofs/ResearchLab/Economics/TimeRecovery.lean": "dfc7f836543cdca66a234b0f515d52e093593345af34855784aea2fbc3828031",
     "proofs/ResearchLab/Economics/TwoDates.lean": "12d85cef962ac72392f8339fa196ffb8f9726643297bdd4ea88bef6e8db1d866",
+    "proofs/ResearchLab/Economics/TwoMarkets.lean": "42afd07e315386ed7bd0e6cd43bd1a12613c07c641c6d694d6f178e44edd269b",
     "proofs/ResearchLab/Economics/UnitValues.lean": "aa73f4861108351a36bc694a750cda8f73344336f62b40f659feb779c4299f45",
     "proofs/ResearchLab/Economics/VerifiedSignal.lean": "b8aa8d11f7dd57e17249005d017765757c47e176ea184113ea532f65325d0477",
     "proofs/ResearchLab/Economics/Vintage.lean": "be3bba0bde2954af8df35f68a2b405a50765f4ed5839e87e3c8abb92de736b7e",
@@ -21201,6 +21339,7 @@
     "proofs/Studies/ResourceWarnings.lean": "6c3a853b29eb2479b9e842b2f3deda96dfaf02be296077b3521790250ba6386f",
     "proofs/Studies/RevenuePact.lean": "23ad6c8ab90b97975ae3be481ad955836c89e51cb76df4d1efe9be9c20b401c5",
     "proofs/Studies/RobotDeadline.lean": "c781d8a54c52283641185633355bb6c22b8a78f2ed117797cc08bbc358245e1c",
+    "proofs/Studies/RobotFleet.lean": "066835fe3dbc5668120b813f5b9cd3e777f45a65fe582b8ea6087451dd6b539d",
     "proofs/Studies/RobotParts.lean": "5a304f1fbaf8802fe80922682a07651b0c418eaf8b9fd9cbd7d2ddaa7385a219",
     "proofs/Studies/RobotTrade.lean": "5a023536d96db82e0859aa12f3abdd3718ea3fed299eb2f662f49ece55e81e61",
     "proofs/Studies/Robotics.lean": "5a9d447eb31a33a5e5ad4fb55eb262e25a0a80f64529e23aa3d7ee277234585f",
