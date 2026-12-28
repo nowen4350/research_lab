@@ -661,6 +661,11 @@ verify-vintage:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_trade.py --check
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_vintage.py research/capital-worlds/test_robot_trade.py
 
+# Endogenize the capacity choice before a vendor names a price.
+verify-scale-signal:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/scale_signal.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_scale_signal.py
+
 # Replay the forecast comparison and the market for competing bid information.
 verify-robot-game:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_outlook.py
