@@ -1,0 +1,132 @@
+{
+  "version": "hemisphere/buyers-v1",
+  "search": {
+    "snapshots": [
+      "full-pubmed26n1767-e21942ab6af869c6",
+      "reading-04566c8439fd6f69"
+    ],
+    "scope": "All years, both snapshots, first three by recency. Titles returned zero for each query. Abstract counts below. Price and network research informs the interpretation of external options. No parameters taken.",
+    "queries": [
+      {
+        "query": "\"Brazil\" \"soybean\" \"China\" \"trade\"",
+        "hits": 8,
+        "seen": [
+          "pmid:42195881",
+          "arxiv:2502.05560",
+          "pmid:41365906"
+        ]
+      },
+      {
+        "query": "\"Brazil\" \"iron ore\" \"China\" \"trade\"",
+        "hits": 1,
+        "seen": [
+          "pmid:41875169"
+        ]
+      }
+    ]
+  },
+  "census_to_comtrade": {
+    "1220": 124,
+    "2010": 484,
+    "2050": 320,
+    "2080": 84,
+    "2110": 222,
+    "2150": 340,
+    "2190": 558,
+    "2230": 188,
+    "2250": 591,
+    "2360": 44,
+    "2390": 192,
+    "2410": 388,
+    "2450": 332,
+    "2470": 214,
+    "2483": 659,
+    "2484": 28,
+    "2486": 212,
+    "2487": 662,
+    "2488": 670,
+    "2489": 308,
+    "2720": 52,
+    "2740": 780,
+    "3010": 170,
+    "3070": 862,
+    "3120": 328,
+    "3150": 740,
+    "3310": 218,
+    "3330": 604,
+    "3350": 68,
+    "3370": 152,
+    "3510": 76,
+    "3530": 600,
+    "3550": 858,
+    "3570": 32
+  },
+  "documents": {
+    "report.html": {
+      "url": "https://www.everycrsreport.com/reports/R48960.html",
+      "scope": "CRS R48960, pp. 37–38, Figure 5 and text box, accessed 28 December 2026",
+      "format": "html",
+      "checks": [
+        {
+          "text": "the other 29 independent countries"
+        },
+        {
+          "text": "approximately $636 billion"
+        },
+        {
+          "text": "about 13% of China's total goods trade"
+        }
+      ],
+      "bytes": 283140,
+      "sha256": "9efa403ecb2b55f2ff8599e3a9cb7c96e278343a9f63a047950f850d8925ae36"
+    },
+    "country.xlsx": {
+      "url": "https://www.census.gov/foreign-trade/balance/country.xlsx",
+      "scope": "US Census, country sheet, 2025 EYR and IYR, millions of current USD",
+      "bytes": 1894942,
+      "sha256": "1f5a6080dd4646a8816b6da3d68b5a53a056e6a17dfd29c2013bc492852c1782"
+    },
+    "cn-market.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=156&cmdCode=TOTAL&flowCode=M%2CX&partner2Code=0&customsCode=C00&motCode=0&maxRecords=500",
+      "scope": "UN Comtrade, China 2025 merchandise imports and exports in USD, all destinations, 476 rows",
+      "bytes": 425428,
+      "sha256": "efead4e91999eb92de29ca4ce56ce1de84f1187a5be8bfc26a23f0ebb20c7ba7"
+    },
+    "cn-goods.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=156&cmdCode=1201%2C2601%2C2709&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&maxRecords=500",
+      "scope": "UN Comtrade, China 2025 imports, partners, net kilograms, 137 rows. Exclude estimated and absent weights from the lower bound.",
+      "bytes": 124646,
+      "sha256": "fef4f4955e69005b00cf85bd32a407d9b03ba98aea3c9a77e160ac0d6bc74ee3"
+    },
+    "PAIS.csv": {
+      "url": "https://balanca.mdic.gov.br/balanca/bd/tabelas/PAIS.csv",
+      "scope": "Brazil MDIC, China destination 160 and USA 249",
+      "bytes": 17404,
+      "sha256": "da1c1aab0061173d4b5c8f51f79dd9c1083259b1a9ab17b818127d6be3eda07d"
+    },
+    "EXP_2025.csv": {
+      "url": "https://balanca.mdic.gov.br/balanca/bd/comexstat-bd/ncm/EXP_2025.csv",
+      "scope": "Brazil MDIC exports by destination, 2025. Sum KG_LIQUIDO on NCM prefixes 1201, 2601 and 2709.",
+      "bytes": 113715007,
+      "sha256": "34571d3fb125db0423f4a0785e7b40c26c815a90ccfa9783e457a1c34a96b96c"
+    },
+    "br-export.json": {
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=76&cmdCode=1201%2C2601%2C2709&flowCode=X&partnerCode=0%2C156%2C842&partner2Code=0&customsCode=C00&motCode=0&maxRecords=50",
+      "scope": "UN Comtrade, Brazil 2025 export check, nine records. Some world net weights missing.",
+      "bytes": 8261,
+      "sha256": "7c6cb33662b8f7db813aef9e79ccf5a66c4f859b1daef20f529df67952f45ef6"
+    },
+    "cn-world.html": {
+      "url": "https://www.ndrc.gov.cn/fzggw/wld/zb/zyhd/202603/t20260309_1404067.html",
+      "scope": "China NDRC 9 March 2026, Chen Lei on trade, 2025 goods in trillions of USD",
+      "format": "html",
+      "checks": [
+        {
+          "text": "2025年，中国的货物贸易进出口总额达到6.35万亿美元"
+        }
+      ],
+      "bytes": 48865,
+      "sha256": "abfa308b9e456843c8b449c5f80f190fea9c9e595ec65eb86f8857b1d076c225"
+    }
+  }
+}

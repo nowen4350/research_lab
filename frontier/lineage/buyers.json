@@ -1,0 +1,161 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:report-scope",
+      "title": "Regional denominator and global trade checks",
+      "test": "Compare the CRS box with the NDRC denominator and the China world return.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:regional-partners",
+      "title": "US and China partner returns for the 34 economies",
+      "test": "Check the partner mapping and annual import and export columns.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:brazil-kg",
+      "title": "Brazilian export weights to China and the world",
+      "test": "Check national export weights against the UN copy of the same flows.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:china-kg",
+      "title": "Chinese import net weights by origin",
+      "test": "Compare soy origin sums with world weights and exclude estimated or missing entries from lower bounds.",
+      "status": "observed"
+    },
+    {
+      "id": "assumption:buyer-scale",
+      "title": "Compare the same positive diverted volume against existing partner flows",
+      "test": "Hold annual volumes fixed. Test different seasonal capacity, grades, price responses and indirect swaps before using this scale to assess actual costs.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:brazil-gap",
+      "title": "Brazil exceeds the purchase gap after excluding Canada and Mexico",
+      "test": "Rebuild all three partner selections and check the effect of rounded regional totals.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:soy-switch",
+      "title": "Removing additional US supply flips the relative expansion for soy",
+      "test": "Use both reported bilateral weights and vary the eligible US base around the tie.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/buyers.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/buyers.py",
+        "research/leverage/buyer-results.json",
+        "research/leverage/buyer-inputs.json"
+      ],
+      "locator": "research/leverage/buyers.md#replay",
+      "reason": "Rebuild the annual totals and the common displacement calculation."
+    },
+    {
+      "source": "research/leverage/buyers.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "research/leverage/hemisphere.md",
+        "research/leverage/trade.md"
+      ],
+      "locator": "research/leverage/buyers.md#a-bargaining-test",
+      "reason": "Compare sales with purchases and ask what could actually change hands."
+    },
+    {
+      "source": "evidence:report-scope",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/buyer-inputs.json#/documents/cn-world.html",
+        "research/leverage/buyer-inputs.json#/documents/report.html"
+      ],
+      "locator": "research/leverage/buyers.md#the-regional-comparison",
+      "reason": "Compare the CRS box with the NDRC denominator and the China world return."
+    },
+    {
+      "source": "evidence:regional-partners",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/buyer-inputs.json#/documents/country.xlsx",
+        "research/leverage/buyer-inputs.json#/documents/cn-market.json"
+      ],
+      "locator": "research/leverage/buyers.md#the-regional-comparison",
+      "reason": "Check the partner mapping and annual import and export columns."
+    },
+    {
+      "source": "evidence:brazil-kg",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/buyer-inputs.json#/documents/EXP_2025.csv",
+        "research/leverage/buyer-inputs.json#/documents/PAIS.csv",
+        "research/leverage/buyer-inputs.json#/documents/br-export.json"
+      ],
+      "locator": "research/leverage/buyers.md#the-same-tonnes-on-both-sides",
+      "reason": "Check national export weights against the UN copy of the same flows."
+    },
+    {
+      "source": "evidence:china-kg",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/buyer-inputs.json#/documents/cn-goods.json"
+      ],
+      "locator": "research/leverage/buyers.md#the-same-tonnes-on-both-sides",
+      "reason": "Compare soy origin sums with world weights and exclude estimated or missing entries from lower bounds."
+    },
+    {
+      "source": "research/leverage/buyers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:brazil-gap"
+      ],
+      "locator": "research/leverage/buyers.md#the-regional-comparison",
+      "reason": "Brazil exceeds the purchase gap after excluding Canada and Mexico"
+    },
+    {
+      "source": "claim:brazil-gap",
+      "relation": "uses",
+      "targets": [
+        "evidence:report-scope",
+        "evidence:regional-partners",
+        "research/leverage/buyers.py",
+        "research/leverage/buyer-results.json"
+      ],
+      "locator": "research/leverage/buyers.md#the-regional-comparison",
+      "reason": "Rebuild all three partner selections and check the effect of rounded regional totals."
+    },
+    {
+      "source": "research/leverage/buyers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:soy-switch"
+      ],
+      "locator": "research/leverage/buyers.md#the-same-tonnes-on-both-sides",
+      "reason": "Removing additional US supply flips the relative expansion for soy"
+    },
+    {
+      "source": "claim:soy-switch",
+      "relation": "uses",
+      "targets": [
+        "evidence:brazil-kg",
+        "evidence:china-kg",
+        "research/leverage/buyers.py",
+        "research/leverage/buyer-results.json"
+      ],
+      "locator": "research/leverage/buyers.md#the-same-tonnes-on-both-sides",
+      "reason": "Use both reported bilateral weights and vary the eligible US base around the tie."
+    },
+    {
+      "source": "claim:soy-switch",
+      "relation": "assumes",
+      "targets": [
+        "assumption:buyer-scale"
+      ],
+      "locator": "research/leverage/buyers.md#the-same-tonnes-on-both-sides",
+      "reason": "Hold the tonnage shock common. Check the ranking when the US can absorb none of the extra orders."
+    }
+  ]
+}

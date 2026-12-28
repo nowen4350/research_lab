@@ -35,6 +35,8 @@
 
 [Port fees, tariffs and export controls](truces.md) distinguish a negotiated promise from matched implementation, payments and physical receipts. [Replay the three comparisons](truces.md#replay) or [test durable separation](truces.md#what-to-watch-in-2027) against repeat deliveries.
 
+[Where China needs Brazil](buyers.md) compares the purchase gap with physical trade in three products. Run `just verify-buyers` first. [Replay](buyers.md#replay).
+
 [Four Western Hemisphere agreements](hemisphere.md) compare the role of the United States in supplier decisions. Run `just verify-hemisphere` first. [Replay](hemisphere.md#replay).
 
 ## When is a future price credible?

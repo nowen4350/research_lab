@@ -682,6 +682,13 @@ verify-decision-records:
 verify-decision-records-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/decision_records.py --root {{quote(root)}}
 
+# Annual regional flows and Brazilian export tonnage.
+verify-buyers:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/buyers.py
+
+verify-buyers-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/buyers.py --root {{quote(root)}}
+
 # CRS R48960 and the wording of four trade agreements.
 verify-hemisphere:
     PYTHONPATH=. uv run --locked --offline python research/leverage/hemisphere.py
