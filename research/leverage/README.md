@@ -21,6 +21,7 @@
 [Compare US and Chinese progress](race.md) across regional power, automation and self-declared goals. [Compare forecasts with results](race.md#where-the-reports-beat-us) before deciding which model to trust. [External forecasts](frontierodds.md) retain the exact event rules. Changing what counts as success can change both the estimate and who wins.
 
 - [China’s domestic vehicle targets, EUV and factory replication](factoryloop.md) compare a fleet goal with actual net additions and prove when a missing component caps expansion. [Replay](factoryloop.md#replay).
+- [What can a factory deliver before the window closes?](history-capacity.md) compares US and Soviet records, cargo in two conflicts and the decision to make another line. [Replay](history-capacity.md#replay).
 - [Battery equipment, actual output and EUV recovery time](throughput.md) tests what a faster task buys the whole line. [Forecast and checks](throughput.md#a-test-that-can-fail).
 - [Software](outlook.md) measures cost per passing issue and sensitivity to review.
 - [Metals](metalfutures.md) separates future tonnes, prices and geographic supply.

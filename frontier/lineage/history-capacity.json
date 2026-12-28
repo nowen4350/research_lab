@@ -1,0 +1,595 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:withdrawal-pair",
+      "title": "US diplomatic texts and two translated Soviet excerpts from matching meetings in 1988",
+      "test": "Compare FRUS 110, 125, 132 and 147 against pages 1–2 of Soviet records 6 and 12, including the conflicting negation.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:exit-sequence",
+      "title": "End of the troop withdrawal, continuing talks and resignation of Najibullah",
+      "test": "Check the Soviet statement against the collection and compare the 1990 Baker exchange with the 1992 UN record.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:historical-containers",
+      "title": "Gulf War container documentation and subsequent Iraq tagging limits",
+      "test": "Check the attributed lower bound on page 5 and the separate GAO findings on pages 3–4 in 2003.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:outbound-grain",
+      "title": "Joint Coordination Centre manifests with departure sequence and vessel identifier",
+      "test": "Verify one primary record per voyage, group split consignments and test matched vessel sensitivity.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:june-inspections",
+      "title": "The UN coordinator attributed four days of inactivity to disagreement",
+      "test": "Reacquire the June update to audit the indexed excerpt and dates.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:copy-hardware",
+      "title": "Robot assembly, printer parts, a Shanghai robot plant and a printed motor",
+      "test": "Inspect the production boundary and distinguish the preprint from the vendor and university accounts.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:module-trials",
+      "title": "Prepared-module trial times and recorded exits from Lee and Chirikjian",
+      "test": "Independently transcribe all twenty rows of Table II, including unsuccessful exits.",
+      "status": "observed"
+    },
+    {
+      "id": "model:observed-fleet",
+      "title": "Per-departure loads and equal-weight means among vessels present in both periods",
+      "test": "Repeat by adjacent period, remove a day and then remove each repeat ship in turn.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:copy-delivery",
+      "title": "Trade off commissioning a line and supplying a batch before a finite deadline",
+      "test": "Check the greedy stopping time against full action search with delays, scarce kits and zero seeds.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:order-survival",
+      "title": "Value of a line under independent continuation of demand",
+      "test": "Compare a queue of pending commissions under one shared continuation event with the per-line recursion.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:grain-match",
+      "title": "Sequence identifies a voyage and the IMO field identifies the same physical vessel across periods",
+      "test": "Compare against independent ship registers and cargo receipts, including corrections.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:outside-kits",
+      "title": "Reliable lines can either deliver one accepted batch or start one copy in one round. Kits store and the delay is fixed",
+      "test": "Track working stocks, failures, wear, production forgone, commissioning and accepted output.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:buyer-window",
+      "title": "An open order survives each round independently with a fixed probability and lines have zero terminal value",
+      "test": "Vary continuation, allow cancellation after a missed delivery, and check for resale or alternative buyers.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:coalition-sequence",
+      "title": "Both accounts support separating withdrawal from a coalition while disagreeing on a change of view",
+      "test": "Preserve both readings of Shultz, test the order of events and seek original notes before inferring a belief change.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:container-records",
+      "title": "Faster computation cannot identify every cargo if distinct contents have identical available records",
+      "test": "Test whether another observed field resolves the ambiguity. Keep 1991 and 2003 as separate reports.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:grain-composition",
+      "title": "Average cargo rose across departures and fell among the 28 repeat vessels in the last two full quarters",
+      "test": "Check the change under equal durations, leave-one-out deletion and the previous quarter pair.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:inspection-consent",
+      "title": "Faster processing alone need not remove a delay in agreeing which vessels can be inspected",
+      "test": "Check the UN account against party records and hold the refusal fixed when changing processing speed.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:external-machine-inputs",
+      "title": "These machine demonstrations retain outside inputs or human work",
+      "test": "Require replication across two generations from an audited input list with accepted output.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:timed-module-trials",
+      "title": "Nine assembly successes include only three within 240 seconds",
+      "test": "Compare the table with the text and retain every trial in the denominator.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:copy-batches",
+      "title": "An optimal cutoff for copying maximizes accepted batches and can leave a smaller fleet",
+      "test": "Compare stock timing at fixed kit count and recheck all reported delay and production choices.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:buyer-cancellation",
+      "title": "Continuation risk can switch a producer from copying to immediate supply",
+      "test": "Change continuation and compare with cancellation conditional on a first-round miss. Test against exhaustive schedules.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history_capacity.py",
+        "research/leverage/test_history_capacity.py",
+        "research/leverage/history-inputs.json",
+        "research/leverage/history-results.json"
+      ],
+      "locator": "research/leverage/history-capacity.md#replay",
+      "reason": "Pin all archive files and regenerate the measured outcomes and examples independently."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/decision_records.py"
+      ],
+      "locator": "research/leverage/history-capacity.md#replay",
+      "reason": "Reuse the US volume parser with no change to earlier records."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/decision-records.md",
+        "research/capital-worlds/world_kernel.md",
+        "q:worlds.ensemble"
+      ],
+      "locator": "research/leverage/history-capacity.md#what-carries-over-to-a-historical-replay",
+      "reason": "Separate intended action, execution, observation and retrospective interpretation."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/factoryloop.md",
+        "q:capacity.factory"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-deadline",
+      "reason": "Replace terminal fleet size by accepted cumulative output."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/afghandoctrine.md"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-same-meeting-in-two-archives",
+      "reason": "Challenge transfer from the Soviet departure to the later US exit using the earlier SIGAR review."
+    },
+    {
+      "source": "evidence:withdrawal-pair",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history-inputs.json#/documents/frus1981-88v06.epub",
+        "research/leverage/history-inputs.json#/documents/doc06.pdf",
+        "research/leverage/history-inputs.json#/documents/doc12.pdf"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-same-meeting-in-two-archives",
+      "reason": "Compare FRUS 110, 125, 132 and 147 against pages 1–2 of Soviet records 6 and 12, including the conflicting negation."
+    },
+    {
+      "source": "evidence:exit-sequence",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history-inputs.json#/documents/exit.pdf",
+        "research/leverage/history-inputs.json#/documents/withdraw.html",
+        "research/leverage/history-inputs.json#/documents/doc17.pdf",
+        "research/leverage/history-inputs.json#/documents/un92.pdf"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-same-meeting-in-two-archives",
+      "reason": "Check the Soviet statement against the collection and compare the 1990 Baker exchange with the 1992 UN record."
+    },
+    {
+      "source": "evidence:historical-containers",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history-inputs.json#/documents/us1991.pdf",
+        "research/leverage/history-inputs.json#/documents/logistics.pdf"
+      ],
+      "locator": "research/leverage/history-capacity.md#what-better-computers-could-change",
+      "reason": "Check the attributed lower bound on page 5 and the separate GAO findings on pages 3–4 in 2003."
+    },
+    {
+      "source": "evidence:outbound-grain",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history-inputs.json#/documents/movements.csv"
+      ],
+      "locator": "research/leverage/history-capacity.md#which-vessels-carried-more",
+      "reason": "Verify one primary record per voyage, group split consignments and test matched vessel sensitivity."
+    },
+    {
+      "source": "evidence:june-inspections",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history-inputs.json#/documents/jun.txt"
+      ],
+      "locator": "research/leverage/history-capacity.md#which-vessels-carried-more",
+      "reason": "Reacquire the June update to audit the indexed excerpt and dates."
+    },
+    {
+      "source": "evidence:copy-hardware",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history-inputs.json#/documents/prest.pdf",
+        "research/leverage/history-inputs.json#/documents/motor.html",
+        "research/leverage/history-inputs.json#/documents/bud.pdf",
+        "research/leverage/history-inputs.json#/documents/abb.txt"
+      ],
+      "locator": "research/leverage/history-capacity.md#how-far-machines-have-come",
+      "reason": "Inspect the production boundary and distinguish the preprint from the vendor and university accounts."
+    },
+    {
+      "source": "evidence:module-trials",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history-inputs.json#/documents/lee.txt"
+      ],
+      "locator": "research/leverage/history-capacity.md#how-far-machines-have-come",
+      "reason": "Independently transcribe all twenty rows of Table II, including unsuccessful exits."
+    },
+    {
+      "source": "model:observed-fleet",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history_capacity.py",
+        "research/leverage/test_history_capacity.py"
+      ],
+      "locator": "research/leverage/history-capacity.md#replay",
+      "reason": "Run the implementation and its independent tests."
+    },
+    {
+      "source": "model:copy-delivery",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history_capacity.py",
+        "research/leverage/test_history_capacity.py"
+      ],
+      "locator": "research/leverage/history-capacity.md#replay",
+      "reason": "Run the implementation and its independent tests."
+    },
+    {
+      "source": "model:order-survival",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/history_capacity.py",
+        "research/leverage/test_history_capacity.py"
+      ],
+      "locator": "research/leverage/history-capacity.md#replay",
+      "reason": "Run the implementation and its independent tests."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:coalition-sequence"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-same-meeting-in-two-archives",
+      "reason": "Preserve both readings of Shultz, test the order of events and seek original notes before inferring a belief change."
+    },
+    {
+      "source": "claim:coalition-sequence",
+      "relation": "uses",
+      "targets": [
+        "evidence:withdrawal-pair",
+        "evidence:exit-sequence"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-same-meeting-in-two-archives",
+      "reason": "Preserve both readings of Shultz, test the order of events and seek original notes before inferring a belief change."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:container-records"
+      ],
+      "locator": "research/leverage/history-capacity.md#what-better-computers-could-change",
+      "reason": "Test whether another observed field resolves the ambiguity. Keep 1991 and 2003 as separate reports."
+    },
+    {
+      "source": "claim:container-records",
+      "relation": "uses",
+      "targets": [
+        "evidence:historical-containers"
+      ],
+      "locator": "research/leverage/history-capacity.md#what-better-computers-could-change",
+      "reason": "Test whether another observed field resolves the ambiguity. Keep 1991 and 2003 as separate reports."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grain-composition"
+      ],
+      "locator": "research/leverage/history-capacity.md#which-vessels-carried-more",
+      "reason": "Check the change under equal durations, leave-one-out deletion and the previous quarter pair."
+    },
+    {
+      "source": "claim:grain-composition",
+      "relation": "uses",
+      "targets": [
+        "evidence:outbound-grain",
+        "model:observed-fleet",
+        "field:research/leverage/history-results.json#/grain/rows",
+        "field:research/leverage/history-results.json#/grain/voyages",
+        "field:research/leverage/history-results.json#/grain/tonnes",
+        "field:research/leverage/history-results.json#/grain/quarters/2022Q4/departures",
+        "field:research/leverage/history-results.json#/grain/quarters/2022Q4/vessels",
+        "field:research/leverage/history-results.json#/grain/quarters/2022Q4/tonnes",
+        "field:research/leverage/history-results.json#/grain/quarters/2022Q4/per_departure",
+        "field:research/leverage/history-results.json#/grain/quarters/2023Q1/departures",
+        "field:research/leverage/history-results.json#/grain/quarters/2023Q1/vessels",
+        "field:research/leverage/history-results.json#/grain/quarters/2023Q1/tonnes",
+        "field:research/leverage/history-results.json#/grain/quarters/2023Q1/per_departure",
+        "field:research/leverage/history-results.json#/grain/quarters/2023Q2/departures",
+        "field:research/leverage/history-results.json#/grain/quarters/2023Q2/vessels",
+        "field:research/leverage/history-results.json#/grain/quarters/2023Q2/tonnes",
+        "field:research/leverage/history-results.json#/grain/quarters/2023Q2/per_departure",
+        "field:research/leverage/history-results.json#/grain/quarters/second90/departures",
+        "field:research/leverage/history-results.json#/grain/quarters/second90/vessels",
+        "field:research/leverage/history-results.json#/grain/quarters/second90/tonnes",
+        "field:research/leverage/history-results.json#/grain/quarters/second90/per_departure",
+        "field:research/leverage/history-results.json#/grain/same_ships/ships",
+        "field:research/leverage/history-results.json#/grain/same_ships/first",
+        "field:research/leverage/history-results.json#/grain/same_ships/last",
+        "field:research/leverage/history-results.json#/grain/same_ships/mean_change",
+        "field:research/leverage/history-results.json#/grain/same_ships/median_change",
+        "field:research/leverage/history-results.json#/grain/same_ships/up",
+        "field:research/leverage/history-results.json#/grain/same_ships/down",
+        "field:research/leverage/history-results.json#/grain/same_ships/delete_one_range/0",
+        "field:research/leverage/history-results.json#/grain/same_ships/delete_one_range/1",
+        "field:research/leverage/history-results.json#/grain/same_days/ships",
+        "field:research/leverage/history-results.json#/grain/same_days/first",
+        "field:research/leverage/history-results.json#/grain/same_days/last",
+        "field:research/leverage/history-results.json#/grain/same_days/mean_change",
+        "field:research/leverage/history-results.json#/grain/same_days/median_change",
+        "field:research/leverage/history-results.json#/grain/same_days/up",
+        "field:research/leverage/history-results.json#/grain/same_days/down",
+        "field:research/leverage/history-results.json#/grain/same_days/delete_one_range/0",
+        "field:research/leverage/history-results.json#/grain/same_days/delete_one_range/1",
+        "field:research/leverage/history-results.json#/grain/earlier/ships",
+        "field:research/leverage/history-results.json#/grain/earlier/first",
+        "field:research/leverage/history-results.json#/grain/earlier/last",
+        "field:research/leverage/history-results.json#/grain/earlier/mean_change",
+        "field:research/leverage/history-results.json#/grain/earlier/median_change",
+        "field:research/leverage/history-results.json#/grain/earlier/up",
+        "field:research/leverage/history-results.json#/grain/earlier/down",
+        "field:research/leverage/history-results.json#/grain/earlier/delete_one_range/0",
+        "field:research/leverage/history-results.json#/grain/earlier/delete_one_range/1",
+        "field:research/leverage/history-results.json#/grain/common_tonnes/0",
+        "field:research/leverage/history-results.json#/grain/common_tonnes/1",
+        "field:research/leverage/history-results.json#/grain/q2_at_q1_average",
+        "field:research/leverage/history-results.json#/grain/load_offset"
+      ],
+      "locator": "research/leverage/history-capacity.md#which-vessels-carried-more",
+      "reason": "Check the change under equal durations, leave-one-out deletion and the previous quarter pair."
+    },
+    {
+      "source": "claim:grain-composition",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grain-match"
+      ],
+      "locator": "research/leverage/history-capacity.md#which-vessels-carried-more",
+      "reason": "Check the change under equal durations, leave-one-out deletion and the previous quarter pair."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:inspection-consent"
+      ],
+      "locator": "research/leverage/history-capacity.md#which-vessels-carried-more",
+      "reason": "Check the UN account against party records and hold the refusal fixed when changing processing speed."
+    },
+    {
+      "source": "claim:inspection-consent",
+      "relation": "uses",
+      "targets": [
+        "evidence:june-inspections"
+      ],
+      "locator": "research/leverage/history-capacity.md#which-vessels-carried-more",
+      "reason": "Check the UN account against party records and hold the refusal fixed when changing processing speed."
+    },
+    {
+      "source": "claim:grain-composition",
+      "relation": "context",
+      "targets": [
+        "claim:inspection-consent"
+      ],
+      "locator": "research/leverage/history-capacity.md#which-vessels-carried-more",
+      "reason": "A reported coordination delay motivates a separate test. No cause is assigned to the cargo comparison."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:external-machine-inputs"
+      ],
+      "locator": "research/leverage/history-capacity.md#how-far-machines-have-come",
+      "reason": "Require replication across two generations from an audited input list with accepted output."
+    },
+    {
+      "source": "claim:external-machine-inputs",
+      "relation": "uses",
+      "targets": [
+        "evidence:copy-hardware"
+      ],
+      "locator": "research/leverage/history-capacity.md#how-far-machines-have-come",
+      "reason": "Require replication across two generations from an audited input list with accepted output."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:timed-module-trials"
+      ],
+      "locator": "research/leverage/history-capacity.md#how-far-machines-have-come",
+      "reason": "Compare the table with the text and retain every trial in the denominator."
+    },
+    {
+      "source": "claim:timed-module-trials",
+      "relation": "uses",
+      "targets": [
+        "evidence:module-trials",
+        "field:research/leverage/history-results.json#/assembly/trials",
+        "field:research/leverage/history-results.json#/assembly/successes",
+        "field:research/leverage/history-results.json#/assembly/mean_success_seconds",
+        "field:research/leverage/history-results.json#/assembly/by_second/180",
+        "field:research/leverage/history-results.json#/assembly/by_second/240",
+        "field:research/leverage/history-results.json#/assembly/by_second/300",
+        "field:research/leverage/history-results.json#/assembly/by_second/330"
+      ],
+      "locator": "research/leverage/history-capacity.md#how-far-machines-have-come",
+      "reason": "Compare the table with the text and retain every trial in the denominator."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:copy-batches"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-deadline",
+      "reason": "Compare stock timing at fixed kit count and recheck all reported delay and production choices."
+    },
+    {
+      "source": "claim:copy-batches",
+      "relation": "uses",
+      "targets": [
+        "model:copy-delivery",
+        "field:research/leverage/history-results.json#/plans/plenty/1",
+        "field:research/leverage/history-results.json#/plans/plenty/2",
+        "field:research/leverage/history-results.json#/plans/plenty/3",
+        "field:research/leverage/history-results.json#/plans/plenty/4",
+        "field:research/leverage/history-results.json#/plans/plenty/5",
+        "field:research/leverage/history-results.json#/plans/plenty/6",
+        "field:research/leverage/history-results.json#/plans/six_early/1",
+        "field:research/leverage/history-results.json#/plans/six_early/2",
+        "field:research/leverage/history-results.json#/plans/six_early/3",
+        "field:research/leverage/history-results.json#/plans/six_early/4",
+        "field:research/leverage/history-results.json#/plans/six_early/5",
+        "field:research/leverage/history-results.json#/plans/six_early/6",
+        "field:research/leverage/history-results.json#/plans/six_even/1",
+        "field:research/leverage/history-results.json#/plans/six_even/2",
+        "field:research/leverage/history-results.json#/plans/six_even/3",
+        "field:research/leverage/history-results.json#/plans/six_even/4",
+        "field:research/leverage/history-results.json#/plans/six_even/5",
+        "field:research/leverage/history-results.json#/plans/six_even/6",
+        "field:research/leverage/history-results.json#/plans/six_late/1",
+        "field:research/leverage/history-results.json#/plans/six_late/2",
+        "field:research/leverage/history-results.json#/plans/six_late/3",
+        "field:research/leverage/history-results.json#/plans/six_late/4",
+        "field:research/leverage/history-results.json#/plans/six_late/5",
+        "field:research/leverage/history-results.json#/plans/six_late/6",
+        "field:research/leverage/history-results.json#/plans/none/1",
+        "field:research/leverage/history-results.json#/plans/none/2",
+        "field:research/leverage/history-results.json#/plans/none/3",
+        "field:research/leverage/history-results.json#/plans/none/4",
+        "field:research/leverage/history-results.json#/plans/none/5",
+        "field:research/leverage/history-results.json#/plans/none/6",
+        "field:research/leverage/history-results.json#/plans/produce/launches",
+        "field:research/leverage/history-results.json#/plans/produce/lines_next_round",
+        "field:research/leverage/history-results.json#/plans/produce/output/0",
+        "field:research/leverage/history-results.json#/plans/produce/output/1",
+        "field:research/leverage/history-results.json#/plans/produce/output/2",
+        "field:research/leverage/history-results.json#/plans/produce/output/3",
+        "field:research/leverage/history-results.json#/plans/produce/output/4",
+        "field:research/leverage/history-results.json#/plans/produce/output/5",
+        "field:research/leverage/history-results.json#/plans/produce/batches",
+        "field:research/leverage/history-results.json#/plans/reinvest/launches",
+        "field:research/leverage/history-results.json#/plans/reinvest/lines_next_round",
+        "field:research/leverage/history-results.json#/plans/reinvest/output/0",
+        "field:research/leverage/history-results.json#/plans/reinvest/output/1",
+        "field:research/leverage/history-results.json#/plans/reinvest/output/2",
+        "field:research/leverage/history-results.json#/plans/reinvest/output/3",
+        "field:research/leverage/history-results.json#/plans/reinvest/output/4",
+        "field:research/leverage/history-results.json#/plans/reinvest/output/5",
+        "field:research/leverage/history-results.json#/plans/reinvest/batches"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-deadline",
+      "reason": "Compare stock timing at fixed kit count and recheck all reported delay and production choices."
+    },
+    {
+      "source": "claim:copy-batches",
+      "relation": "assumes",
+      "targets": [
+        "assumption:outside-kits"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-deadline",
+      "reason": "Compare stock timing at fixed kit count and recheck all reported delay and production choices."
+    },
+    {
+      "source": "claim:copy-batches",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CopyOutput.early_feasible",
+        "lean:ResearchLab.CopyOutput.dominates",
+        "lean:ResearchLab.CopyOutput.stopped",
+        "lean:ResearchLab.CopyOutput.balance",
+        "lean:ResearchLab.CopyOutput.ceiling",
+        "lean:ResearchLab.CopyOutput.attain",
+        "lean:Studies.CopyOutput.six",
+        "lean:Studies.CopyOutput.output_target"
+      ],
+      "locator": "research/leverage/history-capacity.md#the-deadline",
+      "reason": "A round is one production opportunity and delay equals wait plus one. Verify supply is nondecreasing and use the six-round stockpile for the application."
+    },
+    {
+      "source": "research/leverage/history-capacity.md",
+      "relation": "reports",
+      "targets": [
+        "claim:buyer-cancellation"
+      ],
+      "locator": "research/leverage/history-capacity.md#when-the-order-might-end",
+      "reason": "Change continuation and compare with cancellation conditional on a first-round miss. Test against exhaustive schedules."
+    },
+    {
+      "source": "claim:buyer-cancellation",
+      "relation": "uses",
+      "targets": [
+        "model:order-survival",
+        "field:research/leverage/history-results.json#/plans/open_order/0.5/copy_rounds",
+        "field:research/leverage/history-results.json#/plans/open_order/0.5/expected",
+        "field:research/leverage/history-results.json#/plans/open_order/0.8/copy_rounds",
+        "field:research/leverage/history-results.json#/plans/open_order/0.8/expected",
+        "field:research/leverage/history-results.json#/plans/open_order/1.0/copy_rounds",
+        "field:research/leverage/history-results.json#/plans/open_order/1.0/expected"
+      ],
+      "locator": "research/leverage/history-capacity.md#when-the-order-might-end",
+      "reason": "Change continuation and compare with cancellation conditional on a first-round miss. Test against exhaustive schedules."
+    },
+    {
+      "source": "claim:buyer-cancellation",
+      "relation": "assumes",
+      "targets": [
+        "assumption:outside-kits",
+        "assumption:buyer-window"
+      ],
+      "locator": "research/leverage/history-capacity.md#when-the-order-might-end",
+      "reason": "Change continuation and compare with cancellation conditional on a first-round miss. Test against exhaustive schedules."
+    }
+  ]
+}

@@ -245,6 +245,7 @@ verify-proofs:
     cd proofs && lake env lean CheckAgency.lean
     cd proofs && lake env lean CheckAsiaIndex.lean
     cd proofs && lake env lean CheckFactoryLoop.lean
+    cd proofs && lake env lean CheckCopyOutput.lean
     cd proofs && lake env lean CheckThroughput.lean
     cd proofs && lake env lean CheckRobotFleet.lean
     cd proofs && lake env lean CheckBipeds.lean
@@ -661,6 +662,14 @@ verify-vintage:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/vintage.py --check
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_trade.py --check
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_vintage.py research/capital-worlds/test_robot_trade.py
+
+# Delivery by a deadline when lines can spend time making copies.
+verify-history-capacity:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/history_capacity.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_history_capacity.py
+
+verify-history-capacity-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/history_capacity.py --root {{quote(root)}}
 
 # Joint record of receipt, translation, approval and dispatch.
 verify-decision-records:

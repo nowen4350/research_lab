@@ -1,0 +1,199 @@
+{
+  "volumes": {
+    "frus1981-88v06.epub": 183,
+    "frus1977-80v12.epub": 346
+  },
+  "grain": {
+    "common_tonnes": [
+      1107135,
+      1092278
+    ],
+    "rows": 1144,
+    "voyages": 1004,
+    "tonnes": 32856036,
+    "quarters": {
+      "2022Q4": {
+        "departures": 371,
+        "vessels": 345,
+        "tonnes": 10593931,
+        "per_departure": 28555.07
+      },
+      "2023Q1": {
+        "departures": 249,
+        "vessels": 245,
+        "tonnes": 10350899,
+        "per_departure": 41569.88
+      },
+      "2023Q2": {
+        "departures": 135,
+        "vessels": 134,
+        "tonnes": 6133141,
+        "per_departure": 45430.67
+      },
+      "second90": {
+        "departures": 133,
+        "vessels": 132,
+        "tonnes": 6006417,
+        "per_departure": 45161.03
+      }
+    },
+    "same_ships": {
+      "ships": 28,
+      "first": 39540.54,
+      "last": 39009.93,
+      "mean_change": -530.61,
+      "median_change": 0.0,
+      "up": 12,
+      "down": 11,
+      "delete_one_range": [
+        -944.33,
+        -124.33
+      ]
+    },
+    "same_days": {
+      "ships": 27,
+      "first": 38392.78,
+      "last": 38109.59,
+      "mean_change": -283.19,
+      "median_change": 0.0,
+      "up": 12,
+      "down": 10,
+      "delete_one_range": [
+        -703.31,
+        148.23
+      ]
+    },
+    "earlier": {
+      "ships": 65,
+      "first": 28738.0,
+      "last": 29672.71,
+      "mean_change": 934.71,
+      "median_change": -100.0,
+      "up": 25,
+      "down": 34,
+      "delete_one_range": [
+        555.11,
+        1124.31
+      ]
+    },
+    "q2_at_q1_average": 5611933.19,
+    "load_offset": 521207.81
+  },
+  "assembly": {
+    "trials": 20,
+    "successes": 9,
+    "mean_success_seconds": 247.33,
+    "by_second": {
+      "180": 2,
+      "240": 3,
+      "300": 7,
+      "330": 9
+    }
+  },
+  "plans": {
+    "plenty": {
+      "1": 32,
+      "2": 13,
+      "3": 9,
+      "4": 7,
+      "5": 6,
+      "6": 6
+    },
+    "six_early": {
+      "1": 22,
+      "2": 13,
+      "3": 9,
+      "4": 7,
+      "5": 6,
+      "6": 6
+    },
+    "six_even": {
+      "1": 16,
+      "2": 12,
+      "3": 9,
+      "4": 7,
+      "5": 6,
+      "6": 6
+    },
+    "six_late": {
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 6,
+      "6": 6
+    },
+    "none": {
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 6,
+      "6": 6
+    },
+    "produce": {
+      "launches": 15,
+      "lines_next_round": 16,
+      "output": [
+        0,
+        0,
+        0,
+        0,
+        16,
+        16
+      ],
+      "batches": 32
+    },
+    "reinvest": {
+      "launches": 63,
+      "lines_next_round": 64,
+      "output": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "batches": 0
+    },
+    "open_order": {
+      "0.5": {
+        "copy": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "copy_rounds": 0,
+        "expected": 1.96875
+      },
+      "0.8": {
+        "copy": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "copy_rounds": 4,
+        "expected": 11.79648
+      },
+      "1.0": {
+        "copy": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "copy_rounds": 4,
+        "expected": 32.0
+      }
+    }
+  }
+}

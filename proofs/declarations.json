@@ -1957,6 +1957,118 @@
         "ResearchLab.CopyDeadline.limited"
       ]
     },
+    "ResearchLab.CopyOutput.Feasible": {
+      "kind": "structure",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": []
+    },
+    "ResearchLab.CopyOutput.area": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.early"
+      ]
+    },
+    "ResearchLab.CopyOutput.attain": {
+      "kind": "theorem",
+      "line": 126,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.Feasible",
+        "ResearchLab.CopyOutput.area",
+        "ResearchLab.CopyOutput.balance",
+        "ResearchLab.CopyOutput.batches",
+        "ResearchLab.CopyOutput.early",
+        "ResearchLab.CopyOutput.early_feasible",
+        "ResearchLab.CopyOutput.limit",
+        "ResearchLab.CopyOutput.stopAt",
+        "ResearchLab.CopyOutput.stopped",
+        "_private.ResearchLab.Economics.CopyOutput.0.ResearchLab.CopyOutput.area_le"
+      ]
+    },
+    "ResearchLab.CopyOutput.balance": {
+      "kind": "theorem",
+      "line": 84,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.Feasible",
+        "ResearchLab.CopyOutput.area",
+        "ResearchLab.CopyOutput.batches"
+      ]
+    },
+    "ResearchLab.CopyOutput.batches": {
+      "kind": "def",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.early"
+      ]
+    },
+    "ResearchLab.CopyOutput.ceiling": {
+      "kind": "theorem",
+      "line": 111,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.Feasible",
+        "ResearchLab.CopyOutput.area",
+        "ResearchLab.CopyOutput.balance",
+        "ResearchLab.CopyOutput.batches",
+        "ResearchLab.CopyOutput.dominates",
+        "ResearchLab.CopyOutput.early",
+        "ResearchLab.CopyOutput.limit",
+        "_private.ResearchLab.Economics.CopyOutput.0.ResearchLab.CopyOutput.area_le"
+      ]
+    },
+    "ResearchLab.CopyOutput.dominates": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.Feasible",
+        "ResearchLab.CopyOutput.early"
+      ]
+    },
+    "ResearchLab.CopyOutput.early": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": []
+    },
+    "ResearchLab.CopyOutput.early_feasible": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.Feasible",
+        "ResearchLab.CopyOutput.early"
+      ]
+    },
+    "ResearchLab.CopyOutput.limit": {
+      "kind": "def",
+      "line": 33,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.area",
+        "ResearchLab.CopyOutput.early"
+      ]
+    },
+    "ResearchLab.CopyOutput.stopAt": {
+      "kind": "def",
+      "line": 31,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": []
+    },
+    "ResearchLab.CopyOutput.stopped": {
+      "kind": "theorem",
+      "line": 68,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.Feasible",
+        "ResearchLab.CopyOutput.stopAt"
+      ]
+    },
     "ResearchLab.Corroboration.Row": {
       "kind": "structure",
       "line": 9,
@@ -13808,6 +13920,36 @@
         "Studies.Copper.canFill"
       ]
     },
+    "Studies.CopyOutput.output_target": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/Studies/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.Feasible",
+        "ResearchLab.CopyOutput.attain",
+        "ResearchLab.CopyOutput.batches",
+        "ResearchLab.CopyOutput.ceiling",
+        "ResearchLab.CopyOutput.limit",
+        "Studies.CopyOutput.stockpile"
+      ]
+    },
+    "Studies.CopyOutput.six": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/Studies/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.area",
+        "ResearchLab.CopyOutput.early",
+        "ResearchLab.CopyOutput.limit",
+        "Studies.CopyOutput.stockpile"
+      ]
+    },
+    "Studies.CopyOutput.stockpile": {
+      "kind": "def",
+      "line": 7,
+      "path": "proofs/Studies/CopyOutput.lean",
+      "uses": []
+    },
     "Studies.CrisisWindow.Chosen": {
       "kind": "def",
       "line": 25,
@@ -21475,6 +21617,14 @@
       "path": "research/productive-capacity/Worlds.lean",
       "uses": []
     },
+    "_private.ResearchLab.Economics.CopyOutput.0.ResearchLab.CopyOutput.area_le": {
+      "kind": "theorem",
+      "line": 103,
+      "path": "proofs/ResearchLab/Economics/CopyOutput.lean",
+      "uses": [
+        "ResearchLab.CopyOutput.area"
+      ]
+    },
     "_private.Studies.LicenseDemand.0.Studies.LicenseDemand.lower": {
       "kind": "theorem",
       "line": 32,
@@ -21518,6 +21668,7 @@
     "proofs/ResearchLab/Economics/Components.lean": "33c5e40591f3839dcbf9cffd208b6b85361d23c45b46b36bf60ffbe294fd0b36",
     "proofs/ResearchLab/Economics/ContinuousCover.lean": "ac501f78412454cc87c9118be5cbde86656959533f61653fe620de91f577d2e5",
     "proofs/ResearchLab/Economics/CopyDeadline.lean": "9c9f06bc71b0d7bcd12fdf1db523ff70da9c4b376d45f880818a79272d047197",
+    "proofs/ResearchLab/Economics/CopyOutput.lean": "6068d96d1535bbb36c00d45b98116c8bda59f47650f408c267c5681f43bdb0bc",
     "proofs/ResearchLab/Economics/Corroboration.lean": "fa159e7b04283789af16ccc999d4a3493410c9f86b22aa27311b73930b6e1572",
     "proofs/ResearchLab/Economics/CountTail.lean": "cb3cbb1b4b447be6a886d4b6d9d08ca3ae327eee2db2761b5a04129cbb0bcec3",
     "proofs/ResearchLab/Economics/Crisis.lean": "5d697702f58d3c7a4f319002f48cdd09ddc91402624ad84d4a1c9cef2bf750c4",
@@ -21644,6 +21795,7 @@
     "proofs/Studies/Construction.lean": "9f8294774205ab5e287bc0fe55ab0e3737ff224e027fc3a79d7c40e35820e7cc",
     "proofs/Studies/CoolingMix.lean": "bad165eadd2195bcdb2dc4939790428572e7b1717caa2ddd604311f1cfafa01e",
     "proofs/Studies/Copper.lean": "0252c5b739a0b8010e1db3fce13354f55776c90dc18d099c5ec05ec67fac7f81",
+    "proofs/Studies/CopyOutput.lean": "f8407c0ec40746422e68a645c58c93313f8013c626b5d69e22bbf48721b8d138",
     "proofs/Studies/CrisisWindow.lean": "b2a6ca15bcb506793adcc91e9b2fe20698a3e6bbc62ef827318778dfec3963a7",
     "proofs/Studies/CurtailedStorage.lean": "3110a8aff9355ded7c3be0670d688c9684c88ee800086bb2fc5810a0c22ae66b",
     "proofs/Studies/DailyQueue.lean": "f71f0cba0455f814a901fc28032ccc89227696c23406f5ac54501bcf03ddd16a",
