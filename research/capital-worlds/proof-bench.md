@@ -89,6 +89,8 @@ The [script](buck_boost.py) reads both embedded images from the hashed PDFs. The
 
 ## Replay
 
+The [frozen release](../../releases/proof-bench-v1.json) pins the tested source tree and 11 input hashes. Run `just replay proof-bench-v1 proof-bench` for the frozen arithmetic or `just replay proof-bench-v1 proof-bench-data` to repeat the extraction from the content archive.
+
 Run `just verify-proof-bench` first. It uses the [committed readings](buck-results.json) and exercises the two charge regimes and the parts decision. Run `just verify-proofs` for the separate Lean build. To re-extract the figures, provision Pillow 13.0.0 in the uv cache and the eleven PDFs in `.local/proof-bench/v1/`, then run `just verify-proof-bench-data .local`. All three checks run offline with warm tool caches.
 
 The [input ledger](buck-inputs.json) records digests, locators, axis readings, 17 local search queries, snapshots, hit counts and screened identifiers. The search covered titles and abstracts in PubMed and arXiv, all years, newest four titles at most per query. The returned converter paper concerns a positive-output topology. Web searches supplied the missing power-electronics article and manufacturer documents. The TDK archive uses a mirrored Chinese sheet because direct retrieval failed. Compare the [manufacturer's characterization sheet](https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c3216x5r1v226m160ac.pdf).
