@@ -93,6 +93,8 @@ Run `just verify-decision-records` from Git for the [timing table](decision-resu
 PYTHONPATH=. uv run --locked --offline python research/capital-worlds/decision_records.py --root .local --find 'concentrating mills'
 ```
 
+The [frozen release](../../releases/decision-records-v1.json) pins all three replays. Run `just replay decision-records-v1 decision-records`, `just replay decision-records-v1 decision-records-data` and `just replay decision-records-v1 knowledge` with the saved files on the lab host.
+
 The search uses case-insensitive normalized phrases and includes editorial notes. Results identify numbered documents or PDF pages, with no ranking. The seven US volumes contain 4,461 numbered records, including memoranda, enclosures and editorial material. The parser counts numbered HTML members in the EPUBs. Indexing does not mean all records were read.
 
 | US diplomatic volume | Numbered records |
