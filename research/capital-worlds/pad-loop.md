@@ -82,6 +82,8 @@ The [earlier digitization](buck-results.json) gave 49.47% switch-high time. Unde
 
 ## Replay
 
+The [frozen release](../../releases/pad-loop-v1.json) pins the source tree and input hashes. Run `just replay pad-loop-v1 pad-loop` from Git and `just replay pad-loop-v1 pad-loop-data` with the archive.
+
 Use `just verify-pad-loop` first for the [saved results](pad-results.json) and [tests](test_pad_loop.py). Run `just verify-proofs` for the [Lean checks](../../proofs/CheckPadLoop.lean). To rebuild from eleven private inputs under `.local/pad-loop/v1/`, warm the uv cache with olefile 0.47, Shapely 2.2.0, NumPy 2.6.0 and SciPy 1.18.1 in addition to the repository lock. Then run `just verify-pad-loop-data .local`. The optional [plot](pad_figure.py) also requires Matplotlib 3.11.2 and writes only to the private directory.
 
 The [ledger](pad-inputs.json) records hashes, source checks and eight local searches of PubMed and arXiv. Both hits concerned different devices. TI’s Gerber link returned 403 during retrieval. We used the native PcbDoc and independent plot decoding instead. No measured interference comparison between these layouts was available.

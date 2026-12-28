@@ -25,6 +25,8 @@ For the [earlier work on implementation](truces.md), the next distinction is bet
 
 ## Replay
 
+The [frozen release](../../releases/hemisphere-v1.json) pins the source tree and input hashes. Run `just replay hemisphere-v1 hemisphere` from Git and `just replay hemisphere-v1 hemisphere-data` with the archive.
+
 Run `just verify-hemisphere` for the [saved passages and search log](hemisphere-inputs.json). Use `just verify-hemisphere-data .local` to check five inputs under `.local/hemisphere/v1/`. The [script](hemisphere.py) reads 400 PDF pages including schedules. It normalizes whitespace, case and Unicode and searches within pages. The four phrase checks find three agreements mentioning undersea cables, two mentioning digital logistics platforms, one mentioning consultation on identifying suppliers and one specifying consultation on standards and security specifications. These overlapping counts are retrieval checks. Synonyms, split pages and missing OCR can defeat exact matching. The table rests on reading the clauses.
 
 Four searches in the local PubMed and arXiv snapshots returned no records. We used the supplied report and USTR's four English agreement texts. This exploratory reading is conditional on the archived versions. [Evidence graph](../../frontier/lineage/hemisphere.json).
