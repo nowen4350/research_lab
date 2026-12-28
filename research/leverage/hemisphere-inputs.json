@@ -1,0 +1,140 @@
+{
+  "version": "hemisphere/v1",
+  "search": {
+    "snapshots": [
+      "full-pubmed26n1767-e21942ab6af869c6",
+      "reading-04566c8439fd6f69"
+    ],
+    "scope": "Both sources, title and abstract, all years, newest four per query. No hits. Used the supplied CRS report and USTR texts.",
+    "queries": [
+      {
+        "query": "\"reciprocal trade\" \"Guatemala\"",
+        "hits": 0
+      },
+      {
+        "query": "\"Argentina\" \"telecommunications\" \"China\"",
+        "hits": 0
+      },
+      {
+        "query": "\"Western Hemisphere\" \"investment screening\"",
+        "hits": 0
+      },
+      {
+        "query": "\"reciprocal trade\" \"communications technology\"",
+        "hits": 0
+      }
+    ]
+  },
+  "documents": {
+    "report.html": {
+      "scope": "CRS R48960. Critical Infrastructure, footnotes 40 and 41. Select all four agreements.",
+      "format": "html",
+      "url": "https://www.everycrsreport.com/reports/R48960.html",
+      "checks": [
+        {
+          "text": "May 26, 2026 R48960"
+        },
+        {
+          "text": "Argentina, Ecuador, El Salvador, and Guatemala include partner"
+        },
+        {
+          "text": "The agreements with Argentina, El Salvador, and Guatemala"
+        }
+      ],
+      "bytes": 283140,
+      "sha256": "9efa403ecb2b55f2ff8599e3a9cb7c96e278343a9f63a047950f850d8925ae36"
+    },
+    "guatemala.pdf": {
+      "scope": "Article 5.2.3 and Annex III, Article 3.2.1–2",
+      "format": "pdf",
+      "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/Guatemala%20ART%201.30%20for%20posting%20CLEAN.pdf",
+      "checks": [
+        {
+          "page": 7,
+          "text": "providing information about investment activity"
+        },
+        {
+          "page": 166,
+          "text": "digital logistics platforms"
+        },
+        {
+          "page": 166,
+          "text": "undersea cables"
+        },
+        {
+          "page": 166,
+          "text": "on identifying suppliers that are unable to meet these standards"
+        }
+      ],
+      "bytes": 694647,
+      "sha256": "77902b4781f680928eab4d08e05aee1c8a4e1d470f46bd3dafef1d41569336e1"
+    },
+    "salvador.pdf": {
+      "scope": "Article 5.2.3 and Annex III, Article 3.3.2–3",
+      "format": "pdf",
+      "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/El%20Salvador%20Agreement%201.29%20FINAL.pdf",
+      "checks": [
+        {
+          "page": 6,
+          "text": "on investment security matters"
+        },
+        {
+          "page": 158,
+          "text": "undersea cables"
+        },
+        {
+          "page": 158,
+          "text": "consult on standards and security specifications"
+        },
+        {
+          "page": 158,
+          "text": "digital logistics platforms"
+        }
+      ],
+      "bytes": 923676,
+      "sha256": "d9b887bdec29401b9e3842c128c1ea579c804144ef5a5e9cbf12d948e2bb730c"
+    },
+    "argentina.pdf": {
+      "scope": "Article 4.2.3 and Annex III, Article 3.2.1–4",
+      "format": "pdf",
+      "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/US%20Argentina%20ARTI%20English%20Final%20February%202026.pdf",
+      "checks": [
+        {
+          "page": 6,
+          "text": "exploring the establishment of a mechanism"
+        },
+        {
+          "page": 35,
+          "text": "undersea cables"
+        },
+        {
+          "page": 35,
+          "text": "cooperate with U.S. government technical experts"
+        }
+      ],
+      "bytes": 264964,
+      "sha256": "22e18fe4a3bc991da7801a646617ea74ef62db0f7d13bcaac4b1b87f85b89212"
+    },
+    "ecuador.pdf": {
+      "scope": "Article 5.2.3. Check for the same specific telecommunications language throughout the PDF.",
+      "format": "pdf",
+      "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/Ecuador%20Agreement.pdf",
+      "checks": [
+        {
+          "page": 7,
+          "text": "public and private investment"
+        },
+        {
+          "page": 7,
+          "text": "through existing mechanisms"
+        },
+        {
+          "page": 7,
+          "text": "to review inbound investment"
+        }
+      ],
+      "bytes": 756737,
+      "sha256": "45f976a08a13b61047b31431a1b12e107134ad3f138ab1de9e8e4e275dd2e66c"
+    }
+  }
+}

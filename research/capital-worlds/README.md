@@ -70,6 +70,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [A proof for a buck–boost converter](proof-bench.md) compares a continuous ripple bound against a real parts list, bias curve and trace. Run `just verify-proof-bench` first. [Replay](proof-bench.md#replay).
 
+[Which ground gets the switching current?](pad-loop.md) follows the actual pads and tests an added return. Run `just verify-pad-loop` first. [Replay](pad-loop.md#replay).
+
 ## What if software can find another way to make a part?
 
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).

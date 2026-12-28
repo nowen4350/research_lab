@@ -8,6 +8,8 @@ At 500 kHz the cutoff is **12 µF effective**. A 22 µF nameplate looks sufficie
 
 ## A check on a real board
 
+**Revision caveat.** A [later layout audit](pad-loop.md#which-voltage-was-tested) found 53.6 kΩ for R3 in the native file, standalone schematic and parts list versus 143 kΩ in the revised guide. Those values imply roughly −5 V and −12 V respectively. Switch timing favors the latter in the stated input range. The fitted resistor and DC output were not independently observed. Treat the bias comparison below as conditional on the revised −12 V circuit.
+
 Texas Instruments' [TIDA-050053, Table 1-1 and Fig. 2-3](https://www.ti.com/lit/ug/tidue82a/tidue82a.pdf#page=4) specifies 8–16 V in, −12 V out, up to 1.2 A and 1% ripple. I interpret that last figure as 120 mV peak-to-peak. The inductor is 12 µH. The [parts list, variant 001](https://www.ti.com/lit/df/tidm956/tidm956.pdf#page=1) identifies C2–C4 as TDK C3216X5R1V226M160AC, 22 µF each, and C5 as 0.1 µF. I leave C5 nominal in both comparisons.
 
 The [TDK sheet, p. 2](https://taoic.oss-cn-hangzhou.aliyuncs.com/7848/product/XTLDZ_1646306832000.pdf#page=2) shows how much less charge this ceramic stores for a small further voltage change once it has 12 V across it. Reading the curve at 12 V gives 5.23 µF per part. This is a typical reference, with no guaranteed floor for this board, temperature, lot or switching waveform.

@@ -1,0 +1,257 @@
+{
+  "version": "pad-loop/v1",
+  "documents": {
+    "cad.zip": {
+      "scope": "TI TIDM959. Native Altium pads, net assignments, vias, tracks, region fills, stack and R3.",
+      "url": "https://www.ti.com/lit/zip/TIDM959",
+      "format": "zip",
+      "checks": [
+        {
+          "member": "5_TIDA050053-CAD-Files/TIDA-050053.PcbDoc",
+          "digest": "46ee63607d9ffd57729c9cf85c9555375530938a7a7deaccb0aca3d904a58831"
+        }
+      ],
+      "bytes": 1788123,
+      "sha256": "080fa0b5a57dd2c9b2a5c37a8488a3b6509a47d3c87f4a6460f18032e8e1366e"
+    },
+    "layout.pdf": {
+      "scope": "TIDM958 top and bottom layer plots, PDF drawing forms before page transforms.",
+      "url": "https://www.ti.com/lit/pdf/TIDM958",
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 3,
+          "text": "PAU105 PAU104"
+        },
+        {
+          "page": 4,
+          "text": "PAC1301 PAC1302"
+        }
+      ],
+      "bytes": 509401,
+      "sha256": "8c00d4a3d64b5adf468f657d75c024b6adf8988645b9f2e2edd9248e1ae2284a"
+    },
+    "sch.pdf": {
+      "scope": "TI TIDM955 standalone sheet 2. Match the divider and the two capacitors by designator.",
+      "url": "https://www.ti.com/lit/pdf/TIDM955",
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 2,
+          "text": "53.6k R3"
+        },
+        {
+          "page": 2,
+          "text": "10.2k R4"
+        },
+        {
+          "page": 2,
+          "text": "49.9 R2"
+        },
+        {
+          "page": 2,
+          "text": "100nF C13"
+        }
+      ],
+      "bytes": 237944,
+      "sha256": "8adc37896d44fb73ddfd016497757ee1e3af722db3282670087afdf64a800004"
+    },
+    "ti-board.pdf": {
+      "scope": "TI TIDUE82A, 2024 revision. Ground definition and R3 in Fig. 2-3. Scope duty comes from the earlier study.",
+      "url": "https://www.ti.com/lit/ug/tidue82a/tidue82a.pdf",
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 2,
+          "text": "ground pin of the IC is connected"
+        },
+        {
+          "page": 4,
+          "text": "143k R3"
+        },
+        {
+          "page": 4,
+          "text": "10.2k R4"
+        },
+        {
+          "page": 6,
+          "text": "Ripple at 1.2 A"
+        }
+      ],
+      "bytes": 951116,
+      "sha256": "0681fe1abddb881cc1e83d8b7640452fb71c6f0fb6f804b11b7130c531acb765"
+    },
+    "ti-bom.pdf": {
+      "scope": "TI TIDM956. R3 conflicts with the design guide. Same-valued C9 and C13.",
+      "url": "https://www.ti.com/lit/df/tidm956/tidm956.pdf",
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "C1, C5, C9, C13"
+        },
+        {
+          "page": 1,
+          "text": "Fitted RES, 53.6 k"
+        },
+        {
+          "page": 1,
+          "text": "R3 RC0603FR- 0753K6L"
+        },
+        {
+          "page": 2,
+          "text": "10.2 k"
+        }
+      ],
+      "bytes": 145163,
+      "sha256": "be3ff4b429c38506b253ffa57790c63f19294a38da7535da35a9134bf41bb9d7"
+    },
+    "ti-chip.pdf": {
+      "scope": "TPS62933 data sheet. Nominal reference and feedback layout caution.",
+      "url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 1,
+          "text": "0.8 V ± 1% reference voltage"
+        },
+        {
+          "page": 40,
+          "text": "Place the voltage feedback loop away"
+        }
+      ],
+      "bytes": 4034940,
+      "sha256": "16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6"
+    },
+    "parser.html": {
+      "scope": "KiCad developer reference for PcbDoc coordinate units and primitive record formats.",
+      "url": "https://dev-docs.kicad.org/en/import-formats/altium/index.html",
+      "format": "html",
+      "checks": [
+        {
+          "text": "units of 1/10000 mil"
+        },
+        {
+          "text": "Regions6 Binary Copper region"
+        }
+      ],
+      "bytes": 178775,
+      "sha256": "15dbe78c03ec32af23d42f820df9ccf0bbc503789c89f39d0045fc0b77136a8c"
+    },
+    "field.html": {
+      "scope": "COMSOL explanation of unit terminal excitation and mutual charge.",
+      "url": "https://www.comsol.com/blogs/how-to-calculate-a-capacitance-matrix-in-comsol-multiphysics/",
+      "format": "html",
+      "checks": [
+        {
+          "text": "potential V_1=1 and all other electrodes are grounded"
+        },
+        {
+          "text": "negative nondiagonal elements"
+        }
+      ],
+      "bytes": 149177,
+      "sha256": "7a3bd22c1058ccf417de9d873f0460bf59e5c8988cf59a6e0cd89a33408798ae"
+    },
+    "net.pdf": {
+      "scope": "Lalley, electrical networks, Theorem 21. Discrete Dirichlet minimization.",
+      "url": "https://galton.uchicago.edu/~lalley/Courses/383/networks.pdf",
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 11,
+          "text": "Dirichlet’s Principle, First Form"
+        },
+        {
+          "page": 11,
+          "text": "minimizes the Dirichlet form"
+        }
+      ],
+      "bytes": 186505,
+      "sha256": "29f5369c296eefa88f4f65bd0c4ab9acaf3c8e5de1fef948a91541eb208da589"
+    },
+    "an.pdf": {
+      "scope": "TI SSZTAU6. Two high slew current loops in an inverter.",
+      "url": "https://www.ti.com/lit/ta/ssztau6/ssztau6.pdf",
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 2,
+          "text": "both the input- and output-current loops"
+        }
+      ],
+      "bytes": 337939,
+      "sha256": "3d150db0ac71bcb34faf8d4a15308c90a2561730dc63ac4931457bdc9ffad9c6"
+    },
+    "emi.pdf": {
+      "scope": "TI AN-2155. Inductive paths merit a separate check from field coupling.",
+      "url": "https://www.ti.com/lit/an/snva638a/snva638a.pdf",
+      "format": "pdf",
+      "checks": [
+        {
+          "page": 6,
+          "text": "A ground plane will reduce the area"
+        },
+        {
+          "page": 6,
+          "text": "mirror image of the current path"
+        }
+      ],
+      "bytes": 3714372,
+      "sha256": "52e7f142d23e4e2cc41723f3c80e884f5e3cfca37c847ed2229017cf7784b1f0"
+    }
+  },
+  "search": {
+    "snapshots": [
+      "full-pubmed26n1767-e21942ab6af869c6",
+      "reading-04566c8439fd6f69"
+    ],
+    "filters": "Both sources, title and abstract search, all years, newest first, limit four per query.",
+    "queries": [
+      {
+        "query": "\"PCB\" \"return path\" \"inductance\"",
+        "matches": 0,
+        "reviewed": []
+      },
+      {
+        "query": "\"printed circuit board\" \"ground plane\" \"coupling\"",
+        "matches": 2,
+        "reviewed": [
+          "pmid:38475224",
+          "pmid:34559662"
+        ]
+      },
+      {
+        "query": "\"inverting buck-boost\" \"layout\"",
+        "matches": 0,
+        "reviewed": []
+      },
+      {
+        "query": "\"printed circuit board\" \"partial inductance\"",
+        "matches": 0,
+        "reviewed": []
+      },
+      {
+        "query": "\"printed circuit board\" \"layout\" \"electromagnetic interference\"",
+        "matches": 0,
+        "reviewed": []
+      },
+      {
+        "query": "\"power converter\" \"hot loop\"",
+        "matches": 0,
+        "reviewed": []
+      },
+      {
+        "query": "\"PCB\" \"near field\" \"optimization\"",
+        "matches": 0,
+        "reviewed": []
+      },
+      {
+        "query": "\"power electronics\" \"parasitic extraction\"",
+        "matches": 0,
+        "reviewed": []
+      }
+    ],
+    "excluded": "Both hits concern other devices. Searched TI, KiCad and field theory sources directly. The Gerber archive was inaccessible. Used native CAD and the separate layer plots. No production tolerances or impedance data identified."
+  }
+}

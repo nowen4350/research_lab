@@ -1,0 +1,551 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:pad-cad",
+      "title": "Native pads, vias, traces, layer stack and published copper plots",
+      "test": "Cross-check layer registration and the parent pours in the archived revision.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:return-labels",
+      "title": "Pin labels and two switching current loops",
+      "test": "Respect the distinct system and local returns despite identical capacitance ratings.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:r3-conflict",
+      "title": "TI sources disagree on the upper feedback resistance",
+      "test": "Check the CAD description against the two schematics and the nominal voltage reference.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:electric-model",
+      "title": "Maxwell coefficients and quadratic minimization",
+      "test": "Check excitation, boundary constraints and normalization to one volt.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:magnetic-loop",
+      "title": "An inductive return effect missing from the charge-only comparison",
+      "test": "Measure loop impedance and inspect both current loops separately.",
+      "status": "observed"
+    },
+    {
+      "id": "model:pad-shapes",
+      "title": "Saved fills, pads, tracks and vias mapped to physical nets",
+      "test": "Check units, layer alignment, overlaps and distances against plotted vertices.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:clamped-grid",
+      "title": "Two unit-drive electrostatic solves on each of four grids",
+      "test": "Check parallel plates, charge balance and changes in stored energy on each fixed graph.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:return-score",
+      "title": "Maximum of two weighted displacement currents",
+      "test": "Compare both orders and ties against direct enumeration of positive weights.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:pad-window",
+      "title": "A 17.65 square millimeter extension can be screened as a prescribed potential",
+      "test": "Review the original exclusion and inductor losses before considering a real layout.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:pad-ideal",
+      "title": "The clipped dielectric with thin equipotential metal and quiet neighbors isolates electrical coupling",
+      "test": "Change the mesh and outer faces. Measure the package, fringing and return effects in hardware.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:two-impedances",
+      "title": "Independent, fixed, positive return weights at common slew determine the objective",
+      "test": "Measure differential and cross impedances over the switching spectrum.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:dc-divider",
+      "title": "Unloaded feedback network at 0.8 V and steady continuous operation",
+      "test": "Check the fitted R3 and simultaneous DC levels. Test deviations from ideal conversion.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:which-return",
+      "title": "C13 and C9 have distinct returns and the switch projection misses lower GND",
+      "test": "Verify the native net assignments, both overlap denominators and the added area.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:energy-clamp",
+      "title": "Clamping more nodes preserves or raises total capacitance on one stationary graph",
+      "test": "Test the first variation bound and a two-edge example with a decreasing individual coupling.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:switch-transfer",
+      "title": "The modeled patch increases reference coupling and reduces system ground coupling on each grid",
+      "test": "Compare both layers and the sign of each change across all four meshes.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:return-reversal",
+      "title": "The preferred patch changes when return impedance weights change",
+      "test": "Compare equal weights with a tenfold difference and test the mesh-dependent crossover.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:divider-reading",
+      "title": "The ideal trace duty within the published input range favors the higher R3 value",
+      "test": "Recompute the nominal rail and compare possible duties without inferring the actual fitted resistor.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/pad-loop.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad_loop.py",
+        "research/capital-worlds/pad_field.py",
+        "research/capital-worlds/test_pad_loop.py",
+        "research/capital-worlds/pad-inputs.json",
+        "research/capital-worlds/pad-results.json",
+        "research/capital-worlds/pad_figure.py"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#replay",
+      "reason": "Run the field calculation and decision check from the layout and archived sources."
+    },
+    {
+      "source": "research/capital-worlds/pad-loop.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.factory",
+        "q:worlds.ensemble",
+        "research/capital-worlds/proof-bench.md"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#which-voltage-was-tested",
+      "reason": "Assess the physical uncertainty behind an algebraic design rule."
+    },
+    {
+      "source": "evidence:pad-cad",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad-inputs.json#/documents/cad.zip",
+        "research/capital-worlds/pad-inputs.json#/documents/layout.pdf",
+        "research/capital-worlds/pad-inputs.json#/documents/parser.html"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#the-geometry-test",
+      "reason": "Cross-check layer registration and the parent pours in the archived revision."
+    },
+    {
+      "source": "evidence:return-labels",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad-inputs.json#/documents/ti-board.pdf",
+        "research/capital-worlds/pad-inputs.json#/documents/sch.pdf",
+        "research/capital-worlds/pad-inputs.json#/documents/an.pdf",
+        "research/capital-worlds/pad-inputs.json#/documents/ti-bom.pdf"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#two-returns-on-one-board",
+      "reason": "Respect the distinct system and local returns despite identical capacitance ratings."
+    },
+    {
+      "source": "evidence:r3-conflict",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad-inputs.json#/documents/cad.zip",
+        "research/capital-worlds/pad-inputs.json#/documents/sch.pdf",
+        "research/capital-worlds/pad-inputs.json#/documents/ti-board.pdf",
+        "research/capital-worlds/pad-inputs.json#/documents/ti-bom.pdf",
+        "research/capital-worlds/pad-inputs.json#/documents/ti-chip.pdf"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#which-voltage-was-tested",
+      "reason": "Check the CAD description against the two schematics and the nominal voltage reference."
+    },
+    {
+      "source": "evidence:electric-model",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad-inputs.json#/documents/field.html",
+        "research/capital-worlds/pad-inputs.json#/documents/net.pdf"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#from-copper-to-charge",
+      "reason": "Check excitation, boundary constraints and normalization to one volt."
+    },
+    {
+      "source": "evidence:magnetic-loop",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad-inputs.json#/documents/emi.pdf",
+        "research/capital-worlds/pad-inputs.json#/documents/an.pdf"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Measure loop impedance and inspect both current loops separately."
+    },
+    {
+      "source": "model:pad-shapes",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad_field.py",
+        "research/capital-worlds/test_pad_loop.py",
+        "evidence:pad-cad"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#the-geometry-test",
+      "reason": "Use the archived design revision and independent plot cross-checks."
+    },
+    {
+      "source": "model:clamped-grid",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad_field.py",
+        "model:pad-shapes",
+        "evidence:electric-model",
+        "lean:ResearchLab.FieldEnergy.energy",
+        "lean:ResearchLab.FieldEnergy.crossTerm"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#from-copper-to-charge",
+      "reason": "Check numerical stationarity separately from exact edge algebra."
+    },
+    {
+      "source": "model:return-score",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/pad_loop.py",
+        "research/capital-worlds/test_pad_loop.py",
+        "lean:Studies.PadLoop.worst"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Use the same slew in both returns."
+    },
+    {
+      "source": "assumption:dc-divider",
+      "relation": "context",
+      "targets": [
+        "evidence:r3-conflict"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#which-voltage-was-tested",
+      "reason": "Compare two document readings with the same model."
+    },
+    {
+      "source": "research/capital-worlds/pad-loop.md",
+      "relation": "reports",
+      "targets": [
+        "claim:which-return"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#the-geometry-test",
+      "reason": "Verify the native net assignments, both overlap denominators and the added area."
+    },
+    {
+      "source": "claim:which-return",
+      "relation": "uses",
+      "targets": [
+        "model:pad-shapes",
+        "evidence:return-labels",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/sw/points",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/sw/max_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/sw/matched",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/fb/points",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/fb/max_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/fb/matched",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/ref/points",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/ref/max_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/ref/matched",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/system/points",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/system/max_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/plots/system/matched",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/pads",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/vias",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/nets",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/height_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/er",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/sw_pour_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/sw_to_ref_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/sw_to_system_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/fb_pour_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/fb_to_ref_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/extension_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/patch_gap_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/sw_to_extended_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/sw_land_union_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/all_sw_to_ref_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/all_sw_to_extended_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/all_sw_to_system_mm2",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/all_sw_to_system_gap_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/gap_sw_fb_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/c13_to_pin4_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/geometry/c9_to_pin4_mm"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#the-geometry-test",
+      "reason": "Verify the native net assignments, both overlap denominators and the added area."
+    },
+    {
+      "source": "claim:which-return",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pad-window"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#the-geometry-test",
+      "reason": "Verify the native net assignments, both overlap denominators and the added area."
+    },
+    {
+      "source": "research/capital-worlds/pad-loop.md",
+      "relation": "reports",
+      "targets": [
+        "claim:energy-clamp"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Test the first variation bound and a two-edge example with a decreasing individual coupling."
+    },
+    {
+      "source": "claim:energy-clamp",
+      "relation": "uses",
+      "targets": [
+        "model:clamped-grid",
+        "evidence:electric-model"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Test the first variation bound and a two-edge example with a decreasing individual coupling."
+    },
+    {
+      "source": "claim:energy-clamp",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FieldEnergy.difference",
+        "lean:ResearchLab.FieldEnergy.perturbation",
+        "lean:ResearchLab.FieldEnergy.clamp",
+        "lean:Studies.PadLoop.split_example"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Test the first variation bound and a two-edge example with a decreasing individual coupling."
+    },
+    {
+      "source": "research/capital-worlds/pad-loop.md",
+      "relation": "reports",
+      "targets": [
+        "claim:switch-transfer"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#from-copper-to-charge",
+      "reason": "Compare both layers and the sign of each change across all four meshes."
+    },
+    {
+      "source": "claim:switch-transfer",
+      "relation": "uses",
+      "targets": [
+        "claim:which-return",
+        "claim:energy-clamp",
+        "model:clamped-grid",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/n",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/step_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/phase",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/width_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/padding",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/nodes",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/clamps",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/base/total_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/base/ref_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/base/system_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/base/feedback_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/base/vin_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/extended/total_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/extended/ref_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/extended/system_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/extended/feedback_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/extended/vin_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/center/change_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/n",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/step_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/phase",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/width_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/padding",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/nodes",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/clamps",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/base/total_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/base/ref_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/base/system_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/base/feedback_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/base/vin_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/extended/total_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/extended/ref_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/extended/system_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/extended/feedback_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/extended/vin_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/offset/change_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/n",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/step_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/phase",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/width_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/padding",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/nodes",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/clamps",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/base/total_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/base/ref_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/base/system_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/base/feedback_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/base/vin_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/extended/total_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/extended/ref_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/extended/system_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/extended/feedback_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/extended/vin_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/wider/change_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/n",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/step_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/phase",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/width_mm",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/padding",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/nodes",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/clamps",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/base/total_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/base/ref_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/base/system_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/base/feedback_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/base/vin_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/extended/total_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/extended/ref_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/extended/system_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/extended/feedback_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/extended/vin_ff",
+        "field:research/capital-worlds/pad-results.json#/raw/meshes/finer/change_ff"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#from-copper-to-charge",
+      "reason": "Compare both layers and the sign of each change across all four meshes."
+    },
+    {
+      "source": "claim:switch-transfer",
+      "relation": "assumes",
+      "targets": [
+        "assumption:pad-window",
+        "assumption:pad-ideal"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#from-copper-to-charge",
+      "reason": "Compare both layers and the sign of each change across all four meshes."
+    },
+    {
+      "source": "research/capital-worlds/pad-loop.md",
+      "relation": "reports",
+      "targets": [
+        "claim:return-reversal"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Compare equal weights with a tenfold difference and test the mesh-dependent crossover."
+    },
+    {
+      "source": "claim:return-reversal",
+      "relation": "uses",
+      "targets": [
+        "claim:switch-transfer",
+        "model:return-score",
+        "field:research/capital-worlds/pad-results.json#/comparisons/center/tie_ratio",
+        "field:research/capital-worlds/pad-results.json#/comparisons/center/ref_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/center/system_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/center/feedback_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/center/total_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/center/equal_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/center/tenth_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/offset/tie_ratio",
+        "field:research/capital-worlds/pad-results.json#/comparisons/offset/ref_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/offset/system_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/offset/feedback_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/offset/total_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/offset/equal_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/offset/tenth_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/wider/tie_ratio",
+        "field:research/capital-worlds/pad-results.json#/comparisons/wider/ref_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/wider/system_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/wider/feedback_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/wider/total_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/wider/equal_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/wider/tenth_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/finer/tie_ratio",
+        "field:research/capital-worlds/pad-results.json#/comparisons/finer/ref_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/finer/system_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/finer/feedback_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/finer/total_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/finer/equal_pct",
+        "field:research/capital-worlds/pad-results.json#/comparisons/finer/tenth_pct"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Compare equal weights with a tenfold difference and test the mesh-dependent crossover."
+    },
+    {
+      "source": "claim:return-reversal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:two-impedances"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Compare equal weights with a tenfold difference and test the mesh-dependent crossover."
+    },
+    {
+      "source": "claim:return-reversal",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.PadLoop.crossover",
+        "lean:Studies.PadLoop.reversal"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Compare equal weights with a tenfold difference and test the mesh-dependent crossover."
+    },
+    {
+      "source": "claim:return-reversal",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:magnetic-loop"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Measure magnetic and shared-impedance effects outside the proxy."
+    },
+    {
+      "source": "research/capital-worlds/pad-loop.md",
+      "relation": "reports",
+      "targets": [
+        "claim:divider-reading"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#which-voltage-was-tested",
+      "reason": "Recompute the nominal rail and compare possible duties without inferring the actual fitted resistor."
+    },
+    {
+      "source": "claim:divider-reading",
+      "relation": "uses",
+      "targets": [
+        "evidence:r3-conflict",
+        "research/capital-worlds/pad_loop.py",
+        "research/capital-worlds/test_pad_loop.py",
+        "field:research/capital-worlds/buck-results.json#/figures/trace/median_high",
+        "field:research/capital-worlds/pad-results.json#/divider/files/r3_kohm",
+        "field:research/capital-worlds/pad-results.json#/divider/files/magnitude_v",
+        "field:research/capital-worlds/pad-results.json#/divider/files/min_duty",
+        "field:research/capital-worlds/pad-results.json#/divider/files/max_duty",
+        "field:research/capital-worlds/pad-results.json#/divider/files/implied_input_v",
+        "field:research/capital-worlds/pad-results.json#/divider/guide/r3_kohm",
+        "field:research/capital-worlds/pad-results.json#/divider/guide/magnitude_v",
+        "field:research/capital-worlds/pad-results.json#/divider/guide/min_duty",
+        "field:research/capital-worlds/pad-results.json#/divider/guide/max_duty",
+        "field:research/capital-worlds/pad-results.json#/divider/guide/implied_input_v"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#which-voltage-was-tested",
+      "reason": "Recompute the nominal rail and compare possible duties without inferring the actual fitted resistor."
+    },
+    {
+      "source": "claim:divider-reading",
+      "relation": "assumes",
+      "targets": [
+        "assumption:dc-divider"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#which-voltage-was-tested",
+      "reason": "Recompute the nominal rail and compare possible duties without inferring the actual fitted resistor."
+    },
+    {
+      "source": "research/capital-worlds/pad-loop.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnetic-loop"
+      ],
+      "locator": "research/capital-worlds/pad-loop.md#when-the-decision-reverses",
+      "reason": "Specify the inductive mechanism still to be tested alongside the electric-field comparison."
+    }
+  ]
+}

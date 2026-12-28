@@ -253,6 +253,7 @@ verify-proofs:
     cd proofs && lake env lean CheckWorldSignals.lean
     cd proofs && lake env lean CheckOvernight.lean
     cd proofs && lake env lean CheckBuckBoost.lean
+    cd proofs && lake env lean CheckPadLoop.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -680,6 +681,21 @@ verify-decision-records:
 
 verify-decision-records-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/decision_records.py --root {{quote(root)}}
+
+# CRS R48960 and the wording of four trade agreements.
+verify-hemisphere:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/hemisphere.py
+
+verify-hemisphere-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/hemisphere.py --root {{quote(root)}}
+
+# Two return nets, native layout and electrostatic coupling.
+verify-pad-loop:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/pad_loop.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_pad_loop.py
+
+verify-pad-loop-data root=".local":
+    PYTHONPATH=. OPENBLAS_NUM_THREADS=1 uv run --locked --offline --with olefile==0.47 --with shapely==2.2.0 --with scipy==1.18.1 --with numpy==2.6.0 python research/capital-worlds/pad_loop.py --root {{quote(root)}}
 
 # Converter ripple, capacitor bias and the measured waveform.
 verify-proof-bench:

@@ -3838,6 +3838,47 @@
       "path": "proofs/ResearchLab/Economics/FailureRate.lean",
       "uses": []
     },
+    "ResearchLab.FieldEnergy.clamp": {
+      "kind": "theorem",
+      "line": 40,
+      "path": "proofs/ResearchLab/FieldEnergy.lean",
+      "uses": [
+        "ResearchLab.FieldEnergy.crossTerm",
+        "ResearchLab.FieldEnergy.energy",
+        "ResearchLab.FieldEnergy.perturbation"
+      ]
+    },
+    "ResearchLab.FieldEnergy.crossTerm": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/ResearchLab/FieldEnergy.lean",
+      "uses": []
+    },
+    "ResearchLab.FieldEnergy.difference": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/FieldEnergy.lean",
+      "uses": [
+        "ResearchLab.FieldEnergy.crossTerm",
+        "ResearchLab.FieldEnergy.energy"
+      ]
+    },
+    "ResearchLab.FieldEnergy.energy": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/FieldEnergy.lean",
+      "uses": []
+    },
+    "ResearchLab.FieldEnergy.perturbation": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/ResearchLab/FieldEnergy.lean",
+      "uses": [
+        "ResearchLab.FieldEnergy.crossTerm",
+        "ResearchLab.FieldEnergy.difference",
+        "ResearchLab.FieldEnergy.energy"
+      ]
+    },
     "ResearchLab.FirstMove.bell": {
       "kind": "def",
       "line": 84,
@@ -16982,6 +17023,38 @@
         "Studies.Overnight.fits"
       ]
     },
+    "Studies.PadLoop.crossover": {
+      "kind": "theorem",
+      "line": 27,
+      "path": "proofs/Studies/PadLoop.lean",
+      "uses": [
+        "Studies.PadLoop.worst"
+      ]
+    },
+    "Studies.PadLoop.reversal": {
+      "kind": "theorem",
+      "line": 41,
+      "path": "proofs/Studies/PadLoop.lean",
+      "uses": [
+        "Studies.PadLoop.crossover",
+        "Studies.PadLoop.worst"
+      ]
+    },
+    "Studies.PadLoop.split_example": {
+      "kind": "theorem",
+      "line": 12,
+      "path": "proofs/Studies/PadLoop.lean",
+      "uses": [
+        "ResearchLab.FieldEnergy.crossTerm",
+        "ResearchLab.FieldEnergy.energy"
+      ]
+    },
+    "Studies.PadLoop.worst": {
+      "kind": "def",
+      "line": 23,
+      "path": "proofs/Studies/PadLoop.lean",
+      "uses": []
+    },
     "Studies.Payments.Quad": {
       "kind": "structure",
       "line": 66,
@@ -22036,6 +22109,7 @@
     "proofs/ResearchLab/Economics/Vintage.lean": "be3bba0bde2954af8df35f68a2b405a50765f4ed5839e87e3c8abb92de736b7e",
     "proofs/ResearchLab/Economics/WarningTest.lean": "6d752c7afe9ae82cf406b990d3f85bb23e6fc6bc4fb29a10d469442058a35148",
     "proofs/ResearchLab/Economics/Workstream.lean": "5355564105eacf4f722e000033614977b7da627656f5eb4b9e4486dfb21b03ce",
+    "proofs/ResearchLab/FieldEnergy.lean": "c03f86a42ff7c570b858ff9d6142e5be89408685bb6775a6a43531f010860176",
     "proofs/ResearchLab/Incentives.lean": "51c7242b43597d8faae9012cf46f2e0fe9d8731d72f13f9f06c105cee20299cf",
     "proofs/ResearchLab/Information.lean": "cf02f07ef3c12db17a94961f7fbbbc858a5d22024de1cfdbdad1146a378a9cf7",
     "proofs/ResearchLab/Information/Binary.lean": "55da34e12f3cc8fb3e0d40c94be1febcff5549ea8e105d7f27b462909a4fdc36",
@@ -22106,6 +22180,7 @@
     "proofs/Studies/OrderRules.lean": "26bd713b5332c67054a66997c5081f698a9ac808ade09f06b7894a17cba41130",
     "proofs/Studies/OutsideOptions.lean": "2df462dcb9f079a319f803c0ed92a09cd5ccc129f9d050478e4b8c056b91e26a",
     "proofs/Studies/Overnight.lean": "f3ac926be3ffff5d36096e141bbeb9b47f5a6a212c064f102060c1b65db0d11e",
+    "proofs/Studies/PadLoop.lean": "d3fbbb35b5ac3c2a0452f6b8fabee60bd11d3a4eca04368486b993d14c23e1e4",
     "proofs/Studies/Payments.lean": "28d7717f8cd66f2df6ef6bb4dd70e4f853a0c25a8a621c8ff5e426cd44ed597b",
     "proofs/Studies/PermitPilot.lean": "5a0386a908492a386e7c810b3eee83d2c24633786dde49dc56edd9ca35d80d36",
     "proofs/Studies/PolicySignals.lean": "c62c60646e427ad37c44729418e5bea1f956a547e7059fbda03c5204bbda487a",

@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:r48960",
+      "title": "CRS investment security examples in the Western Hemisphere",
+      "test": "Select the four agreements in the critical infrastructure section, notes 40 and 41.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:central-terms",
+      "title": "Guatemalan and Salvadoran consultation and logistics clauses",
+      "test": "Read the equipment and platform articles and identify what the two governments would discuss.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:south-terms",
+      "title": "Argentine and Ecuadorian investment and supplier language",
+      "test": "Check the investment passages and the scope of the matching exercise.",
+      "status": "observed"
+    },
+    {
+      "id": "claim:western-terms",
+      "title": "The CRS examples differ in the specified object of consultation",
+      "test": "Inspect the country annexes, check alternate wording, then seek actual tender and service records before claiming displacement.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/hemisphere.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "research/leverage/truces.md"
+      ],
+      "locator": "research/leverage/hemisphere.md#what-to-observe",
+      "reason": "Separate announcements from implementation and new purchases from retired equipment."
+    },
+    {
+      "source": "research/leverage/hemisphere.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/hemisphere-inputs.json",
+        "research/leverage/hemisphere.py"
+      ],
+      "locator": "research/leverage/hemisphere.md#replay",
+      "reason": "Count phrase matches and check the exact documents and passages offline."
+    },
+    {
+      "source": "evidence:r48960",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/hemisphere-inputs.json#/documents/report.html"
+      ],
+      "locator": "research/leverage/hemisphere.md#a-check-on-the-crs-summary",
+      "reason": "Select the four agreements in the critical infrastructure section, notes 40 and 41."
+    },
+    {
+      "source": "evidence:central-terms",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/hemisphere-inputs.json#/documents/guatemala.pdf",
+        "research/leverage/hemisphere-inputs.json#/documents/salvador.pdf"
+      ],
+      "locator": "research/leverage/hemisphere.md#a-check-on-the-crs-summary",
+      "reason": "Read the equipment and platform articles and identify what the two governments would discuss."
+    },
+    {
+      "source": "evidence:south-terms",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/hemisphere-inputs.json#/documents/argentina.pdf",
+        "research/leverage/hemisphere-inputs.json#/documents/ecuador.pdf"
+      ],
+      "locator": "research/leverage/hemisphere.md#a-check-on-the-crs-summary",
+      "reason": "Check the investment passages and the scope of the matching exercise."
+    },
+    {
+      "source": "research/leverage/hemisphere.md",
+      "relation": "reports",
+      "targets": [
+        "claim:western-terms"
+      ],
+      "locator": "research/leverage/hemisphere.md#a-check-on-the-crs-summary",
+      "reason": "Compare the selected texts without scoring compliance."
+    },
+    {
+      "source": "claim:western-terms",
+      "relation": "uses",
+      "targets": [
+        "evidence:r48960",
+        "evidence:central-terms",
+        "evidence:south-terms",
+        "research/leverage/hemisphere.py"
+      ],
+      "locator": "research/leverage/hemisphere.md#a-check-on-the-crs-summary",
+      "reason": "Review matched passages, apparent omissions and procurement implications."
+    }
+  ]
+}
