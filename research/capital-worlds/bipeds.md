@@ -59,3 +59,5 @@ The more useful document is [Unitree's reply to the exchange, pages 266–268](h
 Run `just verify-bipeds` for [five tests](test_bipeds.py), including exhaustive comparison on 5,103 small calendar, seed and lifetime combinations. Run `just verify-bipeds-data .local` to match 44 passages in eleven private sources from `.local/walkers/v1/`. Use `just verify-proofs` for the theorem audit and [five numerical guards](../../proofs/CheckBipeds.lean).
 
 Exploratory analysis, December 27, 2026 US Central time. Local `lab-papers search` used PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69`, abstract scope, all years, newest first, limit three. `"Unitree" "humanoid" "actuator" manufacturing` returned arXiv:2611.08664, a pushing study. `"humanoid" "mass production" "actuator"` returned zero. At limit four `"humanoid robots" "service life" reliability` returned zero. These misses leave the service assumptions unresolved.
+
+[Release bipeds-v1](../../releases/bipeds-v1.json) pins the eleven source files. Use `just replay bipeds-v1 bipeds`, `just replay bipeds-v1 bipeds-data` or `just replay bipeds-v1 knowledge` to check the tested revision.
