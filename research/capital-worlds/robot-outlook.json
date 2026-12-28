@@ -1,0 +1,254 @@
+{
+  "goldman": {
+    "paths": {
+      "base": {
+        "annual_2030": 256000,
+        "annual_2035": 1378000,
+        "stock_2035": 3007000,
+        "last_five": 3927000,
+        "fixed_life_gap": 920000,
+        "lag_max_abs": 1000,
+        "lag_exact": 6,
+        "growth_percent_of_previous": 139,
+        "covered_min": 2265000,
+        "next_max": 3007500,
+        "deficit": 140850,
+        "surviving_2040": 45195000
+      },
+      "bear": {
+        "annual_2030": 114000,
+        "annual_2035": 703000,
+        "stock_2035": 1732000,
+        "last_five": 1991000,
+        "fixed_life_gap": 259000,
+        "lag_max_abs": 1000,
+        "lag_exact": 6,
+        "growth_percent_of_previous": 139,
+        "covered_min": 1286000,
+        "next_max": 1732500,
+        "deficit": 55040,
+        "surviving_2040": 33833000
+      },
+      "bull": {
+        "annual_2030": 890000,
+        "annual_2035": 6478000,
+        "stock_2035": 14966000,
+        "last_five": 17042000,
+        "fixed_life_gap": 2076000,
+        "lag_max_abs": 1000,
+        "lag_exact": 3,
+        "growth_percent_of_previous": 148,
+        "covered_min": 10447000,
+        "next_max": 14966500,
+        "deficit": 495060,
+        "surviving_2040": 72042000
+      },
+      "blue": {
+        "annual_2030": 1525000,
+        "annual_2035": 11577000,
+        "stock_2035": 26923000,
+        "last_five": 30158000,
+        "fixed_life_gap": 3235000,
+        "lag_max_abs": 0,
+        "lag_exact": 8,
+        "growth_percent_of_previous": 149,
+        "covered_min": 18627000,
+        "next_max": 26923500,
+        "deficit": 830730,
+        "surviving_2040": 84581000
+      }
+    },
+    "previous_2025": 10000,
+    "new_2025": 20000
+  },
+  "revisions": {
+    "ms_us_2050_change": 14700000,
+    "ms_us_2050_relative": "7/30",
+    "ms_if_world_2030_bounds_seed": 89600000,
+    "goldman_2025_against_proxy": {
+      "previous_2025": {
+        "absolute": 5000,
+        "abs_log": 0.405465
+      },
+      "new_2025": {
+        "absolute": 5000,
+        "abs_log": 0.287682
+      }
+    }
+  },
+  "game": {
+    "2": {
+      "renewal": {
+        "0": {
+          "states": 129,
+          "value": 8.875,
+          "private_mean_m": 95.5625,
+          "public_mean_m": 100.0,
+          "private_hit": 0.03125,
+          "public_hit": 1.0,
+          "private_first_bid": 4.0
+        },
+        "1/4": {
+          "states": 129,
+          "value": 8.875,
+          "private_mean_m": 95.5625,
+          "public_mean_m": 100.0,
+          "private_hit": 0.03125,
+          "public_hit": 1.0,
+          "private_first_bid": 4.0
+        },
+        "1/2": {
+          "states": 129,
+          "value": 8.75,
+          "private_mean_m": 95.65625,
+          "public_mean_m": 100.0,
+          "private_hit": 0.0625,
+          "public_hit": 1.0,
+          "private_first_bid": 4.0
+        },
+        "3/4": {
+          "states": 129,
+          "value": 7.0,
+          "private_mean_m": 97.5,
+          "public_mean_m": 100.0,
+          "private_hit": 0.5,
+          "public_hit": 1.0,
+          "private_first_bid": 4.0
+        },
+        "1": {
+          "states": 129,
+          "value": 2.0,
+          "private_mean_m": 100.0,
+          "public_mean_m": 100.0,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 3.0
+        }
+      },
+      "fee": 8.875,
+      "seller_revenue": 4.4375,
+      "adopters": [
+        "0"
+      ]
+    },
+    "3": {
+      "renewal": {
+        "0": {
+          "states": 105,
+          "value": 2.595703125,
+          "private_mean_m": 100.865234375,
+          "public_mean_m": 100.865234375,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 4.0
+        },
+        "1/4": {
+          "states": 105,
+          "value": 5.865234375,
+          "private_mean_m": 100.865234375,
+          "public_mean_m": 100.865234375,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 4.0
+        },
+        "1/2": {
+          "states": 105,
+          "value": 5.755859375,
+          "private_mean_m": 100.865234375,
+          "public_mean_m": 100.865234375,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 4.0
+        },
+        "3/4": {
+          "states": 105,
+          "value": 7.134765625,
+          "private_mean_m": 100.48828125,
+          "public_mean_m": 100.865234375,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 2.0
+        },
+        "1": {
+          "states": 105,
+          "value": 5.134765625,
+          "private_mean_m": 100.48828125,
+          "public_mean_m": 100.865234375,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 1.0
+        }
+      },
+      "fee": 2.595703125,
+      "seller_revenue": 2.595703125,
+      "adopters": [
+        "0",
+        "1"
+      ]
+    },
+    "4": {
+      "renewal": {
+        "0": {
+          "states": 91,
+          "value": 0.19921875,
+          "private_mean_m": 102.06640625,
+          "public_mean_m": 102.06640625,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 1.0
+        },
+        "1/4": {
+          "states": 91,
+          "value": 3.06640625,
+          "private_mean_m": 102.06640625,
+          "public_mean_m": 102.06640625,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 2.0
+        },
+        "1/2": {
+          "states": 91,
+          "value": 3.05859375,
+          "private_mean_m": 102.06640625,
+          "public_mean_m": 102.06640625,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 2.0
+        },
+        "3/4": {
+          "states": 91,
+          "value": 3.93359375,
+          "private_mean_m": 102.06640625,
+          "public_mean_m": 102.06640625,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 2.0
+        },
+        "1": {
+          "states": 91,
+          "value": 2.93359375,
+          "private_mean_m": 102.06640625,
+          "public_mean_m": 102.06640625,
+          "private_hit": 1.0,
+          "public_hit": 1.0,
+          "private_first_bid": 1.0
+        }
+      },
+      "fee": 2.93359375,
+      "seller_revenue": 1.466796875,
+      "adopters": [
+        "1"
+      ]
+    }
+  },
+  "sensitivity": {
+    "settings": 16,
+    "above": 2.595703125,
+    "below": 2.9345703125,
+    "at_fee_4": 4,
+    "no_bonus_hit": [
+      0.001953125,
+      0.001953125
+    ]
+  }
+}

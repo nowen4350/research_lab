@@ -1,0 +1,349 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:fixed-age",
+      "title": "The same shipment age gets the same nonnegative weight in both stocks and old survivors respect the 2025 stock bound",
+      "status": "scenario",
+      "test": "Get adoption, removals and re-entry by vintage and type. Check for legacy backlog."
+    },
+    {
+      "id": "assumption:shipment-limit",
+      "title": "Same-year world shipments can bound the domestic biped acceptance cohort without an earlier inventory draw",
+      "status": "scenario",
+      "test": "Compare shipments and acceptances by serial number, location and date."
+    },
+    {
+      "id": "assumption:robot-bid",
+      "title": "A final batch can be contested annually with independent outside work and exogenous contract renewal",
+      "status": "scenario",
+      "test": "Recover competing and lost bids and future orders after rejection. Test for persistent private costs."
+    },
+    {
+      "id": "assumption:robot-disclosure",
+      "title": "An exclusive information provider sees scale and faces an equal mix of buyer relationships",
+      "status": "scenario",
+      "test": "Check fee discrimination, verification coverage, disclosure rights and subscription elasticity."
+    },
+    {
+      "id": "evidence:goldman-paths",
+      "title": "Four revised world humanoid shipment and stock paths in the January 2024 exhibit",
+      "status": "observed",
+      "test": "Recheck the archived chart and distinguish gross additions, retirement and shipment definitions."
+    },
+    {
+      "id": "evidence:humanoid-vintages",
+      "title": "Dated comparisons of US usage, world adoption, model coverage and a shipment proxy",
+      "status": "observed",
+      "test": "Separate publication dates from model vintage. Look for independently measured units of the same design."
+    },
+    {
+      "id": "model:cohort-growth",
+      "title": "Consecutive stock bound using fixed age weights and worst permitted rounding",
+      "status": "scenario",
+      "test": "Test an age-varying cohort path and rederive the nine growth ratios from the original table."
+    },
+    {
+      "id": "model:renewal-tender",
+      "title": "An information market solved over annual buyer offers and supplier choices",
+      "status": "scenario",
+      "test": "Compare uncompressed trees, vary information sets and test a different retention law."
+    },
+    {
+      "id": "claim:humanoid-gap",
+      "title": "No revised path admits a fixed age profile under the stated limits on old stock",
+      "status": "conditional",
+      "test": "Check all four deficits, including the one under the base-case 139 percent growth factor."
+    },
+    {
+      "id": "claim:humanoid-forecast",
+      "title": "A revision to the US 2050 humanoid total adds 14.7 million. An approximate 2025 global shipment proxy leaves the absolute errors tied",
+      "status": "conditional",
+      "test": "Recover original definitions, figures and unrounded independent outcomes before scoring."
+    },
+    {
+      "id": "claim:humanoid-limit",
+      "title": "The highest of the four annual shipment scenarios permits at most 84.581 million active bipeds under the lab limits",
+      "status": "conditional",
+      "test": "Relax the time alignment, ceilings or service assumptions and compare the resulting upper bounds."
+    },
+    {
+      "id": "claim:robot-renewal",
+      "title": "The value of outside bid verification can reverse across renewal regimes as the initial ramp changes",
+      "status": "conditional",
+      "test": "Alter renewal, price resolution, ties and target payoff. Obtain empirical evidence before assigning magnitudes."
+    },
+    {
+      "id": "claim:robot-seller",
+      "title": "An information seller can switch which contract types buy as the starting rate rises",
+      "status": "conditional",
+      "test": "Alter the type mix and fee discretion, then compare revenue at both reservation prices."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "reports",
+      "targets": [
+        "claim:humanoid-gap"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#allow-any-fixed-age-profile",
+      "reason": "Check a stock accounting implication under rounding."
+    },
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "reports",
+      "targets": [
+        "claim:humanoid-forecast"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#dated-comparisons",
+      "reason": "Keep US revisions and the shipment comparison on separate denominators."
+    },
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "reports",
+      "targets": [
+        "claim:humanoid-limit"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#grant-a-country-every-shipment",
+      "reason": "Interpret annual paths as hypothetical shipment limits."
+    },
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robot-renewal"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#what-the-buyer-would-pay",
+      "reason": "Compare fees, physical output and threshold hits."
+    },
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "reports",
+      "targets": [
+        "claim:robot-seller"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#what-the-buyer-would-pay",
+      "reason": "Trace the outer seller response to changes in willingness to pay."
+    },
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot_outlook.py",
+        "research/capital-worlds/robot_game.py",
+        "research/capital-worlds/test_robot_game.py",
+        "research/capital-worlds/robot-vintages.json",
+        "research/capital-worlds/robot-outlook.json",
+        "proofs/CheckHumanoids.lean"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#checks",
+      "reason": "Rebuild calculations and identify the inputs to the four Lean applications."
+    },
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "research/leverage/shifting.md",
+        "research/capital-worlds/settlement.md"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#how-the-games-fit-together",
+      "reason": "Motivation for a private alternative job and the credibility of future payments. Procurement parameters remain hypothetical."
+    },
+    {
+      "source": "evidence:goldman-paths",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot-vintages.json#/documents/jan.pdf",
+        "research/capital-worlds/robot-vintages.json#/documents/exhibit.json"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#reconstructing-a-fleet",
+      "reason": "Audit the rendered table, the time axis and the handwritten entries."
+    },
+    {
+      "source": "evidence:humanoid-vintages",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot-vintages.json#/documents/omdia.txt",
+        "research/capital-worlds/robot-vintages.json#/documents/ms24.html",
+        "research/capital-worlds/robot-vintages.json#/documents/outlook.html",
+        "research/capital-worlds/robot-vintages.json#/documents/lens.pdf",
+        "research/capital-worlds/robot-vintages.json#/documents/ubs.html"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#dated-comparisons",
+      "reason": "Distinguish working machines from shipped units, models and adoption."
+    },
+    {
+      "source": "model:cohort-growth",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot_outlook.py"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#allow-any-fixed-age-profile",
+      "reason": "Compute the lower growth factor and minimum covered count under rounding."
+    },
+    {
+      "source": "model:cohort-growth",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.AgeProfile.floor_bound",
+        "lean:ResearchLab.AgeProfile.deficit"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#allow-any-fixed-age-profile",
+      "reason": "Match the same ages in consecutive years with nonnegative weights."
+    },
+    {
+      "source": "claim:humanoid-gap",
+      "relation": "uses",
+      "targets": [
+        "model:cohort-growth",
+        "evidence:goldman-paths",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/base/deficit",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/base/growth_percent_of_previous",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/base/covered_min",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/base/next_max",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/bear/deficit",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/bear/growth_percent_of_previous",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/bear/covered_min",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/bear/next_max",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/bull/deficit",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/bull/growth_percent_of_previous",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/bull/covered_min",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/bull/next_max",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/blue/deficit",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/blue/growth_percent_of_previous",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/blue/covered_min",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/blue/next_max"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#allow-any-fixed-age-profile",
+      "reason": "Check the growth, coverage and upper bound for each scenario separately."
+    },
+    {
+      "source": "claim:humanoid-gap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:fixed-age"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#allow-any-fixed-age-profile",
+      "reason": "Vary the age profile freely while keeping it stable across the final two years."
+    },
+    {
+      "source": "claim:humanoid-gap",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Humanoids.base",
+        "lean:Studies.Humanoids.bear",
+        "lean:Studies.Humanoids.bull",
+        "lean:Studies.Humanoids.blue"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#allow-any-fixed-age-profile",
+      "reason": "Inputs bound same-age shipments and the two stocks after allowing for 500 units of rounding per displayed cell."
+    },
+    {
+      "source": "claim:humanoid-forecast",
+      "relation": "uses",
+      "targets": [
+        "evidence:goldman-paths",
+        "evidence:humanoid-vintages",
+        "research/leverage/forecast_scores.py",
+        "field:research/capital-worlds/robot-outlook.json#/revisions/ms_us_2050_change",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/new_2025",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/previous_2025"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#dated-comparisons",
+      "reason": "Compare the two explicitly related US vintages and the forecast pair against the approximate shipment estimate."
+    },
+    {
+      "source": "claim:humanoid-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:goldman-paths",
+        "model:biped-ramp",
+        "research/capital-worlds/bipeds.py",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/blue/surviving_2040",
+        "field:research/capital-worlds/robot-outlook.json#/goldman/paths/base/surviving_2040"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#grant-a-country-every-shipment",
+      "reason": "Give one country every qualifying delivery until 2035 and then allow it to grow to the ceiling."
+    },
+    {
+      "source": "claim:humanoid-limit",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Bipeds.possible_iff"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#grant-a-country-every-shipment",
+      "reason": "Keep a fixed series of annual limits with at most doubling and use the maximum feasible path."
+    },
+    {
+      "source": "claim:humanoid-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:shipment-limit",
+        "assumption:biped-growth",
+        "assumption:biped-service"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#grant-a-country-every-shipment",
+      "reason": "No backlog, immediate entry and ten years of service."
+    },
+    {
+      "source": "model:renewal-tender",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/robot_game.py",
+        "research/capital-worlds/test_robot_game.py"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#how-the-games-fit-together",
+      "reason": "Solve backward over public states and compare with literal trees and forward policy replay."
+    },
+    {
+      "source": "claim:robot-renewal",
+      "relation": "uses",
+      "targets": [
+        "model:renewal-tender",
+        "claim:biped-checkpoint",
+        "field:research/capital-worlds/robot-outlook.json#/game/2/renewal/0/private_hit",
+        "field:research/capital-worlds/robot-outlook.json#/game/2/renewal/1/private_hit",
+        "field:research/capital-worlds/robot-outlook.json#/game/2/renewal/0/value",
+        "field:research/capital-worlds/robot-outlook.json#/game/2/renewal/1/value",
+        "field:research/capital-worlds/robot-outlook.json#/sensitivity/above",
+        "field:research/capital-worlds/robot-outlook.json#/sensitivity/below"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#what-the-buyer-would-pay",
+      "reason": "At two million the no-miss path binds. The inner game measures the value of verification."
+    },
+    {
+      "source": "claim:robot-renewal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:robot-bid",
+        "assumption:biped-growth",
+        "assumption:biped-service"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#what-the-buyer-would-pay",
+      "reason": "Restrict final-block procurement to these choices and keep the ten-year window."
+    },
+    {
+      "source": "claim:robot-seller",
+      "relation": "uses",
+      "targets": [
+        "claim:robot-renewal",
+        "model:renewal-tender",
+        "field:research/capital-worlds/robot-outlook.json#/game/2/fee",
+        "field:research/capital-worlds/robot-outlook.json#/game/3/fee",
+        "field:research/capital-worlds/robot-outlook.json#/game/4/fee"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#what-the-buyer-would-pay",
+      "reason": "Compare a common fee for both buyer types against the high reservation fee."
+    },
+    {
+      "source": "claim:robot-seller",
+      "relation": "assumes",
+      "targets": [
+        "assumption:robot-disclosure"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#what-the-buyer-would-pay",
+      "reason": "The seller must choose a single quote before learning the buyer type."
+    }
+  ]
+}

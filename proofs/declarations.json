@@ -297,6 +297,27 @@
       "path": "proofs/ResearchLab/Economics/Adjustment.lean",
       "uses": []
     },
+    "ResearchLab.AgeProfile.Fits": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/AgeProfile.lean",
+      "uses": []
+    },
+    "ResearchLab.AgeProfile.deficit": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/AgeProfile.lean",
+      "uses": [
+        "ResearchLab.AgeProfile.Fits",
+        "ResearchLab.AgeProfile.floor_bound"
+      ]
+    },
+    "ResearchLab.AgeProfile.floor_bound": {
+      "kind": "theorem",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/AgeProfile.lean",
+      "uses": []
+    },
     "ResearchLab.Agency.Dispute": {
       "kind": "structure",
       "line": 40,
@@ -15537,6 +15558,42 @@
         "ResearchLab.Shiftable.Feasible"
       ]
     },
+    "Studies.Humanoids.base": {
+      "kind": "theorem",
+      "line": 11,
+      "path": "proofs/Studies/Humanoids.lean",
+      "uses": [
+        "ResearchLab.AgeProfile.Fits",
+        "ResearchLab.AgeProfile.deficit"
+      ]
+    },
+    "Studies.Humanoids.bear": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/Humanoids.lean",
+      "uses": [
+        "ResearchLab.AgeProfile.Fits",
+        "ResearchLab.AgeProfile.deficit"
+      ]
+    },
+    "Studies.Humanoids.blue": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/Studies/Humanoids.lean",
+      "uses": [
+        "ResearchLab.AgeProfile.Fits",
+        "ResearchLab.AgeProfile.deficit"
+      ]
+    },
+    "Studies.Humanoids.bull": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/Humanoids.lean",
+      "uses": [
+        "ResearchLab.AgeProfile.Fits",
+        "ResearchLab.AgeProfile.deficit"
+      ]
+    },
     "Studies.ImportCalendar.constant_iff": {
       "kind": "theorem",
       "line": 38,
@@ -21207,6 +21264,7 @@
     "proofs/ResearchLab/Economics/AccessDeal.lean": "7eb15111d5bf889fd7631ee26725b2f725c7c947005f3c773330f18f80c0d04b",
     "proofs/ResearchLab/Economics/AccessPrice.lean": "e1231172751940f3c11fb4985008ca25b94f7fb4433f7f32c2b4e61edb7fc6fc",
     "proofs/ResearchLab/Economics/Adjustment.lean": "951bff4876ae8ff1159928d123c0afa12fd6409c5004f650dfa470e848749eb0",
+    "proofs/ResearchLab/Economics/AgeProfile.lean": "f581fcca45f72e7758cdc0c8f2acd04bf88faac734bcb8251f7841c81908dc5a",
     "proofs/ResearchLab/Economics/Agency.lean": "201be4277cceabc74b717d25eab5e988e51da4c54f46aa3a519c481a312873b9",
     "proofs/ResearchLab/Economics/Assurance.lean": "01872299ed2fba591fcbbdea9c07d9b8a5bc073d0f4bc168ce6a901d9a0e33f9",
     "proofs/ResearchLab/Economics/Attribution.lean": "356f91dcecfd47a31df014e7bd0a28e88fb14850219f56c330a375725d74597a",
@@ -21376,6 +21434,7 @@
     "proofs/Studies/GrowthCases.lean": "6eb400139b31295ce08fd38f7d2cad5dd9dca0834d375c238916bd9ff6006f77",
     "proofs/Studies/Hosts.lean": "1d64404b9a2e26f89e80713f1154d079f6acf066a76d3c5c318423b4c90eda46",
     "proofs/Studies/HourlyService.lean": "e3fd2786b2da9fe0c5cf1f710f6caf0e2db268c03a29cdc735606e1c27b191e6",
+    "proofs/Studies/Humanoids.lean": "02c6830a86e700addd99e9a17b8f0d9358e62dd0cfbc01c28566900bb68fa7f4",
     "proofs/Studies/ImportCalendar.lean": "d12ee9dc40bb51c5a75092703f7639583fe08fee62e3765ff76ad3269ea0634f",
     "proofs/Studies/Income.lean": "d8b8371f2d9be0dc4234cf7fc350c2f70487867013f590ace92112ed6452a6db",
     "proofs/Studies/JointVenture.lean": "85b98bf0eeac43ae6f83f16010011b2209e60ba70f10e60fd51fbc6145f6a881",

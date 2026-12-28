@@ -1,0 +1,159 @@
+{
+  "documents": {
+    "jan.pdf": {
+      "url": "https://www.goldmansachs.com/pdfs/insights/pages/gs-research/global-automation-humanoid-robot-the-ai-accelerant/report.pdf",
+      "format": "pdf",
+      "date": "2024-01-08",
+      "institution": "Goldman Sachs",
+      "sha256": "f4fa088d9a87bf706216478f1f1f5b0128e1f7b1c88b6766031b6f725f5a90dc",
+      "bytes": 2578471,
+      "checks": [
+        {
+          "page": 7,
+          "text": "8 January 2024"
+        },
+        {
+          "page": 7,
+          "text": "5-year life cycle"
+        },
+        {
+          "page": 7,
+          "image_sha256": "b2535c6c3e3151110d87ac8a5334b58e1b02f61ccd2113f97ba1a2583ce8b6ce"
+        }
+      ],
+      "scope": "Exhibit 3, worldwide humanoids. Selected shipment and stock paths are checked against a private transcription. The old base case has no separate issue date here."
+    },
+    "exhibit.json": {
+      "url": "https://www.goldmansachs.com/pdfs/insights/pages/gs-research/global-automation-humanoid-robot-the-ai-accelerant/report.pdf#page=7",
+      "format": "json",
+      "sha256": "8c67d26b41ef5e80b72b1ec4aae58263bdfe15f9a086de12edc8d314da59ea08",
+      "bytes": 1615,
+      "checks": [
+        {
+          "text": "\"start\": 2023"
+        },
+        {
+          "text": "\"prior_2025\": 10"
+        }
+      ],
+      "scope": "Private transcription of new annual global shipments and stocks for all four scenarios in thousands and previous base 2025 shipments. Recheck against the pinned image."
+    },
+    "omdia.txt": {
+      "url": "https://omdia.tech.informa.com/blogs/2026/dec/humanoid-robots--sensing-and-dexterity-as-key-enablers-of-commercial-scale",
+      "format": "excerpt",
+      "institution": "Omdia",
+      "date": "2026-12",
+      "sha256": "c35bba0db3f82dff89b410a31238b627fd3470269e518b0d84a83adb7f284fd4",
+      "bytes": 59,
+      "checks": [
+        {
+          "text": "approximately 15,000 units shipped in 2025"
+        }
+      ],
+      "scope": "Retrospective estimate, approximate. Reviewed web passage only, direct archive returned HTTP 403.",
+      "world_shipments_2025_approx": 15000
+    },
+    "ms24.html": {
+      "url": "https://www.morganstanley.com/ideas/humanoid-robot-market-outlook-2024",
+      "format": "html",
+      "institution": "Morgan Stanley",
+      "date": "2024-08-13",
+      "sha256": "d3b816439c1f08c41631d0187fa9c7ae909800c465f5106871a19f89c7275cc7",
+      "bytes": 656108,
+      "checks": [
+        {
+          "text": "Aug 13, 2024"
+        },
+        {
+          "text": "8 million working humanoid robots"
+        },
+        {
+          "text": "63 million units by 2050"
+        }
+      ],
+      "scope": "US working humanoids. Public article dates used for US vintages.",
+      "us_working": {
+        "2040": 8000000,
+        "2050": 63000000
+      }
+    },
+    "outlook.html": {
+      "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
+      "format": "html",
+      "date": "2025-05-14",
+      "institution": "Morgan Stanley",
+      "sha256": "3ed83ded7826cc6092eb03978e9b9592efe63ea22625fddd7af98d5fdb6a4a30",
+      "bytes": 661403,
+      "checks": [
+        {
+          "text": "May 14, 2025"
+        },
+        {
+          "text": "302.3 million"
+        },
+        {
+          "text": "77.7 million"
+        },
+        {
+          "text": "previous forecast of 63 million"
+        }
+      ],
+      "scope": "Humanoids in use. The bank explicitly compares US totals across these two articles.",
+      "us_in_use": {
+        "2050": 77700000
+      },
+      "china_in_use": {
+        "2050": 302300000
+      }
+    },
+    "lens.pdf": {
+      "url": "https://www.morganstanley.com/content/dam/msdotcom/en/assets/pdfs/Research_Thematic-Lens.pdf",
+      "format": "pdf",
+      "institution": "Morgan Stanley",
+      "date": "2026-01-18",
+      "sha256": "547906f1b70ae091a4d3b72530d6128d75da9103694c1a63f79c7ff8782ee5be",
+      "bytes": 6915677,
+      "checks": [
+        {
+          "page": 1,
+          "text": "January 18, 2026"
+        },
+        {
+          "page": 41,
+          "text": "0.9/134/1,019 million units"
+        },
+        {
+          "page": 41,
+          "text": "2030/2040/2050"
+        }
+      ],
+      "scope": "Global adoption in Prediction 7. A recap, no claim of a fresh independent model.",
+      "world_adoption": {
+        "2030": 900000,
+        "2040": 134000000,
+        "2050": 1019000000
+      }
+    },
+    "ubs.html": {
+      "url": "https://www.ubs.com/global/en/investment-bank/insights-and-data/2025/is-the-world-ready-for-one-billion-robots.html",
+      "format": "html",
+      "institution": "UBS",
+      "date": "2025-06-20",
+      "sha256": "a22905a2dd592908b716836328cb86f19873fd682683d6fe0259e0dd94407ddb",
+      "bytes": 100582,
+      "checks": [
+        {
+          "text": "20 Jun 2025"
+        },
+        {
+          "text": "63% of use cases"
+        },
+        {
+          "text": "more than half of models still non-bipedal"
+        }
+      ],
+      "scope": "2030 model mix and use cases. Do not convert either denominator into a share of units.",
+      "industrial_use_case_percent_2030": 63
+    }
+  }
+}

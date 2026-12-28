@@ -248,6 +248,7 @@ verify-proofs:
     cd proofs && lake env lean CheckThroughput.lean
     cd proofs && lake env lean CheckRobotFleet.lean
     cd proofs && lake env lean CheckBipeds.lean
+    cd proofs && lake env lean CheckHumanoids.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -659,6 +660,14 @@ verify-vintage:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/vintage.py --check
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_trade.py --check
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_vintage.py research/capital-worlds/test_robot_trade.py
+
+# Replay the forecast comparison and the market for competing bid information.
+verify-robot-game:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_outlook.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_robot_game.py
+
+verify-robot-game-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_outlook.py --root {{quote(root)}}
 
 # Count retained bipedal machines, using only the saved evidence and declared limits.
 verify-bipeds:

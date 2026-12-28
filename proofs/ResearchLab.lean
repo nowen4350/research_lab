@@ -125,5 +125,6 @@ import ResearchLab.Economics.Outside
 import ResearchLab.Economics.Agency
 import ResearchLab.Economics.Reweight
 import ResearchLab.Economics.CopyDeadline
+import ResearchLab.Economics.AgeProfile
 import ResearchLab.Economics.TimeRecovery
 import ResearchLab.Economics.TwoMarkets

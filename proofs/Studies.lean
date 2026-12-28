@@ -108,3 +108,4 @@ import Studies.FactoryLoop
 import Studies.Throughput
 import Studies.RobotFleet
 import Studies.Bipeds
+import Studies.Humanoids
