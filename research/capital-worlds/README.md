@@ -58,7 +58,7 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Unitree, Figure and Tesla](bipeds.md) put the two-legged target in physical units. [Bipeds.checkpoint](../../proofs/Studies/Bipeds.lean) shows when 100 million survivors in 2040 require two million new acceptances in 2030 under a doubling limit, ten years of service and an annual ceiling of eleven million. [Replay](bipeds.md#proof-and-replay) with `just verify-bipeds`.
 
-[Robot forecasts and the price of knowing a rival bid](robot-game.md) tests four published stock paths and solves a market for information over ten procurement rounds. Run `just verify-robot-game` for the [checks](robot-game.md#checks).
+[Robot forecasts and the price of knowing a rival bid](robot-game.md) tests four published stock paths and solves a market for information over ten procurement rounds. Run `just verify-robot-game` and `just verify-scale-signal` for the [checks](robot-game.md#checks).
 
 ## How many robots can be in service by 2030?
 

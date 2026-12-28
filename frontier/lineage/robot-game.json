@@ -77,6 +77,24 @@
       "title": "An information seller can switch which contract types buy as the starting rate rises",
       "status": "conditional",
       "test": "Alter the type mix and fee discretion, then compare revenue at both reservation prices."
+    },
+    {
+      "id": "assumption:visible-scale",
+      "title": "The seller observes paid expansion before pricing but only the buyer initially knows its renewal regime",
+      "status": "scenario",
+      "test": "Check timing and the seller's prior knowledge. Reveal the buyer's type or require posted prices before the choice."
+    },
+    {
+      "id": "model:scale-signal",
+      "title": "Public expansion changes the information seller's posterior odds and uniform fee",
+      "status": "scenario",
+      "test": "Rebuild the two posteriors and compare the payoff of every unilateral scale or fee deviation."
+    },
+    {
+      "id": "claim:scale-mixing",
+      "title": "In an interior mixed equilibrium a change in expansion cost can alter discounts without altering the frequency of expansion",
+      "status": "conditional",
+      "test": "Vary prior odds and bid increments and test the incentive to reveal or hide supplier relationships."
     }
   ],
   "links": [
@@ -353,6 +371,56 @@
       ],
       "locator": "research/capital-worlds/robot-game.md#checks",
       "reason": "Pin the source versions, original chart and reviewed manual inputs to the tested model."
+    },
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "reports",
+      "targets": [
+        "claim:scale-mixing"
+      ],
+      "reason": "Endogenize scale before the data price and compare outcomes at three expansion costs.",
+      "locator": "research/capital-worlds/robot-game.md#when-the-buyer-chooses-its-starting-rate"
+    },
+    {
+      "source": "model:scale-signal",
+      "relation": "uses",
+      "targets": [
+        "model:renewal-tender",
+        "research/capital-worlds/robot_outlook.py",
+        "research/capital-worlds/scale_signal.py",
+        "research/capital-worlds/test_scale_signal.py"
+      ],
+      "reason": "Take exact buyer payoffs from each annual continuation. Recheck Bayes updating on both observed paths.",
+      "locator": "research/capital-worlds/robot-game.md#when-the-buyer-chooses-its-starting-rate"
+    },
+    {
+      "source": "claim:scale-mixing",
+      "relation": "uses",
+      "targets": [
+        "model:scale-signal",
+        "claim:robot-renewal"
+      ],
+      "reason": "Use the willingness-to-pay reversal and recompute fees conditional on observed investment.",
+      "locator": "research/capital-worlds/robot-game.md#when-the-buyer-chooses-its-starting-rate"
+    },
+    {
+      "source": "claim:scale-mixing",
+      "relation": "assumes",
+      "targets": [
+        "assumption:visible-scale",
+        "assumption:robot-bid"
+      ],
+      "reason": "Allow the data seller to mix on an equal revenue. Private regime and public cost determine the scale signal.",
+      "locator": "research/capital-worlds/robot-game.md#when-the-buyer-chooses-its-starting-rate"
+    },
+    {
+      "source": "research/capital-worlds/robot-game.md",
+      "relation": "uses",
+      "targets": [
+        "releases/scale-signal-v1.json"
+      ],
+      "locator": "research/capital-worlds/robot-game.md#when-the-buyer-chooses-its-starting-rate",
+      "reason": "Preserve the subsequent capacity signaling extension with its continuation solver and independent deviation tests."
     }
   ]
 }

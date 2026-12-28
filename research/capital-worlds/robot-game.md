@@ -79,6 +79,30 @@ For each endpoint regime and information choice, a year has two draws and, per d
 
 **Empirical test.** Compare the same supplier's early accepted prices against verifiable competing bids when renewal is possible versus contractually ruled out. Record losing offers, later awards, annual acceptances and whether a target still has slack. Selection of unusually capable firms into longer contracts could mimic the result. Seek an externally imposed change in renewal eligibility before inferring a cause. No matched US–China sample is in hand.
 
+## When the buyer chooses its starting rate
+
+Now let the buyer pay a public cost K to increase its 2030 rate from two to three million before the data seller quotes a fee. The seller observes the rate and knows K. Only the buyer initially knows which supplier regime it faces. Both sides know that annual rotation and a continuing partnership are equally likely. The seller can now mix between equally profitable fees. Keep the other tie rules. We explored this extension after seeing the continuation values.
+
+**A subsidy can change the price distribution without changing expansion.** For whole-unit procurement bids the following is a perfect Bayesian equilibrium in the open interval 18.5390625 < K < 25.4140625. It uses the annual game above unchanged.
+
+| Expansion cost K | Expansion among rotating buyers | Expansion among all buyers | Chance of low fee at two million |
+|---|---:|---:|---:|
+| 24 | 70.91% | 35.45% | 20.57% |
+| 22 | 70.91% | 35.45% | 49.66% |
+| 20 | 70.91% | 35.45% | 78.75% |
+
+**Why pure choices fail.** With a two-million rate, the rotating buyer can earn 278.125 if charged 8.875 for the data or 285 if charged 2. A continuing buyer earns 285 at either fee. At three million the rotating buyer earns 303.5390625 before K at either relevant fee. The continuing buyer can do no better than that. The seller will never choose a price below the lower of the two reservation fees because both types would still subscribe at that lower fee.
+
+So a continuing buyer strictly prefers two million throughout the interval. If every rotating buyer also stayed there, the seller would charge 8.875, tempting rotation buyers to expand. If they all expanded, the seller would infer that small buyers always have a continuing supplier and charge them 2. A rotating buyer could then earn more by staying small. Treating the seller's prior as unchanged after expansion misses this deviation.
+
+**How the probabilities arise.** After small scale, revenue is 2 from selling to both types or 8.875 times the posterior probability of rotation. Indifference pins that posterior at 16/71. With equal prior odds and every continuing buyer staying small, a fraction 16/55 of rotating buyers must also stay small. The remaining 39/55 expand. After expansion the seller infers rotation and charges 1329/512. Both observed scales occur on the equilibrium path.
+
+To keep the rotating buyer indifferent, the chance of a low quote at small scale must be (25.4140625 − K) / 6.875. A lower expansion cost raises that chance. The provider responds to the stronger alternative by offering a discount more often. A different bid grid changes the expansion rate. For half-unit bids it becomes 47/59 among rotating buyers. The numerical level also depends on prior odds.
+
+**A test that could overturn this mechanism.** Check whether the party selling information sees scale before quoting and can infer the buyer's supplier relationships from other records. If relationships are already observable, the seller extracts each type's full willingness to pay. At K = 22 every rotating buyer then expands and every continuing buyer stays small, giving 50% expansion. Posted fees, competing vendors, unverifiable data, hard budgets or persistent private productivity require a new game. None of these percentages is an estimate of national investment.
+
+Run `just verify-scale-signal` for the [equilibrium calculation](scale_signal.py) and [three tests](test_scale_signal.py). They reconstruct beliefs and check every player's deviations at both observed scales over 84 combinations of cost, prior and price grid. Outside the strict mixing region the routine declines to extrapolate. [Release scale-signal-v1](../../releases/scale-signal-v1.json) replays from Git with `just replay scale-signal-v1 scale-signal`.
+
 ## Checks
 
 Run `just verify-robot-game` from Git for the saved summaries, Lean parameter check, backward induction and eight tests. Run `just verify-robot-game-data .local` to regenerate the summaries from seven private records under `.local/nested/v1/`. These include five complete documents, a hand transcription checked against the pinned image and a short web excerpt after a 403 from Omdia. The checks verify digests and 19 anchors. A person must recheck transcription against the exhibit. Run `just verify-proofs` for the Lean audit and [declarations](../../proofs/CheckHumanoids.lean). Lean covers the stock inequality and earlier physical bound. Python solves the strategic game.
