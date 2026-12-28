@@ -251,6 +251,7 @@ verify-proofs:
     cd proofs && lake env lean CheckBipeds.lean
     cd proofs && lake env lean CheckHumanoids.lean
     cd proofs && lake env lean CheckWorldSignals.lean
+    cd proofs && lake env lean CheckOvernight.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -678,6 +679,17 @@ verify-decision-records:
 
 verify-decision-records-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/decision_records.py --root {{quote(root)}}
+
+# One night of physical feedback and an iterative two-player solver.
+verify-overnight:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/overnight.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_overnight.py
+
+verify-overnight-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/overnight.py --root {{quote(root)}}
+
+verify-overnight-depth:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/overnight.py --deep
 
 # Separate a policy decision, physical execution and what a receiver can observe.
 verify-world-check:

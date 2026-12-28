@@ -9152,6 +9152,120 @@
       "path": "proofs/ResearchLab/Economics/Rework.lean",
       "uses": []
     },
+    "ResearchLab.Rollout.Pay": {
+      "kind": "abbrev",
+      "line": 10,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": []
+    },
+    "ResearchLab.Rollout.Player": {
+      "kind": "inductive",
+      "line": 12,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": []
+    },
+    "ResearchLab.Rollout.Stage": {
+      "kind": "inductive",
+      "line": 20,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Player"
+      ]
+    },
+    "ResearchLab.Rollout.choose": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Player",
+        "ResearchLab.Rollout.score"
+      ]
+    },
+    "ResearchLab.Rollout.compress": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Stage",
+        "ResearchLab.Rollout.relabel",
+        "ResearchLab.Rollout.solve",
+        "ResearchLab.Rollout.solve_relabel",
+        "ResearchLab.Rollout.value"
+      ]
+    },
+    "ResearchLab.Rollout.fee_limit": {
+      "kind": "theorem",
+      "line": 72,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": []
+    },
+    "ResearchLab.Rollout.mix": {
+      "kind": "def",
+      "line": 30,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay"
+      ]
+    },
+    "ResearchLab.Rollout.relabel": {
+      "kind": "def",
+      "line": 38,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Player",
+        "ResearchLab.Rollout.Stage",
+        "ResearchLab.Rollout.solve"
+      ]
+    },
+    "ResearchLab.Rollout.score": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Player"
+      ]
+    },
+    "ResearchLab.Rollout.solve": {
+      "kind": "def",
+      "line": 33,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Player",
+        "ResearchLab.Rollout.Stage",
+        "ResearchLab.Rollout.choose",
+        "ResearchLab.Rollout.mix"
+      ]
+    },
+    "ResearchLab.Rollout.solve_relabel": {
+      "kind": "theorem",
+      "line": 48,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Player",
+        "ResearchLab.Rollout.Stage",
+        "ResearchLab.Rollout.choose",
+        "ResearchLab.Rollout.mix",
+        "ResearchLab.Rollout.relabel",
+        "ResearchLab.Rollout.solve"
+      ]
+    },
+    "ResearchLab.Rollout.value": {
+      "kind": "def",
+      "line": 43,
+      "path": "proofs/ResearchLab/Information/Rollout.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Stage",
+        "ResearchLab.Rollout.solve"
+      ]
+    },
     "ResearchLab.Saving.allowed": {
       "kind": "def",
       "line": 17,
@@ -16712,6 +16826,59 @@
         "ResearchLab.Outside.units"
       ]
     },
+    "Studies.Overnight.after_reading": {
+      "kind": "theorem",
+      "line": 20,
+      "path": "proofs/Studies/Overnight.lean",
+      "uses": [
+        "Studies.Overnight.fits"
+      ]
+    },
+    "Studies.Overnight.count_irrelevant": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/Studies/Overnight.lean",
+      "uses": [
+        "ResearchLab.Rollout.Pay",
+        "ResearchLab.Rollout.Player",
+        "ResearchLab.Rollout.Stage",
+        "ResearchLab.Rollout.compress",
+        "ResearchLab.Rollout.relabel",
+        "ResearchLab.Rollout.value",
+        "Studies.Overnight.counted"
+      ]
+    },
+    "Studies.Overnight.counted": {
+      "kind": "def",
+      "line": 25,
+      "path": "proofs/Studies/Overnight.lean",
+      "uses": [
+        "ResearchLab.Rollout.Stage",
+        "ResearchLab.Rollout.relabel"
+      ]
+    },
+    "Studies.Overnight.fits": {
+      "kind": "def",
+      "line": 7,
+      "path": "proofs/Studies/Overnight.lean",
+      "uses": []
+    },
+    "Studies.Overnight.renewal": {
+      "kind": "theorem",
+      "line": 43,
+      "path": "proofs/Studies/Overnight.lean",
+      "uses": [
+        "ResearchLab.Rollout.fee_limit"
+      ]
+    },
+    "Studies.Overnight.robust_iff": {
+      "kind": "theorem",
+      "line": 11,
+      "path": "proofs/Studies/Overnight.lean",
+      "uses": [
+        "Studies.Overnight.fits"
+      ]
+    },
     "Studies.Payments.Quad": {
       "kind": "structure",
       "line": 66,
@@ -21772,6 +21939,7 @@
     "proofs/ResearchLab/Information/Measurement.lean": "aa44d9b6e9edf34fd9af60963b48c20b3d4437ab348a03a12a52224a6427a8a3",
     "proofs/ResearchLab/Information/OpportunityCost.lean": "ad041a9f97b05ecc98768b041e33ce6f53edc4feb471cd5a5ab2fbc315cc2229",
     "proofs/ResearchLab/Information/RateAudit.lean": "fb975d77d8e59915953ae8887642558ac82aed935c018e12ed63fc9b9d218522",
+    "proofs/ResearchLab/Information/Rollout.lean": "63d88962bbee692e902789b68418111fe19bb4c17db0a6f3b16cc2f5470bd07d",
     "proofs/ResearchLab/Information/ThresholdMenu.lean": "793ea8f3be41b7d5bc0f21bb822d980f5ea6b65ef69894e29dda803db70cf8c2",
     "proofs/ResearchLab/Projection.lean": "d9c7302d6eff727afcd0aa87ac3b6645a3ac53c3b7fd2e9912a2fd320e9fa6bc",
     "proofs/Studies/Access.lean": "3898aca188aa51189c958f14d94cc769de8b80d622f5139ee4a97e22673eade5",
@@ -21832,6 +22000,7 @@
     "proofs/Studies/OrderLimits.lean": "34a87d8aeee68eabca57f30808041e7006e6ff435bbd5e205cca2f7ae272b878",
     "proofs/Studies/OrderRules.lean": "26bd713b5332c67054a66997c5081f698a9ac808ade09f06b7894a17cba41130",
     "proofs/Studies/OutsideOptions.lean": "2df462dcb9f079a319f803c0ed92a09cd5ccc129f9d050478e4b8c056b91e26a",
+    "proofs/Studies/Overnight.lean": "f3ac926be3ffff5d36096e141bbeb9b47f5a6a212c064f102060c1b65db0d11e",
     "proofs/Studies/Payments.lean": "28d7717f8cd66f2df6ef6bb4dd70e4f853a0c25a8a621c8ff5e426cd44ed597b",
     "proofs/Studies/PermitPilot.lean": "5a0386a908492a386e7c810b3eee83d2c24633786dde49dc56edd9ca35d80d36",
     "proofs/Studies/PolicySignals.lean": "c62c60646e427ad37c44729418e5bea1f956a547e7059fbda03c5204bbda487a",

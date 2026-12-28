@@ -6,6 +6,7 @@ import ResearchLab.Information.Measurement
 import ResearchLab.Information.ThresholdMenu
 import ResearchLab.Information.Binary
 import ResearchLab.Information.RateAudit
+import ResearchLab.Information.Rollout
 import ResearchLab.Economics.Capacity
 import ResearchLab.Economics.Stocks
 import ResearchLab.Economics.Components

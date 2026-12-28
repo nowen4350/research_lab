@@ -1,0 +1,391 @@
+{
+  "three_slots": {
+    "mean": {
+      "per_slot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "blind": {
+      "per_slot": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "mean": 1.5
+    },
+    "coupon": {
+      "per_slot": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "mean": 2.0
+    },
+    "learn": {
+      "per_slot": [
+        0.5,
+        1.0,
+        1.0
+      ],
+      "mean": 2.5
+    },
+    "fresh_lots": {
+      "per_slot": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "mean": 1.5
+    },
+    "some_resets": {
+      "per_slot": [
+        0.5,
+        0.9,
+        0.9
+      ],
+      "mean": 2.3
+    },
+    "wide": {
+      "per_slot": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 3.0
+    }
+  },
+  "markets": {
+    "base": {
+      "sealed": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 361,
+        "choice_nodes": 120,
+        "buyer_per_order": 77.964725,
+        "seller_per_order": 0.107143,
+        "booked_share": 0.004951,
+        "shipped_share": 0.781461,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": null,
+          "3": null,
+          "10": null,
+          "100": null
+        }
+      },
+      "shared": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 321,
+        "choice_nodes": 70,
+        "buyer_per_order": 77.959184,
+        "seller_per_order": 7.148037,
+        "booked_share": 0.285921,
+        "shipped_share": 0.89396,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": 40,
+          "3": 40,
+          "10": 40,
+          "100": 40
+        }
+      }
+    },
+    "buyer_declines_ties": {
+      "sealed": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 361,
+        "choice_nodes": 120,
+        "buyer_per_order": 78.008688,
+        "seller_per_order": 0.086144,
+        "booked_share": 0.008184,
+        "shipped_share": 0.782176,
+        "initial_fee_by_horizon": {
+          "1": 30,
+          "2": null,
+          "3": 20,
+          "10": null,
+          "100": null
+        }
+      },
+      "shared": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 321,
+        "choice_nodes": 70,
+        "buyer_per_order": 80.818399,
+        "seller_per_order": 4.288822,
+        "booked_share": 0.285921,
+        "shipped_share": 0.89396,
+        "initial_fee_by_horizon": {
+          "1": 30,
+          "2": 30,
+          "3": 30,
+          "10": 30,
+          "100": 30
+        }
+      }
+    },
+    "reset_every_order": {
+      "sealed": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 124,
+        "choice_nodes": 10,
+        "buyer_per_order": 50.0,
+        "seller_per_order": 12.5,
+        "booked_share": 0.5,
+        "shipped_share": 0.7,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": 40,
+          "3": 40,
+          "10": 40,
+          "100": 40
+        }
+      },
+      "shared": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 134,
+        "choice_nodes": 10,
+        "buyer_per_order": 50.0,
+        "seller_per_order": 12.5,
+        "booked_share": 0.5,
+        "shipped_share": 0.7,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": 40,
+          "3": 40,
+          "10": 40,
+          "100": 40
+        }
+      }
+    },
+    "half_persist": {
+      "sealed": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 361,
+        "choice_nodes": 120,
+        "buyer_per_order": 65.62488,
+        "seller_per_order": 2.399046,
+        "booked_share": 0.448323,
+        "shipped_share": 0.747488,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": null,
+          "3": 20,
+          "10": 20,
+          "100": 20
+        }
+      },
+      "shared": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 321,
+        "choice_nodes": 70,
+        "buyer_per_order": 62.3125,
+        "seller_per_order": 10.702859,
+        "booked_share": 0.428114,
+        "shipped_share": 0.794371,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": 40,
+          "3": 40,
+          "10": 40,
+          "100": 40
+        }
+      }
+    },
+    "never_reset": {
+      "sealed": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 277,
+        "choice_nodes": 120,
+        "buyer_per_order": 98.5,
+        "seller_per_order": 0.0,
+        "booked_share": 0.0,
+        "shipped_share": 0.985,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": null,
+          "3": 10,
+          "10": null,
+          "100": null
+        }
+      },
+      "shared": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 237,
+        "choice_nodes": 70,
+        "buyer_per_order": 98.5,
+        "seller_per_order": 0.555556,
+        "booked_share": 0.022222,
+        "shipped_share": 0.993889,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": 40,
+          "3": 40,
+          "10": 40,
+          "100": 40
+        }
+      }
+    },
+    "no_downtime": {
+      "sealed": {
+        "orders": 100,
+        "states": 8,
+        "nodes_per_layer": 348,
+        "choice_nodes": 120,
+        "buyer_per_order": 78.023755,
+        "seller_per_order": 0.214286,
+        "booked_share": 0.023131,
+        "shipped_share": 0.78585,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": 20,
+          "3": 20,
+          "10": null,
+          "100": null
+        }
+      },
+      "shared": {
+        "orders": 100,
+        "states": 8,
+        "nodes_per_layer": 308,
+        "choice_nodes": 70,
+        "buyer_per_order": 77.959184,
+        "seller_per_order": 11.020408,
+        "booked_share": 0.440816,
+        "shipped_share": 0.955918,
+        "initial_fee_by_horizon": {
+          "1": 40,
+          "2": 40,
+          "3": 40,
+          "10": 40,
+          "100": 40
+        }
+      }
+    },
+    "cap_at_20": {
+      "sealed": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 184,
+        "choice_nodes": 48,
+        "buyer_per_order": 78.056366,
+        "seller_per_order": 0.047678,
+        "booked_share": 0.009536,
+        "shipped_share": 0.782471,
+        "initial_fee_by_horizon": {
+          "1": 20,
+          "2": null,
+          "3": 20,
+          "10": null,
+          "100": null
+        }
+      },
+      "shared": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 168,
+        "choice_nodes": 28,
+        "buyer_per_order": 83.677614,
+        "seller_per_order": 1.429607,
+        "booked_share": 0.285921,
+        "shipped_share": 0.89396,
+        "initial_fee_by_horizon": {
+          "1": 20,
+          "2": 20,
+          "3": 20,
+          "10": 20,
+          "100": 20
+        }
+      }
+    },
+    "poor_service": {
+      "sealed": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 361,
+        "choice_nodes": 120,
+        "buyer_per_order": 77.959184,
+        "seller_per_order": 0.0,
+        "booked_share": 0.0,
+        "shipped_share": 0.779592,
+        "initial_fee_by_horizon": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "10": null,
+          "100": null
+        }
+      },
+      "shared": {
+        "orders": 100,
+        "states": 16,
+        "nodes_per_layer": 321,
+        "choice_nodes": 70,
+        "buyer_per_order": 77.959184,
+        "seller_per_order": 0.0,
+        "booked_share": 0.0,
+        "shipped_share": 0.779592,
+        "initial_fee_by_horizon": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "10": null,
+          "100": null
+        }
+      }
+    }
+  },
+  "robots": {
+    "L1": {
+      "designs": 39,
+      "any_pass": 30,
+      "attempts": 112,
+      "successes": 77,
+      "earliest": 26,
+      "three_attempts": 36,
+      "clean_three": 23
+    },
+    "L2": {
+      "designs": 28,
+      "any_pass": 19,
+      "attempts": 76,
+      "successes": 50,
+      "earliest": 19,
+      "three_attempts": 22,
+      "clean_three": 14
+    },
+    "both": {
+      "designs": 67,
+      "any_pass": 49,
+      "attempts": 188,
+      "successes": 127,
+      "earliest": 45,
+      "three_attempts": 58,
+      "clean_three": 37
+    },
+    "simulations": 16850,
+    "benchmark": 16427,
+    "video_rows": 417,
+    "unpaired": 3,
+    "recovered": 13,
+    "redesign_failed": 2,
+    "unknown": 3,
+    "extra_loop": 1,
+    "pieces": 7874,
+    "custom": 2,
+    "bench_seconds": 459182,
+    "max_tests": 9
+  }
+}
