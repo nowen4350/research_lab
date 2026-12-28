@@ -44,6 +44,8 @@ For the next disruption, identify the date when orders became constrained. Track
 
 ## Replay
 
+The [frozen comparison](../../releases/buyers-v1.json) records the input hashes and source tree. Use `just replay buyers-v1 buyers` or `just replay buyers-v1 buyers-data` with the archive.
+
 Run `just verify-buyers` for the aggregate check, then `just verify-buyers-data .local` for eight archived inputs under `.local/hemisphere/buyers-v1/`. The [script](buyers.py) checks 34 partners, 622 Comtrade rows, 3,134 Brazilian export records across the three headings and the source anchors. China means partner 156, excluding Hong Kong. The US Census workbook reports values in millions. Its partner codes are mapped explicitly to UN Comtrade codes.
 
 The [ledger](buyer-inputs.json) records the local searches. [Soybean price research](https://pubmed.ncbi.nlm.nih.gov/42195881/) and [iron ore network research](https://pubmed.ncbi.nlm.nih.gov/41875169/) are background. We took no elasticities or capacity estimates from them.
