@@ -662,6 +662,14 @@ verify-vintage:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/robot_trade.py --check
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_vintage.py research/capital-worlds/test_robot_trade.py
 
+# Joint record of receipt, translation, approval and dispatch.
+verify-decision-records:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/decision_records.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_decision_records.py
+
+verify-decision-records-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/decision_records.py --root {{quote(root)}}
+
 # Separate a policy decision, physical execution and what a receiver can observe.
 verify-world-check:
     PYTHONPATH=. uv run --locked --offline python research/capital-worlds/world_check.py

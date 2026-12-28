@@ -60,6 +60,10 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Robot forecasts and the price of knowing a rival bid](robot-game.md) tests four published stock paths and solves a market for information over ten procurement rounds. Run `just verify-robot-game` and `just verify-scale-signal` for the [checks](robot-game.md#checks).
 
+## What can history tell us about AI?
+
+[Which clock does a better information system change?](decision-records.md) searches seven diplomatic volumes, compares records from both sides and times nine hotline exchanges. Run `just verify-decision-records` for the [checks](decision-records.md#archive-and-checks).
+
 ## What if software can find another way to make a part?
 
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).

@@ -1,0 +1,381 @@
+{
+  "nodes": [
+    {
+      "id": "model:decision-records",
+      "title": "Archive search and elapsed time from Soviet dispatch to US reply linked by subject",
+      "test": "Rebuild from source notes. Check the filing exception, unpaired messages and timestamp order.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:hotline-clock",
+      "title": "Paired typed times use the same clock. Receipt marks access only",
+      "test": "Compare operational logs, diary times, and timezone conventions. Recheck minute boundaries.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:hotline-pairs",
+      "title": "Link by subject and retain separate conversations about the cease-fire and Liberty",
+      "test": "Have a second reader relink the messages blind to the delays. Keep the first outbound alternative.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:sight-savings",
+      "title": "Only the wait for an initial translation changes. Later work has a fixed duration in each scenario",
+      "test": "Compare receipt to first use, identify parallel dependencies and watch for deadlines or changes of authority.",
+      "status": "scenario"
+    },
+    {
+      "id": "evidence:hotline-records",
+      "title": "FRUS volume XIX, June 5 to 10, with subject text, typed source notes and Thompson’s later recollection",
+      "test": "Compare source notes to substantive references and retain missing final times as missing.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:archive-games",
+      "title": "Wartime records include the Pacific, Tehran, Yalta, Korea, Cuba and Vietnam and a translated Soviet participant account",
+      "test": "Separate accounts from events and check later editorial text and differing dates.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:alliance-text",
+      "title": "NATO strategies on uncertain sponsorship and flexibility",
+      "test": "Check paragraphs 20 and 16 before inferring policy from language.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:korea-lead",
+      "title": "Translated Soviet diplomatic files on a request for lead, processing and reported deliveries",
+      "test": "Check the starting request against documents 60 and 75, mass forms, terminal receipt and report date.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:authority-computing",
+      "title": "Manufacturing autonomy, Norwegian broadband and assisted support agents",
+      "test": "Distinguish requested escalation and actual transfer. Compare intervention, sample and outcome definitions.",
+      "status": "observed"
+    },
+    {
+      "id": "claim:hotline-final",
+      "title": "Presidential receipt precedes all six recorded final translations",
+      "test": "Test what happened before finalization without imputing the three missing times.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:hotline-pairs",
+      "title": "Two substantive answers were dispatched before final translation. Linking the next message shortens the sum by 86 minutes.",
+      "test": "Distinguish the White House relay and the separate incident alert. Check all nine subjects.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:sight-savings",
+      "title": "The nine initial translation intervals amount to 58 minutes. A five-minute parallel requirement leaves 19 recoverable.",
+      "test": "Verify integer minute domains and compare the independent gate with fully sequential work.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:diplomatic-concurrency",
+      "title": "The June messages permit a model with both ambassador commitments and new information during deliberation",
+      "test": "Test the published messages against the recollection and independently dated drafts.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:archival-views",
+      "title": "A meeting, warning or assurance can leave conflicting or duplicate records",
+      "test": "Hold back later accounts and compare the contemporary information available to each side.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:lead-request",
+      "title": "Requests, promises, movements to China and Soviet receipts require separate observations",
+      "test": "Seek metal grades and receiving documents. The dated physical copy also indicates a telegram.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:authority-analogy",
+      "title": "Information access and cheap communication can imply different changes to the location of decisions",
+      "test": "Cross local support with central review and measure reversals and decisions delegated.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "model:decision-records",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/decision_records.py",
+        "research/capital-worlds/test_decision_records.py"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#archive-and-checks",
+      "reason": "Read the 114-record chapter, validate the twenty selected messages and score alternate links."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/decision_records.py",
+        "research/capital-worlds/decision-inputs.json",
+        "research/capital-worlds/decision-results.json",
+        "research/capital-worlds/test_decision_records.py"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#archive-and-checks",
+      "reason": "Expose message timing and preserve source versions and replay rules."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.ensemble",
+        "research/capital-worlds/world_kernel.md",
+        "research/capital-worlds/world-check.md"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#what-strategists-understood",
+      "reason": "Extend the established distinctions between perception, intent, action and observation."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "context",
+      "targets": [
+        "research/delivery-frontier/timing.md"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#how-much-time-can-translation-save",
+      "reason": "Reuse readiness with different units and no borrowed delays."
+    },
+    {
+      "source": "evidence:hotline-records",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/decision-inputs.json#/documents/frus1964-68v19.epub"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#replaying-the-first-wartime-hotline-exchanges",
+      "reason": "Compare source notes to substantive references and retain missing final times as missing."
+    },
+    {
+      "source": "evidence:archive-games",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/decision-inputs.json#/documents/frus1941v04.epub",
+        "research/capital-worlds/decision-inputs.json#/documents/frus1943CairoTehran.epub",
+        "research/capital-worlds/decision-inputs.json#/documents/frus1945Malta.epub",
+        "research/capital-worlds/decision-inputs.json#/documents/frus1950v07.epub",
+        "research/capital-worlds/decision-inputs.json#/documents/frus1961-63v11.epub",
+        "research/capital-worlds/decision-inputs.json#/documents/frus1964-68v01.epub",
+        "research/capital-worlds/decision-inputs.json#/documents/cc.pdf",
+        "research/capital-worlds/decision-inputs.json#/documents/opana.html"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#games-we-can-reconstruct",
+      "reason": "Separate accounts from events and check later editorial text and differing dates."
+    },
+    {
+      "source": "evidence:alliance-text",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/decision-inputs.json#/documents/mc2.pdf",
+        "research/capital-worlds/decision-inputs.json#/documents/mc3.pdf"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#what-strategists-understood",
+      "reason": "Check paragraphs 20 and 16 before inferring policy from language."
+    },
+    {
+      "source": "evidence:korea-lead",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/decision-inputs.json#/documents/cc-meeting.pdf",
+        "research/capital-worlds/decision-inputs.json#/documents/cc-korea.pdf"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#a-mineral-supply-chain-inside-a-diplomatic-exchange",
+      "reason": "Check the starting request against documents 60 and 75, mass forms, terminal receipt and report date."
+    },
+    {
+      "source": "evidence:authority-computing",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/decision-inputs.json#/documents/org.pdf",
+        "research/capital-worlds/decision-inputs.json#/documents/broadband-iza.pdf",
+        "research/capital-worlds/decision-inputs.json#/documents/gai23.pdf"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#what-transfers-from-computers-and-the-internet",
+      "reason": "Distinguish requested escalation and actual transfer. Compare intervention, sample and outcome definitions."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "reports",
+      "targets": [
+        "claim:hotline-final"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#replaying-the-first-wartime-hotline-exchanges",
+      "reason": "Test what happened before finalization without imputing the three missing times."
+    },
+    {
+      "source": "claim:hotline-final",
+      "relation": "uses",
+      "targets": [
+        "evidence:hotline-records",
+        "model:decision-records",
+        "field:research/capital-worlds/decision-results.json#/with_final",
+        "field:research/capital-worlds/decision-results.json#/received_early",
+        "field:research/capital-worlds/decision-results.json#/median_minutes/president_before_final"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#replaying-the-first-wartime-hotline-exchanges",
+      "reason": "Test what happened before finalization without imputing the three missing times."
+    },
+    {
+      "source": "claim:hotline-final",
+      "relation": "assumes",
+      "targets": [
+        "assumption:hotline-clock"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#replaying-the-first-wartime-hotline-exchanges",
+      "reason": "Test what happened before finalization without imputing the three missing times."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "reports",
+      "targets": [
+        "claim:hotline-pairs"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#replaying-the-first-wartime-hotline-exchanges",
+      "reason": "Distinguish the White House relay and the separate incident alert. Check all nine subjects."
+    },
+    {
+      "source": "claim:hotline-pairs",
+      "relation": "uses",
+      "targets": [
+        "evidence:hotline-records",
+        "model:decision-records",
+        "field:research/capital-worlds/decision-results.json#/dispatched_early",
+        "field:research/capital-worlds/decision-results.json#/changed_pairs",
+        "field:research/capital-worlds/decision-results.json#/total_minutes",
+        "field:research/capital-worlds/decision-results.json#/next_message_total",
+        "field:research/capital-worlds/decision-results.json#/decisions_minutes",
+        "field:research/capital-worlds/decision-results.json#/median_minutes/to_approval",
+        "field:research/capital-worlds/decision-results.json#/median_minutes/total"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#replaying-the-first-wartime-hotline-exchanges",
+      "reason": "Distinguish the White House relay and the separate incident alert. Check all nine subjects."
+    },
+    {
+      "source": "claim:hotline-pairs",
+      "relation": "assumes",
+      "targets": [
+        "assumption:hotline-clock",
+        "assumption:hotline-pairs"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#replaying-the-first-wartime-hotline-exchanges",
+      "reason": "Distinguish the White House relay and the separate incident alert. Check all nine subjects."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "reports",
+      "targets": [
+        "claim:sight-savings"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#how-much-time-can-translation-save",
+      "reason": "Verify integer minute domains and compare the independent gate with fully sequential work."
+    },
+    {
+      "source": "claim:sight-savings",
+      "relation": "uses",
+      "targets": [
+        "claim:hotline-pairs",
+        "model:decision-records",
+        "field:research/capital-worlds/decision-results.json#/translation_ceiling",
+        "field:research/capital-worlds/decision-results.json#/parallel_example",
+        "field:research/capital-worlds/decision-results.json#/max_one_saving",
+        "field:research/capital-worlds/decision-results.json#/median_minutes/sight"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#how-much-time-can-translation-save",
+      "reason": "Verify integer minute domains and compare the independent gate with fully sequential work."
+    },
+    {
+      "source": "claim:sight-savings",
+      "relation": "assumes",
+      "targets": [
+        "assumption:sight-savings"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#how-much-time-can-translation-save",
+      "reason": "Verify integer minute domains and compare the independent gate with fully sequential work."
+    },
+    {
+      "source": "claim:sight-savings",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.DeliveryWindow.ready_shift"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#how-much-time-can-translation-save",
+      "reason": "Initial waits are nonnegative minutes and each cut equals the original duration. Hold the other prerequisite fixed."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "reports",
+      "targets": [
+        "claim:diplomatic-concurrency"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#what-strategists-understood",
+      "reason": "Test the published messages against the recollection and independently dated drafts."
+    },
+    {
+      "source": "claim:diplomatic-concurrency",
+      "relation": "uses",
+      "targets": [
+        "evidence:hotline-records",
+        "evidence:alliance-text"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#what-strategists-understood",
+      "reason": "Test the published messages against the recollection and independently dated drafts."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "reports",
+      "targets": [
+        "claim:archival-views"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#games-we-can-reconstruct",
+      "reason": "Hold back later accounts and compare the contemporary information available to each side."
+    },
+    {
+      "source": "claim:archival-views",
+      "relation": "uses",
+      "targets": [
+        "evidence:archive-games"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#games-we-can-reconstruct",
+      "reason": "Hold back later accounts and compare the contemporary information available to each side."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "reports",
+      "targets": [
+        "claim:lead-request"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#a-mineral-supply-chain-inside-a-diplomatic-exchange",
+      "reason": "Seek metal grades and receiving documents. The dated physical copy also indicates a telegram."
+    },
+    {
+      "source": "claim:lead-request",
+      "relation": "uses",
+      "targets": [
+        "evidence:korea-lead"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#a-mineral-supply-chain-inside-a-diplomatic-exchange",
+      "reason": "Seek metal grades and receiving documents. The dated physical copy also indicates a telegram."
+    },
+    {
+      "source": "research/capital-worlds/decision-records.md",
+      "relation": "reports",
+      "targets": [
+        "claim:authority-analogy"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#what-transfers-from-computers-and-the-internet",
+      "reason": "Cross local support with central review and measure reversals and decisions delegated."
+    },
+    {
+      "source": "claim:authority-analogy",
+      "relation": "uses",
+      "targets": [
+        "evidence:authority-computing"
+      ],
+      "locator": "research/capital-worlds/decision-records.md#what-transfers-from-computers-and-the-internet",
+      "reason": "Cross local support with central review and measure reversals and decisions delegated."
+    }
+  ]
+}
