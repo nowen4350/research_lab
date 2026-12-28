@@ -245,6 +245,7 @@ verify-proofs:
     cd proofs && lake env lean CheckAgency.lean
     cd proofs && lake env lean CheckAsiaIndex.lean
     cd proofs && lake env lean CheckFactoryLoop.lean
+    cd proofs && lake env lean CheckThroughput.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1314,6 +1315,19 @@ verify-factoryloop:
 
 verify-factoryloop-data root=".local":
     PYTHONPATH=. uv run --locked --offline python research/leverage/factoryloop.py --root {{quote(root)}}
+
+verify-cached-throughput packages:
+    test -d {{quote(packages)}}/mathlib/.lake/build
+    mkdir -p proofs/.lake
+    ln -sT "$(realpath {{quote(packages)}})" proofs/.lake/packages
+    cd proofs && lake build Studies.Throughput && lake env lean CheckThroughput.lean
+
+verify-throughput:
+    PYTHONPATH=. uv run --locked --offline python research/leverage/throughput.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/leverage/test_throughput.py
+
+verify-throughput-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/leverage/throughput.py --root {{quote(root)}}
 
 verify-cached-race packages:
     test -d {{quote(packages)}}/mathlib/.lake/build

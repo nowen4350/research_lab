@@ -1,0 +1,318 @@
+{
+  "nodes": [
+    {
+      "id": "claim:throughput-coaters",
+      "title": "All four cross-site matches at two CATL buyers reverse order between dispatch and acceptance. The faster group takes 5.55 more months overall.",
+      "status": "observed",
+      "test": "Repeat by order cohort including open projects and compare electronically dated production trials."
+    },
+    {
+      "id": "claim:throughput-receipt",
+      "title": "Zenergy suppliers describe staggered coater acceptance and overlapping mixer trials. Formal acceptance dates alone cannot time first output.",
+      "status": "observed",
+      "test": "Link identical serial numbers through the first conforming lot and customer shipment."
+    },
+    {
+      "id": "claim:throughput-plants",
+      "title": "Keeping prior utilization predicts falling output across two Changshu sites while actual cell production rises.",
+      "status": "observed",
+      "test": "Rebuild all four observations using the period capacities and the prior printed utilization."
+    },
+    {
+      "id": "claim:throughput-labor",
+      "title": "Growth in EV GWh per group employee changes sign with the employment denominator. All-product volume improves under both conventions.",
+      "status": "conditional",
+      "test": "Recover hours, outsourcing and inventories by line and product."
+    },
+    {
+      "id": "claim:throughput-share",
+      "title": "Around 77 percent of Zenergy’s H1 installation gain exceeds growth at constant share. Matched names lost at least 14.95 GWh in aggregate contractions.",
+      "status": "conditional",
+      "test": "Compare Alliance revisions and supplier attribution across both vintages."
+    },
+    {
+      "id": "claim:throughput-uptime",
+      "title": "At 93.5 percent availability diagnosis accelerated from 600 to 8 minutes must cover at least 678 thousandths of downtime to match 220 to 230 wafers per hour.",
+      "status": "conditional",
+      "test": "Recover critical-path minutes by failure and compare to a rate upgrade at constant yield."
+    },
+    {
+      "id": "claim:throughput-forward",
+      "title": "Test 18.51 GWh of total group deliveries for H1 2027 against 13.01 and 21.61.",
+      "status": "conditional",
+      "test": "Check the first comparable HKEX interim disclosure by end-2027 and record all absolute errors."
+    },
+    {
+      "id": "assumption:throughput-labor",
+      "title": "Comparable power battery categories and group employment endpoints proxy exposure, with unknown hiring timing.",
+      "status": "scenario",
+      "test": "Collect pay-period headcounts, line hours and contractor coverage."
+    },
+    {
+      "id": "assumption:throughput-matching",
+      "title": "The two installation tables have comparable coverage and stable identity for exact common labels.",
+      "status": "scenario",
+      "test": "Compare supplier assignment, chemistry exclusions and group changes in the primary data."
+    },
+    {
+      "id": "assumption:throughput-calendar",
+      "title": "Fixed good yield and interruptions per batch, critical analysis time, downstream slack and no concurrent work for the numerical scenario.",
+      "status": "scenario",
+      "test": "Allow a waiting part or a fixed count of failures per calendar period."
+    },
+    {
+      "id": "assumption:throughput-ramp",
+      "title": "The planned increment is fully effective throughout H1 2027 at unchanged deliveries per headline GWh.",
+      "status": "scenario",
+      "test": "Compare the opening date and demand independently without revising the locked forecasts."
+    },
+    {
+      "id": "model:throughput-time",
+      "title": "Cross multiply equal-quality rates and cap recoverable time at excess duration over the parallel task.",
+      "status": "scenario",
+      "test": "Test zero time saved on a nonbinding task or when a part arrives later."
+    },
+    {
+      "id": "model:throughput-share",
+      "title": "Pool unmatched volumes and bound shortfalls by maximal overlap and disjoint suppliers.",
+      "status": "scenario",
+      "test": "Enumerate two-label refinements and examine the effect of richer identity data."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/leverage/throughput.md",
+      "relation": "reports",
+      "targets": [
+        "claim:throughput-coaters",
+        "claim:throughput-receipt",
+        "claim:throughput-plants",
+        "claim:throughput-labor",
+        "claim:throughput-share",
+        "claim:throughput-uptime",
+        "claim:throughput-forward"
+      ],
+      "locator": "research/leverage/throughput.md#replay",
+      "reason": "Track what is observed, what depends on timing and which outcome remains open."
+    },
+    {
+      "source": "research/leverage/throughput.md",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput.py",
+        "research/leverage/throughput.json",
+        "research/leverage/throughput-files.json",
+        "research/leverage/test_throughput.py",
+        "proofs/CheckThroughput.lean"
+      ],
+      "locator": "research/leverage/throughput.md#replay",
+      "reason": "Rebuild the table extracts, predictions and timing comparisons."
+    },
+    {
+      "source": "research/leverage/throughput.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/factoryloop.md",
+        "research/constraint-tests/launch.md",
+        "claim:factory-dates",
+        "claim:factory-learning"
+      ],
+      "locator": "research/leverage/throughput.md#what-would-change-the-conclusion",
+      "reason": "Replace hypothetical kits with separate dates for orders, acceptance and physical production."
+    },
+    {
+      "source": "claim:throughput-coaters",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput-files.json#/jtfile",
+        "research/leverage/throughput-files.json#/catl",
+        "field:research/leverage/throughput.json#/results/november/gap_months",
+        "field:research/leverage/throughput.json#/results/november/gap_equal_revenue",
+        "field:research/leverage/throughput.json#/results/periods/2025-02/post_longer"
+      ],
+      "locator": "research/leverage/throughput.md#an-unusually-close-comparison",
+      "reason": "Jiatuo pp. 5–10 and CATL pp. 6 and 208 identify the buyer, cohort, length and stage."
+    },
+    {
+      "source": "claim:throughput-receipt",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput-files.json#/jtfile",
+        "research/leverage/throughput-files.json#/power",
+        "research/leverage/throughput-files.json#/ipo",
+        "field:research/leverage/throughput.json#/results/mixer_days/launch_to_acceptance"
+      ],
+      "locator": "research/leverage/throughput.md#what-a-signature-misses",
+      "reason": "Jiatuo pp. 5 and 10, accountant response 8-2-2-51 onward and prospectus p. 46 connect the customer only."
+    },
+    {
+      "source": "claim:throughput-receipt",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Throughput.late"
+      ],
+      "locator": "research/leverage/throughput.md#what-a-signature-misses",
+      "reason": "Even a zero first stage misses the reference if the second stage does not change."
+    },
+    {
+      "source": "claim:throughput-plants",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput-files.json#/ipo",
+        "field:research/leverage/throughput.json#/results/plants/aggregate_by_year/0/2",
+        "field:research/leverage/throughput.json#/results/plants/aggregate_by_year/1/2"
+      ],
+      "locator": "research/leverage/throughput.md#give-the-forecast-actual-capacity",
+      "reason": "Cell sites and standard capacities at p. 290, excluding packs."
+    },
+    {
+      "source": "claim:throughput-labor",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput-files.json#/ipo",
+        "research/leverage/throughput-files.json#/h25",
+        "research/leverage/throughput-files.json#/ar",
+        "research/leverage/throughput-files.json#/h26",
+        "field:research/leverage/throughput.json#/results/labor/ev_per_end_pct",
+        "field:research/leverage/throughput.json#/results/labor/ev_per_midpoint_pct",
+        "field:research/leverage/throughput.json#/results/labor/all_per_midpoint_pct"
+      ],
+      "locator": "research/leverage/throughput.md#what-automation-bought",
+      "reason": "Match shipments to June and midpoint group employment separately."
+    },
+    {
+      "source": "claim:throughput-labor",
+      "relation": "assumes",
+      "targets": [
+        "assumption:throughput-labor"
+      ],
+      "locator": "research/leverage/throughput.md#what-automation-bought",
+      "reason": "Audit scope and timing before interpreting the ratio."
+    },
+    {
+      "source": "claim:throughput-share",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput-files.json#/a25",
+        "research/leverage/throughput-files.json#/rank26",
+        "research/leverage/throughput-files.json#/g26",
+        "research/leverage/throughput-files.json#/h26",
+        "model:throughput-share",
+        "field:research/leverage/throughput.json#/results/market/zenergy_residual_fraction",
+        "field:research/leverage/throughput.json#/results/market/contractions_gwh/0"
+      ],
+      "locator": "research/leverage/throughput.md#where-the-extra-batteries-went",
+      "reason": "Keep domestic allocations, a passenger comparison and company shipments separate."
+    },
+    {
+      "source": "claim:throughput-share",
+      "relation": "assumes",
+      "targets": [
+        "assumption:throughput-matching"
+      ],
+      "locator": "research/leverage/throughput.md#where-the-extra-batteries-went",
+      "reason": "Transfer categories only across compatible periods."
+    },
+    {
+      "source": "model:throughput-share",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput.py",
+        "research/leverage/test_throughput.py"
+      ],
+      "locator": "research/leverage/throughput.md#where-the-extra-batteries-went",
+      "reason": "Check pooled residual volumes against 1,250 small cases."
+    },
+    {
+      "source": "claim:throughput-uptime",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput-files.json#/agm26",
+        "research/leverage/throughput-files.json#/up",
+        "research/leverage/throughput-files.json#/availcase",
+        "model:throughput-time",
+        "field:research/leverage/throughput.json#/results/service/q4_2024/required_share",
+        "field:research/leverage/throughput.json#/results/service/q4_2019/required_share"
+      ],
+      "locator": "research/leverage/throughput.md#a-numerical-hurdle-for-euv",
+      "reason": "Separate the diagnostic demonstration, NXE upgrade and historical fleet."
+    },
+    {
+      "source": "claim:throughput-uptime",
+      "relation": "assumes",
+      "targets": [
+        "assumption:throughput-calendar"
+      ],
+      "locator": "research/leverage/throughput.md#a-numerical-hurdle-for-euv",
+      "reason": "Interpret the exact arithmetic only in the specified calendar."
+    },
+    {
+      "source": "model:throughput-time",
+      "relation": "uses",
+      "targets": [
+        "lean:ResearchLab.TimeRecovery.matchesRate",
+        "research/leverage/throughput.py"
+      ],
+      "locator": "research/leverage/throughput.md#a-numerical-hurdle-for-euv",
+      "reason": "Calendar durations must stay positive for the rate interpretation."
+    },
+    {
+      "source": "claim:throughput-uptime",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.TimeRecovery.threshold",
+        "lean:ResearchLab.TimeRecovery.parallel",
+        "lean:ResearchLab.TimeRecovery.attainable",
+        "lean:Studies.Throughput.crossover",
+        "lean:Studies.Throughput.instant"
+      ],
+      "locator": "research/leverage/throughput.md#a-numerical-hurdle-for-euv",
+      "reason": "Distinguish possible, binding and instantaneous improvements."
+    },
+    {
+      "source": "claim:throughput-forward",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput-files.json#/ipo",
+        "research/leverage/throughput-files.json#/h25",
+        "research/leverage/throughput-files.json#/ar",
+        "research/leverage/throughput-files.json#/h26",
+        "research/leverage/throughput-prediction.json",
+        "research/leverage/throughput.py"
+      ],
+      "locator": "research/leverage/throughput.md#a-test-that-can-fail",
+      "reason": "Preserve a prospective forecast with explicit resolution, competing points and tie handling."
+    },
+    {
+      "source": "claim:throughput-forward",
+      "relation": "assumes",
+      "targets": [
+        "assumption:throughput-ramp"
+      ],
+      "locator": "research/leverage/throughput.md#a-test-that-can-fail",
+      "reason": "Keep the capacity scaling hypothesis distinguishable from the scoring rule."
+    },
+    {
+      "source": "q:capacity.factory",
+      "relation": "context",
+      "targets": [
+        "claim:throughput-labor",
+        "claim:throughput-plants",
+        "claim:throughput-uptime",
+        "claim:throughput-receipt"
+      ],
+      "locator": "research/leverage/throughput.md#what-would-change-the-conclusion",
+      "reason": "Measured times and accounting proxies leave comparable cost per accepted unit unresolved."
+    },
+    {
+      "source": "q:capacity.robots",
+      "relation": "context",
+      "targets": [
+        "claim:throughput-coaters",
+        "claim:throughput-uptime"
+      ],
+      "locator": "research/leverage/throughput.md#what-would-change-the-conclusion",
+      "reason": "Test commissioning and autonomous recovery against actual factory schedules."
+    }
+  ]
+}

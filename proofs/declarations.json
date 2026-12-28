@@ -10458,6 +10458,38 @@
       "path": "proofs/ResearchLab/Information/ThresholdMenu.lean",
       "uses": []
     },
+    "ResearchLab.TimeRecovery.attainable": {
+      "kind": "theorem",
+      "line": 37,
+      "path": "proofs/ResearchLab/Economics/TimeRecovery.lean",
+      "uses": [
+        "ResearchLab.TimeRecovery.parallel"
+      ]
+    },
+    "ResearchLab.TimeRecovery.matchesRate": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/TimeRecovery.lean",
+      "uses": []
+    },
+    "ResearchLab.TimeRecovery.parallel": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/TimeRecovery.lean",
+      "uses": [
+        "ResearchLab.DeliveryWindow.ready_shift",
+        "ResearchLab.TimeRecovery.matchesRate",
+        "ResearchLab.TimeRecovery.threshold"
+      ]
+    },
+    "ResearchLab.TimeRecovery.threshold": {
+      "kind": "theorem",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/TimeRecovery.lean",
+      "uses": [
+        "ResearchLab.TimeRecovery.matchesRate"
+      ]
+    },
     "ResearchLab.TwoDates.Period": {
       "kind": "structure",
       "line": 8,
@@ -19661,6 +19693,30 @@
         "Studies.ThreatRanking.trade"
       ]
     },
+    "Studies.Throughput.crossover": {
+      "kind": "theorem",
+      "line": 10,
+      "path": "proofs/Studies/Throughput.lean",
+      "uses": [
+        "ResearchLab.TimeRecovery.matchesRate",
+        "ResearchLab.TimeRecovery.threshold"
+      ]
+    },
+    "Studies.Throughput.instant": {
+      "kind": "theorem",
+      "line": 16,
+      "path": "proofs/Studies/Throughput.lean",
+      "uses": [
+        "ResearchLab.TimeRecovery.matchesRate",
+        "ResearchLab.TimeRecovery.threshold"
+      ]
+    },
+    "Studies.Throughput.late": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/Studies/Throughput.lean",
+      "uses": []
+    },
     "Studies.Trade.bounded_gain": {
       "kind": "theorem",
       "line": 23,
@@ -21057,6 +21113,7 @@
     "proofs/ResearchLab/Economics/Standing.lean": "5c2427417e24970c0a25c6bd3068cdb9a388866ebc14ae0df9fe11c281c0b370",
     "proofs/ResearchLab/Economics/Stocks.lean": "f37a37ab8312465fa9a6e1dff3feb30bd55312c571b04182a5c02a728c7fea2b",
     "proofs/ResearchLab/Economics/SupportRisk.lean": "4ec5cbd0441f0ebfbbf93fb345bc74b269a992a2ea3ef6e8b81f40a767e8753e",
+    "proofs/ResearchLab/Economics/TimeRecovery.lean": "dfc7f836543cdca66a234b0f515d52e093593345af34855784aea2fbc3828031",
     "proofs/ResearchLab/Economics/TwoDates.lean": "12d85cef962ac72392f8339fa196ffb8f9726643297bdd4ea88bef6e8db1d866",
     "proofs/ResearchLab/Economics/UnitValues.lean": "aa73f4861108351a36bc694a750cda8f73344336f62b40f659feb779c4299f45",
     "proofs/ResearchLab/Economics/VerifiedSignal.lean": "b8aa8d11f7dd57e17249005d017765757c47e176ea184113ea532f65325d0477",
@@ -21165,6 +21222,7 @@
     "proofs/Studies/Survival.lean": "0b77d1e6a4720f21f7c63492fe2505da93ab92132c2e7cb95c8728eedb7dd121",
     "proofs/Studies/ThaiClock.lean": "b30bd3ac7c576a25e94e454640869991f691f8df86e9874362b380716aff2311",
     "proofs/Studies/ThreatRanking.lean": "980f6ebea2227e6d661943de89160b9ff8a7a8c0b646bdd0d0db94b5d6573645",
+    "proofs/Studies/Throughput.lean": "5483b3fffa8f28ed087cc62f53b7ce64ae77c65baf707498c535293d8c9d4232",
     "proofs/Studies/Trade.lean": "41c03628b9f3d01a610f579c3f99682054de93a106bb7e7bce0c24494708727a",
     "proofs/Studies/TradeExposure.lean": "b3e158ed57da6b64661ad2073334b452ef5dbb888dcece89c6087da69d06f824",
     "proofs/Studies/TradeScale.lean": "ceda6855e71062ff62a90688fc0e6bcc92de7c3540b892d78b3136517d2af5e2",
