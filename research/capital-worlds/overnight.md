@@ -123,6 +123,8 @@ If the wider design wins at matched cost and quality across unseen lots, measure
 
 ## Replay
 
+The [frozen release](../../releases/overnight-v1.json) pins the tested code, checks and all 18 inputs.
+
 - `just verify-overnight` runs the [bench scenarios](overnight.py), 16 shorter games and tests from Git. [Results](overnight-results.json).
 - `just verify-overnight-depth` recomputes [both long games](overnight-depth.json) offline. Allow about two minutes on the lab host.
 - `just verify-overnight-data .local` checks 18 files in `.local/overnight/v1/` against the [ledger](overnight-inputs.json) and runs the [hardware analysis](overnight_evidence.py). It checks 74 passages or columns. The three tables share revision `55b80cf4`. Data, paper and authors' summaries of the same builds count as one evidence source.
