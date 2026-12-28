@@ -61,6 +61,8 @@ The best next test is a dated choice among actual alternatives. Recover the prop
 
 ## Replay
 
+The [frozen study](../../releases/tariff-choice-v1.json) pins the paper version, source digests and checks. Run `just replay tariff-choice-v1 tariff-choice` or `just replay tariff-choice-v1 tariff-choice-data` with the archive.
+
 Run `just verify-tariff-choice` on the saved rows and `just verify-tariff-choice-data .local` with four files under `.local/target-game/v1/`. Run `just verify-proofs` for the four [Lean checks](../../proofs/CheckTariffChoice.lean). The [source ledger](tariff-inputs.json) records the local searches and PDF pages. The [tests](test_tariff_choice.py) compare inverse intervals to direct scoring, check every rounding corner and vary attempt and execution rates separately.
 
 This was a one-paper exploratory reconstruction selected after reading the finding. The success criterion was to isolate which conclusions survive changes in beliefs, the comparison set, reporting precision and the paper's own model variants. No held-out prediction or historical motive was scored.
