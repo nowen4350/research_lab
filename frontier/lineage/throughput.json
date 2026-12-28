@@ -77,6 +77,18 @@
       "title": "Pool unmatched volumes and bound shortfalls by maximal overlap and disjoint suppliers.",
       "status": "scenario",
       "test": "Enumerate two-label refinements and examine the effect of richer identity data."
+    },
+    {
+      "id": "evidence:throughput-nanjing",
+      "title": "Zenergy reports a Nanjing width limit below 200 mm and a buyer's plan for a 225 mm cell before deliveries stopped.",
+      "status": "observed",
+      "test": "Check the unchanged line's engineering limits, product revision and dated lot records. Treat buyer intent separately from booked orders."
+    },
+    {
+      "id": "claim:throughput-fit",
+      "title": "Restoring the old customer alone would leave the unchanged Nanjing line unable to supply its intended wider product.",
+      "status": "conditional",
+      "test": "Check later equipment changes, alternative specifications or transfer to a different site before applying this to another customer."
     }
   ],
   "links": [
@@ -322,6 +334,42 @@
       ],
       "locator": "research/leverage/throughput.md#replay",
       "reason": "Recover the unscored forecast, equipment tables, primary papers and proof checks from the same revision."
+    },
+    {
+      "source": "evidence:throughput-nanjing",
+      "relation": "uses",
+      "targets": [
+        "research/leverage/throughput-files.json#/ipo"
+      ],
+      "locator": "research/leverage/throughput.md#the-buyer-that-outgrew-its-line",
+      "reason": "Prospectus pp. 287–288 for the 91% customer, width constraint and retooling cost. Page 335 dates the interruption."
+    },
+    {
+      "source": "claim:throughput-plants",
+      "relation": "context",
+      "targets": [
+        "evidence:throughput-nanjing"
+      ],
+      "locator": "research/leverage/throughput.md#the-buyer-that-outgrew-its-line",
+      "reason": "A separately disclosed reason the inactive site could not automatically serve the buyer's planned next product. The plant calculations use p. 290."
+    },
+    {
+      "source": "research/leverage/throughput.md",
+      "relation": "reports",
+      "targets": [
+        "claim:throughput-fit"
+      ],
+      "locator": "research/leverage/throughput.md#the-buyer-that-outgrew-its-line",
+      "reason": "Keep the intended job, line and geometry fixed to isolate whether restoring demand suffices."
+    },
+    {
+      "source": "claim:throughput-fit",
+      "relation": "uses",
+      "targets": [
+        "evidence:throughput-nanjing"
+      ],
+      "locator": "research/leverage/throughput.md#the-buyer-that-outgrew-its-line",
+      "reason": "Compare the customer's indicated width with the stated mechanical range of this specific line."
     }
   ]
 }
