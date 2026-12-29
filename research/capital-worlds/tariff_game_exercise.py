@@ -460,3 +460,58 @@ def test_lottery_bounds_against_full_finite_matrix():
                 )
                 assert float(low) - 1e-8 <= -truth.fun <= float(high) + 1e-8
                 assert low <= high and high - low < 1e-10
+
+
+def test_allocation_normalizes_after_mixing_and_common_log_odds_cancel():
+    from tariff_game_allocation_predict import Choice, conditional
+
+    g = Choice(np.arange(2), np.eye(2, dtype=int))
+    # Joint probabilities for either singleton, with crossed state dependence.
+    p = np.array([[0.8, 0.6], [0.2, 0.7]])
+    s = np.stack((1 - p, p / 2, p / 2), axis=2)
+    truth = np.array([p[0] @ (1 - p[1]), p[1] @ (1 - p[0])])
+    answer = conditional(s, g)
+    np.testing.assert_allclose(answer, truth / truth.sum(), atol=1e-14)
+    wrong = (p[0] * (1 - p[1]) / (p[0] * (1 - p[1]) + p[1] * (1 - p[0]))).mean()
+    assert abs(answer[0] - wrong) > 0.01
+    with pytest.raises(ValueError, match="cancel"):
+        conditional(s, g, cancel=True)
+    odds = np.array([[2.0, 20.0], [1.0, 10.0]])
+    p = odds / (1 + odds)
+    s = np.stack((1 - p, p * 0.25, p * 0.75), axis=2)
+    np.testing.assert_allclose(conditional(s, g, cancel=True), [2 / 3, 1 / 3], atol=1e-14)
+
+
+def test_allocation_fit_training_boundary_and_gradient():
+    from dataclasses import replace
+
+    from tariff_game_allocation_predict import forecast, likelihood, strata
+
+    data, _ = example()
+    data = replace(data, history=np.zeros_like(data.history))
+    listed = np.arange(len(data.x)) % 4 < 2
+    groups = strata(data, listed)
+    assert len(groups) == 30 and all(g.alternatives.shape == (6, 4) for g in groups)
+    train, test = next(splits(data, "sector"))
+    alternative = listed.copy()
+    alternative[test] = ~alternative[test]
+    first, diag = forecast(data, listed, groups, "sector")
+    other, _ = forecast(data, alternative, strata(data, alternative), "sector")
+    assert diag["fits"] == 20 and diag["max_gradient"] < 1e-6
+    checked = 0
+    for i, g in enumerate(groups):
+        if g.rows[0] in test:
+            checked += 1
+            for name in first:
+                np.testing.assert_array_equal(first[name][i], other[name][i])
+    assert checked == 6
+    x = np.random.default_rng(81).normal(size=(len(listed), 5))
+    with pytest.raises(ValueError, match="boundary"):
+        likelihood(x, groups, train, listed[train])
+    source = [g for g in groups if g.rows[0] in train]
+    obj = likelihood(x, source, train, listed[train])
+    b = np.array([0.3, -0.6, 0.1, 0.4, 0.2])
+    h = 1e-5
+    fd = [(obj(b + h * d)[0] - obj(b - h * d)[0]) / (2 * h) for d in np.eye(len(b))]
+    np.testing.assert_allclose(fd, obj(b)[1], atol=1e-9)
+    assert obj(np.zeros_like(b))[0] == pytest.approx(np.log(6) / 4)
