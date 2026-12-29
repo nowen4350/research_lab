@@ -1,6 +1,7 @@
 """Offline checks. Run explicitly because this study owns only trade_signal* files."""
 
 import itertools
+import math
 import subprocess
 import unittest
 from pathlib import Path
@@ -8,8 +9,10 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import duckdb
+import numpy as np
 from trade_signal_data import CN, JP, PRIVATE, US, Market, Route, World, annual, project
 from trade_signal_events import counts, event, exposed
+from trade_signal_fit import SCALE, design, features, origins, predict, ridge, train
 
 
 class Projection(unittest.TestCase):
@@ -96,6 +99,72 @@ class Changes(unittest.TestCase):
             counts({}, {})
         with self.assertRaises(ValueError):
             Market.build({})
+
+
+class Forecasts(unittest.TestCase):
+    def test_no_current_year_denominator(self):
+        old = {"010101": sample(20_000, 50_000)}
+        lag = {"010101": sample(10_000, 55_000)}
+        data = {2020: old, 2021: lag}
+        (pre,) = origins(data, 2022, False)
+        (post,) = origins(data, 2022, True)
+        self.assertAlmostEqual(pre.x["us_share"], 2 / 13)
+        self.assertAlmostEqual(post.x["us_share"], 2 / 7)
+        self.assertEqual(post.gap, 10_000)
+        self.assertEqual(post.x["filled"], 0)
+        for current in (sample(10_000, 60_000), sample(300_000, 60_000), sample(None, 60_000)):
+            self.assertTrue(post.label("later", current))
+            self.assertFalse(post.label("later", sample(current.us.kg, 59_999)))
+        self.assertIsNone(post.label("later", sample(5000, None)))
+        self.assertIsNone(pre.label("full", sample(7100, 60_000)))
+        self.assertTrue(pre.label("full", sample(7000, 58_000)))
+        with self.assertRaises(ValueError):
+            post.label("loss", lag[pre.hs])
+        with self.assertRaises(ValueError):
+            pre.label("later", lag[pre.hs])
+        with self.assertRaises(ValueError):
+            origins({2021: lag, 2020: lag}, 2022, True)
+
+    def test_share_concentration_and_unknowns(self):
+        x = features(sample(10_000, 100, 300), sample(None, None))
+        self.assertAlmostEqual(x["hhi"], 0.625)
+        self.assertAlmostEqual(x["large"], 0.75)
+        self.assertEqual(x["us_unknown"], 1)
+        self.assertEqual(x["a_unknown"], 1)
+        self.assertTrue(all(math.isfinite(v) for v in features(sample(10_000), None).values()))
+        with self.assertRaises(ValueError):
+            features(sample(10_000, None), None)
+
+    def test_fit_failures(self):
+        with self.assertRaises(ValueError):
+            ridge(np.ones((5, 2)), np.zeros(5))
+        with self.assertRaises(ValueError):
+            ridge(np.array([[1.0, np.nan], [1, 2]]), np.array([1, 0]))
+        b = ridge(np.ones((4, 1)), np.array([0, 0, 0, 1]))
+        self.assertAlmostEqual(b[0], math.log(1 / 3))
+
+    def test_training_stops_and_scaler_frozen(self):
+        data = {}
+        for y in range(2017, 2022):
+            data[y] = {
+                f"{n + 1:06d}": sample(
+                    (30_000, 12_000)[(n + y) % 2], (10_000, 15_000, 35_000)[(n + y) % 3]
+                )
+                for n in range(12)
+            }
+        fits, sizes = train(data)
+        self.assertEqual(sizes["loss"], (36, 18))
+        scores = predict(fits, data, 2022)
+        self.assertEqual(len(scores["later"]), 6)
+        self.assertEqual(scores["loss"][0][1]["pool"], SCALE // 2)
+        data[2022] = {"000001": sample(1, 10**12)}
+        newer, updated = train(data)
+        self.assertEqual(sizes, updated)
+        self.assertEqual(scores, predict(newer, data, 2022))
+        rows = [r for r, _ in scores["loss"]]
+        _, stats = design(rows, ("us_size",), [])
+        first, _ = design(rows[:1], ("us_size",), [], stats)
+        self.assertAlmostEqual(abs(first[0, 1]), 1)
 
 
 if __name__ == "__main__":
