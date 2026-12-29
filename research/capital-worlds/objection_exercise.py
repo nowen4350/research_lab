@@ -48,3 +48,91 @@ def test_committed_array_order():
     a = np.array([[1, 0, 2], [0, 3, 0]], dtype=float)
     assert fp(a) != fp(a[::-1]) != fp(a.ravel())
     assert fp(a) == fp(a.astype(">f8"))
+
+
+def test_reversal_score_gradient_and_intercepts():
+    from objection_contrast import oracle
+    from objection_extension import objective as later
+
+    rng = np.random.default_rng(410)
+    x = rng.normal(size=(360, 8))
+    x[:, :3] = np.tile(np.eye(3), (120, 1))
+    theta = rng.normal(size=x.shape[1])
+    offset = rng.normal(size=(120, 3))
+    y = rng.integers(0, 2, size=offset.shape)
+    y[:, 0] = 0
+    _, grad = later(theta, x, y, 2, offset)
+    for e, g in zip(np.eye(len(theta)) * 1e-5, grad, strict=True):
+        args = (x, y, 2, offset)
+        delta = later(theta + e, *args)[0] - later(theta - e, *args)[0]
+        assert delta / 2e-5 == pytest.approx(g, abs=1e-6)
+    q = oracle(y, expit(offset))
+    np.testing.assert_allclose(q.sum(axis=0), y.sum(axis=0))
+    assert not np.any(q[:, 0])
+    for j in (1, 2):
+        np.testing.assert_array_equal(q[:, j].argsort(), offset[:, j].argsort())
+
+
+def test_partition_lp_against_assignments():
+    from dataclasses import replace
+    from datetime import timedelta
+
+    from objection_primal import direct
+    from objection_quarters import timing_limits
+    from objection_supply import AK, US
+    from test_objection_supply import order
+
+    targets = {
+        2018: ([2784, 2841, 2933], [5626, 8558]),
+        2019: ([3075, 2984, 2783], [6059, 8842]),
+    }
+    rng = np.random.default_rng(232)
+    for n in [3, 5, 7]:
+        loans = [order(1, 7e6)]
+        for j in range(n):
+            base = order(2 + j, float(rng.uniform(5e4, 1e6)), buyer="ANOTHER")
+            labs = US + AK
+            sites = tuple(labs[k] for k in rng.choice(len(labs), size=3, replace=False))
+            req = replace(base.req, day=base.req.day + timedelta(days=int(rng.integers(-80, 80))))
+            loans.append(replace(base, req=req, sites=sites))
+        sharp = timing_limits(loans, targets, priority=True)
+        assert sharp["max_primal_dual_residual"] < 1e-6
+        low, high = sharp["service_ratio_range"]
+        assert 0 <= low <= high
+        assert direct(loans, targets)["ratio"] == pytest.approx(high, abs=1e-8)
+        for f in (1, 0.75):
+            lo, hi = sharp["priority"]["pro_rata"][f"other_ratio_{f:g}"]
+            assert lo is None or lo <= hi
+            assert direct(loans, targets, True, f)["ratio"] == pytest.approx(hi, abs=1e-8)
+        unconstrained = timing_limits(loans, None)
+        a, b = unconstrained["service_ratio_range"]
+        assert a <= low + 1e-8 and b >= high - 1e-8
+    with pytest.raises(ValueError, match="infeasible"):
+        timing_limits(loans, targets, tolerance=0)
+
+
+def test_neighborhood_compression_matches_subsets():
+    from datetime import date, timedelta
+    from itertools import combinations
+
+    from objection_flow import Lot
+    from objection_quarters import inequalities
+    from objection_supply import NET
+
+    day = date(2018, 5, 21)
+    slots = [(k, day, day + timedelta(days=1), 1) for k in "ABC"]
+    jobs = [
+        Lot(day, day + timedelta(days=1), tuple(v), i * 1000 * NET)
+        for i, v in enumerate(("A", "AB", "A", "BC", "C", "ABC"), 1)
+    ]
+    n, rows, sums = inequalities(jobs, slots)
+    assert n == 5
+    exact = {}
+    for i in range(1, len(jobs) + 1):
+        for items in combinations(jobs, i):
+            coverage = set().union(*(j.plants for j in items))
+            key = tuple(int(p in coverage) for p in "ABC")
+            exact[key] = max(exact.get(key, 0), sum(j.demand for j in items) / 1000 / NET)
+    for row, qty in zip(rows, sums, strict=True):
+        assert exact.pop(tuple(row)) == pytest.approx(qty)
+    assert not exact
