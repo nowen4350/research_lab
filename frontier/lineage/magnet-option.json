@@ -225,6 +225,13 @@
     },
     {
       "source": "research/capital-worlds/magnets.md",
+      "relation": "uses",
+      "targets": ["research/capital-worlds/magnet_audit.py"],
+      "locator": "research/capital-worlds/magnets.md#replay",
+      "reason": "Check the reported dispatch and regret results independently by maximum flow and linear programming after compilation."
+    },
+    {
+      "source": "research/capital-worlds/magnets.md",
       "relation": "context",
       "targets": [
         "q:capacity.cumulative", "q:capacity.graph", "research/production-graph/product_graph.py",
