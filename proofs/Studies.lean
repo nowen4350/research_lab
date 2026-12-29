@@ -122,3 +122,4 @@ import Studies.GrantDepth
 import Studies.ResponseBound
 import Studies.SoyCalendar
 import Studies.MagnetOption
+import Studies.CivilReserve

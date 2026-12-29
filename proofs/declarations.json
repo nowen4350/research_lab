@@ -1469,6 +1469,27 @@
       "path": "proofs/ResearchLab/Economics/CheapTalk.lean",
       "uses": []
     },
+    "ResearchLab.CivilReserve.bound": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/CivilReserve.lean",
+      "uses": [
+        "ResearchLab.CivilReserve.cost",
+        "ResearchLab.CivilReserve.credit"
+      ]
+    },
+    "ResearchLab.CivilReserve.cost": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/CivilReserve.lean",
+      "uses": []
+    },
+    "ResearchLab.CivilReserve.credit": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/CivilReserve.lean",
+      "uses": []
+    },
     "ResearchLab.Claimants.Market": {
       "kind": "def",
       "line": 14,
@@ -14224,6 +14245,55 @@
         "Studies.Cargo.receipts"
       ]
     },
+    "Studies.CivilReserve.available": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/CivilReserve.lean",
+      "uses": []
+    },
+    "Studies.CivilReserve.equipmentBill": {
+      "kind": "def",
+      "line": 8,
+      "path": "proofs/Studies/CivilReserve.lean",
+      "uses": []
+    },
+    "Studies.CivilReserve.importBill": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/CivilReserve.lean",
+      "uses": []
+    },
+    "Studies.CivilReserve.serviceBill": {
+      "kind": "def",
+      "line": 7,
+      "path": "proofs/Studies/CivilReserve.lean",
+      "uses": []
+    },
+    "Studies.CivilReserve.sums": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/CivilReserve.lean",
+      "uses": [
+        "Studies.CivilReserve.available",
+        "Studies.CivilReserve.equipmentBill",
+        "Studies.CivilReserve.importBill",
+        "Studies.CivilReserve.serviceBill"
+      ]
+    },
+    "Studies.CivilReserve.threshold": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/CivilReserve.lean",
+      "uses": [
+        "ResearchLab.CivilReserve.bound",
+        "ResearchLab.CivilReserve.cost",
+        "ResearchLab.CivilReserve.credit",
+        "Studies.CivilReserve.available",
+        "Studies.CivilReserve.equipmentBill",
+        "Studies.CivilReserve.importBill",
+        "Studies.CivilReserve.serviceBill"
+      ]
+    },
     "Studies.Collective.comparison": {
       "kind": "theorem",
       "line": 8,
@@ -23695,6 +23765,7 @@
     "proofs/ResearchLab/Economics/CapitalLead.lean": "a8567abcab6bfb4069a3eaaba68d89845006a298c5da6d9e5f95e70ecbb8c9f3",
     "proofs/ResearchLab/Economics/CapitalService.lean": "233e44e532bc1532d318b82c12e947e1a94d2fa633e86db7cf466f8bcb6b88fe",
     "proofs/ResearchLab/Economics/CheapTalk.lean": "4575da7e74603069f367a14c4a39edc5604fa46a27dca9bc08c2b9e723930463",
+    "proofs/ResearchLab/Economics/CivilReserve.lean": "e1f5b587a57fef09b6540d9c07b830650166c7e1d4a9aa3c6f04219eafc2c874",
     "proofs/ResearchLab/Economics/Claimants.lean": "6b02c96f454cb80ec0a28811d83d60c5074adcb6ddb61ffd4a9969083ba42aa1",
     "proofs/ResearchLab/Economics/Cohorts.lean": "e4c0a3ab64efb841d85744fffe7338a0f7be16bff4ec9e32457b9ee5ceecc9ed",
     "proofs/ResearchLab/Economics/Coincident.lean": "e900596e00c2ec97449ce11dc4afd1b7cc2253f041dcd96fb422120b5ab40e03",
@@ -23836,6 +23907,7 @@
     "proofs/Studies/CapacityChoice.lean": "2c595b6e656d51a8a5412569caa9a5757199130cf19a6b30f82ab1491b5e2b07",
     "proofs/Studies/CapitalShift.lean": "4a36ea393c53bae565769c9c8d5d317f9498041b2d0ec8ae3ad4492dcc2c67a3",
     "proofs/Studies/Cargo.lean": "2e3503d3f5d40f409a18e23957ca8056a263009ebad283b60f9d52038dcf0f5f",
+    "proofs/Studies/CivilReserve.lean": "c2d85e77c52b7ae65233b265187b8cb5cd6725098f19699a26e50a96946f47b9",
     "proofs/Studies/Collective.lean": "a5ef416c521e5f1df0ab7a94f203aac76463360058212373db31d58a3caa388c",
     "proofs/Studies/CommonService.lean": "0b2e2cd8fecd9a59b10b523d04adfa82f6ad9ad5780ad88c87fe0940eca48128",
     "proofs/Studies/Construction.lean": "9f8294774205ab5e287bc0fe55ab0e3737ff224e027fc3a79d7c40e35820e7cc",

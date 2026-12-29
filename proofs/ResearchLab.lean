@@ -88,6 +88,7 @@ import ResearchLab.Economics.CapitalLead
 import ResearchLab.Economics.Refusal
 import ResearchLab.Economics.DatedSupply
 import ResearchLab.Economics.ExtraStock
+import ResearchLab.Economics.CivilReserve
 import ResearchLab.Economics.QualifiedFlow
 import ResearchLab.Economics.SharedReserve
 import ResearchLab.Economics.DependencyPath

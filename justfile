@@ -262,6 +262,7 @@ verify-proofs:
     cd proofs && lake env lean CheckResponseBound.lean
     cd proofs && lake env lean CheckSoyCalendar.lean
     cd proofs && lake env lean CheckMagnetOption.lean
+    cd proofs && lake env lean CheckCivilReserve.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -1169,6 +1170,15 @@ verify-trade-stop-data root=".local":
 # Include national and joint allocations with the locked numerical dependencies.
 verify-trade-stop-market root=".local":
     PYTHONPATH=. uv run --locked --offline --script research/trade-stop/market.py --data {{quote(root)}}/trade-stop/v1
+
+# Civilian and replacement floors during a worldwide Chinese export stop.
+verify-civil-reserve:
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python -m pytest -q research/trade-stop/test_civil_reserve.py
+    python3 research/trade-stop/civil_magnets.py
+
+verify-civil-reserve-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/civil_magnets.py --evidence {{quote(root)}}/civil-reserve/v1/evidence
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=. uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/trade-stop/civil_reserve.py {{quote(root)}}/trade-stop/v1/io.tsv.gz
 
 # The Census and Japan Customs clocks are checked separately from the numerical examples.
 verify-magnet-balance:
