@@ -725,6 +725,16 @@ verify-tariff-game:
 verify-tariff-game-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/tariff_game_challenge.py --root {{quote(root)}}
 
+# Held-list filings, approvals and statements. Refit only on the sealed private inputs.
+verify-filing-signals:
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/filing_study.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_filing_*.py
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds UV_NO_DEV=0 uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python -m pytest -q research/capital-worlds/filing_exercise.py
+
+verify-filing-signals-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/filing_assignment_check.py --root {{quote(root)}}
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/filing_study.py --root {{quote(root)}}
+
 # Information from timing a tariff. The deep calculation uses exact integer masses.
 verify-tariff-learning:
     uv run --locked --offline python research/capital-worlds/tariff_learning.py

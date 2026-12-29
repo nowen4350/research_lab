@@ -82,6 +82,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Can identical tariff predictions support different US choices?](tariff-game.md) A buyer reporting game loses to a statistical control in held sectors. Changing the reward for concessions changes the answer about delay even when predictions at the observed pressure agree. [Replay](tariff-game.md#replay) with `just verify-tariff-game`.
 
+[What do US exclusion filings reveal?](filing-signals.md) A strategic model improves predictions of which products draw a request. Its advantage disappears outside plastics. Fixing applicant and product grant totals leaves no alternative assignment on linked first filings. [Replay](filing-signals.md#rebuild) with `just verify-filing-signals`.
+
 [Can an earlier tariff date pay for the information it brings?](tariff-learning.md) Solve a repeated choice under uncertainty about whether the same response rule will last. [Replay](tariff-learning.md#replay) with `just verify-tariff-learning`.
 
 [Can China replace lost US shipments?](trade_signal.md) Annual gains in imports from other origins can mask shortages within the year. [Replay](trade_signal.md#replay) with `just verify-trade-signal`.

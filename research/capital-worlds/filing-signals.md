@@ -131,6 +131,8 @@ The first two pilots were outside the later answer tests. The last two protocols
 
 ## Rebuild
 
+Run `just verify-filing-signals` for the public check and both test suites. With the 44 private inputs, `just verify-filing-signals-data .local` also checks grant assignments independently and rebuilds the results from the original files.
+
 [Lineage](../../frontier/lineage/filing-signals.json) · [Entry point](filing_study.py) · [Numerical exercises](filing_exercise.py)
 
 The numerical and aggregate checkpoint is `18d7ee1d360b4d248a1cefd3bce6b5cd94bf2347`. From the repository root, check the public recipes and totals first. The 24 ordinary tests need no numerical stack. Run the 49 numerical exercises separately.
