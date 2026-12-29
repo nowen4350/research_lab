@@ -44,7 +44,9 @@ The pooled model won 32 of 60 months against smoothing on scaled WIS but lost **
 
 The three extra signals were other-origin class volume, total imported steel volume and the relative China unit value, measured over three months against the same months a year earlier. Adding them improved scaled WIS over the restricted model while raising mean absolute error in tons. Unit values change with product mix. The ablation cannot identify a price effect.
 
-**Where it broke.** In 2021 only 19 of 36 official 80% bands covered. Even though the pooled model beat smoothing that year (0.411 versus 0.460), it lost badly in 2022 (0.369 versus 0.256). The largest official absolute miss was 44,126 tons in June 2023 carbon steel. The [scores](trade_forecast_results.json) preserve both tails and the class and year breakdowns. One pooled mean conceals loss reversals.
+**Where it broke.** In 2021 only 19 of 36 official 80% bands covered. Pooling beat smoothing that year (0.4112 versus 0.4600) and lost badly in 2022 (0.3688 versus 0.2555). The largest official absolute miss was 44,126 tons in June 2023 carbon steel. Across the primary period 21 outcomes fell below the official 80% bands and 29 above.
+
+**One year reverses the ranking.** In an exploratory check, omit each year in turn from the [primary scores](trade_forecast_results.json) without refitting or changing later training histories. Average the four remaining equal-sized yearly `scaled_wis` entries. Leaving out 2022 turns pooling's loss into a **5.78% gain** (0.2626 versus 0.2787 for smoothing). Omitting 2020, 2021, 2023 or 2024 leaves pooling behind by 3.70%, 10.74%, 5.93% or 4.48%, respectively. Dropping any one class also leaves pooling behind. All months and all classes count in the frozen test.
 
 ## What if we had a fresher report?
 
