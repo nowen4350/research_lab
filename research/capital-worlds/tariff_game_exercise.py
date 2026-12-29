@@ -301,3 +301,72 @@ def test_extra_fits_keep_original_holdouts():
         np.testing.assert_array_equal(a[test], b[test])
     assert c.shape == c2.shape == (20, 2, 2, 3)
     assert norm < 1e-6 and error < 1e-12
+
+
+def test_maximin_packages_against_all_actions_and_state_vectors():
+    from itertools import product
+
+    from tariff_game_package import package
+
+    rng = np.random.default_rng(1899)
+    for n in range(2, 8):
+        schedules = np.array([x for x in product(range(3), repeat=n) if sum(x) == n])
+        changed = (schedules != 1).sum(axis=1)
+        for _ in range(12):
+            family = np.arange(n) % rng.integers(1, min(5, n + 1))
+            costs = rng.integers(0, 100, (n, 2, 2, 3)) / 8
+            costs[:, :, 1, 1] = costs[:, :, 0, 1]
+            worst = np.full(len(schedules), np.inf)
+            for z in product(range(2), repeat=len(set(family))):
+                for rule in range(2):
+                    table = costs[np.arange(n), np.array(z)[family], rule]
+                    gain = table[:, 1].sum() - table[np.arange(n), schedules].sum(axis=1)
+                    worst = np.minimum(worst, gain)
+            for within in (False, True):
+                valid = np.ones(len(schedules), dtype=bool)
+                if within:
+                    for h in set(family):
+                        valid &= (schedules[:, family == h] - 1).sum(axis=1) == 0
+                result = package(costs, family, within=within)
+                assert result["maximum"] == max(worst[valid])
+                use = valid & (changed > 0)
+                bound = max([0.0, *(worst[use] / (2 * changed[use]))])
+                assert result["critical_error"] == pytest.approx(bound)
+
+
+def test_indivisible_package_can_fall_below_any_weighted_relaxation():
+    from fractions import Fraction
+
+    from tariff_game_package import maximize
+
+    # The weighted upper envelope reaches five. The best pure move secures four.
+    program = [[(0, 0, 0, 0), (0, 10, 0, 1), (0, 0, 10, 2), (0, 4, 4, 4)]]
+    assert maximize(program, Fraction(0))[:2] == (4, 4)
+
+
+def test_revealed_support_against_all_priorities():
+    from itertools import product
+
+    from tariff_game_challenge_score import reveal
+    from tariff_game_decision import ERRORS
+
+    families = np.array([0, 1, 2, 3, 0, 1])
+    rng = np.random.default_rng(55)
+    for _ in range(20):
+        cost = rng.random((len(families), 2, 3)) * 0.02
+        result = reveal(cost, families)
+        s = np.stack(
+            [cost[np.arange(len(cost)), np.array(z)[families]] for z in product(range(2), repeat=4)]
+        )
+        lower = 2 * (s[:, :, 1] - s[:, :, 0])
+        upper = 2 * (s[:, :, 2] - s[:, :, 1])
+        free = max(0, (lower - upper).max(axis=1).min() / 8)
+        common = max(0, (lower.max(axis=1) - upper.min(axis=1)).min() / 8)
+        assert free == pytest.approx(result["free_b_error"])
+        assert common == pytest.approx(result["common_b_error"])
+        for e in (0, *ERRORS):
+            minimum = (lower > upper + 8 * e).sum(axis=1).min()
+            with_common = min(
+                ((lower > b) | (upper + 8 * e < b)).sum(axis=1).min() for b in lower.ravel()
+            )
+            assert result["minimum_exceptions"][str(e)] == [minimum, with_common]

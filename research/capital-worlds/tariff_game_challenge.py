@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from tariff_game import close, rounded
-from tariff_game_lock import HERE, digest, private
+from tariff_game_lock import HERE, RESULTS, digest, private
 
 from data.evidence import read
 
@@ -60,14 +60,39 @@ def validate(result):
         item = s[name]
         if not 0 <= item["positive"] <= item["pairs"] == item["products"] * (item["products"] - 1):
             raise ValueError("Both-rule comparison")
+    common = s["packages"]["common"]
+    for name in ("above", "within", "heterogeneous"):
+        smaller = s["packages"][name]
+        if any(not 0 <= smaller[k] <= common[k] for k in ("maximum", "critical_error")):
+            raise ValueError("Tighter package menu improved the guarantee")
+    if (
+        s["milp_checks"] != 11
+        or common["maximum"] < s["both_rules"]["minimum_at_best_pair"]
+        or common["critical_error"] + 1e-9 < s["both_rules"]["minimum_at_best_pair"] / 4
+    ):
+        raise ValueError("Incomplete package check")
+    for case in s["reveal"].values():
+        if (
+            case["free_b_error"] > case["common_b_error"]
+            or sum(case[k] for k in ("low_only", "high_only", "both", "neither"))
+            != common["families"]
+            or any(
+                not 0 <= x <= y <= common["products"]
+                for x, y in case["minimum_exceptions"].values()
+            )
+        ):
+            raise ValueError("Invalid revealed-choice counts")
 
 
 def recompute(root, awards, saved, stress):
     from tariff_game_challenge_predict import commitment, extend, primary
     from tariff_game_challenge_score import evaluate
     from tariff_game_grants import grant_test
+    from tariff_game_score import score
 
     main = primary(root, saved)
+    if rounded(score(main)) != read(RESULTS):
+        raise ValueError("Different primary results")
     if stress:
         with gzip.open(private(stress).parent / "challenge.json.gz") as f:
             extra = json.load(f)
@@ -101,7 +126,7 @@ if __name__ == "__main__":
             raise SystemExit
         if data != read(RESULT):
             raise ValueError("Different challenge results")
-        print("Exclusion evidence and both commitments reproduced")
+        print("Primary and exclusion results, both commitments and 11 package checks reproduced")
     elif args.emit or args.saved or args.stress or args.awards:
         cli.error("Replay needs --root")
     result = read(RESULT)

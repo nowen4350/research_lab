@@ -3,6 +3,8 @@
 import numpy as np
 from tariff_game_decision import ERRORS
 from tariff_game_fit import menu
+from tariff_game_milp import verify
+from tariff_game_package import package
 from tariff_game_policy import exchange_gains, support
 from tariff_game_score import contrast, loss, metrics
 
@@ -40,6 +42,20 @@ def evaluate(main, extra):
     above = np.array([r["reverse"][1] for r in rows], dtype=float)[delayed] >= 0.75
     cost = np.array(main["costs"]["sector"]["game"])
     target = data.family[delayed]
+    # Heterogeneous rewards let the adverse rule be picked by product.
+    # At a given action that is exactly the higher continuation cost.
+    heterogeneous = np.repeat(cost.max(axis=2, keepdims=True), 2, axis=2)
+    packages = {}
+    checks = 0
+    for name, block, family in (
+        ("common", cost, target),
+        ("above", cost[above], target[above]),
+        ("within", cost, target),
+        ("heterogeneous", heterogeneous, target),
+    ):
+        within = name == "within"
+        packages[name] = package(block, family, within=within)
+        checks += verify(block, family, packages[name], within=within)
     return {
         "models": {k: metrics(p, y) for k, p in new.items()},
         "matched": {
@@ -62,4 +78,49 @@ def evaluate(main, extra):
         "both_rules": combined(cost, target),
         "both_rules_above": combined(cost[above], target[above]),
         "linked_slack": crossing(cost),
+        "reveal": {
+            name: reveal(cost[:, :, i], target) for i, name in enumerate(("responsive", "frozen"))
+        },
+        "packages": packages,
+        "milp_checks": checks,
     }
+
+
+def reveal(cost, families):
+    """How many delayed choices can be rationalized by some shared priorities?
+
+    The error here is favorable (possible support), not uniform support. Lower
+    and upper endpoints can expand together by 4e when delay becomes cheaper.
+    """
+    groups, key = np.unique(families, return_inverse=True)
+    a, d, f = cost.transpose(2, 0, 1)
+    left, right = 2 * (d - a), 2 * (f - d)
+    lower, upper = np.full((len(groups), 2), -np.inf), np.full((len(groups), 2), np.inf)
+    worst = np.zeros_like(lower)
+    np.maximum.at(lower, key, left)
+    np.minimum.at(upper, key, right)
+    np.maximum.at(worst, key, (left - right) / 8)
+    feasible = worst == 0
+    # With a common gain, guess the largest selected lower endpoint, then
+    # choose the largest permitted upper endpoint independently per family.
+    gap = min(x - np.where(lower <= x, upper, -np.inf).max(axis=1).min() for x in lower.ravel())
+    result = {
+        "low_only": int((feasible[:, 0] & ~feasible[:, 1]).sum()),
+        "high_only": int((~feasible[:, 0] & feasible[:, 1]).sum()),
+        "both": int(feasible.all(axis=1).sum()),
+        "neither": int((~feasible.any(axis=1)).sum()),
+        "free_b_error": worst.min(axis=1).max(),
+        "common_b_error": max(0, gap / 8),
+        "minimum_exceptions": {},
+    }
+    for e in (0, *ERRORS):
+
+        def best(allowed):
+            count = np.zeros_like(lower, dtype=int)
+            np.add.at(count, key, allowed)
+            return int(count.max(axis=1).sum())
+
+        free = best(left - right <= 8 * e)
+        common = max(best((left <= x) & (right + 8 * e >= x)) for x in left.ravel())
+        result["minimum_exceptions"][str(e)] = [len(cost) - free, len(cost) - common]
+    return result
