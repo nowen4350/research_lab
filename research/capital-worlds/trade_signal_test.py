@@ -4,6 +4,8 @@ import itertools
 import math
 import subprocess
 import unittest
+from collections import Counter
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -13,6 +15,8 @@ import numpy as np
 from trade_signal_data import CN, JP, PRIVATE, US, Market, Route, World, annual, project
 from trade_signal_events import counts, event, exposed
 from trade_signal_fit import SCALE, design, features, origins, predict, ridge, train
+from trade_signal_prior import Base, band, evidence, interval, summarize
+from trade_signal_score import Scored, brier, pair_score, ranks, sensitivity
 
 
 class Projection(unittest.TestCase):
@@ -165,6 +169,94 @@ class Forecasts(unittest.TestCase):
         _, stats = design(rows, ("us_size",), [])
         first, _ = design(rows[:1], ("us_size",), [], stats)
         self.assertAlmostEqual(abs(first[0, 1]), 1)
+
+
+class ScoreChecks(unittest.TestCase):
+    def test_all_pair_ties(self):
+        for scores in itertools.product(range(3), repeat=5):
+            rows = [Scored(2023, "12", i <= 1, {"a": p}) for i, p in enumerate(scores)]
+            expected = sum(2 * (p > n) + (p == n) for p in scores[:2] for n in scores[2:])
+            self.assertEqual(pair_score(rows, "a"), (expected, 6))
+
+    def test_no_pairs_across_years_or_chapters(self):
+        rows = [
+            Scored(2023, "1212", True, {"a": 4}),
+            Scored(2023, "1211", False, {"a": 4}),
+            Scored(2022, "1212", False, {"a": 1}),
+            Scored(2023, "8912", True, {"a": 7}),
+        ]
+        ranked = ranks(rows, ["a"])
+        self.assertEqual(ranked["pairs"], 1)
+        self.assertEqual(ranked["auc_pooled_equal_cell"]["a"], [0.5, 0.5])
+        with self.assertRaises(ValueError):
+            ranks(rows[1:], ["a"])
+
+    def test_hindsight_baselines_refit_on_resampling(self):
+        rows = [
+            Scored(2022, "12", False, {"a": SCALE, "b": 0, "main": SCALE // 2}),
+            Scored(2022, "34", True, {"a": SCALE, "b": 0, "main": SCALE // 2}),
+        ]
+        errors = brier(rows, ["a", "b", "main"])
+        s = sensitivity(rows, errors, 2, [0, 1])
+        self.assertEqual(s["gain"], 0.25)
+        self.assertEqual(s["drop"], [-0.25, -0.25])
+        self.assertEqual(s["resample"], [-0.25, 0.25])
+        with self.assertRaises(ValueError):
+            brier([], ["a"])
+        with self.assertRaises(ValueError):
+            brier([Scored(2024, "00", False, {"a": -1})], ["a"])
+
+
+class EvidenceChecks(unittest.TestCase):
+    def test_worst_assignment(self):
+        for d, unknown, missed in itertools.product(range(1, 5), range(4), range(4)):
+            measured = 4
+            counts = Counter(
+                eligible=9 + unknown + missed,
+                known_us=9 + missed,
+                loss=4 + missed,
+                weighed_losses=measured,
+                rise=4,
+                half=4,
+                full=d,
+            )
+            candidates = [
+                (d + x + y) / (measured + missed + z)
+                for z in range(unknown + 1)
+                for y in range(z + 1)
+                for x in range(missed + 1)
+            ]
+            self.assertEqual(
+                summarize(counts)["full_given_loss"]["bounds"], [min(candidates), max(candidates)]
+            )
+        with self.assertRaises(ValueError):
+            interval(1, 0, 1)
+
+    def test_closed_years(self):
+        self.assertEqual(band(1, 19), "5_to_below_20")
+        self.assertEqual(band(1, 4), "at_least_20")
+        self.assertEqual(band(1, 20), "below_5")
+        with self.assertRaises(ValueError):
+            evidence(date(2026, 1, 21))
+        with self.assertRaises(ValueError):
+            evidence(date(2019, 8, 22), retrospective=True)
+        for m in (
+            Base(2022, 10000, 0, 100000),
+            Base(2021, 9999, 10, 100000),
+            Base(2021, 10000, -1, 200000),
+            Base(2020, 10000, 0, 5),
+        ):
+            with self.assertRaises(ValueError):
+                evidence(date(2022, 1, 1), m, retrospective=True)
+        early = evidence(date(2019, 8, 22), retrospective=True, include_pilot=True)
+        self.assertEqual(early["rates"]["full_given_loss"]["yes"], 156)
+        self.assertIsNone(early["rates"]["retain"]["rate"])
+        latest = evidence(date(2026, 1, 22))
+        self.assertEqual(latest["training_outcome_years"], [2019, 2020, 2021])
+        self.assertEqual(latest["rates"]["full_given_loss"]["observed"], 1319)
+        self.assertEqual(latest["qualified_substitute_bounds"], [0, 1])
+        old = evidence(date(2026, 1, 22), Base(2019, 10000, 0, 100000))
+        self.assertEqual(old["training_outcome_years"], [2019])
 
 
 if __name__ == "__main__":
