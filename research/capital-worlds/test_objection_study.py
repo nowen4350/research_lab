@@ -21,7 +21,7 @@ def test_ordinary_artifacts_and_dependency_boundary():
 
 
 def test_pin_and_forecast_fail_closed(tmp_path, monkeypatch):
-    assert len(release.pins()) == 89
+    assert len(release.pins()) == 90
     docs = release.index()
     pin = next(iter(docs))
     monkeypatch.setattr(release, "index", lambda: docs)
@@ -53,3 +53,25 @@ def test_document_landmarks():
         require("rounded 5.3 million", ["53 million"], "test")
     with pytest.raises(ValueError, match="caster"):
         caster_rows("Gary Works 230 x 914–2006 straight 200 1742")
+
+
+def test_restart_days_and_critical_lag():
+    from datetime import date
+
+    from objection_restart import FACTOR, START, pieces, profile, ranges, regional
+
+    edges = [date(2020, 1, 1), START, date(2020, 7, 1), date(2021, 1, 1)]
+    assert pieces(*edges) == (0, 91)
+    assert pieces(edges[1], edges[3], edges[0], edges[2]) == (91, 184)
+    assert regional(START, edges[3]) / FACTOR == pytest.approx(3800 * 275 / 366)
+    assert regional(START, edges[3], 275) == regional(START, edges[3], None) == 0
+    with pytest.raises(ValueError, match="Negative"):
+        regional(START, edges[3], -1)
+    assert ranges(edges[:2]) == [["2020-01-01"] * 2, ["2020-04-01"] * 2]
+    assert all(j == 0 and not i for s, j, i, c in profile(2020, START, edges[3]) if s == "lakes")
+    assert not any(s == "lakes" for s, j, i, c in profile(2021, START, edges[3]))
+    t = json.loads(release.artifact("restart").read_text())
+    study.restart(t)
+    t["years"]["idle"]["selected_t"]["2020-04-01"][0] += 1
+    with pytest.raises(ValueError):
+        study.restart(t)

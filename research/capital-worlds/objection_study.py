@@ -432,6 +432,43 @@ def pairing(data):
     )
 
 
+def restart(source):
+    t = source["years"]
+    rate = source["q2_rate_t_per_year"]
+    close(rate["output"] + rate["immediate"], 17_000_000 * 0.90718474)
+    close(rate["output"] + rate["idle"], 13_200_000 * 0.90718474)
+    close(
+        rate["idle"] + rate["lakes_share_to_eight"] * (rate["immediate"] - rate["idle"]), 8_000_000
+    )
+    require(
+        source["starts"] == 92 and rate["idle"] < 8_000_000 < rate["immediate"], "Trough stress"
+    )
+    for k, v in t.items():
+        low, high = v["t"]
+        close(v["bundle_fraction"][0] * high, 425000)
+        close(v["bundle_fraction"][1] * low, 425000)
+        require(425000 < low < high and (high > 8_000_000) == (k == "0"), "Restart limits")
+        for day, baseline in (("2020-04-01", 8746), ("2020-07-01", 9763)):
+            lo, hi = v["selected_t"][day]
+            close(lo, hi)
+            days = 275 if day == "2020-04-01" else 184
+            gross = 13200 * (days / 366 + (365 - days) / 365)
+            if k != "idle":
+                gross += 3800 * ((days - int(k)) / 366 + (365 - days) / 365)
+            close((gross - baseline) * 907.18474, lo, 1e-5)
+    require(
+        t["0"]["possible_eight"] == [["2020-04-18", "2020-05-17"]]
+        and 19 < source["eight_lag_days"] < 20
+        and source["level_output_immediate_t"] < 8_000_000
+        and len(source["idle_monthly"]) == 4
+        and all(
+            x["equal_monthly_t"] == 0 < source["target_t_per_month"] < x["level_output_monthly_t"]
+            for x in source["idle_monthly"].values()
+        ),
+        "Calendar sensitivity",
+    )
+
+
 def check():
     counts = check_scores()
     tables = {}
@@ -445,6 +482,7 @@ def check():
     reserve(tables["reserve"])
     cargo(tables["cargo"])
     pairing(tables["pairing"])
+    restart(tables["restart"])
     print(
         f"Checked {len(pins())} pin definitions, {len(LOCKS)} lock chains, "
         f"{sum(counts.values())} held probabilities by digest and {len(tables)} exploratory tables",

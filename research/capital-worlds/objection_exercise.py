@@ -400,3 +400,41 @@ def test_guaranteed_program_against_plant_totals():
             assert q["flow_gap_t"] < 1e-5 and q["residual"] < 1e-6
     with pytest.raises(ValueError):
         program(lots, targets, alpha=2)
+
+
+def test_restart_pricing_against_enumeration():
+    from itertools import product
+
+    from objection_restart import spare
+
+    slots = [
+        ("a", 0, True, 3),
+        ("b", 0, False, 1),
+        ("a", 1, False, 1),
+        ("b", 1, True, 2),
+        ("b", 1, False, 1),
+    ]
+    seen = {}
+    for values in product(*(range(c + 1) for s, j, i, c in slots)):
+        a, b, c, d, e = values
+        key = (a + c, b + d + e, a + b, c + d + e)
+        seen.setdefault(key, []).append(5 - a - d)
+    assert len(seen) > 40
+    for (x, y, q, r), rs in seen.items():
+        assert spare({"a": x, "b": y}, [q, r], slots) == pytest.approx([min(rs), max(rs)])
+    with pytest.raises(ValueError, match="incompatible"):
+        spare({"a": 1, "b": 1}, [2, 1], slots)
+
+
+def test_restart_uniform_placement_between_both_optima():
+    from datetime import date
+
+    from objection_restart import budget, smooth
+
+    sites = {2020: {"gary": 6100, "valley": 1900, "lakes": 100, "granite": 1200}}
+    periods = {2020: [2100, 2100, 5100]}
+    start, end = date(2020, 5, 1), date(2020, 11, 1)
+    lo, hi = budget(start, end, sites, periods)
+    assert lo < smooth(start, end, periods) < hi
+    with pytest.raises(ValueError, match="Window"):
+        budget(end, start, sites, periods)

@@ -31,7 +31,7 @@ def pins():
     docs = index()
     entries = {k: v["sha256"] for k, v in docs.items()}
     if (
-        len(entries) != 89
+        len(entries) != 90
         or not {key(t) for t in MONTHS if t != FILL} <= entries.keys()
         or key(FILL) in entries
         or len(set(entries.values())) != len(entries)

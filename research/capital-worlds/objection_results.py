@@ -24,6 +24,7 @@ import objection_quarters
 import objection_range
 import objection_recover
 import objection_reserve
+import objection_restart
 import objection_sequence
 import objection_sources
 import objection_supply
@@ -44,6 +45,7 @@ EXHIBITS = (
     "reserve",
     "cargo",
     "pairing",
+    "restart",
 )
 
 
@@ -240,3 +242,4 @@ def rebuild(root, work, compare=True):
         },
         compare,
     )
+    save(work, "restart", objection_restart.combined(folder), compare)
