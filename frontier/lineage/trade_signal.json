@@ -1,0 +1,415 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:trade-signal-panel",
+      "title": "Annual tonnes to China and Japan in the 2017 tariff universe",
+      "status": "observed",
+      "test": "Read all eight BACI members, check release units and match the independent annual counts for China."
+    },
+    {
+      "id": "evidence:trade-signal-training",
+      "title": "China prior table for closed outcome years through 2021",
+      "status": "observed",
+      "test": "Rebuild all counts and partial lower endpoints from the 2017 to 2021 slices only. Fail on a later outcome year in the table."
+    },
+    {
+      "id": "evidence:trade-signal-japan-history",
+      "title": "Japanese monthly and annual declarations in 2022 through 2024",
+      "status": "observed",
+      "test": "Rebuild the training examples and resolve country, counting units, masking and the calendar from the national definitions."
+    },
+    {
+      "id": "evidence:trade-signal-japan",
+      "title": "Japanese 2025 national lines and paired item and mass reports",
+      "status": "observed",
+      "test": "Check units and country, reconcile all annual fields and repeat the two-year count with independent SQL."
+    },
+    {
+      "id": "evidence:trade-signal-vehicles",
+      "title": "Chinese vehicle items and US duty timing at national resolution",
+      "status": "observed",
+      "test": "Reconcile eight annual cells, reject estimated quantities and match the 20 affected sublines to the suspension."
+    },
+    {
+      "id": "assumption:trade-signal-coverage",
+      "title": "A net outside gain equal to the lost US mass counts as apparent coverage",
+      "status": "scenario",
+      "test": "Change the denominator, require enough of the same subline on time and compare item counts."
+    },
+    {
+      "id": "assumption:trade-signal-stresses",
+      "title": "A comparison product with near-flat US shipments can illustrate autonomous outside growth",
+      "status": "scenario",
+      "test": "Tighten the starting-flow match and bound every maximum one-to-one assignment. Stable US volumes can select stronger demand."
+    },
+    {
+      "id": "model:trade-signal-comparison",
+      "title": "Frozen China loss, conditional growth and subsequent coverage models",
+      "status": "calibrated",
+      "test": "Recompute the three seals using only preceding years, compare chapter-weighted errors and move both reference levels back a year."
+    },
+    {
+      "id": "model:trade-signal-transfer",
+      "title": "Prior supplier redirection applied to other manufacturing groups",
+      "status": "calibrated",
+      "test": "Verify disjoint products and the digest, retain concurrent contractions and compare with turnover alone."
+    },
+    {
+      "id": "model:trade-signal-monthly",
+      "title": "Transfer of monthly regularity to Japanese 2025 national lines",
+      "status": "calibrated",
+      "test": "Regenerate the probability seal before labelling 2025 and omit each industrial section."
+    },
+    {
+      "id": "claim:trade-signal-prior",
+      "title": "Observed losses and apparent coverage support distinct historical frequencies",
+      "status": "conditional",
+      "test": "Replay the closed-year table including uncertain labels. Reject future bases and literal pre-release use."
+    },
+    {
+      "id": "claim:trade-signal-score",
+      "title": "Supply indicators miss the preset China full coverage test",
+      "status": "conditional",
+      "test": "Compare with the strongest baseline each year and under chapter resampling. Recheck loss and full rankings against two bases."
+    },
+    {
+      "id": "claim:trade-signal-after",
+      "title": "Large following-year rebounds can leave the original shortfall open",
+      "status": "conditional",
+      "test": "Hold initial mass and loss fixed. Require the same suppliers to sustain gains and check whether US shipments stay low."
+    },
+    {
+      "id": "claim:trade-signal-selection",
+      "title": "Common contraction, origin turnover and product mix can confound apparent replacement",
+      "status": "exploratory",
+      "test": "Recompute matched comparisons, external sales, possible transit, subline losses and divergent vehicle quantities."
+    },
+    {
+      "id": "claim:trade-signal-redirect",
+      "title": "Prior redirection misses the strongest simple baseline on the extra products",
+      "status": "conditional",
+      "test": "Recheck expanded eligibility, calibration and equal chapter sensitivity."
+    },
+    {
+      "id": "claim:trade-signal-timing",
+      "title": "The Japan monthly comparison misses its target and annual coverage is sensitive to timing and units",
+      "status": "conditional",
+      "test": "Repeat the six-section comparison, test both counting units and require coverage in each US-down quarter."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:trade-signal-panel",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-flows",
+        "evidence:tariff-districts",
+        "research/capital-worlds/target-inputs.json#/documents/baci.zip",
+        "research/capital-worlds/target-inputs.json#/documents/exp.xls",
+        "research/capital-worlds/tariff-protocol.md",
+        "research/capital-worlds/tariff_inputs.py",
+        "research/capital-worlds/trade_signal_data.py",
+        "research/capital-worlds/trade_signal.sql",
+        "research/capital-worlds/trade_signal_events.py"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#measurement",
+      "reason": "Rebuild the 2017 geography-filtered menu. Extend the original archive to 2024, summing origins separately before comparing."
+    },
+    {
+      "source": "evidence:trade-signal-training",
+      "relation": "uses",
+      "targets": [
+        "evidence:trade-signal-panel",
+        "research/capital-worlds/trade_signal_prior.py",
+        "research/capital-worlds/trade_signal_prior.json"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-prior-for-observable-events",
+      "reason": "The same BACI archive contains later years. Tabulation reads China outcomes from the pilot and training years only."
+    },
+    {
+      "source": "evidence:trade-signal-japan-history",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_signal_japan_inputs.json",
+        "research/capital-worlds/trade_signal_japan.py"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-different-buyer-country",
+      "reason": "Read the earlier national data and issuer definitions before the Japan lock."
+    },
+    {
+      "source": "evidence:trade-signal-japan",
+      "relation": "uses",
+      "targets": [
+        "evidence:trade-signal-japan-history",
+        "research/capital-worlds/trade_signal_japan_holdout.json",
+        "research/capital-worlds/trade_signal_japan.sql"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-different-buyer-country",
+      "reason": "The six new files enter scoring and the independent check after verifying the prediction digest."
+    },
+    {
+      "source": "evidence:trade-signal-vehicles",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_signal_motors_inputs.json",
+        "research/capital-worlds/trade_signal_motors.py",
+        "research/capital-worlds/trade_signal_motors_results.json",
+        "research/capital-worlds/tariff_inputs.py",
+        "research/capital-worlds/target-inputs.json#/documents/baci.zip",
+        "research/capital-worlds/target-inputs.json#/documents/exp.xls",
+        "research/capital-worlds/target-inputs.json#/documents/jul.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/aug.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/jun18.html",
+        "research/capital-worlds/target-inputs.json#/documents/aug18.html",
+        "research/capital-worlds/target-inputs.json#/documents/dec.html"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#tariffs-and-vehicle-counts",
+      "reason": "These two HS6 groups are outside both screens. Verify tariff starts and suspension, compare items with known mass and keep incomplete weights explicit."
+    },
+    {
+      "source": "model:trade-signal-comparison",
+      "relation": "uses",
+      "targets": [
+        "evidence:trade-signal-panel",
+        "research/capital-worlds/trade_signal_protocol.md",
+        "research/capital-worlds/trade_signal_fit.py",
+        "research/capital-worlds/trade_signal_2022.json",
+        "research/capital-worlds/trade_signal_2023.json",
+        "research/capital-worlds/trade_signal_2024.json"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#frozen-comparison",
+      "reason": "Fix the 2019–21 fits, choice of models, lagged denominators and year-by-year probability hashes."
+    },
+    {
+      "source": "model:trade-signal-comparison",
+      "relation": "assumes",
+      "targets": [
+        "assumption:trade-signal-coverage"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#measurement",
+      "reason": "The full label depends on the level of total import mass when the US falls."
+    },
+    {
+      "source": "model:trade-signal-transfer",
+      "relation": "uses",
+      "targets": [
+        "model:trade-signal-comparison",
+        "research/capital-worlds/trade_signal_transfer_protocol.md",
+        "research/capital-worlds/trade_signal_transfer.py",
+        "research/capital-worlds/trade_signal_transfer_lock.json"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#depth-and-a-return-from-other-destinations",
+      "reason": "Freeze probabilities for 819 additional manufacturing groups without training on their outcomes."
+    },
+    {
+      "source": "model:trade-signal-monthly",
+      "relation": "uses",
+      "targets": [
+        "evidence:trade-signal-japan-history",
+        "evidence:trade-signal-training",
+        "research/capital-worlds/trade_signal_japan_protocol.md",
+        "research/capital-worlds/trade_signal_japan_lock.json",
+        "research/capital-worlds/trade_signal_fit.py"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-different-buyer-country",
+      "reason": "The national models use Japanese histories. One baseline transfers only China training rates by prior share."
+    },
+    {
+      "source": "model:trade-signal-monthly",
+      "relation": "assumes",
+      "targets": [
+        "assumption:trade-signal-coverage"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-different-buyer-country",
+      "reason": "Use the same coverage rule at national resolution and compare kilograms, months and item totals."
+    },
+    {
+      "source": "claim:trade-signal-prior",
+      "relation": "uses",
+      "targets": [
+        "evidence:trade-signal-training"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-prior-for-observable-events",
+      "reason": "Pool closed years and preserve uncertainty over missing US outcomes and missing non-US weights."
+    },
+    {
+      "source": "claim:trade-signal-prior",
+      "relation": "assumes",
+      "targets": [
+        "assumption:trade-signal-coverage"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-prior-for-observable-events",
+      "reason": "Apply recorded shipment thresholds only to observed market outcomes. Qualification remains unknown."
+    },
+    {
+      "source": "claim:trade-signal-score",
+      "relation": "uses",
+      "targets": [
+        "model:trade-signal-comparison",
+        "research/capital-worlds/trade_signal_score.py",
+        "research/capital-worlds/trade_signal_results.json",
+        "research/capital-worlds/trade_signal_checks.json",
+        "research/capital-worlds/trade_signal_diagnostics.py"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#frozen-comparison",
+      "reason": "Compare the held-out predictions and reuse the sealed rankings under stricter denominators."
+    },
+    {
+      "source": "claim:trade-signal-after",
+      "relation": "uses",
+      "targets": [
+        "evidence:trade-signal-panel",
+        "research/capital-worlds/trade_signal_balance.py",
+        "research/capital-worlds/trade_signal_balance.sql",
+        "research/capital-worlds/trade_signal_balance_results.json",
+        "research/capital-worlds/trade_signal_checks.json",
+        "research/capital-worlds/trade_signal_diagnostics.py"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#after-a-loss",
+      "reason": "The direct archive aggregation checks the next increment, cumulative recovery and unknown follow-ups. The route panel determines sustained origin changes."
+    },
+    {
+      "source": "claim:trade-signal-after",
+      "relation": "assumes",
+      "targets": [
+        "assumption:trade-signal-coverage"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#after-a-loss",
+      "reason": "Retention and catch-up use the initial loss even when the US recovers."
+    },
+    {
+      "source": "claim:trade-signal-selection",
+      "relation": "uses",
+      "targets": [
+        "claim:trade-signal-after",
+        "evidence:trade-signal-vehicles",
+        "claim:trade-signal-timing",
+        "evidence:tariff-history",
+        "evidence:tariff-annexes",
+        "evidence:tariff-implementation",
+        "research/capital-worlds/tariff-test.md",
+        "research/capital-worlds/trade_signal_diagnostics.py",
+        "research/capital-worlds/trade_signal_checks.json"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#rival-explanations",
+      "reason": "Use the implemented and deferred list distinction, measurement challenges and matched counterexamples to test interpretation."
+    },
+    {
+      "source": "claim:trade-signal-selection",
+      "relation": "assumes",
+      "targets": [
+        "assumption:trade-signal-stresses"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#rival-explanations",
+      "reason": "The matched comparison is a falsification exercise with limited common support."
+    },
+    {
+      "source": "claim:trade-signal-redirect",
+      "relation": "uses",
+      "targets": [
+        "model:trade-signal-transfer",
+        "research/capital-worlds/trade_signal_transfer_score.py",
+        "research/capital-worlds/trade_signal_score.py",
+        "research/capital-worlds/trade_signal_transfer_results.json",
+        "research/capital-worlds/trade_signal_results.json"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#depth-and-a-return-from-other-destinations",
+      "reason": "Compare external redirection with route turnover, mechanical shocks and the original models."
+    },
+    {
+      "source": "claim:trade-signal-timing",
+      "relation": "uses",
+      "targets": [
+        "model:trade-signal-monthly",
+        "evidence:trade-signal-japan",
+        "research/capital-worlds/trade_signal_japan_score.py",
+        "research/capital-worlds/trade_signal_score.py",
+        "research/capital-worlds/trade_signal_japan_results.json"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-different-buyer-country",
+      "reason": "Compare fixed families of lines at different time and quantity resolutions."
+    },
+    {
+      "source": "research/capital-worlds/trade_signal.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trade-signal-prior"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-prior-for-observable-events",
+      "reason": "Keep the historical prior separate from product availability."
+    },
+    {
+      "source": "research/capital-worlds/trade_signal.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trade-signal-score"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#frozen-comparison",
+      "reason": "Assess ranking and probability errors in later years."
+    },
+    {
+      "source": "research/capital-worlds/trade_signal.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trade-signal-after"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#after-a-loss",
+      "reason": "Track previously observed shortfalls and sustained offsets."
+    },
+    {
+      "source": "research/capital-worlds/trade_signal.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trade-signal-selection"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#rival-explanations",
+      "reason": "Compare alternative readings of the shipment evidence."
+    },
+    {
+      "source": "research/capital-worlds/trade_signal.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trade-signal-redirect"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#depth-and-a-return-from-other-destinations",
+      "reason": "Examine earlier delivery patterns outside the original menu."
+    },
+    {
+      "source": "research/capital-worlds/trade_signal.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trade-signal-timing"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#a-different-buyer-country",
+      "reason": "Test a separate year with more detailed physical measures."
+    },
+    {
+      "source": "research/capital-worlds/trade_signal.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_signal.py",
+        "research/capital-worlds/trade_signal_replay.py",
+        "research/capital-worlds/trade_signal_test.py",
+        "research/capital-worlds/trade_signal_japan_test.py",
+        "research/capital-worlds/trade_signal_transfer_test.py",
+        "research/capital-worlds/trade_signal_balance_test.py",
+        "research/capital-worlds/trade_signal_motors_test.py"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#replay",
+      "reason": "Run the public arithmetic checks, raw comparisons and failure tests with an explicit inventory of inputs."
+    },
+    {
+      "source": "research/capital-worlds/trade_signal.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/tariff-choice.md",
+        "research/reallocation/alternatives.md",
+        "q:capacity.alternatives",
+        "q:capacity.redirect",
+        "q:worlds.power"
+      ],
+      "locator": "research/capital-worlds/trade_signal.md#the-next-falsifier",
+      "reason": "These studies and questions motivate distinguishing visible origin breadth and deadlines from what a particular buyer can procure."
+    }
+  ]
+}
