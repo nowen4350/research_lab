@@ -14,6 +14,7 @@ import duckdb
 import numpy as np
 from trade_signal_data import CN, JP, PRIVATE, US, Market, Route, World, annual, project
 from trade_signal_diagnostics import (
+    assignment,
     attribution,
     contrasts,
     coverage,
@@ -281,6 +282,41 @@ class EvidenceChecks(unittest.TestCase):
 
 
 class Diagnostics(unittest.TestCase):
+    def test_non_reused_controls_against_enumeration(self):
+        with self.assertRaises(ValueError):
+            assignment({})
+        # All nonempty signed 2 by 3 graphs. Distinct powers give a unique distance optimum.
+        keys = list(itertools.product(range(2), range(3)))
+        covered = 0
+        for signs in itertools.product((None, -1, 0, 1), repeat=6):
+            edges = {
+                k: (2**j / 32, v)
+                for j, (k, v) in enumerate(zip(keys, signs, strict=True))
+                if v is not None
+            }
+            if not edges:
+                continue
+            valid = []
+            for a, b in itertools.product((None, 0, 1, 2), repeat=2):
+                if a == b and a is not None:
+                    continue
+                picked = [(x, y) for x, y in enumerate((a, b)) if y is not None]
+                if all(key in edges for key in picked):
+                    valid.append(
+                        (
+                            -len(picked),
+                            sum(edges[key][0] for key in picked),
+                            sum(edges[key][1] for key in picked),
+                        )
+                    )
+            count, _, opt = min(valid)
+            differences = [v for n, _, v in valid if n == count]
+            out = assignment(edges)
+            self.assertEqual((out["pairs"], out["gap_count"]), (-count, opt))
+            self.assertEqual(out["possible_counts"], [min(differences), max(differences)])
+            covered += 1
+        self.assertEqual(covered, 4095)
+
     def test_giveback_against_a_second_baseline(self):
         self.assertEqual(previous(13, 10), "jump")
         self.assertEqual(previous(7, 10), "fall")

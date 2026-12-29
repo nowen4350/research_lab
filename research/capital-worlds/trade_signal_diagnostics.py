@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from statistics import quantiles
 
+import numpy as np
 from tariff_inputs import TRAIN, china
 from trade_signal_data import CN, JP, Market, Route, inputs
 from trade_signal_events import Event, counts, event, exposed
@@ -387,8 +388,8 @@ def policy(root, data):
     return result
 
 
-def contrasts(data, pairs, *, size_ratio=4, share=0.05, trend=0.20):
-    """Nearest stable-volume product in a caliper with replacement. No outcome in distance."""
+def neighborhoods(data, pairs, *, size_ratio=4, share=0.05, trend=0.20):
+    """All stable-volume products in the prespecified comparison. No offset in distance."""
     cases, controls = [], defaultdict(list)
     for p in pairs:
         prev = data[p.year - 2].get(p.hs)
@@ -410,19 +411,106 @@ def contrasts(data, pairs, *, size_ratio=4, share=0.05, trend=0.20):
             if max(d) <= 1:
                 candidates.append((sum(v * v for v in d), q.hs, q, dx))
         if candidates:
-            _, _, q, dx = min(candidates)
-            matched.append((p, q, dx))
+            matched.append((p, sorted(candidates)))
     return len(cases), matched
 
 
+def nearest(options):
+    return [(p, choices[0][2], choices[0][3]) for p, choices in options]
+
+
+def contrasts(data, pairs, **options):
+    n, groups = neighborhoods(data, pairs, **options)
+    return n, nearest(groups)
+
+
+def assignment(edges):
+    """Maximize cardinality, then minimize distance. Bound the gap over all maximum matches."""
+    from scipy.optimize import linear_sum_assignment
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import maximum_bipartite_matching
+
+    if not edges:
+        raise ValueError("No feasible controls")
+    left, right = (
+        {key: j for j, key in enumerate(sorted({e[i] for e in edges}))} for i in range(2)
+    )
+    m, n = len(left), len(right)
+    # All costs are in [0,3] or [-1,1]. One more dummy costs more than the maximum
+    # possible change in all real-edge costs, independent of which cases are matched.
+    penalty = 4 * (min(m, n) + 1)
+    distance = np.full((m, n), np.inf)
+    diff = np.zeros((m, n), dtype=int)
+    for (a, b), (d, y) in edges.items():
+        if not (0 <= d <= 3 and y in (-1, 0, 1)):
+            raise ValueError("Invalid match objective")
+        distance[left[a], right[b]] = d
+        diff[left[a], right[b]] = y
+    feasible = np.isfinite(distance)
+    matching = maximum_bipartite_matching(csr_matrix(feasible))
+    cardinality = int(np.sum(matching != -1))
+
+    def solve(cost):
+        augmented = np.column_stack((np.where(feasible, cost, np.inf), np.full((m, m), penalty)))
+        x, y = linear_sum_assignment(augmented)
+        use = y < n
+        if int(use.sum()) != cardinality:
+            raise ValueError("Not maximum cardinality")
+        return int(diff[x[use], y[use]].sum())
+
+    observed, lo, hi = map(solve, (distance, diff, -diff))
+    if not lo <= observed <= hi:
+        raise ValueError("Invalid matching bounds")
+    return {"pairs": cardinality, "gap_count": observed, "possible_counts": [lo, hi]}
+
+
+def hurdle(p, q, gain):
+    return gain * p.base.us.kg >= p.event.fall * q.base.us.kg
+
+
+def alternatives(groups):
+    """Deliberately select on observed outcomes only for adversarial endpoints."""
+    edges = {}
+    low = high = 0
+    for p, choices in groups:
+        gaps = []
+        for distance, _, q, _ in choices:
+            gap = int(p.full) - int(hurdle(p, q, q.event.change))
+            gaps.append(gap)
+            edges[(p.year, p.hs), (q.year, q.hs)] = distance, gap
+        low += min(gaps)
+        high += max(gaps)
+    return {
+        "feasible_pairs": len(edges),
+        "possible_counts_with_reuse": [low, high],
+        "distinct": assignment(edges),
+    }
+
+
+def control_follow_up(data, sample):
+    result = Counter()
+    for p, q, _ in sample:
+        if p.year + 1 not in data or p.full or hurdle(p, q, q.event.change):
+            continue
+        result["initially_short_both"] += 1
+        a, b = (data[p.year + 1].get(k.hs) for k in (p, q))
+        if not a or not b or a.gap or b.gap:
+            continue
+        result["observed"] += 1
+        result["catch_up"] += int(a.kg - p.base.kg >= p.event.fall)
+        result["pseudo_catch_up"] += int(hurdle(p, q, b.kg - q.base.kg))
+    return dict(result)
+
+
 def negative_control(data, pairs, **options):
-    n, sample = contrasts(data, pairs, **options)
+    n, groups = neighborhoods(data, pairs, **options)
+    sample = nearest(groups)
     if not sample:
         raise ValueError("Empty negative control")
     status, ups = Counter(), Counter()
     chapter = defaultdict(list)
     for p, q, _ in sample:
-        pseudo = q.event.change * p.base.us.kg >= p.event.fall * q.base.us.kg
+        pseudo = hurdle(p, q, q.event.change)
         status[f"{int(p.full)}{int(pseudo)}"] += 1
         ups[f"{int(p.event.change > 0)}{int(q.event.change > 0)}"] += 1
         chapter[p.hs[:2]].append(int(p.full) - int(pseudo))
@@ -440,6 +528,8 @@ def negative_control(data, pairs, **options):
         "rise_treated_control": dict(ups),
         "full_gap": rounded(total / len(sample)),
         "drop": [rounded(min(loo)), rounded(max(loo))],
+        "assignments": alternatives(groups),
+        "follow_up": control_follow_up(data, sample),
     }
 
 
@@ -522,6 +612,21 @@ def validate_challenge(s, results):
                 or not 0 < item["both"]["yes"] <= item["one"]["yes"]
             ):
                 raise ValueError("Earlier exposure denominator")
+        for label in ("control", "tighter"):
+            matched = r[label]
+            details = matched["assignments"]
+            unique = details["distinct"]
+            follow = matched["follow_up"]
+            table = matched["full_treated_control"]
+            lo, hi = details["possible_counts_with_reuse"]
+            a, b = unique["possible_counts"]
+            if not (
+                0 < unique["pairs"] <= matched["matched"] <= details["feasible_pairs"]
+                and a <= unique["gap_count"] <= b
+                and lo <= table.get("10", 0) - table.get("01", 0) <= hi
+                and 0 < follow["observed"] <= follow["initially_short_both"] <= table["00"]
+            ):
+                raise ValueError("Invalid negative control")
         print(
             j,
             "controls",
