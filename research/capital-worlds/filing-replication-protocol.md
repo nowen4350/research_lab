@@ -1,0 +1,19 @@
+# Are comparable-source statements associated with approval within a product?
+
+A final test on **new, unopened answers**. The [original claim study](filing-claims-protocol.md) found 61 grants in 185 linked List 2 filings claiming no alternative, against 13 in 95 otherwise. Its updated signal barely ranked the claims. The association was weak in the sampled List 1 records. I have seen the indexes, those samples and their results, the complete status margins below and metadata of the two pilots. This test can challenge the observed association. It cannot restore a chronological grant forecast.
+
+## Freeze before retrieval
+
+Exclude **every** document selected for the first claim study whether or not its PDF was available, and both pilots. Keep the original exact code, name, posting order, decision and readable-answer definitions. Use the same single primary attachment, byte cap and private receipt. Select without reference to any new answer.
+
+1. The main repetition test takes untouched initial name–code filings on List 1. Within a ten-digit code require both a grant and a denial. This gives 1,227 filings on 195 codes. Hold the code fixed and compare different names. The sample is separate from the earlier application study.
+2. On List 2 the first filings were already sampled. Use the first remaining repeat per name–code pair, retaining codes with both decisions. There are 143 documents on 28 codes. The applicants can have appeared in the earlier answer sample. Repetition itself is selective.
+3. Within each list and name–code pair with both decisions among the remaining documents, take up to five per disposition. There are 92 eligible groups on List 1 and 18 on List 2. Within each disposition take the lowest SHA-256 values of ASCII `filing-repeat-v1/` followed by the full public document ID. Use the first readable response in this order for each disposition. Compare each paired grant and denial reporting different answers. Pool this comparison across lists, also report it separately and restrict to one group per name. These diagnostics may share documents with the two code comparisons. Never count overlap as independent evidence.
+
+Commit this protocol and then the digest of the three sampling frames and conditional weights before any further application downloads. Dispositions enter the sampling design and predict the *unread statements*. The direction of time is reversed. It would be invalid to call the result prediction of an agency disposition.
+
+## Conditional prediction
+
+Let a claim equal one when the applicant reports no comparable source either domestically or in third countries. Conditional on readable membership and the number of these claims in each group, give a configuration weight **3** for each such claim assigned to a grant and 1 otherwise, multiplying across documents. This approximately transports the aggregate List 2 odds ratio. Contrast uniform allocation at fixed margins. No retuning. Calculate the normalizer by summing over the number of grants with a claim, using binomial coefficients. For one discordant matched pair the alternative gives probability 0.75 to the grant having the claim.
+
+Score the log probability of the exact assignment per readable document in informative groups, requiring both decisions and both answers in that group. Require a 0.01 nat gain over uniform on the first comparison, positive after deleting any one four-digit heading and at least ten informative codes to call the relationship replicated. Report the other samples even if underpowered. Give the exact conditional distribution under independent groups as a diagnostic, the effect of dropping influential groups and the incidence of identical answers. Unmatched products within a code, reporting incentives, nonrandom reading failures and common applicants can all affect this test.
