@@ -45,6 +45,34 @@ def test_missing_separate_from_zero_and_from_price_column():
         crop.column(test_rows, "Canning", "(1,000 cwt)")
 
 
+def test_another_same_unit_column_is_not_production():
+    titles = ["Yield per acre"] * 3 + ["Total production"] * 3
+    rows = [
+        ["315", "h", "", *titles],
+        ["315", "u", "", *(["(cwt)"] * 3), *(["(1,000 cwt)"] * 3)],
+        ["315", "d", "state", "1", "1", "1", "2", "3", "4"],
+        ["315", "h", "", "Harvested not sold"],
+        ["315", "u", "", *(["(1,000 cwt)"] * 6)],
+        ["315", "d", "state", "0", "0", "0", "0", "0", "0"],
+    ]
+    with pytest.raises(ValueError, match="Nonunique"):
+        crop.column(rows, "state", "(1,000 cwt)", 3)
+    assert crop.column(crop.yield_section(rows), "state", "(1,000 cwt)", 3) == [2, 3, 4]
+
+
+def test_2018_wisconsin_comparison_and_missing_processing():
+    pair = R["2017_2018"]
+    corn, peas = pair["Sweet Corn"], pair["Green Pea"]
+    assert peas["Minnesota"]["processing"] is None
+    assert corn["Minnesota"]["processing"] == [889934, 744006]
+    for crop_type in (corn, peas):
+        state = crop_type["Minnesota"]
+        assert state["change_from_yield"] < state["change_from_area"] < 0
+        p, q = crop_type["Wisconsin"]["processing"]
+        u, v = crop_type["United States"]["processing"]
+        assert p < q and u > v
+
+
 def test_vintages_reverse_fresh_market_but_not_processing():
     series = R["sweet_corn_by_feb_release"]
     assert set(series) == {"2023", "2024", "2025", "2026"}

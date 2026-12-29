@@ -127,6 +127,82 @@ def sweet_corn(folder, release):
     return result
 
 
+def yield_section(rows):
+    """Green peas also have a utilization block in the same units."""
+    (start,) = [
+        i
+        for i, r in enumerate(rows)
+        if r[1] == "h" and r[3:9] == ["Yield per acre"] * 3 + ["Total production"] * 3
+    ]
+    stop = next(
+        (
+            i
+            for i in range(start + 1, len(rows))
+            if rows[i][1] == "h" and "Harvested not sold" in rows[i]
+        ),
+        len(rows),
+    )
+    return rows[start:stop]
+
+
+def two_crops(folder):
+    """2018 packing year. Processing includes both canning and freezing."""
+    require(
+        pages(folder / "senAnnual18.pdf")(4),
+        "can manufacturing",
+        "new steel tariffs",
+        "actively seeking relief",
+    )
+    require(
+        pages(folder / "senAnnual19.pdf")(4),
+        "impact of import steel tariffs",
+        "case production of canned and frozen vegetables",
+        "Minnesota",
+        "wet weather",
+        "pea production being halved",
+        "corn production down almost 20 percent",
+    )
+    require(pages(folder / "senAnnual20.pdf")(4), "heavy rains", "can or freeze about 91%")
+    readings = []
+    for release in (2019, 2020):
+        issue = pages(folder / f"veg{release % 100}.pdf")
+        require(issue(43 + release - 2019), "Sweet Corn Production", "744,006")
+        require(issue(60 + release - 2019), "Green Peas", "1,328.2")
+        require(issue(61 + release - 2019), "Green Pea Production", "96,503", "(D) Withheld")
+        with ZipFile(folder / f"veg{release % 100}.zip") as z:
+            data = {}
+            span = slice(1, 3) if release == 2019 else slice(0, 2)
+            for name, i, j in [("Sweet Corn", 218, 347), ("Green Pea", 315, 356)]:
+                crop = table(z, i, release, name)
+                split = table(z, j, release, name)
+                block = yield_section(crop)
+                states = {US: {"processing": integers(column(split, US, "(tons)")[span])}}
+                for state in REGION:
+                    area = column(crop, state, "(acres)", 3)[span]
+                    rate = column(block, state, "(cwt)")[span]
+                    gross = integers(v * 50 for v in column(block, state, "(1,000 cwt)", 3)[span])
+                    proc = column(split, state, "(tons)")[span]
+                    check(
+                        gross == [a * r / 20 for a, r in zip(area, rate, strict=True)],
+                        "Production units",
+                    )
+                    no_split = state == "Minnesota" and name == "Green Pea"
+                    check((proc[1] is None) == no_split, "Check pea suppression")
+                    land = int((area[1] - area[0]) * rate[0] / 20)
+                    dy = int(area[1] * (rate[1] - rate[0]) / 20)
+                    check(land + dy == gross[1] - gross[0], "Non-integral decomposition")
+                    states[state] = {
+                        "total": gross,
+                        "change_from_area": land,
+                        "change_from_yield": dy,
+                        "processing": None if no_split else integers(proc),
+                    }
+                data[name] = states
+            readings.append(data)
+    check(readings[0] == readings[1], "2018 estimates differ between releases")
+    return readings[0]
+
+
 def harvest(folder):
     require(
         pages(folder / "nist.pdf")(7), "100 pounds = 1 hundredweight", "20 hundredweights = 1 ton"
@@ -140,5 +216,6 @@ def harvest(folder):
     require(current(83), "sample of vegetable growers", "Revision Policy", "sampling variability")
     return {
         "2014_2015": paired_vegetables(folder),
+        "2017_2018": two_crops(folder),
         "sweet_corn_by_feb_release": {str(y): sweet_corn(folder, y) for y in range(2023, 2027)},
     }

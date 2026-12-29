@@ -143,6 +143,12 @@
       "title": "The sign of US annual mill shipment growth flips but the combined volume falls under both vintages",
       "status": "conditional",
       "test": "Check the 2017–18 trade and shipment totals and the 2019 comparison. Stress export overlap and shipment rounding."
+    },
+    {
+      "id": "claim:tin-2018-pack",
+      "title": "A smaller 2018 Minnesota harvest and a reported pack shortfall compete with an explanation based on steel",
+      "status": "observed",
+      "test": "Check both crops in the adjacent states and both NASS vintages. Keep withheld utilization unknown. Compare grower data to issuer reports only by direction."
     }
   ],
   "links": [
@@ -729,6 +735,33 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
       "reason": "This annual stress shares the product comparability and export overlap assumptions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-2018-pack"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "A firm-specific constraint cannot be inferred from national steel flows when need also changes."
+    },
+    {
+      "source": "claim:tin-2018-pack",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-steel",
+        "research/capital-worlds/steel_balance_harvest.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual18.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual19.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual20.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg19.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg20.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg19.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg20.zip",
+        "field:research/capital-worlds/steel_balance_results.json#/crop_check_short_tons_except_acres/2017_2018/Green Pea/Minnesota/change_from_yield"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "Use the company's description of pack conditions, the grower survey in both years and the Wisconsin comparison."
     }
   ]
 }
