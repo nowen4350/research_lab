@@ -95,9 +95,10 @@ def psd(folder):
     return out
 
 
-def conab(folder):
+def conab(folder, *, january=False):
     """Grain only. Workbook estimates use the December 31 carryover."""
-    w = load_workbook(folder / "conab-dec.xlsx", read_only=True, data_only=True)
+    name, issue = ("conab-jan", "janeiro") if january else ("conab-dec", "dezembro")
+    w = load_workbook(folder / f"{name}.xlsx", read_only=True, data_only=True)
     try:
         rows = {
             i: [x for x in row if x is not None]
@@ -107,7 +108,7 @@ def conab(folder):
         w.close()
     require(
         rows[7] == ["1. Soja em grão"]
-        and "dezembro/2026" in rows[29][0]
+        and f"{issue}/2026" in rows[29][0]
         and "31 de Dezembro" in rows[30][0],
         "CONAB clock",
     )
@@ -246,6 +247,7 @@ def warehouses(folder):
         "2025_2": 38,
     }
     out = {}
+    crop = []
     for label, page in lookup.items():
         pdf = PdfReader(folder / f"ibge-{label}.pdf")
         t = pdf.pages[page - 1].extract_text()
@@ -264,13 +266,18 @@ def warehouses(folder):
         mass = int("".join(fields[-3:]))
         require(1000 < respondents < 10000 and 10**6 <= mass < 10**8, "IBGE scale")
         out[label] = [respondents, mass]
-        if label == "2025_2":
-            text = " ".join(pdf.pages[22].extract_text().split())
+        if label in {"2024_2", "2025_2"}:
+            desc = " ".join(pdf.pages[6].extract_text().split())
+            require("2.000 m3 ou 1.200 t" in desc, "Survey scope")
+            text = " ".join(pdf.pages[20 if label == "2024_2" else 22].extract_text().split())
+            token = "145,0" if label == "2024_2" else "166,1"
             require(
-                "166,1 milhões de toneladas" in text and "crescimento de 14,6%" in text,
+                f"{token} milhões de toneladas" in text
+                and "(LSPA) de dezembro de " + label[:4] in text,
                 "LSPA reference",
             )
-    return out
+            crop.append(int(token.replace(",", "")) * 100000)
+    return out, crop
 
 
 def mills(folder):

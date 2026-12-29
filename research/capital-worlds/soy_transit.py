@@ -61,6 +61,37 @@ def pair(left, right, lo, hi):
     return value
 
 
+def joint(ships, received, lo, hi):
+    """One matching must cover *both* full-year totals. Shoulders are optional.
+
+    Top up the source by total receipts, and the sink by total departures.
+    The bypass carries unused top-up. Saturation forces each interior amount.
+    """
+    require(0 <= lo <= hi, "Joint delay")
+    dep = [s for s in ships if s.first.year <= 2025]
+    arr = [r for r in received if r.last.year >= 2024]
+    edges = {}
+    sent = landed = 0
+    for i, s in enumerate(dep, 1):
+        within = s.first.year >= 2024 and s.last.year <= 2025
+        edges["start" if within else "extra", i] = s.kg
+        if within:
+            sent += s.kg
+    for j, r in enumerate(arr, 1):
+        within = r.first.year >= 2024 and r.last.year <= 2025
+        edges[-j, "end" if within else "tail"] = r.kg
+        if within:
+            landed += r.kg
+        for i, s in enumerate(dep, 1):
+            if (r.last - s.first).days >= lo and (r.first - s.last).days <= hi:
+                edges[i, -j] = min(s.kg, r.kg)
+    require(min(landed, sent) > 0, "No joint target")
+    edges["start", "extra"] = landed
+    edges["tail", "end"] = sent
+    edges["extra", "tail"] = min(landed, sent)
+    return max_flow(edges, "start", "end") == sent + landed
+
+
 def witness(ships, receipt, delay):
     """The largest single interval excess over even the union of all eligible loads."""
     best = (0, None, None, 0, 0)
@@ -87,11 +118,14 @@ def audit(dispatch, receipt):
 
     dep, arr = target(dispatch), target(receipt)
     sent, landed = sum(r.kg for r in dep), sum(r.kg for r in arr)
-    mismatch = {}
+    mismatch, compatible = {}, []
     for lo, hi in DELAYS:
         short = landed - pair(dispatch, arr, lo, hi)
         excess = sent - pair(dep, receipt, lo, hi)
-        mismatch[f"{lo}-{hi}"] = [tonnes(short), tonnes(excess)]
+        key = f"{lo}-{hi}"
+        mismatch[key] = [tonnes(short), tonnes(excess)]
+        if not (short or excess) and joint(dispatch, receipt, lo, hi):
+            compatible.append(key)
 
     def shift(y, k):
         return dates(y - 1, 13 - k, 12 - k) if k else dates(y)
@@ -107,6 +141,7 @@ def audit(dispatch, receipt):
     return {
         "target": [tonnes(landed), tonnes(sent)],
         "unmatched": mismatch,
+        "jointly_feasible": compatible,
         "witness_120": witness(dispatch, arr, 120),
         "arrival_change": tonnes(received[2025] - received[2024]),
         "shifted_change": shifts,
@@ -119,7 +154,7 @@ def compute(folder):
     data, _ = ledgers(folder)
     out = {
         "unit": "tonnes. 2024-25 target, unmatched [receipts, departures] minimized separately. "
-        "Delays in days. Fixed shifts in months, 2025 less 2024",
+        "Joint requires both at once. Delays in days. Fixed shifts in months, 2025 less 2024",
         "witness": ["first", "last", "receipts", "eligible supply", "deficit"],
     }
     for k, items in data.items():

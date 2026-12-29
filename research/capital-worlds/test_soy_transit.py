@@ -5,7 +5,7 @@ from itertools import combinations, product
 
 import pytest
 from soy_shipping import CHINA, DAY, Load
-from soy_transit import pair, witness
+from soy_transit import joint, pair, witness
 
 
 def test_disjoint_small_dates():
@@ -35,6 +35,21 @@ def test_disjoint_small_dates():
             assert pair(left, right, a, b) == best
             cases += 1
     assert cases == 320
+
+
+def test_joint_shoulder_all_assignments():
+    def q(year, month, n):
+        t = date(year, month, 1)
+        return Load(t, t, CHINA, n)
+
+    for p, a, b, x in product(range(4), repeat=4):
+        left = [q(2023, 12, p), q(2024, 1, a), q(2025, 5, 1), q(2025, 12, 1)]
+        right = [q(2024, 1, b), q(2025, 5, 1), q(2026, 1, x)]
+        # Optional earlier supply may meet January. All January departures must clear.
+        # The last December tonne can clear in January 2026 only.
+        assert joint(left, right, 0, 31) == (a <= b <= a + p and x >= 1)
+    with pytest.raises(ValueError):
+        joint([q(2023, 12, 4)], [q(2024, 1, 1)], 0, 60)
 
 
 def test_day_boundaries_and_shared_supply():
