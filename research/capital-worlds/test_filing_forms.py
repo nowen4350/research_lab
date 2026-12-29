@@ -1,0 +1,92 @@
+"""Offline tests of posting selection, choice interpretation and archive structure."""
+
+import hashlib
+import tarfile
+from dataclasses import replace
+from datetime import date
+from types import SimpleNamespace
+
+import pytest
+from filing_download import pack, private, public_id, select
+from filing_forms import CODE, DOMESTIC, FOREIGN, answer, decode_archive
+from filing_inputs import HERE
+from filing_posts import Post, histories
+from filing_publication import entries, scope
+
+C = "1234567890"
+DOC = Post(13, "test only", C, date(2018, 8, 4), "Denied")
+MENU = [SimpleNamespace(code=C)]
+
+
+def test_sampling_ignores_grants_and_excludes_pilot():
+    posts = [replace(DOC, doc=i, name=str(i)) for i in range(1, 810)]
+    sample = histories(posts, MENU, 1)
+    example = public_id(1, DOC)
+    assert example == "USTR-2018-0025-0013"
+    ids = [row.post.doc for row in select(1, sample, example)]
+    assert len(ids) == len(set(ids)) == 737 and 13 not in ids
+    flip = histories([replace(r, status="Granted") for r in posts], MENU, 1)
+    assert ids == [row.post.doc for row in select(1, flip[::-1], example)]
+    assert len(select(2, sample, public_id(2, DOC))) == 808
+
+
+def test_native_answer_and_refusal_to_guess():
+    def field(raw):
+        return {"/V": raw, "/FT": "/Ch", "/Opt": [["Y", "YES"], ["N", "NO"]]}
+
+    data = {DOMESTIC: field("N"), FOREIGN: field("NO"), CODE: {"/V": "1234.56.7890"}}
+    claim = answer(DOC, data)
+    assert claim.status == "linked" and claim.outcome("neither") == 1
+    data[FOREIGN] = field("YES")
+    claim = answer(DOC, data)
+    assert claim.outcome("neither") == 0 and claim.outcome("domestic") == 1
+    data[CODE]["/V"] = "1234.56.7890 / 2345.67.8900"
+    assert answer(DOC, data).status == "code"
+    data[DOMESTIC] = field("maybe")
+    assert answer(DOC, data).status == "incomplete"
+    with pytest.raises(ValueError):
+        answer(DOC, data).outcome("neither")
+    data[DOMESTIC] = field("N")
+    data[FOREIGN + "/2"] = {}
+    data[FOREIGN + ".2"] = {}
+    assert answer(DOC, data).status == "multiple"
+
+
+def test_deterministic_pack_and_checked_input(tmp_path):
+    # No PDF parser is needed to reject a corrupted file.
+    ids = public_id(1, DOC)
+    pdf = b"%PDF synthetically corrupted"
+    (tmp_path / (ids + ".pdf")).write_bytes(pdf)
+    rec = [{"id": ids, "status": "pdf", "bytes": len(pdf), "sha256": "0" * 64}]
+    bundles = [tmp_path / f"{i}.tar.xz" for i in range(2)]
+    for file in bundles:
+        pack(tmp_path, rec, file)
+    assert (
+        hashlib.sha256(bundles[0].read_bytes()).digest()
+        == hashlib.sha256(bundles[1].read_bytes()).digest()
+    )
+    sample = histories([DOC], MENU, 1)
+    with tarfile.open(bundles[0], "r|xz") as handle, pytest.raises(ValueError, match="Altered"):
+        decode_archive(handle, 1, sample)
+    with tarfile.open(bundles[0], "r|xz") as handle, pytest.raises(ValueError, match="selection"):
+        decode_archive(handle, 2, sample)
+    with pytest.raises(ValueError):
+        private(HERE / "output")
+    assert private(HERE.parents[1] / ".local/filing-signals/v1/inputs").name == "inputs"
+
+
+def test_federal_register_whole_line_and_scope():
+    line = "after exclusion (92): (93) 1234.56.7890. B. Effective"
+    assert entries("1i", line) == [(True, (C,))]
+    with pytest.raises(ValueError, match="scope"):
+        entries("1i", line.replace("(93) ", "(93) Parts in "))
+    narrow = "after exclusion (111): 112. Parts in 1234.56.7890. B. Effective"
+    partial = entries("2d", narrow)
+    winner = replace(DOC, doc=14, status="Granted", name="second")
+    rows = histories([DOC, winner], MENU, 1)
+    summary = scope(rows, MENU, partial)
+    assert summary["denied"] == {"n": 1, "other": 1, "any": 1, "full": 0}
+    blanket = scope(rows, MENU, entries("1i", line))
+    assert blanket["no_grant_pairs"]["full"] == 1
+    rows = histories([DOC, replace(winner, name=DOC.name)], MENU, 1)
+    assert scope(rows, MENU, partial)["denied"]["other"] == 0
