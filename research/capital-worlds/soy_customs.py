@@ -140,6 +140,50 @@ def same_clock(us, br):
     return {str(n): tonnes(clock_cap(blocks(us, n), blocks(br, n))) for n in (12, 6, 3, 1)}
 
 
+def churn(us0, us1, br0, br1):
+    """Annual direct exchange, with turnover even on otherwise stable routes."""
+    du, db = delta(us0, us1), delta(br0, br1)
+    limit = min(max(0, -du.get(CN, 0)), max(0, db.get(CN, 0)))
+    scale = 10**6
+    target = scale * limit
+    shared = (us1.keys() & br0.keys()) - {CN}
+
+    def maximum(ppm):
+        # Keep at least (1 - ppm/scale) of each common flow intact.
+        kept = scale - ppm
+        overlap = sum(
+            min(
+                scale * us1[j] - kept * min(us0.get(j, 0), us1[j]),
+                scale * br0[j] - kept * min(br0[j], br1.get(j, 0)),
+            )
+            for j in shared
+        )
+        return min(target, overlap)
+
+    caps = {str(p): round(maximum(p * 10000) / (scale * 1000)) for p in (0, 10, 25, 50, 100)}
+    require(maximum(0) == scale * swaps({US: du, BR: db}), "Change-only exchange")
+
+    def least(goal):
+        if goal <= 0 or maximum(scale) < goal * scale:
+            return None
+        lo, hi = -1, scale
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if maximum(mid) < goal * scale:
+                lo = mid
+            else:
+                hi = mid
+        return hi
+
+    return {
+        "China_cap": tonnes(limit),
+        "by_percent": caps,
+        "full_at_ppm": least(limit),
+        "US_net_recovery_ppm": least(sum(du.values()) - du.get(CN, 0)),
+        "Brazil_net_cut_ppm": least(db.get(CN, 0) - sum(db.values())),
+    }
+
+
 def horizon(records, receipts):
     """Smallest permitted maximum delay supporting every 2024-25 arrival."""
     target = [r for r in receipts if r.last.year <= 2025]
@@ -196,9 +240,12 @@ def compute(folder):
         for k, v in d.items()
     ]
     named = [r._replace(buyer=CHINA if r.buyer == CN else str(r.buyer)) for r in coded]
-    common = same_clock(
-        coded, by_country(folder, [r for r in other["MDIC"] if r.first.year in (2024, 2025)])
+    br = by_country(folder, [r for r in other["MDIC"] if r.first.year in (2024, 2025)])
+    common = same_clock(coded, br)
+    relaxation = churn(
+        *(bounds(series, dates(y))[0] for series in (coded, br) for y in (2024, 2025))
     )
+    require(common["12"] == relaxation["by_percent"]["0"], "Calendar comparison")
     seasons = {}
     for m, n in ((1, 12), (2, 8), (2, 1), (4, 8), (9, 12), (9, 2), (10, 3), (9, 8), (10, 9)):
         seasons[f"{m:02}-{n:02}"] = changes(named, dates(2024, m, n), dates(2025, m, n))
@@ -229,6 +276,7 @@ def compute(folder):
         "2025_start_vs_prior": seasons,
         "first_180_bounds": changes(named, first180(2024), first180(2025)),
         "Brazil_four_legs_block_months": common,
+        "Brazil_turnover": relaxation,
         "shipment_compatibility": result,
         "minimum_max_days": lag,
     }
