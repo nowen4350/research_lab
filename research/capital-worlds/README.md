@@ -86,6 +86,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Which missing applications are worth recovering?](grant-depth.md) All 84 and 17 influential answers can be necessary to settle the sign. Asking for two targeted counts reduces the worst-case interval by about two thirds. [Replay](grant-depth.md#proof-and-replay) with `just verify-grant-depth` and `just verify-proofs`.
 
+[Can US steel suppliers fill the orders they oppose?](objection-supply.md) Three pipe applications fit individually but fail together on the stated line. A single shared order also fits. [Replay](objection-replay.md) with `just verify-objection-supply`.
+
 [Can an earlier tariff date pay for the information it brings?](tariff-learning.md) Solve a repeated choice under uncertainty about whether the same response rule will last. [Replay](tariff-learning.md#replay) with `just verify-tariff-learning`.
 
 [Can China replace lost US shipments?](trade_signal.md) Annual gains in imports from other origins can mask shortages within the year. [Replay](trade_signal.md#replay) with `just verify-trade-signal`.

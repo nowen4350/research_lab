@@ -2,6 +2,8 @@
 
 [Study](objection-supply.md) · [Source register](objection-inputs.json) · [Runner](objection_study.py) · [Lock and pin verifier](objection_release.py) · [Exhibit builder](objection_results.py) · [Lineage](../../frontier/lineage/objection-supply.json)
 
+Run `just verify-objection-supply` for all public checks and `just verify-objection-supply-data .local` for the cold rebuild. The second command makes a fresh private replay directory each time. The equivalent direct commands follow.
+
 ## Public check
 
 From the repository root with the locked environment on PN51, no archive required.

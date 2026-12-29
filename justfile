@@ -738,6 +738,16 @@ verify-filing-signals-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/filing_assignment_check.py --root {{quote(root)}}
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/filing_study.py --root {{quote(root)}}
 
+# Supplier objections, alternative orders and simultaneous steel deliveries.
+verify-objection-supply:
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/objection_study.py --check
+    UV_NO_DEV=0 PYTHONPATH=.:research/capital-worlds uv run --locked --offline python -m pytest -q research/capital-worlds/test_objection_*.py
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds UV_NO_DEV=0 uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python -m pytest -q research/capital-worlds/objection_exercise.py
+
+verify-objection-supply-data root=".local":
+    mkdir -p .local/objection-supply/v1 .local/tmp
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TMPDIR="$PWD/.local/tmp" PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/objection_study.py --rebuild --root {{quote(root)}} --work "$(mktemp -d .local/objection-supply/v1/replay.XXXXXXXX)"
+
 # Recovering missing answers after fixing applicant and product grants.
 verify-grant-depth:
     uv run --locked --offline python research/capital-worlds/grant_depth.py
