@@ -6,7 +6,9 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
+from steel_balance_containers import containers
 from steel_balance_contracts import controls
+from steel_balance_flows import revised
 from steel_balance_harvest import harvest
 from steel_balance_history import history
 from steel_balance_mill import closure
@@ -186,12 +188,24 @@ def build(root):
     single, double = map(subset, (d["single"], d["double"]))
     us, cans, (nominal, receipt) = customers(root / NEW)
     gap = unfilled(nominal, receipt)
+    closure_case = closure(root / NEW, kg)
+    quota_case = episode(root / NEW)
+    updated = revised(
+        root / NEW,
+        root / OLD,
+        kg,
+        d["china_d2"],
+        quota_case["korean_limits"],
+        closure_case["approximate_historical_annual_sales"],
+    )
     return {
+        "later_census": updated,
+        "containers": containers(root / NEW),
         "input_paths": n,
         "earlier_and_stress": history(root / NEW, d["national"], cans),
         "screen": screening,
         "tinplate": monthly(root / NEW, imports),
-        "weirton_stress_short_tons_except_where_marked": closure(root / NEW, kg),
+        "weirton_stress_short_tons_except_where_marked": closure_case,
         "directions": d["directions"],
         "tmp_short_tons": flows,
         "bounds_short_tons": availability(d, flows, single, double),
@@ -217,7 +231,7 @@ def build(root):
         "usda_master_rounds": controls(root / NEW),
         "seneca_orders": buyer_case(root / NEW),
         "seneca_filings": paired_requests(root / NEW),
-        "korean_quota_2018_kg_except_where_marked": episode(root / NEW),
+        "korean_quota_2018_kg_except_where_marked": quota_case,
         "crop_check_short_tons_except_acres": harvest(root / NEW),
         "reported_supplier_tons": {
             "nominal_gap": gap,
