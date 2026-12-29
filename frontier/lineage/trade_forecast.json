@@ -1,0 +1,296 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:steel-finals",
+      "title": "Census FT900A current monthly China and world quantities, values and release covers",
+      "status": "observed",
+      "test": "Reconcile Exhibits 2a–c with 2 in 190 reports. Verify the four dated companion covers, the release calendar and later-column discrepancies."
+    },
+    {
+      "id": "evidence:steel-preliminary",
+      "title": "Earlier steel quantities and release suspensions",
+      "status": "observed",
+      "test": "Verify all 181 preliminary covers and file dates and match the ten absent months to the published calendars."
+    },
+    {
+      "id": "evidence:steel-groups",
+      "title": "Census steel quantities by origin, type and product group",
+      "status": "observed",
+      "test": "Reconcile 94 final and 78 preliminary ZIPs with their reports, reject the misdated April 2013 example and compare the six HTS maps."
+    },
+    {
+      "id": "assumption:steel-vintage",
+      "title": "Archived monthly releases proxy for the information then in hand",
+      "status": "hypothesis",
+      "test": "Compare to independently timestamped first copies. A material change after the cutoff invalidates that origin despite an earlier PDF date."
+    },
+    {
+      "id": "assumption:steel-error-history",
+      "title": "Recent forecast errors inform the next month's predictive range",
+      "status": "scenario",
+      "test": "Compare both tails, widths and coverage in shock periods and at the January resolution. Reassess joint coverage separately."
+    },
+    {
+      "id": "assumption:steel-mix",
+      "title": "The selected product keeps its trailing 12-month share of the Chinese class",
+      "status": "scenario",
+      "test": "Compare allocated and directly smoothed quantities on the same forecasts and product outcomes, retaining any zeros."
+    },
+    {
+      "id": "model:steel-forecast",
+      "title": "One full calendar month forecast of Chinese steel imports for US consumption",
+      "status": "calibrated",
+      "test": "Recompute the lagged baselines, class deviations, economic ablation, joint paths and error quantiles at the historical information cutoffs."
+    },
+    {
+      "id": "model:steel-early",
+      "title": "Exponential smoothing with an earlier release and ranked errors",
+      "status": "calibrated",
+      "test": "Verify paired revision ratios, fallback months, joint bands and event comparisons on the separately reserved late block."
+    },
+    {
+      "id": "model:steel-products",
+      "title": "Direct product forecasts and allocation of the class forecasts",
+      "status": "calibrated",
+      "test": "Select by 2019 weight and monthly presence. Recover the 58-origin digest and test each method on the same 174 observations."
+    },
+    {
+      "id": "claim:steel-skill",
+      "title": "Pooled steel forecasts lost to smoothing in both primary and late tests",
+      "status": "conditional",
+      "test": "Check the paired gain ranges, calibration, economic reversal and the early alternative's late gain against its five percent threshold."
+    },
+    {
+      "id": "claim:steel-allocation",
+      "title": "Allocating the pooled forecast to narrower groups raised interval loss by 26.83 percent",
+      "status": "conditional",
+      "test": "Reproduce the paired comparison against direct product smoothing and the stainless counterexample for smoothed allocation."
+    },
+    {
+      "id": "claim:steel-offset",
+      "title": "Within-group net gains match only 48.48 percent of gross Chinese losses in aggregate offset months",
+      "status": "conditional",
+      "test": "Recover all 11 offset months. Vary rounding and group resolution and exclude used rails. Test physical replacement separately against orders and delivery standards."
+    },
+    {
+      "id": "claim:steel-january",
+      "title": "Locked January 2027 forecasts of three steel classes and three specific products",
+      "status": "exploratory",
+      "test": "Capture the first valid January FT900A final, then its reconciled detail. Use the original hashes, benchmark losses and separate corrections."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/trade_forecast.md",
+      "relation": "reports",
+      "targets": [
+        "claim:steel-skill"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#what-beat-what",
+      "reason": "Separate the development sample from primary and late rolling forecasts and keep losses paired by month."
+    },
+    {
+      "source": "research/capital-worlds/trade_forecast.md",
+      "relation": "reports",
+      "targets": [
+        "claim:steel-allocation"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#do-class-forecasts-transfer-to-products",
+      "reason": "Compare the product forecasts after sealing the narrower experiment."
+    },
+    {
+      "source": "research/capital-worlds/trade_forecast.md",
+      "relation": "reports",
+      "targets": [
+        "claim:steel-offset"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#what-the-imports-can-tell-us",
+      "reason": "Distinguish the binary tonnage event from coverage for the same goods."
+    },
+    {
+      "source": "research/capital-worlds/trade_forecast.md",
+      "relation": "reports",
+      "targets": [
+        "claim:steel-january"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#a-live-test",
+      "reason": "Keep the original median forecasts and the two supplementary calls distinct."
+    },
+    {
+      "source": "research/capital-worlds/trade_forecast.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_forecast.py",
+        "research/capital-worlds/trade_forecast_test.py"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#replay",
+      "reason": "Verify the forecast locks, widths, counts, source formats, corrections and offline reproduction."
+    },
+    {
+      "source": "research/capital-worlds/trade_forecast.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.cumulative",
+        "q:worlds.ensemble",
+        "research/capital-worlds/tariff-test.md"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#what-the-imports-can-tell-us",
+      "reason": "Related questions concern matching, combining economic predictions and policy responses. Steel entry tonnage cannot close tests about magnets, delivery or government objectives."
+    },
+    {
+      "source": "evidence:steel-finals",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_forecast_inputs.json",
+        "research/capital-worlds/trade_forecast_data.py"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#evidence-and-timing",
+      "reason": "The entire ledger supplies the dated releases, publication schedule and definitions. The reader reconciles country and class tonnage and values."
+    },
+    {
+      "source": "evidence:steel-preliminary",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_forecast_early_inputs.json",
+        "research/capital-worlds/trade_forecast_early.py"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#evidence-and-timing",
+      "reason": "Read the early exhibits, verify publication timing and distinguish missing releases from reported zeros."
+    },
+    {
+      "source": "evidence:steel-groups",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_forecast_forms_inputs.json",
+        "research/capital-worlds/trade_forecast_forms_data.py",
+        "evidence:steel-finals",
+        "evidence:steel-preliminary"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#do-class-forecasts-transfer-to-products",
+      "reason": "Check the field specification, labels, kilograms, cover dates, product crosswalks and within-month accounting."
+    },
+    {
+      "source": "model:steel-forecast",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-finals",
+        "research/capital-worlds/trade_forecast_protocol.md",
+        "research/capital-worlds/trade_forecast_lock.py",
+        "research/capital-worlds/trade_forecast_model.py",
+        "research/capital-worlds/trade_forecast_lock.json"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#what-beat-what",
+      "reason": "Recompute the fixed rolling fits and compare with the first prediction digest before opening outcomes."
+    },
+    {
+      "source": "model:steel-forecast",
+      "relation": "assumes",
+      "targets": [
+        "assumption:steel-vintage",
+        "assumption:steel-error-history"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#evidence-and-timing",
+      "reason": "Use current columns from archived releases and resolved errors. File metadata cannot certify first publication or future calibration."
+    },
+    {
+      "source": "model:steel-early",
+      "relation": "uses",
+      "targets": [
+        "model:steel-forecast",
+        "evidence:steel-preliminary",
+        "research/capital-worlds/trade_forecast_challenge_protocol.md",
+        "research/capital-worlds/trade_forecast_challenge.py",
+        "research/capital-worlds/trade_forecast_challenge_lock.json"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#what-if-we-had-a-fresher-report",
+      "reason": "Protect the late block before testing newer data and alternative joint error dependence."
+    },
+    {
+      "source": "model:steel-products",
+      "relation": "uses",
+      "targets": [
+        "model:steel-forecast",
+        "model:steel-early",
+        "evidence:steel-groups",
+        "research/capital-worlds/trade_forecast_forms_protocol.md",
+        "research/capital-worlds/trade_forecast_forms.py",
+        "research/capital-worlds/trade_forecast_forms_lock.json"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#do-class-forecasts-transfer-to-products",
+      "reason": "Use the same release clock and frozen class point forecasts. Calibrate directly on product errors."
+    },
+    {
+      "source": "model:steel-products",
+      "relation": "assumes",
+      "targets": [
+        "assumption:steel-mix"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#do-class-forecasts-transfer-to-products",
+      "reason": "Only the allocation methods carry forward product shares. Direct comparators test that restriction."
+    },
+    {
+      "source": "claim:steel-skill",
+      "relation": "uses",
+      "targets": [
+        "model:steel-forecast",
+        "model:steel-early",
+        "research/capital-worlds/trade_forecast_results.json",
+        "research/capital-worlds/trade_forecast_challenge_results.json",
+        "research/capital-worlds/trade_forecast_score.py",
+        "doi:10.1371/journal.pcbi.1008618"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#what-beat-what",
+      "reason": "Use Bracher et al. equations 1 and 2 to score the frozen five quantiles. Compare paired blocks and marginal and simultaneous coverage."
+    },
+    {
+      "source": "claim:steel-skill",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/trade_forecast_vintage.py",
+        "research/capital-worlds/trade_forecast_vintage_results.json"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#evidence-and-timing",
+      "reason": "Repeat the comparison at censored origins and then vary only the resolution columns. No later measurement enters prediction."
+    },
+    {
+      "source": "claim:steel-allocation",
+      "relation": "uses",
+      "targets": [
+        "model:steel-products",
+        "research/capital-worlds/trade_forecast_forms_results.json",
+        "research/capital-worlds/trade_forecast_score.py",
+        "research/capital-worlds/trade_forecast_forms_score.py",
+        "doi:10.1371/journal.pcbi.1008618"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#do-class-forecasts-transfer-to-products",
+      "reason": "Score reported kilograms in tons using the same weighted interval loss and a product-specific scale."
+    },
+    {
+      "source": "claim:steel-offset",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-groups",
+        "research/capital-worlds/trade_forecast_model.py",
+        "research/capital-worlds/trade_forecast_results.json",
+        "research/capital-worlds/trade_forecast_challenge_results.json",
+        "research/capital-worlds/trade_forecast_forms_results.json",
+        "research/capital-worlds/trade_forecast_forms_score.py"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#what-the-imports-can-tell-us",
+      "reason": "Freeze the original aggregate event, compare against exact kilograms, then hold gross losses fixed while changing which gains can match."
+    },
+    {
+      "source": "claim:steel-january",
+      "relation": "uses",
+      "targets": [
+        "model:steel-forecast",
+        "model:steel-early",
+        "model:steel-products",
+        "research/capital-worlds/trade_forecast_inputs.json#/documents/schedule.html",
+        "research/capital-worlds/trade_forecast.py"
+      ],
+      "locator": "research/capital-worlds/trade_forecast.md#a-live-test",
+      "reason": "Check the official calendar and use the first captured final PDF and ZIP. The resolution command preserves each original and distinct correction."
+    }
+  ]
+}

@@ -7,14 +7,17 @@ import urllib.error
 import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
+from zipfile import BadZipFile
 from zoneinfo import ZoneInfo
 
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 from trade_forecast_challenge import NEW, PERIODS, public_new, verify_new
 from trade_forecast_data import (
     CLASSES,
     FUTURE,
     HERE,
+    LAST,
     ROOT,
     STEEL,
     check,
@@ -42,11 +45,14 @@ from trade_forecast_score import (
     additional_results,
     aggregate,
     evaluate,
+    gate,
     rounded,
     score_new,
     score_one,
     simultaneous,
 )
+from trade_forecast_vintage import RESULTS as VINTAGE_RESULTS
+from trade_forecast_vintage import audit_cutoffs, verify_vintages
 
 RESULTS = HERE / "trade_forecast_results.json"
 CHALLENGE_RESULTS = HERE / "trade_forecast_challenge_results.json"
@@ -78,6 +84,7 @@ def check_summary(summary, n, methods=METHODS):
     gain = 1 - metrics["pooled"]["scaled_wis"] / metrics[baseline]["scaled_wis"]
     check(baseline == summary["paired"]["best_baseline"], "Baseline changed")
     check(abs(gain - summary["paired"]["gain"]) < 1e-6, "Skill changed")
+    check(summary["gate"] == gate(metrics, summary["paired"]), "Decision changed")
     check(sum(v["median6"]["n"] for v in summary["years"].values()) == 3 * n, "Year totals")
     check(sum(v["median6"]["n"] for v in summary["by_class"].values()) == 3 * n, "Product totals")
     down, offset = (summary["events"][name] for name in ("china_down", "offset"))
@@ -108,6 +115,11 @@ def check_products(summary, extra):
                 "Product skill changed",
             )
     offsets = summary["match"]
+    trial = summary["comparisons"]["allocate_pooled"]["vs_direct"]
+    check(
+        summary["transfer_pass"] == (trial["gain"] >= 0.05 and trial["gain_lo"] > 0),
+        "Product decision changed",
+    )
     check(offsets["origins"] == sum(map(len, PERIODS.values())), "Missing offset trials")
     expected = {k: extra[k]["events"]["offset"]["occurred"] for k in PERIODS}
     check(offsets["months_by_period"] == expected, "Wrong event population")
@@ -135,8 +147,23 @@ def public_results():
     check_summary(extra["late"], len(SPLITS["challenge"]))
     for key, period in PERIODS.items():
         entry, n = extra[key], len(period)
-        check(set(entry["metrics"]) == set(NEW), "New methods changed")
-        check(all(v["n"] == n * 3 for v in entry["metrics"].values()), "Supplement size")
+        check_metrics({"origins": n, "metrics": entry["metrics"]}, n, NEW)
+        reference = results["primary"] if key == "primary" else extra["late"]
+        trial = entry["early_vs_smooth"]
+        gain = (
+            1
+            - entry["metrics"]["early"]["scaled_wis"] / reference["metrics"]["smooth"]["scaled_wis"]
+        )
+        check(abs(gain - trial["gain"]) < 1e-6, "Early gain changed")
+        check(
+            entry["passes"] == (trial["gain"] >= 0.05 and trial["gain_lo"] > 0),
+            "Early decision changed",
+        )
+        for name, event in reference["events"].items():
+            check(
+                all(entry["events"][name][k] == v for k, v in event.items()),
+                "Original events changed",
+            )
         counts = entry["by_availability"]
         timely = supplement["history"][key]["preliminary_used"]
         check(counts["timely"]["early"]["n"] == timely * 3, "Timeliness")
@@ -152,6 +179,39 @@ def public_results():
             "Same-class offset",
         )
     check_products(json.loads(FORM_RESULTS.read_bytes()), extra)
+    vintage = json.loads(VINTAGE_RESULTS.read_bytes())
+    check(vintage["origins"] == sum(map(len, PERIODS.values())), "Vintage count")
+    early = vintage["preliminary"]
+    check(
+        early["china_cells"] == 3 * early["paired_months"]
+        and 0 <= early["unchanged"] <= early["china_cells"],
+        "Preliminary revision count",
+    )
+    for key in PERIODS:
+        agreement = early["adjusted_vs_raw"][key]
+        check(
+            agreement["timely_cells"] == 3 * supplement["history"][key]["preliminary_used"],
+            "Missing preliminary comparisons",
+        )
+        check(
+            0
+            <= agreement["same_all_quantiles"]
+            <= agreement["same_point"]
+            <= agreement["timely_cells"],
+            "Inconsistent early agreement",
+        )
+    for gap in (1, 12):
+        for name, period in PERIODS.items():
+            table = vintage[f"after_{gap}m"][name]
+            n = sum(t + gap <= LAST for t in period)
+            check(table["origins"] == n > 0, "Vintage denominator")
+            for version in ("original", "later"):
+                check(set(table[version]) == set(METHODS), "Missing vintage method")
+                check(all(v["n"] == 3 * n for v in table[version].values()), "Vintage cells")
+            if name == "primary":
+                for method, values in table["original"].items():
+                    primary = results["primary"]["metrics"][method]
+                    check(all(primary[k] == v for k, v in values.items()), "Unpaired vintage audit")
     return results
 
 
@@ -199,7 +259,7 @@ def census_zero(text):
         "Unknown zero notation",
     )
     return "\n".join(
-        line.replace("(-)", "0")
+        " ".join("0" if word == "(-)" else word for word in line.split())
         if line.strip().startswith(("China ", "Total Census Basis "))
         else line
         for line in text.splitlines()
@@ -219,14 +279,18 @@ def resolution_report(t, pdf):
     return parse(t, texts)[0]
 
 
-def replay(root, rebuild):
+def replay(root, rebuild, cutoffs=False):
     panel, predictions, prospective = verified(root, rebuild)
     extension = verify_new(panel, predictions, prospective, root, rebuild)
     folder = root.parent / "forms"
-    final, early, _ = read_forms(panel, preliminary(root.parent / "preliminary"), folder)
+    reports = preliminary(root.parent / "preliminary")
+    final, early, _ = read_forms(panel, reports, folder)
     calls = verify_forms(
         final, early, predictions, extension, prospective, public_new(prospective)["january_2027"]
     )
+    if cutoffs:
+        n, m, k = audit_cutoffs(panel, predictions, reports, extension, final, early, calls)
+        print(f"Removed unavailable inputs and matched {n} class, {m} early and {k} product calls.")
     work = folder / "work"
     work.mkdir(exist_ok=True)
     (work / "forms.jsonl").write_bytes(predictions_bytes(calls))
@@ -252,6 +316,7 @@ def replay(root, rebuild):
     check(
         pretty(comparison) == CHALLENGE_RESULTS.read_bytes(), "Late or supplementary scores changed"
     )
+    verify_vintages(panel, predictions, reports, extension, root, rebuild)
     # Pass an actual past January through the future PDF path and score it again.
     t = 144  # January 2023
     actual = resolution_report(t, (root / "input" / f"steelf_{tag(t)}.pdf").read_bytes())
@@ -265,6 +330,7 @@ def replay(root, rebuild):
     check(product_check["china_kg"] == form_scores[TEST.index(t)]["china_kg"], "Rehearsal product")
     print("Matched 190 final and 181 preliminary reports, 94 final and 78 preliminary ZIPs.")
     print("Exact scores for 354 class-months, 82 supplementary origins and 174 product-months.")
+    print("Verified 81 one-month and 70 year-later outcome comparisons.")
     print("Three January locks and the January 2023 PDF and ZIP rehearsal passed.")
     return panel, predictions
 
@@ -368,6 +434,11 @@ def valid_sha(value):
 
 def resolve(args):
     products = args.command == "resolve-products"
+    if products:
+        check(
+            (args.root / "resolution" / "first.json").is_file(),
+            "Resolve the January final PDF first",
+        )
     if args.fetch:
         check(datetime.now(EASTERN).date() >= month(FUTURE + 1), "Target month has not ended")
         url = PRODUCT_URL if products else FINAL_URL
@@ -398,6 +469,9 @@ def main():
     commands.add_parser("check", help="Check the public lock and published arithmetic only")
     replay_cmd = commands.add_parser("replay", help="Regenerate and compare private predictions")
     replay_cmd.add_argument("--rebuild", action="store_true", help="Read the pinned Census PDFs")
+    replay_cmd.add_argument(
+        "--cutoffs", action="store_true", help="Refit each origin without future rows"
+    )
     for name, extension in (("resolve", "pdf"), ("resolve-products", "zip")):
         label = extension.upper()
         live = commands.add_parser(name, help=f"Capture the official final {label} and score it")
@@ -413,9 +487,12 @@ def main():
         print("Verified 3 locks. 108 development, 180 primary, 66 late and 174 product cells.")
     elif args.command == "replay":
         public_results()
-        replay(args.root, args.rebuild)
+        replay(args.root, args.rebuild, args.cutoffs)
     else:
-        resolve(args)
+        try:
+            resolve(args)
+        except (OSError, ValueError, BadZipFile, PdfReadError) as error:
+            parser.error(f"Unresolved. {error}")
 
 
 if __name__ == "__main__":

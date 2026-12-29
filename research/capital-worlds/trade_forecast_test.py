@@ -5,6 +5,7 @@ import json
 import math
 import random
 import subprocess
+import sys
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -47,6 +48,7 @@ from trade_forecast_model import (
     simple,
 )
 from trade_forecast_score import aggregate, loss, paired, score_new, score_one, within_class_offset
+from trade_forecast_vintage import compare_columns, preliminary_audit, rescore
 
 
 def reports(n=86):
@@ -129,6 +131,15 @@ def test_official_marker_is_zero_only_with_the_definition():
         )
     )
     assert parse(94, pages)[0].tonnes[:3] == (0, 100, 100)
+    with pytest.raises(ValueError, match="Bad China row"):
+        parse(
+            94,
+            [
+                *pages[:2],
+                trade_forecast.census_zero(pages[2].replace("China 0", "China 1(-)2")),
+                *pages[3:],
+            ],
+        )
 
 
 def test_delayed_report_and_future_mutations_do_not_change_a_prediction():
@@ -223,6 +234,7 @@ def test_generated_rows_are_ignored(tmp_path):
         ROOT.parent / name
         for name in (
             "v1/resolution/first.json",
+            "v1/work/later_columns.jsonl",
             "v1/resolution/products/first.json",
             "v1/resolution/products/example.zip",
             "preliminary/work/early.jsonl",
@@ -325,9 +337,73 @@ def test_resolution_receipt_cannot_rewrite_the_first_capture(monkeypatch, tmp_pa
 
 def test_published_arithmetic_and_coverage_accounting():
     primary = trade_forecast.public_results()["primary"]
+    primary["gate"]["positive_lower_endpoint"] = not primary["gate"]["positive_lower_endpoint"]
+    with pytest.raises(ValueError, match="Decision"):
+        trade_forecast.check_summary(primary, 60)
     primary["metrics"]["pooled"]["below80"] += 1
     with pytest.raises(ValueError, match="accounting"):
         trade_forecast.check_summary(primary, 60)
+
+
+@pytest.mark.parametrize(
+    ("name", "switch", "wins_above"),
+    [
+        ("alloy", 5735, False),
+        ("stainless", 2355, False),
+        ("carbon", 40615, True),
+        ("alloy_bars", 393097, True),
+    ],
+)
+def test_january_wis_switches(name, switch, wins_above):
+    """A difference of WIS values is linear between adjacent forecast quantiles.
+
+    Check each endpoint, the only integer switch, and the constant outer tails.
+    The common positive scale does not change the winner.
+    """
+    if name in CLASSES:
+        calls = public_check()["january_2027"]["q10_25_50_75_90"]
+        a, b = calls["median6"][name], calls["smooth"][name]
+    else:
+        calls = public_forms()["january_2027"]["q_kg"]
+        a, b = calls["direct"][name], calls["seasonal"][name]
+    for y in {0, *a, *b, switch - 1, switch, max(a + b) + 1}:
+        difference = loss(a, y, 1)["wis_t"] - loss(b, y, 1)["wis_t"]
+        assert difference != 0
+        assert (difference < 0) == ((y >= switch) == wins_above)
+
+
+def test_cli_before_the_month_and_before_pdf_never_fetches(monkeypatch, tmp_path, capsys):
+    class Clock:
+        @staticmethod
+        def now(tz):
+            return datetime(2026, 12, 29, tzinfo=tz)
+
+    monkeypatch.setattr(trade_forecast, "datetime", Clock)
+    monkeypatch.setattr(
+        trade_forecast.urllib.request, "urlopen", lambda *_a, **_kw: pytest.fail("Fetch")
+    )
+    for command, message in [("resolve", "month has not ended"), ("resolve-products", "PDF first")]:
+        monkeypatch.setattr(
+            sys, "argv", ["trade_forecast.py", "--root", str(tmp_path), command, "--fetch"]
+        )
+        with pytest.raises(SystemExit) as error:
+            trade_forecast.main()
+        assert error.value.code == 2 and message in capsys.readouterr().err
+    assert not (tmp_path / "resolution").exists()
+
+
+def test_unexpected_download_cannot_become_a_final(monkeypatch, tmp_path, capsys):
+    response = tmp_path / "result.pdf"
+    response.write_bytes(b"<html>Not available</html>")
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["trade_forecast.py", "--root", str(tmp_path), "resolve", "--pdf", str(response)],
+    )
+    with pytest.raises(SystemExit) as error:
+        trade_forecast.main()
+    assert error.value.code == 2 and "Unresolved" in capsys.readouterr().err
+    assert not (tmp_path / "resolution").exists()
 
 
 def test_ten_missing_early_reports_and_three_calendars():
@@ -565,3 +641,49 @@ def test_offset_bounds_when_goods_enter_or_leave():
         unmet = sum(min(d, max(0, d + g)) for d, g in differences if d > 0)
         assert outcome["gross"] == lost and outcome["same_group_type"] == lost - unmet
         assert lost >= outcome["national"] >= outcome["same_type"] >= lost - unmet >= 0
+
+
+def test_later_columns_must_reconcile_and_are_excluded_from_predictions():
+    def row(multiple):
+        return (
+            (50, 25, 11 * multiple, 25, 13 * multiple, 93),
+            (100, 57, 20 * multiple, 58, 23 * multiple, 79),
+        )
+
+    tables = [row(n) for n in (3, 1, 1, 1)]
+    assert compare_columns(tables, 2) == [11, 11, 11, 9, 9, 9]
+    assert compare_columns(tables, 4) == [13, 13, 13, 10, 10, 10]
+    with pytest.raises(ValueError, match="totals"):
+        compare_columns([row(2), *tables[1:]], 4)
+    with pytest.raises(ValueError, match="comparison"):
+        compare_columns(tables, 0)
+    panel = reports()
+    t = DEVELOP.start
+    issued = predict(panel, [t])
+    unchanged = encode(issued)
+    audit = rescore(panel, issued, [t], {t: (0,) * 6})
+    assert audit["china_cells_changed"] == 3
+    assert audit["later"]["median6"]["width80_t"] == audit["original"]["median6"]["width80_t"]
+    assert audit["later"]["median6"]["inside80"] == 0
+    assert unchanged == encode(issued) and panel[t].tonnes[0] > 0
+
+
+def test_post_cover_stamp_and_unresolved_preliminary_pair():
+    panel = [Report(0, month(2, 7), (10,) * 6, (100,) * 6)]
+    early = {
+        t: Preliminary(t, month(t + 1, 22), month(t + 1, 24), (10, 10, 15, 5, 5, 5))
+        for t in range(2)
+    }
+    for_each = dict.fromkeys(CLASSES, [1, 2, 3, 4, 5])
+    changed = {**for_each, "carbon": [1, 2, 3, 4, 6]}
+    row = {"preliminary_usable": True, "quantiles": {"early": for_each, "raw": changed}}
+    stats = preliminary_audit(panel, early, {"sample": [row, {"preliminary_usable": False}]})
+    assert stats["reports"] == stats["post_cover_stamps"] == 2
+    assert stats["usable_lag_days_min_median_max"] == [24, 24, 24]
+    assert stats["paired_months"] == 1 and stats["china_cells"] == 3 and stats["unchanged"] == 2
+    assert stats["max_absolute_revision_over_final"] == 0.5
+    assert stats["adjusted_vs_raw"]["sample"] == {
+        "timely_cells": 3,
+        "same_point": 3,
+        "same_all_quantiles": 2,
+    }
