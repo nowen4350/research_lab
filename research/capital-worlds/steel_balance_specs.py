@@ -18,18 +18,18 @@ BUYER = "Seneca Foods Corporation"
 PLATE, FREE = "7210120000", "7210500020"
 
 
-def rows(z, name, fields, *, ids=None, positions=0):
+def rows(z, name, fields, *, ids=None, positions=0, buyer=BUYER):
     """Find quoted leading keys, then parse only the requested records strictly.
 
     Unrelated filings contain embedded newlines and some do not parse to a
     fixed CSV width. No global denominator or silent filtering of the chosen
-    business. Use the exact quoted company or the specified ID field.
+    business. Allow trailing tabs in the company field or use the specified ID.
     """
     filename = name + ".txt"
     check(z.namelist().count(filename) == 1, "Missing or duplicate table")
     if ids is None:
         check(name == "ExclusionRequests", "Expected buyer request table")
-        start = re.compile(r'^"[0-9]+","' + re.escape(BUYER) + r'","Steel",').match
+        start = re.compile(r'^"[0-9]+","' + re.escape(buyer) + r'\t*","Steel",').match
     elif positions == 3:
         start = re.compile(r'^"[0-9]+","(?:[^"]|"")*","Steel","([0-9]+)"(?=,|\r?$)').match
     else:

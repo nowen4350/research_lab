@@ -335,6 +335,48 @@
       "title": "The calendar 2024 loss scenario shifts sign when need follows food-can shipments",
       "status": "conditional",
       "test": "Compare the scale of the domestic decline to both possible break-even points for unchanged use per can. Preserve uncertainty about other mills and use."
+    },
+    {
+      "id": "evidence:silgan-disputes",
+      "title": "Silgan 2023 and 2024 tinplate filings, objections and answers",
+      "status": "observed",
+      "test": "Find 357 requests in 7210120000 after normalizing trailing tabs. Verify origin, matched fields, timing, facility and response links. Keep country of export separate."
+    },
+    {
+      "id": "evidence:silgan-entry-ceilings",
+      "title": "US entries for consumption and general imports by origin, 2023 through October 2026",
+      "status": "observed",
+      "test": "Check national kg by origin for 7210120000 against an independent selection, the sum over countries and annual controls."
+    },
+    {
+      "id": "assumption:silgan-concentration",
+      "title": "One annual quantity is needed within the combined lead time",
+      "status": "scenario",
+      "test": "Move the start and deadline, prorate use, or allow previously imported stock. Neither actual booking nor a promised delivery date is observed."
+    },
+    {
+      "id": "model:silgan-calendar",
+      "title": "Bracket national entries around a hypothetical deadline with complete and partial months",
+      "status": "scenario",
+      "test": "Use every end month in full for the upper bound. Include only strictly interior months for the lower. Never attribute that lower bound to a customer."
+    },
+    {
+      "id": "claim:silgan-reply",
+      "title": "The Portage mill revised its availability claim for additional drawn and ironed tinplate",
+      "status": "observed",
+      "test": "Compare the November objection with the December 2 reply in both same-day cases. Check the contract mix and the separate timing for spot sales."
+    },
+    {
+      "id": "claim:silgan-limit",
+      "title": "Even every French and Spanish US entry would leave over five million kg to cover elsewhere under concentrated need",
+      "status": "conditional",
+      "test": "Allow both endpoint months and include other buyers. Test the strongest rival route and uniform need. Overall unmet demand can be zero."
+    },
+    {
+      "id": "claim:silgan-pairs",
+      "title": "The sufficiency comparison against German and Dutch entries changes sign with repeated requests and matching criteria",
+      "status": "conditional",
+      "test": "Compare each application once with one per matching pair. Check the year start, omitted inconsistencies, and strength fields including blanks."
     }
   ],
   "links": [
@@ -1621,6 +1663,150 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
       "reason": "A later preliminary inquiry directly tests the direction of deliveries and reports a service constraint. Keep the incompatible quarterly appendix out of the physical balance."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_silgan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:silgan-reply"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#whose-commitment-counted",
+      "reason": "The statements separate bookings, product mix and availability."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_silgan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:silgan-limit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "The calendar comparison concerns a concentrated request."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_silgan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:silgan-pairs"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#why-counting-granted-requests-fails",
+      "reason": "Testing duplication makes the limits on application totals observable."
+    },
+    {
+      "source": "evidence:silgan-disputes",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_silgan.py",
+        "research/capital-worlds/steel_balance_specs.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bis.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisuser.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/scope/heading",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/scope/with_China_origin"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#whose-commitment-counted",
+      "reason": "The government extract identifies the relevant origin and links the contemporaneous claims."
+    },
+    {
+      "source": "evidence:silgan-entry-ceilings",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_deadline.py",
+        "research/capital-worlds/steel_balance_census.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_wide_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_wide_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_partners.json",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/trade_checks/world_checks"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "Two report selections cover the national flow by origin and all available months."
+    },
+    {
+      "source": "model:silgan-calendar",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-entry-ceilings",
+        "research/capital-worlds/test_steel_balance_silgan.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "A test enumerates allocations inside partial months including leap day."
+    },
+    {
+      "source": "claim:silgan-reply",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-disputes",
+        "evidence:tin-survey-2026",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sil25.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/manufacturer_ship_combined_days/2",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/matching_recorded_strength",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/granted_matching_recorded_strength"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#whose-commitment-counted",
+      "reason": "Compare product definitions and record dates with the grade-specific direction of domestic reported shipments."
+    },
+    {
+      "source": "claim:silgan-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-disputes",
+        "model:silgan-calendar",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sil25q1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sil25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5745.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/annual_quantity",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/stress/origins/France_Spain/full_request_uncovered_by_new_entries_alone/0",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/stress/proportional_at_365_days_rounded_up",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/stress/France_Spain/max_outer_across_starts"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "An upper bound on new entries can reject sufficiency of one combination. Broader corporate volume is a distinct control."
+    },
+    {
+      "source": "claim:silgan-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:silgan-concentration"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "The positive residual depends on how much is needed within this period."
+    },
+    {
+      "source": "claim:silgan-pairs",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-disputes",
+        "evidence:silgan-entry-ceilings",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/gao232wa.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cmi.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5492.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/Weirton_2023/June_requested",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/Weirton_2023/between_origins/coating/June_year_entries_less_need",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/Weirton_2023/between_origins/geometry/June_year_entries_less_need",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/entries/German_Dutch/peak_12"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#why-counting-granted-requests-fails",
+      "reason": "An earlier dispute has repeated filings and multiple routes. GAO provides a separate historical use check for all steel."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:silgan-reply",
+        "claim:silgan-limit",
+        "claim:silgan-pairs"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "An identified dispute helps distinguish physical qualification and booking from mere totals of applications."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "uses",
+      "targets": [
+        "claim:silgan-reply"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#which-customers-could-switch",
+      "reason": "One producer changed its account after booking further contracts."
     }
   ]
 }

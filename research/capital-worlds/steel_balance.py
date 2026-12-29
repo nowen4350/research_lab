@@ -16,6 +16,7 @@ from steel_balance_history import history
 from steel_balance_mill import closure
 from steel_balance_plate import monthly
 from steel_balance_quota import episode
+from steel_balance_silgan import silgan
 from steel_balance_sources import (
     FINAL,
     HERE,
@@ -211,6 +212,7 @@ def build(root):
     )
     return {
         "after_closure_short_tons": observed,
+        "silgan_kg": silgan(root / NEW),
         "appendix_units": appendix(root / NEW, root / OLD, doc, observed["surveys"]),
         "later_census": updated,
         "containers": containers(root / NEW),
