@@ -41,6 +41,36 @@
       "title": "US reported Japanese samarium-cobalt magnet weight exceeded combined air and sea shipping weight despite full dollar coverage",
       "status": "exploratory",
       "test": "Inspect individual entry records and transport fields. Repeat without that line and screen neodymium separately in each period."
+    },
+    {
+      "id": "assumption:magnet-japan-use",
+      "title": "Japanese domestic net supply and the inventory floor follow the reference year and every visible import is interchangeable immediately",
+      "status": "scenario",
+      "test": "Check output, use, stocks, processing losses, confidential lines and alternative grades each month. Relax the baseline before interpreting coverage."
+    },
+    {
+      "id": "claim:magnet-buffer",
+      "title": "Repeating Chinese shipments from 2024 leaves a 592.929 tonne peak gap for Japan through May 2026 despite an October surplus",
+      "status": "conditional",
+      "test": "Replace monthly net output and inventories with reported values. Repeat against 2025 and remove all Chinese shipments separately."
+    },
+    {
+      "id": "evidence:magnet-cases",
+      "title": "Three selected administrative case summaries on magnet declarations",
+      "status": "observed",
+      "test": "Compare original local decisions with the Chinese summaries and check declaration dates, destination, findings and units."
+    },
+    {
+      "id": "claim:magnet-declarations",
+      "title": "Two decisions report concealment. The separate six kilogram US declaration does not establish completed delivery.",
+      "status": "exploratory",
+      "test": "Reconcile the declarations with final disposition, import clearance and buyer receipt. Determine the sampling denominator before estimating prevalence."
+    },
+    {
+      "id": "claim:magnet-japan-mix",
+      "title": "Three Southeast Asian origins supplied 91.1% of Japan's net import growth outside China by weight. China had lower unit values and lost weight share over two years.",
+      "status": "exploratory",
+      "test": "Check monthly customs value by grade and firm. Match feedstock origin to each lot and verify actual switches between suppliers."
     }
   ],
   "links": [
@@ -51,7 +81,10 @@
         "claim:magnet-displacement",
         "claim:magnet-offset",
         "claim:magnet-clock",
-        "claim:magnet-weights"
+        "claim:magnet-weights",
+        "claim:magnet-buffer",
+        "claim:magnet-declarations",
+        "claim:magnet-japan-mix"
       ],
       "locator": "research/reallocation/magnet-balance.md",
       "reason": "Separate the accounting bound, observed flows, route comparison and measurement warning."
@@ -200,6 +233,65 @@
       ],
       "locator": "research/capital-worlds/magnets.md#replay",
       "reason": "The archived study has 31 source files and two executable checks."
+    },
+    {
+      "source": "claim:magnet-buffer",
+      "relation": "uses",
+      "targets": [
+        "assumption:magnet-japan-use",
+        "evidence:magnet-japan",
+        "research/reallocation/magnet_window.py",
+        "research/reallocation/test_magnet_window.py",
+        "research/reallocation/magnet_window.json",
+        "research/reallocation/magnet_results.json",
+        "releases/magnet-window-v1.json",
+        "field:research/reallocation/magnet_window.json#/changes/2024_2026/reported/peak",
+        "field:research/reallocation/magnet_window.json#/changes/2024_2026/repeat_china/peak",
+        "field:research/reallocation/magnet_window.json#/changes/2024_2026/repeat_china/gap_kg/9",
+        "field:research/reallocation/magnet_window.json#/changes/2024_2026/zero_china/peak",
+        "field:research/reallocation/magnet_window.json#/changes/2025_2026/repeat_china/gap_kg/9"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#could-japan-have-maintained-exports-without-buying-more-from-china",
+      "reason": "Check each monthly change before pooling. Non-Chinese growth can cover the ten-month increment without supplying each earlier month."
+    },
+    {
+      "source": "evidence:magnet-cases",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/magnet_cases.json",
+        "research/reallocation/magnet_cases.json#/documents/suzhou",
+        "research/reallocation/magnet_cases.json#/documents/pudong",
+        "research/reallocation/magnet_cases.json#/documents/ningbo",
+        "research/reallocation/magnet_cases.py",
+        "data/evidence.py",
+        "releases/magnet-cases-v1.json"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#what-the-enforcement-records-establish",
+      "reason": "Match each passage to a digest and an administrative date. Keep the three declarations or groups separate."
+    },
+    {
+      "source": "claim:magnet-declarations",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-cases"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#what-the-enforcement-records-establish",
+      "reason": "Misreporting and a declared destination appear in different cases. These selected decisions provide no denominator for completed flows."
+    },
+    {
+      "source": "claim:magnet-japan-mix",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-japan",
+        "research/capital-worlds/trade_signal_japan_inputs.json#/documents/country_e.htm",
+        "https://www.customs.go.jp/toukei/sankou/howto/gaiyou_e.htm",
+        "https://www.customs.go.jp/toukei/sankou/code/country_e.htm",
+        "https://www.shinetsu.co.jp/en/news/news-release/shin-etsu-chemical-to-double-its-production-capacity-of-rare-earth-magnets-in-vietnam/",
+        "https://www.mitsui.com/mgssi/en/report/detail/__icsFiles/afieldfile/2026/11/12/2609_h_kawamoto_e.pdf#page=6",
+        "https://www.csis.org/analysis/chinas-rare-earth-campaign-against-japan"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#did-cheaper-chinese-goods-win-the-japanese-market",
+      "reason": "Use monthly values and physical quantities for the same visible line. The country-level sourcing evidence leaves supplier identity and origin of inputs open."
     }
   ]
 }

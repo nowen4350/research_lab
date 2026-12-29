@@ -1,6 +1,6 @@
 # Did Chinese magnets reach the US through someone else?
 
-**The US recovered its import weight by October 2026. The evidence for independence is much weaker.** In January–October the US counted 386 more tonnes of sintered neodymium magnets from outside China than in the same months of 2024. Japan alone added 462 tonnes. Yet Japan recorded fewer metal magnets leaving for the US. The size and even direction of the apparent change depend on whose records we trust.
+**Reported US import weight recovered by October 2026. The evidence for independence is much weaker.** In January–October the US counted 386 more tonnes of sintered neodymium magnets from outside China than in the same months of 2024. Japan alone added 462 tonnes. Yet Japan recorded fewer metal magnets leaving for the US. The size and even direction of the apparent change depend on whose records we trust.
 
 This is a retrospective investigation of reported imports. China’s [April 2025 licensing measures](../leverage/trade.md#separate-an-order-a-promise-and-a-flow), US tariffs, inventory changes and shifts in demand overlap. The exercise cannot identify their individual effects, illegal traffic or a particular buyer. We chose Japan after seeing the gains and added the timing and freight tests after seeing the disagreements.
 
@@ -56,6 +56,54 @@ The distinction matters. One buyer can switch to cheaper Chinese magnets and rel
 
 Across the two full years, the reporters’ Japan–US totals differ by only **4.592 tonnes combined**. That apparent agreement hides opposite changes. A three-month lag cannot reconcile even 2024 alone if every shipment travels directly. Japan’s January–September exports exceed the entire US year by 72.797 tonnes. The rising China–Japan flow could reflect Japanese use, inventory or production for other customers. China’s share of the weight Japan bought abroad actually fell from 34.4% to 33.4% between the ten-month periods.
 
+## Could Japan have maintained exports without buying more from China?
+
+**The ten-month totals work. The first five months need a separate source of supply.** Compare January–October 2026 against the same months in 2024. Japan’s visible exports of metal magnets to the world rose 1,777.696 tonnes. Its imports from everywhere except China rose **1,795.715 tonnes**. The difference is 18.019 tonnes to spare, even if Chinese shipments repeat 2024. Both totals refer to Japan's broad line. Neither tells us where the additional material went.
+
+Through **May**, export growth was 1,404.909 tonnes and additional non-Chinese imports only 811.980. This leaves a **592.929 tonne** gap. Extra imports from China accounted for 453.668 tonnes on paper, leaving **139.261** unexplained even with China. Both gaps peak in May. Holding all other flows fixed, an available buffer of at least 139.261 but less than 592.929 tonnes is the range where keeping the extra Chinese receipts changes whether every month can be covered. Below it both paths need more supply. At or above the upper limit either path fits.
+
+The [calculation](magnet_window.py) asks for the minimum extra opening stock above a reference inventory path. Hold domestic production less domestic use, unreported flows and the reference inventory changes fixed each month. Each new import is immediately usable, all grades substitute one for one, and surplus carries forward with no loss. Let Δ mean the change from the reference through each month. In tonnes, the additional buffer is the largest positive value of
+
+```text
+Δ exports − Δ imports from outside China − (Chinese receipts allowed − reference Chinese receipts).
+```
+
+The balance at any month would be negative with less stock. With that much, every month can meet the reference inventory floor. Equivalently, the buffer measures how far inventories would have to fall below the reference if nothing else adjusted. Running the comparison with zero Chinese receipts removes the old base as well as the growth.
+
+| Jan–Oct comparison | Reported imports | Repeat earlier Chinese receipts | Zero Chinese receipts | October gap if repeated |
+| --- | ---: | ---: | ---: | ---: |
+| 2025 vs 2024 | 42.853 | 99.178 | 2,673.260 | −257.961 |
+| 2026 vs 2024 | 139.261 | 592.929 | 2,913.202 | −18.019 |
+| 2026 vs 2025 | 211.869 | 493.751 | 3,491.406 | +239.942 |
+
+Each of the first three columns gives the peak extra requirement. The last column is signed. Changing the reference to 2025 reverses the October result. The zero-China columns also hold buying from every other origin unchanged, a strong restriction. The calculation measures the extra supply required under those assumptions. It cannot establish a factory shortage. New domestic output, lower use in Japan, a draw on stock, confidential flows or an incompatible grade can overturn the inference. A Japanese export need cannot identify a US beneficiary. The [three comparisons](magnet_window.json) were selected after seeing the totals.
+
+## Did cheaper Chinese goods win the Japanese market?
+
+**The price pattern fits the idea better than the market shares.** Chinese magnets cost less per imported kilogram on average in all three windows. That gap widened even as China lost share of Japan's imported weight. A simple story in which everyone switched to Chinese supply misses the increase in purchases from other origins. Individual customers could still have switched.
+
+| Jan–Oct | China, thousand yen | Other origins, thousand yen | China, yen/kg | Other origins, yen/kg | China, weight share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2024 | 19,264,764 | 54,723,880 | 6,572 | 9,809 | 34.4% |
+| 2025 | 19,992,647 | 65,161,740 | 6,149 | 9,499 | 32.2% |
+| 2026 | 23,289,010 | 84,753,266 | 6,288 | 11,492 | 33.4% |
+
+These are [customs values including freight and insurance](https://www.customs.go.jp/toukei/sankou/howto/gaiyou_e.htm). For each archived Japan imports CSV, filter 850511000. Group [country 105](https://www.customs.go.jp/toukei/sankou/code/country_e.htm) against the rest. Sum January through October `Value` and `Quantity2` separately and multiply their ratio by 1,000. Python and an independent column sum agreed. This supplemental calculation is separate from the automated quantity replay. Product mix, grade, exchange rates and freight all change this ratio. It cannot measure a price cut on the same order. The China average actually rose between 2025 and 2026.
+
+**Which origins explain the non-Chinese increase?** Over the two years to 2026 the Philippines (117) rose from 2,533.626 to 3,153.812 tonnes, Vietnam (110) from 2,306.469 to 2,830.798 and Thailand (111) from 317.438 to 808.249. Their combined increase of **1,635.326 tonnes** is 91.1% of net growth from outside China. Holding any one of them flat would erase the 18.019 tonne surplus in the preceding calculation, everything else fixed.
+
+Real processing and upstream exposure can coexist. [Shin-Etsu](https://www.shinetsu.co.jp/en/news/news-release/shin-etsu-chemical-to-double-its-production-capacity-of-rare-earth-magnets-in-vietnam/) describes magnet manufacture in Vietnam followed by machining elsewhere in Southeast Asia. [Mitsui, p. 6](https://www.mitsui.com/mgssi/en/report/detail/__icsFiles/afieldfile/2026/11/12/2609_h_kawamoto_e.pdf#page=6) describes Vietnam buying raw materials from both China and Malaysia and exporting finished magnets to Japan. [CSIS](https://www.csis.org/analysis/chinas-rare-earth-campaign-against-japan) identifies uncertainty about the particular plant's feedstock. These sources cannot assign any of the additional kilograms to a company, grade or US buyer.
+
+## What the enforcement records establish
+
+Three Chinese-language case summaries from the Shanghai International Economic and Trade Compliance Legal Service Platform distinguish behavior from successful delivery. The summaries are secondary accounts of customs decisions. We selected them because they mention magnet composition or US destination. We could not independently retrieve the linked original Suzhou decision.
+
+* [Suzhou, 25 September 2025](https://www.tclegal.cn/compliace-case-detail/?id=1972560340637974530&type=1) found deliberate false declarations of the composition of 50,000 magnets. The account mentions phones and headphones. It does not identify a US end user.
+* [Ningbo, 1 April 2026](https://www.tclegal.cn/compliace-case-detail?id=2040994005902172161&type=1) reported four declarations for **372.9 kg** of rare-earth magnets in May–June 2025 and found intentional concealment. The summary does not establish US destination.
+* [Shanghai Pudong, 14 April 2026](https://www.tclegal.cn/compliace-case-detail?id=2047218007276527618&type=1) concerns a **6 kg** US-bound shipment declared on 15 September 2025 without the required license. The destination is explicit. The account does not establish deliberate smuggling or completed delivery.
+
+The [case ledger](magnet_cases.json) preserves the dates, source addresses and short Chinese passages. We have no denominator for inspections or undetected shipments. No case is linked to the Japan ledger. We assign zero **proven illicit US receipts** to these cases while leaving actual volume unknown.
+
 ## Can timing close the gap?
 
 Use Japan’s dispatch months from January 2025 and US arrivals in January–October 2026. Assign each kilogram at most once and only to an arrival in the same month or up to L calendar months later. Allow excess exports to go unused. The [shipment solver](../trade-stop/shipment_matching.py) returns a feasible assignment and verifies an equal upper bound from a cover of all allowed month pairs. For the narrow test, give **every** Japanese metal magnet sent to the US to the neodymium line first. The broad test is separate.
@@ -83,11 +131,13 @@ For each original US detail cell with positive value and shipping weight, we als
 
 1. For a sampled US buyer, match dated receipts to the supplier’s production lot, plant, grade, original feedstock and stock draw. Include purchases embedded in motors. Test for independent supply before treating another origin as a substitute.
 2. For displacement, check whether the same plant lost a pre-existing customer to a Chinese substitute before reallocating qualified tonnes to the US. Collect that buyer’s competing bids, supplier’s output and other shipments. A new line or lower local use can explain the same pattern.
-3. For a claim of false declaration, require separate corroboration such as an adjudicated finding. The current lower bound on illicit volume is zero. An [ECB product study](https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_01~fde39c8d00.en.html) found limited tariff-specific diversion in the period it studied. [Federal Reserve work on Vietnam](https://www.federalreserve.gov/econres/notes/feds-notes/vietnams-export-boom-to-the-u-s-the-role-of-Chinese-firms-20260717.html) found persistent links to Chinese inputs even after excluding potential rerouting from its export comparison. The mechanisms can coexist.
+3. For a claim of false declaration, require separate corroboration such as an adjudicated finding. The current lower bound on successful illicit US deliveries is zero. An [ECB product study](https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_01~fde39c8d00.en.html) found limited tariff-specific diversion in the period it studied. [Federal Reserve work on Vietnam](https://www.federalreserve.gov/econres/notes/feds-notes/vietnams-export-boom-to-the-u-s-the-role-of-Chinese-firms-20260717.html) found persistent links to Chinese inputs even after excluding potential rerouting from its export comparison. The mechanisms can coexist.
 
 ## Replay
 
 Run `just verify-magnet-balance` from Git. Run `just replay magnet-balance-v1 magnet-balance-data` with the private release archive, or `just verify-magnet-balance-data .local/trade-balance/v1` with all 22 [inputs](magnet_files.json) in its `input/` directory. [Code](magnet_balance.py) · [Results in kilograms and pieces](magnet_results.json) · [Tests](test_magnet_balance.py).
+
+Run `just verify-magnet-window` for [three baseline comparisons](test_magnet_window.py), including 4,096 two-month balance checks. The separate `just replay magnet-window-v1 magnet-window-data` reads the [same six Japanese files](../../releases/magnet-window-v1.json). Run `just replay magnet-cases-v1 magnet-cases-data` for [23 text checks](magnet_cases.py) on the [three archived case summaries](../../releases/magnet-cases-v1.json). They contribute no kilograms to either calculation.
 
 The 16 [Census files](https://www.census.gov/foreign-trade/reference/products/layouts/imdb.html) are the June, October and December 2024 and 2025 releases and January–October 2026 releases already archived by the lab. We checked 19,200 selected detail rows against their independent commodity totals among 36,579,453 rows. Use the year-to-date fields for each period and the monthly general quantity for assignment. The ten 2026 monthly amounts sum to the October totals on both Japanese-origin comparisons. The six Japanese Ministry of Finance files are section XVI by partner, fixed 2024 and 2025 and the November 2026 releases through October only. Check country codes 105 and 304, units and monthly sums. External readings, including the Reuters estimates, do not enter the replay.
 
