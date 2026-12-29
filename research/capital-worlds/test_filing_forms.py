@@ -90,3 +90,42 @@ def test_federal_register_whole_line_and_scope():
     assert blanket["no_grant_pairs"]["full"] == 1
     rows = histories([DOC, replace(winner, name=DOC.name)], MENU, 1)
     assert scope(rows, MENU, partial)["denied"]["other"] == 0
+
+
+def test_new_conditional_weights_normalize():
+    import math
+    from itertools import combinations
+
+    from filing_replication import assignment
+
+    for size in range(1, 9):
+        for winners in range(size + 1):
+            for claims in range(size + 1):
+                cases = combinations(range(size), claims)
+                total = sum(
+                    math.exp(assignment(size, winners, claims, sum(i < winners for i in a)))
+                    for a in cases
+                )
+                assert total == pytest.approx(1.0)
+    assert math.exp(assignment(2, 1, 1, 1)) == pytest.approx(0.75)
+    assert math.exp(assignment(2, 1, 1, 0)) == pytest.approx(0.25)
+
+
+def test_new_application_frames_preserve_priors_and_ties():
+    from filing_replication import frame
+
+    rows = histories(
+        [
+            replace(DOC, doc=j + 1, name=str(j // 7), status="Granted" if j % 2 else "Denied")
+            for j in range(70)
+        ],
+        MENU,
+        1,
+    )
+    frame2 = frame(2, rows, "unused")
+    assert len(frame2.code) == 1 and len(frame2.same) == 10
+    assert all(not r.initial for r in frame2.union)
+    assert len(frame2.union) == 60
+    for left, right in frame2.same:
+        assert len(left) == len(right) == 3
+        assert all(r.post.label == 0 for r in left) and all(r.post.label == 1 for r in right)
