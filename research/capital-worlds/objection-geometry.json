@@ -1,0 +1,774 @@
+{
+  "benchmark": {
+    "eligible_only": {
+      "gary": {
+        "broad": {
+          "bottleneck_slots": 60,
+          "common_ratio": 1.712666036,
+          "cut_capacity_t": 3934250.85,
+          "cut_demand_t": 2297150.039,
+          "full_single_ok": 218,
+          "min_individual_ratio": 2.641053656
+        },
+        "grid_reversals": [0.9, 0.95],
+        "min_usable_for_all_singles_and_broad": 0.85489145,
+        "min_usable_for_narrow": 0.96283601,
+        "narrow": {
+          "bottleneck_slots": 16,
+          "common_ratio": 1.038598463,
+          "cut_capacity_t": 1741728.078,
+          "cut_demand_t": 1676998.513,
+          "full_single_ok": 218,
+          "min_individual_ratio": 1.16973915
+        },
+        "reversal": true
+      },
+      "granite": {
+        "broad": {
+          "bottleneck_slots": 60,
+          "common_ratio": 1.712666036,
+          "cut_capacity_t": 3934250.85,
+          "cut_demand_t": 2297150.039,
+          "full_single_ok": 218,
+          "min_individual_ratio": 2.641053656
+        },
+        "grid_reversals": [],
+        "min_usable_for_all_singles_and_broad": 4.22616426,
+        "min_usable_for_narrow": 4.67017503,
+        "narrow": {
+          "bottleneck_slots": 13,
+          "common_ratio": 0.214124737,
+          "cut_capacity_t": 359697.112,
+          "cut_demand_t": 1679848.474,
+          "full_single_ok": 192,
+          "min_individual_ratio": 0.236621186
+        },
+        "reversal": false
+      },
+      "lakes": {
+        "broad": {
+          "bottleneck_slots": 60,
+          "common_ratio": 1.712666036,
+          "cut_capacity_t": 3934250.85,
+          "cut_demand_t": 2297150.039,
+          "full_single_ok": 218,
+          "min_individual_ratio": 2.641053656
+        },
+        "grid_reversals": [],
+        "min_usable_for_all_singles_and_broad": 1.04263241,
+        "min_usable_for_narrow": 1.17772045,
+        "narrow": {
+          "bottleneck_slots": 16,
+          "common_ratio": 0.84909793,
+          "cut_capacity_t": 1423935.966,
+          "cut_demand_t": 1676998.513,
+          "full_single_ok": 216,
+          "min_individual_ratio": 0.959110797
+        },
+        "reversal": false
+      }
+    },
+    "quarter_mm": {
+      "gary": {
+        "broad": {
+          "bottleneck_slots": 63,
+          "common_ratio": 1.715201461,
+          "cut_capacity_t": 3941221.957,
+          "cut_demand_t": 2297818.68,
+          "full_single_ok": 238,
+          "min_individual_ratio": 2.641053656
+        },
+        "grid_reversals": [0.9, 0.95],
+        "min_usable_for_all_singles_and_broad": 0.85489145,
+        "min_usable_for_narrow": 0.96419409,
+        "narrow": {
+          "bottleneck_slots": 17,
+          "common_ratio": 1.037135586,
+          "cut_capacity_t": 1745006.398,
+          "cut_demand_t": 1682524.852,
+          "full_single_ok": 238,
+          "min_individual_ratio": 1.16973915
+        },
+        "reversal": true
+      },
+      "granite": {
+        "broad": {
+          "bottleneck_slots": 63,
+          "common_ratio": 1.715201461,
+          "cut_capacity_t": 3941221.957,
+          "cut_demand_t": 2297818.68,
+          "full_single_ok": 238,
+          "min_individual_ratio": 2.641053656
+        },
+        "grid_reversals": [],
+        "min_usable_for_all_singles_and_broad": 4.22616426,
+        "min_usable_for_narrow": 4.68367999,
+        "narrow": {
+          "bottleneck_slots": 13,
+          "common_ratio": 0.213507328,
+          "cut_capacity_t": 359697.112,
+          "cut_demand_t": 1684706.172,
+          "full_single_ok": 212,
+          "min_individual_ratio": 0.236621186
+        },
+        "reversal": false
+      },
+      "lakes": {
+        "broad": {
+          "bottleneck_slots": 63,
+          "common_ratio": 1.715201461,
+          "cut_capacity_t": 3941221.957,
+          "cut_demand_t": 2297818.68,
+          "full_single_ok": 238,
+          "min_individual_ratio": 2.641053656
+        },
+        "grid_reversals": [],
+        "min_usable_for_all_singles_and_broad": 1.04263241,
+        "min_usable_for_narrow": 1.17899026,
+        "narrow": {
+          "bottleneck_slots": 17,
+          "common_ratio": 0.848183431,
+          "cut_capacity_t": 1427089.702,
+          "cut_demand_t": 1682524.852,
+          "full_single_ok": 236,
+          "min_individual_ratio": 0.959110797
+        },
+        "reversal": false
+      }
+    },
+    "schedule": {
+      "2018": {
+        "reported_gap_kt": 0.0,
+        "utilization": {
+          "gary": [0.817009, 0.824132, 0.742241, 0.795033],
+          "granite": [0.942633, 0.956773, 0.956773],
+          "lakes": [0.655236, 0.666083, 0.550718, 0.622803],
+          "valley": [0.921795, 0.925213, 0.883749, 0.911033]
+        }
+      },
+      "2019": {
+        "reported_gap_kt": 1e-10,
+        "utilization": {
+          "gary": [0.746526, 0.717288, 0.801764, 0.707306, 0.707306],
+          "granite": [0.767495, 0.739833, 0.81927, 0.730348],
+          "lakes": [0.627131, 0.591654, 0.697857, 0.579834],
+          "valley": [0.806829, 0.782521, 0.85154, 0.774117]
+        }
+      }
+    }
+  },
+  "fixed": {
+    "eligible_only": {
+      "broad": {
+        "bottleneck_slots": 60,
+        "certified_gap_t": 0.0,
+        "common_ratio": 1.541399432,
+        "cut_capacity_t": 3540825.765,
+        "cut_demand_t": 2297150.039,
+        "direct_pro_rata_service_t": 2300000.0,
+        "face_service_t": 3573099.761,
+        "full_single_ok": 218,
+        "min_individual_ratio": 2.376948291,
+        "residual": 5e-10,
+        "shift_fraction": 0.0,
+        "shift_t": 0.0
+      },
+      "narrow": {
+        "bottleneck_slots": 16,
+        "certified_gap_t": 109443.243,
+        "common_ratio": 0.934738617,
+        "cut_capacity_t": 1567555.27,
+        "cut_demand_t": 1676998.513,
+        "direct_pro_rata_service_t": 2190556.757,
+        "face_service_t": 3545329.701,
+        "full_single_ok": 218,
+        "min_individual_ratio": 1.052765235,
+        "residual": 9e-10,
+        "shift_fraction": 0.047584019,
+        "shift_t": 109443.243
+      }
+    },
+    "quarter_mm": {
+      "broad": {
+        "bottleneck_slots": 63,
+        "certified_gap_t": 0.0,
+        "common_ratio": 1.543681315,
+        "cut_capacity_t": 3547099.761,
+        "cut_demand_t": 2297818.68,
+        "direct_pro_rata_service_t": 2300000.0,
+        "face_service_t": 3574099.761,
+        "full_single_ok": 238,
+        "min_individual_ratio": 2.376948291,
+        "residual": 2e-10,
+        "shift_fraction": 0.0,
+        "shift_t": 0.0
+      },
+      "narrow": {
+        "bottleneck_slots": 17,
+        "certified_gap_t": 112019.094,
+        "common_ratio": 0.933422027,
+        "cut_capacity_t": 1570505.758,
+        "cut_demand_t": 1682524.852,
+        "direct_pro_rata_service_t": 2187980.906,
+        "face_service_t": 3545329.701,
+        "full_single_ok": 238,
+        "min_individual_ratio": 1.052765235,
+        "residual": 9e-10,
+        "shift_fraction": 0.048703954,
+        "shift_t": 112019.094
+      }
+    },
+    "usable": 0.9
+  },
+  "gauges": {
+    "extrapolate_menu_to_all_csi": {
+      "200": {
+        "denied_production": {"kg": 618000000.0, "missing_kg": 0, "n": 10, "zero": 0},
+        "distance_mm": 0,
+        "fits_inches": [8.0],
+        "kg": 7848000000.0,
+        "missing_kg": 0,
+        "n": 68,
+        "zero": 0
+      },
+      "215": {
+        "denied_production": {"kg": 112000000.0, "missing_kg": 0, "n": 11, "zero": 0},
+        "distance_mm": 0.25,
+        "fits_inches": [],
+        "kg": 321000000.0,
+        "missing_kg": 0,
+        "n": 24,
+        "zero": 0
+      },
+      "220": {
+        "denied_production": {"kg": 111000000.0, "missing_kg": 0, "n": 10, "zero": 0},
+        "distance_mm": 0,
+        "fits_inches": [8.75],
+        "kg": 8161000000.0,
+        "missing_kg": 0,
+        "n": 58,
+        "zero": 0
+      },
+      "225": {
+        "denied_production": {"kg": 1607000000.0, "missing_kg": 0, "n": 22, "zero": 0},
+        "distance_mm": 0,
+        "fits_inches": [8.75, 9.11],
+        "kg": 12693000000.0,
+        "missing_kg": 0,
+        "n": 119,
+        "zero": 0
+      }
+    },
+    "insufficient_reason": 423,
+    "matched": {
+      "200": {
+        "denied_production": {"kg": 614000000.0, "missing_kg": 0, "n": 9, "zero": 0},
+        "distance_mm": 0,
+        "fits_inches": [8.0],
+        "kg": 7616000000.0,
+        "missing_kg": 0,
+        "n": 56,
+        "zero": 0
+      },
+      "215": {
+        "denied_production": {"kg": 112000000.0, "missing_kg": 0, "n": 11, "zero": 0},
+        "distance_mm": 0.25,
+        "fits_inches": [],
+        "kg": 223000000.0,
+        "missing_kg": 0,
+        "n": 20,
+        "zero": 0
+      },
+      "220": {
+        "denied_production": {"kg": 111000000.0, "missing_kg": 0, "n": 10, "zero": 0},
+        "distance_mm": 0,
+        "fits_inches": [8.75],
+        "kg": 8161000000.0,
+        "missing_kg": 0,
+        "n": 58,
+        "zero": 0
+      },
+      "225": {
+        "denied_production": {"kg": 1591000000.0, "missing_kg": 0, "n": 18, "zero": 0},
+        "distance_mm": 0,
+        "fits_inches": [8.75, 9.11],
+        "kg": 12469000000.0,
+        "missing_kg": 0,
+        "n": 104,
+        "zero": 0
+      }
+    },
+    "other_chemistry": {"partial": 2},
+    "other_explicit_buyer_capability_and_captive_language": {"kg": 32658660.0, "missing_kg": 0, "n": 2, "zero": 0},
+    "other_minimum_nominal_gap_mm": 46.2,
+    "other_thickness_specified": {"kg": 32658660.0, "missing_kg": 0, "n": 2, "zero": 0},
+    "other_us_yes_read_matched": {"kg": 932658660.0, "missing_kg": 0, "n": 8, "zero": 0},
+    "precision": [{"delta_mm": 0, "guaranteed": {"kg": 28246000000.0, "missing_kg": 0, "n": 218, "zero": 0}, "possible": {"kg": 28246000000.0, "missing_kg": 0, "n": 218, "zero": 0}}, {"delta_mm": 0.127, "guaranteed": {"kg": 28246000000.0, "missing_kg": 0, "n": 218, "zero": 0}, "possible": {"kg": 28246000000.0, "missing_kg": 0, "n": 218, "zero": 0}}, {"delta_mm": 0.25, "guaranteed": {"kg": 28246000000.0, "missing_kg": 0, "n": 218, "zero": 0}, "possible": {"kg": 28469000000.0, "missing_kg": 0, "n": 238, "zero": 0}}, {"delta_mm": 0.5, "guaranteed": {"kg": 28246000000.0, "missing_kg": 0, "n": 218, "zero": 0}, "possible": {"kg": 28469000000.0, "missing_kg": 0, "n": 238, "zero": 0}}, {"delta_mm": 1.0, "guaranteed": {"kg": 28246000000.0, "missing_kg": 0, "n": 218, "zero": 0}, "possible": {"kg": 28469000000.0, "missing_kg": 0, "n": 238, "zero": 0}}],
+    "sequential_lead_gap_days": {
+      "11": {"kg": 754916000.0, "missing_kg": 0, "n": 12, "zero": 0},
+      "20": {"kg": 29023000000.0, "missing_kg": 0, "n": 269, "zero": 0}
+    },
+    "stated_nominals_inches": [8.0, 8.75, 9.11, 9.6, 12.0],
+    "tolerance_mm": [7, 15],
+    "us_documents_with_list": 251,
+    "width_and_length_through_inches": [106.0, 480.0]
+  },
+  "opposed": {
+    "eligible_only": {
+      "attempts": {
+        "gary_0.75": {
+          "background": "05732fdc74646522ed29f669edf90973c3f8593685bf8755ef9edddf71884f4d",
+          "broad": {
+            "bottleneck_slots": 26,
+            "common_ratio": 1.368394531,
+            "cut_capacity_t": 3143407.551,
+            "cut_demand_t": 2297150.039,
+            "full_single_ok": 218,
+            "min_individual_ratio": 2.13105566
+          },
+          "eligible_restricted_t": 1550704.672,
+          "margin": 0.076878245,
+          "max_primal_dual_residual": 1e-12,
+          "narrow": {
+            "bottleneck_slots": 7,
+            "common_ratio": 0.923121755,
+            "cut_capacity_t": 1550704.672,
+            "cut_demand_t": 1679848.474,
+            "full_single_ok": 218,
+            "min_individual_ratio": 1.076878245
+          },
+          "restricted_t": 1679848.474
+        },
+        "gary_0.9": {
+          "background": "e7feedd02e16ceddf5acc79b5af897da784c2f5472d95d8787331b9a90b0a2fe",
+          "broad": {
+            "bottleneck_slots": 21,
+            "common_ratio": 1.631658977,
+            "cut_capacity_t": 3748165.482,
+            "cut_demand_t": 2297150.039,
+            "full_single_ok": 218,
+            "min_individual_ratio": 2.54515805
+          },
+          "eligible_restricted_t": 1550704.672,
+          "margin": 0.076878245,
+          "max_primal_dual_residual": 0.0,
+          "narrow": {
+            "bottleneck_slots": 7,
+            "common_ratio": 0.923121755,
+            "cut_capacity_t": 1550704.672,
+            "cut_demand_t": 1679848.474,
+            "full_single_ok": 218,
+            "min_individual_ratio": 1.076878245
+          },
+          "restricted_t": 1679848.474
+        },
+        "gary_1": {
+          "background": "3b7bd4fffd5ef12d80ca73e4eaa66b2dbbc74fda423d28af5af1bc4895a5bca6",
+          "broad": {
+            "bottleneck_slots": 21,
+            "common_ratio": 1.809816718,
+            "cut_capacity_t": 4157420.544,
+            "cut_demand_t": 2297150.039,
+            "full_single_ok": 218,
+            "min_individual_ratio": 2.827953389
+          },
+          "eligible_restricted_t": 1550704.672,
+          "margin": 0.076878245,
+          "max_primal_dual_residual": 2e-12,
+          "narrow": {
+            "bottleneck_slots": 7,
+            "common_ratio": 0.923121755,
+            "cut_capacity_t": 1550704.672,
+            "cut_demand_t": 1679848.474,
+            "full_single_ok": 218,
+            "min_individual_ratio": 1.076878245
+          },
+          "restricted_t": 1679848.474
+        },
+        "granite_0.75": null,
+        "granite_0.9": null,
+        "granite_1": null,
+        "lakes_0.75": {
+          "background": "70420f8e3532ffa174fa2344df75b0ab42260c67e542cae5b07ada88d678a311",
+          "broad": {
+            "bottleneck_slots": 26,
+            "common_ratio": 1.376800053,
+            "cut_capacity_t": 3162716.295,
+            "cut_demand_t": 2297150.039,
+            "full_single_ok": 218,
+            "min_individual_ratio": 2.060505477
+          },
+          "eligible_restricted_t": 1550704.672,
+          "margin": 0.076878245,
+          "max_primal_dual_residual": 1e-12,
+          "narrow": {
+            "bottleneck_slots": 7,
+            "common_ratio": 0.923121755,
+            "cut_capacity_t": 1550704.672,
+            "cut_demand_t": 1679848.474,
+            "full_single_ok": 218,
+            "min_individual_ratio": 1.076878245
+          },
+          "restricted_t": 1679848.474
+        },
+        "lakes_0.9": {
+          "background": "5b9e043251b25c0e24b4444e07f77f49325509ecda3e39f48be192d19d9900c5",
+          "broad": {
+            "bottleneck_slots": 23,
+            "common_ratio": 1.566185564,
+            "cut_capacity_t": 3602226.797,
+            "cut_demand_t": 2300000.0,
+            "full_single_ok": 218,
+            "min_individual_ratio": 2.338556046
+          },
+          "eligible_restricted_t": 1550704.672,
+          "margin": 0.076878245,
+          "max_primal_dual_residual": 1e-12,
+          "narrow": {
+            "bottleneck_slots": 5,
+            "common_ratio": 0.923121755,
+            "cut_capacity_t": 1550704.672,
+            "cut_demand_t": 1679848.474,
+            "full_single_ok": 218,
+            "min_individual_ratio": 1.076878245
+          },
+          "restricted_t": 1679848.474
+        },
+        "lakes_1": {
+          "background": "895aed7afa6298d4502daa27f13be4e1be0d5e96467215052fb2c39bff240ee3",
+          "broad": {
+            "bottleneck_slots": 23,
+            "common_ratio": 1.736188058,
+            "cut_capacity_t": 3993232.533,
+            "cut_demand_t": 2300000.0,
+            "full_single_ok": 218,
+            "min_individual_ratio": 2.598395607
+          },
+          "eligible_restricted_t": 1550704.672,
+          "margin": 0.076878245,
+          "max_primal_dual_residual": 1e-12,
+          "narrow": {
+            "bottleneck_slots": 5,
+            "common_ratio": 0.923121755,
+            "cut_capacity_t": 1550704.672,
+            "cut_demand_t": 1679848.474,
+            "full_single_ok": 218,
+            "min_individual_ratio": 1.076878245
+          },
+          "restricted_t": 1679848.474
+        }
+      },
+      "original_orders": 218,
+      "original_t": 28246000.0
+    },
+    "quarter_mm": {
+      "attempts": {
+        "gary_0.75": {
+          "background": "b3b65eab399732529c1be51e28f5ca7ece0efbf73e23c03d86301d9abc6ccb66",
+          "broad": {
+            "bottleneck_slots": 14,
+            "common_ratio": 1.317236025,
+            "cut_capacity_t": 3029642.857,
+            "cut_demand_t": 2300000.0,
+            "full_single_ok": 238,
+            "min_individual_ratio": 2.069398683
+          },
+          "eligible_restricted_t": 1552771.207,
+          "margin": 0.078313338,
+          "max_primal_dual_residual": 1e-12,
+          "narrow": {
+            "bottleneck_slots": 5,
+            "common_ratio": 0.921686662,
+            "cut_capacity_t": 1552771.207,
+            "cut_demand_t": 1684706.172,
+            "full_single_ok": 238,
+            "min_individual_ratio": 1.078313338
+          },
+          "restricted_t": 1684706.172
+        },
+        "gary_0.9": {
+          "background": "3017d77735f25b1f1524ba35c7393a67d8bf784feee91e1a27760340b54e1550",
+          "broad": {
+            "bottleneck_slots": 17,
+            "common_ratio": 1.58771972,
+            "cut_capacity_t": 3651755.355,
+            "cut_demand_t": 2300000.0,
+            "full_single_ok": 238,
+            "min_individual_ratio": 2.488614344
+          },
+          "eligible_restricted_t": 1552771.207,
+          "margin": 0.078313338,
+          "max_primal_dual_residual": 0.0,
+          "narrow": {
+            "bottleneck_slots": 6,
+            "common_ratio": 0.921686662,
+            "cut_capacity_t": 1552771.207,
+            "cut_demand_t": 1684706.172,
+            "full_single_ok": 238,
+            "min_individual_ratio": 1.078313338
+          },
+          "restricted_t": 1684706.172
+        },
+        "gary_1": {
+          "background": "f117c699c9388d7a82b3facc6ab6a9536799323799ce7ca3f759db926f61c0af",
+          "broad": {
+            "bottleneck_slots": 17,
+            "common_ratio": 1.764921878,
+            "cut_capacity_t": 4059320.32,
+            "cut_demand_t": 2300000.0,
+            "full_single_ok": 238,
+            "min_individual_ratio": 2.766387027
+          },
+          "eligible_restricted_t": 1552771.207,
+          "margin": 0.078313338,
+          "max_primal_dual_residual": 1e-12,
+          "narrow": {
+            "bottleneck_slots": 5,
+            "common_ratio": 0.921686662,
+            "cut_capacity_t": 1552771.207,
+            "cut_demand_t": 1684706.172,
+            "full_single_ok": 238,
+            "min_individual_ratio": 1.078313338
+          },
+          "restricted_t": 1684706.172
+        },
+        "granite_0.75": null,
+        "granite_0.9": null,
+        "granite_1": null,
+        "lakes_0.75": {
+          "background": "2c062790ba84e1988f9da7f5abeae0727df1610747fdf1888798b96898326fa8",
+          "broad": {
+            "bottleneck_slots": 16,
+            "common_ratio": 1.290294691,
+            "cut_capacity_t": 2967677.789,
+            "cut_demand_t": 2300000.0,
+            "full_single_ok": 238,
+            "min_individual_ratio": 1.996647852
+          },
+          "eligible_restricted_t": 1552771.207,
+          "margin": 0.078313338,
+          "max_primal_dual_residual": 1e-12,
+          "narrow": {
+            "bottleneck_slots": 5,
+            "common_ratio": 0.921686662,
+            "cut_capacity_t": 1552771.207,
+            "cut_demand_t": 1684706.172,
+            "full_single_ok": 238,
+            "min_individual_ratio": 1.078313338
+          },
+          "restricted_t": 1684706.172
+        },
+        "lakes_0.9": {
+          "background": "5f19504e08a31f268b41c032d72642f0ff3de895235ae18d0b1e9e68253a1fae",
+          "broad": {
+            "bottleneck_slots": 14,
+            "common_ratio": 1.551597125,
+            "cut_capacity_t": 3568673.388,
+            "cut_demand_t": 2300000.0,
+            "full_single_ok": 238,
+            "min_individual_ratio": 2.401158007
+          },
+          "eligible_restricted_t": 1552771.207,
+          "margin": 0.078313338,
+          "max_primal_dual_residual": 2e-12,
+          "narrow": {
+            "bottleneck_slots": 3,
+            "common_ratio": 0.921686662,
+            "cut_capacity_t": 1552771.207,
+            "cut_demand_t": 1684706.172,
+            "full_single_ok": 238,
+            "min_individual_ratio": 1.078313338
+          },
+          "restricted_t": 1684706.172
+        },
+        "lakes_1": {
+          "background": "d6d19c64484e3ac5f99560c3becdb077f9722c7fe27fc2a7b9c9ce5983b6914f",
+          "broad": {
+            "bottleneck_slots": 17,
+            "common_ratio": 1.723996806,
+            "cut_capacity_t": 3965192.654,
+            "cut_demand_t": 2300000.0,
+            "full_single_ok": 238,
+            "min_individual_ratio": 2.577338427
+          },
+          "eligible_restricted_t": 1552771.207,
+          "margin": 0.078313338,
+          "max_primal_dual_residual": 1e-12,
+          "narrow": {
+            "bottleneck_slots": 3,
+            "common_ratio": 0.921686662,
+            "cut_capacity_t": 1552771.207,
+            "cut_demand_t": 1684706.172,
+            "full_single_ok": 238,
+            "min_individual_ratio": 1.078313338
+          },
+          "restricted_t": 1684706.172
+        }
+      },
+      "original_orders": 238,
+      "original_t": 28469000.0
+    }
+  },
+  "routing": {
+    "allow_quarter_mm": {
+      "allow_all_four_named_in_narrative": {
+        "by_distinct_sites": {
+          "1": {"fit": 2, "maps": 4, "ratios": [0.279028197, 1.294529391]},
+          "2": {"fit": 20, "maps": 36, "ratios": [0.380935777, 1.816206521]},
+          "3": {"fit": 16, "maps": 24, "ratios": [0.827337744, 1.856179926]}
+        },
+        "by_eight_inch_site": {"gary": 10, "granite": 10, "lakes": 10, "valley": 8},
+        "gauges_inches": [8.0, 8.75, 9.11],
+        "maps_at_75pct": 13,
+        "maps_covering_priority": 38,
+        "maps_missing_a_route": 0,
+        "max_map": ["lakes", "gary", "valley"],
+        "min_map": ["granite", "granite", "granite"],
+        "range_best_case": [0.279028197, 1.856179926],
+        "same_schedule": {
+          "short": {
+            "any_schedule_ceiling": 0.380935777,
+            "binding_demand_t": 1453567.038,
+            "eligible_t": 145325.141,
+            "map": ["lakes", "granite", "granite"],
+            "same_schedule_ratio": 0.099978286
+          },
+          "sufficient": {
+            "any_schedule_ceiling": 1.846088814,
+            "binding_demand_t": 2297818.68,
+            "eligible_t": 4241977.361,
+            "map": ["lakes", "gary", "granite"],
+            "same_schedule_ratio": 1.846088814
+          }
+        },
+        "smallest_ratio_with_all_routes": 0.279028197
+      },
+      "eligible": {"kg": 28469000000.0, "missing_kg": 0, "n": 238, "zero": 0},
+      "one_site_per_nominal": {
+        "by_distinct_sites": {
+          "1": {"fit": 2, "maps": 4, "ratios": [0.0, 1.294529391]},
+          "2": {"fit": 16, "maps": 36, "ratios": [0.0, 1.816206521]},
+          "3": {"fit": 12, "maps": 24, "ratios": [0.0, 1.846088814]}
+        },
+        "by_eight_inch_site": {"gary": 10, "granite": 10, "lakes": 10, "valley": 0},
+        "gauges_inches": [8.0, 8.75, 9.11],
+        "maps_at_75pct": 13,
+        "maps_covering_priority": 30,
+        "maps_missing_a_route": 19,
+        "max_map": ["lakes", "gary", "granite"],
+        "min_map": ["gary", "valley", "valley"],
+        "range_best_case": [0.0, 1.846088814],
+        "same_schedule": {
+          "short": {
+            "any_schedule_ceiling": 0.380935777,
+            "binding_demand_t": 1453567.038,
+            "eligible_t": 145325.141,
+            "map": ["lakes", "granite", "granite"],
+            "same_schedule_ratio": 0.099978286
+          },
+          "sufficient": {
+            "any_schedule_ceiling": 1.846088814,
+            "binding_demand_t": 2297818.68,
+            "eligible_t": 4241977.361,
+            "map": ["lakes", "gary", "granite"],
+            "same_schedule_ratio": 1.846088814
+          }
+        },
+        "smallest_ratio_with_all_routes": 0.279028197
+      },
+      "pooled": {
+        "all_bundles_through_t": 3502926.106,
+        "distinct_cuts": 57,
+        "groups": 8,
+        "max_primal_dual_residual": 2e-12,
+        "pro_rata_t_range": [3840945.626, 4320704.573],
+        "ratio_any_bundle_2_3mt": 1.273835421,
+        "service_ratio_range": [0.134916774, 0.151768751],
+        "slots": 82,
+        "worst_cut_capacity_t": 3840945.626,
+        "worst_cut_demand_t": 28469000.0,
+        "worst_pro_rata_at_2_3mt": 1.669976359
+      }
+    },
+    "avoid_gap": {
+      "allow_all_four_named_in_narrative": {
+        "by_distinct_sites": {
+          "1": {"fit": 2, "maps": 4, "ratios": [0.279028197, 1.294529391]},
+          "2": {"fit": 20, "maps": 36, "ratios": [0.382037347, 1.809070161]},
+          "3": {"fit": 16, "maps": 24, "ratios": [0.829730196, 1.848886501]}
+        },
+        "by_eight_inch_site": {"gary": 10, "granite": 10, "lakes": 10, "valley": 8},
+        "gauges_inches": [8.0, 8.75, 9.11],
+        "maps_at_75pct": 13,
+        "maps_covering_priority": 38,
+        "maps_missing_a_route": 0,
+        "max_map": ["lakes", "gary", "valley"],
+        "min_map": ["granite", "granite", "granite"],
+        "range_best_case": [0.279028197, 1.848886501],
+        "same_schedule": {
+          "short": {
+            "any_schedule_ceiling": 0.382037347,
+            "binding_demand_t": 1679848.474,
+            "eligible_t": 579024.318,
+            "map": ["lakes", "granite", "granite"],
+            "same_schedule_ratio": 0.344688421
+          },
+          "sufficient": {
+            "any_schedule_ceiling": 1.838835039,
+            "binding_demand_t": 2300000.0,
+            "eligible_t": 4229320.589,
+            "map": ["lakes", "gary", "granite"],
+            "same_schedule_ratio": 1.838835039
+          }
+        },
+        "smallest_ratio_with_all_routes": 0.279028197
+      },
+      "eligible": {"kg": 28246000000.0, "missing_kg": 0, "n": 218, "zero": 0},
+      "one_site_per_nominal": {
+        "by_distinct_sites": {
+          "1": {"fit": 2, "maps": 4, "ratios": [0.0, 1.294529391]},
+          "2": {"fit": 16, "maps": 36, "ratios": [0.0, 1.809070161]},
+          "3": {"fit": 12, "maps": 24, "ratios": [0.0, 1.838835039]}
+        },
+        "by_eight_inch_site": {"gary": 10, "granite": 10, "lakes": 10, "valley": 0},
+        "gauges_inches": [8.0, 8.75, 9.11],
+        "maps_at_75pct": 13,
+        "maps_covering_priority": 30,
+        "maps_missing_a_route": 19,
+        "max_map": ["lakes", "gary", "granite"],
+        "min_map": ["gary", "valley", "valley"],
+        "range_best_case": [0.0, 1.838835039],
+        "same_schedule": {
+          "short": {
+            "any_schedule_ceiling": 0.382037347,
+            "binding_demand_t": 1679848.474,
+            "eligible_t": 579024.318,
+            "map": ["lakes", "granite", "granite"],
+            "same_schedule_ratio": 0.344688421
+          },
+          "sufficient": {
+            "any_schedule_ceiling": 1.838835039,
+            "binding_demand_t": 2300000.0,
+            "eligible_t": 4229320.589,
+            "map": ["lakes", "gary", "granite"],
+            "same_schedule_ratio": 1.838835039
+          }
+        },
+        "smallest_ratio_with_all_routes": 0.279028197
+      },
+      "pooled": {
+        "all_bundles_through_t": 3502926.106,
+        "distinct_cuts": 57,
+        "groups": 8,
+        "max_primal_dual_residual": 2e-12,
+        "pro_rata_t_range": [3840945.626, 4303727.373],
+        "ratio_any_bundle_2_3mt": 1.273835421,
+        "service_ratio_range": [0.135981931, 0.152365906],
+        "slots": 82,
+        "worst_cut_capacity_t": 3840945.626,
+        "worst_cut_demand_t": 28246000.0,
+        "worst_pro_rata_at_2_3mt": 1.669976359
+      }
+    }
+  }
+}

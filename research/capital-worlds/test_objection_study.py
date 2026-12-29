@@ -1,0 +1,55 @@
+"""Fast public self-checks and failure paths. No scientific packages required."""
+
+import json
+import subprocess
+import sys
+
+import objection_release as release
+import objection_study as study
+import pytest
+from objection_results import canonical
+from objection_sources import caster_rows, require
+
+
+def test_ordinary_artifacts_and_dependency_boundary():
+    study.check()
+    cmd = (
+        "import sys,objection_study as s; s.check(); "
+        "assert all(p not in sys.modules for p in ('numpy','scipy','openpyxl','pypdf'))"
+    )
+    subprocess.run([sys.executable, "-c", cmd], check=True, cwd=release.HERE)
+
+
+def test_pin_and_forecast_fail_closed(tmp_path, monkeypatch):
+    assert len(release.pins()) == 70
+    docs = release.index()
+    pin = next(iter(docs))
+    monkeypatch.setattr(release, "index", lambda: docs)
+    wrong = tmp_path / pin
+    wrong.parent.mkdir(parents=True)
+    wrong.write_bytes(b"wrong source")
+    with pytest.raises(ValueError, match="Archive"):
+        release.verify_inputs(tmp_path)
+    docs.pop(pin)
+    with pytest.raises(ValueError, match="input"):
+        release.pins()
+    monkeypatch.setattr(release, "LOCKS", {"": "0" * 64})
+    with pytest.raises(ValueError, match="prediction"):
+        release.check_locks()
+
+
+def test_corrupt_aggregate_rejected():
+    data = json.loads(release.artifact("accounting").read_text())
+    data["ledger"]["request_day_through_nov1"]["dispositions"]["outcomes"]["pending"]["kg"] += 1
+    with pytest.raises(ValueError):
+        study.accounting(data)
+    with pytest.raises(ValueError, match="Nonfinite"):
+        canonical([1, float("nan")])
+
+
+def test_document_landmarks():
+    require("APPX   56\nof something", ["56 of"], "test")
+    with pytest.raises(ValueError, match="anchor"):
+        require("rounded 5.3 million", ["53 million"], "test")
+    with pytest.raises(ValueError, match="caster"):
+        caster_rows("Gary Works 230 x 914–2006 straight 200 1742")
