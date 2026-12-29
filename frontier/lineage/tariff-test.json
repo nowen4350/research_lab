@@ -95,6 +95,24 @@
       "title": "At least 106 product exceptions are required under the detailed swap assumptions",
       "test": "Recompute every improving exchange using the frozen scores, verify the disjoint pairs and matching cover.",
       "status": "conditional"
+    },
+    {
+      "id": "evidence:tariff-calendar",
+      "title": "Filing periods for the first two Chinese tariff exclusion batches",
+      "test": "Read the eight-digit filing rule, the two eligibility lists and the date the second portal accepted applications.",
+      "status": "observed"
+    },
+    {
+      "id": "assumption:tariff-filings",
+      "title": "An own-product formal filing must precede the August decision and affect only its own product",
+      "test": "Look for pre-filing contacts or information about other product lines in the same supply chain.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:tariff-calendar",
+      "title": "Even removing the entire first filing cohort leaves 105 disjoint contradictions",
+      "test": "Rematch after allowing any July or August subline to exempt its entire product and check disjointness across cohorts.",
+      "status": "conditional"
     }
   ],
   "links": [
@@ -361,6 +379,58 @@
       ],
       "locator": "research/capital-worlds/tariff-test.md#which-swaps-contradict-the-model",
       "reason": "Recompute every improving exchange using the frozen scores, verify the disjoint pairs and matching cover."
+    },
+    {
+      "source": "evidence:tariff-calendar",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-calendar.json#/documents/windows",
+        "research/capital-worlds/target-calendar.json#/documents/second"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#could-importers-have-warned-beijing-in-time",
+      "reason": "Locate the application and drafting windows in the original notices."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff_calendar.py",
+        "research/capital-worlds/test_tariff_calendar.py",
+        "research/capital-worlds/target-calendar.json"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#could-importers-have-warned-beijing-in-time",
+      "reason": "Rebuild the calendar sensitivity from the sealed product universe."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-calendar"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#could-importers-have-warned-beijing-in-time",
+      "reason": "Check the ordering of the decision and the formal transmission of private information."
+    },
+    {
+      "source": "claim:tariff-calendar",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-calendar",
+        "claim:tariff-exceptions",
+        "evidence:tariff-history",
+        "research/capital-worlds/target-calendar.json",
+        "research/capital-worlds/tariff_calendar.py"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#could-importers-have-warned-beijing-in-time",
+      "reason": "Partition the detailed contradictions by earliest possible date of filing."
+    },
+    {
+      "source": "claim:tariff-calendar",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-filings"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#could-importers-have-warned-beijing-in-time",
+      "reason": "The timing inference concerns the product itself and cannot rule out indirect information."
     }
   ]
 }

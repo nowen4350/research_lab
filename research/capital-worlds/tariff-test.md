@@ -66,12 +66,31 @@ Of 3,141 mapped counties, 2,677 belong to a single district. We omit 147 establi
 
 The [extractor](tariff_inputs.py) and [ranking model](tariff_rank.py) fit 45,076 within-chapter comparisons in 74 chapters in 2018. Alternative suppliers measure existing trade, without capacity or qualification. BACI is a retrospective harmonization including estimated weights. We flag incomplete quantities and use value shares in those cases. [The input ledger](target-inputs.json) records search gaps, official notices, annexes, table fields, page ranges and checksums.
 
+## Could importers have warned Beijing in time?
+
+**An exploratory timing check.** One explanation for an otherwise puzzling omission is that an importer privately documented a costly dependence. China explicitly invited companies and associations to explain the difficulty of finding substitutes. Under the [May rules, pages 1–2](https://gss.mof.gov.cn/gzdt/zhengcefabu/201905/P020190513722406861547.pdf#page=1), separate applications were required for individual eight-digit tariff lines. The filing calendar restricts what the authorities could have learned through this particular channel before the August 23 announcement.
+
+- Applications covering the July and revised August 2018 lists were accepted June 3–July 5, 2019. Give the explanation every possible early product. Remove an entire six-digit group if any of its lines appeared on either list, even if suspended, ineligible or never submitted.
+- For the four September 2018 annexes, the [second application portal](https://gss.mof.gov.cn/gzdt/zhengcefabu/201908/t20190828_3375611.htm) opened for drafting on August 28 and accepted submissions from September 2. Both dates were after the announcement. Later applications could still affect exemptions.
+
+| Prior coverage in the sample | Products | Contradictions | Disjoint pairs |
+|---|---:|---:|---:|
+| Any possible first-window subline | 180 | 4 | 1 |
+| Later annexes only | 3,198 | 168 | 98 |
+| Neither | 458 | 14 | 7 |
+
+The detailed swap comparison holds all six annex counts fixed, so a pair cannot straddle these rows. Removing the first group leaves **105 disjoint contradictions**. This bounds the reach of an explanation requiring a formal filing on the product itself before the announcement. The small early pool matters. We have no measure of how persuasive an actual application was. Information about related products, expected requests, informal contact and common industry constraints could cross the boundary.
+
+The [calendar check](tariff_calendar.py) reuses the original digest, verifies 12 passages in two additional [records](target-calendar.json) and checks that the three sets of exchanges reconstruct the original counts. This check was designed after seeing the 2019 decisions.
+
 ## Next observation
 
-A sharper test would use contemporaneous Chinese requests for tariff exclusions, pre-announcement product specifications and verified alternative suppliers. Separate unavoidable imports from products with feasible suppliers. Freeze the family selection model and the exceptions model separately before another decision. Test whether independently documented constraints explain the within-family reversals better than adding political exposure, with eligibility dated before the choice. Applications filed later can test a mechanism but would leak information into a forecast. This test leaves open a game in which politics chooses sectors and importers shape the exceptions.
+A sharper test would use dated plant specifications, pre-announcement evidence of import dependence and verified alternative suppliers. Separate unavoidable imports from products with feasible suppliers. Freeze the family selection model and the exceptions model separately before another decision. Test whether independently documented constraints explain the within-family reversals better than adding political exposure, with eligibility dated before the choice. Applications filed later can test a mechanism but would leak information into a forecast. This test leaves open a game in which politics chooses sectors and importers shape the exceptions.
 
 ## Replay
 
 Run `just verify-tariff-test` for the saved aggregates and [nine tests](test_tariff_rank.py), including 729 bonus comparisons and all 512 three-by-three violation graphs. Run `just verify-tariff-test-data .local` with the 23 ledger inputs under `.local/tariff-test/v1/`. This rebuilds predictions and verifies their digest before decoding either outcome. It uses the offline pinned NumPy package. Run `just verify-proofs` for Lean and the [axiom checks](../../proofs/CheckTariffSwaps.lean).
 
 The [frozen release](../../releases/tariff-test-v1.json) pins the tested revision. Run `just replay tariff-test-v1 tariff-test`, `just replay tariff-test-v1 tariff-test-data` and `just replay tariff-test-v1 knowledge` with the archived inputs and package cache.
+
+For the later calendar check run `just verify-tariff-calendar` for the [two tests](test_tariff_calendar.py), then `just verify-tariff-calendar-data .local` with the same 23 inputs plus two documents in `.local/tariff-calendar/v1/`.

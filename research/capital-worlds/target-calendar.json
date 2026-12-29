@@ -1,0 +1,94 @@
+{
+  "question": "Could the formal exclusion process for an individual product have informed the August announcement?",
+  "status": "Exploratory timing bound after scoring. No applications observed.",
+  "documents": {
+    "windows": {
+      "format": "pdf",
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201905/P020190513722406861547.pdf",
+      "bytes": 169236,
+      "sha256": "414cc6a1191318dddcb21487984e0bc21527b9ed9becb0f7871e93eed40ae3b0",
+      "checks": [
+        {
+          "page": 1,
+          "text": "第一批包括"
+        },
+        {
+          "page": 1,
+          "text": "500亿美元进口商品"
+        },
+        {
+          "page": 1,
+          "text": "160亿美元进口商品"
+        },
+        {
+          "page": 1,
+          "text": "第二批包括"
+        },
+        {
+          "page": 1,
+          "text": "附件1-4商品"
+        },
+        {
+          "page": 2,
+          "text": "2019年6月3日"
+        },
+        {
+          "page": 2,
+          "text": "2019年7月5日"
+        },
+        {
+          "page": 2,
+          "text": "2019年9月2日"
+        },
+        {
+          "page": 2,
+          "text": "8位"
+        },
+        {
+          "page": 2,
+          "text": "寻求商品替代来源面临的困难"
+        }
+      ]
+    },
+    "second": {
+      "format": "html",
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201908/t20190828_3375611.htm",
+      "bytes": 14999,
+      "sha256": "b40247e6457d083793675d64f00804476066bc0ea542884466fc3696c8d0064a",
+      "checks": [
+        {
+          "text": "2019年8月28日开放"
+        },
+        {
+          "text": "9月2日排除申报系统正式接受第二批商品排除申请"
+        }
+      ]
+    }
+  },
+  "results": {
+    "first": {
+      "products": 180,
+      "swaps": 13,
+      "violations": 4,
+      "families_with_violations": 1,
+      "disjoint": 1,
+      "cover": 1
+    },
+    "later": {
+      "products": 3198,
+      "swaps": 372,
+      "violations": 168,
+      "families_with_violations": 84,
+      "disjoint": 98,
+      "cover": 98
+    },
+    "neither": {
+      "products": 458,
+      "swaps": 31,
+      "violations": 14,
+      "families_with_violations": 5,
+      "disjoint": 7,
+      "cover": 7
+    }
+  }
+}

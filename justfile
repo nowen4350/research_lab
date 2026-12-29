@@ -700,6 +700,14 @@ verify-tariff-test:
 verify-tariff-test-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 python research/capital-worlds/tariff_score.py --root {{quote(root)}}
 
+# Which of the product conflicts predate the formal filing channel?
+verify-tariff-calendar:
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/tariff_calendar.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_tariff_calendar.py
+
+verify-tariff-calendar-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 python research/capital-worlds/tariff_calendar.py --root {{quote(root)}}
+
 # Annual regional flows and Brazilian export tonnage.
 verify-buyers:
     PYTHONPATH=. uv run --locked --offline python research/leverage/buyers.py
