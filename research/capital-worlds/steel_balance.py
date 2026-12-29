@@ -23,6 +23,7 @@ from steel_balance_sources import (
     verify,
 )
 from steel_balance_specs import study as paired_requests
+from steel_balance_tenders import coverage
 from steel_balance_trade import trade
 from steel_balance_users import (
     buyer_case,
@@ -211,6 +212,7 @@ def build(root):
         "proxy_signed_gap_short_tons": stress(d["national"], cans),
         "us_steel_north_america_thousand_net_tons_2019_to_2024": producer(root / NEW, us),
         "user_check": packer(root / NEW),
+        "usda_definite_delivery_2022": coverage(root / NEW),
         "seneca_orders": buyer_case(root / NEW),
         "seneca_filings": paired_requests(root / NEW),
         "korean_quota_2018_kg_except_where_marked": episode(root / NEW),

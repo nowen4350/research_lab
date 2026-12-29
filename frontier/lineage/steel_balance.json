@@ -149,6 +149,30 @@
       "title": "A smaller 2018 Minnesota harvest and a reported pack shortfall compete with an explanation based on steel",
       "status": "observed",
       "test": "Check both crops in the adjacent states and both NASS vintages. Keep withheld utilization unknown. Compare grower data to issuer reports only by direction."
+    },
+    {
+      "id": "evidence:usda-canned-contracts",
+      "title": "USDA canned vegetable solicitations, amendments, awards and pack units",
+      "status": "observed",
+      "test": "Check award rows against supplier totals, packages and invitation items. Reconcile both gap lists."
+    },
+    {
+      "id": "assumption:usda-repeat",
+      "title": "The later solicitation covers the same needs as the earlier failures",
+      "status": "scenario",
+      "test": "Obtain USDA order continuity records. Require matching ZIP or allow only the observed ZIP changes."
+    },
+    {
+      "id": "claim:usda-two-awards",
+      "title": "Two rounds left about 277,000 cases unawarded on a fixed requirement",
+      "status": "conditional",
+      "test": "Match every case count by material, window and destination allowing repeated lots. Vary the ZIP rule."
+    },
+    {
+      "id": "claim:seneca-cover",
+      "title": "Seneca received 112,140 cases of the second USDA award",
+      "status": "observed",
+      "test": "Check the four contractor totals and sum Seneca by product. Separate awards from deliveries."
     }
   ],
   "links": [
@@ -762,6 +786,83 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
       "reason": "Use the company's description of pack conditions, the grower survey in both years and the Wisconsin comparison."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:usda-two-awards"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "The late 2022 example measures a specific buyer's exposure at its award decisions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_procurement.md",
+        "claim:seneca-cover"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "The USDA example follows a processor from a steel dispute to a particular customer."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:usda-two-awards",
+        "claim:seneca-cover"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "Test matched awards and distinguish customer decisions from receipt or steel availability."
+    },
+    {
+      "source": "evidence:usda-canned-contracts",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_tenders.py",
+        "research/capital-worlds/test_steel_balance_tenders.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsSpec2021.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda8498amend1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda8498amend2.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000008498.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000008589.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda8498inv.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda8589inv.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "The schedule, supplier award reports and solicitation amendments constrain the matching and quantities."
+    },
+    {
+      "source": "claim:usda-two-awards",
+      "relation": "uses",
+      "targets": [
+        "evidence:usda-canned-contracts",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_definite_delivery_2022/matching/covered_exact",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_definite_delivery_2022/matching/uncovered_if_linked/0",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_definite_delivery_2022/matching/uncovered_if_linked/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "Match with multiplicity and keep the institutional sizes separate."
+    },
+    {
+      "source": "claim:usda-two-awards",
+      "relation": "assumes",
+      "targets": [
+        "assumption:usda-repeat"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "Without a requisition link, even identical later requests could represent new demand."
+    },
+    {
+      "source": "claim:seneca-cover",
+      "relation": "uses",
+      "targets": [
+        "evidence:usda-canned-contracts",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_definite_delivery_2022/seneca_awarded_cases/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "Identify the firm in the later contractor totals and check its presence in the first round."
     }
   ]
 }
