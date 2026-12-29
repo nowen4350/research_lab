@@ -6,7 +6,9 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
-from steel_balance_containers import containers
+from steel_balance_after import after, calendar_stress
+from steel_balance_appendix import appendix
+from steel_balance_containers import containers, food_levels
 from steel_balance_contracts import controls
 from steel_balance_flows import revised
 from steel_balance_harvest import harvest
@@ -21,6 +23,7 @@ from steel_balance_sources import (
     OLD,
     REVIEW,
     customers,
+    pages,
     pins,
     surveys,
     verify,
@@ -199,7 +202,16 @@ def build(root):
         quota_case["korean_limits"],
         closure_case["approximate_historical_annual_sales"],
     )
+    doc = pages(root / NEW / "pub5745.pdf")
+    observed = after(doc)
+    observed["if_annual_demand"] = calendar_stress(
+        observed["surveys"],
+        closure_case["approximate_historical_annual_sales"],
+        food_levels(root / NEW),
+    )
     return {
+        "after_closure_short_tons": observed,
+        "appendix_units": appendix(root / NEW, root / OLD, doc, observed["surveys"]),
         "later_census": updated,
         "containers": containers(root / NEW),
         "processed_tomato_equivalent_tons": processor(root / NEW),
@@ -270,7 +282,7 @@ def main():
     print(
         f"{result['input_paths']} input paths, {result['screen']['detail_lines']} final lines,"
         f" {result['earlier_and_stress']['paired_detail']['accepted_detail_lines']} older lines,"
-        f" {extra} additional 2017–18 lines, 4 USITC reports, exact aggregate replay"
+        f" {extra} additional 2017–18 lines, 5 USITC reports, exact aggregate replay"
     )
 
 

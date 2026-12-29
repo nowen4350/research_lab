@@ -287,6 +287,54 @@
       "title": "Crop limits affected the canner even with multiple packaging options",
       "status": "observed",
       "test": "Check the dated organic and plum estimates, compare alternative count thresholds and leave steel quantities unassigned."
+    },
+    {
+      "id": "evidence:tin-survey-2026",
+      "title": "USITC 5745 shipments, capacity and purchaser responses over the Weirton closure",
+      "status": "observed",
+      "test": "Separate tables 4.2 and 4.11 from appendix E. Verify China, domestic and market directions against table C.1 and the narrative. Keep stocks suppressed."
+    },
+    {
+      "id": "evidence:tin-appendix-census",
+      "title": "Census comparison of short tons and separate monetary fields against USITC 5745 appendix E",
+      "status": "observed",
+      "test": "Rebuild all 25 quarters and annual controls including the former chromium code and the listed eight codes. Use CIF plus calculated duty only to check the unit."
+    },
+    {
+      "id": "model:tin-share-inequality",
+      "title": "Bound growth in Chinese US deliveries from market and share rankings",
+      "status": "scenario",
+      "test": "Check C25/C23 below A25/A23 below A25/A24 below N25/N24. Use separate half-ton allowances and the 2023 three-country amount."
+    },
+    {
+      "id": "claim:tin-deliveries-2024",
+      "title": "China inflow rose but US shipments of imports from China declined and an overall importer gain coexisted with a market decline",
+      "status": "observed",
+      "test": "Cross-check the positive importer balance change against the sign of domestic US shipments, trade by source and the actual importer constraint reports."
+    },
+    {
+      "id": "claim:tin-china-gain",
+      "title": "China contributed under 5.43 percent of the 2023–25 rise in US shipments by importers",
+      "status": "conditional",
+      "test": "Repeat using rounded extrema and test both signs for removing China from 2025 alone. The share bound concerns growth only."
+    },
+    {
+      "id": "claim:tin-buyers-2026",
+      "title": "At least five of eight import switchers reported several sources and one or fewer named only China",
+      "status": "observed",
+      "test": "Enumerate anonymous purchase sets for the twelve-firm inquiry. Test nested price choices separately."
+    },
+    {
+      "id": "claim:tin-appendix-units",
+      "title": "51 of 75 reported quarterly figures match a monetary field in thousands and none match short tons",
+      "status": "observed",
+      "test": "Check original table E.1 and note 179. Compare the earlier and later vintages, the literal code list and predecessor splice. Leave 24 cells unexplained."
+    },
+    {
+      "id": "claim:tin-calendar-need",
+      "title": "The calendar 2024 loss scenario shifts sign when need follows food-can shipments",
+      "status": "conditional",
+      "test": "Compare the scale of the domestic decline to both possible break-even points for unchanged use per can. Preserve uncertainty about other mills and use."
     }
   ],
   "links": [
@@ -1402,6 +1450,177 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
       "reason": "The packer example tests the assumption that merchandise leaving inventory measures current need for new cans."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-deliveries-2024"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#the-annual-balance",
+      "reason": "Check the two stages of the reversal on US shipment quantities."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-china-gain"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Use published levels only for the source groups."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-buyers-2026"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#which-customers-could-switch",
+      "reason": "Connect the delivery check to a separate set of buyer decisions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-appendix-units"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#a-likely-unit-error-in-appendix-e",
+      "reason": "This is a unit check on one appendix and its cited comparison."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-calendar-need"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Compare the published food shipment index with flat use."
+    },
+    {
+      "source": "evidence:tin-survey-2026",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_after.py",
+        "research/capital-worlds/test_steel_balance_after.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5745.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#the-annual-balance",
+      "reason": "The annual balance uses questionnaire responses, inventory signs and published capacity directions."
+    },
+    {
+      "source": "evidence:tin-appendix-census",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_appendix.py",
+        "research/capital-worlds/steel_balance_census.py",
+        "research/capital-worlds/test_steel_balance_after.py",
+        "evidence:census-steel-revisions",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5745.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/defs.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_26_m1.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_26_m2.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_26_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_landed_m1.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_landed_m2.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_landed_annual.json"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#a-likely-unit-error-in-appendix-e",
+      "reason": "Reconcile two distinct US import selections. The unit diagnostic never imputes weights."
+    },
+    {
+      "source": "model:tin-share-inequality",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_after.py",
+        "research/capital-worlds/test_steel_balance_after.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Tests cover a small economy and feasibility of both signs under the recorded market inequalities."
+    },
+    {
+      "source": "claim:tin-deliveries-2024",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/surveys/All import sources/us_shipments/0",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/surveys/All import sources/us_shipments/1",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/bounds/domestic_loss_2023_24_or_2023_25_open/0"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#the-annual-balance",
+      "reason": "Take the difference in deliveries and combine it with the domestic and market directions."
+    },
+    {
+      "source": "claim:tin-china-gain",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "model:tin-share-inequality",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/bounds/china_2023_25_gain_below",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/bounds/china_pct_of_import_delivery_gain_below",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/bounds/2025_only_remove_three_vs_2023_loss_above"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Conditional arithmetic preserves all other supplier deliveries."
+    },
+    {
+      "source": "claim:tin-calendar-need",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "evidence:steel-can-shipments",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/if_annual_demand/2024/if_only_uniform_weirton_loss/vs_flat_2023",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/if_annual_demand/2024/if_only_uniform_weirton_loss/vs_2023_per_food_can/0"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "An annual proportional need calculation differs from a comparison of rolling import windows."
+    },
+    {
+      "source": "claim:tin-calendar-need",
+      "relation": "assumes",
+      "targets": [
+        "assumption:weirton-sales"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Change the demand rule separately. The comparison keeps the stipulated Weirton scale and other domestic sources fixed."
+    },
+    {
+      "source": "claim:tin-buyers-2026",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/purchasers/purchases",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/purchasers/above_subject_us_deliveries",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/purchasers/overlap/source_only/multiple/0",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/purchasers/overlap/source_only/only_china/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#which-customers-could-switch",
+      "reason": "The intervention responses are overlapping counts on the same inquiry. Purchases cannot simply be added to importer deliveries."
+    },
+    {
+      "source": "claim:tin-appendix-units",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-appendix-census",
+        "field:research/capital-worlds/steel_balance_results.json#/appendix_units/integer_comparisons/candidates/short_tons/matches",
+        "field:research/capital-worlds/steel_balance_results.json#/appendix_units/integer_comparisons/candidates/cif_plus_duty_thousand_usd/matches",
+        "field:research/capital-worlds/steel_balance_results.json#/appendix_units/subject_pct_change_2024_2025_vs_2021/linked/0",
+        "field:research/capital-worlds/steel_balance_results.json#/appendix_units/subject_pct_change_2024_2025_vs_2021/original_monthly_finals/0"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#a-likely-unit-error-in-appendix-e",
+      "reason": "Distinguish the unit issue from the pre-July 2021 heading break and the changed customs vintage."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tin-deliveries-2024",
+        "claim:tin-china-gain",
+        "claim:tin-buyers-2026",
+        "claim:tin-calendar-need",
+        "claim:tin-appendix-units"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "A later preliminary inquiry directly tests the direction of deliveries and reports a service constraint. Keep the incompatible quarterly appendix out of the physical balance."
     }
   ]
 }
