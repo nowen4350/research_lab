@@ -18,6 +18,7 @@ from objection_ledger import disposition
 from objection_lock import DEV
 from objection_release import artifact, exact
 from objection_results import canonical, compact
+from objection_sources import pdf_pages, require
 
 
 def ranks(observations):
@@ -60,11 +61,38 @@ def ranks(observations):
     }
 
 
+def article_cases(folder, book):
+    """Match the commentary's three illustrations and the corrected request."""
+    for key, replies in ((531, {7568, 7639}), (770, {8022}), (804, {7888}), (19, {1920})):
+        status = "denied_incomplete" if key == 19 else "denied_production"
+        if (
+            book.requests[key].unavailable != 1
+            or disposition(book.flags[key]) != status
+            or {x.doc for x in book.claims[key]} != replies
+            or not all(x.current == "YES" for x in book.claims[key])
+        ):
+            raise ValueError("Different example or disposition")
+    for key, anchor in (("0531", "used internally"), ("0804", "failed in our process")):
+        need = decode_request(cells((folder / (key + "-attachment_1.xlsx")).read_bytes()))
+        if need.unavailable != 1:
+            raise ValueError("Changed native shortage report")
+        require(need.explanation, [anchor], key)
+    pdf_pages(
+        folder / "7568-attachment_1.pdf",
+        {2: ["several months in advance", "capacity was committed", "later this year"]},
+    )
+    pdf_pages(
+        folder / "7888-attachment_1.pdf",
+        {3: ["additional testing", "one of the trials was successful"]},
+    )
+
+
 def day(root, work):
     for name, value in DEV.items():
         if sha(filename(work, name)) != value:
             raise ValueError("Development projection changed")
     book = old_book(work)
+    article_cases(root / PREFIX, book)
     first = book.requests[15855]
     docs = sorted(
         r.doc for r in book.requests.values() if (r.day, r.buyer) == (first.day, first.buyer)

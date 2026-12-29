@@ -56,6 +56,15 @@ def test_expected_deficit_against_all_demand_and_ruling_patterns():
                 assert predicted == pytest.approx(actual)
 
 
+def test_metric_and_short_ton_ambiguity_changes_one_decision():
+    from objection_supply import NET
+
+    assert 1500 < 1700 * NET < 1500 * 365 / 348 < 1700
+    assert capacity()[1] == 0
+    assert capacity(NET)[1] == pytest.approx(29.61508990685)
+    assert pytest.approx(0.32675220224) == 1700 * NET * 348 / (365 * 4500)
+
+
 def test_prefix_against_independent_network():
     start = date(2018, 8, 1)
     for usable in (0.35, 1.0):
