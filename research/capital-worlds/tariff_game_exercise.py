@@ -162,3 +162,98 @@ def test_counterfactual_costs_are_recomputed():
             assert np.any(c[:, :, 0, 2] != c[:, :, 1, 2])
     np.testing.assert_array_equal(pred["game"][~data.first], pred["no_channel"][~data.first])
     np.testing.assert_array_equal(pred["game"][data.first], pred["broad"][data.first])
+
+
+def test_losses_against_joint_mixture():
+    from tariff_game_score import metrics, mixture
+
+    states = np.array(
+        [
+            [[0.8, 0.1, 0.1], [0.2, 0.2, 0.6]],
+            [[0.1, 0.5, 0.4], [0.1, 0.3, 0.6]],
+            [[0.3, 0.5, 0.2], [0.8, 0.1, 0.1]],
+        ]
+    )
+    y = np.arange(3)
+    p, joint = mixture(states, np.array(["a", "a", "b"]), y, [0.25, 0.75])
+    truth = (0.75 * 0.8 * 0.5 + 0.25 * 0.2 * 0.3) * (0.25 * 0.2 + 0.75 * 0.1)
+    assert joint == pytest.approx(-np.log(truth) / 3)
+    assert p[0, 0] == pytest.approx(0.65)
+    scores = metrics(p, y)
+    assert scores["loss"] == pytest.approx(scores["named"] + 2 / 3 * scores["timing"])
+    assert scores["loss"] != pytest.approx(joint)
+    assert scores["brier"] == pytest.approx(
+        sum((p[i, j] - (i == j)) ** 2 for i in y for j in y) / 3
+    )
+
+
+def test_matched_ranking_and_ties():
+    from types import SimpleNamespace
+
+    from tariff_game_score import contrast, ranking
+
+    data = SimpleNamespace(
+        chapter=np.array([1] * 4 + [2] * 2),
+        family=np.array(["a"] * 4 + ["b"] * 2),
+        history=np.array([[1] * 6] * 3 + [[0] * 6] * 3),
+    )
+    labels = np.array([1, 2, 0, 1, 2, 0])
+    rows = [{"trade": v} for v in (1, 2, 1, 99, 0, 1)]
+    probs = {"same": np.full((6, 3), 1 / 3)}
+    t = ranking(data, rows, probs, labels, "detailed")
+    assert t["pairs"] == 3 and t["products"] == 5
+    assert t["pooled"] == {"same": 0.5, "trade": 0.5}
+    assert t["equal"]["trade"] == pytest.approx(0.375)
+    check = contrast(np.array([0.1, 0.2, -0.1]), np.array([1, 1, 2]))
+    assert check["omit_one"] == pytest.approx([-0.1, 0.15])
+    assert not check["passes"]
+    with pytest.raises(ValueError):
+        contrast(np.array([0.1]), np.array([1]))
+
+
+def test_linked_priorities_against_enumeration():
+    from itertools import product
+
+    from tariff_game_decision import interval, joint
+    from tariff_game_policy import linked
+
+    rng = np.random.default_rng(301)
+    family = np.array([0, 1, 1, 2, 3, 3, 3])
+    for _ in range(10):
+        c = rng.random((7, 2, 3))
+        result = linked(c, family)
+        cases = np.stack(
+            [c[np.arange(7), np.array(z)[family]] for z in product(range(2), repeat=4)]
+        )
+        costs = cases.mean(axis=1)
+        assert result["linked_robust"] == pytest.approx(joint(costs))
+        assert result["linked_ex_ante"] == pytest.approx(interval(costs.mean(axis=0)))
+        slack = costs[:, 0] + costs[:, 2] - 2 * costs[:, 1]
+        assert result["linked_state_slack_range"] == pytest.approx([min(slack), max(slack)])
+        gains = [
+            min(v[i, 1] + v[j, 1] - v[i, 0] - v[j, 2] for v in cases)
+            for i in range(7)
+            for j in range(7)
+            if i != j
+        ]
+        assert result["best_minimum"] == pytest.approx(max(gains))
+        assert result["positive_all_states"] == sum(g > 0 for g in gains)
+
+
+def test_support_boxes_against_scalar_intervals():
+    from tariff_game_decision import ERRORS, classify
+    from tariff_game_policy import support
+
+    rng = np.random.default_rng(1234)
+    costs = rng.random((500, 2, 3)) * 0.04
+    costs[:, 1, 1] = costs[:, 0, 1]
+    t = support(costs, detail=True)
+    for e in ERRORS:
+        counts = np.array([[classify(cost, e) for cost in pair] for pair in costs])
+        for key in ("support", "reject"):
+            assert t["error"][str(e)][key] == (counts == key).sum(axis=0).tolist()
+        assert t["error"][str(e)]["opposite"] == sum(
+            set(row) == {"support", "reject"} for row in counts
+        )
+    with pytest.raises(ValueError):
+        support(costs[:0])

@@ -62,3 +62,102 @@ def test_zero_outside_suppliers_are_distinct_from_missing():
     x[1] = 100
     with pytest.raises(ValueError, match="original"):
         measures(x, a, Flows())
+
+
+def test_delay_and_box_against_all_corners():
+    from itertools import product
+
+    from tariff_game_decision import classify, interval, joint
+
+    for cost in product(range(4), repeat=3):
+        a, d, f = cost
+        for error in (0, 0.125, 0.25, 0.5):
+            corners = list(product(*((x - error, x + error) for x in cost)))
+            lo, hi = interval(cost, error=error)
+            assert (lo, hi) == joint(corners)
+            assert (lo <= hi) == (2 * d + 4 * error <= a + f)
+            assert (classify(cost, error) == "reject") == all(2 * y > x + z for x, y, z in corners)
+            assert interval(cost, error=error, outside=False) == (-math.inf, hi)
+        for benefit in range(-10, 11):
+            lo, hi = interval(cost)
+            assert (lo <= benefit <= hi) == (benefit / 2 - d >= max(-a, benefit - f))
+    with pytest.raises(ValueError):
+        interval([0, 1, 2], error=-1)
+    with pytest.raises(ValueError):
+        joint([])
+
+
+def test_fixed_total_against_enumeration():
+    from itertools import product
+    from random import Random
+
+    from tariff_game_decision import reallocate
+
+    rng = Random(301)
+    for n in range(1, 7):
+        feasible = [u for u in product(range(3), repeat=n) if sum(u) == n]
+        for _ in range(12):
+            costs = [[rng.randrange(20) for _ in range(3)] for _ in range(n)]
+            gain, exchanges = reallocate(costs)
+            best = max(
+                (sum(c[1] - c[k] for c, k in zip(costs, u, strict=True)), -u.count(0))
+                for u in feasible
+            )
+            assert (gain, -exchanges) == best
+            assert (gain > 0) == any(
+                c[0] + d[2] < c[1] + d[1]
+                for i, c in enumerate(costs)
+                for j, d in enumerate(costs)
+                if i != j
+            )
+
+
+def test_width_and_menu():
+    from tariff_game_decision import disagreement
+
+    assert disagreement([1, 0, 1], [0, 0, 0]) == pytest.approx(4)
+    assert disagreement([1, 0, 1], [0, 0, 0], outside=False) == pytest.approx(2)
+    assert disagreement([1, 2, 1], [1, 3, 1]) == 0
+
+
+def test_published_aggregates_and_lock():
+    from tariff_game import validate
+    from tariff_game_lock import RESULTS
+
+    from data.evidence import read
+
+    result = read(RESULTS)
+    validate(result)
+    assert result["forecast"]["sector"]["primary"]["gain"] < 0
+    result["forecast"]["industry"]["models"]["family"]["loss"] += 0.01
+    with pytest.raises(ValueError, match="Inconsistent"):
+        validate(result)
+    result = read(RESULTS)
+    result["policy"]["low"]["neither"] += 1
+    with pytest.raises(ValueError, match="partition"):
+        validate(result)
+    result["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="lock"):
+        validate(result)
+
+
+def test_prediction_check_rejects_changed_payload(tmp_path, monkeypatch):
+    import json
+
+    import tariff_game_lock as lock
+
+    seal = tmp_path / "mock.json"
+    monkeypatch.setattr(lock, "SEAL", seal)
+    bundle = {
+        "rows": [{"hs": "000001"}],
+        "labels": [1],
+        "diagnostics": {"ok": 1},
+        "indices": [0.0],
+        "costs": [1.1],
+        "predictions": [[0.1, 0.8, 0.1]],
+    }
+    seal.write_text(json.dumps(lock.receipt(bundle)))
+    lock.check(bundle)
+    for k in bundle:
+        with pytest.raises(ValueError):
+            lock.check({**bundle, k: []})
