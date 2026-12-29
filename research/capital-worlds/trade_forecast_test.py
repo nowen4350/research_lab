@@ -29,6 +29,8 @@ from trade_forecast_data import (
     sources,
 )
 from trade_forecast_early import ABSENT, LEDGER, Preliminary, documents, timely
+from trade_forecast_forms import bounds, form_points, generate_forms
+from trade_forecast_forms_data import GOODS, parse_line, select
 from trade_forecast_lock import public_check, summary, validate
 from trade_forecast_model import (
     DEVELOP,
@@ -360,3 +362,64 @@ def test_absolute_brier_resampling_with_zero_losses():
     daily = {"zero": [0.0] * 12, "paired": [0.25] * 12}
     results = paired(daily, "paired", ("zero",), draws=80, relative=False)
     assert results["gain"] == results["gain_lo"] == results["gain_hi"] == -0.25
+
+
+def test_metric_field_keeps_kg_and_rejects_stale_files():
+    line = (
+        f"5700 {'China':30} {'WIRE DRAWN':.<38}23 C 0000000900 0000000001.102 "
+        "000000816.70 0000000001.001 000000899.10 01 2019"
+    )
+    assert parse_line(line, 96) == ("5700", ("C", "23"), "WIRE DRAWN", 1001, 900)
+    with pytest.raises(ValueError, match="Wrong month"):
+        parse_line(line, 97)
+    with pytest.raises(ValueError, match="Country"):
+        parse_line(line.replace("5700", "1220"), 96)
+
+
+def product_panel():
+    data = {}
+    for t in range(96, 150):
+        data[t] = {(k, g): [1000 * t, 200] for k, g, _ in GOODS.values()}
+        data[t].update({(k, "98"): [1000 * t if t != 97 else 0, 200] for k in "ASC"})
+    return data
+
+
+def test_form_selection_excludes_one_gap_and_points_follow_actual_calendar():
+    table = product_panel()
+    assert {v["eligible"] for v in select(table).values()} == {1}
+    base = public_check()["january_2027"]
+    levels = [table[t] for t in range(120, 132)]
+    for h in (3, 4):
+        answers, _ = form_points(
+            levels, 192, {**base, "h": h, "last_month": f"2026-{13 - h:02}"}, None
+        )
+        assert answers["seasonal"]["carbon_wire"] == (119 + h) * 1000
+        assert answers["fast"] == answers["direct"]
+        assert (
+            answers["allocate_pooled"]["carbon_wire"]
+            == 500 * base["q10_25_50_75_90"]["pooled"]["carbon"][2]
+        )
+    assert bounds(0, [1] * 36) == [0] * 5
+
+
+def test_unpublished_product_changes_cannot_affect_a_rolling_forecast():
+    from trade_forecast_data import ym
+
+    table = product_panel()
+    base = public_check()["january_2027"]
+    for t in range(110, 133):
+        assert t - 3 in table
+    parents = {
+        t: {
+            **base,
+            "target": ym(t),
+            "last_month": ym(t - 3),
+            "last_release": month(t - 1, 7).isoformat(),
+        }
+        for t in range(110, 133)
+    }
+    early = {t: {"preliminary_usable": None} for t in parents}
+    original = generate_forms(table, {}, parents, early, through=132)
+    assert len(original) == 1 and original[0]["calibration_n"] == 20
+    reduced = {k: v for k, v in table.items() if k <= 129}
+    assert original == generate_forms(reduced, {}, parents, early, through=132)
