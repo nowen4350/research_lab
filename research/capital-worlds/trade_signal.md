@@ -30,8 +30,7 @@ from trade_signal_prior import Base, evidence
 
 pooled = evidence(date(2026, 1, 22))
 assert pooled["rates"]["full_given_loss"]["yes"] == 474
-prior = evidence(date(2022, 1, 1), Base(2021, 20_000, 80_000, 100_000),
-                 retrospective=True)
+prior = evidence(date(2022, 1, 1), Base(2021, 20_000, 80_000, 100_000), retrospective=True)
 assert prior["pre_loss_us_weight_share_percent"] == "at_least_20"
 ```
 
@@ -181,6 +180,8 @@ Before any restriction, buyers and sellers may privately know qualifications, in
 The most useful next evidence would be a buyer's complete order book around a documented US plant interruption. Freeze required grade, acceptable delivery date, substitute approvals, inventory, quantity and incumbent offers **before** the disruption. Retain rejected offers and cancelled orders. Compare incremental, timely, same-specification deliveries among affected and unaffected buyers, including rationed nonparticipants. A large share of genuine fills without country-level growth, or apparent country fills with continued order failures, would directly break the bridge to physical access. The [earlier alternatives study](../reallocation/alternatives.md#what-would-count-as-evidence-of-a-dependable-alternative) motivates this distinction. [Capacity](../../frontier/questions.md#capacity-alternatives), [redirection](../../frontier/questions.md#capacity-redirect) and [policy leverage](../../frontier/questions.md#worlds-power) remain separate questions.
 
 ## Replay
+
+The [release](../../releases/trade-signal-v1.json) records the exact code and input digests. Run `just replay trade-signal-v1 trade-signal` for the public checks, `just replay trade-signal-v1 trade-signal-data` with a restored archive, and `just replay trade-signal-v1 knowledge` for the graph.
 
 Run `just verify-trade-signal` for the public results and 39 numerical tests. Run `just verify-trade-signal-data .local` to rebuild from 107 archived inputs. The individual commands below assume the repository root and the cached numerical environment. The first command after setup checks the aggregates without raw inputs. The full pass recomputes the prediction hashes and requires exact JSON equality, including the training-only counts, stresses and independent audits. A failed predictive test is a result. A changed digest, missing sample or arithmetic discrepancy fails the replay.
 
