@@ -1,0 +1,27 @@
+-- The driver prepends the exact executable declaration from Studies.Clearing.
+-- Natural numbers use the same order and the same input bounds as the C tests.
+def inputs : Array (Nat × Nat × Nat) := Id.run do
+  let mut ps := #[]
+  for m in [1:33] do
+    for u in [1:9] do
+      for w in [1:33] do
+        ps := ps.push (m,u,w)
+  return ps
+
+@[noinline] def tally (ps : Array (Nat × Nat × Nat)) (loops : Nat) : Nat := Id.run do
+  let mut total := 0
+  for _ in [:loops] do
+    for (m,u,w) in ps do
+      if buy m u 256 w then total := total + 1
+  return total
+
+def main (args : List String) : IO Unit := do
+  let ps := inputs
+  let loops := (args.headD "1").toNat!
+  let start ← IO.monoNanosNow
+  let total := tally ps loops
+  let elapsed := (← IO.monoNanosNow) - start
+  IO.println s!"{total} {elapsed}"
+  if loops == 1 then
+    IO.println (String.ofList (ps.toList.map fun (m,u,w) =>
+      if buy m u 256 w then '1' else '0'))

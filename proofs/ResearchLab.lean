@@ -147,3 +147,5 @@ import ResearchLab.Decision.ExerciseBound
 import ResearchLab.Economics.AdvanceOrders
 import ResearchLab.Information.Retry
 import ResearchLab.Economics.Stock
+import ResearchLab.Economics.Decay
+import ResearchLab.Economics.KitMarket
