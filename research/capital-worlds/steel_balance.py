@@ -20,7 +20,7 @@ from steel_balance_sources import (
     verify,
 )
 from steel_balance_trade import trade
-from steel_balance_users import packer, producer, service_evidence
+from steel_balance_users import buyer_ranges, packer, producer, service_evidence
 from trade_forecast_data import check
 
 PUBLIC = HERE / "steel_balance_results.json"
@@ -166,7 +166,7 @@ def build(root):
     n = verify(root)
     d = surveys(root / NEW)
     screening, imports = trade(root / OLD, d["china_d2"], d["hts"], root / NEW / "simalong.xlsx")
-    service_evidence(root / NEW)
+    alternative = service_evidence(root / NEW)
     flows = importer_flows(d)
     single, double = map(subset, (d["single"], d["double"]))
     us, cans, (nominal, receipt) = customers(root / NEW)
@@ -183,7 +183,9 @@ def build(root):
             "order": [*FINAL, "2022Q2", "2023Q2"],
             "G1": single,
             "G2": double,
+            "both_q2_2020_to_2023": [d["single"][q] + d["double"][q] for q in (1, 5, 9, 13)],
         },
+        "buyer_count_intersections": buyer_ranges(),
         "purchasers": {
             "periods": [*FINAL[:3], "2023H1"],
             "purchases_short_tons": d["purchases"],
@@ -196,6 +198,10 @@ def build(root):
         "user_check": packer(root / NEW),
         "reported_supplier_tons": {
             "nominal_gap": gap,
+            "gap_at_conflicting_target": unfilled(alternative, receipt),
+            "gap_at_each_target_less_10pct": [
+                unfilled(t * 9 // 10, receipt) for t in (alternative, nominal)
+            ],
             "gap_at_10pct_below": unfilled(nominal * 9 // 10, receipt),
             "gap_at_25pct_below": unfilled(nominal * 3 // 4, receipt),
             "unmet_at_nominal": [unfilled(nominal, receipt, gap), gap],

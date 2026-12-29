@@ -1,8 +1,10 @@
 """Cross-check publisher versions, time alignment, manual reading and counterexamples."""
 
 import json
+from collections import defaultdict
 from datetime import datetime
 from hashlib import sha256
+from itertools import product
 from types import SimpleNamespace
 
 import pytest
@@ -11,6 +13,34 @@ import steel_balance_trade as trade
 import steel_balance_users as users
 
 R = json.loads(balance.PUBLIC.read_bytes())
+
+
+def test_buyer_intersections_are_sharp_even_without_a_matching_table():
+    # Every assignment of three binary answers to four anonymous firms.
+    observed = defaultdict(set)
+    for rows in product(tuple(product((0, 1), repeat=3)), repeat=4):
+        observed[tuple(map(sum, zip(*rows, strict=True)))].add(sum(map(all, rows)))
+    assert len(observed) == 125
+    for counts, possible in observed.items():
+        lo, hi = users.intersection(4, *counts)
+        assert set(range(lo, hi + 1)) == possible
+    for invalid in ((), (-1,), (3, 5)):
+        with pytest.raises(ValueError):
+            users.intersection(4, *invalid)
+
+
+def test_declining_demand_and_service_shortfalls_can_coexist():
+    # Membership counts differ across surveys. Use the named source for each assertion.
+    early = R["buyer_count_intersections"]["review_2018_n11_all_bought_domestic_and_imported"]
+    assert early["end_user_difficulty_getting_enough"] == [3, 5]
+    assert early["end_user_difficulty_and_us_demand_down"] == [1, 5]
+    assert early["difficulty_and_own_product_demand_down"] == [0, 5]
+    assert R["buyer_count_intersections"]["final_2024_n26"]["domestic_and_china"] == [7, 12]
+    review = R["buyer_count_intersections"]["review_2024_n22"]
+    assert review["same_and_no_declined_acceptance"] == [4, 17]
+    assert review["common_otif_raters_out_of_14"] == [6, 9]
+    assert R["reported_supplier_tons"]["gap_at_conflicting_target"] == 62500
+    assert R["reported_supplier_tons"]["gap_at_each_target_less_10pct"] == [55500, 60000]
 
 
 def test_march_cutoff_without_partial_years():

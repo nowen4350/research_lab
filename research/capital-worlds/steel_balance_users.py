@@ -107,20 +107,78 @@ def producer(folder, us):
     return result
 
 
+def intersection(n, *counts):
+    """Sharp marginal-only range. Cover as many people as possible with complements."""
+    check(
+        type(n) is int and n > 0 and counts and all(type(t) is int and 0 <= t <= n for t in counts),
+        "Incompatible survey counts",
+    )
+    return [max(0, n - sum(n - t for t in counts)), min(counts)]
+
+
+def buyer_ranges():
+    """One common respondent universe per calculation. Never match across inquiries."""
+    return {
+        "review_2018_n11_all_bought_domestic_and_imported": {
+            "end_user_difficulty_getting_enough": intersection(11, 9, 5),
+            "end_user_difficulty_and_us_demand_down": intersection(11, 9, 5, 9),
+            "difficulty_and_own_product_demand_down": intersection(11, 5, 6),
+            "food_can_maker_difficulty": intersection(11, 6, 5),
+        },
+        "final_2024_n26": {
+            "domestic_and_china": intersection(26, 21, 12),
+            "can_maker_and_china": intersection(26, 15, 12),
+            "can_maker_and_domestic_and_china": intersection(26, 15, 21, 12),
+        },
+        "review_2024_n22": {
+            "can_maker_constraints_no_declined_acceptance": intersection(22, 12, 17, 18),
+            "domestic_and_non_japan_imports_and_constraints": intersection(22, 17, 18, 17),
+            "same_and_no_declined_acceptance": intersection(22, 17, 18, 17, 18),
+            "common_otif_raters_out_of_14": intersection(14, 9, 11),
+        },
+    }
+
+
 def service_evidence(folder):
     """Guard who is reporting, the time at risk and which questions were answered."""
     before = pages(folder / "pub4795.pdf")
     require(before(75), "Ten of the 11", "All 11", "shut down production lines", "Five purchasers")
-    require(before(78), "Purchasers --- 1 9 1")
+    require(
+        before(71),
+        "11 questionnaire responses",
+        "Nine responding purchasers are end users",
+        "Six firms indicated that they produce food cans",
+        "All of the 11 responding purchasers purchased domestic TCCSS and imports",
+    )
+    require(before(75), "difficulty acquiring needed levels", "2016 and 2017")
+    require(
+        before(78),
+        "June to October",
+        "Increase No change Decrease Fluctuate",
+        "Purchasers --- 1 9 1",
+        "Purchasers 2 2 6 1",
+    )
     final = pages(folder / "pub5492.pdf")
     require(final(46), "20 responding", "thirteen", "subset")
     require(final(63), "turned down", "6,000 short tons")
     require(final(64), "8.5 percent", "10 percent tolerances")
     require(final(107), "26 usable", "Fifteen", "8.5 million short tons", "more than once")
+    require(final(107), "21 purchased domestic", "12 from China", "Fifteen purchasers are can")
+    require(final(256), "sought any additional volumes", "table V-4")
     require(final(413), "Eighteen purchasers", "0-25 percent")
     later = pages(folder / "pub5507.pdf")
     require(later(21), "substantively identical", "5492")
-    require(later(127), "Seventeen of 22")
+    require(
+        later(111),
+        "22 usable questionnaire",
+        "Twelve purchasers are can producers",
+        "17 purchased the domestic product",
+        "18 purchased imports of TCCSS from other sources",
+    )
+    require(later(127), "Seventeen of 22", "supply constraints")
+    require(later(130), "Fourteen of the 22", "nine purchasers", "11 purchasers")
+    require(later(231), "less than 41 inches", "unsolicited revision", "initial submission")
+    require(later(232), "2023 Q2 *** *** *** *** ***")
     require(later(128), "18 of 22", "declined acceptance")
     require(
         later(130),
@@ -151,4 +209,52 @@ def service_evidence(folder):
     require(brief(123), "REDACTED")
     early = pages(folder / "earn15.pdf")
     require(early(2), "metal container business", "approximately 5 percent", "smaller size cans")
-    # Data above are firm counts, statements and percentages, never tonnage multipliers.
+    require(
+        final(151),
+        "over 99 percent",
+        "slightly more than four months",
+        "Eighteen of 26",
+        "1 month to 18 months",
+        "Jintai",
+        "trial in 2021",
+        "re-trial in 2022",
+    )
+    require(final(53), "limited or emergency basis", "Petitioners", "width restriction")
+    require(final(64), "failed to comply with the contractual requirement")
+    require(later(128), "refused delivery", "more than 6 months")
+    require(later(129), "175,000 tons", "lost West Coast", "UPI’s closure")
+    require(later(130), "15 responding purchasers", "All six", "Midwest plant")
+    require(brief(118), "December 2021", "deliveries going back to June")
+    witness = pages(folder / "siltest.pdf")
+    require(witness(1), "Michael Arena", "February 27, 2018", "Silgan Containers")
+    require(witness(2), "850,000 - 900,000 tons of tin mill steel")
+    require(witness(10), "convenience ends", "lower gauge", "more inventory")
+    later_filing = pages(folder / "postwb.pdf")
+    require(later_filing(1), "CMI Importers Coalition", "January 12, 2024", "Total Pages: 364")
+    require(
+        later_filing(30),
+        "Sonoco did briefly run 38-inch",
+        "shortage in 2021-2022",
+        "wear on tooling",
+        "Trivium",
+        "Crown",
+    )
+    require(later_filing(31), "7,500 tons against the 75,000-ton commitment")
+    require(
+        later_filing(34),
+        "44.5-inch",
+        "maximum of 42 inches",
+        "7,500 tons",
+        "70,000-ton commitment",
+        "purchase orders",
+    )
+    require(later_filing(35), "qualification", "tolerances", "Silgan did not simply refuse")
+    require(
+        pages(folder / "earn24.pdf")(5),
+        "smaller containers for pet food",
+        "larger containers",
+        "planned reduction",
+        "prematurely ended",
+    )
+    # The association's second brief uses two different targets for a single buyer.
+    return 70000

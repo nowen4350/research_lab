@@ -33,6 +33,10 @@ def third(folder):
     production = readings(p(95), "Total production", 5)
     utilization = readings(p(95), "Average capacity utilization", 5, float)
     stock = readings(p(99), "inventories", 5)
+    require(p(101), "reported only commercial sales")
+    sales_page = p(102).split("Value (1,000 dollars)")[0]
+    require(sales_page, "Table III-9", "Quantity (short tons)", "2014 2015 2016 2016 2017")
+    sales = readings(sales_page, "Total net sales", 5)
     check(domestic == readings(q2, "U.S. shipments", 5), "US shipments cross-check")
     check(readings(q2, "Export shipments", 5, str) == ["***"] * 5, "Check export coverage")
     check(
@@ -48,8 +52,15 @@ def third(folder):
         )
         build = stock[i] - stock[start] if start is not None else None
         residual = production[i] - domestic[i] - build if build is not None else None
+        outside = sales[i] - domestic[i]
+        check(
+            outside >= 0 and (residual is None or abs(outside - residual) <= 1),
+            "Output after stocks and commercial sales disagree",
+        )
         rows.append(
             dict(
+                net_sales=sales[i],
+                sales_minus_us_shipments=outside,
                 production=production[i],
                 capacity=capacity[i],
                 utilization_pct=utilization[i],
@@ -126,10 +137,13 @@ def old_detail(folder):
     return {"excluded_yymm": skipped, "paired_kg": results, "accepted_detail_lines": lines}
 
 
-def reported(path, year):
+def reported(path, year, flow="M"):
     raw = json.loads(path.read_bytes())
     rows = raw["data"]
-    check(raw["count"] == len(rows) == 11, "Revisit missing subheading")
+    check(
+        flow in {"M", "X", "RX"} and raw["count"] == len(rows) == (11 if flow == "M" else 4),
+        "Revisit missing subheading",
+    )
     out = {}
     for x in rows:
         fixed = {
@@ -138,7 +152,7 @@ def reported(path, year):
             "period": str(year),
             "reporterCode": 842,
             "partner2Code": 0,
-            "flowCode": "M",
+            "flowCode": flow,
             "classificationCode": "H4",
             "motCode": 0,
             "customsCode": "C00",
@@ -158,8 +172,11 @@ def reported(path, year):
         k = x["cmdCode"], x["partnerCode"]
         check(k not in out, "Repeated HS and origin")
         out[k] = int(x["netWgt"])
-    expected = {(code, p) for code in CODES for p in (0, 156, 392)}
-    check(expected - set(out) == {("721210", 392)}, "Unexpected omission")
+    if flow == "M":
+        expected = {(code, p) for code in CODES for p in (0, 156, 392)}
+        check(expected - set(out) == {("721210", 392)}, "Unexpected omission")
+    else:
+        check(set(out) == {(code, 0) for code in CODES}, "Export group coverage")
     return out
 
 
@@ -196,6 +213,96 @@ def annual_coatings(folder):
         "china_change": sum(v[0] for v in hs.values()),
         "chromium_china_rest_rest_ex_japan": list(hs["721050"][:3]),
         "tin_china_rest_ex_japan_range": [sum(hs[c][j] for c in CODES[:3]) for j in (0, 2, 3)],
+    }
+
+
+def boundary(folder, early):
+    """Alternative trade boundaries. Each combines one mill measure with one trade measure."""
+    require(
+        pages(folder / "comunits.pdf")(11),
+        "Total imports and exports consist of identified sub-flows",
+    )
+    require(pages(folder / "nist.pdf")(17), "1 short ton (tn) = 32 000 2 000", "907.184 74")
+    require(
+        (folder / "defs.html").read_text(),
+        "Exports (Foreign)",
+        "re-exports",
+        "Total exports are calculated by adding domestic exports to foreign exports",
+    )
+    kg_in_ton = Fraction(90_718_474, 100_000)
+    prior = pages(folder / "tin201412.pdf")(3)
+    year = pages(folder / "tin201512.pdf")(4)
+    for page in (prior, year):
+        require(
+            page,
+            "TINPLATE PRODUCTION AND SHIPMENTS",
+            "American Iron and Steel Institute",
+            "gross weight",
+            "Metric tons",
+            "2014:",
+        )
+    require(
+        prior,
+        "December 4,970 80,800 453 5.6 NA",
+        "January–December 32,900 1,040,000 5,700 5.5 1,220,000",
+    )
+    require(
+        year,
+        "December 3,110 65,800 384 5.8 85,000",
+        "January–December 29,300 831,000 4,710 5.7 1,300,000",
+        "January–December 43,800 828,000 5,840 7.2 1,120,000",
+    )
+    cross = pages(folder / "tinyear2016.pdf")(7)
+    require(
+        cross,
+        "TABLE 6",
+        "U.S. EXPORTS OF TIN",
+        "2015 2016",
+        "Tinplate and terneplate 110,000 r",
+        "Source: U.S. Census Bureau",
+    )
+    periods = early["periods"]
+    rows = []
+    for y in (2014, 2015):
+        values = {
+            flow: reported(folder / f"com{tag}{y}.json", y, flow)
+            for flow, tag in (("M", ""), ("X", "x"), ("RX", "rx"))
+        }
+        check(
+            all(values["X"][c, 0] >= values["RX"][c, 0] for c in CODES),
+            "Reexports exceed total exports",
+        )
+
+        def total(flow, codes=CODES, values=values):
+            return sum(values[flow][c, 0] for c in codes)
+
+        rows.append(
+            {
+                "imports": total("M"),
+                "exports": total("X"),
+                "reexports": total("RX"),
+                "plate_imports": total("M", CODES[:3]),
+                "plate_exports": total("X", CODES[:3]),
+            }
+        )
+    a, b = rows
+
+    def diff(key):
+        return b[key] - a[key]
+
+    sales = periods["2015"]["net_sales"] - periods["2014"]["net_sales"]
+    deliveries = periods["2015"]["us_shipments"] - periods["2014"]["us_shipments"]
+    plate_net = diff("plate_imports") - diff("plate_exports")
+    return {
+        "world_2014_2015_kg": rows,
+        "net_sales_plus_imports_minus_exports_st": round(
+            sales + (diff("imports") - diff("exports")) / kg_in_ton
+        ),
+        "us_shipments_plus_imports_minus_reexports_st": round(
+            deliveries + (diff("imports") - diff("reexports")) / kg_in_ton
+        ),
+        "plate_aisi_plus_net_trade_kg": plate_net + (1_120_000 - 1_300_000) * 1000,
+        "if_incomplete_base_total_used_kg": plate_net + (1_120_000 - 1_220_000) * 1000,
     }
 
 
@@ -264,6 +371,7 @@ def history(folder, national, cans):
     return {
         "earlier_short_tons": prior,
         "paired_detail": old_detail(folder),
+        "annual_trade_stress": boundary(folder, prior),
         "annual_comtrade_kg_2014_2015": annual_coatings(folder),
         "mix_sensitivity_short_tons": demand(folder, prior, national, cans),
     }

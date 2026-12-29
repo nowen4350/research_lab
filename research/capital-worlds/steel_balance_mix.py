@@ -83,6 +83,9 @@ def stocks(supply, counts):
     check(bool(carry) == (opening == 0), "Starting stock feasibility")
     outcome = {
         "minimum_opening": rounded(opening),
+        # Max over the simplex also is attained. Put all the weight on an
+        # extreme category at its hardest deadline.
+        "maximum_required_opening": rounded(max(F(0), *(max(p) for p in points.values()))),
         "minimum_opening_optimistic_rounding": rounded(
             least_peak(deficits(supply, counts, optimistic=True))[0]
         ),

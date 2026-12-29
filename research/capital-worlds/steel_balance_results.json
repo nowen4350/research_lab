@@ -11,6 +11,58 @@
     },
     "review_2022_domestic_loss_strictly_above": 172269
   },
+  "buyer_count_intersections": {
+    "final_2024_n26": {
+      "can_maker_and_china": [
+        1,
+        12
+      ],
+      "can_maker_and_domestic_and_china": [
+        0,
+        12
+      ],
+      "domestic_and_china": [
+        7,
+        12
+      ]
+    },
+    "review_2018_n11_all_bought_domestic_and_imported": {
+      "difficulty_and_own_product_demand_down": [
+        0,
+        5
+      ],
+      "end_user_difficulty_and_us_demand_down": [
+        1,
+        5
+      ],
+      "end_user_difficulty_getting_enough": [
+        3,
+        5
+      ],
+      "food_can_maker_difficulty": [
+        0,
+        5
+      ]
+    },
+    "review_2024_n22": {
+      "can_maker_constraints_no_declined_acceptance": [
+        3,
+        12
+      ],
+      "common_otif_raters_out_of_14": [
+        6,
+        9
+      ],
+      "domestic_and_non_japan_imports_and_constraints": [
+        8,
+        17
+      ],
+      "same_and_no_declined_acceptance": [
+        4,
+        17
+      ]
+    }
+  },
   "directions": {
     "final": {
       "capacity": "----",
@@ -64,6 +116,12 @@
       56520,
       38102
     ],
+    "both_q2_2020_to_2023": [
+      113998,
+      107870,
+      110159,
+      66283
+    ],
     "order": [
       "2020",
       "2021",
@@ -104,6 +162,28 @@
         92404369
       ]
     },
+    "annual_trade_stress": {
+      "if_incomplete_base_total_used_kg": -3591431,
+      "net_sales_plus_imports_minus_exports_st": -136321,
+      "plate_aisi_plus_net_trade_kg": -83591431,
+      "us_shipments_plus_imports_minus_reexports_st": -170909,
+      "world_2014_2015_kg": [
+        {
+          "exports": 145263847,
+          "imports": 799926406,
+          "plate_exports": 131475405,
+          "plate_imports": 633965954,
+          "reexports": 1326088
+        },
+        {
+          "exports": 114629022,
+          "imports": 861911038,
+          "plate_exports": 105657047,
+          "plate_imports": 704556165,
+          "reexports": 1470499
+        }
+      ]
+    },
     "earlier_short_tons": {
       "changes": {
         "2015": {
@@ -141,7 +221,9 @@
           "imports_other": 746369,
           "mill_build": null,
           "mill_end_inventory": 253038,
+          "net_sales": 1817123,
           "production": 1835936,
+          "sales_minus_us_shipments": 60,
           "us_shipments": 1817063,
           "utilization_pct": 59.8
         },
@@ -153,7 +235,9 @@
           "imports_other": 837794,
           "mill_build": -63037,
           "mill_end_inventory": 190001,
+          "net_sales": 1578707,
           "production": 1515670,
+          "sales_minus_us_shipments": 720,
           "us_shipments": 1577987,
           "utilization_pct": 49.4
         },
@@ -165,7 +249,9 @@
           "imports_other": 950956,
           "mill_build": -22573,
           "mill_end_inventory": 167428,
+          "net_sales": 1396982,
           "production": 1374409,
+          "sales_minus_us_shipments": 863,
           "us_shipments": 1396119,
           "utilization_pct": 44.8
         },
@@ -177,7 +263,9 @@
           "imports_other": 698790,
           "mill_build": 1107,
           "mill_end_inventory": 191108,
+          "net_sales": 1101207,
           "production": 1102314,
+          "sales_minus_us_shipments": 730,
           "us_shipments": 1100477,
           "utilization_pct": 47.9
         },
@@ -189,7 +277,9 @@
           "imports_other": 725797,
           "mill_build": 24503,
           "mill_end_inventory": 191931,
+          "net_sales": 973185,
           "production": 997687,
+          "sales_minus_us_shipments": 3509,
           "us_shipments": 969676,
           "utilization_pct": 43.4
         }
@@ -244,6 +334,7 @@
               "human": 1.0
             },
             "dual_weight_on_first_gap": 0.0,
+            "maximum_required_opening": 542133.431377,
             "min_second_gap_if_first_balances": null,
             "min_year_one_stock_if_zero_opening": null,
             "minimum_opening": 283530.044107,
@@ -256,6 +347,7 @@
               "vegetables": 0.191556
             },
             "dual_weight_on_first_gap": 0.813142,
+            "maximum_required_opening": 823538.675585,
             "min_second_gap_if_first_balances": null,
             "min_year_one_stock_if_zero_opening": null,
             "minimum_opening": 107342.539318,
@@ -269,6 +361,7 @@
               "human": 0.976875,
               "pet": 0.023125
             },
+            "maximum_required_opening": 776823.0,
             "min_second_gap_if_first_balances": 278129.299902,
             "min_year_one_stock_if_zero_opening": 122097.56478,
             "minimum_opening": 0.0,
@@ -280,6 +373,7 @@
               "coffee": 0.068997,
               "vegetables": 0.931003
             },
+            "maximum_required_opening": 3869895.12,
             "min_second_gap_if_first_balances": 145811.853181,
             "min_year_one_stock_if_zero_opening": 84877.531195,
             "minimum_opening": 0.0,
@@ -364,7 +458,7 @@
       24383
     ]
   },
-  "input_paths": 193,
+  "input_paths": 205,
   "proxy_signed_gap_short_tons": {
     "2021-2022": {
       "all": -40768,
@@ -427,6 +521,11 @@
   "reported_supplier_tons": {
     "gap_at_10pct_below": 60000,
     "gap_at_25pct_below": 48750,
+    "gap_at_conflicting_target": 62500,
+    "gap_at_each_target_less_10pct": [
+      55500,
+      60000
+    ],
     "nominal_gap": 67500,
     "unmet_at_nominal": [
       0,

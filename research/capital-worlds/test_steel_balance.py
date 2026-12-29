@@ -133,6 +133,7 @@ def test_grade_and_apparent_totals_are_not_added():
     q = R["domestic_coils_short_tons"]
     assert q["G1"][-1] + q["G2"][-1] - q["G1"][-2] - q["G2"][-2] == -43876
     assert q["G2"][4] - q["G2"][3] == -25909
+    assert q["both_q2_2020_to_2023"] == [113998, 107870, 110159, 66283]
     s = R["tccss_annual_short_tons_2021_to_2023"]
     assert s[0] - s[1] == 172270 and s[1] - s[2] == 432283
 

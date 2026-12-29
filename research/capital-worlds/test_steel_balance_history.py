@@ -30,6 +30,23 @@ def test_2015_and_comparison_periods():
     )
 
 
+def test_producer_and_customs_boundaries():
+    a = R["earlier_short_tons"]["periods"]
+    shortfall = []
+    for y in a.values():
+        assert y["sales_minus_us_shipments"] == y["net_sales"] - y["us_shipments"]
+        if y["mill_build"] is not None:
+            shortfall.append(y["production"] - y["mill_build"] - y["net_sales"])
+    assert shortfall == [0, 0, 0, -1]
+    b = R["annual_trade_stress"]
+    first, last = b["world_2014_2015_kg"]
+    assert first["exports"] > last["exports"] > last["reexports"] > first["reexports"]
+    assert b["us_shipments_plus_imports_minus_reexports_st"] == -170909
+    assert b["net_sales_plus_imports_minus_exports_st"] == -136321
+    assert b["plate_aisi_plus_net_trade_kg"] == -83591431
+    assert b["if_incomplete_base_total_used_kg"] - b["plate_aisi_plus_net_trade_kg"] == 80_000_000
+
+
 def test_ten_month_reversal_and_japan_dependence():
     h = R["paired_detail"]
     c = R["annual_comtrade_kg_2014_2015"]
@@ -70,6 +87,7 @@ def test_generated_exact_peak_and_witness():
 def test_three_categories_and_fixed_other():
     # Equal total flows cannot cover an early shortage with future arrivals.
     z = stocks([100, 80, 120], {"steady": [1, 1, 1]})
+    assert z["maximum_required_opening"] == 20
     assert z["minimum_opening"] == 20 and z["uniform_requirement_cut_pct_to_avoid_opening"] == 20
     z = stocks([100, 120, 80], {"steady": [1, 1, 1]})
     assert z["minimum_opening"] == 0 and z["min_year_one_stock_if_zero_opening"] == 20
