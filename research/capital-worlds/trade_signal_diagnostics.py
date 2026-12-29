@@ -307,6 +307,63 @@ def breakdown(data, predictions, j):
     return result
 
 
+def previous(now, old):
+    if old is None:
+        return "unknown"
+    if not old:
+        return "zero"
+    if 10 * now >= 13 * old:
+        return "jump"
+    if 10 * now <= 7 * old:
+        return "fall"
+    if 10 * abs(now - old) <= old:
+        return "steady"
+    return "other"
+
+
+def two_bases(data, predictions, j):
+    """Post-hoc denominator stress. Rank the same cases twice with unchanged scores."""
+    answer = {}
+    for task in ("loss", "full"):
+        cells = defaultdict(Counter)
+        one, both = [], []
+        for t in YEARS:
+            for r, p in predictions[t][j][task]:
+                end = data[j][t].get(r.hs)
+                y = r.label(task, end)
+                if y is None:
+                    continue
+                old = data[j][t - 2].get(r.hs)
+                if task == "loss":
+                    ref = old.us.kg if old else None
+                    category = previous(r.base.us.kg, ref)
+                    robust = bool(ref and y and 10 * end.us.kg <= 7 * ref)
+                else:
+                    ref = old.kg if old and not old.gap else None
+                    category = previous(r.base.kg, ref)
+                    # Require both earlier totals to be observed for the stricter comparison.
+                    if ref is not None and old.us.kg is None:
+                        ref, category = None, "unknown"
+                    robust = bool(ref and y and end.kg + end.us.kg >= ref + old.us.kg)
+                c = cells[category]
+                c["observed"] += 1
+                c["original"] += int(y)
+                if not ref:
+                    continue
+                c["both_bases"] += int(robust)
+                if task == "loss":
+                    c["loss_but_at_least_old_us"] += int(y and end.us.kg >= ref)
+                one.append(Scored(t, r.hs, y, p))
+                both.append(Scored(t, r.hs, robust, p))
+        keys = ["count", "share", "local", "sector", "supply"]
+        answer[task] = {
+            "prior_change": dict(cells),
+            "one": rank_subset(one, keys),
+            "both": rank_subset(both, keys),
+        }
+    return answer
+
+
 def policy(root, data):
     sizes = {**TRAIN, "sept19": 1717, "dec19": 3361}
     inputs(root, tuple(name + ".pdf" for name in sizes))
@@ -456,6 +513,15 @@ def validate_challenge(s, results):
             or sum(r["control"]["full_treated_control"].values()) != r["control"]["matched"]
         ):
             raise ValueError("Coverage mismatch")
+        for task, item in r["two_bases"].items():
+            groups = item["prior_change"].values()
+            if (
+                sum(v["observed"] for v in groups) != scored[task]["n"]
+                or sum(v["original"] for v in groups) != scored[task]["positive"]
+                or item["one"]["n"] != item["both"]["n"]
+                or not 0 < item["both"]["yes"] <= item["one"]["yes"]
+            ):
+                raise ValueError("Earlier exposure denominator")
         print(
             j,
             "controls",
@@ -490,5 +556,6 @@ def challenge(data, predictions, root):
             "control": negative_control(panel, pairs),
             "tighter": negative_control(panel, pairs, size_ratio=2, share=0.025, trend=0.1),
             "slices": breakdown(data, predictions, j),
+            "two_bases": two_bases(data, predictions, j),
         }
     return result

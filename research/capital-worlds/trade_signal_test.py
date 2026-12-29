@@ -20,11 +20,13 @@ from trade_signal_diagnostics import (
     durable,
     mass_balance,
     observed,
+    previous,
     same_origins,
+    two_bases,
     world_stress,
 )
 from trade_signal_events import counts, event, exposed
-from trade_signal_fit import SCALE, design, features, origins, predict, ridge, train
+from trade_signal_fit import SCALE, YEARS, Origin, design, features, origins, predict, ridge, train
 from trade_signal_prior import Base, band, evidence, interval, summarize
 from trade_signal_score import Scored, brier, pair_score, ranks, sensitivity
 
@@ -64,7 +66,16 @@ class Projection(unittest.TestCase):
 
     @unittest.skipUnless(Path(".git").exists(), "Requires a Git checkout")
     def test_private_outputs(self):
-        paths = [str(PRIVATE / name) for name in ("RUN.md", "predictions.json", "k/2017.parquet")]
+        names = (
+            "RUN.md",
+            "predictions.json",
+            "k/2017.parquet",
+            "jp/2025-6.csv",
+            "motors/201801-870323.json",
+            "balance_draft.log",
+            "flows.csv",
+        )
+        paths = [str(PRIVATE / name) for name in names]
         ignored = subprocess.check_output(["git", "check-ignore", *paths], text=True)
         self.assertEqual(ignored.splitlines(), paths)
 
@@ -270,6 +281,28 @@ class EvidenceChecks(unittest.TestCase):
 
 
 class Diagnostics(unittest.TestCase):
+    def test_giveback_against_a_second_baseline(self):
+        self.assertEqual(previous(13, 10), "jump")
+        self.assertEqual(previous(7, 10), "fall")
+        self.assertEqual(previous(9, 10), "steady")
+        self.assertEqual(previous(10, 0), "zero")
+        k = "010101"
+        old, peak, after = sample(10_000, 70_000), sample(20_000, 20_000), sample(10_000, 40_000)
+        data = {CN: {2020: {k: old}, 2021: {k: peak}, 2022: {k: after}}}
+        pred = {t: {CN: {"loss": [], "full": []}} for t in YEARS}
+        for task in ("loss", "full"):
+            pred[2022][CN][task] = [
+                (
+                    Origin(2022, k, peak, {}),
+                    dict.fromkeys(("share", "count", "local", "sector", "supply"), SCALE // 2),
+                )
+            ]
+        c = two_bases(data, pred, CN)
+        for task in ("loss", "full"):
+            self.assertEqual(c[task]["one"]["yes"], 1)
+            self.assertEqual(c[task]["both"]["yes"], 0)
+        self.assertEqual(c["loss"]["prior_change"]["jump"]["loss_but_at_least_old_us"], 1)
+
     def test_different_products_do_not_cancel(self):
         old = {"11": sample(10_000, 5000), "22": sample(10_000, 5000)}
         end = {"11": sample(6000, 90000), "22": sample(4000, 2000)}
