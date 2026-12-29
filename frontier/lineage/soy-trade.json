@@ -1,0 +1,459 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:soy-annual",
+      "title": "Chinese and supplier reports of non-seed soybean trade and tariff items",
+      "status": "observed",
+      "test": "Reconcile kilograms and dollars to World, recover both annexes and compare the two listed lines with the six-digit group."
+    },
+    {
+      "id": "evidence:soy-months",
+      "title": "Cumulative Chinese soybean imports by origin",
+      "status": "observed",
+      "test": "Reconstruct both September endpoints, compare monthly columns with cumulative differences and test 2024 against unestimated monthly UN records."
+    },
+    {
+      "id": "evidence:soy-departure",
+      "title": "Brazilian dispatches, US inspections and weekly US shipments",
+      "status": "observed",
+      "test": "Separate certification and shipment dates, split reporting weeks and check country totals against annual and marketing-year sources."
+    },
+    {
+      "id": "evidence:soy-national",
+      "title": "Monthly US export quantities and destination mapping",
+      "status": "observed",
+      "test": "Check Schedule B, reconcile dollar totals for every destination and compare 2024 mass against unestimated annual weights."
+    },
+    {
+      "id": "evidence:soy-buyers",
+      "title": "Two screens of third-market import reporting",
+      "status": "observed",
+      "test": "Rebuild the exposure screen and the separate positive-reporting panel. Compare all origins with the queries grouped by supplier."
+    },
+    {
+      "id": "evidence:soy-balance",
+      "title": "Soybean production, use and storage observations and estimates",
+      "status": "observed",
+      "test": "Rebuild the four national balances, preserve revisions and challenge residuals with storage and mill observations."
+    },
+    {
+      "id": "assumption:soy-unit",
+      "title": "Unlabelled US 1201900095 quantities follow Schedule B tonnes",
+      "status": "scenario",
+      "test": "Try kg instead and compare all destinations with the prior year and weekly shipments."
+    },
+    {
+      "id": "assumption:soy-dates",
+      "title": "An observation can occur on any day of its bin within the chosen delay range",
+      "status": "scenario",
+      "test": "Narrow boundary shares, vary delay limits and obtain linked certificates and customs clearance dates."
+    },
+    {
+      "id": "assumption:soy-retention",
+      "title": "Common route volume stays put and changes absorb only net entries and exits",
+      "status": "scenario",
+      "test": "Allow churn among other origins or simultaneous entry and exit. Check the need for timing adjustments against importer observations."
+    },
+    {
+      "id": "assumption:soy-pool",
+      "title": "Reported stocks, harvest and imports close a common pool of beans",
+      "status": "scenario",
+      "test": "Swap harvest and inventory data, compare use estimates separately, allow older cargo or unmeasured opening stocks."
+    },
+    {
+      "id": "model:soy-transport",
+      "title": "Time-constrained physical matching",
+      "status": "scenario",
+      "test": "Check interval assignment against exhaustive tiny cases and flow cuts. Require simultaneous coverage in both directions."
+    },
+    {
+      "id": "model:soy-exchange",
+      "title": "Possible exchanges of soybean sales at common buyers",
+      "status": "scenario",
+      "test": "Enumerate small allocations. Restrict origin losses and destination gains by both reporting directions and the observation window."
+    },
+    {
+      "id": "model:soy-grain",
+      "title": "Bounds on crop allocation and conditional stock residuals",
+      "status": "scenario",
+      "test": "Check conservation and all small crop partitions, cancel shared shipments crossing the calendar boundary and reclose alternative stocks."
+    },
+    {
+      "id": "claim:soy-calendar",
+      "title": "China recorded annual coverage in 2025 and a shortfall in 2018",
+      "status": "observed",
+      "test": "Separate Brazil from other origins, exclude seed and repeat 2025 using only the targeted items."
+    },
+    {
+      "id": "claim:soy-deadline",
+      "title": "The first 180 days admit opposing answers while both October signs are determined",
+      "status": "conditional",
+      "test": "Vary the partial March and September volumes over their entire ranges. Collect the missing daily clearances."
+    },
+    {
+      "id": "claim:soy-recovery",
+      "title": "US recovery shrinks in the marketing year and dispatches fail a direct transit check",
+      "status": "conditional",
+      "test": "Compare all three measurement conventions across seasons and verify the binding receipt interval."
+    },
+    {
+      "id": "claim:soy-reallocation",
+      "title": "Direct exchanges explain limited net changes and are sensitive to turnover and timing",
+      "status": "conditional",
+      "test": "Compare seller and buyer screens, remove estimated reports, release common volumes and shift both dispatch years."
+    },
+    {
+      "id": "claim:soy-harvest",
+      "title": "Brazilian current crop growth in same-year receipts depends on the stock and harvest accounts",
+      "status": "conditional",
+      "test": "Use both CONAB issues, compare USDA and reclose the IBGE scenario. Identify actual crop vintages in matched cargos."
+    },
+    {
+      "id": "claim:soy-use",
+      "title": "Chinese absorption grew but national stock changes disagree",
+      "status": "conditional",
+      "test": "Replace only imports with measured receipts and test the need for draws with and without outside growth."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:soy-annual",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy-annual-inputs.json",
+        "research/capital-worlds/soy_inputs.py",
+        "research/capital-worlds/soy_annual.py",
+        "research/capital-worlds/soy_routes.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#policy-and-quantities",
+      "reason": "Read the dated orders, shipment mass, country identifiers, national tariff lines and estimation indicators."
+    },
+    {
+      "source": "evidence:soy-months",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-annual",
+        "research/capital-worlds/soy-arrival-inputs.json",
+        "research/capital-worlds/soy_arrival.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#arrival-dates",
+      "reason": "Measure cumulative levels with monitor and customs vintages kept visible."
+    },
+    {
+      "source": "evidence:soy-departure",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-annual",
+        "research/capital-worlds/soy-shipping-inputs.json",
+        "research/capital-worlds/soy_shipping.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#departures-and-timing",
+      "reason": "Use dispatch quantities by calendar and marketing dates with separate validation by month and reporter."
+    },
+    {
+      "source": "evidence:soy-national",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-annual",
+        "research/capital-worlds/soy-customs-inputs.json",
+        "research/capital-worlds/soy_customs.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#departures-and-timing",
+      "reason": "Recover line quantities over 45 months. Retain uncertainty in the unlabelled unit."
+    },
+    {
+      "source": "evidence:soy-buyers",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-annual",
+        "research/capital-worlds/soy-buyers-inputs.json",
+        "research/capital-worlds/soy-receivers-inputs.json",
+        "research/capital-worlds/soy_buyers.py",
+        "research/capital-worlds/soy_receivers.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#allocation-tests",
+      "reason": "Use the earlier supplier selection and the separate importer panel, including complete schedules."
+    },
+    {
+      "source": "evidence:soy-balance",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy-balance-inputs.json",
+        "research/capital-worlds/soy_stocks.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#harvest-and-use",
+      "reason": "Check source units, local years, residuals, table revisions, surveys and monitoring reports."
+    },
+    {
+      "source": "model:soy-transport",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy_transit.py",
+        "research/capital-worlds/soy_routes.py",
+        "research/capital-worlds/soy_shipping.py",
+        "research/capital-worlds/soy_arrival.py",
+        "research/capital-worlds/soy_customs.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#departures-and-timing",
+      "reason": "Use reporting intervals and complementary cuts to test whether the same volume can be placed consistently."
+    },
+    {
+      "source": "model:soy-exchange",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy_routes.py",
+        "research/capital-worlds/soy_buyers.py",
+        "research/capital-worlds/soy_customs.py",
+        "research/capital-worlds/soy_receivers.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#allocation-tests",
+      "reason": "Fit annual and within-block accounting constraints, then relax stable sales."
+    },
+    {
+      "source": "model:soy-grain",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy_balance.py",
+        "research/capital-worlds/soy_stocks.py"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#harvest-and-use",
+      "reason": "Compare a closed commodity pool with alternative harvests and prior or current use."
+    },
+    {
+      "source": "model:soy-exchange",
+      "relation": "assumes",
+      "targets": [
+        "assumption:soy-retention"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#allocation-tests",
+      "reason": "A matched quantity depends on which existing allocations can change."
+    },
+    {
+      "source": "model:soy-transport",
+      "relation": "assumes",
+      "targets": [
+        "assumption:soy-dates"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#departures-and-timing",
+      "reason": "The acceptable assignment depends on the calendar range allowed for each record."
+    },
+    {
+      "source": "model:soy-grain",
+      "relation": "assumes",
+      "targets": [
+        "assumption:soy-pool"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#harvest-and-use",
+      "reason": "These are accounting scenarios. The stock estimates need not describe one physical pool."
+    },
+    {
+      "source": "claim:soy-calendar",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-annual",
+        "research/capital-worlds/soy-annual.json"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#when-the-beans-arrived",
+      "reason": "Compare annual Chinese receipts and the two targeted sublines."
+    },
+    {
+      "source": "claim:soy-deadline",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-months",
+        "research/capital-worlds/soy-arrival.json"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#when-the-beans-arrived",
+      "reason": "Use within-month timing limits, the later month-end comparisons and two-year marketing windows."
+    },
+    {
+      "source": "claim:soy-deadline",
+      "relation": "assumes",
+      "targets": [
+        "assumption:soy-dates"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#when-the-beans-arrived",
+      "reason": "Leave edge months unrestricted before applying common date shares."
+    },
+    {
+      "source": "claim:soy-recovery",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-national",
+        "evidence:soy-months",
+        "evidence:soy-departure",
+        "model:soy-transport",
+        "research/capital-worlds/soy-shipping.json",
+        "research/capital-worlds/soy-customs.json",
+        "research/capital-worlds/soy-transit.json"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#who-else-took-the-shipments",
+      "reason": "Switch from receipt to exporter clocks and test if a direct shipment ledger can close."
+    },
+    {
+      "source": "claim:soy-reallocation",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-national",
+        "evidence:soy-buyers",
+        "evidence:soy-departure",
+        "model:soy-exchange",
+        "research/capital-worlds/soy-buyers.json",
+        "research/capital-worlds/soy-receivers.json",
+        "research/capital-worlds/soy-customs.json",
+        "research/capital-worlds/soy-annual.json"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#what-could-have-changed-hands",
+      "reason": "Compare fixed and changing common quantities and require agreement with other buyers."
+    },
+    {
+      "source": "claim:soy-recovery",
+      "relation": "assumes",
+      "targets": [
+        "assumption:soy-unit"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#who-else-took-the-shipments",
+      "reason": "National US dispatch weights require a unit interpretation. Test it with separate series."
+    },
+    {
+      "source": "claim:soy-reallocation",
+      "relation": "assumes",
+      "targets": [
+        "assumption:soy-unit"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#what-could-have-changed-hands",
+      "reason": "National US dispatch weights require a unit interpretation. Test it with separate series."
+    },
+    {
+      "source": "claim:soy-harvest",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-balance",
+        "evidence:soy-months",
+        "evidence:soy-departure",
+        "model:soy-grain",
+        "model:soy-transport",
+        "research/capital-worlds/soy-transit.json",
+        "research/capital-worlds/soy-balance.json"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#harvest-and-stock-limits",
+      "reason": "Constrain physical allocations to China before and after accounting for the shipment year."
+    },
+    {
+      "source": "claim:soy-use",
+      "relation": "uses",
+      "targets": [
+        "evidence:soy-balance",
+        "evidence:soy-months",
+        "model:soy-grain",
+        "research/capital-worlds/soy-arrival.json",
+        "research/capital-worlds/soy-balance.json"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#harvest-and-stock-limits",
+      "reason": "Hold the other components of each account fixed to distinguish use from an import offset."
+    },
+    {
+      "source": "claim:soy-deadline",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy-balance-inputs.json#/documents/gain-nov.pdf",
+        "research/capital-worlds/soy_stocks.py",
+        "research/capital-worlds/soy-balance.json"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#when-the-beans-arrived",
+      "reason": "Use Chart 9 only to challenge the October-year origin changes, never to attribute cargo to days."
+    },
+    {
+      "source": "claim:soy-recovery",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy-balance-inputs.json#/documents/psd.zip",
+        "research/capital-worlds/soy_stocks.py",
+        "research/capital-worlds/soy-balance.json"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#who-else-took-the-shipments",
+      "reason": "Read the US September-year soy crush and domestic use alongside shipment losses."
+    },
+    {
+      "source": "research/capital-worlds/soy-trade.md",
+      "relation": "reports",
+      "targets": [
+        "claim:soy-calendar",
+        "claim:soy-deadline",
+        "claim:soy-recovery",
+        "claim:soy-reallocation",
+        "claim:soy-harvest",
+        "claim:soy-use"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#when-the-beans-arrived",
+      "reason": "Connect receipt, departure, buyer and inventory findings to the report."
+    },
+    {
+      "source": "research/capital-worlds/soy-methods.md",
+      "relation": "uses",
+      "targets": [
+        "claim:soy-calendar",
+        "claim:soy-deadline",
+        "claim:soy-recovery",
+        "claim:soy-reallocation",
+        "claim:soy-harvest",
+        "claim:soy-use"
+      ],
+      "locator": "research/capital-worlds/soy-methods.md#policy-and-quantities",
+      "reason": "Record source scopes and the tests behind each reported finding."
+    },
+    {
+      "source": "research/capital-worlds/soy-checks.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy-protocol.md",
+        "research/capital-worlds/soy-annual.json"
+      ],
+      "locator": "research/capital-worlds/soy-checks.md#independent-screen-by-buyers",
+      "reason": "Separate the supplementary comparisons from the protocol and first annual result."
+    },
+    {
+      "source": "research/capital-worlds/soy-trade.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy-protocol.md",
+        "research/capital-worlds/soy-checks.md",
+        "research/capital-worlds/soy_replay.py",
+        "research/capital-worlds/test_soy_annual.py",
+        "research/capital-worlds/test_soy_arrival.py",
+        "research/capital-worlds/test_soy_balance.py",
+        "research/capital-worlds/test_soy_buyers.py",
+        "research/capital-worlds/test_soy_customs.py",
+        "research/capital-worlds/test_soy_receivers.py",
+        "research/capital-worlds/test_soy_replay.py",
+        "research/capital-worlds/test_soy_shipping.py",
+        "research/capital-worlds/test_soy_transit.py"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#replay",
+      "reason": "Run the public and private checks and test positive and failure cases."
+    },
+    {
+      "source": "research/capital-worlds/soy-trade.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/retaliation-transfer.md",
+        "research/capital-worlds/trade_signal.md",
+        "q:capacity.redirect",
+        "q:capacity.alternatives"
+      ],
+      "locator": "research/capital-worlds/soy-trade.md#when-the-beans-arrived",
+      "reason": "The earlier manufacturing coverage and buyer questions motivated the case. Their scores do not enter these calculations."
+    },
+    {
+      "source": "research/capital-worlds/soy-protocol.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/buyers.md",
+        "research/capital-worlds/retaliation-transfer.md",
+        "research/capital-worlds/soy-annual-inputs.json#/documents/mar.html"
+      ],
+      "locator": "research/capital-worlds/soy-protocol.md#scope-fixed-before-the-new-comparisons",
+      "reason": "Record which trade data and measures were already known."
+    }
+  ]
+}

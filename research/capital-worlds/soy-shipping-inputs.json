@@ -1,0 +1,144 @@
+{
+  "recorded": "2026-12-29",
+  "documents": {
+    "br-2017-01-2019-12.json": {
+      "url": "https://api-comexstat.mdic.gov.br/general?language=en",
+      "sha256": "46d2e1e8913d4de3b95e977d02423d60d2aaa3f045827d85e543939bb3007277",
+      "bytes": 123766,
+      "method": "POST",
+      "query": {
+        "flow": "export",
+        "monthDetail": true,
+        "period": {
+          "from": "2017-01",
+          "to": "2019-12"
+        },
+        "filters": [
+          {
+            "filter": "subHeading",
+            "values": [
+              "120190"
+            ]
+          }
+        ],
+        "details": [
+          "country",
+          "subHeading"
+        ],
+        "metrics": [
+          "metricKG",
+          "metricFOB"
+        ]
+      }
+    },
+    "br-2023-01-2025-12.json": {
+      "url": "https://api-comexstat.mdic.gov.br/general?language=en",
+      "sha256": "32303139d622015f7174aa6513f253d77f7a0aa753980753dadcf937ec0909bf",
+      "bytes": 176353,
+      "method": "POST",
+      "query": {
+        "flow": "export",
+        "monthDetail": true,
+        "period": {
+          "from": "2023-01",
+          "to": "2025-12"
+        },
+        "filters": [
+          {
+            "filter": "subHeading",
+            "values": [
+              "120190"
+            ]
+          }
+        ],
+        "details": [
+          "country",
+          "subHeading"
+        ],
+        "metrics": [
+          "metricKG",
+          "metricFOB"
+        ]
+      }
+    },
+    "br-2026-01-2026-11.json": {
+      "url": "https://api-comexstat.mdic.gov.br/general?language=en",
+      "sha256": "3158b10d1ee03f9eeab8e893f510f859fdf1fafb4fdde9298a5cdd0455e3fc74",
+      "bytes": 56331,
+      "method": "POST",
+      "query": {
+        "flow": "export",
+        "monthDetail": true,
+        "period": {
+          "from": "2026-01",
+          "to": "2026-11"
+        },
+        "filters": [
+          {
+            "filter": "subHeading",
+            "values": [
+              "120190"
+            ]
+          }
+        ],
+        "details": [
+          "country",
+          "subHeading"
+        ],
+        "metrics": [
+          "metricKG",
+          "metricFOB"
+        ]
+      }
+    },
+    "ers-oil.csv": {
+      "url": "https://www.ers.usda.gov/media/5218/all-tables-oil-crops-yearbook.csv?v=87080",
+      "sha256": "112e1f4c1b318a3560aeffffb3c47b4248a069425d65d84217f85dc894c7b9b1",
+      "bytes": 8025717
+    },
+    "exports-2017.csv": {
+      "url": "https://agtransport.usda.gov/resource/wnn7-29tu.csv?%24select=date%2Ccountry%2Cunit%2Cmyear%2Csum%28wkexportscmy%29+as+tonnes%2C+count%28%2A%29+as+observations&%24where=commodity%3D%27Soybeans%27+and+date+between+%272017-01-01T00%3A00%3A00%27+and+%272019-12-31T23%3A59%3A59%27&%24group=date%2Ccountry%2Cunit%2Cmyear&%24order=date%2Ccountry%2Cunit%2Cmyear&%24limit=50000",
+      "sha256": "8d297625a7e0595da8e5d79a32c380f04fff1b0d0bf6bf900fde3dfa006e678e",
+      "bytes": 529662,
+      "modified": "Thu, 17 Dec 2026 17:39:55 GMT"
+    },
+    "exports-2022.csv": {
+      "url": "https://agtransport.usda.gov/resource/wnn7-29tu.csv?%24select=date%2Ccountry%2Cunit%2Cmyear%2Csum%28wkexportscmy%29+as+tonnes%2C+count%28%2A%29+as+observations&%24where=commodity%3D%27Soybeans%27+and+date+between+%272022-01-01T00%3A00%3A00%27+and+%272026-12-31T23%3A59%3A59%27&%24group=date%2Ccountry%2Cunit%2Cmyear&%24order=date%2Ccountry%2Cunit%2Cmyear&%24limit=50000",
+      "sha256": "7739addeb8e0f580505638ae03acf114a8e003d7d367abe4ca31b56c3b7d451f",
+      "bytes": 845277,
+      "modified": "Thu, 17 Dec 2026 17:39:55 GMT"
+    },
+    "inspect.html": {
+      "url": "https://www.ams.usda.gov/services/fgis/exporting-grain",
+      "sha256": "d1d7ab0afba29796e0b493cd0e7119c40ee262882b7a244a2b00687181997faa",
+      "bytes": 47978
+    },
+    "inspection-2017.csv": {
+      "url": "https://agtransport.usda.gov/resource/sruw-w49i.csv?%24select=cert_date%2Cdestination%2Csum%28mt%29+as+tonnes%2C+count%28%2A%29+as+observations&%24where=grain%3D%27SOYBEANS%27+and+cert_date+between+%272017-01-01T00%3A00%3A00%27+and+%272019-12-31T23%3A59%3A59%27&%24group=cert_date%2Cdestination&%24order=cert_date%2Cdestination&%24limit=50000",
+      "sha256": "56fa5fcaef9d0c5afea6ff60d097bf0d516fafcfdc7b8ce04e09a0c109df357e",
+      "bytes": 402862,
+      "modified": "Mon, 21 Dec 2026 17:41:16 GMT"
+    },
+    "inspection-2022.csv": {
+      "url": "https://agtransport.usda.gov/resource/sruw-w49i.csv?%24select=cert_date%2Cdestination%2Csum%28mt%29+as+tonnes%2C+count%28%2A%29+as+observations&%24where=grain%3D%27SOYBEANS%27+and+cert_date+between+%272022-01-01T00%3A00%3A00%27+and+%272026-12-31T23%3A59%3A59%27&%24group=cert_date%2Cdestination&%24order=cert_date%2Cdestination&%24limit=50000",
+      "sha256": "ffcd8099c5a2a98b986ac133859693c88c9c514287068e3721d7a2efc61c4b19",
+      "bytes": 621827,
+      "modified": "Mon, 21 Dec 2026 17:41:16 GMT"
+    },
+    "mdic-api.json": {
+      "url": "https://api-comexstat.mdic.gov.br/general/dates/updated",
+      "sha256": "96a901f531ef988aa6b1f98c9d848fbd32907fcb3a0ba7d52cc97290d266e10f",
+      "bytes": 133
+    },
+    "sruw-w49i.json": {
+      "url": "https://agtransport.usda.gov/api/views/sruw-w49i.json",
+      "sha256": "7dd163d7cfb2db7dd488adaf317af40f994f65a588d4dfc8d9d32549daba0101",
+      "bytes": 36190
+    },
+    "wnn7-29tu.json": {
+      "url": "https://agtransport.usda.gov/api/views/wnn7-29tu.json",
+      "sha256": "ce6f0158fdd01cf7ba71a4512211c54d7ba777c2c378dd18fcba479ae64de5cf",
+      "bytes": 40295
+    }
+  }
+}
