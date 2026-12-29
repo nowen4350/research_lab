@@ -95,6 +95,18 @@
       "title": "Balanced lotteries can hedge fixed unknown product rules but lose their guarantee against a response to the draw",
       "status": "conditional",
       "test": "Bound the lottery with balanced integer schedules and an adverse distribution. Require a single plan to work across reporting regimes and cost ceilings."
+    },
+    {
+      "id": "assumption:tariff-game-sizes",
+      "title": "A stratum's realized number of listings is supplied to every model before predicting membership",
+      "status": "scenario",
+      "test": "Obtain dated quotas or first predict the number of places before scoring a real forecast."
+    },
+    {
+      "id": "claim:tariff-game-allocation",
+      "title": "With known stratum sizes the game beats the family control but trails a single pressure coefficient on held sectors",
+      "status": "exploratory",
+      "test": "Reconstruct the locked subset probabilities, separate constant pressure strata and omit one chapter at a time."
     }
   ],
   "links": [
@@ -282,6 +294,24 @@
       "reason": "Use separate timing and grant comparisons to identify the missing evidence."
     },
     {
+      "source": "research/capital-worlds/tariff-game.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tariff-game-allocation"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#can-it-pick-a-product-within-a-family",
+      "reason": "Trace the reversal when the number of listings is given."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tariff-game-lottery"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#what-the-identical-fit-conceals",
+      "reason": "Separate hidden fixed rules from responses to realized policies."
+    },
+    {
       "source": "claim:tariff-game-prediction",
       "relation": "uses",
       "targets": [
@@ -289,6 +319,8 @@
         "model:tariff-game-transfer",
         "model:tariff-rank",
         "research/capital-worlds/tariff_game_score.py",
+        "research/capital-worlds/tariff_game_challenge_score.py",
+        "research/capital-worlds/bargaining-challenge.json",
         "research/capital-worlds/bargaining-prediction.json",
         "research/capital-worlds/bargaining-results.json",
         "research/capital-worlds/target-results.json",
@@ -433,6 +465,57 @@
       ],
       "locator": "research/capital-worlds/tariff-game-menus.md#does-the-rule-have-to-be-fixed-before-a-draw",
       "reason": "Verify both bounds and calculate how much cost error any balanced lottery can tolerate."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-allocation.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-game-allocation"
+      ],
+      "locator": "research/capital-worlds/tariff-game-allocation.md#where-the-gain-comes-from",
+      "reason": "Report the reversal and the failure to beat pressure alone."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-allocation.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game-allocation-protocol.md",
+        "research/capital-worlds/tariff-game-design.md",
+        "research/capital-worlds/bargaining-results.json",
+        "research/capital-worlds/tariff_game_exercise.py",
+        "evidence:tariff-history",
+        "evidence:tariff-us-revisions",
+        "evidence:tariff-annexes"
+      ],
+      "locator": "research/capital-worlds/tariff-game-allocation.md#why-condition-on-the-number-listed",
+      "reason": "Match earlier evidence and the observed pressure contrast that motivated this later comparison."
+    },
+    {
+      "source": "claim:tariff-game-allocation",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-game-sizes"
+      ],
+      "locator": "research/capital-worlds/tariff-game-allocation.md#set-aside-the-number-of-places",
+      "reason": "Withhold membership only and supply all alternative models with the observed number of places."
+    },
+    {
+      "source": "claim:tariff-game-allocation",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-game-transfer",
+        "model:tariff-game-response",
+        "evidence:tariff-history",
+        "evidence:tariff-annexes",
+        "research/capital-worlds/tariff_game_allocation_predict.py",
+        "research/capital-worlds/tariff_game_allocation_score.py",
+        "research/capital-worlds/bargaining-prediction.json",
+        "research/capital-worlds/bargaining-allocation-lock.json",
+        "research/capital-worlds/bargaining-allocation.json",
+        "field:research/capital-worlds/bargaining-allocation.json#/all/models/game/sector"
+      ],
+      "locator": "research/capital-worlds/tariff-game-allocation.md#where-the-gain-comes-from",
+      "reason": "Condition joint subset probabilities and compare with direct conditional logits on the same held sectors."
     }
   ]
 }

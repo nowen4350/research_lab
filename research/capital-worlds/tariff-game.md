@@ -4,7 +4,7 @@
 
 There is a sharper difference when Washington changes course. Two versions of Beijing's incentives give exactly the same Chinese probabilities at every observed US move. Yet in **133 of 274 product and priority combinations** one version permits delay to be optimal for some US benefit and the other rules it out. Just **22** such disagreements survive independent payoff errors of ±0.001. The result depends on what Washington could change.
 
-[Design](tariff-game-protocol.md) · [Equations and choices](tariff-game-design.md) · [Scores](bargaining-results.json) · [Linked decisions](tariff-game-menus.md) · [Exclusion evidence](tariff-game-evidence.md) · [Additional results](bargaining-challenge.json) · [Dependencies](../../frontier/lineage/tariff-game.json) · [Replay](#replay)
+[Design](tariff-game-protocol.md) · [Equations and choices](tariff-game-design.md) · [Scores](bargaining-results.json) · [Conditional selections](tariff-game-allocation.md) · [Linked decisions](tariff-game-menus.md) · [Exclusion evidence](tariff-game-evidence.md) · [Additional results](bargaining-challenge.json) · [Dependencies](../../frontier/lineage/tariff-game.json) · [Replay](#replay)
 
 ## The observed decision
 
@@ -14,7 +14,7 @@ Reuse the [earlier menu and exclusions](tariff-test.md#inputs-and-limits). Of 4,
 
 ## Who can react
 
-1. Washington knows the public features and the priority Beijing gives the family. It chooses additional pressure 0, ½ or 1. For predicting the Chinese response, the revised US lists give 2,666 groups at zero, 137 delayed, 899 early and 134 shared, the last coded ¾. Only the 137 delayed May proposals enter the US decision test.
+1. Washington knows the public features and the priority Beijing gives the family. It chooses additional pressure 0, ½ or 1. Zero leaves earlier measures in place. For predicting the Chinese response, the revised US lists give 2,666 groups at zero, 137 delayed, 899 early and 134 shared, the last coded ¾. Only the 137 delayed May proposals enter the US decision test.
 2. A Chinese buyer learns its substitution cost and a private cost of seeking verification. Only the high type can obtain a certificate in the main model. The buyer weighs the chance of lowering its tariff burden against that expense. Beijing observes a certificate or silence, updates its belief and chooses omission, September or December with a logit response.
 3. Washington learns the cost of backing down and concedes when this costs less than the avoidable damage. Earlier retaliation imposes more immediate exposure. Later retaliation can be unwound more fully. Washington anticipates the entire continuation when it chooses pressure.
 
@@ -48,6 +48,8 @@ The failure is concentrated in **whether to list**. That loss rises from 0.67204
 
 The quadratic fit deteriorates most outside its sample. Even the intercepts beat all the richer models after removing overlapping industries. Between 51 and 77 industries cross the original fold boundaries. Purging them leaves 1,711–2,372 training products instead of 2,649–3,377. That comparison changes both the training size and the coverage.
 
+The family likelihood can have multiple stationary points. A [later check](tariff_game_challenge_score.py) repeated the five primary control and game fits with BFGS from three different starts each. Intercepts began at −2.8, zero or 2.8 with random slopes of standard deviation 0.35. Across 30 restarts the penalized training objective differed from the original by at most 4.2 × 10⁻¹⁴ and held indices by less than 0.0000051. This checks local numerical stability. It gives no global optimality guarantee.
+
 ## Can it pick a product within a family?
 
 | Ranking | Listed | September vs all | Timing if listed | Detailed swaps |
@@ -61,6 +63,8 @@ The quadratic fit deteriorates most outside its sample. Even the intercepts beat
 The first three columns reproduce the [old comparisons](tariff-test.md#the-frozen-test) on 63,866, 18,389 and 10,076 pairs respectively. Match chapter and whether China listed the product in 2018. Average informative chapters equally (71, 56 and 51), with half credit for ties. Use each new model's relevant probability. The old score retains its original units and uses no 2019 labels, while the new fits use other sectors' 2019 decisions.
 
 The last column pools 416 pairs across 488 products in 132 families, fixing the heading and **all six** earlier subline counts. The game scores 253 pair-equivalents against 247 for the family control and 252 with schedule indicators. Disabling reports leaves the game's ranking unchanged. Giving the 43 chapters equal weight puts the schedule control ahead, 60.44% to 60.17%. These differences give little reason to select a private-information story.
+
+There is a real reversal on a narrower question. In a [subsequent exercise](tariff-game-allocation.md) we supplied the realized number of listings in each matched group. The game then beat the family model on held-sector probability of the actual subsets, 0.37058 versus 0.37463 nats per product. A conditional logit with **only US pressure** did better at 0.36865. The game gained where pressure varied within a group and lost where it was constant. Learning the number to be chosen in advance changes what is being predicted.
 
 ## What the identical fit conceals
 
@@ -99,4 +103,4 @@ gamepython -m pytest -q "$study/tariff_game_exercise.py"
 gamepython "$study/tariff_game_challenge.py" --root .local
 ```
 
-The last command rebuilds both studies offline. It needs the [25 previous files](../../releases/tariff-calendar-v1.json) at their archived paths and the [ten additional files](bargaining-awards.json) under `.local/tariff-game/v1/awards/` named by key and format. For just the primary result use `gamepython "$study/tariff_game.py" --root .local` with the original 25. [Ordinary tests](test_tariff_game.py) and [numerical tests](tariff_game_exercise.py) are separate so ordinary collection needs neither NumPy nor SciPy. The [main scorer](tariff_game_score.py) and [challenge runner](tariff_game_challenge.py) require their respective prediction digests. Inputs, coefficients, labels, individual policies and row probabilities remain private.
+The last command rebuilds all three comparisons offline. It needs the [25 previous files](../../releases/tariff-calendar-v1.json) at their archived paths and the [ten additional files](bargaining-awards.json) under `.local/tariff-game/v1/awards/` named by key and format. For just the primary result use `gamepython "$study/tariff_game.py" --root .local` with the original 25. [Ordinary tests](test_tariff_game.py) and [numerical tests](tariff_game_exercise.py) are separate so ordinary collection needs neither NumPy nor SciPy. The [main scorer](tariff_game_score.py) and [challenge runner](tariff_game_challenge.py) check the prediction digests, including the [conditional allocations](bargaining-allocation-lock.json). Inputs, coefficients, labels, individual policies and row probabilities remain private.

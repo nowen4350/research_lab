@@ -10,7 +10,7 @@ The [continuation solver](tariff_game_model.py) returns costs after China and th
 
     2(d−a) ≤ b ≤ 2(f−d).
 
-An inverted interval is empty. A common b works throughout an independent ±e box of costs when the left endpoint plus 4e is at most the right endpoint minus 4e. Equivalently, **a+f−2d ≥ 4e**. When a+f−2d < −4e, some actual endpoint beats delay for every b throughout that box. Equality on the latter boundary still permits a tie.
+An inverted interval is empty. A common b works throughout an independent ±e box of costs when the left endpoint plus 4e is at most the right endpoint minus 4e. Equivalently, **a+f−2d ≥ 4e**. When a+f−2d < −4e, for every b and every cost triple in the box at least one endpoint strictly beats delay. Which one can depend on b and the triple. Equality on the latter boundary still permits a tie.
 
 These are the hypotheses of `Studies.TariffDelay.interval`, `possible`, `reject` and `robust` in the companion proof at `537dab4`. The comparison requires three feasible moves, common units and linear benefits. The [tests](test_tariff_game.py) check all eight error corners on 64 cost triples at four radii. Formal algebra cannot establish the options available to policymakers or the empirical size of the errors.
 
@@ -23,7 +23,9 @@ These are the hypotheses of `Studies.TariffDelay.interval`, `possible`, `reject`
 | Known, pooling both possible states | 274 | 133 | 0 | 5 | 136 |
 | Before seeing priority, weight ½ on high | 137 | 124 | 0 | 0 | 13 |
 
-Each entry asks whether **some** b supports delay on that product. For the main known-state comparison give each state half weight. The 274 rows represent 137 observations under two scenarios. Only two products admit a common b across both priorities in the responsive version, none in the frozen version. Before learning priority, shifting the high weight from ¼ to ¾ reduces responsive support from 136 to 19.
+Each entry asks whether **some** b supports delay on that product. For the main known-state comparison give each state half weight. The 274 rows represent 137 observations under two scenarios. Every supported case also admits a nonnegative b. Only two products admit a common b across both priorities in the responsive version, none in the frozen version. Before learning priority, shifting the high weight from ¼ to ¾ reduces responsive support from 136 to 19.
+
+The existence of a delay interval and the optimal action at a given b are different questions. In **all 274 cases** a range of benefits makes the rules pick different actions from the full menu. Its median total length is 0.01449. This range can include a disagreement between no additional pressure and immediate pressure even where both rules reject delay. The [comparison](tariff_game_decision.py) sorts all pairwise indifference points, then sums lengths where the two maximizing moves differ.
 
 With ±0.001 errors, 111 of 274 cases retain robust support and 78 are strictly rejected under responsive rewards. Under frozen rewards the counts are zero and 127. Only 22 cases retain strict disagreement. At ±0.005 there are none. With no zero-pressure option, b only needs to lie below the upper endpoint. **Every** case is then supportable with unrestricted b. At the illustrative b = 0 the restricted menu gives 143 delayed moves versus five. Restoring zero pressure leaves no delayed optimum at that particular b in either model. The optimal move still differs in 143 cases.
 
@@ -45,6 +47,8 @@ With exact costs and flexible benefits, 92 families can accommodate all their de
 ## One date or many
 
 **One common date.** Before learning priority, average each cost over 137 products and both states. The benefit interval is [0.004984, 0.008480] for responsive rewards. The frozen lower bound −0.005842 exceeds the upper bound −0.018300. Both calculations include retaliation at zero local pressure. Giving high priority more than 58.72% weight empties the responsive interval. The frozen interval stays empty over the whole range. Across all shared-state assignments, responsive slack ranges from −0.00828 to 0.01177. The frozen range is −0.01045 to −0.00201. These extrema sum the family-wise minima or maxima.
+
+In the [illustration at b = 0.006](tariff-game.md#what-the-identical-fit-conceals), delay beats zero by only 0.000508 in the responsive model. Allowing errors on those two costs in opposite directions leaves delay weakly optimal up to about ±0.000254. Even the most favorable common b, the midpoint of the interval, tolerates only ±0.000437. The [aggregate test](test_tariff_game.py) recomputes both thresholds from the stored mean costs.
 
 **Independent dates.** Before learning priority, a single benefit would have to belong to every local interval. Even the responsive version needs b at least 0.02302 and at most −0.01722. Binding all products to one date removes profitable deviations.
 
@@ -92,6 +96,8 @@ The [linear program](tariff_game_lottery.py) allows separate probabilities for d
 
 ## Where the choice set can fail
 
-The [August US notice, p. 2](https://ustr.gov/sites/default/files/enforcement/301Investigations/Notice_of_Modification_(List_4A_and_List_4B).pdf#page=2) places imports with a Chinese share of at least 75% on the later list. Projecting that split to 2018 six-digit BACI shares gives 895 of 899 early-only and 93 of 137 delayed products on the expected side. Within five percentage points of the cutoff it gives 36 of 43. Using 2017 instead gives 889 and 91 correct. These are different aggregation levels and potentially different reference periods. The notice also describes removals for health, safety and other reasons. We cannot infer free discretion from a proxy mismatch.
+The [August US notice, p. 2](https://ustr.gov/sites/default/files/enforcement/301Investigations/Notice_of_Modification_(List_4A_and_List_4B).pdf#page=2) places imports with a Chinese share of at least 75% on the later list. Projecting that split to 2018 six-digit BACI shares gives 895 of 899 early-only and 93 of 137 delayed products on the expected side. Predicting early throughout gets 899 of 1,036 right against 988 for the rule. Within five percentage points of the cutoff the rule gets 36 of 43. Using 2017 instead gives 889 and 91 correct. These are different aggregation levels and potentially different reference periods. The notice also describes removals for health, safety and other reasons. We cannot infer free discretion from a proxy mismatch.
+
+Among the 93 delayed products above the 2018 cutoff, 90 of 186 product-states support delay only with responsive rewards, four under both rules and 92 under neither. If the threshold itself dictated those delays, none of these counterfactual options need have been available.
 
 All package comparisons require comparable units, feasible exchanges and separable continuation losses. A national concession, a budget measured in trade value, a common capacity constraint or a binding timing rule could invalidate them. The useful next evidence is the exact pre-decision import-share calculation and which exceptions were permitted, followed by records of offers and reactions to an actual change in timing.

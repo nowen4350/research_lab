@@ -1,4 +1,4 @@
-"""Replay the separate reporting and exclusion challenge after the primary lock."""
+"""Check the reporting, exclusion and conditional allocation follow-ups."""
 
 import argparse
 import gzip
@@ -13,6 +13,66 @@ from data.evidence import read
 
 RESULT = HERE / "bargaining-challenge.json"
 LOCK = HERE / "bargaining-challenge-lock.json"
+ALLOCATION = HERE / "bargaining-allocation.json"
+
+
+def check_allocation(result):
+    seal = read(HERE / "bargaining-allocation-lock.json")
+    if (
+        result["hashes"] != seal["hashes"]
+        or any(
+            hashlib.sha256((HERE / name).read_bytes()).hexdigest() != h
+            for name, h in seal["files"].items()
+        )
+        or digest(seal["diagnostics"]) != seal["hashes"]["diagnostics"]
+    ):
+        raise ValueError("Different allocation inputs or predictions")
+    for scheme, n in (("sector", 20), ("refit", 4)):
+        diagnostic = seal["diagnostics"][scheme]
+        if diagnostic["fits"] != n or not 0 <= diagnostic["max_gradient"] < 1e-6:
+            raise ValueError("Allocation diagnostics")
+    all_rows = result["all"]
+    if (all_rows["n"], all_rows["strata"], all_rows["pairs"]) != (488, 148, 416):
+        raise ValueError("Allocation population")
+    parts = [result["constant"], result["varied"]]
+    for key in ("n", "strata", "listed", "pairs"):
+        if not all_rows[key] == sum(r[key] for r in parts) or min(r[key] for r in parts) <= 0:
+            raise ValueError("Allocation partition")
+    for row in [all_rows, *parts]:
+        models = row["models"]
+        if len(models) != 13 or set(models) != set(all_rows["models"]):
+            raise ValueError("Allocation models")
+        stable = True
+        for name, model in models.items():
+            low, high = model["omit_one"]
+            gain = model["sector"] - models["game"]["sector"]
+            if (
+                not low - 1e-9 <= gain <= high + 1e-9
+                or min(model["sector"], model["refit"]) < 0
+                or not all(0 <= model[k] <= 1 for k in ("refit_rank", "sector_rank"))
+            ):
+                raise ValueError("Allocation comparison")
+            if name in ("family", "pressure", "x", "x_pressure", "x_schedule"):
+                stable &= low > 0 and gain > 0
+        if row["stable_advantage"] != stable or models["uniform"]["sector_rank"] != 0.5:
+            raise ValueError("Allocation criterion")
+    for model, record in all_rows["models"].items():
+        for k in ("sector", "refit", "sector_rank", "refit_rank"):
+            weight = "pairs" if k.endswith("_rank") else "n"
+            close(
+                record[k], sum(p[weight] * p["models"][model][k] for p in parts) / all_rows[weight]
+            )
+    for k in ("sector", "refit", "sector_rank", "refit_rank"):
+        close(parts[0]["models"]["pressure"][k], parts[0]["models"]["uniform"][k])
+    pressure = result["exploration"]["by_pressure"].values()
+    if sum(x["n"] for x in pressure) != 3836 or sum(x["listed"] for x in pressure) != 2314:
+        raise ValueError("Pressure counts")
+    close(
+        sum(x["n"] * x["gain"] for x in pressure) / 3836,
+        read(RESULTS)["forecast"]["sector"]["primary"]["gain"],
+    )
+    for pair in result["exploration"]["matches"].values():
+        close(pair["difference"], (pair["immediate_only"] - pair["other_only"]) / pair["n"])
 
 
 def check_lotteries(s):
@@ -91,6 +151,14 @@ def validate(result):
                 raise ValueError("Bad grant rank")
             close(item["inverse_pt"], 1 - item["pooled"]["pt"])
     s = result["estimates"]
+    fit_check = result["restarts"]
+    if (
+        fit_check["checks"] != 30
+        or not 0 <= fit_check["max_objective_gap"] < 1e-10
+        or not 0 <= fit_check["max_index_gap"] < 1e-4
+        or not 0 <= fit_check["max_gradient"] < 1e-6
+    ):
+        raise ValueError("Unstable training solutions")
     if len(s["models"]) != 7:
         raise ValueError("Missing alternate models")
     for name in ("rules", "value"):
@@ -128,14 +196,17 @@ def validate(result):
 
 
 def recompute(root, awards, saved, stress):
+    from tariff_game_allocation_score import allocate
     from tariff_game_challenge_predict import commitment, extend, primary
-    from tariff_game_challenge_score import evaluate
+    from tariff_game_challenge_score import evaluate, restarts
     from tariff_game_grants import grant_test
     from tariff_game_score import score
 
     main = primary(root, saved)
     if rounded(score(main)) != read(RESULTS):
         raise ValueError("Different primary results")
+    if allocate(main) != read(ALLOCATION):
+        raise ValueError("Different conditional allocations")
     if stress:
         with gzip.open(private(stress).parent / "challenge.json.gz") as f:
             extra = json.load(f)
@@ -149,6 +220,7 @@ def recompute(root, awards, saved, stress):
         "diagnostics": extra["diagnostics"],
         "awards": rounded(grant_test(root, awards, main["rows"], extra["exclusion"])),
         "estimates": rounded(evaluate(main, extra)),
+        "restarts": restarts(main),
     }
 
 
@@ -169,12 +241,14 @@ if __name__ == "__main__":
             raise SystemExit
         if data != read(RESULT):
             raise ValueError("Different challenge results")
-        print("Primary and exclusion results, both commitments and 11 package checks reproduced")
+        print("Reproduced three commitments and score records, 30 restarts and 11 package checks")
     elif args.emit or args.saved or args.stress or args.awards:
         cli.error("Replay needs --root")
     result = read(RESULT)
     validate(result)
+    check_allocation(read(ALLOCATION))
     print(
         "25 additional fits. Matched exclusion pairs",
         *(result["awards"][k]["matched"]["pairs"] for k in ("first", "second")),
     )
+    print("24 conditional fits. 148 strata, 488 products and 416 pairs")

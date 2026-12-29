@@ -1,13 +1,67 @@
-"""Post-primary challenges, run only after checking both prediction receipts."""
+"""Post-primary challenges, run after checking all prediction receipts."""
 
 import numpy as np
+from scipy.optimize import minimize
 from tariff_game_decision import ERRORS
-from tariff_game_fit import menu
+from tariff_game_fit import design, fit, likelihood, menu, splits
 from tariff_game_lottery import lotteries
 from tariff_game_milp import verify
+from tariff_game_model import Game, continuation
 from tariff_game_package import package
 from tariff_game_policy import exchange_gains, support
 from tariff_game_score import contrast, loss, metrics
+
+
+def restarts(main):
+    """Check the two primary fits with BFGS from three dispersed starts.
+
+    Compare penalized training objectives and held indices only. Never select
+    a fit by its test performance or replace the original locked predictions.
+    """
+    data, y = menu(main["rows"]), np.asarray(main["labels"])
+    indices = main["indices"]["sector"]
+    rng = np.random.default_rng(301)
+    changes = []
+    for train, test in splits(data, "sector"):
+        x = design(data.x, train)
+        terms = continuation(Game(), data.vulnerability[train], data.pressure[train])
+        for name, offset in (("family", 0), ("game", terms.offset(data.prior[train]))):
+            args = (x[train], y[train], data.family[train], offset)
+            original, _ = fit(*args, shared=True)
+            locked = np.asarray(indices[name])[test]
+            if not np.array_equal(x[test] @ original, locked):
+                raise ValueError("Original optimum not reproduced")
+            objective = likelihood(*args, shared=True, penalty=0.005)
+            base = objective(original.ravel())[0]
+            for sign in (-1, 0, 1):
+                start = rng.normal(scale=0.35, size=original.size)
+                start[:2] = 2.8 * sign
+                candidate = minimize(
+                    objective,
+                    start,
+                    jac=True,
+                    method="BFGS",
+                    options={"gtol": 1e-8, "maxiter": 1000},
+                )
+                if not candidate.success:
+                    raise ValueError("Failed optimizer cross-check", candidate.message)
+                index = x[test] @ candidate.x.reshape(-1, 2)
+                changes.append(
+                    (
+                        abs(candidate.fun - base),
+                        np.max(abs(index - locked)),
+                        np.max(abs(candidate.jac)),
+                    )
+                )
+    if len(changes) != 30:
+        raise ValueError("Incomplete optimizer cross-check")
+    gaps = np.max(changes, axis=0)
+    return {
+        "checks": len(changes),
+        "max_objective_gap": gaps[0],
+        "max_index_gap": gaps[1],
+        "max_gradient": gaps[2],
+    }
 
 
 def combined(costs, families):

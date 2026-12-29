@@ -198,6 +198,10 @@ def test_exclusion_receipt_and_coverage():
     current = read(RESULT)
     validate(current)
     assert current["awards"]["second"]["matched"]["pairs"] == 2208
+    current["restarts"]["max_objective_gap"] = 0.1
+    with pytest.raises(ValueError, match="Unstable"):
+        validate(current)
+    current = read(RESULT)
     current["awards"]["first"]["positive"] += 1
     with pytest.raises(ValueError, match="population"):
         validate(current)
@@ -221,3 +225,44 @@ def test_lottery_bounds_are_nested_and_use_four_errors_per_pair():
     table["base"]["family"]["critical_error"] = 0
     with pytest.raises(ValueError, match="bound"):
         validate(current)
+
+
+def test_conditional_coverage_and_criterion():
+    from tariff_game_challenge import ALLOCATION, check_allocation
+
+    from data.evidence import read
+
+    result = read(ALLOCATION)
+    check_allocation(result)
+    r = result["all"]
+    assert (
+        r["models"]["pressure"]["sector"]
+        < r["models"]["game"]["sector"]
+        < r["models"]["family"]["sector"]
+    )
+    assert not r["stable_advantage"]
+    r["stable_advantage"] = True
+    with pytest.raises(ValueError, match="criterion"):
+        check_allocation(result)
+    r["stable_advantage"] = False
+    result["varied"]["listed"] += 1
+    with pytest.raises(ValueError, match="partition"):
+        check_allocation(result)
+
+
+def test_linked_date_example_and_error_thresholds():
+    from tariff_game_decision import choose, interval
+    from tariff_game_lock import RESULTS
+
+    from data.evidence import read
+
+    known = read(RESULTS)["policy"]["known"]
+    reactive, frozen = known["mean_cost"]
+    assert [choose(c, 0.006) for c in (reactive, frozen)] == [0.5, 1]
+    lo, hi = interval(reactive)
+    assert (hi - lo) / 8 == pytest.approx(0.000437, abs=5e-7)
+    assert min(0.006 - lo, hi - 0.006) / 4 == pytest.approx(0.000254, abs=5e-7)
+    assert known["all"]["different_for_some_b"] == known["n"] == 274
+    assert known["nonnegative"] == [
+        known[k] + known["both"] for k in ("responsive_only", "frozen_only")
+    ]

@@ -515,3 +515,24 @@ def test_allocation_fit_training_boundary_and_gradient():
     fd = [(obj(b + h * d)[0] - obj(b - h * d)[0]) / (2 * h) for d in np.eye(len(b))]
     np.testing.assert_allclose(fd, obj(b)[1], atol=1e-9)
     assert obj(np.zeros_like(b))[0] == pytest.approx(np.log(6) / 4)
+
+
+def test_allocation_event_scores_the_entire_set_once():
+    from itertools import combinations
+
+    from tariff_game_allocation_predict import Choice
+    from tariff_game_allocation_score import event, range_without_chapter
+
+    subsets = list(combinations(range(4), 2))
+    opts = np.array([[int(i in s) for i in range(4)] for s in subsets])
+    subset = Choice(np.arange(4), opts)
+    listed = np.array([True, False, True, False])
+    # First and third have inclusion .8 and .61, second .30 and fourth .29.
+    costs, points = event(subset, [0.2, 0.5, 0.1, 0.01, 0.09, 0.1], listed)
+    assert costs == pytest.approx(np.log(2))
+    assert points == 4
+    assert event(subset, [1 / 6] * 6, listed)[1] == 2
+    assert range_without_chapter(np.array([2, 4, 3]), np.array([2, 1, 1]), np.array([1, 1, 2])) == [
+        2,
+        3,
+    ]
