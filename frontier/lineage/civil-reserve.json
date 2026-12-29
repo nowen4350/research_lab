@@ -1,0 +1,281 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:civil-feedstock",
+      "status": "observed",
+      "title": "Block sales, delayed alloy supply and issuer targets describe different stages of magnet production",
+      "test": "Recheck the dated filings, obtain accepted end products and reconcile supplier inventory and other customer commitments."
+    },
+    {
+      "id": "assumption:civil-claim",
+      "status": "scenario",
+      "title": "Protect twelve consumption groups and five equipment classes while all Chinese exports cease",
+      "test": "Replace these shares with service requirements, equipment retirement rates and observed quantities. Test residual and foreign floors separately."
+    },
+    {
+      "id": "assumption:civil-gear",
+      "status": "scenario",
+      "title": "A partner can deliver within its former route limit and divert output after serving its own floor",
+      "test": "Check directed export commitments, reservation rights and eligibility. Compare a proportional ceiling with one transferable budget."
+    },
+    {
+      "id": "assumption:civil-magnets",
+      "status": "scenario",
+      "title": "Annual line capacity is usable immediately after startup at full yield and approved for every importing user",
+      "test": "Replace rated capacity with accepted output by buyer and date. Test zero surviving foreign supply and delay every new line."
+    },
+    {
+      "id": "model:civil-reserve",
+      "status": "scenario",
+      "title": "Balance civilian and equipment orders in 50 areas with a common or a weighted residual target",
+      "test": "Check domestic upper bounds, shipment conservation and closed-form results in small networks. Compare multiple years."
+    },
+    {
+      "id": "claim:civil-coverage",
+      "status": "conditional",
+      "title": "The weighted and common guarantees for remaining US orders diverge after the extra equipment program",
+      "test": "Replace final demand averages with measured civilian orders and test an identical mix across allocations."
+    },
+    {
+      "id": "claim:civil-continuity",
+      "status": "conditional",
+      "title": "Protecting half the remaining US orders in each industry raises the required uniform import cap from 26% to 79% in the 2024 test",
+      "test": "Use the six numerical brackets in the paper. Require a US-only failure one point below each and a joint solution at each. Compare a flexible import mix."
+    },
+    {
+      "id": "claim:civil-bound",
+      "status": "conditional",
+      "title": "A 25% cap on every remaining import route fails the protected US order test for the 2024 production accounts",
+      "test": "Reconstruct the four weighted totals from the 64 US industries. Verify the inequality and vary the reference year."
+    },
+    {
+      "id": "claim:civil-magnet-gap",
+      "status": "conditional",
+      "title": "Preserving half of the 2026 magnet import rate for 180 days requires at least 1,111.8 new tonnes if all other origins continue and there is no opening stock",
+      "test": "Measure qualified receipts and inventory. Separate domestic replacement, embedded imports, yield and initial lead time."
+    },
+    {
+      "id": "claim:civil-process",
+      "status": "observed",
+      "title": "Stillwater reported its first block sales and a supplier delay that affected production",
+      "test": "Check accepted finished part receipts and determine how much of the delay came from fluorination or other causes."
+    },
+    {
+      "id": "claim:civil-care",
+      "status": "conditional",
+      "title": "Counting the entire textiles class as indispensable overturns the illustrated US care floor",
+      "test": "Test matched specifications and reusable supplies. Establish any relationship between input shortage and loss of service."
+    },
+    {
+      "id": "claim:civil-foreign",
+      "status": "conditional",
+      "title": "The same aggregate import ceiling permits a larger priority order when suppliers can change the mix",
+      "test": "Obtain dated allocation agreements and observe rejections. Recalculate with donor minima and actual commodity-level constraints."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/civil-reserve.md",
+      "relation": "reports",
+      "targets": [
+        "claim:civil-coverage",
+        "claim:civil-continuity",
+        "claim:civil-bound",
+        "claim:civil-magnet-gap",
+        "claim:civil-process",
+        "claim:civil-care",
+        "claim:civil-foreign"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#what-gets-protected",
+      "reason": "Separate evidence about real production from the conditional service and purchasing tests."
+    },
+    {
+      "source": "research/trade-stop/civil-reserve.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/test_civil_reserve.py",
+        "research/trade-stop/civil-inputs.json",
+        "releases/civil-reserve-v1.json",
+        "data/evidence.py"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#replay",
+      "reason": "Recheck source identity and the numerical examples in the fixed solver environment."
+    },
+    {
+      "source": "research/trade-stop/civil-reserve.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/economy.md",
+        "research/capital-worlds/magnets.md",
+        "research/reallocation/magnet-balance.md",
+        "research/trade-stop/civil-inputs.json#/documents/stockpile",
+        "research/trade-stop/civil-inputs.json#/documents/commerce"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#the-material-has-to-reach-an-approved-user",
+      "reason": "The national mandate and past demand motivate the choice of service tests. They do not determine the chosen floors."
+    },
+    {
+      "source": "evidence:civil-feedstock",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/civil-inputs.json#/documents/delay",
+        "research/trade-stop/civil-inputs.json#/documents/sales",
+        "research/trade-stop/civil-inputs.json#/documents/plan",
+        "research/trade-stop/civil-inputs.json#/documents/committed",
+        "research/trade-stop/civil-inputs.json#/documents/mp"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#the-material-has-to-reach-an-approved-user",
+      "reason": "Issuer materials separate deliveries from future capacity. Only the MP page is archived in full."
+    },
+    {
+      "source": "claim:civil-process",
+      "relation": "uses",
+      "targets": [
+        "evidence:civil-feedstock"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#the-material-has-to-reach-an-approved-user",
+      "reason": "Check where the conversion step is reported and where a delivery to an actual customer is documented."
+    },
+    {
+      "source": "claim:civil-magnet-gap",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-customs",
+        "claim:magnet-offset",
+        "research/reallocation/magnet_results.json",
+        "research/trade-stop/civil_magnets.py",
+        "research/trade-stop/civil-inputs.json#/documents/sales"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#a-physical-180-day-requirement",
+      "reason": "Apply the earlier origin accounting to the same observed ten months. The reported plant size gives units for the illustration."
+    },
+    {
+      "source": "claim:civil-magnet-gap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:civil-magnets"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#a-physical-180-day-requirement",
+      "reason": "Only qualified new output can count. Earlier orders have first claim."
+    },
+    {
+      "source": "model:civil-reserve",
+      "relation": "uses",
+      "targets": [
+        "evidence:stop-accounts",
+        "model:stop-program",
+        "research/trade-stop/figaro.py",
+        "research/trade-stop/civil_reserve.py",
+        "research/trade-stop/certificates.py",
+        "research/trade-stop/market_allocation.py",
+        "research/trade-stop/compatibility.py",
+        "research/trade-stop/civil-reserve.json"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#what-gets-protected",
+      "reason": "Use the same price-year inputs and the earlier production accounting. Solve a new set of jointly protected orders."
+    },
+    {
+      "source": "model:civil-reserve",
+      "relation": "assumes",
+      "targets": [
+        "assumption:civil-claim",
+        "assumption:civil-gear",
+        "assumption:stop-recipe"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#what-gets-protected",
+      "reason": "The planned procurement level is a constructed scenario. Each production class uses its fixed recipe."
+    },
+    {
+      "source": "claim:civil-coverage",
+      "relation": "uses",
+      "targets": [
+        "model:civil-reserve",
+        "field:research/trade-stop/civil-reserve.json#/2024/total_at_full/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/rest_at_full/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/rest_at_half/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/rest_at_26/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/total_at_26/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/total_at_half/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/services_only/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/protected/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/residual_half/joint"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#can-the-rest-of-the-economy-keep-going",
+      "reason": "Hold the reservations fixed, then optimize a weighted total or a common lower bound in separate runs."
+    },
+    {
+      "source": "claim:civil-continuity",
+      "relation": "uses",
+      "targets": [
+        "model:civil-reserve",
+        "research/trade-stop/civil_reserve.py",
+        "releases/civil-reserve-v1.json"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#how-much-access-changes-the-answer",
+      "reason": "Apply the local upper bound and joint allocation at adjacent caps using the same 2022 to 2024 production tables and emergency orders."
+    },
+    {
+      "source": "claim:civil-foreign",
+      "relation": "uses",
+      "targets": [
+        "model:civil-reserve",
+        "field:research/trade-stop/civil-reserve.json#/2024/quarter/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/pooled_quarter/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/pooled_residual/joint",
+        "research/trade-stop/civil-reserve.json",
+        "field:research/trade-stop/civil-reserve.json#/2024/total_pooled/joint",
+        "field:research/trade-stop/civil-reserve.json#/2024/rest_pooled/joint"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#can-the-rest-of-the-economy-keep-going",
+      "reason": "Both arrangements cap aggregate US imports. Only one lets a planner select which flows continue."
+    },
+    {
+      "source": "claim:civil-care",
+      "relation": "uses",
+      "targets": [
+        "model:civil-reserve",
+        "assumption:stop-acceptance",
+        "field:research/trade-stop/civil-reserve.json#/care/min_extra_ppm",
+        "field:research/trade-stop/civil-reserve.json#/care/coverage_cap_ppm"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#what-a-broad-industry-can-hide",
+      "reason": "A necessary input constraint suffices to reject the sector target. It does not identify physical service needs."
+    },
+    {
+      "source": "claim:civil-bound",
+      "relation": "uses",
+      "targets": [
+        "model:civil-reserve",
+        "proofs/CheckCivilReserve.lean",
+        "lean:Studies.CivilReserve.sums",
+        "field:research/trade-stop/civil-reserve.json#/2024/quarter/us_ceiling",
+        "field:research/trade-stop/civil-reserve.json#/2024/next/joint",
+        "field:research/trade-stop/civil-reserve.json#/cut/sums/0",
+        "field:research/trade-stop/civil-reserve.json#/cut/sums/1",
+        "field:research/trade-stop/civil-reserve.json#/cut/sums/2",
+        "field:research/trade-stop/civil-reserve.json#/cut/sums/3"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#a-domestic-bound-on-every-international-plan",
+      "reason": "The solver only proposes weights. Integer recomputation and the reader keep the conditional proof aligned with the data."
+    },
+    {
+      "source": "claim:civil-bound",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CivilReserve.bound",
+        "lean:Studies.CivilReserve.threshold"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#a-domestic-bound-on-every-international-plan",
+      "reason": "A nonnegative weight sum over home resource balances and activity ceilings gives the bound for every possible foreign allocation."
+    },
+    {
+      "source": "q:capacity.graph",
+      "relation": "uses",
+      "targets": [
+        "claim:civil-process"
+      ],
+      "locator": "research/trade-stop/civil-reserve.md#the-material-has-to-reach-an-approved-user",
+      "reason": "Observed production delays motivate a distinct processing node before any output is counted."
+    }
+  ]
+}

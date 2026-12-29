@@ -12,6 +12,10 @@ This study separates three questions. What crossed a border, what could replace 
 
 [Vehicles lead the broad screen](stop180.md) in 2,752 of 3,888 cases. The historical transfer test falls short. [Check solar and battery quantities separately](solar_battery.md), where one day of qualification delay can lose a whole day of production. Run `just verify-stop180` before the [full replay](stop180.md#replay).
 
+## What if China stops exporting worldwide?
+
+[Protect civilian orders before committing to an emergency program](civil-reserve.md). Keeping current services running can still leave too little equipment to replace what wears out. The calculation separates measured magnet weights from the international industry accounts. Run `just verify-civil-reserve` for the examples and `just replay civil-reserve-v1 civil-reserve-data` for the original inputs.
+
 ## If trade stopped tomorrow
 
 Illustrations using the earlier patterns of trade as a requirement. No claim that a stop will happen, that any government will choose a particular action or that firms follow the model.
