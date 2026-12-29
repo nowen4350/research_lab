@@ -1167,6 +1167,14 @@ verify-trade-stop-examples:
 verify-trade-stop-data root=".local":
     PYTHONPATH=.:research/leverage uv run --locked --offline python research/trade-stop/replay_trade.py --data {{quote(root)}}/trade-stop/v1
 
+# A decision from a rank-deficient calibration and a nonlinear inventory law.
+verify-stock-fit:
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/stock_fit.py
+    UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline python -m pytest -q research/trade-stop/test_stock_fit.py
+
+verify-stock-fit-data root=".local":
+    OPENBLAS_NUM_THREADS=1 PYTHONPATH=. uv run --locked --offline --with numpy==2.5.5 python research/trade-stop/stock_fit.py --numpy --evidence {{quote(root)}}/certificates/v1/raw
+
 # Test small decision problems with exact rationals and verify the method sources.
 verify-policy-proof:
     PYTHONPATH=. uv run --locked --offline python research/trade-stop/policy_proof.py

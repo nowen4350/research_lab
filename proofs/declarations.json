@@ -12055,6 +12055,42 @@
         "ResearchLab.Standing.throughout"
       ]
     },
+    "ResearchLab.Stock.Path": {
+      "kind": "structure",
+      "line": 43,
+      "path": "proofs/ResearchLab/Economics/Stock.lean",
+      "uses": []
+    },
+    "ResearchLab.Stock.compare_paths": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/Stock.lean",
+      "uses": []
+    },
+    "ResearchLab.Stock.exactStock": {
+      "kind": "def",
+      "line": 57,
+      "path": "proofs/ResearchLab/Economics/Stock.lean",
+      "uses": []
+    },
+    "ResearchLab.Stock.exists_constant": {
+      "kind": "theorem",
+      "line": 60,
+      "path": "proofs/ResearchLab/Economics/Stock.lean",
+      "uses": [
+        "ResearchLab.Stock.Path",
+        "ResearchLab.Stock.exactStock"
+      ]
+    },
+    "ResearchLab.Stock.ordered": {
+      "kind": "theorem",
+      "line": 48,
+      "path": "proofs/ResearchLab/Economics/Stock.lean",
+      "uses": [
+        "ResearchLab.Stock.Path",
+        "ResearchLab.Stock.compare_paths"
+      ]
+    },
     "ResearchLab.SupportRisk.Escalate": {
       "kind": "def",
       "line": 30,
@@ -22675,6 +22711,260 @@
         "Studies.Staging.law"
       ]
     },
+    "Studies.StockFit.Effects": {
+      "kind": "structure",
+      "line": 13,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": []
+    },
+    "Studies.StockFit.attained": {
+      "kind": "theorem",
+      "line": 34,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.loss",
+        "Studies.StockFit.optimum",
+        "Studies.StockFit.pairLoss",
+        "Studies.StockFit.target",
+        "Studies.StockFit.witness"
+      ]
+    },
+    "Studies.StockFit.below_target": {
+      "kind": "theorem",
+      "line": 147,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "ResearchLab.Stock.Path",
+        "ResearchLab.Stock.exactStock",
+        "ResearchLab.Stock.exists_constant",
+        "Studies.StockFit.high",
+        "Studies.StockFit.highD",
+        "Studies.StockFit.low",
+        "Studies.StockFit.sandwich"
+      ]
+    },
+    "Studies.StockFit.fitted_stock": {
+      "kind": "theorem",
+      "line": 142,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "ResearchLab.Stock.Path",
+        "Studies.StockFit.Effects",
+        "Studies.StockFit.loss",
+        "Studies.StockFit.optimum",
+        "Studies.StockFit.rate_band",
+        "Studies.StockFit.safe",
+        "Studies.StockFit.target"
+      ]
+    },
+    "Studies.StockFit.gap": {
+      "kind": "theorem",
+      "line": 115,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.high",
+        "Studies.StockFit.highD",
+        "Studies.StockFit.low",
+        "Studies.StockFit.lowD"
+      ]
+    },
+    "Studies.StockFit.high": {
+      "kind": "def",
+      "line": 62,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.highD"
+      ]
+    },
+    "Studies.StockFit.highD": {
+      "kind": "def",
+      "line": 61,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": []
+    },
+    "Studies.StockFit.high_derivative": {
+      "kind": "theorem",
+      "line": 66,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.high",
+        "Studies.StockFit.highD"
+      ]
+    },
+    "Studies.StockFit.interaction": {
+      "kind": "theorem",
+      "line": 168,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "ResearchLab.Stock.Path",
+        "ResearchLab.Stock.exactStock",
+        "ResearchLab.Stock.exists_constant",
+        "Studies.StockFit.Effects",
+        "Studies.StockFit.attained",
+        "Studies.StockFit.below_target",
+        "Studies.StockFit.loss",
+        "Studies.StockFit.optimum",
+        "Studies.StockFit.pairLoss",
+        "Studies.StockFit.target",
+        "Studies.StockFit.witness"
+      ]
+    },
+    "Studies.StockFit.least": {
+      "kind": "theorem",
+      "line": 39,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.Effects",
+        "Studies.StockFit.loss",
+        "Studies.StockFit.optimum",
+        "Studies.StockFit.pairLoss"
+      ]
+    },
+    "Studies.StockFit.loss": {
+      "kind": "def",
+      "line": 24,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.Effects",
+        "Studies.StockFit.pairLoss"
+      ]
+    },
+    "Studies.StockFit.low": {
+      "kind": "def",
+      "line": 64,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.lowD"
+      ]
+    },
+    "Studies.StockFit.lowD": {
+      "kind": "def",
+      "line": 63,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": []
+    },
+    "Studies.StockFit.low_derivative": {
+      "kind": "theorem",
+      "line": 81,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.low",
+        "Studies.StockFit.lowD"
+      ]
+    },
+    "Studies.StockFit.miss": {
+      "kind": "theorem",
+      "line": 155,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "ResearchLab.Stock.Path",
+        "ResearchLab.Stock.exactStock",
+        "ResearchLab.Stock.exists_constant",
+        "Studies.StockFit.Effects",
+        "Studies.StockFit.attained",
+        "Studies.StockFit.below_target",
+        "Studies.StockFit.loss",
+        "Studies.StockFit.optimum",
+        "Studies.StockFit.pairLoss",
+        "Studies.StockFit.target",
+        "Studies.StockFit.witness"
+      ]
+    },
+    "Studies.StockFit.nominal_precision": {
+      "kind": "theorem",
+      "line": 121,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.gap",
+        "Studies.StockFit.high",
+        "Studies.StockFit.highD",
+        "Studies.StockFit.low",
+        "Studies.StockFit.lowD"
+      ]
+    },
+    "Studies.StockFit.optimum": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": []
+    },
+    "Studies.StockFit.pairLoss": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": []
+    },
+    "Studies.StockFit.rate_band": {
+      "kind": "theorem",
+      "line": 54,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.Effects",
+        "Studies.StockFit.loss",
+        "Studies.StockFit.optimum",
+        "Studies.StockFit.sharp_loss",
+        "Studies.StockFit.target"
+      ]
+    },
+    "Studies.StockFit.safe": {
+      "kind": "theorem",
+      "line": 133,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "ResearchLab.Stock.Path",
+        "Studies.StockFit.high",
+        "Studies.StockFit.highD",
+        "Studies.StockFit.low",
+        "Studies.StockFit.lowD",
+        "Studies.StockFit.sandwich"
+      ]
+    },
+    "Studies.StockFit.sandwich": {
+      "kind": "theorem",
+      "line": 96,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "ResearchLab.Stock.Path",
+        "ResearchLab.Stock.ordered",
+        "Studies.StockFit.high",
+        "Studies.StockFit.highD",
+        "Studies.StockFit.high_derivative",
+        "Studies.StockFit.low",
+        "Studies.StockFit.lowD",
+        "Studies.StockFit.low_derivative"
+      ]
+    },
+    "Studies.StockFit.sharp_loss": {
+      "kind": "theorem",
+      "line": 43,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.Effects",
+        "Studies.StockFit.loss",
+        "Studies.StockFit.optimum",
+        "Studies.StockFit.pairLoss",
+        "Studies.StockFit.target"
+      ]
+    },
+    "Studies.StockFit.target": {
+      "kind": "def",
+      "line": 19,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.Effects"
+      ]
+    },
+    "Studies.StockFit.witness": {
+      "kind": "def",
+      "line": 31,
+      "path": "proofs/Studies/StockFit.lean",
+      "uses": [
+        "Studies.StockFit.Effects",
+        "Studies.StockFit.loss",
+        "Studies.StockFit.optimum",
+        "Studies.StockFit.pairLoss"
+      ]
+    },
     "Studies.Strait.ConditionalPressure.best": {
       "kind": "def",
       "line": 68,
@@ -25037,6 +25327,7 @@
     "proofs/ResearchLab/Economics/StagedCapital.lean": "67ca01456ebc1160ed6e01bf0679b75e9b010208e8117a76d5118413746502f4",
     "proofs/ResearchLab/Economics/Standby.lean": "5bd277a16d252a869bc9e928ce65396ca268b884fea1c039a56ec81d9cc744c1",
     "proofs/ResearchLab/Economics/Standing.lean": "5c2427417e24970c0a25c6bd3068cdb9a388866ebc14ae0df9fe11c281c0b370",
+    "proofs/ResearchLab/Economics/Stock.lean": "c2861ee42d6df6d4abc824936f0e9c27a4ee6016a2ff319ff46f949fe088d532",
     "proofs/ResearchLab/Economics/Stocks.lean": "f37a37ab8312465fa9a6e1dff3feb30bd55312c571b04182a5c02a728c7fea2b",
     "proofs/ResearchLab/Economics/SupportRisk.lean": "4ec5cbd0441f0ebfbbf93fb345bc74b269a992a2ea3ef6e8b81f40a767e8753e",
     "proofs/ResearchLab/Economics/TimeRecovery.lean": "dfc7f836543cdca66a234b0f515d52e093593345af34855784aea2fbc3828031",
@@ -25168,6 +25459,7 @@
     "proofs/Studies/SolarPower.lean": "b6c3f35aa8d50f9e5e2420218df22992f44e766637c69eef1a6b91af314ac55e",
     "proofs/Studies/SoyCalendar.lean": "8a77a9e503d8e4937fcdd2329eb91e417d5870670645af326b7e13be0f3d0e52",
     "proofs/Studies/Staging.lean": "cfc372b99a5599b5b7938ebe30c8fe117c4ba73dffa8f2acbfea6df04b2b783c",
+    "proofs/Studies/StockFit.lean": "795a8b4badd400f349ac468fc968e30e30e53d9e98373d8530f8c8b8cb1c1db8",
     "proofs/Studies/Strait.lean": "957cc765e606ec4ceb53093a5c114c085cd8ca4215ef456ee80aae109908eb9e",
     "proofs/Studies/Supply.lean": "53e02228c73b986d89d2e8a5e664b6f691e59d7b75b4f13dcea3772fe6277a7a",
     "proofs/Studies/SupplyReview.lean": "f41d11a80494f59a9bfd83a041186bfa386eea164eef1513cdfd827351648797",

@@ -127,3 +127,4 @@ import Studies.AdvanceOrders
 import Studies.Exercise
 import Studies.PutRatio
 import Studies.Retry
+import Studies.StockFit
