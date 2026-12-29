@@ -299,14 +299,17 @@ def challenges(root, train, test, plan):
 
 def evaluate(root, menus, checks, records, plan, probabilities):
     from filing_claim_score import evaluate_claims
+    from filing_pool_score import evaluate_pool
     from filing_repeat_score import evaluate_replication
 
     train = collect(1, menus[1], records[1], plan, None)
     test = collect(2, menus[2], records[2], plan, probabilities)
-    answers, linked = evaluate_claims(root, plan, train, test, records)
+    answers, linked, initial = evaluate_claims(root, plan, train, test, records)
+    repetition, extra = evaluate_replication(root, train, test, linked)
     return {
         "forecast": prediction_record(train, test, plan, checks),
         "challenges": challenges(root, train, test, plan),
         "answers": answers,
-        "repetition": evaluate_replication(root, train, test, linked),
+        "repetition": repetition,
+        "pooling": evaluate_pool(root, plan, {1: train, 2: test}, initial, extra),
     }

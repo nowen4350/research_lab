@@ -170,8 +170,8 @@ def test_release_chain_and_repetition():
     from filing_study import check, pins, validate
 
     release = pins()
-    assert len(release) == 41
-    assert sum(k.endswith(".tar.xz") for k in release) == 4
+    assert len(release) == 42
+    assert sum(k.endswith(".tar.xz") for k in release) == 5
     core = check()
     score = core["repetition"]["1"]["codes"]["score"]
     score["passes"] = not score["passes"]
@@ -180,4 +180,20 @@ def test_release_chain_and_repetition():
     score["passes"] = not score["passes"]
     core["repetition"]["pooled"]["grant_only"] += 1
     with pytest.raises(ValueError, match="Paired counts"):
+        validate(core)
+
+
+def test_approval_and_reporting_accounting():
+    from filing_study import check, validate
+
+    core = check()
+    pool = core["pooling"]
+    graph = pool["reporting"]["conditional"]["combined"]
+    graph["mutable"] += 1
+    with pytest.raises(ValueError, match="network accounting"):
+        validate(core)
+    graph["mutable"] -= 1
+    joint = pool["fresh"]["original"]["joint"]
+    joint["passes"] = not joint["passes"]
+    with pytest.raises(ValueError, match="Pooling criterion"):
         validate(core)

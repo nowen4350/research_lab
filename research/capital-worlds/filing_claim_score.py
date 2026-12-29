@@ -193,6 +193,7 @@ def summary(result, selected_train, selected_test, answers_train, answers_test, 
 
 
 def evaluate_claims(root, plan, train, test, records):
+    from filing_forms import selection
     from filing_measurement import linked, literal
 
     blind = [replace(a, post=replace(a.post, status=None)) for a in test.rows]
@@ -204,4 +205,5 @@ def evaluate_claims(root, plan, train, test, records):
         "development": literal(plan, train, first, answers),
         "held": literal(plan, test, second, other),
     }
-    return report, [*linked(first, answers), *linked(second, other)]
+    initial = {1: (first, answers), 2: (selection(root, 2, test.rows), other)}
+    return report, [*linked(first, answers), *linked(second, other)], initial

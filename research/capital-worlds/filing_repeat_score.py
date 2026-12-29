@@ -212,7 +212,8 @@ def evaluate_replication(root, training, test, earlier):
         }
         with tarfile.open(path, "r|xz") as archive:
             responses[n] = decode_archive(archive, n, f.union)
-    return summarize(frames, responses, hashes, previous, earlier)
+    extra = {f.listing: (f.union, responses[f.listing]) for f in frames}
+    return summarize(frames, responses, hashes, previous, earlier), extra
 
 
 def adverse_costs(group, usable):

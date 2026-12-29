@@ -7,19 +7,25 @@ import re
 from pathlib import Path
 
 from filing_forms import form_pins, source
-from filing_inputs import HERE, inventory, sha
+from filing_inputs import HERE, LOCAL, inventory, sha
 from filing_lock import check_recipe, digest, dump, run, scalar
+from filing_pool import LOCK as POOL
+from filing_pool import recipe
 from filing_publication import notice_pins
 from filing_repeat_score import replica_pins, sources
 from filing_replication import LOCK as REPEAT
 from filing_replication import ODDS
 
-RESULTS = ("forecast", "challenges", "answers", "repetition")
+RESULTS = ("forecast", "challenges", "answers", "repetition", "pooling")
 
 
 def pins():
     index = {**inventory(), **notice_pins(), **form_pins(), **replica_pins()}
-    if len(index) != 41 or any(not re.fullmatch(r"[a-f0-9]{64}", key) for key in index.values()):
+    last = json.loads((HERE / "filing-remainder.json").read_text())
+    if last["name"] != "remainder.tar.xz" or last["documents"] != 886:
+        raise ValueError("Wrong final archive")
+    index[str(LOCAL / last["name"])] = last["sha256"]
+    if len(index) != 42 or any(not re.fullmatch(r"[a-f0-9]{64}", key) for key in index.values()):
         raise ValueError("Incomplete release")
     return index
 
@@ -135,6 +141,90 @@ def validate(result):
     ):
         raise ValueError("Claim response changed")
     check_repetition(answers, result["repetition"])
+    check_pool(result["pooling"])
+
+
+def check_pool(report):
+    last = report["fresh"]
+    original = last["original"]
+    if (
+        sum(last["status"].values()) != 886
+        or last["attempted"] != 886
+        or last["all"]["n"] != last["status"]["linked"]
+        or not 0 < original["n"] <= last["all"]["n"]
+    ):
+        raise ValueError("Final coverage")
+    total = 0
+    for n, target in (("1", 2868), ("2", 736)):
+        group = report["census"][n]
+        if (
+            sum(group["status"].values()) != target
+            or group["attempted"] != target
+            or group["status"]["linked"] != group["flexibility"]["n"]
+            or sum(map(sum, group["association"]["cells"])) != group["status"]["linked"]
+        ):
+            raise ValueError("Initial census")
+        total += group["status"]["linked"]
+    if report["combined"]["n"] != total:
+        raise ValueError("Combined census")
+    network = report["reporting"]["conditional"]["combined"]
+    if (
+        network["n"] != total
+        or network["mutable"] != report["combined"]["ten"]["mutable"]
+        or not 0 <= network["mutable_grants"] <= network["mutable"]
+    ):
+        raise ValueError("Insufficient network accounting")
+    for analysis in report["earlier_statements"].values():
+        if analysis["all"]["n"] != 737 or analysis["all"]["yes"] != 220:
+            raise ValueError("Changed approval population")
+    for key in ("original", "all"):
+        case = last[key]
+        joint = case["joint"]
+        loss = joint["loss"]
+        enough = (
+            case["n"] >= 30
+            and 0 < joint["yes"] < case["n"]
+            and all(joint["structure"][k]["repeated"] >= 10 for k in ("name", "code"))
+        )
+        if (
+            case["n"] != case["individual"]["n"]
+            or case["n"] != joint["n"]
+            or joint["enough"] != enough
+            or case["individual"]["yes"] != joint["yes"]
+            or any(abs(loss[k] - loss["name"] - v) > 1e-8 for k, v in joint["gain"].items())
+        ):
+            raise ValueError("Joint statement scoring")
+        sides = joint["delete"]
+        passes = bool(
+            joint["enough"]
+            and min(joint["gain"].values()) >= 0.01
+            and all(values and min(r[0] for r in values.values()) > 0 for values in sides.values())
+        )
+        if passes != joint["passes"]:
+            raise ValueError("Pooling criterion")
+        gain = case["reverse_gain"]
+        rank = case["individual"]["values"]["private_literal"][-1]
+        repaired = bool(
+            rank is not None
+            and rank > 0.5
+            and all(
+                gain[k]["gain"] >= 0.01 and gain[k]["hs4"].get("delete", [-1])[0] > 0
+                for k in ("rate", "common")
+            )
+        )
+        if repaired != case["repaired"]:
+            raise ValueError("Heterogeneity criterion")
+    forward = report["forward"]
+    if (
+        abs(
+            forward["opponents"]["loss"]["private"]
+            - forward["held"]["likelihood"]["private"]["joint"]
+        )
+        > 1e-8
+        or forward["residual"] >= 1e-12
+        or last["fitting"]["residual"] >= 1e-12
+    ):
+        raise ValueError("Independent difficulties")
 
 
 def check_repetition(answers, repetition):
@@ -231,6 +321,13 @@ def check():
         or repeat["odds"] != ODDS
     ):
         raise ValueError("Conditional prediction lock chain")
+    final = json.loads(POOL.read_text())
+    if (
+        final["recipe"] != recipe()
+        or final["n"] != 886
+        or final["development_archives"] != {str(n): sha(source(n)) for n in (1, 2)}
+    ):
+        raise ValueError("Final application lock chain")
     recorded = {name: json.loads(artifact(name).read_text()) for name in RESULTS}
     validate(recorded)
     return recorded
@@ -261,7 +358,7 @@ def main():
     for name in RESULTS:
         if artifact(name).read_text() != compact(generated[name]) + "\n":
             raise ValueError(f"Replay mismatch: {name}")
-    print(f"Exact replay of four prediction locks and {len(RESULTS)} aggregate files")
+    print(f"Exact replay of five prediction locks and {len(RESULTS)} aggregate files")
 
 
 if __name__ == "__main__":

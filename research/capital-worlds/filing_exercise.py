@@ -522,3 +522,151 @@ def test_independent_applicant_mark_gradient_and_margins():
     assert loss == pytest.approx(
         -np.log(likelihood).mean() + 0.005 / 2 * sum(param[i] ** 2 for i in (1, 2, 4, 5))
     )
+
+
+def test_joint_pooling_predicts_an_ordered_sequence():
+    from itertools import product
+
+    from filing_hurdle import beta_loss
+    from filing_pool_score import exact_loss, joint, partitions
+
+    labels = partitions({"name": ["a", "a", "a", "b", "b"], "code": ["x", "y", "z", "x", "w"]})
+    pi = 0.615
+    for c in (0.25, 1.0, 4.0):
+        total = np.zeros(3)
+        for vector in product((0, 1), repeat=5):
+            y = np.array(vector)
+            summary = joint(y, labels, pi, c)
+            ll = summary["loss"]
+            total += np.exp(-5 * np.array([ll[k] for k in ("independent", "code", "name")]))
+            sequential = 0.0
+            for i, x in enumerate(vector):
+                seen = [
+                    v for j, v in enumerate(vector[:i]) if labels["name"][j] == labels["name"][i]
+                ]
+                prob = (pi * c + sum(seen)) / (c + len(seen))
+                sequential -= np.log(prob if x else 1 - prob)
+            assert sequential == pytest.approx(ll["name"] * len(y))
+            assert exact_loss(len(y), y.sum(), pi, c) == pytest.approx(
+                beta_loss(pi, c, len(y), y.sum())
+            )
+        assert total == pytest.approx([1.0, 1.0, 1.0])
+
+
+def test_pooled_singletons_and_leave_one_heading():
+    from filing_pool_score import joint_stress, partitions
+
+    names = ["a", "a", "b", "b", "c", "c", "d", "d"]
+    codes = ["x", "y", "x", "y", "z", "v", "z", "v"]
+    y = np.array([0, 0, 1, 1, 1, 1, 0, 0])
+    h = np.repeat([1, 2], 4)
+    out = joint_stress(y, partitions({"name": names, "code": codes}), h, 0.5)
+    assert not out["enough"] and not out["passes"]
+    assert out["gain"]["code"] > out["gain"]["independent"] > 0
+    assert out["delete"]["hs4"]["code"] == pytest.approx([out["gain"]["code"]] * 2)
+    assert out["structure"]["code"]["discordant"] == 4
+
+
+def test_binomial_mixture_allows_arbitrary_omissions():
+    from filing_hurdle import compound, envelope
+
+    counts = np.array([1, 2])
+    p = np.array([[0.7, 0.7], [1.0, 0.0]])
+    w = np.array([[0.25, 0.75], [0.65, 0.35]])
+    known = np.convolve([0.3, 0.7], [0.35, 0, 0.65])
+    assert compound(counts, p, w) == pytest.approx(known)
+    report = envelope(counts, p, w, 1, 1)
+    assert report["probability_compatible"] == pytest.approx(known[1:3].sum())
+    with pytest.raises(ValueError):
+        envelope(counts, p, w, 2, 2)
+
+
+def test_no_private_timing_update_if_neither_type_saturates():
+    from filing_pool import arrive
+    from filing_private import build as private_build
+
+    law, parts = private_build(np.ones((1, 1)), np.array([0.3]), np.array([1.0, -4.0]))
+    assert parts[3].max() < 1
+    assert np.ptp(law.high) < 1e-12 and np.ptp(law.states.success) < 1e-12
+    from types import SimpleNamespace
+
+    rows = [SimpleNamespace(lag=0, rivals=v) for v in range(6)]
+    high, granted = arrive(law.states, law.high, np.zeros(6, int), rows, [-1, 0, 1])
+    assert np.ptp(high) < 1e-12 and np.ptp(granted) < 1e-12
+
+
+def test_complete_applicant_bounds_match_exhaustive_joint_labels():
+    from itertools import product
+
+    from filing_pool_score import joint, partitions
+    from filing_reporting import pooling_bounds
+
+    names = list("aaabbbbccdd")
+    codes = list("uvwuvwxvwxv")
+    frame = partitions({"name": names, "code": codes})
+    for partial in (
+        [1, -1, -1, 1, 0, 0, -1, 0, -1, -1, -1],
+        [1, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0],
+        [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    ):
+        bounds = pooling_bounds(names, codes, partial, 0.6)
+        extremes = []
+        for bits in product([0, 1], repeat=partial.count(-1)):
+            y = np.array(partial)
+            y[y < 0] = bits
+            out = joint(y, frame, 0.6, 1.0)["loss"]
+            extremes.append(
+                [
+                    out[b] - out[a]
+                    for a, b in (("name", "code"), ("name", "independent"), ("code", "independent"))
+                ]
+            )
+        for j, key in enumerate(("name_over_code", "name_over_base", "code_over_base")):
+            assert bounds[key] == pytest.approx(
+                [np.min(extremes, axis=0)[j], np.max(extremes, axis=0)[j]]
+            )
+
+
+def test_fixed_margins_and_forward_only_history():
+    from filing_reporting import exchangeable, previous
+
+    y = np.array([1, 1, 0, 0])
+    names = list("aabb")
+    shuffled = exchangeable(y, names, list("xyxy"), 0.5)
+    assert shuffled["mutable"] == 4
+    assert 0.44 < shuffled["at_least"] / shuffled["draws"] < 0.56
+    assert exchangeable(y, names, names, 0.5)["at_least"] == shuffled["draws"]
+    d = date(2018, 10, 21)
+    target = Post(100, "o", "1234567890", d)
+    history = [
+        (Post(1, "o", "1111111111", d - timedelta(days=3)), 1),
+        (Post(2, "i", target.code, d - timedelta(days=1)), 0),
+        (Post(3, "o", "2222222222", d), 0),
+        (Post(4, "o", "2222222223", d + timedelta(days=1)), 0),
+    ]
+    actual = previous(history, [(target, 1)])
+    assert actual == [(1, "o", "1234", 0.5, [1], [0])]
+    assert previous(history, [(target, 1)], gap=2)[0][3:] == (2 / 3, [1], [])
+    assert previous(history, [(target, 1)], opened=d - timedelta(days=3))[0][3:] == (0.5, [], [])
+
+
+def test_document_input_ignores_outcomes_and_future_reports():
+    from types import SimpleNamespace
+
+    from filing_reporting import document_inputs
+
+    d = date(2018, 9, 30)
+    p = Post(1, "a", "5555555555", d, "Granted")
+    target = SimpleNamespace(first=[SimpleNamespace(post=p)])
+    old = Post(2, "a", "1111111111", d - timedelta(days=1), "Denied")
+    rival = Post(3, "z", p.code, d - timedelta(days=1), "Granted")
+    correct = document_inputs([(old, 1), (rival, 0)], target)
+    assert correct[0] == pytest.approx([1, np.log(2), 0.25, 1, np.log(2), -0.25])
+    # Numeric IDs and earlier approvals must have no role.
+    altered = [
+        (replace(old, status=None), 1),
+        (replace(rival, status=None), 0),
+        (replace(old, day=d, doc=4), 0),
+        (replace(rival, doc=5, day=d + timedelta(days=1)), 1),
+    ]
+    assert np.array_equal(document_inputs(altered, target), correct)
