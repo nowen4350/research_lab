@@ -1167,6 +1167,13 @@ verify-trade-stop-examples:
 verify-trade-stop-data root=".local":
     PYTHONPATH=.:research/leverage uv run --locked --offline python research/trade-stop/replay_trade.py --data {{quote(root)}}/trade-stop/v1
 
+# Compare standing orders, responsive buyers and two supplier rules.
+verify-order-agents:
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline --with numpy==2.5.5 python -m pytest -q research/trade-stop/test_order_agents.py
+
+verify-order-agents-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. uv run --locked --offline --with numpy==2.5.5 python research/trade-stop/order_agents.py {{quote(root)}}
+
 # Include national and joint allocations with the locked numerical dependencies.
 verify-trade-stop-market root=".local":
     PYTHONPATH=. uv run --locked --offline --script research/trade-stop/market.py --data {{quote(root)}}/trade-stop/v1
