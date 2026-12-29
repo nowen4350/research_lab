@@ -377,6 +377,36 @@
       "title": "The sufficiency comparison against German and Dutch entries changes sign with repeated requests and matching criteria",
       "status": "conditional",
       "test": "Compare each application once with one per matching pair. Check the year start, omitted inconsistencies, and strength fields including blanks."
+    },
+    {
+      "id": "evidence:tin-customs-districts",
+      "title": "Reported quantities by district and a separate check on weight at ports of unlading",
+      "status": "observed",
+      "test": "Reconcile individual countries to world by place, date and measure. Check national totals and annual sums. Compare against the five ports' shipping weights separately."
+    },
+    {
+      "id": "assumption:tin-route-use",
+      "title": "Steady use of an annual request with one source or pool of compatible stock",
+      "status": "scenario",
+      "test": "Let quantities vary, change the first month and allow new origins. Compare with the preceding year's monthly quantities as another scenario."
+    },
+    {
+      "id": "model:monthly-carry-bound",
+      "title": "Exact opening and carry capacity for dated supply ceilings and a fixed need schedule",
+      "status": "scenario",
+      "test": "Test every prefix and contiguous interval and enumerate attainable stocks independently. Permit selling the excess elsewhere."
+    },
+    {
+      "id": "claim:tin-route-decline",
+      "title": "Three districts had a seven-month gap in reported Chinese 7210120000 entries in 2025, with total consumption imports down locally and up nationally",
+      "status": "observed",
+      "test": "Check the earlier tie and the contrary sign for the two California districts or for port gross weights. The interval was selected after inspection."
+    },
+    {
+      "id": "claim:tin-route-sufficiency",
+      "title": "Annual Chinese district entries cover 25 million kg in thirteen of thirteen windows but only two can start empty under uniform use",
+      "status": "conditional",
+      "test": "Recheck opening stock and carry capacity, start dates, other sources and the assumed annual amount. Keep the buyer's realized allocation unobserved."
     }
   ],
   "links": [
@@ -1807,6 +1837,128 @@
       ],
       "locator": "research/capital-worlds/steel_balance_after.md#which-customers-could-switch",
       "reason": "One producer changed its account after booking further contracts."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_routes.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-route-decline"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#a-reversal-with-geography",
+      "reason": "Geographic comparisons include a direct adverse check on the sign."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_routes.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-route-sufficiency"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#how-much-would-have-to-be-stored",
+      "reason": "A conditional limit on a supply source leaves the overall shortfall unknown."
+    },
+    {
+      "source": "evidence:tin-customs-districts",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-disputes",
+        "research/capital-worlds/steel_balance_routes.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/distD.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/dist_i.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/port_i.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_partners.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisoldform.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisuser.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#which-places-and-dates",
+      "reason": "Joint port lists and the origin crosswalk define the three districts."
+    },
+    {
+      "source": "evidence:tin-customs-districts",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-entry-ceilings",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_all_district_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_all_district_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_five_port_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_five_port_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/distUTO.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utoporttech.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosec2.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/defs.html",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/checks/national_fields"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#recheck-the-quantities",
+      "reason": "A second national extract and all partner sums check the requested coverage. Ports of unlading can differ from clearance."
+    },
+    {
+      "source": "claim:tin-route-decline",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-customs-districts",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/three/gap_yoy/all",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/three_general/gap_yoy/all",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/US/gap_yoy/all",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/five_gross_vessel/gap_yoy/all",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/previous/China/earlier_months",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/geography/three/France_Spain/peak_rolling_year"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#a-reversal-with-geography",
+      "reason": "Compare alternate levels directly without converting vessel shipping weight to steel quantity."
+    },
+    {
+      "source": "model:monthly-carry-bound",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_buffer.py",
+        "research/capital-worlds/test_steel_balance_routes.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#how-much-would-have-to-be-stored",
+      "reason": "The stock calculation permits unused flows and assumes no terminal requirement."
+    },
+    {
+      "source": "claim:tin-route-sufficiency",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-customs-districts",
+        "model:monthly-carry-bound",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/uniform/three/China/annual",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/uniform/three/China/opening",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/uniform/three/China/required_capacity",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/alternative_timing/China/enough_annual",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/alternative_timing/China/enough_with_zero_opening",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/three/year_yoy/if_prior_months_no_China/opening"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#how-much-would-have-to-be-stored",
+      "reason": "Test measured geographic ceilings against conditional paths for use and test removing all current Chinese deliveries."
+    },
+    {
+      "source": "claim:tin-route-sufficiency",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-route-use"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#how-much-would-have-to-be-stored",
+      "reason": "Annual request size and shipment count do not determine actual use."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_silgan.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tin-route-decline",
+        "claim:tin-route-sufficiency"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "Condition the national case on geography and inventory with explicit alternatives."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tin-route-decline",
+        "claim:tin-route-sufficiency"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "Dates and geography alter the inference about service even within one buyer's requested tariff line."
     }
   ]
 }

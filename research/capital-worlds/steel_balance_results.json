@@ -1493,7 +1493,7 @@
       24383
     ]
   },
-  "input_paths": 381,
+  "input_paths": 392,
   "korean_quota_2018_kg_except_where_marked": {
     "aisishipments": {
       "2017": 978000000,
@@ -3329,6 +3329,523 @@
         "peak_12_general": 1244727612,
         "peak_12_start": 202408,
         "peak_12_windows": 35
+      }
+    },
+    "routes": {
+      "alternative_timing": {
+        "China": {
+          "enough_annual": 13,
+          "enough_with_zero_opening": 2,
+          "maximum_capacity": 14583334,
+          "minimum_capacity": 6250000,
+          "windows": 13
+        },
+        "France_Spain": {
+          "enough_annual": 0,
+          "enough_with_zero_opening": 0,
+          "maximum_capacity": 24990680,
+          "minimum_capacity": 24819562,
+          "windows": 13
+        },
+        "Germany_Netherlands_UK": {
+          "enough_annual": 10,
+          "enough_with_zero_opening": 7,
+          "maximum_capacity": 19665736,
+          "minimum_capacity": 1334746,
+          "windows": 13
+        },
+        "Taiwan": {
+          "enough_annual": 13,
+          "enough_with_zero_opening": 12,
+          "maximum_capacity": 4502059,
+          "minimum_capacity": 337277,
+          "windows": 13
+        }
+      },
+      "checks": {
+        "all_district_annual": {
+          "fields": 846,
+          "world_checks": 160
+        },
+        "all_district_monthly": {
+          "fields": 4004,
+          "world_checks": 1258
+        },
+        "five_port_annual": {
+          "fields": 318,
+          "world_checks": 60
+        },
+        "five_port_monthly": {
+          "fields": 1422,
+          "world_checks": 486
+        },
+        "national_fields": 1180
+      },
+      "comparison": {
+        "US": {
+          "gap_levels": {
+            "Taiwan": 58839109,
+            "Taiwan_before": 49114665,
+            "all": 692251344,
+            "all_before": 618718136
+          },
+          "gap_yoy": {
+            "China": -22892717,
+            "all": 73533208,
+            "months_China_down": 6,
+            "months_China_down_with_offset": 4,
+            "other": 96425925
+          },
+          "year_yoy": {
+            "China": -16236190,
+            "all": 35958945,
+            "if_no_China_annual_change": -42355695,
+            "if_prior_months": {
+              "binding_months": [
+                202508,
+                202602
+              ],
+              "no_carry_gap": 160389737,
+              "opening": 0,
+              "required_capacity": 130034642
+            },
+            "if_prior_months_no_China": {
+              "binding_months": [
+                202508,
+                202602
+              ],
+              "no_carry_gap": 191504569,
+              "opening": 42355695,
+              "required_capacity": 162401954
+            },
+            "if_ten_pct_less_no_China": {
+              "binding_months": [
+                202512,
+                202602
+              ],
+              "no_carry_gap": 140315705,
+              "opening": 0,
+              "required_capacity": 121691873
+            },
+            "months_China_down": 8,
+            "months_China_down_with_offset": 4,
+            "other": 52195135
+          }
+        },
+        "five_gross_vessel": {
+          "gap_levels": {
+            "Taiwan": 50353202,
+            "Taiwan_before": 30405935,
+            "all": 123222461,
+            "all_before": 116496271
+          },
+          "gap_yoy": {
+            "China": -22965438,
+            "all": 6726190,
+            "months_China_down": 5,
+            "months_China_down_with_offset": 2,
+            "other": 29691628
+          },
+          "year_yoy": {
+            "China": -21158188,
+            "all": 35444541,
+            "months_China_down": 7,
+            "months_China_down_with_offset": 2,
+            "other": 56602729
+          }
+        },
+        "three": {
+          "gap_levels": {
+            "Taiwan": 42113733,
+            "Taiwan_before": 30066490,
+            "all": 109105697,
+            "all_before": 114502383
+          },
+          "gap_yoy": {
+            "China": -22742166,
+            "all": -5396686,
+            "months_China_down": 5,
+            "months_China_down_with_offset": 2,
+            "other": 17345480
+          },
+          "year_yoy": {
+            "China": -21188261,
+            "all": 23564046,
+            "if_no_China_annual_change": -5676014,
+            "if_prior_months": {
+              "binding_months": [
+                202601,
+                202602
+              ],
+              "no_carry_gap": 38124716,
+              "opening": 0,
+              "required_capacity": 18828452
+            },
+            "if_prior_months_no_China": {
+              "binding_months": [
+                202507,
+                202602
+              ],
+              "no_carry_gap": 41714586,
+              "opening": 5676014,
+              "required_capacity": 37512736
+            },
+            "if_ten_pct_less_no_China": {
+              "binding_months": [
+                202507,
+                202602
+              ],
+              "no_carry_gap": 29955334,
+              "opening": 0,
+              "required_capacity": 22638866
+            },
+            "months_China_down": 7,
+            "months_China_down_with_offset": 2,
+            "other": 44752307
+          }
+        },
+        "three_general": {
+          "gap_levels": {
+            "Taiwan": 45794981,
+            "Taiwan_before": 30066490,
+            "all": 112786945,
+            "all_before": 114502383
+          },
+          "gap_yoy": {
+            "China": -22742166,
+            "all": -1715438,
+            "months_China_down": 5,
+            "months_China_down_with_offset": 2,
+            "other": 21026728
+          },
+          "year_yoy": {
+            "China": -21188261,
+            "all": 27245294,
+            "if_no_China_annual_change": -1994766,
+            "if_prior_months": {
+              "binding_months": [
+                202601,
+                202602
+              ],
+              "no_carry_gap": 42035376,
+              "opening": 0,
+              "required_capacity": 18828452
+            },
+            "if_prior_months_no_China": {
+              "binding_months": [
+                202507,
+                202602
+              ],
+              "no_carry_gap": 45625246,
+              "opening": 1994766,
+              "required_capacity": 37498746
+            },
+            "if_ten_pct_less_no_China": {
+              "binding_months": [
+                202507,
+                202602
+              ],
+              "no_carry_gap": 34274837,
+              "opening": 0,
+              "required_capacity": 22624876
+            },
+            "months_China_down": 7,
+            "months_China_down_with_offset": 2,
+            "other": 48433555
+          }
+        },
+        "without_New_Orleans": {
+          "gap_levels": {
+            "Taiwan": 23232476,
+            "Taiwan_before": 14094470,
+            "all": 81135889,
+            "all_before": 71362731
+          },
+          "gap_yoy": {
+            "China": -6054861,
+            "all": 9773158,
+            "months_China_down": 5,
+            "months_China_down_with_offset": 2,
+            "other": 15828019
+          },
+          "year_yoy": {
+            "China": -7232251,
+            "all": 28158976,
+            "if_no_China_annual_change": 20400991,
+            "if_prior_months": {
+              "binding_months": [
+                202508,
+                202602
+              ],
+              "no_carry_gap": 29669308,
+              "opening": 0,
+              "required_capacity": 16393948
+            },
+            "if_prior_months_no_China": {
+              "binding_months": [
+                202508,
+                202602
+              ],
+              "no_carry_gap": 29669308,
+              "opening": 0,
+              "required_capacity": 19983818
+            },
+            "if_ten_pct_less_no_China": {
+              "binding_months": [
+                202511,
+                202602
+              ],
+              "no_carry_gap": 24120951,
+              "opening": 0,
+              "required_capacity": 12904683
+            },
+            "months_China_down": 7,
+            "months_China_down_with_offset": 2,
+            "other": 35391227
+          }
+        }
+      },
+      "geography": {
+        "US": {
+          "China": {
+            "all_endpoint_months": 58074339,
+            "gap": 23439013,
+            "peak_rolling_year": 140205297,
+            "service_year": 78314640
+          },
+          "France_Spain": {
+            "all_endpoint_months": 19926155,
+            "gap": 37671576,
+            "peak_rolling_year": 61229712,
+            "service_year": 52686900
+          },
+          "world": {
+            "all_endpoint_months": 474805098,
+            "gap": 692251344,
+            "peak_rolling_year": 1239671413,
+            "service_year": 1109636771
+          }
+        },
+        "five_gross_vessel": {
+          "China": {
+            "all_endpoint_months": 32293903,
+            "gap": 0,
+            "peak_rolling_year": 55261868,
+            "service_year": 29712945
+          },
+          "France_Spain": {
+            "all_endpoint_months": 183574,
+            "gap": 9669,
+            "peak_rolling_year": 183574,
+            "service_year": 9669
+          },
+          "world": {
+            "all_endpoint_months": 90557873,
+            "gap": 123222461,
+            "peak_rolling_year": 243136251,
+            "service_year": 224209167
+          }
+        },
+        "three": {
+          "China": {
+            "all_endpoint_months": 32057340,
+            "gap": 0,
+            "peak_rolling_year": 54596436,
+            "service_year": 29240060
+          },
+          "France_Spain": {
+            "all_endpoint_months": 180438,
+            "gap": 9320,
+            "peak_rolling_year": 180438,
+            "service_year": 9320
+          },
+          "world": {
+            "all_endpoint_months": 89367189,
+            "gap": 109105697,
+            "peak_rolling_year": 227666734,
+            "service_year": 208838282
+          }
+        }
+      },
+      "longest_China_gap": [
+        202505,
+        202511
+      ],
+      "months": [
+        202503,
+        202602
+      ],
+      "previous": {
+        "China": {
+          "earlier_dates": [
+            202311,
+            202405
+          ],
+          "earlier_months": 7
+        },
+        "France_Spain": {
+          "earlier_dates": [
+            202301,
+            202410
+          ],
+          "earlier_months": 22
+        },
+        "Germany_Netherlands_UK": {
+          "earlier_dates": [
+            202301,
+            202402
+          ],
+          "earlier_months": 14
+        },
+        "Taiwan": {
+          "earlier_dates": [
+            202305,
+            202311
+          ],
+          "earlier_months": 7
+        },
+        "world": {
+          "earlier_dates": [],
+          "earlier_months": 0
+        }
+      },
+      "sensitivity": {
+        "if_uniform_one_month_late_opening": 16665219,
+        "minimum_in_gap_annual_fixed_plus_minus_50": 9375000,
+        "minimum_in_gap_uniform_ten_pct_less": 13125000,
+        "opening_pct_of_preceding_four_months": 45.487,
+        "other_cases_in_gap": 82284654,
+        "other_cases_same_months_before": 56750358,
+        "peak_China_two_CA_districts": 19158351,
+        "pre_period_China_excluding_filing_month": 32057340,
+        "zero_if_exclusively_outside_gap_peak_multiple": 2.4
+      },
+      "shipments_field": 12,
+      "uniform": {
+        "US": {
+          "China": {
+            "annual": 78314640,
+            "binding_months": [
+              202506,
+              202511
+            ],
+            "months_with_entries": 12,
+            "no_carry_gap": 13593531,
+            "opening": 1766814,
+            "required_capacity": 9920046
+          },
+          "France_Spain": {
+            "annual": 52686900,
+            "binding_months": [
+              202510,
+              202511
+            ],
+            "months_with_entries": 12,
+            "no_carry_gap": 3510389,
+            "opening": 0,
+            "required_capacity": 1719518
+          },
+          "Germany_Netherlands_UK": {
+            "annual": 596158039,
+            "binding_months": [],
+            "months_with_entries": 12,
+            "no_carry_gap": 0,
+            "opening": 0,
+            "required_capacity": 0
+          },
+          "Taiwan": {
+            "annual": 110548856,
+            "binding_months": [
+              202602,
+              202602
+            ],
+            "months_with_entries": 12,
+            "no_carry_gap": 1949572,
+            "opening": 0,
+            "required_capacity": 1949572
+          },
+          "other_six_origins": {
+            "annual": 759393795,
+            "binding_months": [],
+            "months_with_entries": 12,
+            "no_carry_gap": 0,
+            "opening": 0,
+            "required_capacity": 0
+          },
+          "world": {
+            "annual": 1109636771,
+            "binding_months": [],
+            "months_with_entries": 12,
+            "no_carry_gap": 0,
+            "opening": 0,
+            "required_capacity": 0
+          }
+        },
+        "three": {
+          "China": {
+            "annual": 29240060,
+            "binding_months": [
+              202505,
+              202511
+            ],
+            "months_with_entries": 3,
+            "no_carry_gap": 18750000,
+            "opening": 14581885,
+            "required_capacity": 14583334
+          },
+          "France_Spain": {
+            "annual": 9320,
+            "binding_months": [
+              202503,
+              202602
+            ],
+            "months_with_entries": 1,
+            "no_carry_gap": 24990680,
+            "opening": 24990680,
+            "required_capacity": 24990680
+          },
+          "Germany_Netherlands_UK": {
+            "annual": 50152041,
+            "binding_months": [
+              202511,
+              202602
+            ],
+            "months_with_entries": 11,
+            "no_carry_gap": 6998651,
+            "opening": 0,
+            "required_capacity": 6998651
+          },
+          "Taiwan": {
+            "annual": 79942627,
+            "binding_months": [
+              202602,
+              202602
+            ],
+            "months_with_entries": 11,
+            "no_carry_gap": 2420610,
+            "opening": 0,
+            "required_capacity": 2083334
+          },
+          "other_six_origins": {
+            "annual": 130103988,
+            "binding_months": [
+              202602,
+              202602
+            ],
+            "months_with_entries": 11,
+            "no_carry_gap": 2083334,
+            "opening": 0,
+            "required_capacity": 2083334
+          },
+          "world": {
+            "annual": 208838282,
+            "binding_months": [],
+            "months_with_entries": 12,
+            "no_carry_gap": 0,
+            "opening": 0,
+            "required_capacity": 0
+          }
+        }
       }
     },
     "scope": {

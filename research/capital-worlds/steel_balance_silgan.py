@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 from steel_balance_census import CN
 from steel_balance_deadline import DE, FS, GB, NL, annual_test, deadline, panel
+from steel_balance_routes import PORTS, routes
 from steel_balance_sources import number, pages, require
 from steel_balance_specs import (
     ER,
@@ -81,6 +82,8 @@ def requests(z):
     fields = (
         *FIELDS,
         "PublishDate",
+        "Ports",
+        ER + "ShipmentQtyEstimate",
         WHY + "ManufacturerComments",
         WHY + "QualificationComments",
         COAT + "CoatingWeight_Minimum",
@@ -380,6 +383,9 @@ def disputed(forms, items, china, later, records, monthly):
         mill, buyer, answer = filings[i], rebut[i], final[i]
         check(
             day(forms[i]) == day(f)
+            and forms[i]["Ports"] == f["Ports"]
+            and f["Ports"] == ", ".join(PORTS[k] for k in ("2811", "2810", "2704", "2709", "2002"))
+            and number(forms[i][ER + "ShipmentQtyEstimate"]) == 12
             and day(mill) == day(filings[china])
             and day(answer) == day(final[china])
             and mill[OF + "PctManugactureByReqOrg"] == "100"
@@ -487,10 +493,12 @@ def silgan(folder):
         filings, rebut, final = objections(z, items, first, second, contested)
 
     imports = annual_test(monthly)
+    case = disputed(forms, items, china, later, (filings, rebut, final), monthly)
     return dict(
         scope=scope,
         trade_checks=checks,
-        China_2024=disputed(forms, items, china, later, (filings, rebut, final), monthly),
+        China_2024=case,
+        routes=routes(folder, monthly, case, forms[china]),
         Weirton_2023=earlier(forms, items, first, second, imports),
         entries=imports,
     )
