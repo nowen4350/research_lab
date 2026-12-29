@@ -257,3 +257,47 @@ def test_support_boxes_against_scalar_intervals():
         )
     with pytest.raises(ValueError):
         support(costs[:0])
+
+
+@pytest.mark.parametrize("hidden,low_s", [(False, 0.0), (False, 0.35), (True, 0.0)])
+def test_alternate_signals_against_two_type_iteration(hidden, low_s):
+    from tariff_game_challenge_predict import alternate_signal
+
+    data, _ = example()
+    index = np.random.default_rng(87).normal(size=(120, 2))
+    terms = continuation(Game(), data.vulnerability, data.pressure)
+    p = data.prior[:, None]
+    out, cost, error = alternate_signal(index, terms, data.prior, hidden=hidden, low_success=low_s)
+    high, low = np.full((120, 2), 0.4), np.full((120, 2), 0.02)
+    for _ in range(80):
+        message = p * high + (1 - p) * low
+        views = []
+        for belief in (p * high / message, p * (1 - high) / (1 - message)):
+            u = index[:, None, :] + PRIORITY[None, :, None] + terms.offset(belief)
+            views.append(np.exp(log_probs(u)))
+        gain = ((views[1] - views[0])[:, :, 1:] * terms.load[:, None, :]).sum(axis=-1)
+        if hidden:
+            gain = gain.mean(axis=1, keepdims=True)
+        high = 0.7 * np.clip(0.7 * gain / 0.5, 0, 1)
+        low = low_s * np.clip(low_s * 0.1 * gain / 0.5, 0, 1)
+    m = message[..., None]
+    np.testing.assert_allclose(out, m * views[0] + (1 - m) * views[1], atol=1e-13)
+    assert error < 1e-12
+    if low_s == 0 and not hidden:
+        original = response(index, terms, data.prior, True)
+        np.testing.assert_allclose(cost, original.cost, atol=1e-14)
+
+
+def test_extra_fits_keep_original_holdouts():
+    from tariff_game_challenge_predict import twins
+
+    data, labels = example()
+    _, test = next(splits(data, "sector"))
+    other = labels.copy()
+    other[test] = (labels[test] + 1) % 3
+    f, g, c, norm, error = twins(data, labels)
+    f2, g2, c2, _, _ = twins(data, other)
+    for a, b in ((f, f2), (g, g2)):
+        np.testing.assert_array_equal(a[test], b[test])
+    assert c.shape == c2.shape == (20, 2, 2, 3)
+    assert norm < 1e-6 and error < 1e-12
