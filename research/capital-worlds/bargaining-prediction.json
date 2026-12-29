@@ -1,0 +1,105 @@
+{
+  "files": {
+    "tariff-game-protocol.md": "2b3b955161efe8e39c5bb98e4d2422ec1795cfd58032256282550dc0c21747b9",
+    "tariff-game-design.md": "b29edc905f18d377031befbbca97e5aa2f2ddae3da4837ad7fee106cf4bcdccc",
+    "target-prediction.json": "1f8953140c203b4e970c0edc63377024a68c0af4aef0c654c706a5e52a8f9163",
+    "target-inputs.json": "5b11a02187816c41cf28c6fa0e726bb271618961fec3c2fadf7f578b612d4f9d",
+    "target-calendar.json": "19b751ca8f0e2496162dddafdcf09eb08c1ad5969428121d07412f0539d66cf5",
+    "tariff_inputs.py": "5d70bcb7f5befc0f9296d9b703869692e344e7e71ffc50821afa8902c0624ca9",
+    "tariff_rank.py": "6a7cb47df45837ea80c9128c174e87a4a89d4bec60736814b8f11ad74427b0f8",
+    "tariff_score.py": "5f1be3c2ff933eeb07578ecf04a59743b7817386c81a25efa81e6594ec8792ae",
+    "tariff_game_inputs.py": "3e86929e4e40663aec3a7ea7c95dc6d32eacc757ac6e199967f666e71e24ccb9",
+    "tariff_game_model.py": "25451b73598346b72c235da143730603790d1af85caf61a8f190d0a61898dd4a",
+    "tariff_game_fit.py": "15f39c9157036c7058952f5b82a05d9f36d55395b984f0ebd39a47edb6156ff9",
+    "tariff_game_lock.py": "5932013ad1370acefa3497745587fc322c76b5edb4cf8f737b29d96ca6080617",
+    "tariff_game_predict.py": "e22f4e61dde82fc9480db66368e03da7864d3a9e19eec01d7a84b43c15bdd0cf"
+  },
+  "inputs_sha256": "387f8955b798b08854395a2ceb0f75aebb7011508261c2f9170cdbd102617ecf",
+  "sha256": "7337908a558fb5dbcbe0b5bb7e3509e283f9e24745d6b8df5dfa42be42202ee4",
+  "indices_sha256": "f293facd2bbbfbbb2c31582321cbfd1108af493a61552270052343803d69344e",
+  "costs_sha256": "42fcfd77dd6e3f6ac7cc987a7e77a1059257f82ac76b59586e4300c9ebc1592f",
+  "diagnostics": {
+    "sector": {
+      "folds": [
+        [
+          3018,
+          818,
+          70
+        ],
+        [
+          3377,
+          459,
+          51
+        ],
+        [
+          3148,
+          688,
+          52
+        ],
+        [
+          3152,
+          684,
+          77
+        ],
+        [
+          2649,
+          1187,
+          70
+        ]
+      ],
+      "fits": 60,
+      "max_gradient": 5.844739064475926e-08,
+      "max_residual": 1.9512169657787126e-14,
+      "observed_equal": 7672,
+      "delayed": 137
+    },
+    "industry": {
+      "folds": [
+        [
+          1840,
+          818,
+          0
+        ],
+        [
+          2364,
+          459,
+          0
+        ],
+        [
+          2372,
+          688,
+          0
+        ],
+        [
+          1711,
+          684,
+          0
+        ],
+        [
+          1765,
+          1187,
+          0
+        ]
+      ],
+      "fits": 60,
+      "max_gradient": 9.666569321603938e-08,
+      "max_residual": 1.972727536880825e-14,
+      "observed_equal": 7672,
+      "delayed": 137
+    },
+    "refit": {
+      "folds": [
+        [
+          3836,
+          3836,
+          282
+        ]
+      ],
+      "fits": 12,
+      "max_gradient": 3.836850755774973e-08,
+      "max_residual": 1.955380302121057e-14,
+      "observed_equal": 7672,
+      "delayed": 137
+    }
+  }
+}
