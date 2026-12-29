@@ -68,8 +68,20 @@ def arrows(doc, shipments):
         ("Export shipments", "Ending inventory quantity", "+-+"),
     ):
         bits[section + " " + label] = direction(b, section, label, sign)
+    # Preserve the discrepancy in the share of *arrivals*. Neither alternative
+    # overrides C.1 on shares of US *deliveries* used in the growth bound.
+    require(
+        doc(95),
+        "Imports from each of the subject sources increased by both quantity and by share.",
+        "Turkey recorded the most growth",
+    )
     require(doc(98), "Table 4.3", "Source Measure 2023–25 2023–24 2024–25")
     for name in ORIGINS:
+        expected = ["▼***", "▼***", "▲***"] if name == "China" else ["▲***"] * 3
+        check(
+            readings(doc(98), name + " ppt Δ Quantity", 3, str) == expected,
+            "Revisit import share sensitivity",
+        )
         check(
             readings(doc(98), name + " %Δ Quantity", 3, str) == ["▲***"] * 3,
             "Change in import sign",
@@ -79,6 +91,7 @@ def arrows(doc, shipments):
         "U.S. shipments of imports from China decreased in 2024",
         "market share was *** percentage points lower",
         "importers reported holding a portion of imports in inventory",
+        "shipments of imports from Turkey increased the most",
     )
     require(doc(30), "initially declining slightly", "before increasing")
     require(

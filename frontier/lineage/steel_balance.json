@@ -337,6 +337,12 @@
       "test": "Compare the scale of the domestic decline to both possible break-even points for unchanged use per can. Preserve uncertainty about other mills and use."
     },
     {
+      "id": "claim:tin-stock-ambiguity",
+      "title": "Both directions in 2024 and three cases for 2025 meet the annual balance constraints at unchanged steel flow per food can",
+      "status": "conditional",
+      "test": "Construct feasible paths with positive stocks and exact importer and mill balances for both readings of the import share. Delete China only from the last year after testing the paths."
+    },
+    {
       "id": "evidence:silgan-disputes",
       "title": "Silgan 2023 and 2024 tinplate filings, objections and answers",
       "status": "observed",
@@ -1700,6 +1706,26 @@
       ],
       "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
       "reason": "Compare the published food shipment index with flat use."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-stock-ambiguity"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#does-closing-both-stock-balances-settle-it",
+      "reason": "Test how much ambiguity remains even after closing the annual physical balances."
+    },
+    {
+      "source": "claim:tin-stock-ambiguity",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "evidence:steel-can-shipments",
+        "research/capital-worlds/test_steel_balance_after.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#does-closing-both-stock-balances-settle-it",
+      "reason": "Compare fresh deliveries with a conditional target. Retain both directions for the disputed 2023–25 China share of imports."
     },
     {
       "source": "evidence:tin-survey-2026",

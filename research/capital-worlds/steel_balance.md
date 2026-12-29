@@ -2,7 +2,7 @@
 
 **Yes, but total supply could still fall.** In 2024 other foreign sources more than replaced the fall in China-origin tin mill deliveries to US customers. Importers' US shipments grew by **197,067 short tons**. Domestic deliveries fell by more, leaving less new steel for US users. By 2025 deliveries had recovered above 2023. Less than 5.43% of the 2023–25 importer shipment gain could have come from China, using the [US International Trade Commission (USITC) survey and share changes](steel_balance_after.md#the-annual-balance). Taking away *all* Chinese deliveries in 2025 leaves the sign of the recovery unresolved.
 
-The original **48.48%** is a weight match at Customs. It cannot tell us what share of US demand was filled. These historical comparisons follow the metal as far as public records permit. I chose tinplate and the episodes with the import results already visible. There is no new forecast.
+The original **48.48%** is a weight match at Customs. It cannot tell us what share of US demand was filled. Even [balancing both mill and importer stocks](steel_balance_after.md#does-closing-both-stock-balances-settle-it) allows a 2025 gap, coverage only with China or coverage without China against a target scaled by food-can shipments. I chose tinplate and the episodes with the import results already visible. There is no new forecast.
 
 | Boundary | What changed | What remains open |
 | --- | --- | --- |

@@ -45,6 +45,18 @@ C23 ≤ 193,955.5
 
 Repeat the uniform 25,000 monthly loss from May 2024 and assume no net change elsewhere in US mill shipments. Use actual **importer deliveries from all sources**. In 2024 fresh supply falls short of flat 2023 need by 2,933 before rounding but exceeds can-scaled need by 36,730–59,875. In 2025 it exceeds both, by 149,003 and 128,280–135,918. [U.S. Steel also idled capacity](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=31). Sales would have moved without the closure. Nonfood use, can weights, imported containers and inventory make the need index unreliable. The [monthly scenario](steel_balance_vintages.md#weirton-under-the-later-trade-series) uses clearance, a different year and different China assumptions.
 
+## Does closing both stock balances settle it?
+
+**Even with unchanged steel use per food can, all six outcomes remain possible.** Drop the assumed monthly mill loss. Compare each year's fresh supply with 2023 supply times the food-can count ratio. After either a 2024 deficit or a 2024 surplus, each of these 2025 outcomes fits the reported quantities and directions tested here.
+
+* Deliveries fall short of that year's target even with China.
+* Deliveries exceed it, but deleting the Chinese deliveries puts them below it.
+* Deliveries still exceed it after that deletion.
+
+The [exact arithmetic test](test_steel_balance_after.py) constructs eight hypothetical paths. It varies the market fall, recovery and initial allocation among the three countries. It matches the import and shipment totals in 4.2 and 4.11 and all 75 changes from the 25 series extracted from C.1. Stocks stay positive. Importers carry every unshipped ton. Mill production plus opening inventory pays for US shipments, exports and closing inventory. Capacity more than halves while utilization rises. These identities apply before deleting deliveries. The deletion holds all other deliveries fixed. The comparison allows no draw from customer stocks and no substitution. It establishes ambiguity in annual fresh supply relative to one target. It gives no frequency, inferred confidential level or estimate of lost production.
+
+There is a second source issue. [Page 4.3](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=95) says every named origin gained share of imports over 2023–25. [Table 4.3](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=98) shows China's quantity share falling over that period. Run all eight paths first with the table's signs, then shift part of the last importer stock build toward China to satisfy the prose. All six outcomes survive separately in each run. This discrepancy concerns shares of arrivals. The earlier 5.43% limit uses shares of US deliveries.
+
 ## Which customers could switch?
 
 The [survey](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=14) covers three US producer responses and 27 importers. [Most domestic and subject volume went to can makers](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=25). In 2025 the Commission places domestic shipments entirely in other tinplate and other tin-free steel. Foreign sources outside the three named countries supplied [most drawn-and-ironed tinplate and laminated tin-free steel](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=100). [Most Chinese shipments were under 39 inches](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=103). Bigger shipments elsewhere need not fit the same lines.

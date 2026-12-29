@@ -82,6 +82,106 @@ def test_both_signs_after_removing_china_are_feasible():
     assert {-1, 1} <= signs
 
 
+@pytest.mark.parametrize("follow_text", [False, True], ids=["table_4_3", "page_4_3"])
+def test_joint_stock_and_demand_witnesses(follow_text):
+    """Prove ambiguity with exact fractions. No allocation estimates a suppressed cell."""
+    r = RESULT["after_closure_short_tons"]
+    totals = r["surveys"]
+    signs = r["changes_order_2023_25_2023_24_2024_25"]
+    s, n, i = [totals[g]["us_shipments"] for g in GROUPS]
+    cans = [RESULT["food_million_cans_human_pet_total"]["2023"][-1]]
+    cans += [r["if_annual_demand"][y]["published_million_cans"] for y in ("2024", "2025")]
+    outcomes = set()
+    years = range(3)
+    for drop, recovery, proportion in product((15, 35), (5, 30), (1, 4)):
+        # Arbitrary interior fractions. Vary each independently of the need index.
+        base = i[0] + F(4, 5) * n[0]
+        a = [base * F(t, 1000) for t in (1000, 1000 - drop, 1000 + recovery)]
+        u = [a[j] - i[j] for j in years]
+        c = [F(s[0] * proportion * t, 10000) for t in (1000, 900, 1001)]
+        tw = [(s[j] - c[j]) * F((57, 56, 50)[j], 100) for j in years]
+        tr = [s[j] - c[j] - tw[j] for j in years]
+        assert tr[2] - tr[0] > tw[2] - tw[0] > c[2] - c[0]
+        assert tr[2] / tr[0] > tw[2] / tw[0] > c[2] / c[0]
+        assert all(n[j] > u[j] > s[j] for j in years)
+        paths = {"market": a, "U.S. shipments Quantity": u}
+        # Hold each source's fraction of its group's stock changes fixed initially.
+        # All group inflows and US shipments must still add exactly, with no other flows.
+        for g, parts in [
+            (GROUPS[0], {"China": c, "Taiwan": tw, "Turkey": tr}),
+            (GROUPS[1], {GROUPS[1]: n}),
+            (GROUPS[2], {GROUPS[2]: i}),
+        ]:
+            group = totals[g]
+            q = group["us_shipments"]
+            parts_and_total = {**parts, g: q}
+            inbound = {}
+            for name, delivered in parts_and_total.items():
+                w = F(delivered[0], q[0])
+                stock = [F(q[0], 4) * w]
+                for j, residual in enumerate(group["unallocated"]):
+                    weight = w
+                    if follow_text and j == 2 and name in parts and g == GROUPS[0]:
+                        # Give China a larger share of the last stock build only.
+                        weight += (2 if name == "China" else -1) * c[0] / (16 * s[0])
+                    stock.append(stock[-1] + weight * residual)
+                assert min(stock) > 0
+                arrivals = [delivered[j] + stock[j + 1] - stock[j] for j in years]
+                assert 0 < arrivals[0] < arrivals[1] < arrivals[2]
+                inbound[name] = arrivals
+                paths[name + " shipments"] = delivered
+                paths[name + " inventory"] = stock[1:]
+                paths[name + " share"] = [delivered[j] / a[j] for j in years]
+            for j in years:
+                assert sum(inbound[name][j] for name in parts) == group["inbound"][j]
+                assert (
+                    sum(paths[name + " inventory"][j] for name in parts)
+                    == paths[g + " inventory"][j]
+                )
+            if g == GROUPS[0]:
+                total = totals[GROUPS[2]]["inbound"]
+                for name in parts:
+                    shares = [inbound[name][j] / total[j] for j in years]
+                    if name == "China":
+                        assert shares[1] < min(shares[0], shares[2])
+                        assert (shares[2] - shares[0]) * (1 if follow_text else -1) > 0
+                    else:
+                        assert shares[0] < shares[1] < shares[2]
+                for name in ("China", "Taiwan"):
+                    trm, other = inbound["Turkey"], inbound[name]
+                    assert trm[2] / trm[0] > other[2] / other[0]
+                    assert trm[2] - trm[0] > other[2] - other[0]
+        # Close mill balances too. Output plus opening stock pays both deliveries
+        # and exports, with capacity falling by more than half and utilization rising.
+        x = [u[0] * F(k, 100) for k in (1, 3, 2)]
+        k = [u[0] * F(t, 100) for t in (10, 10, 9, 11)]
+        p = [u[j] + x[j] + k[j + 1] - k[j] for j in years]
+        utilization = [F(t, 100) for t in (50, 65, 80)]
+        capacity = [p[j] / utilization[j] for j in years]
+        assert capacity[0] > 2 * capacity[2] > 0
+        ratios = [k[j + 1] / (u[j] + x[j]) for j in years]
+        assert ratios[0] < ratios[1] < ratios[2]
+        paths["Export shipments Quantity"] = x
+        paths["Export shipments Ending inventory quantity"] = k[1:]
+        paths["U.S. producers' Production quantity"] = p
+        paths["U.S. producers' Capacity utilization (fn1)"] = utilization
+        paths["U.S. producers' Practical capacity quantity"] = capacity
+        assert paths.keys() == signs.keys()
+        for name, values in paths.items():
+            assert min(values) > 0
+            for sign, (b, e) in zip(signs[name], ((0, 2), (0, 1), (1, 2)), strict=True):
+                assert (values[e] - values[b]) * (1 if sign == "+" else -1) > 0
+        need = [a[0] * t / cans[0] for t in cans]
+        differences = (a[1] - need[1], a[2] - need[2], a[2] - c[2] - need[2])
+        assert all(differences)
+        outcomes.add(tuple(d > 0 for d in differences))
+    assert outcomes == {
+        (early, full, removed)
+        for early, full, removed in product((False, True), repeat=3)
+        if not removed or full
+    }
+
+
 def test_calendar_stress_can_change_the_sign():
     r = RESULT["after_closure_short_tons"]
     d = r["if_annual_demand"]
