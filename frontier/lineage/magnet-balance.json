@@ -1,0 +1,205 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:magnet-customs",
+      "title": "US monthly metal magnet entries by origin, quantity basis and transport mode",
+      "status": "observed",
+      "test": "Reconcile detail and commodity totals from the 16 US releases. Inspect quantity, origin, warehouse treatment and revisions."
+    },
+    {
+      "id": "evidence:magnet-japan",
+      "title": "Japan reports metal magnets by partner and conceals some electrical products in a residual line",
+      "status": "observed",
+      "test": "Check commodity and partner codes, kilogram units and monthly totals against annual totals. Ask for confidential coverage by commodity."
+    },
+    {
+      "id": "assumption:magnet-direct",
+      "title": "Each US receipt has a Japanese dispatch to the US within the preceding three months or the same month",
+      "status": "scenario",
+      "test": "Find dated shipments with storage, intermediate destinations, exports under another code, or a longer delay. Vary the window and the confidential share."
+    },
+    {
+      "id": "claim:magnet-displacement",
+      "title": "Stable worldwide Chinese exports allow both indirect US dependence and no forwarding to the US",
+      "status": "conditional",
+      "test": "Bound independent output by qualified grade and deadline after inventory, other customers and substitution. Match customers displaced by Chinese sales to newly available lots."
+    },
+    {
+      "id": "claim:magnet-offset",
+      "title": "Other origins lost a net 3,661 kg in 2025. Japan accounted for more than the entire net gain by October 2026 against 2024.",
+      "status": "exploratory",
+      "test": "Repeat on revised entries and qualified buyer receipts. Check the margin against freight warnings and the contribution of other losing origins."
+    },
+    {
+      "id": "claim:magnet-clock",
+      "title": "Three months leave 132,181 kg of Japanese-origin sintered NdFeB unexplained by visible Japanese dispatches. Confidential goods can close that gap.",
+      "status": "conditional",
+      "test": "Check paired invoices and masking. Compare across delays and against the broad line. A feasible assignment cannot identify the manufacturer."
+    },
+    {
+      "id": "claim:magnet-weights",
+      "title": "US reported Japanese samarium-cobalt magnet weight exceeded combined air and sea shipping weight despite full dollar coverage",
+      "status": "exploratory",
+      "test": "Inspect individual entry records and transport fields. Repeat without that line and screen neodymium separately in each period."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/reallocation/magnet-balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:magnet-displacement",
+        "claim:magnet-offset",
+        "claim:magnet-clock",
+        "claim:magnet-weights"
+      ],
+      "locator": "research/reallocation/magnet-balance.md",
+      "reason": "Separate the accounting bound, observed flows, route comparison and measurement warning."
+    },
+    {
+      "source": "research/reallocation/magnet-balance.md",
+      "relation": "uses",
+      "targets": [
+        "releases/magnet-balance-v1.json",
+        "research/reallocation/test_magnet_balance.py",
+        "research/capital-worlds/magnets.md",
+        "research/trade-stop/stop180.md",
+        "research/leverage/trade.md",
+        "research/reallocation/magnet_files.json",
+        "research/reallocation/magnet_results.json"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#replay",
+      "reason": "Reproduce the two customs extracts. Compare different choices of unit, entry basis and control date."
+    },
+    {
+      "source": "evidence:magnet-customs",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/trade_tape.py",
+        "research/reallocation/magnet_balance.py",
+        "https://www.census.gov/foreign-trade/data/IMDB.html",
+        "https://www.census.gov/foreign-trade/reference/products/layouts/imdb.html",
+        "https://www.usitc.gov/faq_subsection/definitions_and_classifications",
+        "research/reallocation/magnet_files.json#/documents/IMDB2412.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2512.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2410.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2510.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2610.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2406.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2506.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2606.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2601.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2602.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2603.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2604.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2605.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2607.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2608.ZIP",
+        "research/reallocation/magnet_files.json#/documents/IMDB2609.ZIP",
+        "research/reallocation/files.json#/documents/list.html"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#the-us-ledger",
+      "reason": "The YTD fields measure cumulative mass and articles. General and consumption dates can differ."
+    },
+    {
+      "source": "evidence:magnet-japan",
+      "relation": "uses",
+      "targets": [
+        "research/reallocation/magnet_balance.py",
+        "https://www.customs.go.jp/toukei/info/tsdl_e.htm",
+        "https://www.customs.go.jp/toukei/sankou/howto/yougo_e.htm",
+        "https://www.customs.go.jp/toukei/sankou/howto/gaiyou_e.htm",
+        "research/reallocation/magnet_files.json#/documents/2024-imports.csv",
+        "research/reallocation/magnet_files.json#/documents/2025-imports.csv",
+        "research/reallocation/magnet_files.json#/documents/2024-exports.csv",
+        "research/reallocation/magnet_files.json#/documents/2025-exports.csv",
+        "research/reallocation/magnet_files.json#/documents/2026-imports.csv",
+        "research/reallocation/magnet_files.json#/documents/2026-exports.csv",
+        "research/capital-worlds/trade_signal_japan_inputs.json#/documents/yougo_e.htm"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#check-the-other-end",
+      "reason": "Japan records destination, with a broader code and masked lines. Monthly weights constrain possible matches."
+    },
+    {
+      "source": "claim:magnet-displacement",
+      "relation": "uses",
+      "targets": [
+        "https://in.marketscreener.com/news/chinese-exports-of-rare-earth-magnets-to-japan-fall-in-december-ce7e58dcdb8ff320",
+        "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+        "https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_01~fde39c8d00.en.html",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/vietnams-export-boom-to-the-u-s-the-role-of-Chinese-firms-20260717.html",
+        "research/reallocation/files.json#/documents/ownership.html"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#what-a-flow-balance-can-force",
+      "reason": "Aggregate exports and production shares cannot reveal individual buyers. Distinguish net diversion, upstream production and displacement."
+    },
+    {
+      "source": "claim:magnet-offset",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-customs",
+        "claim:magnet-weights",
+        "https://silverado.org/media/china-s-global-exports-of-rare-earths-august-2026-update/",
+        "field:research/reallocation/magnet_results.json#/other_nd_kg/202412_202512/net",
+        "field:research/reallocation/magnet_results.json#/other_nd_kg/202410_202610/net",
+        "field:research/reallocation/magnet_results.json#/months/202410/nd/japan_kg",
+        "field:research/reallocation/magnet_results.json#/months/202410/nd/china_kg",
+        "field:research/reallocation/magnet_results.json#/months/202410/nd/consumption_kg",
+        "field:research/reallocation/magnet_results.json#/months/202610/nd/japan_kg",
+        "field:research/reallocation/magnet_results.json#/months/202610/nd/china_kg",
+        "field:research/reallocation/magnet_results.json#/months/202610/nd/consumption_kg"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#the-us-ledger",
+      "reason": "Use weights for consumption, include all losing origins and keep China in the recovery benchmark."
+    },
+    {
+      "source": "claim:magnet-clock",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-japan",
+        "evidence:magnet-customs",
+        "assumption:magnet-direct",
+        "research/trade-stop/shipment_matching.py",
+        "field:research/reallocation/magnet_results.json#/timing/nd/visible/3/missing_kg",
+        "field:research/reallocation/magnet_results.json#/timing/nd/all_masked/3/missing_kg",
+        "field:research/reallocation/magnet_results.json#/timing/metal/all_masked/3/missing_kg"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#can-timing-close-the-gap",
+      "reason": "Match each kg once. Allow all metal dispatches and then the confidential pool as an outside limit."
+    },
+    {
+      "source": "claim:magnet-weights",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-customs",
+        "https://www2.census.gov/programs-surveys/trade/guide/sec2.html",
+        "field:research/reallocation/magnet_results.json#/months/202610/sm/japan_general_kg",
+        "field:research/reallocation/magnet_results.json#/months/202610/sm/japan_shipping_kg",
+        "field:research/reallocation/magnet_results.json#/months/202610/sm/japan_unassigned_value",
+        "field:research/reallocation/magnet_results.json#/months/202410/nd/flag_kg",
+        "field:research/reallocation/magnet_results.json#/months/202610/nd/flag_kg"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#one-reason-to-distrust-the-weight",
+      "reason": "Compare full value coverage with reported shipping weights. Flags come from the detailed records."
+    },
+    {
+      "source": "q:capacity.cumulative",
+      "relation": "uses",
+      "targets": [
+        "claim:magnet-clock",
+        "claim:magnet-offset"
+      ],
+      "locator": "research/reallocation/magnet-balance.md#what-would-settle-it",
+      "reason": "Test grade, origin and competing demand with dated receipts before calling a replacement usable."
+    },
+    {
+      "source": "research/capital-worlds/magnets.md",
+      "relation": "uses",
+      "targets": [
+        "releases/magnets-v1.json"
+      ],
+      "locator": "research/capital-worlds/magnets.md#replay",
+      "reason": "The archived study has 31 source files and two executable checks."
+    }
+  ]
+}
