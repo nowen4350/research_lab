@@ -1,0 +1,519 @@
+{
+  "hashes": {
+    "groups": "ad200475eb1abae15fe0e970a20ec86fa8443900bde1613857299cb0ddd969f0",
+    "diagnostics": "5a427ca8ed3847491f5bd53cdcb00331d0a8fb4ac61025d5c037fb2217845adb",
+    "sector": "70d370d1836d61b4e3cb1030b83f381d778a20179bd853c202b80910586e2304",
+    "refit": "e13a457ef9e8b340fdb1cf6693339bc9eb052888130ceaa22acd015ba281d2e4"
+  },
+  "exploration": {
+    "by_pressure": {
+      "0.0": {
+        "n": 2666,
+        "listed": 1641,
+        "probability": {
+          "family": 0.5789846598,
+          "game": 0.5506847432,
+          "schedule": 0.5877141085,
+          "no_reward": 0.5758296721
+        },
+        "gain": -0.0081836656
+      },
+      "0.5": {
+        "n": 137,
+        "listed": 73,
+        "probability": {
+          "family": 0.5919382676,
+          "game": 0.5809604698,
+          "schedule": 0.542734878,
+          "no_reward": 0.5905769928
+        },
+        "gain": 0.0029167764
+      },
+      "0.75": {
+        "n": 134,
+        "listed": 84,
+        "probability": {
+          "family": 0.6262218954,
+          "game": 0.6348842184,
+          "schedule": 0.6570911394,
+          "no_reward": 0.6267052461
+        },
+        "gain": -0.0062741195
+      },
+      "1.0": {
+        "n": 899,
+        "listed": 516,
+        "probability": {
+          "family": 0.6109609336,
+          "game": 0.6672640147,
+          "schedule": 0.6025653804,
+          "no_reward": 0.6177107268
+        },
+        "gain": -0.0147944661
+      }
+    },
+    "matches": {
+      "0.0": {
+        "n": 194,
+        "products": 247,
+        "families": 65,
+        "chapters": 32,
+        "immediate_only": 35,
+        "other_only": 5,
+        "difference": 0.1546391753,
+        "omit_one": [
+          0.0989010989,
+          0.1835443038
+        ],
+        "predicted": {
+          "family": 0.0179699536,
+          "game": 0.1046488957,
+          "schedule": -0.0048713604,
+          "no_reward": 0.0286364441
+        }
+      },
+      "0.5": {
+        "n": 42,
+        "products": 68,
+        "families": 26,
+        "chapters": 18,
+        "immediate_only": 8,
+        "other_only": 0,
+        "difference": 0.1904761905,
+        "omit_one": [
+          0.1538461538,
+          0.2105263158
+        ],
+        "predicted": {
+          "family": 0.0063659187,
+          "game": 0.068307447,
+          "schedule": 0.0499656336,
+          "no_reward": 0.0148138272
+        }
+      }
+    }
+  },
+  "all": {
+    "n": 488,
+    "listed": 240,
+    "pairs": 416,
+    "strata": 148,
+    "chapters": 43,
+    "families": 132,
+    "stable_advantage": false,
+    "models": {
+      "pressure": {
+        "sector": 0.3686476368,
+        "sector_rank": 0.5216346154,
+        "omit_one": [
+          -0.0077110394,
+          0.0076955617
+        ],
+        "refit": 0.3660957739,
+        "refit_rank": 0.5216346154
+      },
+      "x": {
+        "sector": 0.395963544,
+        "sector_rank": 0.5480769231,
+        "omit_one": [
+          0.0220966109,
+          0.0287051024
+        ],
+        "refit": 0.3487440789,
+        "refit_rank": 0.6850961538
+      },
+      "x_pressure": {
+        "sector": 0.3942184173,
+        "sector_rank": 0.5480769231,
+        "omit_one": [
+          0.0197879315,
+          0.0261668376
+        ],
+        "refit": 0.3416611383,
+        "refit_rank": 0.6802884615
+      },
+      "x_schedule": {
+        "sector": 0.3977122902,
+        "sector_rank": 0.5769230769,
+        "omit_one": [
+          0.0232374587,
+          0.0315638751
+        ],
+        "refit": 0.3353859314,
+        "refit_rank": 0.6923076923
+      },
+      "uniform": {
+        "sector": 0.373558879,
+        "sector_rank": 0.5,
+        "omit_one": [
+          0.0004464208,
+          0.0130559167
+        ],
+        "refit": 0.373558879,
+        "refit_rank": 0.5
+      },
+      "family": {
+        "sector": 0.3746349941,
+        "sector_rank": 0.59375,
+        "omit_one": [
+          0.0019205023,
+          0.0062607296
+        ],
+        "refit": 0.3673449287,
+        "refit_rank": 0.6105769231
+      },
+      "schedule": {
+        "sector": 0.374683195,
+        "sector_rank": 0.6057692308,
+        "omit_one": [
+          0.0012793535,
+          0.0072654477
+        ],
+        "refit": 0.3662464493,
+        "refit_rank": 0.6201923077
+      },
+      "game": {
+        "sector": 0.3705762957,
+        "sector_rank": 0.6081730769,
+        "omit_one": [
+          0.0,
+          0.0
+        ],
+        "refit": 0.3629383383,
+        "refit_rank": 0.6466346154
+      },
+      "game_schedule": {
+        "sector": 0.3754570619,
+        "sector_rank": 0.6225961538,
+        "omit_one": [
+          0.0025278569,
+          0.0071652875
+        ],
+        "refit": 0.3668065451,
+        "refit_rank": 0.625
+      },
+      "no_channel": {
+        "sector": 0.370549791,
+        "sector_rank": 0.6081730769,
+        "omit_one": [
+          -3.1092e-05,
+          5.411e-06
+        ],
+        "refit": 0.3629125113,
+        "refit_rank": 0.6466346154
+      },
+      "broad": {
+        "sector": 0.3704190309,
+        "sector_rank": 0.6057692308,
+        "omit_one": [
+          -0.0002752887,
+          -5.05225e-05
+        ],
+        "refit": 0.3628343127,
+        "refit_rank": 0.6490384615
+      },
+      "full": {
+        "sector": 0.3692480485,
+        "sector_rank": 0.6105769231,
+        "omit_one": [
+          -0.0018899334,
+          0.0003105056
+        ],
+        "refit": 0.3627079574,
+        "refit_rank": 0.6466346154
+      },
+      "no_reward": {
+        "sector": 0.3737617617,
+        "sector_rank": 0.6033653846,
+        "omit_one": [
+          0.0013788667,
+          0.0050117653
+        ],
+        "refit": 0.3665068427,
+        "refit_rank": 0.6129807692
+      }
+    }
+  },
+  "varied": {
+    "n": 119,
+    "listed": 61,
+    "pairs": 125,
+    "strata": 29,
+    "chapters": 16,
+    "families": 28,
+    "stable_advantage": false,
+    "models": {
+      "pressure": {
+        "sector": 0.3733495553,
+        "sector_rank": 0.572,
+        "omit_one": [
+          -0.0240176996,
+          0.0114023409
+        ],
+        "refit": 0.3628847733,
+        "refit_rank": 0.572
+      },
+      "x": {
+        "sector": 0.4307917917,
+        "sector_rank": 0.576,
+        "omit_one": [
+          0.0339676443,
+          0.0520576824
+        ],
+        "refit": 0.361568572,
+        "refit_rank": 0.784
+      },
+      "x_pressure": {
+        "sector": 0.4159914301,
+        "sector_rank": 0.592,
+        "omit_one": [
+          0.0116282961,
+          0.0400380728
+        ],
+        "refit": 0.3319779154,
+        "refit_rank": 0.76
+      },
+      "x_schedule": {
+        "sector": 0.4330961311,
+        "sector_rank": 0.664,
+        "omit_one": [
+          0.0283778893,
+          0.0610900643
+        ],
+        "refit": 0.3094483127,
+        "refit_rank": 0.816
+      },
+      "uniform": {
+        "sector": 0.3934897755,
+        "sector_rank": 0.5,
+        "omit_one": [
+          -0.0011793654,
+          0.0339645621
+        ],
+        "refit": 0.3934897755,
+        "refit_rank": 0.5
+      },
+      "family": {
+        "sector": 0.4142027986,
+        "sector_rank": 0.56,
+        "omit_one": [
+          0.0218098374,
+          0.037366514
+        ],
+        "refit": 0.4020836917,
+        "refit_rank": 0.616
+      },
+      "schedule": {
+        "sector": 0.406925099,
+        "sector_rank": 0.632,
+        "omit_one": [
+          0.0112410228,
+          0.0291380747
+        ],
+        "refit": 0.3951433884,
+        "refit_rank": 0.64
+      },
+      "game": {
+        "sector": 0.3857630758,
+        "sector_rank": 0.696,
+        "omit_one": [
+          0.0,
+          0.0
+        ],
+        "refit": 0.3731062803,
+        "refit_rank": 0.728
+      },
+      "game_schedule": {
+        "sector": 0.3992682055,
+        "sector_rank": 0.704,
+        "omit_one": [
+          0.0045453782,
+          0.0232292896
+        ],
+        "refit": 0.3870762778,
+        "refit_rank": 0.672
+      },
+      "no_channel": {
+        "sector": 0.3856471201,
+        "sector_rank": 0.696,
+        "omit_one": [
+          -0.0001423423,
+          1.58942e-05
+        ],
+        "refit": 0.3729900039,
+        "refit_rank": 0.728
+      },
+      "broad": {
+        "sector": 0.3852809105,
+        "sector_rank": 0.688,
+        "omit_one": [
+          -0.0006525227,
+          -0.0002152625
+        ],
+        "refit": 0.3728063496,
+        "refit_rank": 0.736
+      },
+      "full": {
+        "sector": 0.3828575162,
+        "sector_rank": 0.696,
+        "omit_one": [
+          -0.0041274896,
+          0.0014324856
+        ],
+        "refit": 0.3722931539,
+        "refit_rank": 0.728
+      },
+      "no_reward": {
+        "sector": 0.4097972328,
+        "sector_rank": 0.592,
+        "omit_one": [
+          0.0184569137,
+          0.0319532483
+        ],
+        "refit": 0.397791837,
+        "refit_rank": 0.632
+      }
+    }
+  },
+  "constant": {
+    "n": 369,
+    "listed": 179,
+    "pairs": 291,
+    "strata": 119,
+    "chapters": 37,
+    "families": 108,
+    "stable_advantage": false,
+    "models": {
+      "pressure": {
+        "sector": 0.3671312999,
+        "sector_rank": 0.5,
+        "omit_one": [
+          -0.0019213783,
+          0.0065404747
+        ],
+        "refit": 0.3671312999,
+        "refit_rank": 0.5
+      },
+      "x": {
+        "sector": 0.3847316701,
+        "sector_rank": 0.5360824742,
+        "omit_one": [
+          0.0144095109,
+          0.0231487634
+        ],
+        "refit": 0.3446082667,
+        "refit_rank": 0.6426116838
+      },
+      "x_pressure": {
+        "sector": 0.3871967681,
+        "sector_rank": 0.529209622,
+        "omit_one": [
+          0.0174939922,
+          0.0249179834
+        ],
+        "refit": 0.3447839121,
+        "refit_rank": 0.64604811
+      },
+      "x_schedule": {
+        "sector": 0.3863012412,
+        "sector_rank": 0.5395189003,
+        "omit_one": [
+          0.016353656,
+          0.0241392327
+        ],
+        "refit": 0.3437506377,
+        "refit_rank": 0.6391752577
+      },
+      "uniform": {
+        "sector": 0.3671312999,
+        "sector_rank": 0.5,
+        "omit_one": [
+          -0.0019213783,
+          0.0065404747
+        ],
+        "refit": 0.3671312999,
+        "refit_rank": 0.5
+      },
+      "family": {
+        "sector": 0.3618746452,
+        "sector_rank": 0.6082474227,
+        "omit_one": [
+          -0.0054698732,
+          -0.0018268772
+        ],
+        "refit": 0.3561419131,
+        "refit_rank": 0.6082474227
+      },
+      "schedule": {
+        "sector": 0.3642853994,
+        "sector_rank": 0.5945017182,
+        "omit_one": [
+          -0.0051846031,
+          0.0006788044
+        ],
+        "refit": 0.3569273822,
+        "refit_rank": 0.6116838488
+      },
+      "game": {
+        "sector": 0.365678662,
+        "sector_rank": 0.5704467354,
+        "omit_one": [
+          0.0,
+          0.0
+        ],
+        "refit": 0.3596592459,
+        "refit_rank": 0.6116838488
+      },
+      "game_schedule": {
+        "sector": 0.3677781294,
+        "sector_rank": 0.587628866,
+        "omit_one": [
+          -0.0005806691,
+          0.0028246815
+        ],
+        "refit": 0.3602696936,
+        "refit_rank": 0.6048109966
+      },
+      "no_channel": {
+        "sector": 0.3656810047,
+        "sector_rank": 0.5704467354,
+        "omit_one": [
+          -1.517e-07,
+          2.8158e-06
+        ],
+        "refit": 0.3596625883,
+        "refit_rank": 0.6116838488
+      },
+      "broad": {
+        "sector": 0.3656261755,
+        "sector_rank": 0.5704467354,
+        "omit_one": [
+          -0.0001413522,
+          1.47505e-05
+        ],
+        "refit": 0.3596183984,
+        "refit_rank": 0.6116838488
+      },
+      "full": {
+        "sector": 0.3648590873,
+        "sector_rank": 0.5738831615,
+        "omit_one": [
+          -0.0013225181,
+          -3.91199e-05
+        ],
+        "refit": 0.3596167965,
+        "refit_rank": 0.6116838488
+      },
+      "no_reward": {
+        "sector": 0.3621405665,
+        "sector_rank": 0.6082474227,
+        "omit_one": [
+          -0.0050935251,
+          -0.0018454066
+        ],
+        "refit": 0.356417644,
+        "refit_rank": 0.6048109966
+      }
+    }
+  }
+}

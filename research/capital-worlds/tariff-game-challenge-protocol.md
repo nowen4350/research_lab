@@ -1,0 +1,27 @@
+# Can the reporting mechanism survive another decision?
+
+Additional exploratory tests fixed after the [original comparison](bargaining-results.json). The sector-held game lost 0.00927 nats per product to the family control. Outside weight was incomplete for 1,692 groups. The dated channel moved no listing probability by a full point. Preserve that result. Commit this plan and an additional digest of scores and predictions before evaluating these extensions. No new hyperparameter search or use of post-decision quantities.
+
+## A different recorded outcome
+
+China published [four exclusion decisions and six annexes](bargaining-awards.json). The notices describe review of applications. We have seen the dates, notices and some example lines in search results. No annex matching or performance calculation yet. The [filing instructions, p. 2](https://gss.mof.gov.cn/gzdt/zhengcefabu/201905/P020190513722406861547.pdf#page=2) give several grounds for relief and specify use of filed information for exclusion work. Access to the channel is an upper scenario for information about the August announcement.
+
+The new question is whether products with higher modeled incentives to document a burden are more likely to appear in these separate decisions. A grant is neither an observed report nor proof of a high type. Willingness to apply, the scope of eligibility, the political value of granting and the availability of substitutes can each alter this ranking.
+
+- Use the 180 first-window candidates for September and December 2019 exclusions. Use the 3,198 **later-only** candidates for February and May 2020 decisions. Keep the 458 other groups out. Count any matching six-digit group, even partial descriptions or multiple excluded sublines, once. Also require exact earlier eight-digit matches and separately exclude entries marked “ex” in sensitivity checks.
+- Rank by the high-type prior p, the probability of a successful report given high t, and p times t, averaging the two priority states equally. Reuse the locked sector-held broad-access game. This extrapolates willingness to document the modeled burden to a different decision. The second cohort could apply only after Beijing's August choice. Use 2017 bilateral value, the old trade score and the number of 2018 sublines in the corresponding cohort as benchmarks.
+- Main diagnostic for this extension is the **later-only** comparison. Does p times t outperform both p and bilateral value? Compare grant versus no recorded grant within chapter and the same six indicators for prior list membership, pooling pairs and giving ties at billionth precision half credit. Show chapter omission ranges and equal-chapter rankings where possible. Repeat for the first cohort. Report comparisons without matching to expose composition. Treat empty risk sets as uninformative.
+- Negative check for policy selection. A committee might especially protect essential products with high documentation incentives or prefer to grant relief where withholding a tariff is least costly. Report how well the inverse of the same score ranks and whether the conclusion depends on broad versus whole-line coverage. No direct validation of an individual report, no claim that a later outcome informed an earlier one.
+
+## Challenge the original estimates
+
+Only sector holdouts. Use the existing ridge and family model. Check the same family control and game with two separate changes.
+
+1. For incomplete outside weights only, substitute non-US import **value** growth and contraction (the same formulas in thousands of dollars) for neutral weight changes, retaining the missing indicator. Also tabulate original performance on the complete groups alone. This check cannot disentangle prices from volume.
+2. Add six binary indicators of positive prior counts to X and China's reverse-direction import shares in the US for 2017 and 2018, indicators for the 75% threshold and indicators for missing shares (value zero if absent). Also test just the six counts and six indicators as an independent logit. This asks whether treating the first subline differently from further sublines, or public information associated with the US timing rule, offers a simpler explanation.
+
+Hold the original sector-held game indices fixed for two broad-access reporting stresses. First hide the priority from the buyer alone, so it computes its gain before knowing the two equiprobable states. Second let a low type obtain a signal indistinguishable from the high certificate with success probability 0.35 after the same cost draw. Leave priority visible in the latter. Since the low type values load relief at 0.1 and neither type hits the effort ceiling, its conditional success rate is 0.025 times the high rate. Update beliefs after both signals. Solve and check the incentive residual again. Compare listing probabilities, log losses and the local US delay intervals.
+
+## What survives without choosing a reward rule?
+
+Use the original costs to combine the two equal-fit rivals. Find fixed-total pressure exchanges robust to both rules, every shared-priority assignment and independent action-cost errors. Report the number left if only the 2018 reverse-share proxy's above-threshold delayed codes can be exchanged. A binding institutional schedule still removes this freedom. Vary the prior probability of high priority continuously and find where the linked ex ante delay slack changes sign.
