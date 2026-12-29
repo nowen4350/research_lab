@@ -93,4 +93,4 @@ Run `just verify-tariff-test` for the saved aggregates and [nine tests](test_tar
 
 The [frozen release](../../releases/tariff-test-v1.json) pins the tested revision. Run `just replay tariff-test-v1 tariff-test`, `just replay tariff-test-v1 tariff-test-data` and `just replay tariff-test-v1 knowledge` with the archived inputs and package cache.
 
-For the later calendar check run `just verify-tariff-calendar` for the [two tests](test_tariff_calendar.py), then `just verify-tariff-calendar-data .local` with the same 23 inputs plus two documents in `.local/tariff-calendar/v1/`.
+For the later calendar check run `just verify-tariff-calendar` for the [two tests](test_tariff_calendar.py), then `just verify-tariff-calendar-data .local` with the same 23 inputs plus two documents in `.local/tariff-calendar/v1/`. The [calendar release](../../releases/tariff-calendar-v1.json) keeps this extension separate. Run `just replay tariff-calendar-v1 tariff-calendar` and `just replay tariff-calendar-v1 tariff-calendar-data` to repeat it from the archive.
