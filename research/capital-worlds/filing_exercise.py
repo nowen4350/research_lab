@@ -692,3 +692,116 @@ def test_proofless_boundary_constant_and_gradient():
         assert (value > 0) == (law.rate[0, j] == law.mass[0, j])
         actual = [(gap(beta + d)[0] - gap(beta - d)[0]) / 2e-6 for d in 1e-6 * np.eye(len(beta))]
         assert max(abs(np.asarray(actual) - jac)) < 1e-8
+
+
+def test_two_margin_polynomial_and_recovery_match_brute_force():
+    from collections import Counter
+    from itertools import product
+
+    from filing_support import exact_partition, mobile, recovery
+
+    rng = np.random.default_rng(32041)
+    seen = 0
+    for _ in range(65):
+        n = int(rng.integers(3, 11))
+        left = rng.integers(0, 3, n).tolist()
+        right = rng.integers(0, 3, n).tolist()
+        grants = rng.integers(0, 2, n).tolist()
+        answers = rng.integers(0, 2, n).tolist()
+        rows = list(zip(left, right, grants, answers, strict=True))
+        usable = rng.integers(0, 2, n).tolist()
+        subset = [
+            (a, b, g, x if keep else -1) for (a, b, g, x), keep in zip(rows, usable, strict=True)
+        ]
+
+        def margins(a, b, z):
+            return (
+                Counter(i for i, v in zip(a, z, strict=True) if v),
+                Counter(i for i, v in zip(b, z, strict=True) if v),
+            )
+
+        target = margins(left, right, grants)
+        alternatives = [z for z in product((0, 1), repeat=n) if margins(left, right, z) == target]
+        histogram = Counter(
+            sum((h - g) * x for h, g, x in zip(z, grants, answers, strict=True))
+            for z in alternatives
+        )
+        assert exact_partition(rows) == histogram == exact_partition(mobile(rows))
+        count, marks = exact_partition(rows, marginals=True)
+        assert count == len(alternatives)
+        assert marks == list(map(sum, zip(*alternatives, strict=True)))
+        distances = []
+        for z in alternatives:
+            changed = [j for j in range(n) if z[j] != grants[j]]
+            if changed:
+                distances.append((sum(1 - usable[j] for j in changed), len(changed)))
+        shortest = recovery(subset)
+        if distances:
+            seen += 1
+            assert (shortest["unknown"], shortest["length"]) == min(distances)
+        else:
+            assert shortest is None
+    assert seen > 20
+    assert exact_partition([]) == {0: 1}
+    with pytest.raises(ValueError, match="binary"):
+        exact_partition([("n", "c", 1, -1)])
+
+
+def test_tilt_and_extreme_certificates_allow_zero_cost_arcs():
+    from filing_support import envelope, extreme_ties, mobile
+    from filing_switch import conditional
+    from scipy.sparse.csgraph import NegativeCycleError
+
+    first = [(0, 0, 1, -1), (1, 0, 0, -1), (1, 1, 1, -1), (0, 1, 0, -1)]
+    second = [(a + 2, b + 2, g, 0) for a, b, g, _ in first]
+    edges = mobile(first + second)
+    result = envelope(edges)
+    assert result["allocations"] == "4"
+    assert result["completions"] == 16 and result["flat_completions"] == 6
+    assert result["bounds"]["log_gain"] == pytest.approx([np.log(2 / 10), np.log(2 / (1 + 1 / 9))])
+    assert extreme_ties(edges, True) == extreme_ties(edges, False) == 2
+    with pytest.raises(NegativeCycleError):
+        extreme_ties([(a, b, g, 1 - g) for a, b, g, _ in first], True)
+    score = conditional({-1: 7, 0: 12, 1: 2})
+    assert score["odds"] == pytest.approx(np.sqrt(7 / 2))
+    assert score["uniform_upper_tail"] == pytest.approx(14 / 21)
+
+
+def test_all_four_answer_switches_preserving_both_sides():
+    from collections import Counter
+    from itertools import combinations
+
+    from filing_forms import Response
+    from filing_switch import rectangles
+
+    hidden = []
+    for i, (name, code) in enumerate(
+        (
+            ("a", "u"),
+            ("a", "v"),
+            ("b", "u"),
+            ("b", "v"),
+            ("c", "v"),
+            ("c", "u"),
+            ("a", "t"),
+            ("b", "t"),
+            ("c", "t"),
+        )
+    ):
+        p = Post(i, name, code, date(2018, 8, 3), "Granted" if i != 8 else "Denied")
+        hidden.append((p, Response(i, "no_fields" if i in (4, 5, 6) else "http_403")))
+    terms = [1, 2, 4, 8, 16, 32, 64, 128, 256]
+
+    def margins(indices):
+        return [
+            Counter((getattr(hidden[i][side], key), hidden[i][0].label) for i in indices)
+            for side, key in ((0, "name"), (0, "code"), (1, "status"))
+        ]
+
+    expected = []
+    for a, b in combinations(combinations(range(len(hidden)), 2), 2):
+        if not set(a) & set(b) and margins(a) == margins(b):
+            expected.append(abs(sum(terms[i] for i in a) - sum(terms[i] for i in b)))
+    actual = [delta for delta, _, _ in rectangles(hidden, terms)]
+    assert len(expected) >= 2
+    assert sorted(actual) == sorted(expected)

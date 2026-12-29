@@ -212,6 +212,7 @@ def check_pool(report):
         total += group["status"]["linked"]
     if report["combined"]["n"] != total:
         raise ValueError("Combined census")
+    check_support(report)
     integrity = report["integrity"]
     for key, expected in (("fresh", last["all"]["n"]), ("1", 10814), ("2", 2869)):
         if key == "fresh":
@@ -288,6 +289,60 @@ def check_pool(report):
         or last["fitting"]["residual"] >= 1e-12
     ):
         raise ValueError("Independent difficulties")
+
+
+def check_support(report):
+    data = report["support"]
+    for key in ("1", "2", "both"):
+        case = data[key]
+        for scope in ("linked", "plus_no_fields", "pdf", "attempts"):
+            group = case[scope]
+            count = group["mutable"]
+            if not (0 <= count <= group["n"] and count == sum(group["by_status"].values())):
+                raise ValueError("Mutable grant count")
+            if scope != "attempts" or key != "both":
+                record = group["conditional"]
+                if (
+                    record["mutable"] != count
+                    or int(record["allocations"]) < 1
+                    or record["unreadable"] != count - group["by_status"].get("linked", 0)
+                    or (not count and record["allocations"] != "1")
+                ):
+                    raise ValueError("Conditional grants")
+        if key != "both":
+            switch = case["switch"]
+            count = report["census"][key]["attempted"]
+            sides = [switch[k] for k in ("high", "low")]
+            difference = sides[0]["observed_minus_mean"] - sides[1]["observed_minus_mean"]
+            complete = case["attempts"]["conditional"]
+            if (
+                switch["changes"] != 4
+                or not 0 < switch["nonzero"] <= switch["candidates"]
+                or not sides[0]["odds"] > 1 > sides[1]["odds"]
+                or abs(difference - switch["greatest_gap"]) > 1e-8
+                or sum(map(sum, switch["cells"])) != count
+                or case["attempts"]["n"] != count
+                or case["linked"]["n"] != report["census"][key]["status"]["linked"]
+                or any(
+                    not complete["bounds"]["log_gain"][0]
+                    <= s["log_gain"]
+                    <= complete["bounds"]["log_gain"][1]
+                    for s in sides
+                )
+            ):
+                raise ValueError("Missing statement switch")
+    total = math.prod(int(data[k]["attempts"]["conditional"]["allocations"]) for k in ("1", "2"))
+    joint = data["both"]
+    if (
+        joint["attempts"]["allocations_at_least"] != total
+        or joint["linked"]["n"] != report["combined"]["n"]
+        or any(
+            joint[scope]["n"] != sum(data[k][scope]["n"] for k in ("1", "2"))
+            for scope in ("linked", "pdf", "attempts", "with_repeats")
+        )
+        or joint["with_repeats"]["informative"] > joint["with_repeats"]["mixed"]
+    ):
+        raise ValueError("Combined grant support")
 
 
 def check_repetition(answers, repetition):

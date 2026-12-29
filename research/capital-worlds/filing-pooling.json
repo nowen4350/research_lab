@@ -2288,5 +2288,384 @@
         }
       }
     }
+  },
+  "support": {
+    "1": {
+      "6": {
+        "allocations": "36480",
+        "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+        "mutable": 28,
+        "relative_counts": {"0": 1},
+        "unreadable": 0
+      },
+      "8": {
+        "allocations": "4560",
+        "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+        "mutable": 22,
+        "relative_counts": {"0": 1},
+        "unreadable": 0
+      },
+      "alias": 0,
+      "attempts": {
+        "by_status": {"code": 2, "http_403": 56, "linked": 37, "no_fields": 26},
+        "conditional": {
+          "allocations": "34063140",
+          "bounds": {
+            "log_gain": [-22.82032244, 12.9102905],
+            "observed_minus_mean": [-15.62039389, 18.43084266],
+            "uniform_upper_tail": [2.935724657e-08, 1.0]
+          },
+          "mutable": 121,
+          "unreadable": 84
+        },
+        "max_ties": 1,
+        "min_ties": 4,
+        "mutable": 121,
+        "n": 2868,
+        "one_more": {"below_005": 0, "max_allocations": 3, "min_upper_tail": 0.3333333333, "mobile_candidates": 56},
+        "shortest": {"length": 4, "unknown": 2}
+      },
+      "index": {"all": {"mutable": 1602, "n": 10715}, "first": {"mutable": 121, "n": 2869}},
+      "linked": {
+        "by_status": {},
+        "conditional": {
+          "allocations": "1",
+          "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+          "mutable": 0,
+          "relative_counts": {"0": 1},
+          "unreadable": 0
+        },
+        "mutable": 0,
+        "n": 1116,
+        "shortest": null
+      },
+      "pdf": {
+        "by_status": {},
+        "conditional": {
+          "allocations": "1",
+          "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+          "mutable": 0,
+          "relative_counts": {"0": 1},
+          "unreadable": 0
+        },
+        "mutable": 0,
+        "n": 1825,
+        "shortest": null
+      },
+      "plus_no_fields": {
+        "by_status": {},
+        "conditional": {
+          "allocations": "1",
+          "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+          "mutable": 0,
+          "relative_counts": {"0": 1},
+          "unreadable": 0
+        },
+        "mutable": 0,
+        "n": 1752,
+        "shortest": null
+      },
+      "switch": {
+        "candidates": 229,
+        "cells": [[788, 1287], [216, 577]],
+        "centering_steps": 3,
+        "changes": 4,
+        "greatest_gap": 0.7508628975,
+        "high": {
+          "log_gain": -2.354546624,
+          "log_gain_reversed": -3.355743878,
+          "observed_minus_mean": 0.3752134419,
+          "odds": 1.077966253,
+          "uniform_upper_tail": 0.5252132364
+        },
+        "low": {
+          "log_gain": -3.213981119,
+          "log_gain_reversed": -2.609515355,
+          "observed_minus_mean": -0.3756494557,
+          "odds": 0.929551496,
+          "uniform_upper_tail": 0.6519463561
+        },
+        "nonzero": 13
+      },
+      "with_repeats": {
+        "additive": {
+          "allocations": "4361618514206106058752000",
+          "bounds": {
+            "log_gain": [0.5877866649, 0.5877866649],
+            "observed_minus_mean": [0.6666666667, 0.6666666667],
+            "uniform_upper_tail": [0.3333333333, 0.3333333333]
+          },
+          "mutable": 128,
+          "relative_counts": {"-1": 2, "0": 1},
+          "unreadable": 0
+        },
+        "informative": 1,
+        "informative_n": 3,
+        "mixed": 30,
+        "n": 1233,
+        "pair": {
+          "allocations": "4361618514206106058752000",
+          "bounds": {
+            "log_gain": [0.5877866649, 0.5877866649],
+            "observed_minus_mean": [0.6666666667, 0.6666666667],
+            "uniform_upper_tail": [0.3333333333, 0.3333333333]
+          },
+          "mutable": 128,
+          "relative_counts": {"-1": 2, "0": 1},
+          "unreadable": 0
+        },
+        "pairs": 1129
+      }
+    },
+    "2": {
+      "6": {
+        "allocations": "1",
+        "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+        "mutable": 0,
+        "relative_counts": {"0": 1},
+        "unreadable": 0
+      },
+      "8": {
+        "allocations": "1",
+        "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+        "mutable": 0,
+        "relative_counts": {"0": 1},
+        "unreadable": 0
+      },
+      "alias": 0,
+      "attempts": {
+        "by_status": {"http_403": 10, "linked": 5, "no_fields": 7},
+        "conditional": {
+          "allocations": "39",
+          "bounds": {
+            "log_gain": [-4.995304704, 2.682218122],
+            "observed_minus_mean": [-3.512820513, 3.666666667],
+            "uniform_upper_tail": [0.02564102564, 1.0]
+          },
+          "mutable": 22,
+          "unreadable": 17
+        },
+        "max_ties": 1,
+        "min_ties": 1,
+        "mutable": 22,
+        "n": 736,
+        "one_more": {"below_005": 0, "max_allocations": 2, "min_upper_tail": 0.5, "mobile_candidates": 10},
+        "shortest": {"length": 4, "unknown": 2}
+      },
+      "index": {"all": {"mutable": 891, "n": 2772}, "first": {"mutable": 22, "n": 737}},
+      "linked": {
+        "by_status": {},
+        "conditional": {
+          "allocations": "1",
+          "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+          "mutable": 0,
+          "relative_counts": {"0": 1},
+          "unreadable": 0
+        },
+        "mutable": 0,
+        "n": 280,
+        "shortest": null
+      },
+      "pdf": {
+        "by_status": {"linked": 2, "no_fields": 2},
+        "conditional": {
+          "allocations": "2",
+          "bounds": {
+            "log_gain": [-0.6931471806, 0.4054651081],
+            "observed_minus_mean": [-0.5, 0.5],
+            "uniform_upper_tail": [0.5, 1.0]
+          },
+          "completions": 4,
+          "flat_completions": 2,
+          "mutable": 4,
+          "unreadable": 2
+        },
+        "mutable": 4,
+        "n": 445,
+        "shortest": {"length": 4, "unknown": 2}
+      },
+      "plus_no_fields": {
+        "by_status": {"linked": 2, "no_fields": 2},
+        "conditional": {
+          "allocations": "2",
+          "bounds": {
+            "log_gain": [-0.6931471806, 0.4054651081],
+            "observed_minus_mean": [-0.5, 0.5],
+            "uniform_upper_tail": [0.5, 1.0]
+          },
+          "completions": 4,
+          "flat_completions": 2,
+          "mutable": 4,
+          "unreadable": 2
+        },
+        "mutable": 4,
+        "n": 426,
+        "shortest": {"length": 4, "unknown": 2}
+      },
+      "switch": {
+        "candidates": 25,
+        "cells": [[205, 312], [39, 180]],
+        "centering_steps": 2,
+        "changes": 4,
+        "greatest_gap": 0.6153846154,
+        "high": {
+          "log_gain": -0.05541583914,
+          "log_gain_reversed": -0.6539264674,
+          "observed_minus_mean": 0.2564102564,
+          "odds": 1.558157786,
+          "uniform_upper_tail": 0.641025641
+        },
+        "low": {
+          "log_gain": -0.6177234187,
+          "log_gain_reversed": 0.1082135846,
+          "observed_minus_mean": -0.358974359,
+          "odds": 0.4714045208,
+          "uniform_upper_tail": 0.8974358974
+        },
+        "nonzero": 2
+      },
+      "with_repeats": {
+        "additive": {
+          "allocations": "35691060658176000",
+          "bounds": {
+            "log_gain": [0.4054651081, 0.4054651081],
+            "observed_minus_mean": [0.5, 0.5],
+            "uniform_upper_tail": [0.5, 0.5]
+          },
+          "mutable": 79,
+          "relative_counts": {"-1": 1, "0": 1},
+          "unreadable": 0
+        },
+        "informative": 1,
+        "informative_n": 6,
+        "mixed": 14,
+        "n": 394,
+        "pair": {
+          "allocations": "35691060658176000",
+          "bounds": {
+            "log_gain": [0.4054651081, 0.4054651081],
+            "observed_minus_mean": [0.5, 0.5],
+            "uniform_upper_tail": [0.5, 0.5]
+          },
+          "mutable": 79,
+          "relative_counts": {"-1": 1, "0": 1},
+          "unreadable": 0
+        },
+        "pairs": 300
+      }
+    },
+    "both": {
+      "6": {
+        "allocations": "583680",
+        "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+        "mutable": 36,
+        "relative_counts": {"0": 1},
+        "unreadable": 0
+      },
+      "8": {
+        "allocations": "4560",
+        "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+        "mutable": 22,
+        "relative_counts": {"0": 1},
+        "unreadable": 0
+      },
+      "alias": 0,
+      "attempts": {
+        "allocations_at_least": 1328462460,
+        "by_status": {"code": 6, "http_403": 116, "incomplete": 2, "linked": 83, "no_fields": 62},
+        "max_tail_at_most": 1.505499824e-09,
+        "max_ties": 2,
+        "min_tail_at_most": 2.032424763e-08,
+        "min_ties": 27,
+        "mutable": 269,
+        "n": 3604,
+        "one_more": {
+          "below_005": 5,
+          "max_allocations": 57,
+          "min_upper_tail": 0.01754385965,
+          "mobile_candidates": 116
+        },
+        "shortest": {"length": 4, "unknown": 1}
+      },
+      "index": {"all": {"mutable": 2681, "n": 13487}, "first": {"mutable": 269, "n": 3606}},
+      "linked": {
+        "by_status": {},
+        "conditional": {
+          "allocations": "1",
+          "bounds": {"log_gain": [0.0, 0.0], "observed_minus_mean": [0.0, 0.0], "uniform_upper_tail": [1.0, 1.0]},
+          "mutable": 0,
+          "relative_counts": {"0": 1},
+          "unreadable": 0
+        },
+        "mutable": 0,
+        "n": 1396,
+        "shortest": null
+      },
+      "pdf": {
+        "by_status": {"code": 1, "linked": 10, "no_fields": 7},
+        "conditional": {
+          "allocations": "12",
+          "bounds": {
+            "log_gain": [-1.897119985, 1.532248274],
+            "observed_minus_mean": [-1.333333333, 1.916666667],
+            "uniform_upper_tail": [0.08333333333, 1.0]
+          },
+          "completions": 256,
+          "flat_completions": 8,
+          "mutable": 18,
+          "unreadable": 8
+        },
+        "mutable": 18,
+        "n": 2270,
+        "shortest": {"length": 4, "unknown": 1}
+      },
+      "plus_no_fields": {
+        "by_status": {"linked": 10, "no_fields": 6},
+        "conditional": {
+          "allocations": "8",
+          "bounds": {
+            "log_gain": [-1.386294361, 1.349926717],
+            "observed_minus_mean": [-1.0, 1.75],
+            "uniform_upper_tail": [0.125, 1.0]
+          },
+          "completions": 64,
+          "flat_completions": 4,
+          "mutable": 16,
+          "unreadable": 6
+        },
+        "mutable": 16,
+        "n": 2178,
+        "shortest": {"length": 4, "unknown": 1}
+      },
+      "with_repeats": {
+        "additive": {
+          "allocations": "155670790958353610915399218445156352000000",
+          "bounds": {
+            "log_gain": [0.993251773, 0.993251773],
+            "observed_minus_mean": [1.166666667, 1.166666667],
+            "uniform_upper_tail": [0.1666666667, 0.1666666667]
+          },
+          "mutable": 207,
+          "relative_counts": {"-1": 3, "-2": 2, "0": 1},
+          "unreadable": 0
+        },
+        "informative": 2,
+        "informative_n": 9,
+        "mixed": 44,
+        "n": 1627,
+        "pair": {
+          "allocations": "155670790958353610915399218445156352000000",
+          "bounds": {
+            "log_gain": [0.993251773, 0.993251773],
+            "observed_minus_mean": [1.166666667, 1.166666667],
+            "uniform_upper_tail": [0.1666666667, 0.1666666667]
+          },
+          "mutable": 207,
+          "relative_counts": {"-1": 3, "-2": 2, "0": 1},
+          "unreadable": 0
+        },
+        "pairs": 1429
+      }
+    }
   }
 }

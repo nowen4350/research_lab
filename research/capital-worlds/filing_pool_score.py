@@ -270,10 +270,13 @@ def all_first(sample, example, cohorts):
 
 def summarize(pool, raw, hashes, previous, plan, samples, examples, initial, extra):
     from filing_reporting import analyze, forecast_marks
+    from filing_support import support
+    from filing_switch import witness
 
     complete = {}
     combined = []
     census = {}
+    attempts = {}
     records = {n: {v.doc: v for v in s.records} for n, s in samples.items()}
     for n in (1, 2):
         groups = [initial[n], extra[n]]
@@ -282,6 +285,14 @@ def summarize(pool, raw, hashes, previous, plan, samples, examples, initial, ext
         complete[str(n)], rows = all_first(samples[n], examples[n], groups)
         combined.extend(rows)
         census[n] = [(records[n][p.doc], x) for p, x in rows]
+        attempts[n] = [
+            (records[n][a.doc], a, r.initial)
+            for selected, answers in groups
+            for r, a in zip(selected, answers, strict=True)
+        ]
+    network = support(attempts, samples)
+    for n, items in attempts.items():
+        network[str(n)]["switch"] = witness([(p, a) for p, a, first in items if first])
     remainder = [
         (records[1][a.doc], a.outcome("neither") if a.status == "linked" else -1) for a in raw
     ]
@@ -292,6 +303,7 @@ def summarize(pool, raw, hashes, previous, plan, samples, examples, initial, ext
         "forward": forward(plan, samples[1], samples[2], census[2]),
         "earlier_statements": forecast_marks(plan, samples, census),
         "reporting": analyze(census, remainder, pool.rates["neither"]),
+        "support": network,
     }
 
 

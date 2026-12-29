@@ -255,3 +255,17 @@ def test_late_challenge_keeps_locked_sample():
     vintages["updated"]["grant"]["score"]["values"]["activity"][0] += 0.01
     with pytest.raises(ValueError, match="refreshed controls"):
         validate(result)
+
+
+def test_grant_support_and_missing_switches():
+    from filing_study import check, validate
+
+    result = check()
+    data = result["pooling"]["support"]
+    data["both"]["pdf"]["mutable"] += 1
+    with pytest.raises(ValueError, match="Mutable grant"):
+        validate(result)
+    data["both"]["pdf"]["mutable"] -= 1
+    data["1"]["switch"]["high"]["odds"] = 0.99
+    with pytest.raises(ValueError, match="statement switch"):
+        validate(result)
