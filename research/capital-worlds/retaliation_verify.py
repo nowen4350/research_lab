@@ -1,0 +1,203 @@
+"""Public checks for nonempty support, time ordering, rank limits and mass accounting."""
+
+import json
+
+from retaliation_data import HERE, SEAL, sha
+from retaliation_mirror_plan import MIRROR
+from retaliation_plan import FLOW_FILES, LOCK, MONTHS, PAIRS
+from retaliation_predict import LOCKED
+from retaliation_timing import METHODS, TIMING
+
+OUTPUTS = ("choice", "revisions", "falsifiers", "impact", "mirror")
+
+
+def require(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def published(name):
+    if name not in OUTPUTS:
+        raise ValueError("Unknown report")
+    return HERE / f"retaliation-{name}.json"
+
+
+def locks():
+    source, flow, timing, mirror = (
+        json.loads(f.read_bytes()) for f in (SEAL, LOCK, TIMING, MIRROR)
+    )
+    for locked, keys in (
+        (source["files"], LOCKED),
+        (flow["files"], FLOW_FILES),
+        (timing["methods"], METHODS),
+        (
+            mirror["files"],
+            ("retaliation-flow-lock.json", "retaliation-mirror.md", "retaliation_mirror_plan.py"),
+        ),
+    ):
+        require(locked == {k: sha(HERE / k) for k in keys}, "Sealed method changed")
+    require({k: d["pairs"] for k, d in flow["matched"].items()} == PAIRS, "Pair populations")
+    require(
+        flow["listed"] == 573 and mirror["codes_sha256"] == flow["requests"]["156-M"]["sha256"],
+        "Changed roster",
+    )
+    require(
+        timing["pair_sha256"] == flow["matched"]["ca"]["sha256"]
+        and mirror["pairs_sha256"] == flow["matched"]["cn"]["sha256"],
+        "Changed timeline",
+    )
+    require(
+        MONTHS == timing["periods"] == mirror["periods"] and len(MONTHS) == 24,
+        "Wrong monthly ranges",
+    )
+    scores = sum(v["scores"] for s in source["release"].values() for v in s["markets"].values())
+    require(scores == 399672 and set(source["release"]) == {"2022", "2023"}, "Dated scores")
+    return source
+
+
+def rankings(choice, adverse):
+    for year, decisions in choice["composition"].items():
+        for case, entry in decisions.items():
+            for name, model in (("sales", "game"), ("physical", "supply")):
+                r = entry[name]
+                require(
+                    0 < r["informative"] <= r["selected"] < r["eligible"]
+                    and r["pairs"] >= r["informative"],
+                    "No informative products",
+                )
+                require(
+                    r["macro"]["constant"] == 0.5 and all(0 <= v <= 1 for v in r["macro"].values()),
+                    "Bad ranking",
+                )
+                if r["chapters"] >= 2:
+                    gain = r["macro"][model] - r["macro"][r["best"]]
+                    require(abs(r["gain"] - gain) < 2e-7, "Gain mismatch")
+                    passed = (
+                        r["gain"] >= 0.02
+                        and r["drop"][0] > 0
+                        and r["chapters"] >= 10
+                        and r["informative"] >= 50
+                    )
+                    require(r["passed"] == passed, "Bad decision rule")
+                if year == "2023" and case in ("both", "canada"):
+                    k = case + "_" + str(int(name == "physical"))
+                    v = choice["adverse"][k]["game_vs_linear"]
+                    require(
+                        v["pairs"] == r["pairs"]
+                        and v["chapter_min"] <= v["observed"] <= v["chapter_max"],
+                        "Infeasible ranking",
+                    )
+                    require(
+                        abs(r["macro"]["game"] - r["macro"]["linear"] - v["observed"]) < 2e-7,
+                        "Rank sum mismatch",
+                    )
+                    for key in ("chapter", "heading", "band", "history"):
+                        draws = choice["stress"][k][key]
+                        require(
+                            draws["trials"] == 20_000 and 0 < draws["movable"] <= r["selected"],
+                            "Missing simulation",
+                        )
+    for case in ("feb", "mar"):
+        exact = adverse["exact"]["2023_" + case]
+        simulation = adverse["blocks"][case + "_1"]
+        require(
+            exact["all"] == simulation["before_value_constraint"]
+            and exact["all"] > exact["alternatives"] >= exact["near"] > 0,
+            "Broken exact menu",
+        )
+
+
+def paired(s):
+    n = s["complete"]
+    for k in ("target", "control"):
+        x = s[k]
+        require(
+            0 <= x["full"] <= x["half"] <= x["rise"] <= x["loss"] <= n
+            and x["short"] + x["full"] == x["loss"],
+            "Unnested events",
+        )
+    for k in ("loss", "short", "full"):
+        require(
+            s["target"][k] - s["control"][k] == s[k]["target_only"] - s[k]["control_only"],
+            "Discordant outcomes",
+        )
+    if "pairs" in s:
+        require(n + sum(s["unavailable"].values()) == s["pairs"], "Assignments lost")
+
+
+def flows(impact, mirror):
+    data = impact["observed"]
+    for k, n in PAIRS.items():
+        annual = data["annual"][k]
+        for name, s in annual.items():
+            if name == "balanced":
+                require(s["earlier"]["complete"] == s["test"]["complete"], "Changed annual panel")
+                for comp in s.values():
+                    paired(comp)
+            else:
+                paired(s)
+        require(annual["test"]["pairs"] == n, "Pair coverage")
+    for label in ("cn", "ca"):
+        require(data["annual"][label]["test"]["complete"] > 0, "No complete pairs")
+        comparison = impact["sensitivity"][label]["brier"]["main"]["all"]
+        first = data["predictive"][label + "_signals"]["full"]
+        require(
+            first["n"] > 0
+            and all(comparison[k] == first[k] for k in comparison.keys() & first.keys()),
+            "Bad loss comparison",
+        )
+    line = impact["national"]
+    require(
+        line["both"]["total"] == line["feb"]["total"] + line["mar"]["total"],
+        "Nonadditive decisions",
+    )
+    broad = data["dollars"]["both"]["listed"]
+    require(
+        broad["all_dollars"] - line["partial_total"]
+        == line["both"]["total"] - line["partial_selected"]
+        == broad["full_line_dollars"],
+        "Wrong national valuation",
+    )
+    for name, values in impact["timing"].items():
+        if name == "monthly_totals":
+            continue
+        require(len({x["complete"] for x in values["fixed"].values()}) == 1, "Moving timing panel")
+        for sample in ("fixed", "varying"):
+            for x in values[sample].values():
+                paired(x)
+    require(len(impact["calendar"]["156-M"]["unavailable"]) == 12, "Missing scope changed")
+    require(
+        impact["audit"]["outcomes"]["complete"] > 0
+        and impact["audit"]["exposure"]["original"] == 3836,
+        "No independent check",
+    )
+    require(impact["timing"]["main"]["fixed"]["during"]["complete"] > 0, "No monthly panel")
+    require(
+        len(mirror["inputs"]["releases"]) == 24 and mirror["main"]["pairs"] == PAIRS["cn"],
+        "Invalid export coverage",
+    )
+    require(any(s["complete"] for s in mirror["main"]["varying"].values()), "No US comparison")
+    for mode in ("main", "dollars", "zero", "alt", "plus_hk", "unestimated", "feb", "mar"):
+        for x in mirror[mode]["varying"].values():
+            require(
+                x["complete"] + sum(x["missing"].values()) == mirror[mode]["pairs"],
+                "Incomplete mirror",
+            )
+            require(
+                x["target"]["loss"] - x["control"]["loss"] == x["target_only"] - x["control_only"],
+                "Unbalanced mirror",
+            )
+
+
+def quick():
+    source = locks()
+    data = {name: json.loads(published(name).read_bytes()) for name in OUTPUTS}
+    for year, tag in (("2023", "202501"), ("2022", "202401b")):
+        train = data["revisions"]["training"][tag]["full_given_loss"]
+        require(
+            source["release"][year]["training"]["full"] == [train["observed"], train["yes"]],
+            "Training changed",
+        )
+    rankings(data["choice"], data["falsifiers"])
+    flows(data["impact"], data["mirror"])
+    return data

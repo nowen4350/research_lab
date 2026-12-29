@@ -1,0 +1,1190 @@
+{
+  "inputs": {
+    "partners": {
+      "0": {
+        "rows": 2533,
+        "estimated_mass": 1606,
+        "missing_mass": 237,
+        "unestimated_alt_kg": 474,
+        "reported": 0
+      },
+      "156": {
+        "rows": 1232,
+        "estimated_mass": 840,
+        "missing_mass": 98,
+        "unestimated_alt_kg": 233,
+        "reported": 1232
+      },
+      "344": {
+        "rows": 699,
+        "estimated_mass": 420,
+        "missing_mass": 33,
+        "unestimated_alt_kg": 156,
+        "reported": 699
+      }
+    },
+    "releases": {
+      "202401": [
+        "2024-04-16",
+        "2024-04-16"
+      ],
+      "202402": [
+        "2024-04-25",
+        "2024-04-30"
+      ],
+      "202403": [
+        "2024-05-10",
+        "2024-05-10"
+      ],
+      "202404": [
+        "2024-06-21",
+        "2024-06-21"
+      ],
+      "202405": [
+        "2024-07-25",
+        "2024-07-25"
+      ],
+      "202406": [
+        "2024-08-09",
+        "2024-08-09"
+      ],
+      "202407": [
+        "2024-10-19",
+        "2024-10-19"
+      ],
+      "202408": [
+        "2024-11-15",
+        "2024-11-15"
+      ],
+      "202409": [
+        "2024-12-07",
+        "2024-12-07"
+      ],
+      "202410": [
+        "2025-01-22",
+        "2025-01-22"
+      ],
+      "202411": [
+        "2025-01-23",
+        "2025-01-23"
+      ],
+      "202412": [
+        "2025-02-07",
+        "2025-02-07"
+      ],
+      "202501": [
+        "2025-04-24",
+        "2025-04-24"
+      ],
+      "202502": [
+        "2025-04-25",
+        "2025-04-25"
+      ],
+      "202503": [
+        "2025-05-19",
+        "2025-05-19"
+      ],
+      "202504": [
+        "2025-06-08",
+        "2025-06-08"
+      ],
+      "202505": [
+        "2025-07-09",
+        "2025-07-09"
+      ],
+      "202506": [
+        "2025-08-10",
+        "2025-08-10"
+      ],
+      "202507": [
+        "2025-09-10",
+        "2025-09-10"
+      ],
+      "202508": [
+        "2026-01-20",
+        "2026-01-20"
+      ],
+      "202509": [
+        "2026-01-25",
+        "2026-01-25"
+      ],
+      "202510": [
+        "2026-01-20",
+        "2026-01-20"
+      ],
+      "202511": [
+        "2026-04-18",
+        "2026-05-01"
+      ],
+      "202512": [
+        "2026-04-18",
+        "2026-05-01"
+      ]
+    }
+  },
+  "agreement": {
+    "product_years": 212,
+    "cn_annual": 164,
+    "usd_common": 46,
+    "usd_within_10pct": 11,
+    "kg_common": 39,
+    "kg_within_10pct": 4,
+    "common_event": 13,
+    "same_loss": 11,
+    "export_loss": 6,
+    "import_loss": 4
+  },
+  "main": {
+    "pairs": 53,
+    "varying": {
+      "jan": {
+        "complete": 8,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 8,
+          "other_loss": 1,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 2,
+          "other_positive_base": 8,
+          "other_loss": 4,
+          "isolated": 0
+        },
+        "loss_gap": -0.125,
+        "target_only": 1,
+        "control_only": 2,
+        "share_gap": 0.0521703,
+        "missing": {
+          "missing_weight": 5,
+          "missing_route": 35,
+          "small": 5
+        }
+      },
+      "march": {
+        "complete": 10,
+        "target": {
+          "loss": 4,
+          "other_positive_base": 10,
+          "other_loss": 2,
+          "isolated": 2
+        },
+        "control": {
+          "loss": 2,
+          "other_positive_base": 10,
+          "other_loss": 1,
+          "isolated": 2
+        },
+        "loss_gap": 0.2,
+        "target_only": 4,
+        "control_only": 2,
+        "share_gap": 0.0371035,
+        "missing": {
+          "missing_weight": 6,
+          "missing_route": 32,
+          "small": 5
+        }
+      },
+      "jun_oct": {
+        "complete": 6,
+        "target": {
+          "loss": 3,
+          "other_positive_base": 6,
+          "other_loss": 1,
+          "isolated": 3
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 6,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "loss_gap": 0.3333333,
+        "target_only": 3,
+        "control_only": 1,
+        "share_gap": 0.1016852,
+        "missing": {
+          "missing_route": 43,
+          "missing_weight": 4
+        }
+      },
+      "nov_dec": {
+        "complete": 7,
+        "target": {
+          "loss": 4,
+          "other_positive_base": 7,
+          "other_loss": 1,
+          "isolated": 4
+        },
+        "control": {
+          "loss": 4,
+          "other_positive_base": 7,
+          "other_loss": 0,
+          "isolated": 4
+        },
+        "loss_gap": 0.0,
+        "target_only": 2,
+        "control_only": 2,
+        "share_gap": 0.0151693,
+        "missing": {
+          "missing_route": 43,
+          "missing_weight": 1,
+          "small": 2
+        }
+      },
+      "year": {
+        "complete": 3,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 3,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 3,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.3333333,
+        "target_only": 1,
+        "control_only": 0,
+        "share_gap": 0.0108778,
+        "missing": {
+          "missing_route": 46,
+          "missing_weight": 4
+        }
+      }
+    },
+    "fixed": {
+      "jan": {
+        "complete": 4,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 4,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 2,
+          "isolated": 0
+        },
+        "loss_gap": -0.25,
+        "target_only": 0,
+        "control_only": 1,
+        "share_gap": 0.006465
+      },
+      "march": {
+        "complete": 4,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "loss_gap": 0.0,
+        "target_only": 1,
+        "control_only": 1,
+        "share_gap": 0.1246892
+      },
+      "jun_oct": {
+        "complete": 4,
+        "target": {
+          "loss": 2,
+          "other_positive_base": 4,
+          "other_loss": 1,
+          "isolated": 2
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 4,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.5,
+        "target_only": 2,
+        "control_only": 0,
+        "share_gap": 0.1441367
+      },
+      "nov_dec": {
+        "complete": 4,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 1,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 3,
+          "other_positive_base": 4,
+          "other_loss": 0,
+          "isolated": 3
+        },
+        "loss_gap": -0.5,
+        "target_only": 0,
+        "control_only": 2,
+        "share_gap": 0.0628684
+      }
+    }
+  },
+  "dollars": {
+    "pairs": 53,
+    "varying": {
+      "jan": {
+        "complete": 11,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 11,
+          "other_loss": 1,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 11,
+          "other_loss": 3,
+          "isolated": 0
+        },
+        "loss_gap": 0.0,
+        "target_only": 1,
+        "control_only": 1,
+        "share_gap": 0.0382095,
+        "missing": {
+          "missing_route": 39,
+          "small": 3
+        }
+      },
+      "march": {
+        "complete": 13,
+        "target": {
+          "loss": 4,
+          "other_positive_base": 13,
+          "other_loss": 0,
+          "isolated": 4
+        },
+        "control": {
+          "loss": 2,
+          "other_positive_base": 13,
+          "other_loss": 2,
+          "isolated": 1
+        },
+        "loss_gap": 0.1538462,
+        "target_only": 4,
+        "control_only": 2,
+        "share_gap": 0.0120499,
+        "missing": {
+          "missing_route": 37,
+          "small": 3
+        }
+      },
+      "jun_oct": {
+        "complete": 8,
+        "target": {
+          "loss": 4,
+          "other_positive_base": 8,
+          "other_loss": 1,
+          "isolated": 4
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 8,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "loss_gap": 0.375,
+        "target_only": 4,
+        "control_only": 1,
+        "share_gap": 0.0738027,
+        "missing": {
+          "missing_route": 45
+        }
+      },
+      "nov_dec": {
+        "complete": 8,
+        "target": {
+          "loss": 4,
+          "other_positive_base": 8,
+          "other_loss": 1,
+          "isolated": 4
+        },
+        "control": {
+          "loss": 4,
+          "other_positive_base": 8,
+          "other_loss": 0,
+          "isolated": 4
+        },
+        "loss_gap": 0.0,
+        "target_only": 3,
+        "control_only": 3,
+        "share_gap": 0.0320126,
+        "missing": {
+          "missing_route": 43,
+          "small": 2
+        }
+      },
+      "year": {
+        "complete": 5,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 5,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 5,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.2,
+        "target_only": 1,
+        "control_only": 0,
+        "share_gap": 0.0074867,
+        "missing": {
+          "missing_route": 48
+        }
+      }
+    }
+  },
+  "zero": {
+    "pairs": 53,
+    "varying": {
+      "jan": {
+        "complete": 10,
+        "target": {
+          "loss": 2,
+          "other_positive_base": 10,
+          "other_loss": 1,
+          "isolated": 2
+        },
+        "control": {
+          "loss": 3,
+          "other_positive_base": 10,
+          "other_loss": 5,
+          "isolated": 0
+        },
+        "loss_gap": -0.1,
+        "target_only": 2,
+        "control_only": 3,
+        "share_gap": 0.0165711,
+        "missing": {
+          "missing_weight": 6,
+          "missing_route": 32,
+          "small": 5
+        }
+      },
+      "march": {
+        "complete": 13,
+        "target": {
+          "loss": 5,
+          "other_positive_base": 13,
+          "other_loss": 3,
+          "isolated": 3
+        },
+        "control": {
+          "loss": 5,
+          "other_positive_base": 13,
+          "other_loss": 1,
+          "isolated": 5
+        },
+        "loss_gap": 0.0,
+        "target_only": 4,
+        "control_only": 4,
+        "share_gap": 0.033321,
+        "missing": {
+          "missing_weight": 7,
+          "missing_route": 28,
+          "small": 5
+        }
+      },
+      "jun_oct": {
+        "complete": 9,
+        "target": {
+          "loss": 4,
+          "other_positive_base": 9,
+          "other_loss": 1,
+          "isolated": 4
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 9,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "loss_gap": 0.3333333,
+        "target_only": 4,
+        "control_only": 1,
+        "share_gap": 0.0657716,
+        "missing": {
+          "missing_weight": 5,
+          "missing_route": 39
+        }
+      },
+      "nov_dec": {
+        "complete": 12,
+        "target": {
+          "loss": 8,
+          "other_positive_base": 12,
+          "other_loss": 2,
+          "isolated": 8
+        },
+        "control": {
+          "loss": 5,
+          "other_positive_base": 12,
+          "other_loss": 2,
+          "isolated": 4
+        },
+        "loss_gap": 0.25,
+        "target_only": 5,
+        "control_only": 2,
+        "share_gap": 0.0167817,
+        "missing": {
+          "missing_weight": 3,
+          "missing_route": 36,
+          "small": 2
+        }
+      },
+      "year": {
+        "complete": 6,
+        "target": {
+          "loss": 3,
+          "other_positive_base": 6,
+          "other_loss": 0,
+          "isolated": 3
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 6,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "loss_gap": 0.3333333,
+        "target_only": 2,
+        "control_only": 0,
+        "share_gap": -0.000608,
+        "missing": {
+          "missing_weight": 5,
+          "missing_route": 42
+        }
+      }
+    }
+  },
+  "alt": {
+    "pairs": 53,
+    "varying": {
+      "jan": {
+        "complete": 1,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.0,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": 0.0807739,
+        "missing": {
+          "missing_weight": 32,
+          "missing_route": 18,
+          "small": 2
+        }
+      },
+      "march": {
+        "complete": 1,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.0,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": -0.0145472,
+        "missing": {
+          "missing_weight": 38,
+          "missing_route": 12,
+          "small": 2
+        }
+      },
+      "jun_oct": {
+        "complete": 1,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.0,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": -0.1315598,
+        "missing": {
+          "missing_route": 10,
+          "missing_weight": 42
+        }
+      },
+      "nov_dec": {
+        "complete": 1,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 1.0,
+        "target_only": 1,
+        "control_only": 0,
+        "share_gap": -0.1458434,
+        "missing": {
+          "missing_route": 10,
+          "missing_weight": 42
+        }
+      },
+      "year": {
+        "complete": 1,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.0,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": -0.101779,
+        "missing": {
+          "missing_route": 22,
+          "missing_weight": 30
+        }
+      }
+    }
+  },
+  "plus_hk": {
+    "pairs": 53,
+    "varying": {
+      "jan": {
+        "complete": 2,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 2,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 2,
+          "other_loss": 1,
+          "isolated": 0
+        },
+        "loss_gap": -0.5,
+        "target_only": 0,
+        "control_only": 1,
+        "share_gap": -0.0066451,
+        "missing": {
+          "missing_route": 47,
+          "small": 1,
+          "missing_weight": 3
+        }
+      },
+      "march": {
+        "complete": 2,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 2,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 2,
+          "other_loss": 1,
+          "isolated": 0
+        },
+        "loss_gap": 0.5,
+        "target_only": 1,
+        "control_only": 0,
+        "share_gap": 0.0464173,
+        "missing": {
+          "missing_route": 47,
+          "small": 2,
+          "missing_weight": 2
+        }
+      },
+      "jun_oct": {
+        "complete": 1,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 1.0,
+        "target_only": 1,
+        "control_only": 0,
+        "share_gap": -0.0043491,
+        "missing": {
+          "missing_route": 49,
+          "missing_weight": 3
+        }
+      },
+      "nov_dec": {
+        "complete": 1,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "loss_gap": 0.0,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": 0.0029857,
+        "missing": {
+          "missing_route": 51,
+          "missing_weight": 1
+        }
+      },
+      "year": {
+        "complete": 0,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 0,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 0,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": null,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": null,
+        "missing": {
+          "missing_route": 51,
+          "missing_weight": 2
+        }
+      }
+    }
+  },
+  "unestimated": {
+    "pairs": 53,
+    "varying": {
+      "jan": {
+        "complete": 0,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 0,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 0,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": null,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": null,
+        "missing": {
+          "missing_weight": 32,
+          "missing_route": 18,
+          "small": 3
+        }
+      },
+      "march": {
+        "complete": 1,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.0,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": -0.0145472,
+        "missing": {
+          "missing_weight": 30,
+          "missing_route": 20,
+          "small": 2
+        }
+      },
+      "jun_oct": {
+        "complete": 0,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 0,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 0,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": null,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": null,
+        "missing": {
+          "missing_route": 14,
+          "missing_weight": 39
+        }
+      },
+      "nov_dec": {
+        "complete": 1,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 1.0,
+        "target_only": 1,
+        "control_only": 0,
+        "share_gap": -0.1458434,
+        "missing": {
+          "missing_route": 13,
+          "missing_weight": 38,
+          "small": 1
+        }
+      },
+      "year": {
+        "complete": 0,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 0,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 0,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": null,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": null,
+        "missing": {
+          "missing_route": 24,
+          "missing_weight": 29
+        }
+      }
+    }
+  },
+  "feb": {
+    "pairs": 26,
+    "varying": {
+      "jan": {
+        "complete": 4,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 4,
+          "other_loss": 1,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 3,
+          "isolated": 0
+        },
+        "loss_gap": -0.25,
+        "target_only": 0,
+        "control_only": 1,
+        "share_gap": 0.1275708,
+        "missing": {
+          "missing_route": 18,
+          "small": 2,
+          "missing_weight": 2
+        }
+      },
+      "march": {
+        "complete": 5,
+        "target": {
+          "loss": 2,
+          "other_positive_base": 5,
+          "other_loss": 2,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 5,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "loss_gap": 0.2,
+        "target_only": 2,
+        "control_only": 1,
+        "share_gap": 0.0743147,
+        "missing": {
+          "missing_route": 13,
+          "small": 4,
+          "missing_weight": 4
+        }
+      },
+      "jun_oct": {
+        "complete": 4,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 1,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "loss_gap": 0.0,
+        "target_only": 1,
+        "control_only": 1,
+        "share_gap": 0.1650896,
+        "missing": {
+          "missing_route": 20,
+          "missing_weight": 2
+        }
+      },
+      "nov_dec": {
+        "complete": 4,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 1,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 2,
+          "other_positive_base": 4,
+          "other_loss": 0,
+          "isolated": 2
+        },
+        "loss_gap": -0.25,
+        "target_only": 1,
+        "control_only": 2,
+        "share_gap": 0.0579695,
+        "missing": {
+          "missing_route": 22
+        }
+      },
+      "year": {
+        "complete": 2,
+        "target": {
+          "loss": 0,
+          "other_positive_base": 2,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 2,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 0.0,
+        "target_only": 0,
+        "control_only": 0,
+        "share_gap": 0.0143044,
+        "missing": {
+          "missing_route": 22,
+          "missing_weight": 2
+        }
+      }
+    }
+  },
+  "mar": {
+    "pairs": 27,
+    "varying": {
+      "jan": {
+        "complete": 4,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 4,
+          "other_loss": 1,
+          "isolated": 0
+        },
+        "loss_gap": 0.0,
+        "target_only": 1,
+        "control_only": 1,
+        "share_gap": -0.0232303,
+        "missing": {
+          "missing_weight": 3,
+          "missing_route": 17,
+          "small": 3
+        }
+      },
+      "march": {
+        "complete": 5,
+        "target": {
+          "loss": 2,
+          "other_positive_base": 5,
+          "other_loss": 0,
+          "isolated": 2
+        },
+        "control": {
+          "loss": 1,
+          "other_positive_base": 5,
+          "other_loss": 1,
+          "isolated": 1
+        },
+        "loss_gap": 0.2,
+        "target_only": 2,
+        "control_only": 1,
+        "share_gap": -0.0001076,
+        "missing": {
+          "missing_weight": 2,
+          "missing_route": 19,
+          "small": 1
+        }
+      },
+      "jun_oct": {
+        "complete": 2,
+        "target": {
+          "loss": 2,
+          "other_positive_base": 2,
+          "other_loss": 0,
+          "isolated": 2
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 2,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 1.0,
+        "target_only": 2,
+        "control_only": 0,
+        "share_gap": -0.0251236,
+        "missing": {
+          "missing_route": 23,
+          "missing_weight": 2
+        }
+      },
+      "nov_dec": {
+        "complete": 3,
+        "target": {
+          "loss": 3,
+          "other_positive_base": 3,
+          "other_loss": 0,
+          "isolated": 3
+        },
+        "control": {
+          "loss": 2,
+          "other_positive_base": 3,
+          "other_loss": 0,
+          "isolated": 2
+        },
+        "loss_gap": 0.3333333,
+        "target_only": 1,
+        "control_only": 0,
+        "share_gap": -0.0418977,
+        "missing": {
+          "missing_route": 21,
+          "missing_weight": 1,
+          "small": 2
+        }
+      },
+      "year": {
+        "complete": 1,
+        "target": {
+          "loss": 1,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 1
+        },
+        "control": {
+          "loss": 0,
+          "other_positive_base": 1,
+          "other_loss": 0,
+          "isolated": 0
+        },
+        "loss_gap": 1.0,
+        "target_only": 1,
+        "control_only": 0,
+        "share_gap": 0.0040248,
+        "missing": {
+          "missing_route": 24,
+          "missing_weight": 2
+        }
+      }
+    }
+  }
+}

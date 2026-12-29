@@ -55,7 +55,7 @@ def propose(path, requests):
     }
 
 
-def parse(f, reporter, period, group):
+def parse(f, reporter, period, group, *, flow="M", partners=(0, US)):
     obj = json.loads(f.read_bytes(), parse_float=Decimal)
     data = obj["data"]
     if obj.get("error") or not isinstance(data, list) or not 0 < len(data) == obj["count"] < 500:
@@ -71,12 +71,12 @@ def parse(f, reporter, period, group):
         if not (
             r["typeCode"] == "C"
             and r["freqCode"] == freq
-            and r["flowCode"] == "M"
+            and r["flowCode"] == flow
             and r["customsCode"] == "C00"
             and r["motCode"] == r["partner2Code"] == 0
             and int(r["period"]) == period
             and r["reporterCode"] == reporter
-            and partner in {0, US}
+            and partner in partners
             and r["cmdCode"] in group
             and r["aggrLevel"] == 6
             and r["classificationCode"] == "H6"
