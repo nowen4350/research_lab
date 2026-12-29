@@ -66,6 +66,7 @@ PDF = {
     "X2018": {
         19: ["17.0 million tons"],
         32: ["four slab casters", "two slab casters"],
+        50: ["Edgar Thomson Plant Braddock, Pennsylvania Slabs", "Irvin Plant West Mifflin"],
         154: ["11,893", "10,820", "15,911"],
     },
     "X2019": {

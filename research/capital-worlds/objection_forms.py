@@ -187,6 +187,7 @@ class Offer:
     chem: tuple
     dims: tuple
     capability_note: str = ""
+    dravosburg: bool = False
 
 
 def decode_request(d):
@@ -258,6 +259,7 @@ def decode_objection(d):
         chemistry(d, False),
         dimensions(d, False),
         d.get("C42", ""),
+        "DRAVOSBURG" in d.get("D27", ""),
     )
 
 

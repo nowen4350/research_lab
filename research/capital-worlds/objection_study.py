@@ -190,6 +190,84 @@ def independent(external, conduct):
     )
 
 
+def reserve(record):
+    tapes = record["customs"]
+    require(
+        len(tapes["tape_audit"]) == 10
+        and sum(x["detail"] for x in tapes["tape_audit"].values()) == 143455,
+        "Port checks",
+    )
+    a = tapes["early"]["two_years"]
+    close(sum(a["by_origin_la_t"].values()), a["la_either_t"])
+    require(
+        0
+        < a["la_duty_cell_t"]
+        < a["la_either_t"]
+        < a["west_broad_plus_unknown_t"]
+        < a["us_broad_duty_t"]
+        < 1373000
+        < min(a["us_t"], a["la_any_origin_t"]),
+        "Port geography",
+    )
+    for s in record["production"].values():
+        for r in s["corners"].values():
+            require(
+                r["max_error_t"] < 1e-5 and (r["largest_gap_t"] == 0) == r["guaranteed"],
+                "Unverified monthly coverage",
+            )
+    site = record["production"]["site"]
+    require(
+        site["corners"]["la"]["guaranteed"]
+        and not site["corners"]["la_14k"]["guaranteed"]
+        and record["production"]["late_letter"]["corners"]["la_duty_9k_half"]["guaranteed"],
+        "Merchant ceiling sensitivity",
+    )
+    d = record["candidates"]
+    denom = int(d["all_count"])
+    require(denom > int(d["both_origins_count"]) > 0 and d["matched_items"] == 139, "Court menu")
+    for key in ("relaxed", "width", "native", "literal"):
+        r = d[key]
+        for g in r["schedules"].values():
+            lo, hi = int(g["sufficient_count"]), int(g["at_most_count"])
+            require(0 < lo <= hi <= int(r["routable_count"]) <= denom, "Subset counts")
+            close(lo / denom, g["share_range"][0])
+            close(hi / denom, g["share_range"][1])
+    for alt in record["late_candidates"].values():
+        require(sum(alt["by_alloy_t"].values()) == alt["possible_14_sets"] > 0, "Later subset")
+    x = record["exchange"]
+    require(
+        x["thin"] == x["dravosburg"] == 27 and (x["inner_parcels"], x["outer_parcels"]) == (19, 16),
+        "Plant naming or cutoff",
+    )
+    for i, key in enumerate(("one", "two"), 1):
+        q = x[key]
+        require(
+            q["denied"] == q["count"] == 31
+            and q["same"] == 31 - i
+            and q["t"] == 1373000
+            and q["easy"]["ratio"] > 1 > q["hard"]["ratio"]
+            and q["easy_rounded"]["ratio"] > 1 > q["hard_rounded"]["ratio"]
+            and q["extra_route_hard_inner"]["ratio"] > 1
+            and q["hard_all_year"]["ratio"] > 1
+            and int(q["stems_separating"]) >= int(q["different_stems_at_chosen_total"]) > 0,
+            "Exchange falsifier",
+        )
+        close(q["valley_t"][1] - q["valley_t"][0], q["swap_t"])
+        for j, k in enumerate(("easy", "hard")):
+            result = q[k]
+            demand, cap = result["annual_bounds_t"]["valley"]
+            close(demand, q["valley_t"][j] * (19 if j == 0 else 16) / 45, 0.001)
+            close(result["ratio"] * demand, cap, 0.002)
+            require(result["flow_gap_t"] < 1e-5 and result["residual"] < 1e-6, "Exchange flow")
+        close(q["common_call_ceiling"], q["hard"]["ratio"])
+    z = x["smooth"]
+    require(
+        z["valley_t"][0] < z["lower_valley_t"] < z["upper_valley_t"] < z["valley_t"][1]
+        and z["optimized_hard_outer"]["ratio"] > 1,
+        "Timing of historical output",
+    )
+
+
 def check():
     counts = check_scores()
     tables = {}
@@ -200,6 +278,7 @@ def check():
     accounting(tables["accounting"])
     allocation(tables["allocation"], tables["geometry"], tables["cadence"])
     independent(tables["external"], tables["conduct"])
+    reserve(tables["reserve"])
     print(
         f"Checked {len(pins())} pin definitions, {len(LOCKS)} lock chains, "
         f"{sum(counts.values())} held probabilities by digest and {len(tables)} exploratory tables",

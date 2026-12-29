@@ -294,3 +294,79 @@ def test_ratio_and_shift_independent_parcel_inventory():
     got = optimistic["annual_bounds_t"]["granite"][1] - cadence["annual_bounds_t"]["granite"][1]
     assert got == pytest.approx(0.49 * UNIT, abs=0.002)
     assert optimistic["ratio"] >= cadence["ratio"]
+
+
+def test_robust_brackets_and_independent_plant_cut():
+    from dataclasses import replace
+
+    from objection_cadence import calendar
+    from objection_exchange import INNER, OUTER, RESERVE
+    from test_objection_supply import order
+
+    targets = {2018: ([2784, 2841, 2933], [5626, 8558]), 2019: ([3075, 2984, 2783], [6059, 8842])}
+    for volume in (200000, 500000, 650000, 700000):
+        x = order(1, volume)
+        x.form.shipments = 45
+        a = replace(x, sites=("valley",))
+        b = replace(x, sites=("gary", "granite"), tonnes=1373000 - volume)
+        inside, outside = [
+            calendar([a, b], targets, bracket=w, call_t=1373000, network=True)
+            for w in (INNER, OUTER)
+        ]
+        assert inside["ratio"] <= outside["ratio"]
+        for p, j in ((inside, 19), (outside, 16)):
+            assert p["flow_gap_t"] < 1e-5
+            assert p["ratio"] * j * volume / 45 <= RESERVE + 0.01
+            if volume >= 500000:
+                assert p["ratio"] == pytest.approx(RESERVE * 45 / (j * volume), abs=1e-7)
+    with pytest.raises(ValueError):
+        calendar([a, b], targets, call_t=1373001)
+    with pytest.raises(ValueError):
+        calendar([a, b], targets, call_t=1373000, valley_rounding=-0.3, granite_rounding=-0.3)
+
+
+def test_merchant_network_against_independent_linprog():
+    from datetime import date, timedelta
+
+    from objection_flow import Lot, Rate
+    from objection_reserve import shared
+    from scipy.optimize import linprog
+
+    rng = np.random.default_rng(201818)
+    first = date(2018, 8, 29)
+    sites = ("A", "B", "C")
+    days = [first + timedelta(i) for i in range(7)]
+    for _ in range(22):
+        supply = rng.integers(1, 5, (3, 6))
+        rates = [
+            Rate(site, days[j], days[j + 1], supply[i, j])
+            for i, site in enumerate(sites)
+            for j in range(6)
+        ]
+        jobs = []
+        for _i in range(7):
+            lo, hi = sorted(rng.choice(7, 2, replace=False))
+            jobs.append(
+                Lot(
+                    days[lo],
+                    days[hi],
+                    tuple(rng.choice(sites, int(rng.integers(1, 4)), replace=False)),
+                    float(rng.uniform(1, 14)),
+                )
+            )
+        cap = rng.integers(3, 18)
+        got, err = shared(jobs, rates, cap)
+        edges = [
+            (i, j, k)
+            for i, lot in enumerate(jobs)
+            for j, s in enumerate(sites)
+            if s in lot.plants
+            for k, d in enumerate(days[:-1])
+            if lot.start <= d < lot.end
+        ]
+        limits = [[i == p for i, j, k in edges] for p in range(len(jobs))]
+        limits.extend([[(j, k) == (u, v) for i, j, k in edges] for u in range(3) for v in range(6)])
+        limits.extend([[days[k].month == m for i, j, k in edges] for m in (8, 9)])
+        budget = [lot.demand for lot in jobs] + list(supply.ravel()) + [cap, cap]
+        sol = linprog(-np.ones(len(edges)), A_ub=np.array(limits, dtype=float), b_ub=budget)
+        assert sol.success and abs(got + sol.fun) < 1e-6 and err < 1e-6

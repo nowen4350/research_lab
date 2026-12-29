@@ -81,6 +81,9 @@ def calendar(
     network=False,
     shift=False,
     granite_rounding=0.0,
+    valley_rounding=0.0,
+    call_t=CSI_TOTAL,
+    bracket=None,
 ):
     """Maximize a common call ratio or the volume of a freely chosen basket.
 
@@ -96,11 +99,17 @@ def calendar(
     if shift and not free:
         raise ValueError("Mix shifts require flexible demand")
     jobs = collapse(items, lag)
-    target = CSI_TOTAL / UNIT
+    target = call_t / UNIT
     face = fsum(x.demand for x in jobs) / UNIT
-    if face < target or (parcels == 45 and any(x.form.shipments != 45 for x in items)):
+    if not 0 < target <= face or (parcels == 45 and any(x.form.shipments != 45 for x in items)):
         raise ValueError("Unsupported menu")
-    due = [deadlines(job.start, parcels, lead, transit) for job in jobs]
+    if bracket is None:
+        due = [deadlines(job.start, parcels, lead, transit) for job in jobs]
+    else:
+        # Bound all unknown individual dates. Keep distinct site constraints.
+        release, reference = bracket
+        jobs = [Lot(release, j.end, j.plants, j.demand) for j in jobs]
+        due = [deadlines(reference, parcels, lead, transit) for job in jobs]
     parts = [
         Lot(job.start, t, job.plants, job.demand / parcels)
         for job, ds in zip(jobs, due, strict=True)
@@ -109,12 +118,19 @@ def calendar(
     base, delta = ramp(parts, early=early)
     slots = capacity(base, delta, alpha)
     ledger = production(slots, targets)
-    if abs(granite_rounding) >= 0.5:
+    if (
+        max(abs(granite_rounding), abs(valley_rounding), abs(granite_rounding + valley_rounding))
+        >= 0.5
+    ):
         raise ValueError("Outside nearest-thousand rounding")
-    # Opposite errors at Gary and Granite keep aggregate output fixed.
+    # Opposite errors at Gary keep aggregate output fixed.
     ledger.target = ledger.target.astype(float)
     before = float(ledger.target.sum())
-    offsets = {"granite": granite_rounding, "gary": -granite_rounding}
+    offsets = {
+        "granite": granite_rounding,
+        "valley": valley_rounding,
+        "gary": -granite_rounding - valley_rounding,
+    }
     for site, difference in offsets.items():
         row = [int(s == site and a.year == 2018) for s, a, b, w in slots]
         [index] = np.flatnonzero((ledger.eq == row).all(axis=1))
@@ -189,7 +205,7 @@ def calendar(
         options={"primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9},
     )
     err = verify(fit, c, a, b, u, v, bounds)
-    amount = CSI_TOTAL if shift else -fit.fun * (UNIT if free else CSI_TOTAL)
+    amount = call_t if shift else -fit.fun * (UNIT if free else call_t)
     checked = None
     if network and not free:
         rates = cover_rates(slots, fit.x[: len(slots)], 1.0)
@@ -208,7 +224,7 @@ def calendar(
         annual = fsum(w for s, a, b, w in slots if s == site and b <= boundary)
         residual = (annual - OUTPUT[2018][site] - offsets.get(site, 0.0)) * UNIT
         cuts[site] = [round(demand, 3), round(residual, 3)]
-        if not free and demand * amount / CSI_TOTAL > residual + 1e-5:
+        if not free and demand * amount / call_t > residual + 1e-5:
             raise ArithmeticError("Annual bound exceeded")
     return {
         "items": len(items),
@@ -218,7 +234,7 @@ def calendar(
         "flow_gap_t": round(float(checked), 8) if checked is not None else None,
         "residual": round(err, 11),
         "annual_bounds_t": cuts,
-        "ratio": round(float(amount / CSI_TOTAL), 9),
+        "ratio": round(float(amount / call_t), 9),
         "possible_t": round(float(amount), 3),
         "reoptimized_mix": bool(free),
         "min_tonnes_reassigned": round(float(fit.fun) * UNIT, 3) if shift else None,

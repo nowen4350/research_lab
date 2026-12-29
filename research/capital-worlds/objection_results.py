@@ -10,14 +10,17 @@ import objection_csi
 import objection_customs
 import objection_dependence
 import objection_evidence
+import objection_exchange
 import objection_forms
 import objection_geometry
+import objection_harbor
 import objection_ledger
 import objection_overlap
 import objection_portal
 import objection_primal
 import objection_quarters
 import objection_recover
+import objection_reserve
 import objection_sources
 import objection_supply
 import objection_tubes
@@ -27,7 +30,7 @@ from objection_forms import CSI
 from objection_inputs import PREFIX, old_book
 from objection_release import artifact, exact
 
-EXHIBITS = ("accounting", "allocation", "geometry", "cadence", "external", "conduct")
+EXHIBITS = ("accounting", "allocation", "geometry", "cadence", "external", "conduct", "reserve")
 
 
 def canonical(value):
@@ -182,8 +185,15 @@ def rebuild(root, work, compare=True):
         },
         compare,
     )
-    del first, inputs, held
+    del first, held
     episodes = objection_portal.episodes(root)
+    harbor = objection_harbor.investigation(root, episodes)
+    reserve = objection_reserve.investigate(book, inputs, source, episodes, harbor)
+    reserve["exchange"] = objection_exchange.investigate(
+        book, inputs, source, reserve["production"]
+    )
+    save(work, "reserve", reserve, compare)
+    del inputs
     save(
         work,
         "external",
