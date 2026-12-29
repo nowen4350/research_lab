@@ -193,6 +193,7 @@ def marked(law, positions, counts, grants):
 
 def forward(plan, train, test, pairs):
     from filing_hurdle import diagnostics, envelope
+    from filing_order import fair
 
     split = plan.split
     p = np.array([m.prior for m in train.menu + test.menu])
@@ -227,6 +228,7 @@ def forward(plan, train, test, pairs):
         result[key] = forecasts
         if key == "held":
             result["opponents"] = diagnostics(plan, train, test, law, a)
+            result["calibration"] = fair(train, test, states.opening()[pos], a)
     active = np.flatnonzero(test.counts)
     k = test.counts[active]
     pos = active + split

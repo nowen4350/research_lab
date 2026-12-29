@@ -52,6 +52,7 @@ def check(root, train, test):
     import numpy as np
     from filing_game import binary_fit
     from filing_metrics import paired, score
+    from filing_order import VARIED, challenge
     from filing_predict import Scale, design
     from scipy.special import expit
 
@@ -81,7 +82,7 @@ def check(root, train, test):
     add = np.flatnonzero((raw[:split] != scalar[:split]).any(axis=0))
     update = Scale.learn(raw[:split, add]).apply(raw[:, add])
     both = np.column_stack((previous, update))
-    if not len(add) or not sectors.shape[1]:
+    if tuple(add) != VARIED or not sectors.shape[1]:
         raise ValueError("Insufficient activity measurements")
     out = {}
     for stage in ("file", "early", "grant", "any"):
@@ -106,13 +107,14 @@ def check(root, train, test):
             "score": score(test.y[stage], pred),
             "advantage": paired(test.y[stage], pred, "game", "combined", {"hs4": groups}),
         }
-    updated = update_games(train, test, update, both)
+    updated, late_file, late_mark = update_games(train, test, update, both)
     return {
         "schedules": schedules,
         "cards": total,
         "april": april.checks,
         "scores": out,
         "updated": updated,
+        "order": challenge(train, test, raw, late_file, late_mark),
     }
 
 
@@ -207,7 +209,7 @@ def update_games(train, test, extra, activity):
                 for name in ("game", "private", "full")
             },
         }
-    return out
+    return out, pred_file, pred_mark
 
 
 def proofless_fit(x, p, k, g):

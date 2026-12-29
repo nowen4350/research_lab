@@ -269,3 +269,18 @@ def test_grant_support_and_missing_switches():
     data["1"]["switch"]["high"]["odds"] = 0.99
     with pytest.raises(ValueError, match="statement switch"):
         validate(result)
+
+
+def test_rank_exchange_and_fair_folds():
+    from filing_study import check, validate
+
+    result = check()
+    swap = result["challenges"]["vintages"]["order"]["annual"]["file"]["exchange"]["activity"]
+    swap["ordering"] += 0.01
+    with pytest.raises(ValueError, match="order contribution"):
+        validate(result)
+    swap["ordering"] -= 0.01
+    fair = result["pooling"]["forward"]["calibration"]
+    fair["splits"][0]["products"] -= 1
+    with pytest.raises(ValueError, match="cross-fit groups"):
+        validate(result)

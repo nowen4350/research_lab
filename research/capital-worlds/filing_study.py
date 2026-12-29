@@ -144,6 +144,51 @@ def validate(result):
         raise ValueError("Claim response changed")
     check_repetition(answers, result["repetition"])
     check_pool(result["pooling"])
+    check_order(core, challenges["vintages"], result["pooling"]["forward"])
+
+
+def check_order(core, late, forward):
+    equal = forward["calibration"]
+    if (
+        len(equal["splits"]) != 5
+        or any(z["residual"] >= 1e-12 for z in equal["splits"])
+        or sum(z["products"] for z in equal["splits"]) != core["development"]["file"]["n"]
+        or sum(z["first"] for z in equal["splits"]) != core["development"]["grant"]["n"]
+    ):
+        raise ValueError("Mismatched cross-fit groups")
+    for task in ("file", "grant"):
+        target = core["held"][task]
+        fair = equal[task]["held"]
+        game = "game_post" if task == "grant" else "game"
+        if (
+            fair["values"]["game"] != target["values"][game]
+            or fair["values"]["private"] != forward["held"][task]["values"]["private"]
+            or equal[task]["development_out_of_fold"]["n"] != core["development"][task]["n"]
+        ):
+            raise ValueError("Mismatched fold scoring")
+        for vintage, analysis in late["order"].items():
+            table = analysis[task]
+            original = target if vintage == "annual" else late["updated"][task]["score"]
+            if analysis["folds"] != 134 or table["score"]["n"] != original["n"]:
+                raise ValueError("Different calibration population")
+            for key, block in table["exchange"].items():
+                gain = original["values"][key][0] - table["score"]["values"]["game"][0]
+                if (
+                    abs(gain - block["gain"]) > 1e-8
+                    or abs(block["gain"] - block["ordering"] - block["distribution"]) > 1e-8
+                ):
+                    raise ValueError("Missing order contribution")
+        for label, coeff in equal[task]["calibration"].items():
+            pairs = equal[task]["pairs"][label]
+            observed = fair["values"][label + "_adjusted"][3] - fair["values"][label][3]
+            if (
+                coeff[1] <= 0
+                or pairs["gap"] >= 1e-12
+                or pairs["n"] != target["yes"] * (target["n"] - target["yes"])
+                or not 0 <= pairs["changed"] <= pairs["n"]
+                or abs(pairs["auc_change"] - observed) > 1e-8
+            ):
+                raise ValueError("Calibration changed ranking")
 
 
 def check_vintages(core, report):

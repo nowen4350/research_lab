@@ -805,3 +805,174 @@ def test_all_four_answer_switches_preserving_both_sides():
     actual = [delta for delta, _, _ in rectangles(hidden, terms)]
     assert len(expected) >= 2
     assert sorted(actual) == sorted(expected)
+
+
+def test_order_swap_is_symmetric_and_ties_average_loss():
+    from itertools import permutations
+
+    from filing_metrics import loss
+    from filing_order import compare, exchange, ranked_loss
+
+    a = np.array([0.3, 0.2, 0.3, 0.2, 0.1])
+    b = np.array([0.1, 0.8, 0.4, 0.2, 0.9])
+    y = np.array([0, 1, 1, 1, 0])
+    totals = []
+    for perm in permutations(range(5)):
+        if all(a[i] <= a[j] for i, j in zip(perm[:-1], perm[1:], strict=True)):
+            totals.append(loss(y[list(perm)], np.sort(b)).mean())
+    assert len(totals) == 4
+    assert ranked_loss(y, a, b) == pytest.approx(np.mean(totals))
+    ab = exchange(y, a, b)
+    ba = exchange(y, b, a)
+    for k in ("ordering", "distribution", "gain"):
+        assert ab[k] == pytest.approx(-ba[k])
+    assert ab["gain"] == pytest.approx(loss(y, b).mean() - loss(y, a).mean())
+    assert exchange(y, a, a**2)["ordering"] == pytest.approx(0.0)
+    assert exchange(y, b, b[::-1])["distribution"] == pytest.approx(0.0)
+    groups = np.array([1, 1, 1, 2, 2])
+    result = compare(y, a, b, groups)
+    deleted = [exchange(y[m], a[m], b[m]) for m in (groups == 1, groups == 2)]
+    assert result["delete"]["ordering"] == pytest.approx(sorted(d["ordering"] for d in deleted))
+    with pytest.raises(ValueError, match="ranking"):
+        ranked_loss(y, a[:3], b)
+
+
+def test_calibration_never_sees_omitted_counts_or_economics():
+    from filing_order import adjust, inputs, linear
+
+    menu = [
+        Market(
+            str(1000000000 + 1000000 * (i // 3) + i),
+            i + 1,
+            5 + i,
+            2 * i,
+            3,
+            0.3,
+            2,
+            0.25,
+            1,
+            0.5,
+            False,
+            False,
+        )
+        for i in range(15)
+    ]
+    hold = np.arange(3)
+    keep = np.arange(3, 15)
+    k = np.array([i % 5 for i in range(15)])
+    g = k // 2
+    extra = np.array([m.activity() for m in menu])
+    before = linear(menu, k, g, "full", extra, keep, hold)
+    k[hold] = 1000
+    g[hold] = 0
+    after = linear(menu, k, g, "full", extra, keep, hold)
+    assert np.array_equal(before, after)
+    train, _ = inputs(menu, keep, hold, "full", extra)
+    extra[hold] *= 10000
+    changed = [replace(m, china=999) if j < 3 else m for j, m in enumerate(menu)]
+    assert np.array_equal(train, inputs(changed, keep, hold, "full", extra)[0])
+    logits = np.array([-1.0, 0.0, 1.0])
+    b = adjust(logits, np.array([2, 5, 8]), np.full(3, 10))
+    assert b == pytest.approx([0.0, np.log(4)], abs=1e-6)
+
+
+def test_same_omitted_headings_for_game_and_controls(monkeypatch):
+    from types import SimpleNamespace
+
+    import filing_order as order
+
+    menu = [
+        Market(
+            str(1000000000 + 1000000 * (i // 2) + i),
+            50 * i,
+            80 + i,
+            2 * i,
+            3,
+            0.4,
+            3,
+            0.3,
+            1,
+            0.5,
+            False,
+            False,
+        )
+        for i in range(24)
+    ]
+    labels = order.folds(menu)
+    assert np.array_equal(order.folds(menu[::-1])[::-1], labels)
+    assert np.array_equal(labels[::2], labels[1::2])
+    assert set(labels) == set(range(5))
+    with pytest.raises(ValueError, match="five"):
+        order.folds(menu[:5])
+
+    def dummy(x, prior, k, g):
+        beta = np.zeros(2 * x.shape[1])
+        beta[0] = np.mean(k)
+        beta[x.shape[1]] = np.mean(g) - 1
+        law, _ = build(x, prior, beta, REGIMES["game"])
+        return {key: (law, np.broadcast_to(Z, law.rate.shape)) for key in ("game", "private")}, {}
+
+    monkeypatch.setattr(order, "fit_pair", dummy)
+
+    def series(switch):
+        records = []
+        for j, item in enumerate(menu):
+            if j % 2:
+                for i in range(2):
+                    yes = bool(i) or (switch and labels[j] == 0)
+                    records.append(
+                        Post(
+                            2 * j + i + 1,
+                            str(i),
+                            item.code,
+                            date(2018, 7, 15 + i),
+                            "Granted" if yes else "Denied",
+                        )
+                    )
+        first = histories(records, menu, 1)
+        index = {m.code: i for i, m in enumerate(menu)}
+        pos = np.array([index[r.post.code] for r in first])
+        return SimpleNamespace(
+            menu=menu,
+            first=first,
+            initial=np.ones(len(first), dtype=bool),
+            position=pos,
+            counts=np.bincount(pos),
+            grants=np.bincount(pos, weights=[r.post.label for r in first]),
+        )
+
+    train = series(False)
+    before, splits = order.calibration_inputs(train)
+    after, _ = order.calibration_inputs(series(True))
+    assert sum(f["first"] for f in splits) == len(train.first)
+    for stage, mask in (("file", labels == 0), ("grant", labels[train.position] == 0)):
+        for key, p in before[stage].items():
+            assert np.array_equal(p[mask], after[stage][key][mask])
+    assert np.any(before["grant"]["game"] != after["grant"]["game"])
+
+
+def test_floating_tie_audit():
+    from filing_order import check_pairs
+
+    y = np.array([1, 0, 1, 0])
+    raw = np.array([0.9, 0.9, 0.2, 0.1])
+    moved = raw.copy()
+    moved[0] = np.nextafter(raw[0], 1.0)
+    audit = check_pairs(y, raw, moved)
+    assert audit["changed"] == 1 and audit["auc_change"] == pytest.approx(1 / 8)
+    with pytest.raises(ValueError, match="Material reversal"):
+        check_pairs(y, raw, raw[::-1])
+
+
+def test_second_count_includes_all_forced_decisions():
+    from filing_assignment_check import direct, reduce_state
+
+    square = [("a", "x", 1), ("a", "y", 0), ("b", "x", 0), ("b", "y", 1)]
+    edges = square + [("b", "other", 1), ("other", "other", 0)]
+    assert direct(edges) == (2, {(a, b): 1 for a, b, _ in square})
+    assert direct(edges[1:]) == (1, {})
+    assert reduce_state(((3, 2), (2, 0)), 0, 0) == (None, 0)
+    # A single choice forces successive alternations over four margins.
+    assert reduce_state(((3, 1), (6, 1), (12, 1), (24, 1)), 1, 0) == ((), 21)
+    with pytest.raises(ValueError, match="first grants"):
+        direct(square + square)
