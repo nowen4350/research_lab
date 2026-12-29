@@ -73,3 +73,5 @@ A sharper test would use contemporaneous Chinese requests for tariff exclusions,
 ## Replay
 
 Run `just verify-tariff-test` for the saved aggregates and [nine tests](test_tariff_rank.py), including 729 bonus comparisons and all 512 three-by-three violation graphs. Run `just verify-tariff-test-data .local` with the 23 ledger inputs under `.local/tariff-test/v1/`. This rebuilds predictions and verifies their digest before decoding either outcome. It uses the offline pinned NumPy package. Run `just verify-proofs` for Lean and the [axiom checks](../../proofs/CheckTariffSwaps.lean).
+
+The [frozen release](../../releases/tariff-test-v1.json) pins the tested revision. Run `just replay tariff-test-v1 tariff-test`, `just replay tariff-test-v1 tariff-test-data` and `just replay tariff-test-v1 knowledge` with the archived inputs and package cache.
