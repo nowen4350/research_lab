@@ -3,6 +3,7 @@
 import json
 import math
 import re
+from datetime import date
 from fractions import Fraction
 from hashlib import sha256
 
@@ -84,6 +85,93 @@ def packer(folder):
     require(year26(5), "Co-pack", "over 17%", "full requirements", "weather-related shortfalls")
     require(year26(11), "can manufacturing line in September 2024")
     return rows
+
+
+def order_windows(first, later):
+    """Check filing windows in the two public decisions. These are not transit times."""
+    dates = {}
+    for line in first.splitlines():
+        if not re.match(r"^\d{6} ", line):
+            continue
+        key, m, d, y, *_ = line.split()
+        check(key not in dates, "Duplicate petition")
+        month = {"Oct.": 10, "Jan.": 1, "Mar.": 3}[m]
+        dates[key] = date(int(y), month, int(d.rstrip(",")))
+    rows = re.findall(
+        r"((?:\d{6}; )*\d{6}) (April|October|January|March) (\d+), (\d{4}) \((\d+) days\)",
+        compact(later),
+    )
+    months = {"April": 4, "October": 10, "January": 1, "March": 3}
+    durations, elapsed = [], []
+    for group, month, day, year, length in rows:
+        end = date(int(year), months[month], int(day))
+        for key in group.split("; "):
+            start = dates.pop(key, None)
+            check(start is not None and end > start, "Inconsistent deadline")
+            elapsed.append((end - start).days)
+            durations.append(int(length))
+    check(not dates and len(durations) == 8, "Incomplete filing table")
+    return {
+        "label": {str(d): durations.count(d) for d in sorted(set(durations))},
+        "date_difference": {str(d): elapsed.count(d) for d in sorted(set(elapsed))},
+    }
+
+
+def buyer_case(folder):
+    """A buyer, a mill and an adjudicated disagreement about possible supply.
+
+    Never link the distinct grade request to one of the foreign orders.
+    """
+    before = pages(folder / "sen23cit.pdf")
+    after = pages(folder / "sen24cit.pdf")
+    appeal = pages(folder / "senfc.pdf")
+    require(before(6), "in 2014", "limited volume that was below its needs")
+    require(
+        before(8),
+        "November 20, 2020, April 22, 2021, and May 3, 2021",
+        "could supply 100 percent",
+    )
+    # The initial decision's November year differs from the later opinion.
+    require(before(9), "November 29–30, 2023", "throughout 2020 and much of 2021", "spot sales")
+    require(before(25), "remanded for reconsideration", "275504, are remanded")
+    require(after(7), "Before 2014", "from Japan and China", "from China and Turkey")
+    window = order_windows(before(7), after(9) + " " + after(10))
+    require(after(13), "November 29, 2021", "from February 2022 to April 2022", "small fraction")
+    require(after(15), "spot shipments", "for deliveries in 2018")
+    require(after(16), "four months after")
+    require(
+        after(17), "does not pertain to the particular orders", "fulfilled by foreign suppliers"
+    )
+    require(after(18), "all eight exclusion requests")
+    require(after(24), "120 (for TFS)", "270 (for ETP)", "170 (for TFS)", "360 (for ETP)")
+    require(appeal(1), "nonprecedential")
+    require(appeal(2), "Japan and China", "from China and Turkey")
+    require(appeal(3), "six months after", "again denied each request")
+    require(appeal(4), "dates of the exclusion requests")
+    require(appeal(6), "AFFIRMED", "05/15/2026")
+    asked = re.findall(r"116RS,\D{1,25}([\d,]+) tons", compact(after(17)))
+    check(len(asked) == 1 and f"({asked[0]} tons)" in after(13), "Separate spot inquiry")
+
+    annual = {i: pages(folder / f"senAnnual{i}.pdf") for i in range(21, 25)}
+    require(annual[21](4), "weather stress", "labor shortages", "2020 planting")
+    require(
+        annual[22](4),
+        "bunching",
+        "deliver the tonnage required",
+        "ran out of sweet corn",
+        "for several months",
+        "pandemic related demand",
+    )
+    require(annual[22](5), "availability, cost and lead times", "steel")
+    filing = pages(folder / "sen10k22.pdf")
+    require(filing(2), "fiscal year ended March 31, 2022")
+    require(filing(12), "two plants that manufacture empty cans", "all the can sizes needed")
+    require(annual[23](4), "sweet corn, coming in well over budget", "planned inventory of steel")
+    require(annual[24](4), "92% of the budgeted crop", "over 90%", "trim back steel inventory")
+    return {
+        "requests_by_commerce_window_days": window,
+        "116RS_separate_quantity_tons_unspecified": number(asked[0]),
+    }
 
 
 def producer(folder, us):

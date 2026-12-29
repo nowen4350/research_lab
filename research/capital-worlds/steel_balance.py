@@ -20,7 +20,14 @@ from steel_balance_sources import (
     verify,
 )
 from steel_balance_trade import trade
-from steel_balance_users import buyer_ranges, delivery_contrast, packer, producer, service_evidence
+from steel_balance_users import (
+    buyer_case,
+    buyer_ranges,
+    delivery_contrast,
+    packer,
+    producer,
+    service_evidence,
+)
 from trade_forecast_data import check
 
 PUBLIC = HERE / "steel_balance_results.json"
@@ -197,6 +204,7 @@ def build(root):
         "proxy_signed_gap_short_tons": stress(d["national"], cans),
         "us_steel_north_america_thousand_net_tons_2019_to_2024": producer(root / NEW, us),
         "user_check": packer(root / NEW),
+        "seneca_orders": buyer_case(root / NEW),
         "reported_supplier_tons": {
             "nominal_gap": gap,
             "gap_at_conflicting_target": unfilled(alternative, receipt),

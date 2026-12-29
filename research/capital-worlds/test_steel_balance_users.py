@@ -169,6 +169,24 @@ def test_packaging_weights_vs_pie_and_fiscal_entries():
     assert sum(v["all_steel_offset_months"] for v in flow.values()) == R["screen"]["offset_months"]
 
 
+def test_petition_periods_do_not_overwrite_different_calendar_lengths():
+    # The two shorter labels do not equal the date differences in the two opinions.
+    case = R["seneca_orders"]
+    assert case["116RS_separate_quantity_tons_unspecified"] == 3000
+    assert case["requests_by_commerce_window_days"] == {
+        "label": {"170": 2, "360": 6},
+        "date_difference": {"171": 2, "360": 6},
+    }
+    first = "257423 Oct. 20, 2021 Apr. 9, 2022 Contested"
+    window = "257423 April 9, 2022 (170 days)"
+    with pytest.raises(ValueError, match="Incomplete"):
+        users.order_windows(first, window)
+    with pytest.raises(ValueError, match="Duplicate"):
+        users.order_windows(first + "\n" + first, window)
+    with pytest.raises(ValueError, match="Inconsistent"):
+        users.order_windows(first, window.replace("257423", "257428"))
+
+
 def test_reject_changed_issuer_overlap(monkeypatch):
     issuer = R["us_steel_north_america_thousand_net_tons_2019_to_2024"]
     assert issuer["packaging"][2] > issuer["packaging"][-1]
