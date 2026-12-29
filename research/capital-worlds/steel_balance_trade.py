@@ -282,4 +282,8 @@ def trade(folder, china_d2, hts, sima):
     audit["two_coatings_fiscal_ending_march_net_tons"] = fiscal(net, flags)
     audit["sima"] = sima_compare(sima, kg)
     audit["detail_lines"] = count
-    return audit, {t: (flags[t], *row[PLATE]) for t, row in zip(MONTHS[12:], deltas, strict=True)}
+    return (
+        audit,
+        kg,
+        {t: (flags[t], *row[PLATE]) for t, row in zip(MONTHS[12:], deltas, strict=True)},
+    )

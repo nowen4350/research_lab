@@ -13,6 +13,19 @@ import steel_balance_trade as customs
 R = json.loads(model.PUBLIC.read_text())
 
 
+@pytest.mark.parametrize("matches", [0, 2])
+def test_market_quantity_cannot_use_value_row_or_duplicate(matches):
+    row = "Amount.. *** *** *** ▲*** ▲*** ▲***\n"
+    table = (
+        "Table C-1\nheader\nU.S. consumption quantity:\n"
+        + matches * row
+        + "U.S. consumption value:\n"
+        + row
+    )
+    with pytest.raises(ValueError, match="Bad C-1 row U.S. consumption quantity"):
+        src.c1(table, "header", 3)
+
+
 def test_pins_and_private_names():
     mapping = src.pins()
     assert len(mapping) == R["input_paths"]

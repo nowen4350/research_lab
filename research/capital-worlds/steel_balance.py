@@ -8,6 +8,7 @@ from pathlib import Path
 
 from steel_balance_harvest import harvest
 from steel_balance_history import history
+from steel_balance_mill import closure
 from steel_balance_plate import monthly
 from steel_balance_sources import (
     FINAL,
@@ -173,7 +174,9 @@ def unfilled(target, received, replacement=0, stock=0, need_cut=0):
 def build(root):
     n = verify(root)
     d = surveys(root / NEW)
-    screening, imports = trade(root / OLD, d["china_d2"], d["hts"], root / NEW / "simalong.xlsx")
+    screening, kg, imports = trade(
+        root / OLD, d["china_d2"], d["hts"], root / NEW / "simalong.xlsx"
+    )
     alternative = service_evidence(root / NEW)
     flows = importer_flows(d)
     single, double = map(subset, (d["single"], d["double"]))
@@ -184,6 +187,7 @@ def build(root):
         "earlier_and_stress": history(root / NEW, d["national"], cans),
         "screen": screening,
         "tinplate": monthly(root / NEW, imports),
+        "weirton_stress_short_tons_except_where_marked": closure(root / NEW, kg),
         "directions": d["directions"],
         "tmp_short_tons": flows,
         "bounds_short_tons": availability(d, flows, single, double),

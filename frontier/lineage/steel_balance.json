@@ -77,6 +77,18 @@
       "title": "Steel packaging use at one packer fell and rebounded as national imports jumped then flattened",
       "status": "observed",
       "test": "Reconstruct April–March periods and compare to the harvest. Test physical need with orders, usable inventories, lost runs and receipts at the packing date."
+    },
+    {
+      "id": "assumption:weirton-sales",
+      "title": "All historical Weirton sales disappear evenly with no change in buyer demand, other mills or alternative suppliers",
+      "status": "scenario",
+      "test": "Test against dated US shipments and replacement orders by product. Vary the loss schedule, origin, coating, reference period, export overlap and need for inventory."
+    },
+    {
+      "id": "claim:weirton-cover",
+      "title": "A first-year import gain above historical sales can coexist with an early pooled deficit and a coating mismatch",
+      "status": "conditional",
+      "test": "Rebuild each reference path and the exact convex bounds. Check first-year totals, the initial trough and all 30 months."
     }
   ],
   "links": [
@@ -146,7 +158,8 @@
         "research/capital-worlds/test_steel_balance_history.py",
         "research/capital-worlds/test_steel_balance_plate.py",
         "research/capital-worlds/test_steel_balance_users.py",
-        "research/capital-worlds/test_steel_balance_harvest.py"
+        "research/capital-worlds/test_steel_balance_harvest.py",
+        "research/capital-worlds/test_steel_balance_mill.py"
       ],
       "locator": "research/capital-worlds/steel_balance.md#evidence-and-replay",
       "reason": "The offline check uses the new register in full. Tests cover missing releases, ratios, units, bounds and extraction failures."
@@ -391,6 +404,63 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#a-packer-with-measured-use",
       "reason": "Only fiscal dates are matched. The purchasing record establishes past exposure without identifying the origin of packaging used later."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:weirton-cover"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "The Weirton historical sales comparison stress tests the two coatings after domestic monthly reporting ceases."
+    },
+    {
+      "source": "claim:weirton-cover",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-groups",
+        "research/capital-worlds/steel_balance_mill.py",
+        "research/capital-worlds/steel_balance_trade.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cliffs23.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cliffs24q1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5507.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5492.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/nist.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2023721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2023721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2023721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2023721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2024721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2024721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2024721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2024721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2025721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2025721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2025721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2025721210.html",
+        "field:research/capital-worlds/steel_balance_results.json#/weirton_stress_short_tons_except_where_marked/may_2023_reference/no_china/months_12/opening_pooled"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "Verify the date, historical scale and US unit conversion. World gross exports bound the overlap only in an annual sensitivity."
+    },
+    {
+      "source": "claim:weirton-cover",
+      "relation": "assumes",
+      "targets": [
+        "assumption:weirton-sales"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "The missing shipment series prevents equating the change in imports with actual replacement at the plant."
+    },
+    {
+      "source": "assumption:weirton-sales",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:seneca-steel",
+        "evidence:tin-orders"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "Customer needs can change. Supply is qualified by grade and completed orders can differ from targets."
     }
   ]
 }

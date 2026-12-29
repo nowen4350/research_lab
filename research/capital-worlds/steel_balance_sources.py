@@ -106,7 +106,11 @@ def c1(text, header, n):
     def get(section, field):
         check(text.count("\n" + section + "\n") == 1, f"Unknown section {section}")
         block = text.split("\n" + section + "\n")[1]
-        line = next((x for x in block.splitlines() if x.startswith(field + "..")), "")
+        # Do not let a missing quantity fall through to the value table or next origin.
+        block = re.split(r"(?m)^[^\n]+:[ \t]*$", block, maxsplit=1)[0]
+        matches = [x for x in block.splitlines() if x.startswith(field + "..")]
+        check(len(matches) == 1, f"Bad C-1 row {section} {field}")
+        line = matches[0]
         fields = re.split(r"\.{2,}", line)[-1].split()
         check(len(fields) == n + m, f"Bad C-1 row {section} {field}")
         signs = []
@@ -136,7 +140,8 @@ def c1(text, header, n):
         "production": (us, "Production quantity"),
         "domestic_delivered": ("U.S. shipments:", "Quantity"),
         "exports": ("Export shipments:", "Quantity"),
-        "producer_inventory": (us, "Ending inventory quantity"),
+        # This producer row follows exports, across a page break in 5507.
+        "producer_inventory": ("Export shipments:", "Ending inventory quantity"),
     }
     if n == 5:
         sections["china_delivered"] = ("China:", "Quantity")
