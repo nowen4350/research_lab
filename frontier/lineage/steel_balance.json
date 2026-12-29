@@ -1,0 +1,2643 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:tinplate-monthly",
+      "title": "Tinplate shipment weights, vintage pairs, trade and reporting break",
+      "status": "observed",
+      "test": "Check table 3 of overlapping USGS issues, the AISI footnote and the non-estimated export lines. Keep shipment blanks missing."
+    },
+    {
+      "id": "evidence:tin-surveys",
+      "title": "Four USITC reports with different periods and coverage",
+      "status": "observed",
+      "test": "Check half-year quantities and stocks against table C-1, purchaser and grade totals, and the earlier distinction between entries and shipments."
+    },
+    {
+      "id": "evidence:tin-orders",
+      "title": "Published purchaser margins, unavailable contracts and dated supplier accounts",
+      "status": "observed",
+      "test": "Check the respondent universes and compare both Silgan volumes with the hearing responses. Distinguish the G3 example from the separate pack order."
+    },
+    {
+      "id": "evidence:steel-can-shipments",
+      "title": "Can counts, EPA estimates and revised base period",
+      "status": "observed",
+      "test": "Check six food groups and the general line coverage break. Verify both 2014 masses and EPA's dependence on mill shipments."
+    },
+    {
+      "id": "evidence:seneca-steel",
+      "title": "Seneca Foods packaging weights, purchasing dispute and US harvest comparisons",
+      "status": "observed",
+      "test": "Cross-foot the material tables and compare image masks. Check the court record and compare processing with fresh market, preserving the discontinued canning split."
+    },
+    {
+      "id": "assumption:tin-month-scope",
+      "title": "The mill series and Customs measure distinct flows of the same product and export timing matches",
+      "status": "scenario",
+      "test": "Measure domestic destination and stock movements by specification. Check the effect of a mismatch against the sign margin in each month."
+    },
+    {
+      "id": "assumption:steel-per-can",
+      "title": "All base flow is used and per-category weights stay fixed with lossless storage downstream",
+      "status": "scenario",
+      "test": "Compare specifications, can sizes and nonfood uses. Challenge loading stability with an independent customer mass ledger."
+    },
+    {
+      "id": "model:tin-inventory",
+      "title": "Opening stock needed at two consecutive annual deadlines",
+      "status": "scenario",
+      "test": "Reproduce the convex mixtures, a supporting lower bound and the carry requirement at zero opening. Never move second-year steel into the first year."
+    },
+    {
+      "id": "claim:tin-offset-reversal",
+      "title": "Two observable tinplate offsets coincide with smaller combined flows",
+      "status": "conditional",
+      "test": "Recompute three selected months from all 82 comparisons, vary export coverage and compare three, six and twelve months."
+    },
+    {
+      "id": "claim:tin-inventory-reversal",
+      "title": "Importer deliveries grew in the first half of 2023 as inflow and apparent consumption fell",
+      "status": "observed",
+      "test": "Reconcile changes in both residuals, shipments, inventories and reported directions. Check 2020 and the differently defined 2015 episode."
+    },
+    {
+      "id": "claim:tin-buyer-service",
+      "title": "Buyers report both constraints and periods without them despite lower national supply",
+      "status": "conditional",
+      "test": "Bound overlaps separately in the three surveys. Test sensitivity to unpaired delivery ratings, demand and unobserved alternate supply."
+    },
+    {
+      "id": "claim:tin-stock-requirement",
+      "title": "The apparent need for 2015–16 opening stocks depends on the material weights",
+      "status": "conditional",
+      "test": "Recompute both annual paths and vary weight, rounding, categorization and the EPA base vintage."
+    },
+    {
+      "id": "claim:seneca-counterexample",
+      "title": "Steel packaging use at one packer fell and rebounded as national imports jumped then flattened",
+      "status": "observed",
+      "test": "Reconstruct April–March periods and compare to the harvest. Test physical need with orders, usable inventories, lost runs and receipts at the packing date."
+    },
+    {
+      "id": "assumption:weirton-sales",
+      "title": "All historical Weirton sales disappear evenly with no change in buyer demand, other mills or alternative suppliers",
+      "status": "scenario",
+      "test": "Test against dated US shipments and replacement orders by product. Vary the loss schedule, origin, coating, reference period, export overlap and need for inventory."
+    },
+    {
+      "id": "claim:weirton-cover",
+      "title": "A first-year import gain above historical sales can coexist with an early pooled deficit and a coating mismatch",
+      "status": "conditional",
+      "test": "Rebuild each reference path and the exact convex bounds. Check first-year totals, the initial trough and all 30 months."
+    },
+    {
+      "id": "evidence:seneca-filings",
+      "title": "Twenty-five tin product filings, eight matched mill objections and eight buyer rebuttals",
+      "status": "observed",
+      "test": "Reconcile source country, kg and mill response by litigation ID. Check units and location fields against the guide and earlier snapshot."
+    },
+    {
+      "id": "assumption:seneca-backup",
+      "title": "Other filed amounts are fully spare and can be matched once at compatible dimensions",
+      "status": "scenario",
+      "test": "Check against actual purchase obligations, qualified receipts, trimming losses and decision dates."
+    },
+    {
+      "id": "claim:seneca-matching",
+      "title": "Date and tolerance requirements greatly reduce apparent replacement within the buyer's own filings",
+      "status": "conditional",
+      "test": "Compare all eight litigated forms and the larger buyer pool. Enumerate the small graph cuts and verify against exhaustive volume assignments."
+    },
+    {
+      "id": "claim:seneca-plants",
+      "title": "Only Portage among the named U.S. Steel options remained active in April 2024",
+      "status": "observed",
+      "test": "Check 16 plant entries, the different periods of availability and both issuer dates. Vary the shipping clock without assigning any shipment to a plant."
+    },
+    {
+      "id": "evidence:quota-cans",
+      "title": "The 2018 tinplate quota, customer evidence and trade by origin",
+      "status": "observed",
+      "test": "Cross-check the July accounts, cut sheet basis and earlier order dates. Reconcile weekly counts and both annual vintages. Check product definitions and quota dates."
+    },
+    {
+      "id": "claim:tin-korea-backup",
+      "title": "Seneca reported expanding Chinese orders to cover interrupted Korean supply",
+      "status": "observed",
+      "test": "Check the dates of trials, the first agreement and the later expansion. Compare receipts with agreed amounts if observable."
+    },
+    {
+      "id": "claim:tin-service-stress",
+      "title": "Bounds on timely volume and accepted pieces turn on item weights and rework",
+      "status": "conditional",
+      "test": "Check the weekly totals. Assign extremal weights and allow independent recovery in each source."
+    },
+    {
+      "id": "assumption:tin-item-sizes",
+      "title": "The heaviest order item weighs at most twice the lightest in one log",
+      "status": "scenario",
+      "test": "Obtain actual order weights or relax to an unrestricted share."
+    },
+    {
+      "id": "claim:tin-2018-vintages",
+      "title": "The sign of US annual mill shipment growth flips but the combined volume falls under both vintages",
+      "status": "conditional",
+      "test": "Check the 2017–18 trade and shipment totals and the 2019 comparison. Stress export overlap and shipment rounding."
+    },
+    {
+      "id": "claim:tin-2018-pack",
+      "title": "A smaller 2018 Minnesota harvest and a reported pack shortfall compete with an explanation based on steel",
+      "status": "observed",
+      "test": "Check both crops in the adjacent states and both NASS vintages. Keep withheld utilization unknown. Compare grower data to issuer reports only by direction."
+    },
+    {
+      "id": "evidence:usda-canned-contracts",
+      "title": "USDA canned vegetable solicitations, amendments, awards and pack units",
+      "status": "observed",
+      "test": "Check award rows against supplier totals, packages and invitation items. Reconcile both gap lists."
+    },
+    {
+      "id": "assumption:usda-repeat",
+      "title": "The later solicitation covers the same needs as the earlier failures",
+      "status": "scenario",
+      "test": "Obtain USDA order continuity records. Require matching ZIP or allow only the observed ZIP changes."
+    },
+    {
+      "id": "claim:usda-two-awards",
+      "title": "Two rounds left about 277,000 cases unawarded on a fixed requirement",
+      "status": "conditional",
+      "test": "Match every case count by material, window and destination allowing repeated lots. Vary the ZIP rule."
+    },
+    {
+      "id": "claim:seneca-cover",
+      "title": "Seneca received 112,140 cases of the second USDA award",
+      "status": "observed",
+      "test": "Check the four contractor totals and sum Seneca by product. Separate awards from deliveries."
+    },
+    {
+      "id": "evidence:ams-vegetables",
+      "title": "USDA master solicitations, mixed-vegetable offer limits and purchases by commodity",
+      "status": "observed",
+      "test": "Verify material codes and units in the award reports. Reconcile vendor figures with pounds in the fiscal totals."
+    },
+    {
+      "id": "claim:ams-canned-bids",
+      "title": "The share left unallocated in seven comparable canned products fell between two master solicitations",
+      "status": "observed",
+      "test": "Check both array and published total. Compare with the same-day large format award and frozen corn. Different terms and delivery windows preclude a supply effect."
+    },
+    {
+      "id": "assumption:ams-reallocation",
+      "title": "All unused mixed-vegetable weight is portable at the observed weight per case",
+      "status": "scenario",
+      "test": "Check overlap by plant and half-month, offer calendars, cases per route and unused minimum lots."
+    },
+    {
+      "id": "claim:ams-mixed-limit",
+      "title": "The aggregate bid limits still leave at least 37,260 cases unallocated even if timing is relaxed",
+      "status": "conditional",
+      "test": "Reconcile three sources of case and pound offers at identical units before allowing interactions across periods."
+    },
+    {
+      "id": "claim:ams-annual-check",
+      "title": "An empty offer set for small-can peas coexists with positive purchases of that product in the following fiscal year",
+      "status": "observed",
+      "test": "Check all five annual reports on each comparable material and keep missing vendor lines out of totals inferred for that vendor."
+    },
+    {
+      "id": "evidence:census-steel-revisions",
+      "title": "Later Census consumption imports for 760 steel codes and two export panels",
+      "status": "observed",
+      "test": "Compare independent monthly and annual reports. Rebuild the public selections, the HTS union, the out-of-scope check and the country sums for missing origins."
+    },
+    {
+      "id": "evidence:census-can-trade",
+      "title": "Monthly Census counts of soldered or crimped iron and steel cans",
+      "status": "observed",
+      "test": "Require individual units, one July 2025 split, the sum of domestic and foreign exports and exact annual reconciliations."
+    },
+    {
+      "id": "assumption:food-can-trade",
+      "title": "Trade adjustments fit inside 731021 and covered domestic shipments represent at least the stated fraction",
+      "status": "scenario",
+      "test": "Check provenance, nonfood, embedded cans and the food-specific coverage of the CMI series. Re-evaluate with actual customer stock and withdrawals."
+    },
+    {
+      "id": "model:joint-flow-declines",
+      "title": "One feasible retained level at each monthly date shared across comparisons",
+      "status": "scenario",
+      "test": "Compare the minimum and maximum retained-flow decline count with enumeration. Preserve endpoints, gaps in the selection and strict inequalities."
+    },
+    {
+      "id": "claim:later-steel-match",
+      "title": "Later weights retain all eleven offset months and cover 49.51 percent in the original cells",
+      "status": "observed",
+      "test": "Retest every group, the duplicate assignment and all eleven deletions. Compare with the mixed revision."
+    },
+    {
+      "id": "claim:later-tin-offset",
+      "title": "A different offset month enters and four to five of nine measured offsets see retained flow fall",
+      "status": "conditional",
+      "test": "Test the China sign in April and February 2024 and the export overlap range over the 52 original comparisons."
+    },
+    {
+      "id": "claim:later-korea-plate",
+      "title": "Revised Korean consumption imports fall just below the nominal tinplate limit",
+      "status": "observed",
+      "test": "Check all individual codes by country and compare the general-import boundary. These weights do not measure quota charges."
+    },
+    {
+      "id": "claim:later-weirton",
+      "title": "A first-year opening stock remains necessary but varying export overlap reverses the 30-month sign",
+      "status": "conditional",
+      "test": "Vary both export boundaries and check timing, individual coating limits and repeated reference months."
+    },
+    {
+      "id": "claim:can-supply-drops",
+      "title": "Annual declines persist in 2022 and 2023 after an adverse assignment of traded cans",
+      "status": "conditional",
+      "test": "Test full trade overlap, possible coverage losses, rounding and the 2020 opposite sign. Leave actual inventories unobserved."
+    },
+    {
+      "id": "evidence:clfp-pack-stock",
+      "title": "US processor tomato pack and availability for sale in bulk",
+      "status": "observed",
+      "test": "Check the US summary, the nested bulk scopes and successive inventory dates. Keep coverage calibration separate from reported balances."
+    },
+    {
+      "id": "evidence:woodland-peeling",
+      "title": "Can suppliers, peeling rates and crop limits at Pacific Coast Producers",
+      "status": "observed",
+      "test": "Read the two pages in the spring report, the later crop revisions and the pouch offerings. Do not impute a 2021 steel supplier or actual output."
+    },
+    {
+      "id": "assumption:processor-stock-ratios",
+      "title": "Vary stock intensity among nonreporters holding total pack fixed",
+      "status": "scenario",
+      "test": "Use three distinct inventory dates and check the response range against annual changes. The missing population is unobserved."
+    },
+    {
+      "id": "claim:packer-stock-reversal",
+      "title": "A smaller 2025 pack coexists with rising disappearance, with a different sign excluding all bulk",
+      "status": "conditional",
+      "test": "Recalculate from both years in the same report, challenge stock intensity and test the boundaries of bulk paste."
+    },
+    {
+      "id": "claim:woodland-yield",
+      "title": "Crop limits affected the canner even with multiple packaging options",
+      "status": "observed",
+      "test": "Check the dated organic and plum estimates, compare alternative count thresholds and leave steel quantities unassigned."
+    },
+    {
+      "id": "evidence:tin-survey-2026",
+      "title": "USITC 5745 shipments, capacity and purchaser responses over the Weirton closure",
+      "status": "observed",
+      "test": "Separate tables 4.2 and 4.11 from appendix E. Verify China, domestic and market directions against table C.1 and the narrative. Keep stocks suppressed."
+    },
+    {
+      "id": "evidence:tin-appendix-census",
+      "title": "Census comparison of short tons and separate monetary fields against USITC 5745 appendix E",
+      "status": "observed",
+      "test": "Rebuild all 25 quarters and annual controls including the former chromium code and the listed eight codes. Use CIF plus calculated duty only to check the unit."
+    },
+    {
+      "id": "model:tin-share-inequality",
+      "title": "Bound growth in Chinese US deliveries from market and share rankings",
+      "status": "scenario",
+      "test": "Check C25/C23 below A25/A23 below A25/A24 below N25/N24. Use separate half-ton allowances and the 2023 three-country amount."
+    },
+    {
+      "id": "claim:tin-deliveries-2024",
+      "title": "China inflow rose but US shipments of imports from China declined and an overall importer gain coexisted with a market decline",
+      "status": "observed",
+      "test": "Cross-check the positive importer balance change against the sign of domestic US shipments, trade by source and the actual importer constraint reports."
+    },
+    {
+      "id": "claim:tin-china-gain",
+      "title": "China contributed under 5.43 percent of the 2023–25 rise in US shipments by importers",
+      "status": "conditional",
+      "test": "Repeat using rounded extrema and test both signs for removing China from 2025 alone. The share bound concerns growth only."
+    },
+    {
+      "id": "claim:tin-buyers-2026",
+      "title": "At least five of eight import switchers reported several sources and one or fewer named only China",
+      "status": "observed",
+      "test": "Enumerate anonymous purchase sets for the twelve-firm inquiry. Test nested price choices separately."
+    },
+    {
+      "id": "claim:tin-appendix-units",
+      "title": "51 of 75 reported quarterly figures match a monetary field in thousands and none match short tons",
+      "status": "observed",
+      "test": "Check original table E.1 and note 179. Compare the earlier and later vintages, the literal code list and predecessor splice. Leave 24 cells unexplained."
+    },
+    {
+      "id": "claim:tin-calendar-need",
+      "title": "The calendar 2024 loss scenario shifts sign when need follows food-can shipments",
+      "status": "conditional",
+      "test": "Compare the scale of the domestic decline to both possible break-even points for unchanged use per can. Preserve uncertainty about other mills and use."
+    },
+    {
+      "id": "claim:tin-stock-ambiguity",
+      "title": "Both directions in 2024 and three cases for 2025 meet the annual balance constraints at unchanged steel flow per food can",
+      "status": "conditional",
+      "test": "Construct feasible paths with positive stocks and exact importer and mill balances for both readings of the import share. Delete China only from the last year after testing the paths."
+    },
+    {
+      "id": "evidence:silgan-disputes",
+      "title": "Silgan 2023 and 2024 tinplate filings, objections and answers",
+      "status": "observed",
+      "test": "Find 357 requests in 7210120000 after normalizing trailing tabs. Verify origin, matched fields, timing, facility and response links. Keep country of export separate."
+    },
+    {
+      "id": "evidence:silgan-entry-ceilings",
+      "title": "US entries for consumption and general imports by origin, 2023 through October 2026",
+      "status": "observed",
+      "test": "Check national kg by origin for 7210120000 against an independent selection, the sum over countries and annual controls."
+    },
+    {
+      "id": "assumption:silgan-concentration",
+      "title": "One annual quantity is needed within the combined lead time",
+      "status": "scenario",
+      "test": "Move the start and deadline, prorate use, or allow previously imported stock. Neither actual booking nor a promised delivery date is observed."
+    },
+    {
+      "id": "model:silgan-calendar",
+      "title": "Bracket national entries around a hypothetical deadline with complete and partial months",
+      "status": "scenario",
+      "test": "Use every end month in full for the upper bound. Include only strictly interior months for the lower. Never attribute that lower bound to a customer."
+    },
+    {
+      "id": "claim:silgan-reply",
+      "title": "The Portage mill revised its availability claim for additional drawn and ironed tinplate",
+      "status": "observed",
+      "test": "Compare the November objection with the December 2 reply in both same-day cases. Check the contract mix and the separate timing for spot sales."
+    },
+    {
+      "id": "claim:silgan-limit",
+      "title": "Even every French and Spanish US entry would leave over five million kg to cover elsewhere under concentrated need",
+      "status": "conditional",
+      "test": "Allow both endpoint months and include other buyers. Test the strongest rival route and uniform need. Overall unmet demand can be zero."
+    },
+    {
+      "id": "claim:silgan-pairs",
+      "title": "The sufficiency comparison against German and Dutch entries changes sign with repeated requests and matching criteria",
+      "status": "conditional",
+      "test": "Compare each application once with one per matching pair. Check the year start, omitted inconsistencies, and strength fields including blanks."
+    },
+    {
+      "id": "evidence:tin-customs-districts",
+      "title": "Reported quantities by district and a separate check on weight at ports of unlading",
+      "status": "observed",
+      "test": "Reconcile individual countries to world by place, date and measure. Check national totals and annual sums. Compare against the five ports' shipping weights separately."
+    },
+    {
+      "id": "assumption:tin-route-use",
+      "title": "Steady use of an annual request with one source or pool of compatible stock",
+      "status": "scenario",
+      "test": "Let quantities vary, change the first month and allow new origins. Compare with the preceding year's monthly quantities as another scenario."
+    },
+    {
+      "id": "model:monthly-carry-bound",
+      "title": "Exact opening and carry capacity for dated supply ceilings and a fixed need schedule",
+      "status": "scenario",
+      "test": "Test every prefix and contiguous interval and enumerate attainable stocks independently. Permit selling the excess elsewhere."
+    },
+    {
+      "id": "claim:tin-route-decline",
+      "title": "Three districts had a seven-month gap in reported Chinese 7210120000 entries in 2025, with total consumption imports down locally and up nationally",
+      "status": "observed",
+      "test": "Check the earlier tie and the contrary sign for the two California districts or for port gross weights. The interval was selected after inspection."
+    },
+    {
+      "id": "claim:tin-route-sufficiency",
+      "title": "Annual Chinese district entries cover 25 million kg in thirteen of thirteen windows but only two can start empty under uniform use",
+      "status": "conditional",
+      "test": "Recheck opening stock and carry capacity, start dates, other sources and the assumed annual amount. Keep the buyer's realized allocation unobserved."
+    },
+    {
+      "id": "evidence:milwaukee-imports",
+      "title": "Milwaukee entries, vessel weights and navigation dates",
+      "status": "observed",
+      "test": "Reconcile the sparse monthly port reports and the six-code district report with annual figures, country sums and the other district extracts."
+    },
+    {
+      "id": "claim:seneca-planned-port",
+      "title": "One Seneca application named only Milwaukee but there is no reported Chinese tinplate there between the first cited order month and last denial month",
+      "status": "observed",
+      "test": "Verify the court dates, agree quantity presence with vessel weight and allow alternate ports, earlier inventories and other headings."
+    },
+    {
+      "id": "assumption:seneca-shipment-size",
+      "title": "One district and clearance month per estimated shipment, with all available kg compatible",
+      "status": "scenario",
+      "test": "Relax equal sizing, endpoint months and full-weight delivery. Compare with the court's treatment of fulfillment."
+    },
+    {
+      "id": "claim:seneca-shipment-limit",
+      "title": "The March request can fit in four district-months at unequal sizes but only one full equal lot fits by denial month",
+      "status": "conditional",
+      "test": "Check the quantity sums, shipment fields, country and port selections. Treat a denial date as a scenario cutoff only."
+    },
+    {
+      "id": "evidence:steel-districts",
+      "title": "Consumption entries in 44 US districts by HTSUS code and month",
+      "status": "observed",
+      "test": "Require agreement with national and annual controls. Use a second SQL aggregation from the raw documents with the same product map."
+    },
+    {
+      "id": "assumption:steel-pair-restrictions",
+      "title": "Broad losses and gains can be netted anywhere in the group before pairing",
+      "status": "scenario",
+      "test": "Compare local cancellation, nationally pooled net changes, unconstrained district matching and direct gross losses."
+    },
+    {
+      "id": "model:steel-paths",
+      "title": "Cap feasible matches by gross fine changes and both net parent changes",
+      "status": "scenario",
+      "test": "Check both extrema by enumerating all allocations and the code-or-district case with a certified cut and independent assignment."
+    },
+    {
+      "id": "claim:steel-district-ceiling",
+      "title": "At most 22,929,079 of 238,667,194 kg of later-vintage Chinese loss coincide locally at the same ten digits",
+      "status": "conditional",
+      "test": "Hold the eleven months fixed. Drop a month or the code transition and compare an unrestricted routing alternative. No physical shortage follows."
+    },
+    {
+      "id": "claim:steel-local-ranking",
+      "title": "The eleven offset months lose their local advantage with gross losses at district and tariff level",
+      "status": "observed",
+      "test": "Compare the other 71 months under both denominators and keep the broad-group screen fixed."
+    },
+    {
+      "id": "evidence:turkey-tin-mirror",
+      "title": "Turkish 721012 export aggregates and US imports by month",
+      "status": "observed",
+      "test": "Check declared territory, monthly flags and annual consistency. Rebuild the control using all printed numbers in 4.10."
+    },
+    {
+      "id": "evidence:crown-dni",
+      "title": "Crown steel requests by manufacturer, mill dimensional ranges and North American food-can volumes",
+      "status": "observed",
+      "test": "Compare descriptions, properties and timing by source. Verify the catalog tables and signed filings. The third-quarter comment is qualitative."
+    },
+    {
+      "id": "model:tin-mirror-transport",
+      "title": "Align dispatches and arrivals within a delay window with open ends",
+      "status": "scenario",
+      "test": "Test the cumulative bounds against maximum assignment on both sides. Enumerate opening volumes on small integer cases."
+    },
+    {
+      "id": "assumption:tin-mirror-delay",
+      "title": "Every US arrival in a line can be assigned to dispatches in the partner series",
+      "status": "scenario",
+      "test": "Vary both delays and first year. Check the effect of recording, transshipment and country definitions."
+    },
+    {
+      "id": "assumption:crown-demand",
+      "title": "Use the paired quantities once, with perfect access to qualified imports and flat monthly need",
+      "status": "scenario",
+      "test": "Try reported average usage and other dates. Check orders, inventory and qualification if observed."
+    },
+    {
+      "id": "claim:turkey-tin-in-transit",
+      "title": "At a one to four month delay over 99 percent of Q2 2025 US arrivals from Turkey had to leave earlier",
+      "status": "conditional",
+      "test": "Assign May exports to June or July and verify both extremes. Add 2023 and check residuals."
+    },
+    {
+      "id": "claim:crown-volumes",
+      "title": "Reported North American food-can volume rose despite the disruption at a named source",
+      "status": "observed",
+      "test": "Verify issuer and buyer relationship. Look for a plant-specific outage and compare the quarterly and cumulative descriptions."
+    },
+    {
+      "id": "claim:crown-width",
+      "title": "No complete rolling year from July 2024 to November 2025 starts with enough Turkish 721012 entries over twelve months to cover 90 million kg",
+      "status": "conditional",
+      "test": "Test the all-US ceiling, imported origin and survey width. Compare the German alternative under cumulative and per-month limits."
+    },
+    {
+      "id": "evidence:crown-comparison",
+      "title": "All 52 Crown thin tinplate filings created in 2024 and corresponding mill objections",
+      "status": "observed",
+      "test": "Check whole width intervals, reference fields, routes, lead times and the repeated German sourcing request."
+    },
+    {
+      "id": "model:crown-supplier-sets",
+      "title": "Minimum gap between applications and total available national entries under matching rules",
+      "status": "scenario",
+      "test": "Compare supply subsets with exhaustive small assignments. Enforce distinct origins and count each kg once."
+    },
+    {
+      "id": "assumption:crown-option-use",
+      "title": "Hypothetical distinct needs can use any compatible entry from the listed origin pool",
+      "status": "scenario",
+      "test": "Compare alternative aggregation of repeated filings. Test all 28 months and the absence of cross-supplier switching."
+    },
+    {
+      "id": "claim:crown-mill-split",
+      "title": "The mill objected to 32 of 32 narrow applications and none of 20 wide ones",
+      "status": "observed",
+      "test": "Retain only 95-day requests, check actual mill statements and compare the same item's opposite dispositions."
+    },
+    {
+      "id": "claim:crown-origin-gap",
+      "title": "Reported national entries fall at least 239638674 kg short in 2025 if the wide requests are additive obligations by origin",
+      "status": "conditional",
+      "test": "Compare exact technical ranges with common-point alternatives and count only one application per amount pair."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-offset-reversal"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#matching-months-to-us-shipments",
+      "reason": "Test the known offset result on a narrower product and distinguish the discontinued comparison."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-inventory-reversal"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-inventories-reverse-the-sign",
+      "reason": "The importer inventory swing changes the sign of the delivery comparison even before accounting for domestic mills."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-buyer-service"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "Questionnaire margins, buyer filings and redactions limit claims about realized curtailment."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-stock-requirement"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "The amount required varies with mix and deadlines. Report what changes under the alternative demand measure."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-counterexample"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#a-packer-with-measured-use",
+      "reason": "National entries and a named customer's actual packaging use have different boundaries."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.cumulative"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "A similar timing question for magnets remains separate. No recovery date or forecast is transferred."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_inputs.json",
+        "research/capital-worlds/steel_balance_results.json",
+        "research/capital-worlds/steel_balance.py",
+        "research/capital-worlds/steel_balance_sources.py",
+        "research/capital-worlds/test_steel_balance.py",
+        "research/capital-worlds/test_steel_balance_history.py",
+        "research/capital-worlds/test_steel_balance_plate.py",
+        "research/capital-worlds/test_steel_balance_users.py",
+        "research/capital-worlds/test_steel_balance_harvest.py",
+        "research/capital-worlds/test_steel_balance_mill.py",
+        "research/capital-worlds/test_steel_balance_specs.py",
+        "research/capital-worlds/test_steel_balance_quota.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#evidence-and-replay",
+      "reason": "The offline check uses the new register in full. Tests cover missing releases, ratios, units, bounds and extraction failures."
+    },
+    {
+      "source": "evidence:tinplate-monthly",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-groups",
+        "research/capital-worlds/trade_forecast_inputs.json#/documents/steel_hist.html",
+        "research/capital-worlds/trade_forecast_forms_data.py",
+        "research/capital-worlds/trade_forecast_data.py",
+        "research/capital-worlds/steel_balance_trade.py",
+        "research/capital-worlds/steel_balance_plate.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201912.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202006.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202012.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202106.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202112.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202212.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202304.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202312.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202404.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202406.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202412.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202501.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202506.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202512.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin202609.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/aisigloss.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comx202006.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comx202106.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comx202304.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comx202404.json"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#matching-months-to-us-shipments",
+      "reason": "Only the final ZIPs, layout, maps and index selected in the register are reused. Compare like coatings to the AISI column and test the export boundary."
+    },
+    {
+      "source": "claim:tin-offset-reversal",
+      "relation": "uses",
+      "targets": [
+        "claim:steel-offset",
+        "evidence:tinplate-monthly",
+        "field:research/capital-worlds/steel_balance_results.json#/tinplate/cases_kg/202106/plus_shipments",
+        "field:research/capital-worlds/steel_balance_results.json#/tinplate/cases_kg/202404/plus_shipments"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#matching-months-to-us-shipments",
+      "reason": "The earlier denominator determines selection. Compare with all other observable C29 offsets."
+    },
+    {
+      "source": "claim:tin-offset-reversal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-month-scope"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#matching-months-to-us-shipments",
+      "reason": "The adverse export limits are conditional on coverage and timing."
+    },
+    {
+      "source": "assumption:tin-month-scope",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:tin-surveys"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-inventories-reverse-the-sign",
+      "reason": "Importer stock changes can separate the entry and delivery dates."
+    },
+    {
+      "source": "evidence:tin-surveys",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub4795.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5413.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5492.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5507.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/simalong.xlsx",
+        "research/capital-worlds/steel_balance_sources.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-inventories-reverse-the-sign",
+      "reason": "Tables IV-2, IV-16, VII-30, G-1 and G-2 and the separate reviews define the units, coverage and reporting windows."
+    },
+    {
+      "source": "claim:tin-inventory-reversal",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-surveys",
+        "field:research/capital-worlds/steel_balance_results.json#/tmp_short_tons/bridges/2023H1/change_us",
+        "field:research/capital-worlds/steel_balance_results.json#/tmp_short_tons/bridges/2023H1/minus_change_build"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-inventories-reverse-the-sign",
+      "reason": "Compare US deliveries with importer inflows and apparent consumption from the same investigation."
+    },
+    {
+      "source": "claim:tin-inventory-reversal",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_history.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201412.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201512.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tinyear2016.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/nist.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comunits.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/defs.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/com2014.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/com2015.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comx2014.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comx2015.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comrx2014.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/comrx2015.json"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#a-longer-reversal",
+      "reason": "A second accounting boundary uses official entries. Check net mill sales, total exports, re-exports and the missing Japan line separately."
+    },
+    {
+      "source": "evidence:tin-orders",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-surveys",
+        "research/capital-worlds/steel_balance_users.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cmi.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cmidata.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/postwb.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/siltest.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "Keep the industry statements and the Commission's published respondent totals distinct."
+    },
+    {
+      "source": "claim:tin-buyer-service",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-orders",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steel17.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steel23.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steel24.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/earn15.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/earn24.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/silgan23.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "Assess operative qualifications, tolerances, adverse testimony, supplier mix and reported reductions in demand."
+    },
+    {
+      "source": "evidence:steel-can-shipments",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_inputs.json#/documents/food.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/general.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/epamethod.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/epatab14.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/epatab15.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/epatab17.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/stats.html",
+        "research/capital-worlds/steel_balance_cans.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "The method document explains why a waste estimate is not an independent measure of need."
+    },
+    {
+      "source": "model:tin-inventory",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_mix.py",
+        "evidence:steel-can-shipments",
+        "evidence:tin-surveys"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "Form a joint range of requirements from can counts and apparent market volumes."
+    },
+    {
+      "source": "model:tin-inventory",
+      "relation": "assumes",
+      "targets": [
+        "assumption:steel-per-can"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "The bounds describe a scenario with constant steel weight per can, no disposal and a common pool of usable stock."
+    },
+    {
+      "source": "claim:tin-stock-requirement",
+      "relation": "uses",
+      "targets": [
+        "model:tin-inventory",
+        "field:research/capital-worlds/steel_balance_results.json#/earlier_and_stress/mix_sensitivity_short_tons/two_year_paths/2014/fine/minimum_opening"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "Contrast the certifiable minimum with demand and revision stresses."
+    },
+    {
+      "source": "assumption:steel-per-can",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:steel-can-shipments",
+        "evidence:seneca-steel"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "The mass revision, variation within a crop category and the harvest cycle can break a count index."
+    },
+    {
+      "source": "evidence:seneca-steel",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_users.py",
+        "research/capital-worlds/steel_balance_harvest.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senplant.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen23wb.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen24wb.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen25wb.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen26.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen10k22.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual21.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual22.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual23.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual24.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen23cit.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen24cit.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senfc.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg26.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg16.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg17.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg23.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg24.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg25.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg26.zip",
+        "sha256:fa83b46e75019d64faf70314921bc318165c7a7e7e07bc0260f11fa5db22b209"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#a-packer-with-measured-use",
+      "reason": "Use the independent official crop estimates, the three public court records and the privately transcribed company material weights."
+    },
+    {
+      "source": "claim:seneca-counterexample",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-steel",
+        "evidence:steel-groups",
+        "research/capital-worlds/steel_balance_trade.py",
+        "field:research/capital-worlds/steel_balance_results.json#/user_check/2025/steel_lb"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#a-packer-with-measured-use",
+      "reason": "Only fiscal dates are matched. The purchasing record establishes past exposure without identifying the origin of packaging used later."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:weirton-cover"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "The Weirton historical sales comparison stress tests the two coatings after domestic monthly reporting ceases."
+    },
+    {
+      "source": "claim:weirton-cover",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-groups",
+        "research/capital-worlds/steel_balance_mill.py",
+        "research/capital-worlds/steel_balance_trade.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cliffs23.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cliffs24q1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5507.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5492.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/nist.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2023721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2023721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2023721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2023721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2024721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2024721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2024721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2024721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2025721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2025721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2025721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2025721210.html",
+        "field:research/capital-worlds/steel_balance_results.json#/weirton_stress_short_tons_except_where_marked/may_2023_reference/no_china/months_12/opening_pooled"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "Verify the date, historical scale and US unit conversion. World gross exports bound the overlap only in an annual sensitivity."
+    },
+    {
+      "source": "claim:weirton-cover",
+      "relation": "assumes",
+      "targets": [
+        "assumption:weirton-sales"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "The missing shipment series prevents equating the change in imports with actual replacement at the plant."
+    },
+    {
+      "source": "assumption:weirton-sales",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:seneca-steel",
+        "evidence:tin-orders"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "Customer needs can change. Supply is qualified by grade and completed orders can differ from targets."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-matching"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "This is a comparison of requests. Filed kg need not be additional physical supply."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-plants"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#two-claims-about-the-same-steel",
+      "reason": "Current and potential mills have different relevance to the buyer's time window."
+    },
+    {
+      "source": "evidence:seneca-filings",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_specs.py",
+        "research/capital-worlds/steel_balance_users.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bis.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quant232.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisuser.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen23cit.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen24cit.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/nist.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#two-claims-about-the-same-steel",
+      "reason": "Use the BIS archive tables with qualifying keys. The portal guide defines timing, quantity and dimension fields and the old extract tests five published requests."
+    },
+    {
+      "source": "claim:seneca-plants",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-filings",
+        "evidence:tin-surveys",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steel24.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5507.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/mill_claims/manufacturing_links",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/tinplate_kg_windows_vs_december_2022/delivery_plus_shipping/after"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#two-claims-about-the-same-steel",
+      "reason": "The dated plant events constrain the list of potential sites, without showing actual interruption or lost output."
+    },
+    {
+      "source": "claim:seneca-matching",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-filings",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/court_pairing/filed_by_chinese_request_kg_by_rule/overlap",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/all_buyer_pairing/filed_by_chinese_request_kg_by_rule/finish"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "All comparisons keep the same three Chinese requests and vary the set and timing of alternatives."
+    },
+    {
+      "source": "claim:seneca-matching",
+      "relation": "assumes",
+      "targets": [
+        "assumption:seneca-backup"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "Treat each labeled kg as unused once and ask how much could be paired given only the selected attributes."
+    },
+    {
+      "source": "assumption:seneca-backup",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:tin-orders",
+        "evidence:seneca-steel"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "Delivery failures and a crop-dependent mix can defeat both perfect availability and the assumption of a constant need."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-korea-backup"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "A named can maker describes an earlier episode of Chinese backup."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-service-stress"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "A late item need not represent the same tonnage as an on-time item."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-2018-vintages"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "The national quantity check does not identify the issuer's actual receipts."
+    },
+    {
+      "source": "evidence:quota-cans",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-groups",
+        "research/capital-worlds/steel_balance_quota.py",
+        "research/capital-worlds/steel_balance_mill.py",
+        "research/capital-worlds/steel_balance_trade.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen18.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen18h.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201712.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201812.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201912.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quota9740.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quota9759.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quota9777.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/food.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quant18.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2017721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2017721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2017721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2017721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2018721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2018721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2018721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2018721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2017721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2017721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2017721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2017721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2018721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2018721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2018721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2018721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1710.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1711.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1712.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1801.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1802.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1803.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1804.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1805.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1806.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1807.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1808.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1809.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1810.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1811.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1812.zip",
+        "sha256:2487c0e9b5d4ce5d3d4b792982118ecfa7eff487100d2402c713c5bef8a87922",
+        "sha256:acc67ffe114d5c0b94665180c54c10706c1ad1e73f14e210ae88b3fd85c3ead8"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "The archived hearing and letter to the President locate buyer observations. A second reading of the indexed letter reproduces the paragraph digest and all six reviewed fields. WITS and Census have different coverage."
+    },
+    {
+      "source": "claim:tin-korea-backup",
+      "relation": "uses",
+      "targets": [
+        "evidence:quota-cans",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/chinese_agreement_metric_tons",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/early_applications/requests"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "The prior agreement and overlapping petitions prevent attributing the full amount to the quota."
+    },
+    {
+      "source": "claim:tin-service-stress",
+      "relation": "uses",
+      "targets": [
+        "evidence:quota-cans",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/seneca_yield/domestic_extra_pct_to_match_no_rework",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/company_c/quarter_mass_fraction_at_size_ratio_two/0",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/company_c/quarter_mass_fraction_at_size_ratio_two/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "The two buyer accounts have different units. Keep the bounds separate."
+    },
+    {
+      "source": "claim:tin-service-stress",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-item-sizes"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "The item size cap tightens a range that would otherwise approach the full unit interval."
+    },
+    {
+      "source": "claim:tin-2018-vintages",
+      "relation": "uses",
+      "targets": [
+        "evidence:quota-cans",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/census_pairs/after_letter/china",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/wits/flow_2018_later/outer/1",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/korean_limits/C29"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "Quarterly clearance totals and reported foreign volumes cannot identify quota charges. Check the annual domestic sign under both readings."
+    },
+    {
+      "source": "claim:tin-2018-vintages",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-month-scope"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "This annual stress shares the product comparability and export overlap assumptions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-2018-pack"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "A firm-specific constraint cannot be inferred from national steel flows when need also changes."
+    },
+    {
+      "source": "claim:tin-2018-pack",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-steel",
+        "research/capital-worlds/steel_balance_harvest.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual18.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual19.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senAnnual20.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg19.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg20.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg19.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/veg20.zip",
+        "field:research/capital-worlds/steel_balance_results.json#/crop_check_short_tons_except_acres/2017_2018/Green Pea/Minnesota/change_from_yield"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "Use the company's description of pack conditions, the grower survey in both years and the Wisconsin comparison."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:usda-two-awards"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "The late 2022 example measures a specific buyer's exposure at its award decisions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_procurement.md",
+        "claim:seneca-cover"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "The USDA example follows a processor from a steel dispute to a particular customer."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:usda-two-awards",
+        "claim:seneca-cover"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "Test matched awards and distinguish customer decisions from receipt or steel availability."
+    },
+    {
+      "source": "evidence:usda-canned-contracts",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_tenders.py",
+        "research/capital-worlds/test_steel_balance_tenders.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsSpec2021.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda8498amend1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda8498amend2.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000008498.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000008589.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda8498inv.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda8589inv.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "The schedule, supplier award reports and solicitation amendments constrain the matching and quantities."
+    },
+    {
+      "source": "claim:usda-two-awards",
+      "relation": "uses",
+      "targets": [
+        "evidence:usda-canned-contracts",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_definite_delivery_2022/matching/covered_exact",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_definite_delivery_2022/matching/uncovered_if_linked/0",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_definite_delivery_2022/matching/uncovered_if_linked/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "Match with multiplicity and keep the institutional sizes separate."
+    },
+    {
+      "source": "claim:usda-two-awards",
+      "relation": "assumes",
+      "targets": [
+        "assumption:usda-repeat"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "Without a requisition link, even identical later requests could represent new demand."
+    },
+    {
+      "source": "claim:seneca-cover",
+      "relation": "uses",
+      "targets": [
+        "evidence:usda-canned-contracts",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_definite_delivery_2022/seneca_awarded_cases/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
+      "reason": "Identify the firm in the later contractor totals and check its presence in the first round."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:ams-canned-bids",
+        "claim:ams-mixed-limit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "The two master rounds are quantity ceilings. A single offer comparison cannot establish an effect on manufacturing."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:ams-annual-check"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#check-against-annual-purchases",
+      "reason": "The fiscal series covers additional purchasing. No particular contract is assigned to it."
+    },
+    {
+      "source": "evidence:ams-vegetables",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_contracts.py",
+        "research/capital-worlds/test_steel_balance_contracts.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7796inv.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7796amend1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7796award.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000007796.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7793inv.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7793amend1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000007793.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda10164inv.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda10164award.xls",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000010164.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy22.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy23.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy24.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy25.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy26.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm22.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm23.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm24.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm26.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsSpec2021.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "The application uses published procurement schedules, the full 2021 and 2024 main bid arrays, same-day controls and fiscal purchases."
+    },
+    {
+      "source": "claim:ams-canned-bids",
+      "relation": "uses",
+      "targets": [
+        "evidence:ams-vegetables",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/june_2021/summary_minus_array/100311",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/july_2024/summary_minus_array/100351",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/asked_and_awarded_2021_then_2024_in_cases/matched_24_300/0",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/asked_and_awarded_2021_then_2024_in_cases/matched_24_300/3"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "Two independent aggregation methods reveal small inconsistencies in published maxima."
+    },
+    {
+      "source": "claim:ams-mixed-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:ams-vegetables",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/july_2024/mixed_capacity/gap_fixed_to_flexible/1",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/july_2024/mixed_capacity/extra_cases_if_flexible"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "The unused quantity is an upper limit on extra awards under the offers."
+    },
+    {
+      "source": "claim:ams-mixed-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:ams-reallocation"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "Holding vendor limits fixed, even a complete relaxation of delivery constraints cannot exceed available offer weight."
+    },
+    {
+      "source": "claim:ams-annual-check",
+      "relation": "uses",
+      "targets": [
+        "evidence:ams-vegetables",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/annual_purchases/2022/whole_corn_peas_mix_lb/1",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/june_2021/cases_with_no_bid/100314"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#check-against-annual-purchases",
+      "reason": "The comparison uses only the same material code. No identity of program, destination, case mass or pack date follows."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "reports",
+      "targets": [
+        "claim:later-steel-match"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#same-trade-question-in-another-vintage",
+      "reason": "The results revisit the same periods with retrospective customs weights."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "reports",
+      "targets": [
+        "claim:later-tin-offset"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#what-stayed-in-the-us",
+      "reason": "The count uses the same reported mill months with shared monthly retained levels."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "reports",
+      "targets": [
+        "claim:later-korea-plate"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#earlier-discrepancies",
+      "reason": "The Korean discrepancy is materially smaller in the later consumption data."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "reports",
+      "targets": [
+        "claim:later-weirton"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#weirton-under-the-later-trade-series",
+      "reason": "The net sensitivity repeats the same loss scale and May baseline."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "reports",
+      "targets": [
+        "claim:can-supply-drops"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#a-second-boundary-at-the-can",
+      "reason": "The downstream test uses physical counts and no conversion between cans and steel."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:later-steel-match"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "The later extract tests how stable the 48.48 percent comparison is to measured revisions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:later-tin-offset"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#matching-months-to-us-shipments",
+      "reason": "The alternative measurement retains the June case and changes the second event."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:later-weirton"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "The same assumption about loss timing is challenged with actual export paths."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:can-supply-drops"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "The additional evidence concerns separate inventory downstream at the packer."
+    },
+    {
+      "source": "evidence:census-steel-revisions",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_census.py",
+        "research/capital-worlds/steel_balance_revisions.py",
+        "research/capital-worlds/test_steel_balance_census.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utoguide.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utorevisions.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utoc72.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_e_2014.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_e_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_e_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_e_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_2014.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_partners.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_partners_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_partners_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uSIMAhts.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uAISIlist.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_dict_i.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utomissing_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_2020.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_2021.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_2022.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_2024.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_2025.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosteel_2026.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/simalong.xlsx"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#reconstruction",
+      "reason": "Reconstruct the selections and matching cells. Changes in national weights and publication timing are measured together."
+    },
+    {
+      "source": "evidence:census-can-trade",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_census.py",
+        "research/capital-worlds/steel_balance_containers.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utoS2016.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utoS2017.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utoS2024.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto484.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utoHTSnotes.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utocan_e_2014.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utocan_e_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utocan_e_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utocan_e_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utocan_i_2014.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utocan_i_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utocan_i_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utocan_i_annual.json"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#a-second-boundary-at-the-can",
+      "reason": "Use complete annual and monthly bridge totals and the published change in the aerosol code."
+    },
+    {
+      "source": "model:joint-flow-declines",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_flows.py",
+        "research/capital-worlds/test_steel_balance_census.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#what-stayed-in-the-us",
+      "reason": "One admissible level per date avoids spending the same monthly export overlap twice."
+    },
+    {
+      "source": "claim:later-steel-match",
+      "relation": "uses",
+      "targets": [
+        "claim:steel-offset",
+        "evidence:census-steel-revisions",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/later/selected_all_steel/loss_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/later/selected_all_steel/matched_kg_by_max_prior_months/0",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/exact_2026_months"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#same-trade-question-in-another-vintage",
+      "reason": "Preserve the original logic and use an independently grouped Census report."
+    },
+    {
+      "source": "claim:later-tin-offset",
+      "relation": "uses",
+      "targets": [
+        "claim:tin-offset-reversal",
+        "evidence:census-steel-revisions",
+        "model:joint-flow-declines",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/monthly_flows/later/declines/offset/feasible_falls/0",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/monthly_flows/later/declines/offset/feasible_falls/1",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/monthly_flows/later/examples_kg/202404/china",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/monthly_flows/later/examples_kg/202402/china"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#what-stayed-in-the-us",
+      "reason": "Observed trade shifts and the shipment evidence jointly constrain direction."
+    },
+    {
+      "source": "claim:later-tin-offset",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-month-scope"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#what-stayed-in-the-us",
+      "reason": "The comparison permits varying overlap within the same physical and time boundary."
+    },
+    {
+      "source": "claim:later-korea-plate",
+      "relation": "uses",
+      "targets": [
+        "evidence:census-steel-revisions",
+        "evidence:quota-cans",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/release_checks_kg_unless_st/korea_2018/C29/consumption_minus_limit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#earlier-discrepancies",
+      "reason": "Compare the same tariff group with consumption and general imports and the proclaimed weight."
+    },
+    {
+      "source": "claim:later-weirton",
+      "relation": "uses",
+      "targets": [
+        "evidence:census-steel-revisions",
+        "claim:weirton-cover",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/weirton_later_short_tons/no_china/maximum/opening_year_one",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/weirton_later_short_tons/no_china/full/margin_30",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/weirton_later_short_tons/no_china/unadjusted/margin_30"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#weirton-under-the-later-trade-series",
+      "reason": "The later net check keeps the event definition and changes the trade series and export commitment."
+    },
+    {
+      "source": "claim:later-weirton",
+      "relation": "assumes",
+      "targets": [
+        "assumption:weirton-sales",
+        "assumption:tin-month-scope"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#weirton-under-the-later-trade-series",
+      "reason": "The export boundary, no supply response and 300,000 short ton scale are hypotheses."
+    },
+    {
+      "source": "claim:can-supply-drops",
+      "relation": "uses",
+      "targets": [
+        "evidence:census-can-trade",
+        "evidence:steel-can-shipments",
+        "field:research/capital-worlds/steel_balance_results.json#/containers/trade_stress/if_food_coverage_at_least_98_pct/change_2021_23/1",
+        "field:research/capital-worlds/steel_balance_results.json#/containers/trade_stress/if_food_coverage_at_least_98_pct/if_2021_use_repeats/opening_at_least"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#a-second-boundary-at-the-can",
+      "reason": "Hold the trade range open and separate stock need at unchanged use from observed flow."
+    },
+    {
+      "source": "claim:can-supply-drops",
+      "relation": "assumes",
+      "targets": [
+        "assumption:food-can-trade"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#a-second-boundary-at-the-can",
+      "reason": "The coverage extension is a stress test. CMI does not provide a food-specific guarantee."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "reports",
+      "targets": [
+        "claim:packer-stock-reversal",
+        "claim:woodland-yield"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "This comparison asks whether food availability directly measures demand for the cans in the trade series."
+    },
+    {
+      "source": "evidence:clfp-pack-stock",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_stock.py",
+        "research/capital-worlds/test_steel_balance_stock.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202206.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202303.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202306.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202403.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202406.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202412.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202506.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202606.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "Use all adjacent final packs and compare estimates from three interim issues with annual closures."
+    },
+    {
+      "source": "evidence:woodland-peeling",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_stock.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tsp2016.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tspcp3.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tspcp2.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tspcp.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tsppouch.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "Keep 2016 equipment capabilities separate from the reported 2021 crop constraints."
+    },
+    {
+      "source": "claim:packer-stock-reversal",
+      "relation": "uses",
+      "targets": [
+        "evidence:clfp-pack-stock",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/annual_changes_by_end/2025/pack",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/annual_changes_by_end/2025/disappearance",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/annual_changes_by_end/2025/if_subtract_all_bulk",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/annual_changes_by_end/2025/nonresponse/crossing_k",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/revision_end_and_disappearance/2023/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "An adverse definition of the product changes the sign. Neither calculation measures can shipments."
+    },
+    {
+      "source": "claim:packer-stock-reversal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:processor-stock-ratios"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "Evaluate three common stock ratios and date-specific alternatives separately from the published changes."
+    },
+    {
+      "source": "claim:woodland-yield",
+      "relation": "uses",
+      "targets": [
+        "evidence:woodland-peeling",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/woodland/organic_and_plum_pct/2/0",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/woodland/organic_and_plum_pct/2/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "A named can customer describes the production effect of a failed harvest."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:packer-stock-reversal",
+        "claim:woodland-yield"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "The packer example tests the assumption that merchandise leaving inventory measures current need for new cans."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-deliveries-2024"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#the-annual-balance",
+      "reason": "Check the two stages of the reversal on US shipment quantities."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-china-gain"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Use published levels only for the source groups."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-buyers-2026"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#which-customers-could-switch",
+      "reason": "Connect the delivery check to a separate set of buyer decisions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-appendix-units"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#a-likely-unit-error-in-appendix-e",
+      "reason": "This is a unit check on one appendix and its cited comparison."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-calendar-need"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Compare the published food shipment index with flat use."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-stock-ambiguity"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#does-closing-both-stock-balances-settle-it",
+      "reason": "Test how much ambiguity remains even after closing the annual physical balances."
+    },
+    {
+      "source": "claim:tin-stock-ambiguity",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "evidence:steel-can-shipments",
+        "research/capital-worlds/test_steel_balance_after.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#does-closing-both-stock-balances-settle-it",
+      "reason": "Use 2025 table 4.9 as conditional caps on survey arrivals. Match the three-country survey coverage rate in each country and retain both directions for the disputed 2023–25 China share of imports."
+    },
+    {
+      "source": "evidence:tin-survey-2026",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_after.py",
+        "research/capital-worlds/test_steel_balance_after.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5745.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#the-annual-balance",
+      "reason": "The annual balance uses questionnaire responses, inventory signs and published capacity directions."
+    },
+    {
+      "source": "evidence:tin-appendix-census",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_appendix.py",
+        "research/capital-worlds/steel_balance_census.py",
+        "research/capital-worlds/test_steel_balance_after.py",
+        "evidence:census-steel-revisions",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5745.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/defs.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_26_m1.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_26_m2.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_26_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_landed_m1.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_landed_m2.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_landed_annual.json"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#a-likely-unit-error-in-appendix-e",
+      "reason": "Reconcile two distinct US import selections. The unit diagnostic never imputes weights."
+    },
+    {
+      "source": "model:tin-share-inequality",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_after.py",
+        "research/capital-worlds/test_steel_balance_after.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Tests cover a small economy and feasibility of both signs under the recorded market inequalities."
+    },
+    {
+      "source": "claim:tin-deliveries-2024",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/surveys/All import sources/us_shipments/0",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/surveys/All import sources/us_shipments/1",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/bounds/domestic_loss_2023_24_or_2023_25_open/0"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#the-annual-balance",
+      "reason": "Take the difference in deliveries and combine it with the domestic and market directions."
+    },
+    {
+      "source": "claim:tin-china-gain",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "model:tin-share-inequality",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/bounds/china_2023_25_gain_below",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/bounds/china_pct_of_import_delivery_gain_below",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/bounds/2025_only_remove_three_vs_2023_loss_above"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Conditional arithmetic preserves all other supplier deliveries."
+    },
+    {
+      "source": "claim:tin-calendar-need",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "evidence:steel-can-shipments",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/if_annual_demand/2024/if_only_uniform_weirton_loss/vs_flat_2023",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/if_annual_demand/2024/if_only_uniform_weirton_loss/vs_2023_per_food_can/0"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "An annual proportional need calculation differs from a comparison of rolling import windows."
+    },
+    {
+      "source": "claim:tin-calendar-need",
+      "relation": "assumes",
+      "targets": [
+        "assumption:weirton-sales"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#how-much-of-the-increase-could-china-explain",
+      "reason": "Change the demand rule separately. The comparison keeps the stipulated Weirton scale and other domestic sources fixed."
+    },
+    {
+      "source": "claim:tin-buyers-2026",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/purchasers/purchases",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/purchasers/above_subject_us_deliveries",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/purchasers/overlap/source_only/multiple/0",
+        "field:research/capital-worlds/steel_balance_results.json#/after_closure_short_tons/purchasers/overlap/source_only/only_china/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#which-customers-could-switch",
+      "reason": "The intervention responses are overlapping counts on the same inquiry. Purchases cannot simply be added to importer deliveries."
+    },
+    {
+      "source": "claim:tin-appendix-units",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-appendix-census",
+        "field:research/capital-worlds/steel_balance_results.json#/appendix_units/integer_comparisons/candidates/short_tons/matches",
+        "field:research/capital-worlds/steel_balance_results.json#/appendix_units/integer_comparisons/candidates/cif_plus_duty_thousand_usd/matches",
+        "field:research/capital-worlds/steel_balance_results.json#/appendix_units/subject_pct_change_2024_2025_vs_2021/linked/0",
+        "field:research/capital-worlds/steel_balance_results.json#/appendix_units/subject_pct_change_2024_2025_vs_2021/original_monthly_finals/0"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#a-likely-unit-error-in-appendix-e",
+      "reason": "Distinguish the unit issue from the pre-July 2021 heading break and the changed customs vintage."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tin-deliveries-2024",
+        "claim:tin-china-gain",
+        "claim:tin-buyers-2026",
+        "claim:tin-calendar-need",
+        "claim:tin-appendix-units"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#testing-the-weirton-shutdown",
+      "reason": "A later preliminary inquiry directly tests the direction of deliveries and reports a service constraint. Keep the incompatible quarterly appendix out of the physical balance."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_silgan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:silgan-reply"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#whose-commitment-counted",
+      "reason": "The statements separate bookings, product mix and availability."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_silgan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:silgan-limit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "The calendar comparison concerns a concentrated request."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_silgan.md",
+      "relation": "reports",
+      "targets": [
+        "claim:silgan-pairs"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#why-counting-granted-requests-fails",
+      "reason": "Testing duplication makes the limits on application totals observable."
+    },
+    {
+      "source": "evidence:silgan-disputes",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_silgan.py",
+        "research/capital-worlds/steel_balance_specs.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bis.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisuser.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/scope/heading",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/scope/with_China_origin"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#whose-commitment-counted",
+      "reason": "The government extract identifies the relevant origin and links the contemporaneous claims."
+    },
+    {
+      "source": "evidence:silgan-entry-ceilings",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_deadline.py",
+        "research/capital-worlds/steel_balance_census.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_wide_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_wide_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_partners.json",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/trade_checks/world_checks"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "Two report selections cover the national flow by origin and all available months."
+    },
+    {
+      "source": "model:silgan-calendar",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-entry-ceilings",
+        "research/capital-worlds/test_steel_balance_silgan.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "A test enumerates allocations inside partial months including leap day."
+    },
+    {
+      "source": "claim:silgan-reply",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-disputes",
+        "evidence:tin-survey-2026",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sil25.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/manufacturer_ship_combined_days/2",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/matching_recorded_strength",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/granted_matching_recorded_strength"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#whose-commitment-counted",
+      "reason": "Compare product definitions and record dates with the grade-specific direction of domestic reported shipments."
+    },
+    {
+      "source": "claim:silgan-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-disputes",
+        "model:silgan-calendar",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sil25q1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sil25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5745.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/annual_quantity",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/stress/origins/France_Spain/full_request_uncovered_by_new_entries_alone/0",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/stress/proportional_at_365_days_rounded_up",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/China_2024/stress/France_Spain/max_outer_across_starts"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "An upper bound on new entries can reject sufficiency of one combination. Broader corporate volume is a distinct control."
+    },
+    {
+      "source": "claim:silgan-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:silgan-concentration"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "The positive residual depends on how much is needed within this period."
+    },
+    {
+      "source": "claim:silgan-pairs",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-disputes",
+        "evidence:silgan-entry-ceilings",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/gao232wa.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cmi.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5492.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/Weirton_2023/June_requested",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/Weirton_2023/between_origins/coating/June_year_entries_less_need",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/Weirton_2023/between_origins/geometry/June_year_entries_less_need",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/entries/German_Dutch/peak_12"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#why-counting-granted-requests-fails",
+      "reason": "An earlier dispute has repeated filings and multiple routes. GAO provides a separate historical use check for all steel."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:silgan-reply",
+        "claim:silgan-limit",
+        "claim:silgan-pairs"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "An identified dispute helps distinguish physical qualification and booking from mere totals of applications."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_after.md",
+      "relation": "uses",
+      "targets": [
+        "claim:silgan-reply"
+      ],
+      "locator": "research/capital-worlds/steel_balance_after.md#which-customers-could-switch",
+      "reason": "One producer changed its account after booking further contracts."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_routes.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-route-decline"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#a-reversal-with-geography",
+      "reason": "Geographic comparisons include a direct adverse check on the sign."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_routes.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-route-sufficiency"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#how-much-would-have-to-be-stored",
+      "reason": "A conditional limit on a supply source leaves the overall shortfall unknown."
+    },
+    {
+      "source": "evidence:tin-customs-districts",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-disputes",
+        "research/capital-worlds/steel_balance_routes.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/distD.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/dist_i.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/port_i.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_partners.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisoldform.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisuser.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#which-places-and-dates",
+      "reason": "Joint port lists and the origin crosswalk define the three districts."
+    },
+    {
+      "source": "evidence:tin-customs-districts",
+      "relation": "uses",
+      "targets": [
+        "evidence:silgan-entry-ceilings",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_all_district_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_all_district_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_five_port_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_five_port_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/distUTO.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utoporttech.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/utosec2.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/defs.html",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/checks/national_fields"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#recheck-the-quantities",
+      "reason": "A second national extract and all partner sums check the requested coverage. Ports of unlading can differ from clearance."
+    },
+    {
+      "source": "claim:tin-route-decline",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-customs-districts",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/three/gap_yoy/all",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/three_general/gap_yoy/all",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/US/gap_yoy/all",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/five_gross_vessel/gap_yoy/all",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/previous/China/earlier_months",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/geography/three/France_Spain/peak_rolling_year"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#a-reversal-with-geography",
+      "reason": "Compare alternate levels directly without converting vessel shipping weight to steel quantity."
+    },
+    {
+      "source": "model:monthly-carry-bound",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_buffer.py",
+        "research/capital-worlds/test_steel_balance_routes.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#how-much-would-have-to-be-stored",
+      "reason": "The stock calculation permits unused flows and assumes no terminal requirement."
+    },
+    {
+      "source": "claim:tin-route-sufficiency",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-customs-districts",
+        "model:monthly-carry-bound",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/uniform/three/China/annual",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/uniform/three/China/opening",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/uniform/three/China/required_capacity",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/alternative_timing/China/enough_annual",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/alternative_timing/China/enough_with_zero_opening",
+        "field:research/capital-worlds/steel_balance_results.json#/silgan_kg/routes/comparison/three/year_yoy/if_prior_months_no_China/opening"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#how-much-would-have-to-be-stored",
+      "reason": "Test measured geographic ceilings against conditional paths for use and test removing all current Chinese deliveries."
+    },
+    {
+      "source": "claim:tin-route-sufficiency",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-route-use"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#how-much-would-have-to-be-stored",
+      "reason": "Annual request size and shipment count do not determine actual use."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_silgan.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tin-route-decline",
+        "claim:tin-route-sufficiency"
+      ],
+      "locator": "research/capital-worlds/steel_balance_silgan.md#what-could-enter-by-the-deadline",
+      "reason": "Condition the national case on geography and inventory with explicit alternatives."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tin-route-decline",
+        "claim:tin-route-sufficiency"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
+      "reason": "Dates and geography alter the inference about service even within one buyer's requested tariff line."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_milwaukee.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-planned-port"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#an-order-before-an-application",
+      "reason": "Foreign orders do not fix delivery dates, kg or choice of port."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_milwaukee.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-shipment-limit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#which-alternatives-survive",
+      "reason": "An adverse case challenges the fixed-shipment interpretation."
+    },
+    {
+      "source": "evidence:milwaukee-imports",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-customs-districts",
+        "research/capital-worlds/steel_balance_milwaukee.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_earlier_district_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_earlier_district_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_mil_extra_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_mil_extra_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_lake_2019_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_lake_2019_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_lake_2023_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_lake_2023_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/milslides.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/milSEA21.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/milSEA25.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#seasonality-and-checks",
+      "reason": "The port and district reports have different definitions. Seasonal zeros are checked independently against annual totals."
+    },
+    {
+      "source": "claim:seneca-planned-port",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-filings",
+        "evidence:milwaukee-imports",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen23cit.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senfc.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/order_through_last_denial/district_china_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/order_through_last_denial/port_vessel_china_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/order_through_last_denial/national_china_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/June_2021_change/China",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/June_2021_change/Milwaukee_Turkey"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#an-order-before-an-application",
+      "reason": "Earliest order to last original denial includes both endpoint months and precedes the next reported entry."
+    },
+    {
+      "source": "claim:seneca-shipment-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:milwaukee-imports",
+        "evidence:seneca-filings",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen24cit.pdf",
+        "research/capital-worlds/test_steel_balance_milwaukee.py",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/quantity_stress/March_Turkey/filing_to_denial/top_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/quantity_stress/March_Turkey/filing_to_denial/slots_equal",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/quantity_stress/March_Turkey/filing_to_denial/slots_equal_90pct"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#which-alternatives-survive",
+      "reason": "The canner's eight listed ports include two in the same district. Count the district once."
+    },
+    {
+      "source": "claim:seneca-shipment-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:seneca-shipment-size"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#which-alternatives-survive",
+      "reason": "Possible delivery under this test is necessary only under the specified conditions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:seneca-planned-port"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "The route check qualifies the interpretation of alternate suppliers."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_routes.md",
+      "relation": "uses",
+      "targets": [
+        "claim:seneca-planned-port"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#recheck-the-quantities",
+      "reason": "Recheck the route assumption with a buyer ordering before filing."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_districts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:steel-district-ceiling"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#one-denominator",
+      "reason": "A finer coincidence test preserves the original screen."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_districts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:steel-local-ranking"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#what-can-reverse-the-comparison",
+      "reason": "Netting changes the comparison to other dates."
+    },
+    {
+      "source": "evidence:steel-districts",
+      "relation": "uses",
+      "targets": [
+        "evidence:census-steel-revisions",
+        "evidence:tin-customs-districts",
+        "research/capital-worlds/steel_balance_districts.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/dist_i.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2020.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2021.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2022.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2024.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2025.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2026.json",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/checks/monthly_fields",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/checks/annual_fields",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/checks/monthly_controls"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#controls-on-the-calculation",
+      "reason": "Reconcile two Census selections before assigning losses and gains to district cells."
+    },
+    {
+      "source": "model:steel-paths",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_districts.py",
+        "research/capital-worlds/test_steel_balance_districts.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#what-can-reverse-the-comparison",
+      "reason": "Compute the minimum for all possible net quantities left by cancellation and verify by enumeration."
+    },
+    {
+      "source": "claim:steel-district-ceiling",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-districts",
+        "model:steel-paths",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/parent",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/loss",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/lower",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/same",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/code",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/either",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/coatings/same",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/tinplate/code"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#one-denominator",
+      "reason": "Gross changes in the fine cells can explain only part of the matched net losses under local pairing."
+    },
+    {
+      "source": "claim:steel-district-ceiling",
+      "relation": "assumes",
+      "targets": [
+        "assumption:steel-pair-restrictions"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#one-denominator",
+      "reason": "The most generous accounting allocates surviving quantities to retain co-located pairs first."
+    },
+    {
+      "source": "claim:steel-local-ranking",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-districts",
+        "model:steel-paths",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/same",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/loss",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/gross_fine_matched",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/gross_fine_loss",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/other/same",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/other/loss",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/other/gross_fine_matched",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/other/gross_fine_loss"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#what-can-reverse-the-comparison",
+      "reason": "Recompute numerator and denominator together under both conventions."
+    },
+    {
+      "source": "claim:steel-local-ranking",
+      "relation": "assumes",
+      "targets": [
+        "assumption:steel-pair-restrictions"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#what-can-reverse-the-comparison",
+      "reason": "A netting convention determines which units can count as matches."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "uses",
+      "targets": [
+        "claim:steel-district-ceiling"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#same-trade-question-in-another-vintage",
+      "reason": "Check whether the revised national ratio survives disaggregation."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:steel-district-ceiling",
+        "claim:steel-local-ranking"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "Replacement through a different district is feasible. Neither test establishes delivery to a buyer."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_fire.md",
+      "relation": "reports",
+      "targets": [
+        "claim:turkey-tin-in-transit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#can-timing-alone-explain-both-series",
+      "reason": "A source interruption can coincide with an arrival boom."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_fire.md",
+      "relation": "reports",
+      "targets": [
+        "claim:crown-width"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#could-one-source-cover-the-whole-amount",
+      "reason": "Duplicated requests cannot be added to identify need."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_fire.md",
+      "relation": "reports",
+      "targets": [
+        "claim:crown-volumes"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#what-happened-in-food-cans",
+      "reason": "Company volume is a check on the scope of a disruption."
+    },
+    {
+      "source": "evidence:turkey-tin-mirror",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "evidence:tin-appendix-census",
+        "evidence:tin-customs-districts",
+        "research/capital-worlds/steel_balance_fire.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireA792_2024.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202401.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202402.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202403.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202404.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202405.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202406.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202407.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202408.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202409.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202410.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202411.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202412.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireA792_2025.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202501.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202502.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202503.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202504.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202505.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202506.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202507.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202508.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202509.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202510.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202511.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202512.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/firepartners.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/firereporters.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/imtstime.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireGMK.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/proc10896.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/proc10947.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagA792_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202301.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202302.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202303.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202304.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202305.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202306.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202307.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202308.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202309.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202310.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202311.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202312.json",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/export_audit/records",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/table_4_10/short_tons",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/table_4_10/cif_duty_thousands"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#an-apparent-replacement-changes-sign",
+      "reason": "Compare the USITC table with the same two units as Appendix E. Observe both sides on separate clocks."
+    },
+    {
+      "source": "evidence:crown-dni",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_crown.py",
+        "research/capital-worlds/steel_balance_specs.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bis.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/toyo25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/portIndiana.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crownToledo.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crown25web2.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crown25web3.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crownCMC2.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crownCMC3.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crown25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/rasselDWI.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/rassel.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cckfool3.html",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/pairs",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/annual_scale",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/reported_average_scale"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#two-supplier-requests-with-the-same-technical-specification",
+      "reason": "Link supplier-specific requests before interpreting the volumes."
+    },
+    {
+      "source": "model:tin-mirror-transport",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_fire.py",
+        "research/capital-worlds/test_steel_balance_fire.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#can-timing-alone-explain-both-series",
+      "reason": "Match in calendar order or count both sets of mismatches."
+    },
+    {
+      "source": "claim:turkey-tin-in-transit",
+      "relation": "uses",
+      "targets": [
+        "evidence:turkey-tin-mirror",
+        "model:tin-mirror-transport",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/q2_2025_general_outside_same_quarter",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/alignment/general/two_sided_by_first_year_and_low_delay/2024/1/minimum_feasible_max_delay"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#can-timing-alone-explain-both-series",
+      "reason": "An exact two-year timing solution fails when an earlier year is added."
+    },
+    {
+      "source": "claim:turkey-tin-in-transit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-mirror-delay"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#can-timing-alone-explain-both-series",
+      "reason": "Delays are sensitivity parameters."
+    },
+    {
+      "source": "claim:crown-volumes",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-dni",
+        "evidence:turkey-tin-mirror",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/food_can_volume_pct/q2",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/food_can_volume_pct/annual"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#what-happened-in-food-cans",
+      "reason": "A specific manufacturer appears in both records but neither actual procurement nor grade-specific throughput is visible."
+    },
+    {
+      "source": "claim:crown-width",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-dni",
+        "model:monthly-carry-bound",
+        "evidence:tin-customs-districts",
+        "model:tin-share-inequality",
+        "evidence:tin-survey-2026",
+        "research/capital-worlds/test_steel_balance_crown.py",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/china_survey/if_under_39_at_least_as_large_as_45_plus_below",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/consumption_entries/us/Turkey/annual",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/consumption_entries/four/Germany/requested_ppm/no_carry"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#could-one-source-cover-the-whole-amount",
+      "reason": "Keep survey shipment ceilings separate from entries into US customs districts."
+    },
+    {
+      "source": "claim:crown-width",
+      "relation": "assumes",
+      "targets": [
+        "assumption:crown-demand"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#could-one-source-cover-the-whole-amount",
+      "reason": "The need scale is hypothetical even after duplicate applications are removed."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:turkey-tin-in-transit",
+        "claim:crown-volumes",
+        "claim:crown-width"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "A mill disruption, monthly trade flows and the customer outcome have different clocks."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_options.md",
+      "relation": "reports",
+      "targets": [
+        "claim:crown-mill-split"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#a-comparison-within-one-buyer",
+      "reason": "The same applicant and code show sharply different supplier responses."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_options.md",
+      "relation": "reports",
+      "targets": [
+        "claim:crown-origin-gap"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#five-sets-of-origins-and-four-possible-needs",
+      "reason": "The generous geographic comparison still fails under the stated use assumption."
+    },
+    {
+      "source": "evidence:crown-comparison",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-dni",
+        "evidence:tin-survey-2026",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bis.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisuser.pdf",
+        "research/capital-worlds/steel_balance_options.py",
+        "research/capital-worlds/steel_balance_specs.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#a-comparison-within-one-buyer",
+      "reason": "Verify narrow and wide cases and the quantity field. Compare earlier descriptions and country links."
+    },
+    {
+      "source": "model:crown-supplier-sets",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_options.py",
+        "research/capital-worlds/test_steel_balance_options.py",
+        "model:monthly-carry-bound"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#how-freely-can-steel-move-between-these-uses",
+      "reason": "Verify the origin limits independently, then check uniform timing at full pooling."
+    },
+    {
+      "source": "claim:crown-mill-split",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-comparison",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/objections_narrow",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/objections_wide",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/narrow_at_95_days",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_at_95_days",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/repeated_narrow/lead_days",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/repeated_narrow/annual_each"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#a-comparison-within-one-buyer",
+      "reason": "Disposition does not measure service. Mill statements can vary between dates."
+    },
+    {
+      "source": "claim:crown-origin-gap",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-comparison",
+        "model:crown-supplier-sets",
+        "evidence:tin-customs-districts",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/annual_2025_origin_pool",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/route_rows",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/scenarios/filed/gap_2025",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/scenarios/same_limits/gap_2025",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/scenarios/common_point/gap_2025",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/scenarios/one_per_scale/need",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/if_all_28_months/filed_gap"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#how-freely-can-steel-move-between-these-uses",
+      "reason": "A single country's flow cannot be assigned in full to several requests."
+    },
+    {
+      "source": "claim:crown-origin-gap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:crown-option-use"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#how-freely-can-steel-move-between-these-uses",
+      "reason": "Changing access and counting repeated requirements differently can reverse feasibility."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_fire.md",
+      "relation": "uses",
+      "targets": [
+        "claim:crown-mill-split",
+        "claim:crown-origin-gap"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#two-supplier-requests-with-the-same-technical-specification",
+      "reason": "The control applications place the two supplier pairs in the full buyer record."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:crown-mill-split"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "Objection behavior differs within a tariff line."
+    }
+  ]
+}
