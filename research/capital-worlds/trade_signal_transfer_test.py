@@ -8,6 +8,7 @@ from fractions import Fraction
 from trade_signal_data import US, Market, Route
 from trade_signal_fit import SCALE
 from trade_signal_transfer import counterflows, mechanical, turnover
+from trade_signal_transfer_score import debit
 
 
 def market(a, b, *, gap=0):
@@ -39,6 +40,13 @@ class TransferTest(unittest.TestCase):
         self.assertEqual(counterflows(market(None, 50), finish), {})
         with self.assertRaises(ValueError):
             turnover(start, market(None, 100))
+
+    def test_all_declines_survive_the_return_screen(self):
+        start, base = market(200, 50), market(100, 130)
+        after = Market.build({1: Route(1000, 220, 1000, 30), 2: Route(100, 150, 200, 500)})
+        # 80 previously went out. Up to 100 may now come back. Another origin loses 50.
+        self.assertEqual(debit(start, base, after), (80, 50, 30))
+        self.assertEqual(debit(None, base, after), (0, 50, -50))
 
     def test_hurdle_preserves_historical_pairs(self):
         shocks = [(3, 8, 2, -4), (7, 10, 4, 6), (6, 4, 3, 2), (4, 8, 4, 10)]
