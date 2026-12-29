@@ -26,6 +26,7 @@ from steel_balance_sources import (
     verify,
 )
 from steel_balance_specs import study as paired_requests
+from steel_balance_stock import processor
 from steel_balance_tenders import coverage
 from steel_balance_trade import trade
 from steel_balance_users import (
@@ -201,6 +202,7 @@ def build(root):
     return {
         "later_census": updated,
         "containers": containers(root / NEW),
+        "processed_tomato_equivalent_tons": processor(root / NEW),
         "input_paths": n,
         "earlier_and_stress": history(root / NEW, d["national"], cans),
         "screen": screening,

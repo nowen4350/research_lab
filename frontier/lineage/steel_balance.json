@@ -257,6 +257,36 @@
       "title": "Annual declines persist in 2022 and 2023 after an adverse assignment of traded cans",
       "status": "conditional",
       "test": "Test full trade overlap, possible coverage losses, rounding and the 2020 opposite sign. Leave actual inventories unobserved."
+    },
+    {
+      "id": "evidence:clfp-pack-stock",
+      "title": "US processor tomato pack and availability for sale in bulk",
+      "status": "observed",
+      "test": "Check the US summary, the nested bulk scopes and successive inventory dates. Keep coverage calibration separate from reported balances."
+    },
+    {
+      "id": "evidence:woodland-peeling",
+      "title": "Can suppliers, peeling rates and crop limits at Pacific Coast Producers",
+      "status": "observed",
+      "test": "Read the two pages in the spring report, the later crop revisions and the pouch offerings. Do not impute a 2021 steel supplier or actual output."
+    },
+    {
+      "id": "assumption:processor-stock-ratios",
+      "title": "Vary stock intensity among nonreporters holding total pack fixed",
+      "status": "scenario",
+      "test": "Use three distinct inventory dates and check the response range against annual changes. The missing population is unobserved."
+    },
+    {
+      "id": "claim:packer-stock-reversal",
+      "title": "A smaller 2025 pack coexists with rising disappearance, with a different sign excluding all bulk",
+      "status": "conditional",
+      "test": "Recalculate from both years in the same report, challenge stock intensity and test the boundaries of bulk paste."
+    },
+    {
+      "id": "claim:woodland-yield",
+      "title": "Crop limits affected the canner even with multiple packaging options",
+      "status": "observed",
+      "test": "Check the dated organic and plum estimates, compare alternative count thresholds and leave steel quantities unassigned."
     }
   ],
   "links": [
@@ -1286,6 +1316,92 @@
       ],
       "locator": "research/capital-worlds/steel_balance_vintages.md#a-second-boundary-at-the-can",
       "reason": "The coverage extension is a stress test. CMI does not provide a food-specific guarantee."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "reports",
+      "targets": [
+        "claim:packer-stock-reversal",
+        "claim:woodland-yield"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "This comparison asks whether food availability directly measures demand for the cans in the trade series."
+    },
+    {
+      "source": "evidence:clfp-pack-stock",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_stock.py",
+        "research/capital-worlds/test_steel_balance_stock.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202206.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202303.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202306.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202403.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202406.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202412.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202506.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ts202606.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "Use all adjacent final packs and compare estimates from three interim issues with annual closures."
+    },
+    {
+      "source": "evidence:woodland-peeling",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_stock.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tsp2016.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tspcp3.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tspcp2.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tspcp.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tsppouch.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "Keep 2016 equipment capabilities separate from the reported 2021 crop constraints."
+    },
+    {
+      "source": "claim:packer-stock-reversal",
+      "relation": "uses",
+      "targets": [
+        "evidence:clfp-pack-stock",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/annual_changes_by_end/2025/pack",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/annual_changes_by_end/2025/disappearance",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/annual_changes_by_end/2025/if_subtract_all_bulk",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/annual_changes_by_end/2025/nonresponse/crossing_k",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/revision_end_and_disappearance/2023/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "An adverse definition of the product changes the sign. Neither calculation measures can shipments."
+    },
+    {
+      "source": "claim:packer-stock-reversal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:processor-stock-ratios"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "Evaluate three common stock ratios and date-specific alternatives separately from the published changes."
+    },
+    {
+      "source": "claim:woodland-yield",
+      "relation": "uses",
+      "targets": [
+        "evidence:woodland-peeling",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/woodland/organic_and_plum_pct/2/0",
+        "field:research/capital-worlds/steel_balance_results.json#/processed_tomato_equivalent_tons/woodland/organic_and_plum_pct/2/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#did-a-smaller-pack-leave-less-to-ship",
+      "reason": "A named can customer describes the production effect of a failed harvest."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:packer-stock-reversal",
+        "claim:woodland-yield"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#demand-and-inventory-bounds",
+      "reason": "The packer example tests the assumption that merchandise leaving inventory measures current need for new cans."
     }
   ]
 }
