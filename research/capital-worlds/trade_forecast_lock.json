@@ -1,0 +1,249 @@
+{
+  "frozen_files": {
+    "trade_forecast_data.py": "e20d2a86dc145276d8177bdbc9254e25ae09c3e825da2070517c512b63723b8c",
+    "trade_forecast_inputs.json": "342c2589c24eb665e6ff669fa9cf5c0662bf3169265c2716856206603d7393de",
+    "trade_forecast_model.py": "dc6c31b2a0cda8efcdd9ec0aeba09dbdfd6fea7051667204c2f9c3d57783fb4d",
+    "trade_forecast_protocol.md": "384fb0992bdd4c8bed3217817cbd5bc8ad11b07f32a67b30bfd2a88886aa20aa"
+  },
+  "history": {
+    "challenge": {
+      "class_months": 66,
+      "first": "2025-01",
+      "horizon_counts": {
+        "3": 18,
+        "4": 4
+      },
+      "last": "2026-10",
+      "origins": 22,
+      "predictions_sha256": "94aaec4bd23e3cd8546306fb4685784a99aedcdb492d5f27c80b42ecf45fae56"
+    },
+    "development": {
+      "class_months": 108,
+      "first": "2017-01",
+      "horizon_counts": {
+        "3": 34,
+        "4": 2
+      },
+      "last": "2019-12",
+      "origins": 36,
+      "predictions_sha256": "57e507c7b52db4508a89f9fbcfd2b244fe338d5c934d88758be136912027d544"
+    },
+    "primary": {
+      "class_months": 180,
+      "first": "2020-01",
+      "horizon_counts": {
+        "3": 60
+      },
+      "last": "2024-12",
+      "origins": 60,
+      "predictions_sha256": "6d138ca6b30d9f5021ae9cbd3f7bfea5da5592539da4e1a4f9a34d95013ca377"
+    }
+  },
+  "january_2027": {
+    "calibration_n": 36,
+    "cutoff_et": "2026-12-28",
+    "down_offset_counts": {
+      "frequency": [
+        21,
+        7
+      ],
+      "paired": [
+        4,
+        2
+      ]
+    },
+    "h": 3,
+    "last_month": "2026-10",
+    "last_release": "2026-12-08",
+    "prior_year_tonnes": [
+      3831,
+      2353,
+      19571,
+      358210,
+      71224,
+      1043723
+    ],
+    "q10_25_50_75_90": {
+      "last": {
+        "alloy": [
+          5462,
+          7229,
+          9615,
+          11709,
+          15627
+        ],
+        "carbon": [
+          11563,
+          20767,
+          28322,
+          42008,
+          64857
+        ],
+        "stainless": [
+          1981,
+          2525,
+          3499,
+          4482,
+          5465
+        ]
+      },
+      "median6": {
+        "alloy": [
+          3041,
+          3760,
+          5170,
+          6148,
+          7424
+        ],
+        "carbon": [
+          20138,
+          22630,
+          28240,
+          45070,
+          57496
+        ],
+        "stainless": [
+          1336,
+          1595,
+          2248,
+          2643,
+          2990
+        ]
+      },
+      "no_economics": {
+        "alloy": [
+          3201,
+          3757,
+          4912,
+          5752,
+          7134
+        ],
+        "carbon": [
+          16226,
+          20363,
+          25760,
+          34093,
+          58967
+        ],
+        "stainless": [
+          1304,
+          1588,
+          2089,
+          2593,
+          2927
+        ]
+      },
+      "pooled": {
+        "alloy": [
+          3192,
+          3494,
+          4853,
+          6199,
+          7020
+        ],
+        "carbon": [
+          18297,
+          21804,
+          28353,
+          38145,
+          63751
+        ],
+        "stainless": [
+          1303,
+          1427,
+          2124,
+          2454,
+          2875
+        ]
+      },
+      "seasonal": {
+        "alloy": [
+          1823,
+          2250,
+          3831,
+          3831,
+          6128
+        ],
+        "carbon": [
+          9199,
+          13962,
+          19571,
+          25451,
+          39625
+        ],
+        "stainless": [
+          1017,
+          1404,
+          2353,
+          2835,
+          3428
+        ]
+      },
+      "smooth": {
+        "alloy": [
+          3657,
+          4114,
+          6106,
+          6955,
+          7872
+        ],
+        "carbon": [
+          17035,
+          19548,
+          29479,
+          38831,
+          50641
+        ],
+        "stainless": [
+          1314,
+          1581,
+          2374,
+          2705,
+          3214
+        ]
+      },
+      "trend": {
+        "alloy": [
+          5081,
+          7440,
+          9351,
+          11469,
+          12724
+        ],
+        "carbon": [
+          8945,
+          11424,
+          19477,
+          31142,
+          42648
+        ],
+        "stainless": [
+          1744,
+          2675,
+          3462,
+          4678,
+          5342
+        ]
+      }
+    },
+    "scale_12m_sum": [
+      61466,
+      24514,
+      347548
+    ],
+    "target": "2027-01"
+  },
+  "january_2027_sha256": "8f8e96e9f111faec099a4ccfc33058c6ea8e2fd1fc20a9baaab3652d761f1aeb",
+  "methods": [
+    "seasonal",
+    "last",
+    "trend",
+    "smooth",
+    "median6",
+    "pooled",
+    "no_economics"
+  ],
+  "official": "median6",
+  "protocol_commit": "743d368d32f42e206246d2a327a35ac2ab70306d",
+  "units": "metric tons, Census basis, imports for consumption from China, NSA"
+}

@@ -26,6 +26,7 @@ from trade_forecast_data import (
     sha,
     sources,
 )
+from trade_forecast_lock import public_check, summary, validate
 from trade_forecast_model import (
     DEVELOP,
     METHODS,
@@ -203,3 +204,20 @@ def test_generated_rows_are_ignored(tmp_path):
         check=True,
     )
     check([Path(x) for x in result.stdout.splitlines()] == files, "Private file not ignored")
+
+
+def test_public_lock_and_bad_scores():
+    lock = public_check()
+    assert {k: obj["class_months"] for k, obj in lock["history"].items()} == {
+        "development": 108,
+        "primary": 180,
+        "challenge": 66,
+    }
+    row = lock["january_2027"]
+    with pytest.raises(ValueError, match="Release timing"):
+        validate({**row, "last_release": row["cutoff_et"]}, 192)
+    with pytest.raises(ValueError, match="prediction count"):
+        summary([], [])
+    row["q10_25_50_75_90"]["median6"]["alloy"][1] = 0
+    with pytest.raises(ValueError, match="quantiles"):
+        validate(row, 192)
