@@ -1,0 +1,365 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:tariff-districts",
+      "title": "2016 establishments, congressional geography and House winners",
+      "test": "Rebuild FIPS joins, the two unopposed races and PA-07. Check 435 seats and compare split counties.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:tariff-flows",
+      "title": "2017 US exports to China, alternative suppliers and industry mapping",
+      "test": "Check BACI units, missing net weights, code vintages and unique manufacturing matches.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:tariff-us-revisions",
+      "title": "US proposal and August revision projected to common product groups",
+      "test": "Check PDFs at page boundaries and count overlap at six digits.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:tariff-history",
+      "title": "Six 2018 Chinese annexes and their policy notices",
+      "test": "Use the revised second list and verify all six national line counts independently of rates.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:tariff-annexes",
+      "title": "Chinese August 2019 announcement and the two tariff annexes",
+      "test": "Verify 1717 and 3361 lines. Collapse shared product groups once.",
+      "status": "observed"
+    },
+    {
+      "id": "evidence:tariff-implementation",
+      "title": "September implementation and December deferral",
+      "test": "Read the deferral and the subsequent official account for the two dates.",
+      "status": "observed"
+    },
+    {
+      "id": "model:tariff-rank",
+      "title": "A 2018 ranking transferred to a later Chinese tariff decision",
+      "test": "Rebuild scores and recover the prediction digest before scoring either reserved annex.",
+      "status": "scenario"
+    },
+    {
+      "id": "model:tariff-swaps",
+      "title": "Local product swaps preserving arbitrary group totals",
+      "test": "Check that every witness uses distinct products and that the cover meets the matching.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:tariff-geography",
+      "title": "Industry establishments in a district proxy a product’s electoral exposure",
+      "test": "Compare with plant shipments, timely district boundaries and an updated election measure.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:tariff-slots",
+      "title": "Products within a chapter and list history can compete for a fixed number of slots",
+      "test": "Recover eligibility before the announcement and rerun comparisons after removing unavailable substitutions.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:tariff-exchangeability",
+      "title": "Decisions are exchangeable within chapter and prior list counts under the shuffle reference",
+      "test": "Condition on engineering requirements and documented regulatory constraints before repeating the family check.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:tariff-exchanges",
+      "title": "Every unmarked exchange is feasible with additive trade scores and a nonnegative political reward within each group",
+      "test": "Find supplier constraints, exclusions, different rate choices or identity-specific complements that prevent the swap.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:tariff-transfer",
+      "title": "District exposure misses the preset improvement in later product rankings",
+      "test": "Verify the equal-chapter result, the alternative geography, additive bonus ceiling and omission tests.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:tariff-dates",
+      "title": "Chinese schedules have distinct announced and implemented product sets",
+      "test": "Separate national sublines, shared groups, commercial exemptions and reverse trade directions.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:tariff-clustering",
+      "title": "Products in the same family share decisions more often than under historical shuffling",
+      "test": "Compare observed and expected agreements within identical past annex counts.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:tariff-exceptions",
+      "title": "At least 106 product exceptions are required under the detailed swap assumptions",
+      "test": "Recompute every improving exchange using the frozen scores, verify the disjoint pairs and matching cover.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:tariff-districts",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-inputs.json#/documents/co.zip",
+        "research/capital-worlds/target-inputs.json#/documents/county.zip",
+        "research/capital-worlds/target-inputs.json#/documents/fec.xlsx",
+        "research/capital-worlds/target-inputs.json#/documents/state.txt"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#inputs-and-limits",
+      "reason": "Rebuild FIPS joins, the two unopposed races and PA-07. Check 435 seats and compare split counties."
+    },
+    {
+      "source": "evidence:tariff-flows",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-inputs.json#/documents/exp.xls",
+        "research/capital-worlds/target-inputs.json#/documents/baci.zip"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#inputs-and-limits",
+      "reason": "Check BACI units, missing net weights, code vintages and unique manufacturing matches."
+    },
+    {
+      "source": "evidence:tariff-us-revisions",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-inputs.json#/documents/usprop.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/us4.pdf"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#what-took-effect",
+      "reason": "Check PDFs at page boundaries and count overlap at six digits."
+    },
+    {
+      "source": "evidence:tariff-history",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-inputs.json#/documents/jul.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/aug.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sep1.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sep2.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sep3.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sep4.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/jun18.html",
+        "research/capital-worlds/target-inputs.json#/documents/aug18.html",
+        "research/capital-worlds/target-inputs.json#/documents/second.html",
+        "research/capital-worlds/target-inputs.json#/documents/tariff18.html"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#inputs-and-limits",
+      "reason": "Use the revised second list and verify all six national line counts independently of rates."
+    },
+    {
+      "source": "evidence:tariff-annexes",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-inputs.json#/documents/cn19.html",
+        "research/capital-worlds/target-inputs.json#/documents/sept19.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/dec19.pdf"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#what-took-effect",
+      "reason": "Verify 1717 and 3361 lines. Collapse shared product groups once."
+    },
+    {
+      "source": "evidence:tariff-implementation",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-inputs.json#/documents/dec.html",
+        "research/capital-worlds/target-inputs.json#/documents/feb.html"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#what-took-effect",
+      "reason": "Read the deferral and the subsequent official account for the two dates."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-protocol.md",
+        "research/capital-worlds/target-inputs.json",
+        "research/capital-worlds/target-prediction.json",
+        "research/capital-worlds/target-results.json",
+        "research/capital-worlds/tariff_inputs.py",
+        "research/capital-worlds/tariff_rank.py",
+        "research/capital-worlds/tariff_score.py",
+        "research/capital-worlds/test_tariff_rank.py",
+        "research/capital-worlds/tariff_choice.py"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#replay",
+      "reason": "Rebuild the frozen and exploratory comparisons, including the earlier inverse interval routine."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "research/capital-worlds/tariff-choice.md",
+        "research/leverage/truces.md"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#the-frozen-test",
+      "reason": "Test the proposed electoral mechanism separately from Washington’s welfare comparison and from the timing of implementation."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-political"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#the-frozen-test",
+      "reason": "Identify the original published finding that motivates the political comparison. The fitted model takes no coefficients from the study."
+    },
+    {
+      "source": "model:tariff-rank",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-flows",
+        "evidence:tariff-districts",
+        "evidence:tariff-history",
+        "research/capital-worlds/tariff-protocol.md",
+        "research/capital-worlds/target-prediction.json",
+        "research/capital-worlds/tariff_rank.py"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#the-frozen-test",
+      "reason": "Only earlier trade, elections, establishments and tariff history enter the economic and political scores."
+    },
+    {
+      "source": "model:tariff-swaps",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff_score.py"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#which-swaps-contradict-the-model",
+      "reason": "Check feasible disjoint pairs and equally sized covers on the product data."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-transfer"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#the-frozen-test",
+      "reason": "District exposure misses the preset improvement in later product rankings"
+    },
+    {
+      "source": "claim:tariff-transfer",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-districts",
+        "evidence:tariff-flows",
+        "evidence:tariff-history",
+        "evidence:tariff-annexes",
+        "model:tariff-rank",
+        "model:tariff-inverse",
+        "research/capital-worlds/target-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#the-frozen-test",
+      "reason": "Verify the equal-chapter result, the alternative geography, additive bonus ceiling and omission tests."
+    },
+    {
+      "source": "claim:tariff-transfer",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-geography",
+        "assumption:tariff-slots"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#the-frozen-test",
+      "reason": "Verify the equal-chapter result, the alternative geography, additive bonus ceiling and omission tests."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-dates"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#what-took-effect",
+      "reason": "Chinese schedules have distinct announced and implemented product sets"
+    },
+    {
+      "source": "claim:tariff-dates",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-us-revisions",
+        "evidence:tariff-districts",
+        "evidence:tariff-flows",
+        "evidence:tariff-annexes",
+        "evidence:tariff-implementation",
+        "research/capital-worlds/target-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#what-took-effect",
+      "reason": "Separate national sublines, shared groups, commercial exemptions and reverse trade directions."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-clustering"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#what-moved-together",
+      "reason": "Products in the same family share decisions more often than under historical shuffling"
+    },
+    {
+      "source": "claim:tariff-clustering",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-districts",
+        "evidence:tariff-flows",
+        "evidence:tariff-history",
+        "evidence:tariff-annexes",
+        "research/capital-worlds/target-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#what-moved-together",
+      "reason": "Compare observed and expected agreements within identical past annex counts."
+    },
+    {
+      "source": "claim:tariff-clustering",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-exchangeability"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#what-moved-together",
+      "reason": "Compare observed and expected agreements within identical past annex counts."
+    },
+    {
+      "source": "research/capital-worlds/tariff-test.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-exceptions"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#which-swaps-contradict-the-model",
+      "reason": "At least 106 product exceptions are required under the detailed swap assumptions"
+    },
+    {
+      "source": "claim:tariff-exceptions",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-districts",
+        "evidence:tariff-flows",
+        "evidence:tariff-history",
+        "evidence:tariff-annexes",
+        "model:tariff-rank",
+        "model:tariff-swaps",
+        "research/capital-worlds/target-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#which-swaps-contradict-the-model",
+      "reason": "Recompute every improving exchange using the frozen scores, verify the disjoint pairs and matching cover."
+    },
+    {
+      "source": "claim:tariff-exceptions",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-geography",
+        "assumption:tariff-exchanges"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#which-swaps-contradict-the-model",
+      "reason": "Recompute every improving exchange using the frozen scores, verify the disjoint pairs and matching cover."
+    },
+    {
+      "source": "claim:tariff-exceptions",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.TariffSwaps.swap",
+        "lean:Studies.TariffSwaps.exceptions"
+      ],
+      "locator": "research/capital-worlds/tariff-test.md#which-swaps-contradict-the-model",
+      "reason": "Recompute every improving exchange using the frozen scores, verify the disjoint pairs and matching cover."
+    }
+  ]
+}

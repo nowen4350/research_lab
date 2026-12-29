@@ -20482,6 +20482,34 @@
       "path": "proofs/Studies/TariffChoice.lean",
       "uses": []
     },
+    "Studies.TariffSwaps.exceptions": {
+      "kind": "theorem",
+      "line": 33,
+      "path": "proofs/Studies/TariffSwaps.lean",
+      "uses": [
+        "ResearchLab.MatchCover.Fits",
+        "ResearchLab.MatchCover.Network",
+        "ResearchLab.MatchCover.ceiling",
+        "ResearchLab.MatchCover.cost",
+        "ResearchLab.MatchCover.matched",
+        "Studies.TariffSwaps.score",
+        "Studies.TariffSwaps.swap"
+      ]
+    },
+    "Studies.TariffSwaps.score": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/Studies/TariffSwaps.lean",
+      "uses": []
+    },
+    "Studies.TariffSwaps.swap": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/Studies/TariffSwaps.lean",
+      "uses": [
+        "Studies.TariffSwaps.score"
+      ]
+    },
     "Studies.ThaiClock.ceiling_at_three_quarters": {
       "kind": "theorem",
       "line": 32,
@@ -22249,6 +22277,7 @@
     "proofs/Studies/SupplyReview.lean": "f41d11a80494f59a9bfd83a041186bfa386eea164eef1513cdfd827351648797",
     "proofs/Studies/Survival.lean": "0b77d1e6a4720f21f7c63492fe2505da93ab92132c2e7cb95c8728eedb7dd121",
     "proofs/Studies/TariffChoice.lean": "4f1cac310bc16ff5347cee53eee8d237cdb2d17194f8052dc4cff697190992ee",
+    "proofs/Studies/TariffSwaps.lean": "1bad3127ea637a6ed1d17dc60abae0a84eeb0e04aa0d0f154faa9b3ef8e6abf1",
     "proofs/Studies/ThaiClock.lean": "b30bd3ac7c576a25e94e454640869991f691f8df86e9874362b380716aff2311",
     "proofs/Studies/ThreatRanking.lean": "980f6ebea2227e6d661943de89160b9ff8a7a8c0b646bdd0d0db94b5d6573645",
     "proofs/Studies/Throughput.lean": "5483b3fffa8f28ed087cc62f53b7ce64ae77c65baf707498c535293d8c9d4232",

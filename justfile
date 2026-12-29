@@ -255,6 +255,7 @@ verify-proofs:
     cd proofs && lake env lean CheckBuckBoost.lean
     cd proofs && lake env lean CheckPadLoop.lean
     cd proofs && lake env lean CheckTariffChoice.lean
+    cd proofs && lake env lean CheckTariffSwaps.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -690,6 +691,14 @@ verify-tariff-choice:
 
 verify-tariff-choice-data root=".local":
     PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/tariff_choice.py --root {{quote(root)}}
+
+# Chinese product choices, conditional on the 2018 list and sector.
+verify-tariff-test:
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/tariff_score.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_tariff_rank.py
+
+verify-tariff-test-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 python research/capital-worlds/tariff_score.py --root {{quote(root)}}
 
 # Annual regional flows and Brazilian export tonnage.
 verify-buyers:

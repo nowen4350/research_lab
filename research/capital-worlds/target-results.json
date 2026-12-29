@@ -1,0 +1,458 @@
+{
+  "sha256": "f8298364025b4f8ce36e5ae3ca0f0497fab642ac98883c29d744d60356adcfa0",
+  "coverage": {
+    "all": {
+      "named": 3311,
+      "early": 1235,
+      "deferred_only": 2076,
+      "both": 120
+    },
+    "sample": {
+      "named": 2314,
+      "early": 683,
+      "deferred_only": 1631,
+      "both": 99
+    }
+  },
+  "cross": {
+    "us_early_only": {
+      "eligible": 899,
+      "named": 516,
+      "early": 147
+    },
+    "us_late_only": {
+      "eligible": 137,
+      "named": 73,
+      "early": 15
+    },
+    "us_both": {
+      "eligible": 134,
+      "named": 84,
+      "early": 13
+    },
+    "us_neither": {
+      "eligible": 2666,
+      "named": 1641,
+      "early": 508
+    },
+    "previous": {
+      "eligible": 3378,
+      "named": 2030,
+      "early": 620
+    },
+    "new": {
+      "eligible": 458,
+      "named": 284,
+      "early": 63
+    }
+  },
+  "matched": {
+    "named": {
+      "chapters": 71,
+      "products": 3398,
+      "pairs": 63866,
+      "equal": {
+        "main": 0.51387871,
+        "politics": 0.50967685,
+        "previous": 0.5,
+        "split": 0.51027847,
+        "suppliers": 0.52894444,
+        "trade": 0.50978788,
+        "value": 0.48475721
+      },
+      "pooled": {
+        "main": 0.47663859,
+        "politics": 0.47640372,
+        "previous": 0.5,
+        "split": 0.47443084,
+        "suppliers": 0.49208499,
+        "trade": 0.47288072,
+        "value": 0.45225942
+      },
+      "vs_trade": {
+        "gain": -0.00011103,
+        "resampled": [
+          -0.00823185,
+          0.00713432
+        ],
+        "omit_one": [
+          -0.00154119,
+          0.00226833
+        ],
+        "better_same_worse": [
+          22,
+          29,
+          20
+        ],
+        "passes": false
+      },
+      "vs_main": {
+        "gain": -0.00420186,
+        "resampled": [
+          -0.00902359,
+          -7.851e-05
+        ],
+        "omit_one": [
+          -0.00476314,
+          -0.00247617
+        ],
+        "better_same_worse": [
+          14,
+          33,
+          24
+        ],
+        "passes": false
+      }
+    },
+    "early": {
+      "chapters": 56,
+      "products": 2881,
+      "pairs": 18389,
+      "equal": {
+        "main": 0.50453711,
+        "politics": 0.49879109,
+        "previous": 0.5,
+        "split": 0.50200268,
+        "suppliers": 0.51387731,
+        "trade": 0.50734067,
+        "value": 0.50488096
+      },
+      "pooled": {
+        "main": 0.5829572,
+        "politics": 0.58176084,
+        "previous": 0.5,
+        "split": 0.58665507,
+        "suppliers": 0.58790581,
+        "trade": 0.58589374,
+        "value": 0.56669748
+      },
+      "vs_trade": {
+        "gain": -0.00854959,
+        "resampled": [
+          -0.021099,
+          0.00125343
+        ],
+        "omit_one": [
+          -0.00961412,
+          -0.00415958
+        ],
+        "better_same_worse": [
+          14,
+          25,
+          17
+        ],
+        "passes": false
+      },
+      "vs_main": {
+        "gain": -0.00574602,
+        "resampled": [
+          -0.01754265,
+          0.00388698
+        ],
+        "omit_one": [
+          -0.00812322,
+          -0.00130504
+        ],
+        "better_same_worse": [
+          9,
+          23,
+          24
+        ],
+        "passes": false
+      }
+    },
+    "timing": {
+      "chapters": 51,
+      "products": 1607,
+      "pairs": 10076,
+      "equal": {
+        "main": 0.50878665,
+        "politics": 0.50507682,
+        "previous": 0.5,
+        "split": 0.51003779,
+        "suppliers": 0.52758593,
+        "trade": 0.51512843,
+        "value": 0.51683641
+      },
+      "pooled": {
+        "main": 0.60490274,
+        "politics": 0.60321556,
+        "previous": 0.5,
+        "split": 0.60738388,
+        "suppliers": 0.60693728,
+        "trade": 0.60907106,
+        "value": 0.60123065
+      },
+      "vs_trade": {
+        "gain": -0.01005161,
+        "resampled": [
+          -0.02585607,
+          0.00418838
+        ],
+        "omit_one": [
+          -0.01358597,
+          -0.00525264
+        ],
+        "better_same_worse": [
+          11,
+          24,
+          16
+        ],
+        "passes": false
+      },
+      "vs_main": {
+        "gain": -0.00370983,
+        "resampled": [
+          -0.01609296,
+          0.00628133
+        ],
+        "omit_one": [
+          -0.00628402,
+          0.00121598
+        ],
+        "better_same_worse": [
+          7,
+          29,
+          15
+        ],
+        "passes": false
+      }
+    }
+  },
+  "unmatched": {
+    "named": {
+      "chapters": 73,
+      "products": 3568,
+      "pairs": 82028,
+      "equal": {
+        "main": 0.48708197,
+        "politics": 0.4832633,
+        "previous": 0.48294088,
+        "split": 0.48300149,
+        "suppliers": 0.50908161,
+        "trade": 0.4848776,
+        "value": 0.44814021
+      },
+      "pooled": {
+        "main": 0.44165407,
+        "politics": 0.44162969,
+        "previous": 0.48068952,
+        "split": 0.4405325,
+        "suppliers": 0.46151314,
+        "trade": 0.43650948,
+        "value": 0.41200566
+      },
+      "vs_trade": {
+        "gain": -0.00161431,
+        "resampled": [
+          -0.00855863,
+          0.00468463
+        ],
+        "omit_one": [
+          -0.00289936,
+          0.0003474
+        ],
+        "better_same_worse": [
+          24,
+          28,
+          21
+        ],
+        "passes": false
+      },
+      "vs_main": {
+        "gain": -0.00381868,
+        "resampled": [
+          -0.00805458,
+          -0.00028379
+        ],
+        "omit_one": [
+          -0.00413881,
+          -0.00248282
+        ],
+        "better_same_worse": [
+          16,
+          32,
+          25
+        ],
+        "passes": false
+      }
+    },
+    "early": {
+      "chapters": 58,
+      "products": 3073,
+      "pairs": 24006,
+      "equal": {
+        "main": 0.48917057,
+        "politics": 0.48383168,
+        "previous": 0.48258698,
+        "split": 0.48633782,
+        "suppliers": 0.50251812,
+        "trade": 0.49005009,
+        "value": 0.47031537
+      },
+      "pooled": {
+        "main": 0.54744647,
+        "politics": 0.54669666,
+        "previous": 0.51468383,
+        "split": 0.55036241,
+        "suppliers": 0.55571524,
+        "trade": 0.54902941,
+        "value": 0.52353578
+      },
+      "vs_trade": {
+        "gain": -0.00621841,
+        "resampled": [
+          -0.01842426,
+          0.00283472
+        ],
+        "omit_one": [
+          -0.00739077,
+          -0.00194154
+        ],
+        "better_same_worse": [
+          16,
+          27,
+          15
+        ],
+        "passes": false
+      },
+      "vs_main": {
+        "gain": -0.00533889,
+        "resampled": [
+          -0.01650904,
+          0.00239895
+        ],
+        "omit_one": [
+          -0.00689454,
+          -0.00104659
+        ],
+        "better_same_worse": [
+          10,
+          24,
+          24
+        ],
+        "passes": false
+      }
+    },
+    "timing": {
+      "chapters": 51,
+      "products": 1747,
+      "pairs": 12931,
+      "equal": {
+        "main": 0.49811727,
+        "politics": 0.494513,
+        "previous": 0.50049987,
+        "split": 0.49925947,
+        "suppliers": 0.50129958,
+        "trade": 0.50079487,
+        "value": 0.51214731
+      },
+      "pooled": {
+        "main": 0.58758023,
+        "politics": 0.58642023,
+        "previous": 0.53445209,
+        "split": 0.58959091,
+        "suppliers": 0.5886629,
+        "trade": 0.59075091,
+        "value": 0.57830021
+      },
+      "vs_trade": {
+        "gain": -0.00628187,
+        "resampled": [
+          -0.02102417,
+          0.00634998
+        ],
+        "omit_one": [
+          -0.00974084,
+          -0.00140751
+        ],
+        "better_same_worse": [
+          11,
+          24,
+          16
+        ],
+        "passes": false
+      },
+      "vs_main": {
+        "gain": -0.00360426,
+        "resampled": [
+          -0.01551525,
+          0.00502333
+        ],
+        "omit_one": [
+          -0.00534302,
+          0.00132365
+        ],
+        "better_same_worse": [
+          7,
+          29,
+          15
+        ],
+        "passes": false
+      }
+    }
+  },
+  "inverse": {
+    "strata": 91,
+    "feasible_separately": 14,
+    "dominated_pairs": 19389,
+    "positive_crossings": 25782,
+    "trade": 0.50978788,
+    "ceiling": 0.53965525,
+    "gain": 0.02986737
+  },
+  "exploratory": {
+    "history": {
+      "exceptions": {
+        "swaps": 1762,
+        "violations": 748,
+        "families_with_violations": 177,
+        "disjoint": 249,
+        "cover": 249
+      },
+      "multi_product_families": 735,
+      "mixed_families": 283,
+      "minimum_errors_if_indivisible": 473,
+      "strata": 86,
+      "chapters": 71,
+      "pairs": 8802,
+      "same": 7040,
+      "expected": 0.6686192,
+      "shuffle_interval": [
+        5792,
+        5990
+      ],
+      "shuffles_at_least_observed": 0,
+      "omit_one_excess": [
+        0.11719686,
+        0.15328889
+      ]
+    },
+    "annex_counts": {
+      "exceptions": {
+        "swaps": 416,
+        "violations": 186,
+        "families_with_violations": 90,
+        "disjoint": 106,
+        "cover": 106
+      },
+      "multi_product_families": 735,
+      "mixed_families": 283,
+      "minimum_errors_if_indivisible": 473,
+      "strata": 154,
+      "chapters": 60,
+      "pairs": 2863,
+      "same": 2447,
+      "expected": 0.66143792,
+      "shuffle_interval": [
+        1841,
+        1952
+      ],
+      "shuffles_at_least_observed": 0,
+      "omit_one_excess": [
+        0.16654883,
+        0.20793388
+      ]
+    }
+  }
+}
