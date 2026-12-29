@@ -6,6 +6,7 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
+from steel_balance_harvest import harvest
 from steel_balance_history import history
 from steel_balance_plate import monthly
 from steel_balance_sources import (
@@ -205,6 +206,7 @@ def build(root):
         "us_steel_north_america_thousand_net_tons_2019_to_2024": producer(root / NEW, us),
         "user_check": packer(root / NEW),
         "seneca_orders": buyer_case(root / NEW),
+        "crop_check_short_tons_except_acres": harvest(root / NEW),
         "reported_supplier_tons": {
             "nominal_gap": gap,
             "gap_at_conflicting_target": unfilled(alternative, receipt),

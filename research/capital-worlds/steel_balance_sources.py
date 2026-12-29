@@ -56,7 +56,7 @@ def verify(root):
     unlinked = {
         Path(key).name[13:17]
         for key in paths
-        if key.endswith(".zip") and Path(key).name not in archive
+        if Path(key).match("steelf-excel_*.zip") and Path(key).name not in archive
     }
     check(unlinked == {"1412", "1602", "1708", "2003"}, "Check catalog gaps")
     return len(paths)

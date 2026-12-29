@@ -17,7 +17,15 @@ def test_pins_and_private_names():
     mapping = src.pins()
     assert len(mapping) == R["input_paths"]
     assert sum(key.endswith(".zip") and key.startswith("trade-forecast/") for key in mapping) == 94
-    assert sum(key.endswith(".zip") and key.startswith("steel-balance/") for key in mapping) == 45
+    local_zips = {
+        Path(key).name
+        for key in mapping
+        if key.startswith("steel-balance/") and key.endswith(".zip")
+    }
+    assert sum(n.startswith("steelf-excel_") for n in local_zips) == 45
+    assert local_zips == {n for n in local_zips if n.startswith("steelf-excel_")} | {
+        f"veg{y}.zip" for y in (16, 17, 23, 24, 25, 26)
+    }
     assert all("steelp-" not in key and "1304.zip" not in key for key in mapping)
     assert {x.split("/")[0] for x in mapping} == {"trade-forecast", "steel-balance"}
     assert all(
