@@ -67,6 +67,12 @@
       "test": "Verify both directions of importer records, labeler identity and alternative submissions. Compare lot records and model revisions rather than extending the link to a whole brand."
     },
     {
+      "id": "claim:mark-pair-clues",
+      "title": "A shared name prefix and counsel select 116 of 906 related pairs in 125 checks. Only two mainland Chinese applicants qualified for comparison.",
+      "status": "exploratory",
+      "test": "Sum over office flags. Remove both sides of the largest group. Test fresh firms with independently documented groups before estimating performance for China."
+    },
+    {
       "id": "claim:mark-collisions",
       "title": "Only 17 of 105 selected sign and award pairs fit the goods in review. Shared counsel or correspondence does not establish common control.",
       "status": "exploratory",
@@ -81,6 +87,7 @@
         "evidence:mark-populations",
         "evidence:mark-orders",
         "evidence:mark-archive",
+        "claim:mark-pair-clues",
         "claim:mark-collisions"
       ],
       "locator": "research/company-evidence/mark-methods.md#replay",
@@ -209,6 +216,7 @@
       "source": "claim:mark-tasks",
       "relation": "uses",
       "targets": [
+        "releases/mark-tasks-v1.json",
         "research/company-evidence/mark_tasks.py",
         "data/collections/contracts-v1.json",
         "research/company-evidence/mark_evidence.json#/documents/dematic.json",
@@ -308,6 +316,24 @@
       ],
       "locator": "research/company-evidence/mark-channels.md#a-named-manufacturer-and-a-failed-purchase-match",
       "reason": "Facility roles, both registration directions, premarket submissions, labelers and exact catalog tokens constrain the manufacturer comparison."
+    },
+    {
+      "source": "claim:mark-pair-clues",
+      "relation": "uses",
+      "targets": [
+        "evidence:mark-populations",
+        "research/company-evidence/mark_peers.sql",
+        "research/company-evidence/mark_paths.sql",
+        "research/company-evidence/mark_metrics.sql",
+        "field:research/company-evidence/mark_results.json#/benchmark/0/common_ultimate",
+        "field:research/company-evidence/mark_results.json#/benchmark/0/mainland",
+        "field:research/company-evidence/mark_results.json#/linked_groups/6/same",
+        "field:research/company-evidence/mark_results.json#/linked_groups/6/comparisons",
+        "field:research/company-evidence/mark_results.json#/linked_groups/7/same",
+        "field:research/company-evidence/mark_results.json#/linked_groups/7/comparisons"
+      ],
+      "locator": "research/company-evidence/mark-methods.md#combining-a-name-prefix-and-counsel",
+      "reason": "The two matching rows split on office. The registry supplies group labels and the denominator. That selected population cannot calibrate a mainland estimate."
     },
     {
       "source": "claim:mark-collisions",

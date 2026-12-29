@@ -19,6 +19,8 @@ Matching normalized seller and trade names to mainland trademark parties found *
 
 Removing the combined set leaves 41,942 of 41,954 pairs. All nine buyers retain other recorded suppliers. The records cannot say which could substitute. All 57 are positive, Defense-funded reports. The four companies were selected after review. These counts measure documented connections. They give no estimate of total exposure and no evidence of political direction or misconduct.
 
+[Combining two search clues](mark-methods.md#combining-a-name-prefix-and-counsel) narrowed a much broader list. Of 125 US–foreign pairs sharing a name prefix and attorney text, 116 had the same recorded ultimate parent. That screen missed 790 other related pairs. Only two mainland Chinese firms qualified for comparison, too few to estimate its performance for China.
+
 Product names led elsewhere. Of [105 mark–award pairs reviewed](mark-methods.md#false-matches-and-controls), 17 fit the goods, 71 conflicted and 17 remained unclear. One DLA order via a US seller names [Quectel inside a router](mark-channels.md#marks-that-led-past-the-seller). The product family also has versions using another supplier’s modem. The order text ends before the model suffix.
 
 For an already known supplier, [Dill Air Controls Products](mark-channels.md#two-tests-of-a-reported-parent), the new evidence shows how a group used the relationship. Two overseas shareholders owed the US company RMB 644.5 million at the end of 2023. The loans helped finance operations in Europe. The Defense orders checked here came later.

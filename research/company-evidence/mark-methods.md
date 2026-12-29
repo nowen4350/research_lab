@@ -113,6 +113,36 @@ Both sides hit descriptions in 402 pairs. [Name tests](mark_compare.sql) allow t
 
 Of 1,640,023 eligible filings across countries, most [counsel and office](correspondence.md) clues on matched mainland filings recur on other keys (24,985/25,089 counsel, 18,475/18,593 offices, 4,020/36,647 signs). Among uniquely mapped applicants with explicit consolidation, 906 of 2,405,951 US–foreign LEI pairs share an ultimate. Common groups occur on 307/2,227 pairs sharing attorney text, 152/2,117 sharing street and ZIP, 3/199 sharing marks and 201/339 sharing the first six legal-name characters. Without that prefix, sharing both counsel and office produced 65/811 against 126/1,291 with counsel alone. The clues concentrate related firms in this subset but mostly collide. Only two mainland entities were eligible and neither shared a clue with the US side. No mainland calibration.
 
+### Combining a name prefix and counsel
+
+In a follow-up using the [published tables](mark_results.json), we asked whether two clues together would shorten the review list. The denominator is the 911 US and 2,641 foreign applicants mapped to unique legal entity identifiers with a reported ultimate consolidator, giving 2,405,951 cross-border pairs. We counted each pair once. We summed `linked_groups` across the two office flags to compare the first six normalized legal-name characters and exact attorney text after trimming and uppercasing. The clues can come from different filings for the same pair.
+
+| Matched fields | Common ultimate parent | Pairs | Share |
+| --- | ---: | ---: | ---: |
+| Counsel without prefix | 191 | 2,102 | 9.1% |
+| Prefix without counsel | 85 | 214 | 39.7% |
+| Both | 116 | 125 | 92.8% |
+
+**The combined screen misses 790 of 906 related pairs.** It is useful for choosing which records to check first in this sample. Only two mainland Chinese applicants entered this comparison and neither supplied a match. We cannot transfer this rate to China. The same names helped identify companies in the registry. Large portfolios create more chances to match and the pairs are dependent. These are retrospective comparisons against the recorded accounting group, with no test of state direction.
+
+One group supplied 44 of the 116 matches across 43 recorded parents. Removing every pair involving that group on either side left 72 matches in 74 pairs. Reproduce the concentration check against the rebuilt `study.duckdb` using the [matched pairs](mark_peers.sql) and [applicant groups](mark_paths.sql).
+
+```sql
+WITH matches AS (
+  SELECT overseas, domestic FROM cross_pairs GROUP BY 1, 2
+  HAVING bool_or(kind = 'prefix') AND bool_or(kind = 'counsel')
+), links AS (
+  SELECT a.parent AS u, b.parent AS v FROM matches
+  JOIN applicants a ON a.lei = overseas AND a.co <> 'US'
+  JOIN applicants b ON b.lei = domestic AND b.co = 'US'
+), biggest AS (
+  SELECT u AS id FROM links WHERE u = v GROUP BY u ORDER BY count(*) DESC, u LIMIT 1
+)
+SELECT count(*), countif(u = v), count(DISTINCT u) FILTER (u = v),
+       countif(u = id AND v = id), countif(u <> id AND v <> id),
+       countif(u = v AND u <> id) FROM links CROSS JOIN biggest;
+```
+
 ### Dates that break a match
 
 - The [Lexmark sale](https://www.sec.gov/Archives/edgar/data/1770450/000119312525155007/d91487d8k.htm) splits 183 positive actions mentioning Lexmark. We found 77 inside the [investor period](../production-graph/periods.json) and excluded two on 1 July 2025. Afterward, 104 actions across 103 awards would be misdated by carrying that ownership forward.
