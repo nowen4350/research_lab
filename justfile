@@ -260,6 +260,7 @@ verify-proofs:
     cd proofs && lake env lean CheckTariffLearning.lean
     cd proofs && lake env lean CheckGrantDepth.lean
     cd proofs && lake env lean CheckResponseBound.lean
+    cd proofs && lake env lean CheckSoyCalendar.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -784,6 +785,14 @@ verify-soy-trade:
 
 verify-soy-trade-data root=".local":
     PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/soy_replay.py --root {{quote(root)}}
+
+# Recover partial-month bounds and audit masked inspection windows.
+verify-calendar-flow:
+    uv run --locked --offline python research/capital-worlds/calendar_flow.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_calendar_flow.py
+
+verify-calendar-flow-data root=".local":
+    uv run --locked --offline python research/capital-worlds/calendar_flow.py --root {{quote(root)}}
 
 # Frozen US steel forecasts, release dates and matched product quantities.
 verify-trade-forecast:

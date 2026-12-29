@@ -62,6 +62,8 @@ Chinese imports rose from 109.36 to 111.74 Mt in the October year. All three [us
 
 **2018 is the counterexample.** Brazil almost matched the US decline, yet other suppliers lost 6.44 Mt. Only 54% was covered. Argentine output fell 17.2 Mt in its local year. Over China's October year both national and US assessments show lower use and a draw of about 4.2–4.3 Mt. Neither year isolates a tariff effect.
 
+[Which two September measurements could rule out a loss under an explicit timing assumption?](calendar-flow.md#two-short-records-worth-looking-for) The sensitivity test also checks how often the assumption fails on US inspection days.
+
 **Next test.** Obtain dated import clearances by origin for March 1–9 and September 1–5 in both years. Subtract the first window's year-over-year change and add the second to the March–August change. That settles the 180-day signs. Match cargo and crop identifiers to customs entries, mill deliveries, crush and beginning and ending inventories to test use by the same buyers.
 
 ## Replay

@@ -1,0 +1,274 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:calendar-share",
+      "title": "Each origin group has a bounded change of monthly timing share and a common limit on dispersion across groups",
+      "status": "scenario",
+      "test": "Compare origin, national and destination calendars. Remove all share constraints and check the endpoint schedules."
+    },
+    {
+      "id": "assumption:calendar-five",
+      "title": "Each of the three Chinese origin groups has at most five percentage points of drift per boundary month",
+      "status": "scenario",
+      "test": "Compare dated Chinese receipts in March and September over both years. Relax to unrestricted schedules."
+    },
+    {
+      "id": "model:calendar-share",
+      "title": "Feasible timing of physical flows inside partially observed months",
+      "status": "scenario",
+      "test": "Enumerate two-route calendars on a finite grid, then prove the extrema over arbitrary finite groups."
+    },
+    {
+      "id": "evidence:calendar-kg",
+      "title": "March, April through August and September Chinese kg by three origin groups",
+      "status": "observed",
+      "test": "Read seven UN months and eight UIBE monitors. Test the alternative 2024 source and check all eighteen main cells."
+    },
+    {
+      "id": "evidence:calendar-audit",
+      "title": "Coarsened US service dates and the 12,276 predictions committed before the daily comparison",
+      "status": "observed",
+      "test": "Recompute from both inspection files. Restore the days and compare changes, calls and assumptions by adjacent year pair."
+    },
+    {
+      "id": "claim:calendar-grouping",
+      "title": "Timing shares by origin can erase the modeled total surplus with less movement than a national schedule allows",
+      "status": "conditional",
+      "test": "Test the two observed sets of monthly quantities, constrain the within-year spread and remove the timing assumptions."
+    },
+    {
+      "id": "claim:calendar-condition",
+      "title": "Under five points of drift two early September shares delimit the possibility of a total loss exactly",
+      "status": "conditional",
+      "test": "Check both implications and a simultaneous counterexample, then seek the two first-five-day clearance amounts."
+    },
+    {
+      "id": "claim:calendar-accuracy",
+      "title": "On US inspections five-point national timing gets every called sign right but misses ten quantities",
+      "status": "observed",
+      "test": "Check 558 overlapping windows. Compare the destination screen, drop one year pair at a time and inspect the six March 10 starts."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/calendar-flow.md",
+      "relation": "reports",
+      "targets": [
+        "claim:calendar-grouping",
+        "claim:calendar-condition",
+        "claim:calendar-accuracy"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#checks",
+      "reason": "Separate mathematical sensitivity, the conditional disclosure test and the measured US audit."
+    },
+    {
+      "source": "research/capital-worlds/calendar-flow.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/calendar-protocol.md",
+        "research/capital-worlds/calendar_flow.py",
+        "research/capital-worlds/test_calendar_flow.py",
+        "research/capital-worlds/calendar-flow.json"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#checks",
+      "reason": "Replay the design, tests and aggregate ledger."
+    },
+    {
+      "source": "research/capital-worlds/calendar-flow.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/soy-annual-inputs.json#/documents/mar.html",
+        "q:capacity.delivery",
+        "q:capacity.redirect",
+        "claim:soy-deadline",
+        "research/capital-worlds/soy-trade.md",
+        "research/capital-worlds/soy-methods.md",
+        "releases/soy-trade-v1.json",
+        "pmid:42372688"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#checks",
+      "reason": "The order dates the episode. The earlier calendar and buyer tests motivate the sensitivity analysis. The literature search supplied no timing premise."
+    },
+    {
+      "source": "research/capital-worlds/calendar-protocol.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/soy-trade.md",
+        "research/capital-worlds/soy-methods.md"
+      ],
+      "locator": "research/capital-worlds/calendar-protocol.md#design-before-the-daily-audit",
+      "reason": "Disclose which dates and summaries were already available."
+    },
+    {
+      "source": "evidence:calendar-kg",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/uibe-202502.pdf",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/uibe-202503.pdf",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/uibe-202508.pdf",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/uibe-202509.pdf",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/un-156-202403.json",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/un-156-202404.json",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/un-156-202405.json",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/un-156-202406.json",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/un-156-202407.json",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/un-156-202408.json",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/un-156-202409.json",
+        "research/capital-worlds/soy_inputs.py",
+        "research/capital-worlds/soy_annual.py",
+        "research/capital-worlds/soy_arrival.py",
+        "research/capital-worlds/calendar_flow.py",
+        "field:research/capital-worlds/calendar-flow.json#/prior/0/0",
+        "field:research/capital-worlds/calendar-flow.json#/prior/0/1",
+        "field:research/capital-worlds/calendar-flow.json#/prior/0/2",
+        "field:research/capital-worlds/calendar-flow.json#/prior/1/0",
+        "field:research/capital-worlds/calendar-flow.json#/prior/1/1",
+        "field:research/capital-worlds/calendar-flow.json#/prior/1/2",
+        "field:research/capital-worlds/calendar-flow.json#/prior/2/0",
+        "field:research/capital-worlds/calendar-flow.json#/prior/2/1",
+        "field:research/capital-worlds/calendar-flow.json#/prior/2/2",
+        "field:research/capital-worlds/calendar-flow.json#/current/0/0",
+        "field:research/capital-worlds/calendar-flow.json#/current/0/1",
+        "field:research/capital-worlds/calendar-flow.json#/current/0/2",
+        "field:research/capital-worlds/calendar-flow.json#/current/1/0",
+        "field:research/capital-worlds/calendar-flow.json#/current/1/1",
+        "field:research/capital-worlds/calendar-flow.json#/current/1/2",
+        "field:research/capital-worlds/calendar-flow.json#/current/2/0",
+        "field:research/capital-worlds/calendar-flow.json#/current/2/1",
+        "field:research/capital-worlds/calendar-flow.json#/current/2/2"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#what-each-date-means",
+      "reason": "Read the eighteen origin quantities used in the proof, with seven UN months and four 2025 cumulative reports."
+    },
+    {
+      "source": "evidence:calendar-audit",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/soy-shipping-inputs.json#/documents/sruw-w49i.json",
+        "research/capital-worlds/soy-shipping-inputs.json#/documents/inspection-2017.csv",
+        "research/capital-worlds/soy-shipping-inputs.json#/documents/inspection-2022.csv",
+        "research/capital-worlds/soy-shipping-inputs.json#/documents/inspect.html",
+        "research/capital-worlds/soy_shipping.py",
+        "research/capital-worlds/calendar_flow.py",
+        "research/capital-worlds/calendar-lock.json",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/falls",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/total/1/0",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/total/1/1",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/total/1/3",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/two/1/0",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/two/1/3",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/each/1/0",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/each/1/3",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/fails_5_total_two/0",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/fails_5_total_two/1",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/called_with_broken_5/0",
+        "field:research/capital-worlds/calendar-flow.json#/inspections/series/all/called_outside_5/0",
+        "research/capital-worlds/calendar-protocol.md"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#a-check-against-recorded-service-days",
+      "reason": "Lock the monthly calls before scoring daily quantities. No Chinese trade record enters this test."
+    },
+    {
+      "source": "model:calendar-share",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/calendar_flow.py"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#why-grouping-changes-the-bound",
+      "reason": "Form overlapping quantities after specifying the resolution of each monthly ledger."
+    },
+    {
+      "source": "claim:calendar-grouping",
+      "relation": "uses",
+      "targets": [
+        "model:calendar-share",
+        "evidence:calendar-kg",
+        "field:research/capital-worlds/calendar-flow.json#/main/core",
+        "field:research/capital-worlds/calendar-flow.json#/main/unrestricted_low",
+        "field:research/capital-worlds/calendar-flow.json#/main/national_overlap",
+        "field:research/capital-worlds/calendar-flow.json#/main/route_overlap",
+        "field:research/capital-worlds/calendar-flow.json#/main/us_unrestricted_high",
+        "field:research/capital-worlds/calendar-flow.json#/main/us_overlap",
+        "field:research/capital-worlds/calendar-flow.json#/other/core",
+        "field:research/capital-worlds/calendar-flow.json#/other/unrestricted_low",
+        "field:research/capital-worlds/calendar-flow.json#/other/national_overlap",
+        "field:research/capital-worlds/calendar-flow.json#/other/route_overlap",
+        "field:research/capital-worlds/calendar-flow.json#/other/us_unrestricted_high",
+        "field:research/capital-worlds/calendar-flow.json#/other/us_overlap",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/uibe-202402.pdf",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/uibe-202403.pdf",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/uibe-202408.pdf",
+        "research/capital-worlds/soy-arrival-inputs.json#/documents/uibe-202409.pdf",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/0/0",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/0/1",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/0/2",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/1/0",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/1/1",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/1/2",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/2/0",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/2/1",
+        "field:research/capital-worlds/calendar-flow.json#/prior_monitor/2/2"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#why-grouping-changes-the-bound",
+      "reason": "Use the overlap lost within months to compare the two timing thresholds."
+    },
+    {
+      "source": "claim:calendar-grouping",
+      "relation": "assumes",
+      "targets": [
+        "assumption:calendar-share"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#what-each-date-means",
+      "reason": "Vary both caps. They are sensitivity parameters without observed values for China."
+    },
+    {
+      "source": "claim:calendar-grouping",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CalendarFlow.lower",
+        "lean:ResearchLab.CalendarFlow.attained"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#checks",
+      "reason": "Bound the contribution of each boundary month and construct a schedule attaining it."
+    },
+    {
+      "source": "claim:calendar-condition",
+      "relation": "assumes",
+      "targets": [
+        "assumption:calendar-five"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#two-short-records-worth-looking-for",
+      "reason": "Use five points without restricting spread. US inspection dates provide no estimate for this assumption."
+    },
+    {
+      "source": "claim:calendar-condition",
+      "relation": "uses",
+      "targets": [
+        "evidence:calendar-kg"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#two-short-records-worth-looking-for",
+      "reason": "Condition on the eighteen main inputs and the two September shares."
+    },
+    {
+      "source": "claim:calendar-condition",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.SoyCalendar.us_fall",
+        "lean:Studies.SoyCalendar.conditioned",
+        "lean:Studies.SoyCalendar.shortfall_iff"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#checks",
+      "reason": "Check the US sign, the joint lower bound and the existence of a loss conditional on two dated amounts."
+    },
+    {
+      "source": "claim:calendar-accuracy",
+      "relation": "uses",
+      "targets": [
+        "model:calendar-share",
+        "evidence:calendar-audit"
+      ],
+      "locator": "research/capital-worlds/calendar-flow.md#a-check-against-recorded-service-days",
+      "reason": "Count wrong signs, missed quantities and direct violations of the proposed share limits."
+    }
+  ]
+}

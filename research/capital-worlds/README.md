@@ -96,6 +96,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [When did China cover the US soybean loss?](soy-trade.md) Net growth from other origins covered 54% of the US decline in 2018 and all of it in 2025. For the 2025 measure, the 180-day answer depends on clearance dates. [Replay](soy-trade.md#replay) with `just verify-soy-trade`.
 
+[Can a national calendar hide a shortfall?](calendar-flow.md) Allowing different schedules by origin lowers the soybean break point from 15.21 to 2.28 percentage points. On US inspection data a correct direction often hid a failed timing assumption. [Checks](calendar-flow.md#checks) with `just verify-calendar-flow` and `just verify-proofs`.
+
 [What steel will enter the US from China?](trade_forecast.md) Six January 2027 calls, historical interval scores and a test of whether new imports covered declines in the same products. [Replay](trade_forecast.md#replay) with `just verify-trade-forecast`.
 
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).

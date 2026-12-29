@@ -15,6 +15,7 @@ import ResearchLab.Economics.Capacity
 import ResearchLab.Economics.Stocks
 import ResearchLab.Economics.Components
 import ResearchLab.Economics.Buffer
+import ResearchLab.Economics.CalendarFlow
 import ResearchLab.Economics.Cohorts
 import ResearchLab.Economics.Mixtures
 import ResearchLab.Economics.Flow

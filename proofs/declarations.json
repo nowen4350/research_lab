@@ -947,6 +947,47 @@
         "ResearchLab.BundledCounts.exchange"
       ]
     },
+    "ResearchLab.CalendarFlow.Allowed": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/CalendarFlow.lean",
+      "uses": [
+        "ResearchLab.CalendarFlow.Within"
+      ]
+    },
+    "ResearchLab.CalendarFlow.Within": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/CalendarFlow.lean",
+      "uses": []
+    },
+    "ResearchLab.CalendarFlow.attained": {
+      "kind": "theorem",
+      "line": 78,
+      "path": "proofs/ResearchLab/Economics/CalendarFlow.lean",
+      "uses": [
+        "ResearchLab.CalendarFlow.Allowed",
+        "ResearchLab.CalendarFlow.Within",
+        "ResearchLab.CalendarFlow.retained"
+      ]
+    },
+    "ResearchLab.CalendarFlow.lower": {
+      "kind": "theorem",
+      "line": 40,
+      "path": "proofs/ResearchLab/Economics/CalendarFlow.lean",
+      "uses": [
+        "ResearchLab.CalendarFlow.Allowed",
+        "ResearchLab.CalendarFlow.Within",
+        "ResearchLab.CalendarFlow.retained",
+        "_private.ResearchLab.Economics.CalendarFlow.0.ResearchLab.CalendarFlow.route"
+      ]
+    },
+    "ResearchLab.CalendarFlow.retained": {
+      "kind": "def",
+      "line": 34,
+      "path": "proofs/ResearchLab/Economics/CalendarFlow.lean",
+      "uses": []
+    },
     "ResearchLab.Capital.affordable": {
       "kind": "def",
       "line": 9,
@@ -20580,6 +20621,143 @@
       "path": "proofs/Studies/SolarPower.lean",
       "uses": []
     },
+    "Studies.SoyCalendar.Dates": {
+      "kind": "structure",
+      "line": 31,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Split"
+      ]
+    },
+    "Studies.SoyCalendar.Groups": {
+      "kind": "abbrev",
+      "line": 8,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": []
+    },
+    "Studies.SoyCalendar.Split": {
+      "kind": "structure",
+      "line": 21,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": []
+    },
+    "Studies.SoyCalendar.Year": {
+      "kind": "abbrev",
+      "line": 9,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Groups"
+      ]
+    },
+    "Studies.SoyCalendar.change": {
+      "kind": "def",
+      "line": 39,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Split"
+      ]
+    },
+    "Studies.SoyCalendar.conditioned": {
+      "kind": "theorem",
+      "line": 62,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Dates",
+        "Studies.SoyCalendar.Groups",
+        "Studies.SoyCalendar.Split",
+        "Studies.SoyCalendar.change",
+        "Studies.SoyCalendar.current",
+        "Studies.SoyCalendar.floorKg",
+        "Studies.SoyCalendar.prior",
+        "Studies.SoyCalendar.total",
+        "Studies.SoyCalendar.usChange"
+      ]
+    },
+    "Studies.SoyCalendar.current": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Groups",
+        "Studies.SoyCalendar.Year"
+      ]
+    },
+    "Studies.SoyCalendar.floorKg": {
+      "kind": "def",
+      "line": 59,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": []
+    },
+    "Studies.SoyCalendar.prior": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Groups",
+        "Studies.SoyCalendar.Year"
+      ]
+    },
+    "Studies.SoyCalendar.shortfall_iff": {
+      "kind": "theorem",
+      "line": 76,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Dates",
+        "Studies.SoyCalendar.Groups",
+        "Studies.SoyCalendar.Split",
+        "Studies.SoyCalendar.change",
+        "Studies.SoyCalendar.conditioned",
+        "Studies.SoyCalendar.current",
+        "Studies.SoyCalendar.floorKg",
+        "Studies.SoyCalendar.prior",
+        "Studies.SoyCalendar.total",
+        "Studies.SoyCalendar.usChange",
+        "Studies.SoyCalendar.us_fall",
+        "_private.Studies.SoyCalendar.0.Studies.SoyCalendar.early",
+        "_private.Studies.SoyCalendar.0.Studies.SoyCalendar.late"
+      ]
+    },
+    "Studies.SoyCalendar.total": {
+      "kind": "def",
+      "line": 45,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Dates",
+        "Studies.SoyCalendar.Groups",
+        "Studies.SoyCalendar.Split",
+        "Studies.SoyCalendar.change",
+        "Studies.SoyCalendar.current",
+        "Studies.SoyCalendar.prior",
+        "Studies.SoyCalendar.usChange"
+      ]
+    },
+    "Studies.SoyCalendar.usChange": {
+      "kind": "def",
+      "line": 41,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Dates",
+        "Studies.SoyCalendar.Groups",
+        "Studies.SoyCalendar.Split",
+        "Studies.SoyCalendar.change",
+        "Studies.SoyCalendar.current",
+        "Studies.SoyCalendar.prior"
+      ]
+    },
+    "Studies.SoyCalendar.us_fall": {
+      "kind": "theorem",
+      "line": 53,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Dates",
+        "Studies.SoyCalendar.Groups",
+        "Studies.SoyCalendar.Split",
+        "Studies.SoyCalendar.change",
+        "Studies.SoyCalendar.current",
+        "Studies.SoyCalendar.prior",
+        "Studies.SoyCalendar.usChange"
+      ]
+    },
     "Studies.Staging.amounts": {
       "kind": "theorem",
       "line": 23,
@@ -22827,6 +23005,12 @@
       "path": "research/productive-capacity/Worlds.lean",
       "uses": []
     },
+    "_private.ResearchLab.Economics.CalendarFlow.0.ResearchLab.CalendarFlow.route": {
+      "kind": "theorem",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/CalendarFlow.lean",
+      "uses": []
+    },
     "_private.ResearchLab.Economics.CopyOutput.0.ResearchLab.CopyOutput.area_le": {
       "kind": "theorem",
       "line": 103,
@@ -22893,6 +23077,23 @@
         "ResearchLab.PriorOrders.limit"
       ]
     },
+    "_private.Studies.SoyCalendar.0.Studies.SoyCalendar.early": {
+      "kind": "def",
+      "line": 68,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Split"
+      ]
+    },
+    "_private.Studies.SoyCalendar.0.Studies.SoyCalendar.late": {
+      "kind": "def",
+      "line": 71,
+      "path": "proofs/Studies/SoyCalendar.lean",
+      "uses": [
+        "Studies.SoyCalendar.Split",
+        "_private.Studies.SoyCalendar.0.Studies.SoyCalendar.early"
+      ]
+    },
     "_private.Studies.WarningBlend.0.Studies.WarningBlend.packed": {
       "kind": "def",
       "line": 32,
@@ -22913,6 +23114,7 @@
     "proofs/ResearchLab/Economics/Bilateral.lean": "55c6e8e4c5a9fff5956b1b5b0c1e3703b28300e51f1bbc3d15af6846fca4230b",
     "proofs/ResearchLab/Economics/Buffer.lean": "12edc2ca6b6ad5015986817da57a8c11b7ba204c5b6f2b512ea1130d6005ed41",
     "proofs/ResearchLab/Economics/BundledCounts.lean": "70a4ff340427bb05a7fa0b2cebf970b2f16536286ed813ff58861fdbd40752ee",
+    "proofs/ResearchLab/Economics/CalendarFlow.lean": "01e93f35c47b3bb58afda0d0637b3248d921ec524daeb376615e248732b9f8e6",
     "proofs/ResearchLab/Economics/Capacity.lean": "737e2ea70ae2ab562fe36ce31f04d85ce476ec83ffb573977a75ed676b84300e",
     "proofs/ResearchLab/Economics/Capital.lean": "5c6bbcf04fd93826e73f2a7a79df335f5e6d5e89659e4438a83f7719ebf7c8dd",
     "proofs/ResearchLab/Economics/CapitalInputs.lean": "61edff7a1b97ace01504514d5f40e5e60335fffb673ceaa6d98c84be93dbfeb7",
@@ -23137,6 +23339,7 @@
     "proofs/Studies/Software.lean": "ee702e487ed78fbc9fd0e7e04732558960ccef8ac9797da7455d569746e3d46f",
     "proofs/Studies/SoftwareInputs.lean": "637933db881879422c3de4194f86fdc8051dda0260ad8dcf4abbff1c7ab16362",
     "proofs/Studies/SolarPower.lean": "b6c3f35aa8d50f9e5e2420218df22992f44e766637c69eef1a6b91af314ac55e",
+    "proofs/Studies/SoyCalendar.lean": "8a77a9e503d8e4937fcdd2329eb91e417d5870670645af326b7e13be0f3d0e52",
     "proofs/Studies/Staging.lean": "cfc372b99a5599b5b7938ebe30c8fe117c4ba73dffa8f2acbfea6df04b2b783c",
     "proofs/Studies/Strait.lean": "957cc765e606ec4ceb53093a5c114c085cd8ca4215ef456ee80aae109908eb9e",
     "proofs/Studies/Supply.lean": "53e02228c73b986d89d2e8a5e664b6f691e59d7b75b4f13dcea3772fe6277a7a",
