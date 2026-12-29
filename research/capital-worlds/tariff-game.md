@@ -92,6 +92,8 @@ An [additional test on later exclusions](tariff-game-evidence.md) gives the stra
 
 Run `just verify-tariff-game` for the saved results and 39 tests. Run `just verify-tariff-game-data .local` to rebuild the three comparisons from 35 files. Run `just verify-proofs` for the [timing inequalities](tariff-tree.md#when-can-delay-be-optimal). Lean takes the continuation costs as inputs. It does not verify the estimation or the assumed menu.
 
+The [frozen release](../../releases/tariff-game-v1.json) records all input digests and the exact code. Use `just replay tariff-game-v1 tariff-game` for public checks, `just replay tariff-game-v1 tariff-game-data` with the restored archive, and `just replay tariff-game-v1 knowledge` for dependencies.
+
 The separate commands below start with the public checks. The numerical exercise and raw replay need the cached scientific stack. Keep one BLAS thread for the exact digests.
 
 ```sh
