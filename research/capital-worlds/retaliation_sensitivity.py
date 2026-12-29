@@ -14,8 +14,8 @@ from retaliation_shortfall import checks
 from trade_signal_data import US
 
 
-def exposure_totals(root, records, maps, rates, data, national):
-    """Weight HS6 outcome indicators by 2024 US dollars on the listed sublines alone."""
+def nominal_weights(root, maps, rates, data, national):
+    """Use 2024 US dollars on the listed sublines alone."""
     listed = set.union(*rates.values())
     raw = json.loads((root / LOCAL / "china-partial.json").read_bytes(), parse_float=Decimal)
     parts = Counter()
@@ -29,6 +29,12 @@ def exposure_totals(root, records, maps, rates, data, national):
             values[k] = round(row["primaryValue"]) if v["all"] else parts[k]
     if sum(values.values()) != national["both"]["total"]:
         raise ValueError("Mismatched national exposure")
+    return values
+
+
+def exposure_totals(root, records, maps, rates, data, national):
+    """Weight HS6 outcome indicators by listed dollars."""
+    values = nominal_weights(root, maps, rates, data, national)
     rows = join(records, maps, "both")
     groups = {k: {r["hs"] for r in rows if r["kind"] == k} for k in ("made", "farm", "mine")}
     groups["main"] = {r["hs"] for r in menu(rows, "both")}

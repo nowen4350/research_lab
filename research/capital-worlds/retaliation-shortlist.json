@@ -1,0 +1,1574 @@
+{
+  "linkage": {
+    "proposed": 4416,
+    "enacted": 539,
+    "shared": 539,
+    "off_schedule": 1,
+    "proposed_groups": 3442,
+    "groups_already_touched": 70,
+    "distinct_options": 3372,
+    "later_groups": 468,
+    "later_touched_earlier": 5,
+    "later_exact_in_menu": 463,
+    "later_outside_proposal": 0,
+    "excluded_false_overlaps": 0
+  },
+  "main": {
+    "sales": {
+      "eligible": 1972,
+      "selected": 149,
+      "chapters": 11,
+      "cells": 11,
+      "informative": 116,
+      "pairs": 3974,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.7869642,
+        "seller": 0.6445031,
+        "outside": 0.5824499,
+        "origins": 0.8565714,
+        "exposure": 0.7955355,
+        "repeat": 0.5875421,
+        "industry": 0.4826638,
+        "end": 0.8643734,
+        "control": 0.8747423,
+        "vulnerable": 0.7579531,
+        "static": 0.8776726,
+        "linear": 0.8711114,
+        "game": 0.8682679,
+        "no_reward": 0.8762102,
+        "cheap": 0.8599476,
+        "expensive": 0.8738577,
+        "relief": 0.3032624
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.7438349,
+        "seller": 0.5513337,
+        "outside": 0.6547559,
+        "origins": 0.7856064,
+        "exposure": 0.7936588,
+        "repeat": 0.4969804,
+        "industry": 0.4586059,
+        "end": 0.8364368,
+        "control": 0.8309009,
+        "vulnerable": 0.6529945,
+        "static": 0.8379467,
+        "linear": 0.816306,
+        "game": 0.8137896,
+        "no_reward": 0.8354303,
+        "cheap": 0.7946653,
+        "expensive": 0.829391,
+        "relief": 0.2448415
+      },
+      "best": "static",
+      "gain": -0.0094046,
+      "drop": [
+        -0.015716,
+        -0.0035424
+      ],
+      "resample": [
+        -0.0525287,
+        -0.0010823
+      ],
+      "passed": false,
+      "fine": {
+        "heading": {
+          "eligible": 1972,
+          "selected": 149,
+          "chapters": 7,
+          "cells": 16,
+          "informative": 47,
+          "pairs": 94,
+          "macro": {
+            "constant": 0.5,
+            "bill": 0.4943111,
+            "industry": 0.4662423,
+            "control": 0.6862242,
+            "static": 0.6862242,
+            "linear": 0.665445,
+            "game": 0.665445
+          },
+          "pooled": {
+            "constant": 0.5,
+            "bill": 0.5212766,
+            "industry": 0.4574468,
+            "control": 0.5744681,
+            "static": 0.5744681,
+            "linear": 0.5425532,
+            "game": 0.5425532
+          }
+        },
+        "history": {
+          "eligible": 1972,
+          "selected": 149,
+          "chapters": 8,
+          "cells": 35,
+          "informative": 65,
+          "pairs": 380,
+          "macro": {
+            "constant": 0.5,
+            "bill": 0.5229628,
+            "industry": 0.3746398,
+            "control": 0.738414,
+            "static": 0.7482008,
+            "linear": 0.7260527,
+            "game": 0.7194738
+          },
+          "pooled": {
+            "constant": 0.5,
+            "bill": 0.4421053,
+            "industry": 0.4473684,
+            "control": 0.7894737,
+            "static": 0.7947368,
+            "linear": 0.7657895,
+            "game": 0.7631579
+          }
+        }
+      },
+      "matched": {
+        "edges": 1536,
+        "possible": 80,
+        "pairs": 67,
+        "selected": 149,
+        "families": 32,
+        "chapters": 10,
+        "same_heading": 11,
+        "buyer_share_gap": -0.0432781,
+        "scores": {
+          "bill": {
+            "wins": 45,
+            "ties": 0,
+            "losses": 22,
+            "concordance": 0.6716418,
+            "odds": 2.0454545,
+            "flips": 12,
+            "without_largest": 0.66
+          },
+          "seller": {
+            "wins": 38,
+            "ties": 0,
+            "losses": 29,
+            "concordance": 0.5671642,
+            "odds": 1.3103448,
+            "flips": 5,
+            "without_largest": 0.54
+          },
+          "outside": {
+            "wins": 44,
+            "ties": 0,
+            "losses": 23,
+            "concordance": 0.6567164,
+            "odds": 1.9130435,
+            "flips": 11,
+            "without_largest": 0.6
+          },
+          "vulnerable": {
+            "wins": 39,
+            "ties": 0,
+            "losses": 28,
+            "concordance": 0.5820896,
+            "odds": 1.3928571,
+            "flips": 6,
+            "without_largest": 0.52
+          },
+          "control": {
+            "wins": 50,
+            "ties": 0,
+            "losses": 17,
+            "concordance": 0.7462687,
+            "odds": 2.9411765,
+            "flips": 17,
+            "without_largest": 0.74
+          },
+          "linear": {
+            "wins": 48,
+            "ties": 0,
+            "losses": 19,
+            "concordance": 0.7164179,
+            "odds": 2.5263158,
+            "flips": 15,
+            "without_largest": 0.68
+          },
+          "game": {
+            "wins": 48,
+            "ties": 0,
+            "losses": 19,
+            "concordance": 0.7164179,
+            "odds": 2.5263158,
+            "flips": 15,
+            "without_largest": 0.68
+          }
+        }
+      },
+      "limit": {
+        "chapters": 11,
+        "with_change": 5,
+        "flips_in_favour": 2,
+        "flips_against": 12,
+        "pairs": 3974,
+        "largest": 1924,
+        "effective_chapters_pooled": 3.3095846,
+        "max_same_labels": 0.0033341,
+        "observed": -0.0028434,
+        "chapter_min": -0.011791,
+        "chapter_max": 0.0122208,
+        "heading_min": -0.0048827,
+        "heading_max": -0.0007181
+      },
+      "basket": {
+        "positions": 149,
+        "movable": 116,
+        "seed": 313,
+        "trials": 20000,
+        "largest": 0.1945959,
+        "within_five": 310,
+        "adequate_draws": true,
+        "tight": {
+          "usd": [
+            6224109318.0,
+            6121141872.0,
+            0.6677419
+          ],
+          "seller_dependence": [
+            0.2381325,
+            0.2314295,
+            0.7774194
+          ],
+          "buyer_dependence": [
+            0.3508624,
+            0.3823783,
+            0.0
+          ],
+          "v": [
+            0.6220103,
+            0.591887,
+            1.0
+          ],
+          "net": [
+            -0.3950949,
+            -0.4630589,
+            1.0
+          ],
+          "local_game": [
+            0.2648385,
+            0.1697589,
+            1.0
+          ],
+          "observed_loss": [
+            0.0469799,
+            0.0872483,
+            0.0
+          ],
+          "observed_full": [
+            0.0134228,
+            0.0201342,
+            0.2854839
+          ],
+          "food_consumer": [
+            0.5704698,
+            0.4563758,
+            1.0
+          ],
+          "linear": [
+            0.2269153,
+            0.1288232,
+            1.0
+          ],
+          "package": [
+            0.2662358,
+            0.1723082,
+            1.0
+          ],
+          "relief": [
+            0.0393205,
+            0.0438038,
+            0.0
+          ],
+          "coordination": [
+            0.0013974,
+            0.0028459,
+            0.0
+          ]
+        },
+        "unrestricted_value": {
+          "usd": [
+            6224109318.0,
+            4145729471.5,
+            0.9917
+          ],
+          "seller_dependence": [
+            0.2381325,
+            0.2299111,
+            0.8409
+          ],
+          "buyer_dependence": [
+            0.3508624,
+            0.3810614,
+            0.00155
+          ],
+          "v": [
+            0.6220103,
+            0.5881857,
+            1.0
+          ],
+          "net": [
+            -0.3950949,
+            -0.4676335,
+            1.0
+          ],
+          "local_game": [
+            0.2648385,
+            0.1616021,
+            1.0
+          ],
+          "observed_loss": [
+            0.0469799,
+            0.0872483,
+            0.001825
+          ],
+          "observed_full": [
+            0.0134228,
+            0.0201342,
+            0.28085
+          ],
+          "food_consumer": [
+            0.5704698,
+            0.4630872,
+            1.0
+          ],
+          "linear": [
+            0.2269153,
+            0.1205701,
+            1.0
+          ],
+          "package": [
+            0.2662358,
+            0.1645449,
+            1.0
+          ],
+          "relief": [
+            0.0393205,
+            0.0439978,
+            0.0
+          ],
+          "coordination": [
+            0.0013974,
+            0.0028981,
+            0.0
+          ]
+        }
+      }
+    },
+    "physical": {
+      "eligible": 823,
+      "selected": 31,
+      "chapters": 7,
+      "cells": 7,
+      "informative": 23,
+      "pairs": 381,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.7957737,
+        "seller": 0.7117327,
+        "outside": 0.6492396,
+        "origins": 0.8868146,
+        "exposure": 0.897755,
+        "repeat": 0.5714286,
+        "industry": 0.525759,
+        "end": 0.9275031,
+        "control": 0.9260601,
+        "vulnerable": 0.8104881,
+        "static": 0.9291264,
+        "linear": 0.9218212,
+        "game": 0.9220918,
+        "no_reward": 0.929397,
+        "cheap": 0.9083,
+        "expensive": 0.9286755,
+        "relief": 0.2709235,
+        "tonnes": 0.7816003,
+        "risk": 0.2395105,
+        "cover": 0.5630342,
+        "risk_only": 0.8837759,
+        "cover_only": 0.8155941,
+        "band": 0.5074717,
+        "band_only": 0.8369547,
+        "actual": 0.9239788,
+        "supply": 0.7940462,
+        "reverse": 0.8843171,
+        "local_cover": 0.448711,
+        "easier": 0.8016983,
+        "trimmed": 0.7940462
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.6771654,
+        "seller": 0.4514436,
+        "outside": 0.7086614,
+        "origins": 0.8543307,
+        "exposure": 0.7427822,
+        "repeat": 0.5026247,
+        "industry": 0.5288714,
+        "end": 0.8005249,
+        "control": 0.7952756,
+        "vulnerable": 0.5328084,
+        "static": 0.808399,
+        "linear": 0.7847769,
+        "game": 0.7847769,
+        "no_reward": 0.808399,
+        "cheap": 0.7559055,
+        "expensive": 0.8057743,
+        "relief": 0.1863517,
+        "tonnes": 0.5800525,
+        "risk": 0.5013123,
+        "cover": 0.6850394,
+        "risk_only": 0.8057743,
+        "cover_only": 0.8031496,
+        "band": 0.4973753,
+        "band_only": 0.7322835,
+        "actual": 0.7664042,
+        "supply": 0.808399,
+        "reverse": 0.7007874,
+        "local_cover": 0.664042,
+        "easier": 0.7480315,
+        "trimmed": 0.808399
+      },
+      "best": "static",
+      "gain": -0.1350802,
+      "drop": [
+        -0.1915631,
+        -0.0117602
+      ],
+      "resample": [
+        -0.4007937,
+        0.009657
+      ],
+      "passed": false,
+      "fine": {
+        "heading": {
+          "eligible": 823,
+          "selected": 31,
+          "chapters": 2,
+          "cells": 3,
+          "informative": 3,
+          "pairs": 8,
+          "macro": {
+            "constant": 0.5,
+            "bill": 0.7333333,
+            "industry": 0.2666667,
+            "control": 0.4666667,
+            "static": 0.4666667,
+            "linear": 0.4666667,
+            "game": 0.4666667,
+            "risk": 0.5,
+            "cover": 0.4666667,
+            "risk_only": 0.5666667,
+            "band_only": 0.4666667,
+            "supply": 0.5666667,
+            "reverse": 0.8333333
+          },
+          "pooled": {
+            "constant": 0.5,
+            "bill": 0.75,
+            "industry": 0.25,
+            "control": 0.5,
+            "static": 0.5,
+            "linear": 0.5,
+            "game": 0.5,
+            "risk": 0.625,
+            "cover": 0.5,
+            "risk_only": 0.625,
+            "band_only": 0.5,
+            "supply": 0.625,
+            "reverse": 0.875
+          }
+        },
+        "history": {
+          "eligible": 823,
+          "selected": 31,
+          "chapters": 4,
+          "cells": 8,
+          "informative": 12,
+          "pairs": 45,
+          "macro": {
+            "constant": 0.5,
+            "bill": 0.2552083,
+            "industry": 0.4895833,
+            "control": 0.9270833,
+            "static": 0.9375,
+            "linear": 0.9010417,
+            "game": 0.9010417,
+            "risk": 0.6458333,
+            "cover": 0.890625,
+            "risk_only": 0.9479167,
+            "band_only": 0.9166667,
+            "supply": 0.9635417,
+            "reverse": 0.7604167
+          },
+          "pooled": {
+            "constant": 0.5,
+            "bill": 0.2666667,
+            "industry": 0.5666667,
+            "control": 0.8666667,
+            "static": 0.8888889,
+            "linear": 0.8222222,
+            "game": 0.8222222,
+            "risk": 0.6888889,
+            "cover": 0.8888889,
+            "risk_only": 0.9111111,
+            "band_only": 0.8444444,
+            "supply": 0.9333333,
+            "reverse": 0.6888889
+          }
+        }
+      },
+      "matched": {
+        "possible": 12,
+        "edges": 200,
+        "pairs": 12,
+        "selected": 31,
+        "families": 10,
+        "chapters": 4,
+        "same_heading": 3,
+        "buyer_share_gap": -0.0251411,
+        "scores": {
+          "bill": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 8,
+            "concordance": 0.3333333,
+            "odds": 2.0,
+            "flips": 2,
+            "without_largest": 0.1666667
+          },
+          "seller": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 6,
+            "concordance": 0.5,
+            "odds": 1.0,
+            "flips": 0,
+            "without_largest": 0.6666667
+          },
+          "outside": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 5,
+            "concordance": 0.5833333,
+            "odds": 1.4,
+            "flips": 1,
+            "without_largest": 0.5
+          },
+          "vulnerable": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 6,
+            "concordance": 0.5,
+            "odds": 1.0,
+            "flips": 0,
+            "without_largest": 0.6666667
+          },
+          "control": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 5,
+            "concordance": 0.5833333,
+            "odds": 1.4,
+            "flips": 1,
+            "without_largest": 0.6666667
+          },
+          "linear": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 5,
+            "concordance": 0.5833333,
+            "odds": 1.4,
+            "flips": 1,
+            "without_largest": 0.6666667
+          },
+          "game": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 5,
+            "concordance": 0.5833333,
+            "odds": 1.4,
+            "flips": 1,
+            "without_largest": 0.6666667
+          },
+          "risk": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 5,
+            "concordance": 0.5833333,
+            "odds": 1.4,
+            "flips": 1,
+            "without_largest": 0.8333333
+          },
+          "cover": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 6,
+            "concordance": 0.5,
+            "odds": 1.0,
+            "flips": 0,
+            "without_largest": 0.3333333
+          },
+          "risk_only": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 5,
+            "concordance": 0.5833333,
+            "odds": 1.4,
+            "flips": 1,
+            "without_largest": 0.6666667
+          },
+          "cover_only": {
+            "wins": 8,
+            "ties": 0,
+            "losses": 4,
+            "concordance": 0.6666667,
+            "odds": 2.0,
+            "flips": 2,
+            "without_largest": 0.5
+          },
+          "supply": {
+            "wins": 8,
+            "ties": 0,
+            "losses": 4,
+            "concordance": 0.6666667,
+            "odds": 2.0,
+            "flips": 2,
+            "without_largest": 0.5
+          },
+          "reverse": {
+            "wins": 9,
+            "ties": 0,
+            "losses": 3,
+            "concordance": 0.75,
+            "odds": 3.0,
+            "flips": 3,
+            "without_largest": 0.8333333
+          }
+        }
+      },
+      "limit": {
+        "chapters": 7,
+        "with_change": 2,
+        "flips_in_favour": 1,
+        "flips_against": 1,
+        "pairs": 381,
+        "largest": 198,
+        "effective_chapters_pooled": 2.3918832,
+        "max_same_labels": 0.0017136,
+        "observed": 0.0002706,
+        "chapter_min": -0.0055916,
+        "chapter_max": 0.0063131,
+        "heading_min": -0.0007215,
+        "heading_max": 0.0009921
+      },
+      "basket": {
+        "positions": 31,
+        "movable": 23,
+        "seed": 314,
+        "trials": 20000,
+        "largest": 0.1219609,
+        "within_five": 2395,
+        "adequate_draws": true,
+        "tight": {
+          "usd": [
+            931921724.0,
+            929641463.0,
+            0.525261
+          ],
+          "seller_dependence": [
+            0.2874695,
+            0.2894204,
+            0.4563674
+          ],
+          "buyer_dependence": [
+            0.4013817,
+            0.4373012,
+            0.0713987
+          ],
+          "v": [
+            0.6756783,
+            0.6506765,
+            0.9753653
+          ],
+          "net": [
+            -0.3691905,
+            -0.4376028,
+            1.0
+          ],
+          "local_game": [
+            0.3456933,
+            0.2574104,
+            1.0
+          ],
+          "observed_loss": [
+            0.0645161,
+            0.1935484,
+            0.0070981
+          ],
+          "observed_full": [
+            0.0,
+            0.0322581,
+            0.2379958
+          ],
+          "food_consumer": [
+            0.4516129,
+            0.2903226,
+            0.9983299
+          ],
+          "risk": [
+            0.2998916,
+            0.3126527,
+            0.017119
+          ],
+          "fill": [
+            0.2989641,
+            0.2897391,
+            0.7490605
+          ],
+          "joint": [
+            0.0967742,
+            0.0322581,
+            0.9643006
+          ],
+          "linear": [
+            0.3064877,
+            0.2129344,
+            1.0
+          ],
+          "package": [
+            0.3464004,
+            0.2584873,
+            1.0
+          ],
+          "relief": [
+            0.0399126,
+            0.0455764,
+            0.0008351
+          ],
+          "coordination": [
+            0.000707,
+            0.0012286,
+            0.0922756
+          ]
+        },
+        "unrestricted_value": {
+          "usd": [
+            931921724.0,
+            817293795.5,
+            0.67505
+          ],
+          "seller_dependence": [
+            0.2874695,
+            0.2884942,
+            0.4804
+          ],
+          "buyer_dependence": [
+            0.4013817,
+            0.4339515,
+            0.0974
+          ],
+          "v": [
+            0.6756783,
+            0.647464,
+            0.9802
+          ],
+          "net": [
+            -0.3691905,
+            -0.440945,
+            1.0
+          ],
+          "local_game": [
+            0.3456933,
+            0.2510286,
+            0.9998
+          ],
+          "observed_loss": [
+            0.0645161,
+            0.1935484,
+            0.00665
+          ],
+          "observed_full": [
+            0.0,
+            0.0322581,
+            0.230775
+          ],
+          "food_consumer": [
+            0.4516129,
+            0.3225806,
+            0.99845
+          ],
+          "risk": [
+            0.2998916,
+            0.3142718,
+            0.0189
+          ],
+          "fill": [
+            0.2989641,
+            0.292703,
+            0.6657
+          ],
+          "joint": [
+            0.0967742,
+            0.0322581,
+            0.951775
+          ],
+          "linear": [
+            0.3064877,
+            0.2065456,
+            0.9999
+          ],
+          "package": [
+            0.3464004,
+            0.2521997,
+            0.9998
+          ],
+          "relief": [
+            0.0399126,
+            0.0456474,
+            0.0002
+          ],
+          "coordination": [
+            0.000707,
+            0.0011701,
+            0.12605
+          ]
+        }
+      }
+    }
+  },
+  "fully_covered": {
+    "sales": {
+      "eligible": 1958,
+      "selected": 136,
+      "chapters": 10,
+      "cells": 10,
+      "informative": 105,
+      "pairs": 3408,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.7449036,
+        "seller": 0.607343,
+        "outside": 0.5431594,
+        "origins": 0.8400844,
+        "exposure": 0.7526678,
+        "repeat": 0.5462963,
+        "industry": 0.4317614,
+        "end": 0.8402436,
+        "control": 0.8512024,
+        "vulnerable": 0.7135885,
+        "static": 0.8532616,
+        "linear": 0.8434593,
+        "game": 0.8384863,
+        "no_reward": 0.8506973,
+        "cheap": 0.8286612,
+        "expensive": 0.8453286,
+        "relief": 0.3379838
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.7326878,
+        "seller": 0.5401995,
+        "outside": 0.6596244,
+        "origins": 0.7819836,
+        "exposure": 0.784331,
+        "repeat": 0.4960387,
+        "industry": 0.4627347,
+        "end": 0.8177817,
+        "control": 0.8110329,
+        "vulnerable": 0.6440728,
+        "static": 0.8189554,
+        "linear": 0.7966549,
+        "game": 0.7937207,
+        "no_reward": 0.8160211,
+        "cheap": 0.7749413,
+        "expensive": 0.8095657,
+        "relief": 0.2508803
+      },
+      "best": "static",
+      "gain": -0.0147754,
+      "drop": [
+        -0.0241748,
+        -0.0040714
+      ],
+      "resample": [
+        -0.09287,
+        -0.0011905
+      ],
+      "passed": false
+    },
+    "physical": {
+      "eligible": 817,
+      "selected": 25,
+      "chapters": 5,
+      "cells": 5,
+      "informative": 18,
+      "pairs": 305,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.759596,
+        "seller": 0.7670455,
+        "outside": 0.6011364,
+        "origins": 0.8394571,
+        "exposure": 0.8931818,
+        "repeat": 0.5,
+        "industry": 0.3392677,
+        "end": 0.9013889,
+        "control": 0.8993687,
+        "vulnerable": 0.7969697,
+        "static": 0.9022727,
+        "linear": 0.8962121,
+        "game": 0.8972854,
+        "no_reward": 0.903346,
+        "cheap": 0.8912247,
+        "expensive": 0.9023359,
+        "relief": 0.3702652,
+        "tonnes": 0.8222854,
+        "risk": 0.3267677,
+        "cover": 0.5951389,
+        "risk_only": 0.8604167,
+        "cover_only": 0.7760732,
+        "band": 0.4450758,
+        "band_only": 0.7746212,
+        "actual": 0.8873737,
+        "supply": 0.752904,
+        "reverse": 0.8549242,
+        "local_cover": 0.3700758,
+        "easier": 0.7357323,
+        "trimmed": 0.752904
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.652459,
+        "seller": 0.4459016,
+        "outside": 0.7540984,
+        "origins": 0.8245902,
+        "exposure": 0.7508197,
+        "repeat": 0.5,
+        "industry": 0.4918033,
+        "end": 0.7704918,
+        "control": 0.7639344,
+        "vulnerable": 0.5081967,
+        "static": 0.7803279,
+        "linear": 0.7606557,
+        "game": 0.7606557,
+        "no_reward": 0.7803279,
+        "cheap": 0.7409836,
+        "expensive": 0.7770492,
+        "relief": 0.1704918,
+        "tonnes": 0.5868852,
+        "risk": 0.6,
+        "cover": 0.7311475,
+        "risk_only": 0.7967213,
+        "cover_only": 0.8065574,
+        "band": 0.4655738,
+        "band_only": 0.6983607,
+        "actual": 0.7180328,
+        "supply": 0.8196721,
+        "reverse": 0.6754098,
+        "local_cover": 0.6918033,
+        "easier": 0.7278689,
+        "trimmed": 0.8196721
+      },
+      "best": "static",
+      "gain": -0.1493687,
+      "drop": [
+        -0.2331913,
+        0.0022885
+      ],
+      "resample": [
+        -0.525,
+        0.0179924
+      ],
+      "passed": false
+    }
+  },
+  "omit_72_to_83": {
+    "sales": {
+      "eligible": 1813,
+      "selected": 92,
+      "chapters": 10,
+      "cells": 10,
+      "informative": 88,
+      "pairs": 3946,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.7656606,
+        "seller": 0.6089534,
+        "outside": 0.6406948,
+        "origins": 0.8422285,
+        "exposure": 0.7786605,
+        "repeat": 0.5962963,
+        "industry": 0.4970016,
+        "end": 0.8508108,
+        "control": 0.865788,
+        "vulnerable": 0.7337484,
+        "static": 0.8690112,
+        "linear": 0.8582225,
+        "game": 0.8550947,
+        "no_reward": 0.8674027,
+        "cheap": 0.8459424,
+        "expensive": 0.8648149,
+        "relief": 0.244303
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.7420172,
+        "seller": 0.54815,
+        "outside": 0.6594019,
+        "origins": 0.7840851,
+        "exposure": 0.792448,
+        "repeat": 0.4969589,
+        "industry": 0.4594526,
+        "end": 0.8352762,
+        "control": 0.8299544,
+        "vulnerable": 0.6505322,
+        "static": 0.8370502,
+        "linear": 0.8150025,
+        "game": 0.8124683,
+        "no_reward": 0.834516,
+        "cheap": 0.7932083,
+        "expensive": 0.8284339,
+        "relief": 0.2402433
+      },
+      "best": "static",
+      "gain": -0.0139165,
+      "drop": [
+        -0.0174623,
+        -0.0079042
+      ],
+      "resample": [
+        -0.0568815,
+        -0.0024313
+      ],
+      "passed": false
+    },
+    "physical": {
+      "eligible": 743,
+      "selected": 17,
+      "chapters": 6,
+      "cells": 6,
+      "informative": 15,
+      "pairs": 373,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.7617359,
+        "seller": 0.6636882,
+        "outside": 0.7574463,
+        "origins": 0.8679503,
+        "exposure": 0.8807142,
+        "repeat": 0.5833333,
+        "industry": 0.5717188,
+        "end": 0.9154202,
+        "control": 0.9137367,
+        "vulnerable": 0.7789028,
+        "static": 0.9173142,
+        "linear": 0.9087914,
+        "game": 0.9091071,
+        "no_reward": 0.9176298,
+        "cheap": 0.8930167,
+        "expensive": 0.9167881,
+        "relief": 0.1494108,
+        "tonnes": 0.7452004,
+        "risk": 0.2794289,
+        "cover": 0.6568732,
+        "risk_only": 0.9060719,
+        "cover_only": 0.9098598,
+        "band": 0.5920503,
+        "band_only": 0.8931138,
+        "actual": 0.9113086,
+        "supply": 0.9055539,
+        "reverse": 0.8650366,
+        "local_cover": 0.5234962,
+        "easier": 0.893648,
+        "trimmed": 0.9055539
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.6702413,
+        "seller": 0.4396783,
+        "outside": 0.7238606,
+        "origins": 0.8512064,
+        "exposure": 0.7372654,
+        "repeat": 0.502681,
+        "industry": 0.5348525,
+        "end": 0.7962466,
+        "control": 0.7908847,
+        "vulnerable": 0.5227882,
+        "static": 0.8042895,
+        "linear": 0.7801609,
+        "game": 0.7801609,
+        "no_reward": 0.8042895,
+        "cheap": 0.7506702,
+        "expensive": 0.8016086,
+        "relief": 0.1689008,
+        "tonnes": 0.5710456,
+        "risk": 0.5120643,
+        "cover": 0.6997319,
+        "risk_only": 0.8069705,
+        "cover_only": 0.8150134,
+        "band": 0.5080429,
+        "band_only": 0.7372654,
+        "actual": 0.7613941,
+        "supply": 0.8230563,
+        "reverse": 0.69437,
+        "local_cover": 0.6782842,
+        "easier": 0.7587131,
+        "trimmed": 0.8230563
+      },
+      "best": "static",
+      "gain": -0.0117602,
+      "drop": [
+        -0.0548757,
+        0.0025253
+      ],
+      "resample": [
+        -0.1242877,
+        0.0155724
+      ],
+      "passed": false
+    }
+  },
+  "all_chapters": {
+    "sales": {
+      "eligible": 2263,
+      "selected": 406,
+      "chapters": 14,
+      "cells": 14,
+      "informative": 373,
+      "pairs": 7759,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.7499672,
+        "seller": 0.6070814,
+        "outside": 0.5739513,
+        "origins": 0.8038364,
+        "exposure": 0.7393755,
+        "repeat": 0.5912778,
+        "industry": 0.5417695,
+        "end": 0.7966664,
+        "control": 0.8167486,
+        "vulnerable": 0.7045839,
+        "static": 0.8175858,
+        "linear": 0.8071468,
+        "game": 0.8053829,
+        "no_reward": 0.8158945,
+        "cheap": 0.79752,
+        "expensive": 0.8106629,
+        "relief": 0.3410146
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.7424926,
+        "seller": 0.5144993,
+        "outside": 0.4845985,
+        "origins": 0.7137518,
+        "exposure": 0.6583323,
+        "repeat": 0.6733471,
+        "industry": 0.6884263,
+        "end": 0.68166,
+        "control": 0.7785797,
+        "vulnerable": 0.6110323,
+        "static": 0.7535765,
+        "linear": 0.7355329,
+        "game": 0.7357907,
+        "no_reward": 0.7534476,
+        "cheap": 0.7218714,
+        "expensive": 0.7454569,
+        "relief": 0.437943
+      },
+      "best": "static",
+      "gain": -0.0122029,
+      "drop": [
+        -0.0163192,
+        -0.0079087
+      ],
+      "resample": [
+        -0.0504176,
+        -0.0022436
+      ],
+      "passed": false
+    },
+    "physical": {
+      "eligible": 1053,
+      "selected": 240,
+      "chapters": 10,
+      "cells": 10,
+      "informative": 232,
+      "pairs": 2568,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.7436587,
+        "seller": 0.6418213,
+        "outside": 0.6136613,
+        "origins": 0.7763184,
+        "exposure": 0.7860341,
+        "repeat": 0.5817323,
+        "industry": 0.6089296,
+        "end": 0.8109198,
+        "control": 0.8376774,
+        "vulnerable": 0.7264864,
+        "static": 0.8333568,
+        "linear": 0.8193723,
+        "game": 0.8182573,
+        "no_reward": 0.832961,
+        "cheap": 0.8084382,
+        "expensive": 0.8276598,
+        "relief": 0.3500315,
+        "tonnes": 0.7506428,
+        "risk": 0.2887984,
+        "cover": 0.5351467,
+        "risk_only": 0.8020604,
+        "cover_only": 0.7417738,
+        "band": 0.4855703,
+        "band_only": 0.759997,
+        "actual": 0.8190199,
+        "supply": 0.7271705,
+        "reverse": 0.8127299,
+        "local_cover": 0.459844,
+        "easier": 0.7311116,
+        "trimmed": 0.7271705
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.6911994,
+        "seller": 0.375,
+        "outside": 0.3555296,
+        "origins": 0.6189642,
+        "exposure": 0.463785,
+        "repeat": 0.810553,
+        "industry": 0.8862928,
+        "end": 0.4739097,
+        "control": 0.6876947,
+        "vulnerable": 0.4906542,
+        "static": 0.6253894,
+        "linear": 0.6094237,
+        "game": 0.6125389,
+        "no_reward": 0.6285047,
+        "cheap": 0.5992991,
+        "expensive": 0.6187695,
+        "relief": 0.5623053,
+        "tonnes": 0.7126168,
+        "risk": 0.4104361,
+        "cover": 0.3656542,
+        "risk_only": 0.6639408,
+        "cover_only": 0.5350467,
+        "band": 0.3206776,
+        "band_only": 0.5661994,
+        "actual": 0.6378505,
+        "supply": 0.5136293,
+        "reverse": 0.7963396,
+        "local_cover": 0.3547508,
+        "easier": 0.5272586,
+        "trimmed": 0.5136293
+      },
+      "best": "control",
+      "gain": -0.1105069,
+      "drop": [
+        -0.1370976,
+        -0.0255632
+      ],
+      "resample": [
+        -0.3152212,
+        0.0048929
+      ],
+      "passed": false
+    }
+  },
+  "ignore_proposal": {
+    "sales": {
+      "eligible": 3014,
+      "selected": 149,
+      "chapters": 12,
+      "cells": 12,
+      "informative": 120,
+      "pairs": 6793,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.6584808,
+        "seller": 0.6091834,
+        "outside": 0.6328166,
+        "origins": 0.788378,
+        "exposure": 0.7141188,
+        "repeat": 0.5906636,
+        "industry": 0.4946332,
+        "end": 0.8451518,
+        "control": 0.8508046,
+        "vulnerable": 0.6885241,
+        "static": 0.8487774,
+        "linear": 0.8324537,
+        "game": 0.8299314,
+        "no_reward": 0.8476611,
+        "cheap": 0.8086795,
+        "expensive": 0.8438029,
+        "relief": 0.2795589
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.7591638,
+        "seller": 0.5277492,
+        "outside": 0.6890917,
+        "origins": 0.7947888,
+        "exposure": 0.8265862,
+        "repeat": 0.4991167,
+        "industry": 0.4955101,
+        "end": 0.8651553,
+        "control": 0.8616223,
+        "vulnerable": 0.6618578,
+        "static": 0.86913,
+        "linear": 0.8496982,
+        "game": 0.8470484,
+        "no_reward": 0.8669218,
+        "cheap": 0.8262918,
+        "expensive": 0.8604446,
+        "relief": 0.1947593
+      },
+      "best": "control",
+      "gain": -0.0208731,
+      "drop": [
+        -0.0279676,
+        -0.0151949
+      ],
+      "resample": [
+        -0.0453328,
+        -0.0059412
+      ],
+      "passed": false
+    },
+    "physical": {
+      "eligible": 1333,
+      "selected": 31,
+      "chapters": 8,
+      "cells": 8,
+      "informative": 25,
+      "pairs": 836,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.590304,
+        "seller": 0.7556331,
+        "outside": 0.6811226,
+        "origins": 0.7708421,
+        "exposure": 0.7974727,
+        "repeat": 0.59375,
+        "industry": 0.550963,
+        "end": 0.8869798,
+        "control": 0.8862968,
+        "vulnerable": 0.7424885,
+        "static": 0.8879606,
+        "linear": 0.8823998,
+        "game": 0.8824786,
+        "no_reward": 0.8871988,
+        "cheap": 0.8696756,
+        "expensive": 0.886288,
+        "relief": 0.2670382,
+        "tonnes": 0.6530843,
+        "risk": 0.4270439,
+        "cover": 0.7119577,
+        "risk_only": 0.8778899,
+        "cover_only": 0.8690517,
+        "band": 0.5767704,
+        "band_only": 0.8508357,
+        "actual": 0.8839061,
+        "supply": 0.8541459,
+        "reverse": 0.8486858,
+        "local_cover": 0.5450984,
+        "easier": 0.8387496,
+        "trimmed": 0.8541459
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.6889952,
+        "seller": 0.5119617,
+        "outside": 0.7308612,
+        "origins": 0.8062201,
+        "exposure": 0.8086124,
+        "repeat": 0.5041866,
+        "industry": 0.5143541,
+        "end": 0.8552632,
+        "control": 0.8516746,
+        "vulnerable": 0.6279904,
+        "static": 0.8636364,
+        "linear": 0.8456938,
+        "game": 0.8444976,
+        "no_reward": 0.861244,
+        "cheap": 0.8157895,
+        "expensive": 0.8564593,
+        "relief": 0.1339713,
+        "tonnes": 0.6710526,
+        "risk": 0.4904306,
+        "cover": 0.680622,
+        "risk_only": 0.8588517,
+        "cover_only": 0.8744019,
+        "band": 0.4748804,
+        "band_only": 0.8026316,
+        "actual": 0.8086124,
+        "supply": 0.8648325,
+        "reverse": 0.7380383,
+        "local_cover": 0.6279904,
+        "easier": 0.8014354,
+        "trimmed": 0.8648325
+      },
+      "best": "static",
+      "gain": -0.0338148,
+      "drop": [
+        -0.0475427,
+        -0.0118597
+      ],
+      "resample": [
+        -0.1041273,
+        -0.0020492
+      ],
+      "passed": false
+    }
+  },
+  "earlier_release": {
+    "sales": {
+      "eligible": 1973,
+      "selected": 149,
+      "chapters": 11,
+      "cells": 11,
+      "informative": 116,
+      "pairs": 4015,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.7941196,
+        "seller": 0.6531362,
+        "outside": 0.5804695,
+        "origins": 0.8599969,
+        "exposure": 0.7822018,
+        "repeat": 0.5875421,
+        "industry": 0.4806497,
+        "end": 0.8471395,
+        "control": 0.8615118,
+        "vulnerable": 0.7547743,
+        "static": 0.8598964,
+        "linear": 0.855831,
+        "game": 0.8554704,
+        "no_reward": 0.8605243,
+        "cheap": 0.8518603,
+        "expensive": 0.85657,
+        "relief": 0.2882561
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.7872976,
+        "seller": 0.6174346,
+        "outside": 0.5930262,
+        "origins": 0.7856787,
+        "exposure": 0.8109589,
+        "repeat": 0.4970112,
+        "industry": 0.4536737,
+        "end": 0.841345,
+        "control": 0.8368618,
+        "vulnerable": 0.713325,
+        "static": 0.8403487,
+        "linear": 0.8276463,
+        "game": 0.8259029,
+        "no_reward": 0.8398506,
+        "cheap": 0.8141968,
+        "expensive": 0.8318804,
+        "relief": 0.2667497
+      },
+      "best": "control",
+      "gain": -0.0060413,
+      "drop": [
+        -0.0249791,
+        -0.0003966
+      ],
+      "resample": [
+        -0.0796336,
+        0.0001981
+      ],
+      "passed": false
+    },
+    "physical": {
+      "eligible": 904,
+      "selected": 42,
+      "chapters": 6,
+      "cells": 6,
+      "informative": 16,
+      "pairs": 282,
+      "macro": {
+        "constant": 0.5,
+        "bill": 0.6811355,
+        "seller": 0.6818681,
+        "outside": 0.6336996,
+        "origins": 0.7758242,
+        "exposure": 0.7478022,
+        "repeat": 0.5833333,
+        "industry": 0.5025336,
+        "end": 0.831746,
+        "control": 0.8873016,
+        "vulnerable": 0.734127,
+        "static": 0.897558,
+        "linear": 0.897558,
+        "game": 0.8962759,
+        "no_reward": 0.897558,
+        "cheap": 0.8965812,
+        "expensive": 0.8962759,
+        "relief": 0.1667277,
+        "tonnes": 0.6302198,
+        "risk": 0.2828449,
+        "cover": 0.6717949,
+        "risk_only": 0.8514652,
+        "cover_only": 0.8632479,
+        "band": 0.6509158,
+        "band_only": 0.8882784,
+        "actual": 0.8582418,
+        "supply": 0.8208791,
+        "reverse": 0.8008547,
+        "local_cover": 0.6166667,
+        "easier": 0.8668498,
+        "trimmed": 0.8208791
+      },
+      "pooled": {
+        "constant": 0.5,
+        "bill": 0.7588652,
+        "seller": 0.6489362,
+        "outside": 0.6276596,
+        "origins": 0.75,
+        "exposure": 0.7765957,
+        "repeat": 0.5053191,
+        "industry": 0.535461,
+        "end": 0.8368794,
+        "control": 0.8404255,
+        "vulnerable": 0.7624113,
+        "static": 0.8687943,
+        "linear": 0.8687943,
+        "game": 0.8652482,
+        "no_reward": 0.8687943,
+        "cheap": 0.8652482,
+        "expensive": 0.8652482,
+        "relief": 0.2553191,
+        "tonnes": 0.7624113,
+        "risk": 0.2588652,
+        "cover": 0.4326241,
+        "risk_only": 0.787234,
+        "cover_only": 0.7801418,
+        "band": 0.6134752,
+        "band_only": 0.8297872,
+        "actual": 0.858156,
+        "supply": 0.7198582,
+        "reverse": 0.8262411,
+        "local_cover": 0.4964539,
+        "easier": 0.787234,
+        "trimmed": 0.7198582
+      },
+      "best": "static",
+      "gain": -0.0766789,
+      "drop": [
+        -0.0920147,
+        -0.0516484
+      ],
+      "resample": [
+        -0.1424908,
+        -0.0269841
+      ],
+      "passed": false
+    }
+  }
+}

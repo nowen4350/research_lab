@@ -11,6 +11,7 @@ from retaliation_inputs import LOCAL, OLD, TARIFF
 from retaliation_mirror import LEDGER as MIRROR_INPUTS
 from retaliation_observations import FLOW_DIR
 from retaliation_observations import LEDGER as IMPORTS
+from retaliation_shortlist_plan import ADDITIONS
 from retaliation_verify import published, quick, require
 
 
@@ -41,6 +42,7 @@ def ledger():
     new = json.loads(MIRROR_INPUTS.read_bytes())
     include(LOCAL, {"us-month.json": new["catalog"]}, 1)
     include(FLOW_DIR, new["documents"], 24)
+    include(LOCAL, json.loads(ADDITIONS.read_bytes())["documents"], 9)
     return entries
 
 
@@ -92,6 +94,11 @@ def rebuild(root):
     impact, imports = customs(root, records, maps, rates, pairs, requests)
     confirm("impact", impact)
     confirm("mirror", report(root, pairs, imports, maps))
+    from retaliation_access import comparison
+    from retaliation_shortlist import compare
+
+    confirm("shortlist", compare(root, records, maps))
+    confirm("access", comparison(root, records, maps, rates, pairs, imports, impact))
 
 
 def run(root=None):
@@ -99,7 +106,7 @@ def run(root=None):
         rebuild(root)
     data = quick()
     files = ledger()
-    require(len(files) == 162, "Unexpected number of source files")
+    require(len(files) == 171, "Unexpected number of source files")
     print(
         len(files),
         "source paths,",
@@ -108,7 +115,7 @@ def run(root=None):
         sum(x["bytes"] for x in files.values()),
         "bytes",
     )
-    print("Four commitments and", len(data), "reports checked")
+    print("Five commitments and", len(data), "reports checked")
     for case in ("both", "canada"):
         result = data["choice"]["composition"]["2023"][case]
         print(

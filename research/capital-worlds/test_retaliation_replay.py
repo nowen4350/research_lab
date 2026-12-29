@@ -15,7 +15,7 @@ def test_offline_without_inputs(monkeypatch, tmp_path):
     replay.run()
     assert not PRIVATE.exists()
     spec = replay.specification()
-    assert len(spec["files"]) == len(set(spec["files"])) == 162
+    assert len(spec["files"]) == len(set(spec["files"])) == 171
     assert all(Path(k).parts[0] in ("tariff-test", "retaliation-transfer") for k in spec["files"])
     assert sum(k.startswith("tariff-test/v1/") for k in spec["files"]) == 14
     assert sum(k.startswith("retaliation-transfer/v1/flows/") for k in spec["files"]) == 105

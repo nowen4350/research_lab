@@ -6,9 +6,11 @@ from retaliation_data import HERE, SEAL, sha
 from retaliation_mirror_plan import MIRROR
 from retaliation_plan import FLOW_FILES, LOCK, MONTHS, PAIRS
 from retaliation_predict import LOCKED
+from retaliation_shortlist_plan import METHODS as EXTRA_METHODS
+from retaliation_shortlist_plan import SHORTLIST
 from retaliation_timing import METHODS, TIMING
 
-OUTPUTS = ("choice", "revisions", "falsifiers", "impact", "mirror")
+OUTPUTS = ("choice", "revisions", "falsifiers", "impact", "mirror", "shortlist", "access")
 
 
 def require(condition, label):
@@ -27,6 +29,7 @@ def locks():
         json.loads(f.read_bytes()) for f in (SEAL, LOCK, TIMING, MIRROR)
     )
     for locked, keys in (
+        (json.loads(SHORTLIST.read_bytes())["methods"], EXTRA_METHODS),
         (source["files"], LOCKED),
         (flow["files"], FLOW_FILES),
         (timing["methods"], METHODS),
@@ -189,6 +192,61 @@ def flows(impact, mirror):
             )
 
 
+def supplementary(shortlist, access, impact):
+    pre = json.loads(SHORTLIST.read_bytes())
+    link = shortlist["linkage"]
+    require(
+        link["proposed"] == pre["proposed_items"] == link["off_schedule"] + pre["in_schedule"]
+        and link["distinct_options"] == pre["eligible_groups"]
+        and link["shared"]
+        == link["enacted"]
+        == impact["subsequent_orders"]["orders"]["second"]["items"]
+        and link["later_exact_in_menu"] + link["later_touched_earlier"] == link["later_groups"],
+        "Inconsistent shortlist",
+    )
+    for case, date in (("main", "2023"), ("earlier_release", "2022")):
+        scores = pre["predictions"][date]
+        require(
+            scores["non_core"] == shortlist[case]["sales"]["eligible"] and scores["scores"] > 0,
+            "Shifted shortlist",
+        )
+    for key in ("sales", "physical"):
+        result = shortlist["main"][key]
+        require(
+            result["limit"]["pairs"] == result["pairs"] > 0
+            and result["basket"]["movable"] == result["informative"]
+            and result["basket"]["trials"] == 20000,
+            "Missing shortlist comparisons",
+        )
+    cn = access["manufacturing"]
+    base = cn["main"]
+    require(
+        base["usd"] == impact["national"]["both"]["usd"]["main"]
+        and all(
+            base[k] == v for k, v in impact["sensitivity"]["shortfall"]["main"].items() if k in base
+        ),
+        "Changed bill or shortfall",
+    )
+    for tag in ("cn", "cn_signals"):
+        pair = cn[tag]
+        require(
+            pair["targets"] == PAIRS[tag]
+            and pair["complete_pairs"] == impact["observed"]["annual"][tag]["test"]["complete"],
+            "Changed match denominator",
+        )
+        a, b = pair["complete"], pair["outside_complete"]
+        require(
+            a["usd"] + b["usd"] == base["usd"]
+            and a["usd"] <= pair["assigned"]["usd"]
+            and abs(a["observed_fall_share"] + b["observed_fall_share"] - 1) < 1e-6,
+            "Unaccounted shortfall",
+        )
+    for case in access["timing"].values():
+        require(len({x["complete"] for x in case["fixed"].values()}) == 1, "Access panel changed")
+        for result in case["fixed"].values():
+            paired(result)
+
+
 def quick():
     source = locks()
     data = {name: json.loads(published(name).read_bytes()) for name in OUTPUTS}
@@ -200,4 +258,5 @@ def quick():
         )
     rankings(data["choice"], data["falsifiers"])
     flows(data["impact"], data["mirror"])
+    supplementary(data["shortlist"], data["access"], data["impact"])
     return data
