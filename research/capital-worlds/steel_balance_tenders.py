@@ -179,7 +179,12 @@ def coverage(folder):
     for n, date in [(8498, "May 18, 2022"), (8589, "June 27, 2022")]:
         inv = layout(folder / f"usda{n}inv.pdf")
         pca = layout(folder / f"ams200000{n}.pdf")
-        require(inv, "Invitation Type : Definite Delivery", f"200000{n}")
+        require(
+            inv,
+            "Invitation Type : Definite Delivery",
+            f"200000{n}",
+            "quantities listed are estimates and subject to adjustment",
+        )
         require(pca, date, f"200000{n}", "October 1, 2022, and December 31, 2022")
         if n == 8589:
             require(

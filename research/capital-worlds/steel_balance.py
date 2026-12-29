@@ -6,6 +6,7 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
+from steel_balance_contracts import controls
 from steel_balance_harvest import harvest
 from steel_balance_history import history
 from steel_balance_mill import closure
@@ -213,6 +214,7 @@ def build(root):
         "us_steel_north_america_thousand_net_tons_2019_to_2024": producer(root / NEW, us),
         "user_check": packer(root / NEW),
         "usda_definite_delivery_2022": coverage(root / NEW),
+        "usda_master_rounds": controls(root / NEW),
         "seneca_orders": buyer_case(root / NEW),
         "seneca_filings": paired_requests(root / NEW),
         "korean_quota_2018_kg_except_where_marked": episode(root / NEW),

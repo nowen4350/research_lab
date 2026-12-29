@@ -173,6 +173,36 @@
       "title": "Seneca received 112,140 cases of the second USDA award",
       "status": "observed",
       "test": "Check the four contractor totals and sum Seneca by product. Separate awards from deliveries."
+    },
+    {
+      "id": "evidence:ams-vegetables",
+      "title": "USDA master solicitations, mixed-vegetable offer limits and purchases by commodity",
+      "status": "observed",
+      "test": "Verify material codes and units in the award reports. Reconcile vendor figures with pounds in the fiscal totals."
+    },
+    {
+      "id": "claim:ams-canned-bids",
+      "title": "The share left unallocated in seven comparable canned products fell between two master solicitations",
+      "status": "observed",
+      "test": "Check both array and published total. Compare with the same-day large format award and frozen corn. Different terms and delivery windows preclude a supply effect."
+    },
+    {
+      "id": "assumption:ams-reallocation",
+      "title": "All unused mixed-vegetable weight is portable at the observed weight per case",
+      "status": "scenario",
+      "test": "Check overlap by plant and half-month, offer calendars, cases per route and unused minimum lots."
+    },
+    {
+      "id": "claim:ams-mixed-limit",
+      "title": "The aggregate bid limits still leave at least 37,260 cases unallocated even if timing is relaxed",
+      "status": "conditional",
+      "test": "Reconcile three sources of case and pound offers at identical units before allowing interactions across periods."
+    },
+    {
+      "id": "claim:ams-annual-check",
+      "title": "An empty offer set for small-can peas coexists with positive purchases of that product in the following fiscal year",
+      "status": "observed",
+      "test": "Check all five annual reports on each comparable material and keep missing vendor lines out of totals inferred for that vendor."
     }
   ],
   "links": [
@@ -863,6 +893,100 @@
       ],
       "locator": "research/capital-worlds/steel_balance_procurement.md#definite-delivery-in-late-2022",
       "reason": "Identify the firm in the later contractor totals and check its presence in the first round."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:ams-canned-bids",
+        "claim:ams-mixed-limit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "The two master rounds are quantity ceilings. A single offer comparison cannot establish an effect on manufacturing."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_procurement.md",
+      "relation": "reports",
+      "targets": [
+        "claim:ams-annual-check"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#check-against-annual-purchases",
+      "reason": "The fiscal series covers additional purchasing. No particular contract is assigned to it."
+    },
+    {
+      "source": "evidence:ams-vegetables",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_contracts.py",
+        "research/capital-worlds/test_steel_balance_contracts.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7796inv.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7796amend1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7796award.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000007796.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7793inv.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda7793amend1.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000007793.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda10164inv.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/usda10164award.xls",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/ams2000010164.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy22.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy23.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy24.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy25.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsfy26.xlsx",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm22.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm23.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm24.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amscomm26.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/amsSpec2021.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "The application uses published procurement schedules, the full 2021 and 2024 main bid arrays, same-day controls and fiscal purchases."
+    },
+    {
+      "source": "claim:ams-canned-bids",
+      "relation": "uses",
+      "targets": [
+        "evidence:ams-vegetables",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/june_2021/summary_minus_array/100311",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/july_2024/summary_minus_array/100351",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/asked_and_awarded_2021_then_2024_in_cases/matched_24_300/0",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/asked_and_awarded_2021_then_2024_in_cases/matched_24_300/3"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "Two independent aggregation methods reveal small inconsistencies in published maxima."
+    },
+    {
+      "source": "claim:ams-mixed-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:ams-vegetables",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/july_2024/mixed_capacity/gap_fixed_to_flexible/1",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/july_2024/mixed_capacity/extra_cases_if_flexible"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "The unused quantity is an upper limit on extra awards under the offers."
+    },
+    {
+      "source": "claim:ams-mixed-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:ams-reallocation"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#two-very-different-bid-rounds",
+      "reason": "Holding vendor limits fixed, even a complete relaxation of delivery constraints cannot exceed available offer weight."
+    },
+    {
+      "source": "claim:ams-annual-check",
+      "relation": "uses",
+      "targets": [
+        "evidence:ams-vegetables",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/annual_purchases/2022/whole_corn_peas_mix_lb/1",
+        "field:research/capital-worlds/steel_balance_results.json#/usda_master_rounds/june_2021/cases_with_no_bid/100314"
+      ],
+      "locator": "research/capital-worlds/steel_balance_procurement.md#check-against-annual-purchases",
+      "reason": "The comparison uses only the same material code. No identity of program, destination, case mass or pack date follows."
     }
   ]
 }
