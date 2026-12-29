@@ -1,6 +1,7 @@
 """Offline checks. Run explicitly because this study owns only trade_signal* files."""
 
 import itertools
+import json
 import math
 import subprocess
 import unittest
@@ -8,6 +9,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import duckdb
@@ -28,7 +30,7 @@ from trade_signal_diagnostics import (
 )
 from trade_signal_events import counts, event, exposed
 from trade_signal_fit import SCALE, YEARS, Origin, design, features, origins, predict, ridge, train
-from trade_signal_prior import Base, band, evidence, interval, summarize
+from trade_signal_prior import FILE, Base, band, evidence, interval, summarize
 from trade_signal_score import Scored, brier, pair_score, ranks, sensitivity
 
 
@@ -231,28 +233,73 @@ class ScoreChecks(unittest.TestCase):
 
 class EvidenceChecks(unittest.TestCase):
     def test_worst_assignment(self):
-        for d, unknown, missed in itertools.product(range(1, 5), range(4), range(4)):
-            measured = 4
-            counts = Counter(
-                eligible=9 + unknown + missed,
-                known_us=9 + missed,
-                loss=4 + missed,
-                weighed_losses=measured,
-                rise=4,
-                half=4,
-                full=d,
-            )
-            candidates = [
-                (d + x + y) / (measured + missed + z)
-                for z in range(unknown + 1)
-                for y in range(z + 1)
-                for x in range(missed + 1)
-            ]
-            self.assertEqual(
-                summarize(counts)["full_given_loss"]["bounds"], [min(candidates), max(candidates)]
-            )
+        trials = 0
+        for measured, missed, unknown in itertools.product(range(1, 6), range(5), range(5)):
+            known = measured + missed + 2
+            for forced, d in itertools.product(range(missed + 1), range(measured + 1)):
+                counts = Counter(
+                    eligible=known + unknown,
+                    known_us=known,
+                    loss=measured + missed,
+                    weighed_losses=measured,
+                    rise=d,
+                    half=d,
+                    full=d,
+                    rise_partial=forced,
+                    half_partial=forced,
+                    full_partial=forced,
+                )
+                # z unknown US outcomes become losses, y of which are covered.
+                # x of the gaps on known losses are covered, including forced successes.
+                candidates = [
+                    (
+                        (d + x + y) / (measured + missed + z),
+                        (measured + missed + z - d - x - y) / (known + unknown),
+                    )
+                    for z in range(unknown + 1)
+                    for y in range(z + 1)
+                    for x in range(forced, missed + 1)
+                ]
+                rates = summarize(counts)
+                for k, values in zip(
+                    ("full_given_loss", "loss_and_less_than_half"),
+                    zip(*candidates, strict=True),
+                    strict=True,
+                ):
+                    self.assertEqual(rates[k]["bounds"], [min(values), max(values)])
+                trials += 1
+        self.assertEqual(trials, 1500)
         with self.assertRaises(ValueError):
             interval(1, 0, 1)
+
+    def test_inaccessible_years_cannot_affect_a_dated_answer(self):
+        source = json.loads(FILE.read_text())
+        allowed = blocked = 0
+        bases = [None] + [
+            Base(y, 10_000, a, 100_000)
+            for y in range(2017, 2026)
+            for a in (0, 40_000, 190_000, 200_000, 400_000)
+        ]
+        for year, pilot, base in itertools.product(range(2018, 2028), (False, True), bases):
+            cutoff = min(year - 1, base.year if base else year - 1)
+            window = range(2018 if pilot else 2019, min(cutoff, 2021) + 1)
+            options = dict(
+                as_of=date(year, 1, 1), base=base, retrospective=True, include_pilot=pilot
+            )
+            if not window or (base and base.year >= year):
+                with self.assertRaises(ValueError):
+                    evidence(**options)
+                blocked += 1
+                continue
+            expected = evidence(**options)
+            hidden = {y: v if int(y) in window else None for y, v in source.items()}
+            with patch("trade_signal_prior.FILE") as f:
+                f.read_text.return_value = json.dumps(hidden)
+                self.assertEqual(evidence(**options), expected)
+            self.assertEqual(expected["training_outcome_years"], [y for y in window if y > 2018])
+            self.assertEqual(expected["pilot_2018_included"], 2018 in window)
+            allowed += 1
+        self.assertEqual((allowed, blocked), (412, 508))
 
     def test_closed_years(self):
         self.assertEqual(band(1, 19), "5_to_below_20")
