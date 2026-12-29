@@ -432,6 +432,20 @@ def valid_sha(value):
     return len(value) == 64 and all(char in "0123456789abcdef" for char in value)
 
 
+def download(url):
+    # The archive returned 403 to the default Python client on the January 2023 rehearsal.
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "Research-Lab/1.0 (FT900A monthly forecast verification)"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.read()
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            raise SystemExit(f"Pending. No final at {url}. Check the Census archive.") from error
+        raise
+
+
 def resolve(args):
     products = args.command == "resolve-products"
     if products:
@@ -441,16 +455,7 @@ def resolve(args):
         )
     if args.fetch:
         check(datetime.now(EASTERN).date() >= month(FUTURE + 1), "Target month has not ended")
-        url = PRODUCT_URL if products else FINAL_URL
-        try:
-            with urllib.request.urlopen(url, timeout=60) as response:
-                data = response.read()
-        except urllib.error.HTTPError as error:
-            if error.code == 404:
-                raise SystemExit(
-                    f"Pending. No final at {url}. Check the Census archive."
-                ) from error
-            raise
+        data = download(PRODUCT_URL if products else FINAL_URL)
     else:
         data = (args.zip if products else args.pdf).read_bytes()
     if products:

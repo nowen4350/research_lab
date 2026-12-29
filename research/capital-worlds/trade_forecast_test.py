@@ -406,6 +406,25 @@ def test_unexpected_download_cannot_become_a_final(monkeypatch, tmp_path, capsys
     assert not (tmp_path / "resolution").exists()
 
 
+def test_explicit_download_identifies_the_study_and_missing_is_pending(monkeypatch):
+    url = trade_forecast.FINAL_URL
+
+    def open_result(request, timeout):
+        assert request.full_url == url and timeout == 60
+        assert "FT900A" in request.get_header("User-agent")
+        return io.BytesIO(b"fixture")
+
+    monkeypatch.setattr(trade_forecast.urllib.request, "urlopen", open_result)
+    assert trade_forecast.download(url) == b"fixture"
+
+    def missing(_request, timeout):
+        raise trade_forecast.urllib.error.HTTPError(url, 404, "Not found", {}, None)
+
+    monkeypatch.setattr(trade_forecast.urllib.request, "urlopen", missing)
+    with pytest.raises(SystemExit, match="Pending"):
+        trade_forecast.download(url)
+
+
 def test_ten_missing_early_reports_and_three_calendars():
     files = json.loads(LEDGER.read_bytes())["documents"]
     assert len(ABSENT) == 10

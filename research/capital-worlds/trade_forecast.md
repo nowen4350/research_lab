@@ -1,6 +1,6 @@
 # What steel will enter the US from China in January 2027?
 
-**The six-month median calls for 5,170 metric tons of alloy steel, 2,248 of stainless and 28,240 of carbon.** The strongest simple historical forecast used exponential smoothing. A pooled model adding prices and other suppliers beat a seasonal repeat but lost to smoothing. Its nominal 80% intervals covered 70% of the primary cases.
+**The six-month median calls for 5,170 metric tons of alloy steel, 2,248 of stainless and 28,240 of carbon.** The strongest simple historical forecast used exponential smoothing. A pooled model adding prices and other suppliers beat a seasonal repeat but lost to smoothing. Its nominal 80% intervals covered 70% of the primary cases. In 11 months when total imports held up as China fell, other suppliers' net gains matched only 48.5% of gross Chinese losses [within the same type and product group](#what-the-imports-can-tell-us).
 
 [Protocol](trade_forecast_protocol.md) · [Forecast lock](trade_forecast_lock.json) · [Original scores](trade_forecast_results.json) · [Inputs](trade_forecast_inputs.json) · [Replay](#replay)
 
@@ -66,7 +66,7 @@ Append the preliminary quantity for t−2 to the exponential smoother when timel
 
 The pooled model lost 15.04% against smoothing. Its gain range was −28.25% to −6.48%. **The economic signals reversed direction** on scaled WIS, now hurting against the restricted model. Only eight of 22 stainless outcomes fell inside the pooled 80% range.
 
-**Freshness explains the small improvement.** For the 17 timely months the adjusted method scored 0.2270 against 0.2345 for ordinary smoothing. The raw and adjusted preliminary forecasts gave identical points on all 51 timely cases, and identical intervals on 47. On the five fallback months the early policy scored 0.1661 against 0.1644 for ordinary smoothing. Their point forecasts match there, but each policy carries its own interval history.
+**Earlier observations helped more than the correction.** For the 17 timely months the adjusted method scored 0.2270 against 0.2345 for ordinary smoothing. The raw and adjusted preliminary forecasts gave identical points on all 51 timely cases, and identical intervals on 47. On the five fallback months the early policy scored 0.1661 against 0.1644 for ordinary smoothing. Their point forecasts match there, but each policy carries its own interval history.
 
 **All three together.** The official 80% intervals caught all three outcomes in only 28 of 60 primary months and 7 of 22 late months. Taking the 30th smallest of 36 past *maximum* absolute log errors on the early method raised joint hits to 47 and 19. Compared with separate ranked bands around the same points, late joint hits rose from 8 to 19 while average width rose from 14,916 to 17,042 tons. The January simultaneous 80% check is alloy **3,384–11,760**, stainless **1,255–4,361**, carbon **17,950–62,388**. Its competing points are 6,308, 2,339 and 33,464 tons. Keep the original call for scoring.
 
@@ -145,4 +145,6 @@ The cached replay checks the panel digests, rereads the product archives and reg
 .venv/bin/python research/capital-worlds/trade_forecast.py resolve-products --fetch
 ```
 
-For saved files replace `--fetch` with `--pdf PATH` and `--zip PATH` respectively. Check `steelf_2701.pdf` first. A missing `steelf-excel_2701.zip` leaves products pending. A quantity shown as `(-)` counts as zero only with the Census rounding definition. Keep the first captures and receipts in `.local/trade-forecast/v1/resolution/` separately from regenerable files. Use `--correction` only for a changed later release. To check a ZIP with a captured PDF correction, also specify `--pdf-sha256 HASH` from that correction's receipt.
+For saved files replace `--fetch` with `--pdf PATH` and `--zip PATH` respectively. The resolver expects `steelf_2701.pdf` and `steelf-excel_2701.zip` by the archive's naming convention. The default Python client received HTTP 403 during rehearsal. The resolver now identifies the study. It downloaded both January 2023 and October 2026 PDF and ZIP pairs with all four locked hashes intact. If links move, use the official [Census archive](https://www.census.gov/foreign-trade/Press-Release/steel_hist.html).
+
+Resolve the PDF first. A missing ZIP leaves products pending. A quantity shown as `(-)` counts as zero only with the Census rounding definition. Keep the first captures and receipts in `.local/trade-forecast/v1/resolution/` separately from regenerable files. Use `--correction` only for a changed later release. To check a ZIP with a captured PDF correction, also specify `--pdf-sha256 HASH` from that correction's receipt.
