@@ -1,0 +1,135 @@
+{
+  "prior": 0.95,
+  "benefit": 0.006,
+  "payoff_vs_wait": {
+    "immediate": [
+      "-2479761/2000000000",
+      "121499353/10000000000"
+    ],
+    "zero": [
+      "-507757/1000000000",
+      "-11842169/2000000000"
+    ]
+  },
+  "imitation": {
+    "immediate": "66367139/200995986",
+    "coin": "3558292633441127/5385153880000000"
+  },
+  "one_round_prior_cutoff": 0.9074012280288426,
+  "one_round_gain": -0.00057038971,
+  "pool_radius": 0.0301493979,
+  "fixed": [
+    {
+      "rounds": 1,
+      "first_test": false,
+      "gain": 0.0,
+      "additional_over_static": 0.0,
+      "tests_responsive": 0.0,
+      "tests_frozen": 0.0,
+      "finish_responsive": 0.0,
+      "finish_frozen": 0.0,
+      "redraw_plan_gain": 0.0
+    },
+    {
+      "rounds": 83,
+      "first_test": false,
+      "gain": 0.0,
+      "additional_over_static": 0.0,
+      "tests_responsive": 0.0,
+      "tests_frozen": 0.0,
+      "finish_responsive": 0.0,
+      "finish_frozen": 0.0,
+      "redraw_plan_gain": 0.0
+    },
+    {
+      "rounds": 84,
+      "first_test": true,
+      "gain": 5.261547106022217e-06,
+      "additional_over_static": 5.261547106022217e-06,
+      "tests_responsive": 5.760772069978907,
+      "tests_frozen": 11.178326281115146,
+      "finish_responsive": 0.012180895051907763,
+      "finish_frozen": 0.07040393254980302,
+      "redraw_plan_gain": -0.0033961749479415695
+    },
+    {
+      "rounds": 137,
+      "first_test": true,
+      "gain": 0.0027250578795949922,
+      "additional_over_static": 0.0027250578795949922,
+      "tests_responsive": 17.220548283673935,
+      "tests_frozen": 37.87494867568387,
+      "finish_responsive": 0.022128308634713274,
+      "finish_frozen": 0.1734016013739967,
+      "redraw_plan_gain": -0.010230502382193711
+    }
+  ],
+  "feedback": [
+    {
+      "rounds": 137,
+      "first_test": false,
+      "gain": 0.0,
+      "additional_over_static": 0.0,
+      "tests_responsive": 0.0,
+      "tests_frozen": 0.0,
+      "finish_responsive": 0.0,
+      "finish_frozen": 0.0,
+      "redraw_plan_gain": 0.0
+    },
+    {
+      "rounds": 137,
+      "first_test": false,
+      "gain": 0.0,
+      "additional_over_static": 0.0,
+      "tests_responsive": 0.0,
+      "tests_frozen": 0.0,
+      "finish_responsive": 0.0,
+      "finish_frozen": 0.0,
+      "redraw_plan_gain": 0.0
+    }
+  ],
+  "prior_half": {
+    "rounds": 137,
+    "first_test": true,
+    "gain": 0.7489127925337029,
+    "additional_over_static": 0.0015740387337029446,
+    "tests_responsive": 130.42959917644185,
+    "tests_frozen": 136.5886040322447,
+    "finish_responsive": 0.7717056709555096,
+    "finish_frozen": 0.9838787262546023,
+    "redraw_plan_gain": 0.7368154326274372
+  },
+  "crossings": [
+    [
+      0.7896611320135407,
+      0.0027250578795949922,
+      -0.010230502382193711
+    ],
+    [
+      0.7138529321429701,
+      0.0019500305514206229,
+      -0.004864753769189411
+    ],
+    [
+      0.7038405833262593,
+      0.0016232511324917299,
+      -0.003857753492392302
+    ],
+    [
+      0.7038254758559294,
+      0.0016157167142849247,
+      -0.0038395692153684246
+    ]
+  ],
+  "thousand": {
+    "rounds": 1000,
+    "first_test": true,
+    "gain": 0.2763440359260744,
+    "additional_over_static": 0.2763440359260744,
+    "tests_responsive": 173.33707698399033,
+    "tests_frozen": 790.9761207066682,
+    "finish_responsive": 0.005386500347522524,
+    "finish_frozen": 0.7341180952323862,
+    "redraw_plan_gain": -0.10740213890593758
+  }
+}

@@ -82,6 +82,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Can identical tariff predictions support different US choices?](tariff-game.md) A buyer reporting game loses to a statistical control in held sectors. Changing the reward for concessions changes the answer about delay even when predictions at the observed pressure agree. [Replay](tariff-game.md#replay) with `just verify-tariff-game`.
 
+[Can an earlier tariff date pay for the information it brings?](tariff-learning.md) Solve a repeated choice under uncertainty about whether the same response rule will last. [Replay](tariff-learning.md#replay) with `just verify-tariff-learning`.
+
 [Can China replace lost US shipments?](trade_signal.md) Annual gains in imports from other origins can mask shortages within the year. [Replay](trade_signal.md#replay) with `just verify-trade-signal`.
 
 [What steel will enter the US from China?](trade_forecast.md) Six January 2027 calls, historical interval scores and a test of whether new imports covered declines in the same products. [Replay](trade_forecast.md#replay) with `just verify-trade-forecast`.

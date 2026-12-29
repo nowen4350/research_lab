@@ -257,6 +257,7 @@ verify-proofs:
     cd proofs && lake env lean CheckTariffChoice.lean
     cd proofs && lake env lean CheckTariffSwaps.lean
     cd proofs && lake env lean CheckTariffDelay.lean
+    cd proofs && lake env lean CheckTariffLearning.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -723,6 +724,14 @@ verify-tariff-game:
 
 verify-tariff-game-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/tariff_game_challenge.py --root {{quote(root)}}
+
+# Information from timing a tariff. The deep calculation uses exact integer masses.
+verify-tariff-learning:
+    uv run --locked --offline python research/capital-worlds/tariff_learning.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_tariff_learning.py
+
+verify-tariff-learning-deep:
+    uv run --locked --offline python research/capital-worlds/tariff_learning.py --deep
 
 # Chinese shipment losses and foreign offsets. Numerical exercises use the cached stack.
 verify-trade-signal:

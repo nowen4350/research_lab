@@ -1,0 +1,174 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:repeated-tariff",
+      "title": "Only a binary listing is observed after each of three available actions on fresh comparable products",
+      "status": "scenario",
+      "test": "Add informative reports while waiting, heterogeneous products, changing calendars and physical spillovers."
+    },
+    {
+      "id": "assumption:tariff-memory",
+      "title": "A persistent reward rule or independent redraws with the same initial odds determine all later decisions",
+      "status": "scenario",
+      "test": "Test for residual predictability in successive comparable announcements and for responses to anticipated experiments."
+    },
+    {
+      "id": "model:tariff-learning",
+      "title": "Finite-horizon decisions about whether to elicit information on tariff incentives",
+      "status": "scenario",
+      "test": "Retain every possible action and signal on small trees and check the exact optimal value under all three rules."
+    },
+    {
+      "id": "evidence:tariff-learning",
+      "title": "Computed decision values, history counts and persistence crossings for repeated hypothetical decisions",
+      "status": "synthetic",
+      "test": "Check the one-step input decimals and compute the value again by forward propagation under each rule."
+    },
+    {
+      "id": "claim:tariff-learning",
+      "title": "A costly immediate move pays at 84 decisions left and loses at 83 in the fixed-rule example",
+      "status": "conditional",
+      "test": "Force the opening test, solve both posterior problems, check all three moves and pool the reports."
+    },
+    {
+      "id": "claim:tariff-memory",
+      "title": "At 137 decisions remaining, optimizing for uncertain persistence lowers the break-even probability from 78.97% to 70.38%",
+      "status": "conditional",
+      "test": "Check all plan crossings with exact fractions and reverse the sign at a three-quarter probability by changing the plan."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/tariff-learning.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff_learning.py",
+        "research/capital-worlds/learning-results.json",
+        "research/capital-worlds/test_tariff_learning.py"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#replay",
+      "reason": "The public solver, tests and stored numerical results permit independent reproduction of the calculation."
+    },
+    {
+      "source": "research/capital-worlds/tariff-learning.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.ensemble",
+        "claim:joint-deviation",
+        "arxiv:2207.14189",
+        "arxiv:2110.11399"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#what-could-break-the-result",
+      "reason": "Connect the composition problem to stopping and comparison of experiments. The new proofs derive the required special cases."
+    },
+    {
+      "source": "research/capital-worlds/tariff-learning.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game.md",
+        "research/capital-worlds/bargaining-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#what-the-planner-sees",
+      "reason": "Read the published response table from the held-sector fits and the limitations of the original timing menu."
+    },
+    {
+      "source": "model:tariff-learning",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-game-response",
+        "claim:tariff-game-choice",
+        "research/capital-worlds/bargaining-results.json",
+        "research/capital-worlds/tariff_learning.py"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#what-the-planner-sees",
+      "reason": "Reuse six continuation costs and six listing probabilities at a fixed hypothetical benefit of 0.006."
+    },
+    {
+      "source": "model:tariff-learning",
+      "relation": "assumes",
+      "targets": [
+        "assumption:repeated-tariff",
+        "assumption:tariff-memory",
+        "assumption:common-pressure"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#what-the-planner-sees",
+      "reason": "The release does not identify comparable independent draws, common benefit or whether the three dates are feasible."
+    },
+    {
+      "source": "evidence:tariff-learning",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/learning-results.json",
+        "research/capital-worlds/tariff_learning.py",
+        "research/capital-worlds/test_tariff_learning.py",
+        "research/capital-worlds/bargaining-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#replay",
+      "reason": "Check the exact arithmetic and the direct small-tree enumerations before using the displayed numbers."
+    },
+    {
+      "source": "research/capital-worlds/tariff-learning.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-learning"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#when-learning-changes-the-first-decision",
+      "reason": "The reversal concerns the number of remaining tests under a single fixed rule and a 95% responsive prior."
+    },
+    {
+      "source": "claim:tariff-learning",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-learning",
+        "evidence:tariff-learning"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#when-learning-changes-the-first-decision",
+      "reason": "The reversal concerns the number of remaining tests under a single fixed rule and a 95% responsive prior."
+    },
+    {
+      "source": "claim:tariff-learning",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Experiment.upper",
+        "lean:ResearchLab.Experiment.attain",
+        "lean:ResearchLab.Experiment.silent",
+        "lean:Studies.TariffLearning.imitation",
+        "lean:Studies.TariffLearning.compressed",
+        "lean:Studies.TariffLearning.pooled_imitation",
+        "lean:Studies.TariffLearning.no_gain"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#what-lean-proves",
+      "reason": "Lean proves the reduction and the conditional inequalities. The input check reads the public cost table and the numerical solver supplies the finite values."
+    },
+    {
+      "source": "research/capital-worlds/tariff-learning.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-memory"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#how-sure-must-we-be-that-the-rule-persists",
+      "reason": "The redrawn process has the same opening marginals. The exact crossing uses repeated reoptimization under that alternative."
+    },
+    {
+      "source": "claim:tariff-memory",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-learning",
+        "evidence:tariff-learning"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#how-sure-must-we-be-that-the-rule-persists",
+      "reason": "The redrawn process has the same opening marginals. The exact crossing uses repeated reoptimization under that alternative."
+    },
+    {
+      "source": "claim:tariff-memory",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.TariffLearning.compressed",
+        "lean:Studies.TariffLearning.redraw_loss",
+        "lean:Studies.TariffLearning.cutoff"
+      ],
+      "locator": "research/capital-worlds/tariff-learning.md#what-lean-proves",
+      "reason": "Lean proves the reduction and the conditional inequalities. The input check reads the public cost table and the numerical solver supplies the finite values."
+    }
+  ]
+}

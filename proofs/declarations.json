@@ -3656,6 +3656,270 @@
         "ResearchLab.ExclusiveOffer.fee"
       ]
     },
+    "ResearchLab.Experiment.Environment": {
+      "kind": "structure",
+      "line": 20,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.Experiment.Move": {
+      "kind": "inductive",
+      "line": 15,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": []
+    },
+    "ResearchLab.Experiment.Plan": {
+      "kind": "inductive",
+      "line": 29,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Move"
+      ]
+    },
+    "ResearchLab.Experiment.Score": {
+      "kind": "abbrev",
+      "line": 52,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": []
+    },
+    "ResearchLab.Experiment.Simulation": {
+      "kind": "structure",
+      "line": 48,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.Experiment.attain": {
+      "kind": "theorem",
+      "line": 150,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.noMass",
+        "ResearchLab.Experiment.payoff",
+        "ResearchLab.Experiment.reward",
+        "ResearchLab.Experiment.solve",
+        "ResearchLab.Experiment.stop",
+        "ResearchLab.Experiment.stopped",
+        "ResearchLab.Experiment.testValue",
+        "ResearchLab.Experiment.test_split",
+        "ResearchLab.Experiment.value",
+        "ResearchLab.Experiment.yesMass"
+      ]
+    },
+    "ResearchLab.Experiment.longer": {
+      "kind": "theorem",
+      "line": 73,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.noMass",
+        "ResearchLab.Experiment.reward",
+        "ResearchLab.Experiment.solve",
+        "ResearchLab.Experiment.testValue",
+        "ResearchLab.Experiment.yesMass"
+      ]
+    },
+    "ResearchLab.Experiment.noMass": {
+      "kind": "def",
+      "line": 56,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.Experiment.payoff": {
+      "kind": "def",
+      "line": 35,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
+    "ResearchLab.Experiment.reward": {
+      "kind": "def",
+      "line": 63,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment"
+      ]
+    },
+    "ResearchLab.Experiment.shadow": {
+      "kind": "theorem",
+      "line": 98,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.Simulation",
+        "ResearchLab.Experiment.payoff",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
+    "ResearchLab.Experiment.silent": {
+      "kind": "theorem",
+      "line": 162,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.noMass",
+        "ResearchLab.Experiment.reward",
+        "ResearchLab.Experiment.solve",
+        "ResearchLab.Experiment.testValue",
+        "ResearchLab.Experiment.yesMass",
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.Experiment.simulation_bound": {
+      "kind": "theorem",
+      "line": 106,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.Simulation",
+        "ResearchLab.Experiment.payoff",
+        "ResearchLab.Experiment.shadow",
+        "ResearchLab.Experiment.value",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.JointMove.mix_bound"
+      ]
+    },
+    "ResearchLab.Experiment.solve": {
+      "kind": "def",
+      "line": 69,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Score",
+        "ResearchLab.Experiment.testValue"
+      ]
+    },
+    "ResearchLab.Experiment.stop": {
+      "kind": "def",
+      "line": 139,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.solve"
+      ]
+    },
+    "ResearchLab.Experiment.stopped": {
+      "kind": "theorem",
+      "line": 144,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.payoff",
+        "ResearchLab.Experiment.stop",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
+    "ResearchLab.Experiment.testValue": {
+      "kind": "def",
+      "line": 65,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Score",
+        "ResearchLab.Experiment.noMass",
+        "ResearchLab.Experiment.reward",
+        "ResearchLab.Experiment.yesMass"
+      ]
+    },
+    "ResearchLab.Experiment.test_split": {
+      "kind": "theorem",
+      "line": 82,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.noMass",
+        "ResearchLab.Experiment.payoff",
+        "ResearchLab.Experiment.reward",
+        "ResearchLab.Experiment.value",
+        "ResearchLab.Experiment.yesMass",
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.Experiment.upper": {
+      "kind": "theorem",
+      "line": 120,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.Simulation",
+        "ResearchLab.Experiment.longer",
+        "ResearchLab.Experiment.noMass",
+        "ResearchLab.Experiment.payoff",
+        "ResearchLab.Experiment.reward",
+        "ResearchLab.Experiment.simulation_bound",
+        "ResearchLab.Experiment.solve",
+        "ResearchLab.Experiment.testValue",
+        "ResearchLab.Experiment.test_split",
+        "ResearchLab.Experiment.value",
+        "ResearchLab.Experiment.wait_split",
+        "ResearchLab.Experiment.yesMass",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.JointMove.mix_bound"
+      ]
+    },
+    "ResearchLab.Experiment.value": {
+      "kind": "def",
+      "line": 61,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.payoff"
+      ]
+    },
+    "ResearchLab.Experiment.wait_split": {
+      "kind": "theorem",
+      "line": 90,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.payoff",
+        "ResearchLab.Experiment.value",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
+    "ResearchLab.Experiment.yesMass": {
+      "kind": "def",
+      "line": 54,
+      "path": "proofs/ResearchLab/Information/Experiment.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
     "ResearchLab.Exposure.Component": {
       "kind": "def",
       "line": 137,
@@ -20701,6 +20965,171 @@
         "Studies.TariffDelay.interval"
       ]
     },
+    "Studies.TariffLearning.Rule": {
+      "kind": "inductive",
+      "line": 12,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": []
+    },
+    "Studies.TariffLearning.blend": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "Studies.TariffLearning.Rule"
+      ]
+    },
+    "Studies.TariffLearning.coin": {
+      "kind": "def",
+      "line": 44,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "Studies.TariffLearning.combined": {
+      "kind": "def",
+      "line": 72,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": []
+    },
+    "Studies.TariffLearning.compressed": {
+      "kind": "theorem",
+      "line": 51,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.attain",
+        "ResearchLab.Experiment.solve",
+        "ResearchLab.Experiment.upper",
+        "ResearchLab.Experiment.value",
+        "Studies.TariffLearning.Rule",
+        "Studies.TariffLearning.coin",
+        "Studies.TariffLearning.game",
+        "Studies.TariffLearning.imitation",
+        "Studies.TariffLearning.rate"
+      ]
+    },
+    "Studies.TariffLearning.cutoff": {
+      "kind": "theorem",
+      "line": 77,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "Studies.TariffLearning.combined"
+      ]
+    },
+    "Studies.TariffLearning.game": {
+      "kind": "def",
+      "line": 34,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.JointMove.Chance",
+        "Studies.TariffLearning.Rule",
+        "Studies.TariffLearning.blend",
+        "Studies.TariffLearning.report"
+      ]
+    },
+    "Studies.TariffLearning.imitation": {
+      "kind": "theorem",
+      "line": 46,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Simulation",
+        "ResearchLab.JointMove.Chance",
+        "Studies.TariffLearning.Rule",
+        "Studies.TariffLearning.blend",
+        "Studies.TariffLearning.coin",
+        "Studies.TariffLearning.game",
+        "Studies.TariffLearning.rate",
+        "Studies.TariffLearning.report"
+      ]
+    },
+    "Studies.TariffLearning.no_gain": {
+      "kind": "theorem",
+      "line": 104,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.reward",
+        "ResearchLab.Experiment.silent",
+        "ResearchLab.Experiment.solve",
+        "ResearchLab.Experiment.upper",
+        "ResearchLab.Experiment.value",
+        "ResearchLab.JointMove.Chance",
+        "Studies.TariffLearning.Rule",
+        "Studies.TariffLearning.coin",
+        "Studies.TariffLearning.pooled",
+        "Studies.TariffLearning.pooled_imitation",
+        "Studies.TariffLearning.rate"
+      ]
+    },
+    "Studies.TariffLearning.pooled": {
+      "kind": "def",
+      "line": 95,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.JointMove.Chance",
+        "Studies.TariffLearning.Rule",
+        "Studies.TariffLearning.game"
+      ]
+    },
+    "Studies.TariffLearning.pooled_imitation": {
+      "kind": "theorem",
+      "line": 99,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Simulation",
+        "ResearchLab.JointMove.Chance",
+        "Studies.TariffLearning.Rule",
+        "Studies.TariffLearning.blend",
+        "Studies.TariffLearning.coin",
+        "Studies.TariffLearning.game",
+        "Studies.TariffLearning.pooled",
+        "Studies.TariffLearning.rate",
+        "Studies.TariffLearning.report"
+      ]
+    },
+    "Studies.TariffLearning.rate": {
+      "kind": "def",
+      "line": 43,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "Studies.TariffLearning.redraw_loss": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.Experiment.Environment",
+        "ResearchLab.Experiment.Move",
+        "ResearchLab.Experiment.Plan",
+        "ResearchLab.Experiment.payoff",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.JointMove.mix_bound",
+        "Studies.TariffLearning.Rule",
+        "Studies.TariffLearning.blend",
+        "Studies.TariffLearning.game",
+        "Studies.TariffLearning.report"
+      ]
+    },
+    "Studies.TariffLearning.report": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/Studies/TariffLearning.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "Studies.TariffLearning.Rule",
+        "Studies.TariffLearning.blend"
+      ]
+    },
     "Studies.TariffSwaps.exceptions": {
       "kind": "theorem",
       "line": 33,
@@ -22389,6 +22818,7 @@
     "proofs/ResearchLab/Incentives.lean": "51c7242b43597d8faae9012cf46f2e0fe9d8731d72f13f9f06c105cee20299cf",
     "proofs/ResearchLab/Information.lean": "cf02f07ef3c12db17a94961f7fbbbc858a5d22024de1cfdbdad1146a378a9cf7",
     "proofs/ResearchLab/Information/Binary.lean": "55da34e12f3cc8fb3e0d40c94be1febcff5549ea8e105d7f27b462909a4fdc36",
+    "proofs/ResearchLab/Information/Experiment.lean": "59c13e0fc556911ba2d1fd7e3bf3d08556b884db7284806fd0c67991e703ed64",
     "proofs/ResearchLab/Information/JointMove.lean": "85cbc61c86bc255f1a893f0a39b853c538dd1a4f548ef111bda77e5e1c75d3da",
     "proofs/ResearchLab/Information/Measurement.lean": "aa44d9b6e9edf34fd9af60963b48c20b3d4437ab348a03a12a52224a6427a8a3",
     "proofs/ResearchLab/Information/OpportunityCost.lean": "ad041a9f97b05ecc98768b041e33ce6f53edc4feb471cd5a5ab2fbc315cc2229",
@@ -22498,6 +22928,7 @@
     "proofs/Studies/Survival.lean": "0b77d1e6a4720f21f7c63492fe2505da93ab92132c2e7cb95c8728eedb7dd121",
     "proofs/Studies/TariffChoice.lean": "4f1cac310bc16ff5347cee53eee8d237cdb2d17194f8052dc4cff697190992ee",
     "proofs/Studies/TariffDelay.lean": "1fc5b0c5e4b870ef923add55ce524d7c0e0dc4cad0e5a8f3d6cae50c9edeece6",
+    "proofs/Studies/TariffLearning.lean": "4754d72aed52295ae82eec5f6292747dd33e4a4e4401ac86abe15ee06e976402",
     "proofs/Studies/TariffSwaps.lean": "1bad3127ea637a6ed1d17dc60abae0a84eeb0e04aa0d0f154faa9b3ef8e6abf1",
     "proofs/Studies/ThaiClock.lean": "b30bd3ac7c576a25e94e454640869991f691f8df86e9874362b380716aff2311",
     "proofs/Studies/ThreatRanking.lean": "980f6ebea2227e6d661943de89160b9ff8a7a8c0b646bdd0d0db94b5d6573645",

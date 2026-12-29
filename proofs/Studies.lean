@@ -117,3 +117,4 @@ import Studies.PadLoop
 import Studies.TariffChoice
 import Studies.TariffSwaps
 import Studies.TariffDelay
+import Studies.TariffLearning
