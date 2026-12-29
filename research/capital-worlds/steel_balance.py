@@ -6,6 +6,7 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
+from steel_balance_history import history
 from steel_balance_sources import (
     FINAL,
     HERE,
@@ -169,6 +170,7 @@ def build(root):
     gap = unfilled(nominal, receipt)
     return {
         "input_paths": n,
+        "earlier_and_stress": history(root / NEW, d["national"], cans),
         "screen": screening,
         "directions": d["directions"],
         "tmp_short_tons": flows,
@@ -216,7 +218,8 @@ def main():
     check(PUBLIC.read_bytes() == value.encode(), "Aggregate bytes differ")
     print(
         f"{result['input_paths']} input paths, {result['screen']['detail_lines']} final lines,"
-        " 3 USITC surveys, exact aggregate replay"
+        f" {result['earlier_and_stress']['paired_detail']['accepted_detail_lines']} older lines,"
+        " 4 USITC reports, exact aggregate replay"
     )
 
 

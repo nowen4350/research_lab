@@ -12,6 +12,7 @@ from trade_forecast_data import check
 
 HERE = Path(__file__).resolve().parent
 OLD = Path("trade-forecast/forms/input")
+ARCHIVE = "trade-forecast/v1/input/steel_hist.html"
 NEW = Path("steel-balance/v1/input")
 FINAL = ("2020", "2021", "2022", "2022H1", "2023H1")
 REVIEW = ("2021", "2022", "2023")
@@ -31,7 +32,9 @@ def pins():
     ledger_path = HERE / old["ledger"]
     check(digest(ledger_path) == old["sha256"], "Reference ledger changed")
     docs = json.loads(ledger_path.read_text())["documents"]
+    index = json.loads((HERE / "trade_forecast_inputs.json").read_text())["documents"]
     return {
+        ARCHIVE: index["steel_hist.html"][1],
         **{str(OLD / n): docs[n][1] for n in inherited()},
         **{str(NEW / n): v[1] for n, v in ledger["documents"].items()},
     }
@@ -41,6 +44,13 @@ def verify(root):
     paths = pins()
     for key, expected in paths.items():
         check(digest(root / key) == expected, f"Wrong input digest {key}")
+    archive = (root / ARCHIVE).read_text()
+    unlinked = {
+        Path(key).name[13:17]
+        for key in paths
+        if key.endswith(".zip") and Path(key).name not in archive
+    }
+    check(unlinked == {"1412", "1602", "1708", "2003"}, "Check catalog gaps")
     return len(paths)
 
 
@@ -228,7 +238,7 @@ def customers(folder):
         return int(s.replace(".", ""))
 
     units = {}
-    for year in range(2019, 2026):
+    for year in (2014, 2015, 2016, 2019, 2020, 2021, 2022, 2023):
         data = readings(cans, str(year), 13, str)
         human, pet, total = map(millions, data[-3:])
         units[str(year)] = [human, pet, total]

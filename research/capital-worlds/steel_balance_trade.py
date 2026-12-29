@@ -52,7 +52,7 @@ def classifications(folder):
     return union
 
 
-def read_month(path, t):
+def read_month(path, t, *, omit_japan=False):
     with ZipFile(path) as source:
         check(source.namelist().count("fstldata.txt") == 1, "Ambiguous final ZIP")
         lines = source.read("fstldata.txt").decode("latin1").splitlines()
@@ -63,6 +63,9 @@ def read_month(path, t):
         cell = kind + group
         check((country, cell) not in seen, "Duplicate origin × steel group")
         seen.add((country, cell))
+        check((country == "5880") == (line[5:35].strip() == "Japan"), "Japan code")
+        if omit_japan and country == "5880":
+            continue
         side = int(country != "5700")
         kg[cell, side] += mass
         if group in {"29", "29A"} or desc in TIN.values():
