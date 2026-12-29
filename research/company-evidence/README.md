@@ -1,5 +1,7 @@
 # What does a country field tell us about Defense purchasing?
 
+[Trademarks and Defense suppliers](mark-influence.md) adds four dated group affiliations. The [method](mark-methods.md) separates seller names, parents, product mentions and deliveries.
+
 [Air releases and hidden production](air.md) tests which industries share the same observations.
 
 [Environmental registries](registries.md) add facility and industry evidence. [Voting on candidate identities](votes.md) tests the cost of shared errors.

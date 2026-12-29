@@ -6,24 +6,19 @@ Could a mark, a parent or a product identify a documented connection missed by t
 
 ## Replay
 
-From the repository root on the PN51, check the archived results first. The tests exercise the matching logic and published aggregates. The independent reader counts raw records without opening the study database. Use a fresh private directory for a full build.
+Start with `just verify-mark-influence` for public tests of the rules, totals, dates and false matches. The following checks run offline. Set `INPUT` to a private directory containing `web/` with the 144 saved files named in the [manifest](mark_evidence.json), and `source/` with the read-only collection root. The default directory is `.local/mark-influence/v1`.
 
 ```sh
-export PATH=/srv/data/research-lab/repo/.local/bin:$PATH
-export PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 UV_NO_CACHE=1
-export UV_PROJECT_ENVIRONMENT=/srv/data/research-lab/repo/.venv
-R=research/company-evidence
-P=$PWD/.local/mark-influence/v1
-S=/srv/data/research-lab/repo/.local
-export TMPDIR=$P/tmp XDG_CACHE_HOME=$P/cache
-uv run --offline --locked --no-sync python "$R/mark_influence.py" "$P/web" --check "$P/reference/results.json"
-uv run --offline --locked --no-sync python -m pytest -q -p no:cacheprovider "$R/test_mark_influence.py"
-uv run --offline --locked --no-sync python "$R/mark_recount.py" "$S"
-uv run --offline --locked --no-sync python "$R/mark_influence.py" "$P/web" --root "$S" --build "$P/new-run"
-cmp "$P/new-run/results.json" "$R/mark_results.json"
+just verify-mark-influence-data "$INPUT"
+just verify-mark-recount "$INPUT"
+just verify-mark-influence-collections "$INPUT"
 ```
 
-The [runner](mark_influence.py) uses four threads and a 12 GB DuckDB limit. It needs the locked environment, read-only source-cache projections and ZIPs, both August extracts, annual subawards, patents-history and the 144 private objects in the manifest including one review ledger. No network on replay. [Source verification](mark_inputs.py) precedes the screens. The [record checks](mark_records.py) match 16 individual positive actions, two options and 39 reports to public API records, including five Prestolite reports across four buyers. Three orders also match the underlying contracts by key, recipient and performance period. This checks transcription against the same source.
+The first check needs only `web/`. It verifies digests and re-reads the parent filings and three order–contract pairs. The second needs only `source/`. It counts directly from the archives with Arrow, independently of the study database. The third joins the two, rebuilds all 62 tables in a fresh private directory and compares the resulting bytes to Git. The first two checks alone cannot validate the joined results.
+
+The external root holds `source-cache/` with the [locked collections](../../data/collections/), `industry/` with [annual subawards](../production-graph/years.json) and [August extracts](../production-graph/vintages.py), and `patents-history/` with the [earlier shards](../material-paths/history.md). Use the existing verified cache projections. Raw input hashes, code and results are checked separately. The input directory can use links to the existing archives.
+
+The [runner](mark_influence.py) uses four threads and a 12 GB DuckDB limit. It needs the locked environment, read-only source-cache projections and ZIPs, both August extracts, annual subawards, patents-history and the 144 private files in the manifest (134 distinct digests) including one review ledger. No network on replay. [Source verification](mark_inputs.py) precedes the screens. The [record checks](mark_records.py) match 16 individual positive actions, two options and 39 reports to public API records, including five Prestolite reports across four buyers. Three orders also match the underlying contracts by key, recipient and performance period. This checks transcription against the same source.
 
 Public pages were checked on 29 December 2026. The manifest records requests for 143 saved responses. The SEC closing reports linked for Planar and Lexmark were checked online. The replay uses the Leyard filing and the lab’s Lexmark dates. The 2024 Broad-Ocean report is saved from the East Money mirror. Some assignments required reading scans. The [issuer parser](mark_disclosures.py) verifies specific table cells. Recheck the cited passages for interpretation.
 

@@ -10,9 +10,9 @@ from time import monotonic
 
 import duckdb
 import mark_inputs as inputs
-from mark_disclosures import aircraft
+from mark_disclosures import aircraft, filing_checks, ownership
 from mark_inputs import HERE
-from mark_records import evidence, review
+from mark_records import competition, evidence, review
 
 from data import marts
 
@@ -123,6 +123,14 @@ def main():
     os.umask(0o077)
     records = evidence(args.evidence)
     print(f"Verified {len(records)} evidence objects", flush=True)
+    if not args.build and not args.check:
+        # Check issuer passages and order terms even without the large collection caches.
+        issuers = ownership(records)
+        filing_checks(records)
+        orders = competition(records)
+        reference = json.loads(REFERENCE.read_bytes())
+        compare({"competition": orders}, {"competition": reference["competition"]})
+        print(f"Checked {len(issuers)} issuer rows and {len(orders)} order–contract pairs")
     if args.check:
         actual = json.loads(args.check.read_bytes())
         compare(actual, json.loads(REFERENCE.read_bytes()))

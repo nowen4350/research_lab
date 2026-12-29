@@ -351,6 +351,26 @@ verify-frontiers:
 verify-company-network root=".local/source-cache":
     PYTHONPATH=. uv run --locked --offline python research/company-evidence/network.py {{quote(root)}} --check
 
+# Four selected affiliations in the FY2025 graph. The archived records and external
+# collections are separate so the large shared databases remain read-only.
+verify-mark-influence:
+    UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline python -m pytest -q research/company-evidence/test_mark_influence.py
+
+verify-mark-influence-data root=".local/mark-influence/v1":
+    PYTHONPATH=. uv run --locked --offline python research/company-evidence/mark_influence.py {{quote(root)}}/web
+
+verify-mark-recount root=".local/mark-influence/v1":
+    PYTHONPATH=. uv run --locked --offline python -u research/company-evidence/mark_recount.py {{quote(root)}}/source
+
+verify-mark-influence-collections root=".local/mark-influence/v1":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    umask 077
+    mkdir -p .local/mark-influence/v1
+    run=$(mktemp -d .local/mark-influence/v1/build.XXXXXXXX)
+    PYTHONPATH=. uv run --locked --offline python -u research/company-evidence/mark_influence.py {{quote(root)}}/web --root {{quote(root)}}/source --build "$run/output"
+    cmp "$run/output/results.json" research/company-evidence/mark_results.json
+
 # Rebuild patent-topic rankings and sourced process claims without a network connection.
 verify-capabilities root=".local/source-cache":
     PYTHONPATH=. uv run --locked --offline python research/material-paths/patent_topics.py check {{quote(root)}}

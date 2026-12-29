@@ -196,14 +196,17 @@ def test_no_empty_check():
         compare({}, {})
 
 
-def test_private_paths_ignored():
+def test_private_paths_ignored(tmp_path):
+    # A release is extracted without its Git index. Test that tree's own ignore rules.
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / ".gitignore").write_bytes((HERE.parents[1] / ".gitignore").read_bytes())
     paths = [
         f".local/mark-influence/v1/{f}"
         for f in ("web/review.json", "web/can1.pdf", "replay/study.duckdb", "RUN.md")
     ]
     ignored = subprocess.run(
         ["git", "check-ignore", *paths],
-        cwd=HERE.parents[1],
+        cwd=tmp_path,
         check=True,
         capture_output=True,
         text=True,
@@ -326,6 +329,18 @@ def test_real_wire_and_starters_are_different():
     s = next(r for r in data["channel"] if r["series"] == "starters")
     assert s["reports"] == data["starters"][0]["prime_id"] == s["pairs"] == 211
     assert s["buyer_numbers"] < s["pairs"]
+
+
+def test_report_counts_do_not_measure_how_many_suppliers_the_parent_search_finds():
+    rows = json.loads(REFERENCE.read_text())["network_affiliates"]
+    found = {row["k"] for row in rows if row["parent_hit"]}
+    assert found == {"PLANARSYSTEMSINC", "PRESTOLITEELECTRICINC"}
+    assert all(row["parent_hit"] in (0, row["reports"]) for row in rows)
+    assert sum(row["buyers"] for row in rows if row["parent_hit"]) == 5
+    assert sum(row["buyers"] for row in rows if not row["parent_hit"]) == 2
+    rest = [row for row in rows if row["k"] != "PRESTOLITEELECTRICINC"]
+    assert sum(row["reports"] for row in rest) == 5
+    assert sum(row["parent_hit"] for row in rest) == 2
 
 
 def test_real_graph_supplement_is_disjoint():
