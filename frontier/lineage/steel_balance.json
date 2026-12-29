@@ -407,6 +407,30 @@
       "title": "Annual Chinese district entries cover 25 million kg in thirteen of thirteen windows but only two can start empty under uniform use",
       "status": "conditional",
       "test": "Recheck opening stock and carry capacity, start dates, other sources and the assumed annual amount. Keep the buyer's realized allocation unobserved."
+    },
+    {
+      "id": "evidence:milwaukee-imports",
+      "title": "Milwaukee entries, vessel weights and navigation dates",
+      "status": "observed",
+      "test": "Reconcile the sparse monthly port reports and the six-code district report with annual figures, country sums and the other district extracts."
+    },
+    {
+      "id": "claim:seneca-planned-port",
+      "title": "One Seneca application named only Milwaukee but there is no reported Chinese tinplate there between the first cited order month and last denial month",
+      "status": "observed",
+      "test": "Verify the court dates, agree quantity presence with vessel weight and allow alternate ports, earlier inventories and other headings."
+    },
+    {
+      "id": "assumption:seneca-shipment-size",
+      "title": "One district and clearance month per estimated shipment, with all available kg compatible",
+      "status": "scenario",
+      "test": "Relax equal sizing, endpoint months and full-weight delivery. Compare with the court's treatment of fulfillment."
+    },
+    {
+      "id": "claim:seneca-shipment-limit",
+      "title": "The March request can fit in four district-months at unequal sizes but only one full equal lot fits by denial month",
+      "status": "conditional",
+      "test": "Check the quantity sums, shipment fields, country and port selections. Treat a denial date as a scenario cutoff only."
     }
   ],
   "links": [
@@ -1959,6 +1983,105 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
       "reason": "Dates and geography alter the inference about service even within one buyer's requested tariff line."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_milwaukee.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-planned-port"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#an-order-before-an-application",
+      "reason": "Foreign orders do not fix delivery dates, kg or choice of port."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_milwaukee.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-shipment-limit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#which-alternatives-survive",
+      "reason": "An adverse case challenges the fixed-shipment interpretation."
+    },
+    {
+      "source": "evidence:milwaukee-imports",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-customs-districts",
+        "research/capital-worlds/steel_balance_milwaukee.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_i_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_earlier_district_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_earlier_district_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_mil_extra_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_mil_extra_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_lake_2019_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_lake_2019_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_lake_2023_monthly.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_lake_2023_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/milslides.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/milSEA21.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/milSEA25.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#seasonality-and-checks",
+      "reason": "The port and district reports have different definitions. Seasonal zeros are checked independently against annual totals."
+    },
+    {
+      "source": "claim:seneca-planned-port",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-filings",
+        "evidence:milwaukee-imports",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen23cit.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/senfc.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/order_through_last_denial/district_china_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/order_through_last_denial/port_vessel_china_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/order_through_last_denial/national_china_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/June_2021_change/China",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/June_2021_change/Milwaukee_Turkey"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#an-order-before-an-application",
+      "reason": "Earliest order to last original denial includes both endpoint months and precedes the next reported entry."
+    },
+    {
+      "source": "claim:seneca-shipment-limit",
+      "relation": "uses",
+      "targets": [
+        "evidence:milwaukee-imports",
+        "evidence:seneca-filings",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen24cit.pdf",
+        "research/capital-worlds/test_steel_balance_milwaukee.py",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/quantity_stress/March_Turkey/filing_to_denial/top_kg",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/quantity_stress/March_Turkey/filing_to_denial/slots_equal",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/port_check_kg/quantity_stress/March_Turkey/filing_to_denial/slots_equal_90pct"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#which-alternatives-survive",
+      "reason": "The canner's eight listed ports include two in the same district. Count the district once."
+    },
+    {
+      "source": "claim:seneca-shipment-limit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:seneca-shipment-size"
+      ],
+      "locator": "research/capital-worlds/steel_balance_milwaukee.md#which-alternatives-survive",
+      "reason": "Possible delivery under this test is necessary only under the specified conditions."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:seneca-planned-port"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "The route check qualifies the interpretation of alternate suppliers."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_routes.md",
+      "relation": "uses",
+      "targets": [
+        "claim:seneca-planned-port"
+      ],
+      "locator": "research/capital-worlds/steel_balance_routes.md#recheck-the-quantities",
+      "reason": "Recheck the route assumption with a buyer ordering before filing."
     }
   ]
 }

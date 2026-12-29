@@ -10,12 +10,14 @@ from io import TextIOWrapper
 from itertools import chain, product
 from zipfile import ZipFile
 
+from steel_balance_census import PLATE_CODE
+from steel_balance_milwaukee import milwaukee
 from steel_balance_sources import number, pages, require
 from steel_balance_users import filing_dates
 from trade_forecast_data import check
 
 BUYER = "Seneca Foods Corporation"
-PLATE, FREE = "7210120000", "7210500020"
+PLATE, FREE = PLATE_CODE, "7210500020"
 
 
 def rows(z, name, fields, *, ids=None, positions=0, buyer=BUYER):
@@ -153,6 +155,8 @@ ER = "ExclusionExplanation_"
 OF = "ProductAvailabilityByReqOrg_"
 FIELDS = (
     "ERId",
+    "Ports",
+    ER + "ShipmentQtyEstimate",
     "Company",
     "HTSUSCode",
     "TotalRequestedAnnualExclusionQuantity",
@@ -196,7 +200,12 @@ def filings(z, dates):
     )
     forms = by_id(selected, "ERId", ids)
     sources = by_id(
-        rows(z, "ERSourceCountries", ("ERID", "OriginCountry", "ExclusionQty"), ids=ids),
+        rows(
+            z,
+            "ERSourceCountries",
+            ("ERID", "OriginCountry", "ExclusionQty", "ExportCountry"),
+            ids=ids,
+        ),
         "ERID",
         ids,
     )
@@ -220,6 +229,9 @@ def filings(z, dates):
         )
         check(hts in (PLATE, FREE) and r["Company"] == BUYER, "Buyer scope changed")
         if hts == PLATE:
+            check(
+                sources[i]["OriginCountry"] == sources[i]["ExportCountry"], "Check export country"
+            )
             require(r["ProductDescription_Description"], "58#", "0.16205", "DR8.5")
             require(r["AdditionalDetails_CommercialNames"], "Double reduced")
         requests[i] = Request(
@@ -466,6 +478,7 @@ def study(folder):
         if any(x.origin == "China" and x.hts == FREE and eligible(x, v, "overlap") for x in case)
     ]
     return {
+        "port_check_kg": milwaukee(folder, all_forms, forms, dates),
         "buyer_records": len(forms),
         "outside_court_status": dict(
             Counter(v["PublicStatus"] for i, v in forms.items() if i not in dates)

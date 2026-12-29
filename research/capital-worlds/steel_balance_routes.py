@@ -10,6 +10,7 @@ from math import ceil
 
 from steel_balance_buffer import at_rate, change, comparison, flexible_floor, missed_run, reserves
 from steel_balance_census import (
+    BLOCKS,
     CN,
     CONS,
     GEN,
@@ -20,9 +21,9 @@ from steel_balance_census import (
     date_label,
     requests,
 )
+from steel_balance_census import PLATE_CODE as PLATE
 from steel_balance_deadline import DE, FS, GB, NL, TIMES
 from steel_balance_sources import HERE, compact, number, pages, require
-from steel_balance_specs import PLATE
 from trade_forecast_data import check
 
 PORTS = {
@@ -92,7 +93,7 @@ def crosswalk(folder):
     return lookup, {p: selected[p] for p in PORTS}
 
 
-def decode(doc, names, places, periods, port):
+def decode(doc, names, places, periods, port, *, sparse=False):
     """Check each country's reported quantity, including explicit zeros, against world."""
     data = doc["data"]
     check(
@@ -136,7 +137,7 @@ def decode(doc, names, places, periods, port):
             cells[item] = int(r[m])
             balance[t, j, m] += cells[item] * (1 if c == WORLD else -1)
     check(
-        {t for t, _, _ in balance} == set(periods)
+        (sparse or {t for t, _, _ in balance} == set(periods))
         and not any(balance.values())
         and all((t, j, WORLD, m) in cells for t, j, m in balance),
         "Missing date or world imbalance",
@@ -152,50 +153,64 @@ def combine(cells, places):
     return sums
 
 
-def data(folder, national):
-    districts, ports = crosswalk(folder)
+def geography(folder, label, year, places, port, *, sparse=False):
+    """Keep sparse winter port data only with exact annual cell reconciliation."""
     reports, countries = requests(folder)
     index = json.loads((HERE / "steel_balance_inputs.json").read_bytes())
     checks = {}
+    annual = Counter()
+    for n, dates in (("monthly", BLOCKS[year]), ("annual", range(int(year), int(year) + 4))):
+        name = f"uto_{label}_{n}.json"
+        req = dict(
+            reports[f"uto_i_{year}.json"],
+            countries=list(countries),
+            district=list(places),
+            commodities=[PLATE],
+            time=list(map(str, dates)),
+        )
+        if port:
+            req = {
+                k: v
+                for k, v in req.items()
+                if k not in ("district", "countrySubcode", "rateProvision")
+            }
+            req.update(
+                dataset="hs_port_i",
+                commodities=[PLATE[:6]],
+                ports=list(places),
+                measures=[VESSEL, BOX, AIR],
+            )
+        check(
+            index["post_sha256"][name] == sha256(canon(req)).hexdigest()
+            and index["documents"][name][0] == URL,
+            "Changed geography selection",
+        )
+        cells, count = decode(
+            json.loads((folder / name).read_bytes()),
+            countries,
+            places,
+            dates,
+            port,
+            sparse=port and n == "monthly" and sparse,
+        )
+        checks[f"{label}_{n}"] = dict(fields=len(cells), world_checks=count)
+        if n == "monthly":
+            monthly = cells
+            for (t, j, c, m), v in cells.items():
+                annual[t // 100, j, c, m] += v
+        else:
+            check(cells == dict(annual), "Geographic annual control")
+    return checks, monthly
+
+
+def data(folder, national):
+    districts, ports = crosswalk(folder)
+    checks = {}
     result = []
     for label, places, port in (("all_district", districts, False), ("five_port", ports, True)):
-        annual = Counter()
-        for n, dates in (("monthly", TIMES), ("annual", range(2023, 2027))):
-            name = f"uto_{label}_{n}.json"
-            req = dict(
-                reports["uto_i_2023.json"],
-                countries=list(countries),
-                district=list(places),
-                commodities=[PLATE],
-                time=list(map(str, dates)),
-            )
-            if port:
-                req = {
-                    k: v
-                    for k, v in req.items()
-                    if k not in ("district", "countrySubcode", "rateProvision")
-                }
-                req.update(
-                    dataset="hs_port_i",
-                    commodities=[PLATE[:6]],
-                    ports=list(places),
-                    measures=[VESSEL, BOX, AIR],
-                )
-            check(
-                index["post_sha256"][name] == sha256(canon(req)).hexdigest()
-                and index["documents"][name][0] == URL,
-                "Changed geography selection",
-            )
-            cells, count = decode(
-                json.loads((folder / name).read_bytes()), countries, places, dates, port
-            )
-            checks[f"{label}_{n}"] = dict(fields=len(cells), world_checks=count)
-            if n == "monthly":
-                result.append(cells)
-                for (t, j, c, m), v in cells.items():
-                    annual[t // 100, j, c, m] += v
-            else:
-                check(cells == dict(annual), "Geographic annual control")
+        compared, monthly = geography(folder, label, "2023", places, port)
+        checks.update(compared)
+        result.append(monthly)
     dist, port = result
     country = combine(dist, districts)
     check(

@@ -16,6 +16,7 @@ DATES = [100 * y + m for y in YEARS for m in range(1, 13) if 100 * y + m <= 2026
 BLOCKS = {"annual": YEARS, "2014": DATES[:60], "2019": DATES[60:108], "2023": DATES[108:]}
 SPOTS = {"annual": [2014, 2015, 2018, 2024], "monthly": [201408, 202309, 202402]}
 PLATES = ("7210110000", "7210120000", "7212100000")
+PLATE_CODE = PLATES[1]
 TIN_X = (*PLATES, "7210500000")
 TIN_M = (*TIN_X, "7210500020", "7210500090")
 CAN_X = ("7310210000",)
@@ -87,7 +88,7 @@ def cell_code(label, choices, t, exporting):
     return code
 
 
-def report_cells(doc, req, names):
+def report_cells(doc, req, names, *, districts=None, sparse=False):
     """Check the complete result, dimension labels, units and uniqueness before pooling."""
     data = doc["data"]
     exporting = req["dataset"] == "hs_dist_e"
@@ -104,12 +105,17 @@ def report_cells(doc, req, names):
         and doc["totalRows"] == len(codes),
         "Incomplete Census report",
     )
+    if districts is None:
+        where = {"All Districts": "all"}
+    else:
+        where = {v: k for k, v in districts.items()}
+        check(len(where) == len(districts) and list(districts) == req["district"], "District scope")
     out = {}
     for row in data:
         t = dates.get(row["time_id"])
         origin = row["countries_label"]
         check(
-            t is not None and allowed[origin] == 1 and row["district_label"] == "All Districts",
+            t is not None and allowed[origin] == 1 and row["district_label"] in where,
             "Country, time or district",
         )
         code = cell_code(row["commodities_label"], codes, t, exporting)
@@ -127,9 +133,11 @@ def report_cells(doc, req, names):
             parts = [(m, row[m]) for m in req["measures"]]
         for kind, value in parts:
             key = t, code, origin, kind
+            if districts is not None:
+                key += (where[row["district_label"]],)
             check(key not in out and re.fullmatch("[0-9]+", value), "Duplicate or missing quantity")
             out[key] = int(value)
-    check({k[0] for k in out} == set(dates.values()), "Missing date")
+    check(sparse or {k[0] for k in out} == set(dates.values()), "Missing date")
     return out
 
 
@@ -175,14 +183,16 @@ def rollup(values, cans=False):
     return out
 
 
-def read_report(folder, name, request, names):
+def read_report(folder, name, request, names, *, districts=None, sparse=False):
     ledger = json.loads((HERE / "steel_balance_inputs.json").read_bytes())
     check(
         ledger["post_sha256"][name] == sha256(canon(request)).hexdigest()
         and ledger["documents"][name][0] == URL,
         "Reproduce report selection",
     )
-    return report_cells(json.loads((folder / name).read_bytes()), request, names)
+    return report_cells(
+        json.loads((folder / name).read_bytes()), request, names, districts=districts, sparse=sparse
+    )
 
 
 def panel(folder, cans=False):

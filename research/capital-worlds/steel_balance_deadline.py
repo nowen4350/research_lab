@@ -15,7 +15,7 @@ from steel_balance_census import (
     reconcile,
     requests,
 )
-from steel_balance_specs import PLATE
+from steel_balance_census import PLATE_CODE as PLATE
 from trade_forecast_data import check
 
 DE, NL, GB = "Germany", "Netherlands", "United Kingdom"

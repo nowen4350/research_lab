@@ -82,8 +82,6 @@ def requests(z):
     fields = (
         *FIELDS,
         "PublishDate",
-        "Ports",
-        ER + "ShipmentQtyEstimate",
         WHY + "ManufacturerComments",
         WHY + "QualificationComments",
         COAT + "CoatingWeight_Minimum",
