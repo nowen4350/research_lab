@@ -1,0 +1,865 @@
+{
+  "lock_sha256": "c0404d549f5b200b3b1d0836b5ecf0332a54999695ae645d99a015bf71640ec1",
+  "panels": {
+    "large": {
+      "all": {
+        "denial_range": [
+          0.011661808,
+          0.148688047
+        ],
+        "denied": 4,
+        "detail": 0.224369681,
+        "gain": 0.001350138,
+        "gain_range": [
+          0.001165134,
+          0.001165134
+        ],
+        "predicted": 0.219140374,
+        "requests": 343,
+        "resolved": 296
+      },
+      "blocks": {
+        "buyer": {
+          "clusters": 13,
+          "equal_cluster": 0.004445789,
+          "max_fraction": 0.39527027,
+          "omit_range": [
+            -0.003247692,
+            0.005408746
+          ],
+          "range95": [
+            -0.011308809,
+            0.014301625
+          ]
+        },
+        "month": {
+          "clusters": 2,
+          "equal_cluster": 0.006112038,
+          "max_fraction": 0.719594595,
+          "omit_range": [
+            -0.004730441,
+            0.016954516
+          ],
+          "range95": [
+            -0.004730441,
+            0.016954516
+          ]
+        }
+      },
+      "by_marker": {
+        "blank": {
+          "denial_range": [
+            0.007168459,
+            0.172043011
+          ],
+          "denied": 2,
+          "detail": 0.251086653,
+          "gain": 0.0,
+          "gain_range": [
+            0.0,
+            0.0
+          ],
+          "predicted": 0.251086653,
+          "requests": 279,
+          "resolved": 233
+        },
+        "cited": {
+          "denial_range": [
+            0.041666667,
+            0.083333333
+          ],
+          "denied": 1,
+          "detail": 0.247831755,
+          "gain": 0.0,
+          "gain_range": [
+            0.0,
+            0.0
+          ],
+          "predicted": 0.247831755,
+          "requests": 24,
+          "resolved": 23
+        },
+        "match": {
+          "denial_range": [
+            0.025,
+            0.025
+          ],
+          "denied": 1,
+          "detail": 0.055252627,
+          "gain": 0.009991024,
+          "gain_range": [
+            0.009991024,
+            0.009991024
+          ],
+          "predicted": 0.016555752,
+          "requests": 40,
+          "resolved": 40
+        }
+      },
+      "cuts": {
+        "any_china": {
+          "denial_range": [
+            0.007692308,
+            0.115384615
+          ],
+          "denied": 2,
+          "detail": 0.264695689,
+          "gain": 0.00106049,
+          "gain_range": [
+            0.000946283,
+            0.000946283
+          ],
+          "predicted": 0.258661394,
+          "requests": 260,
+          "resolved": 232
+        },
+        "august": {
+          "denial_range": [
+            0.0,
+            0.361538462
+          ],
+          "denied": 0,
+          "detail": 0.165795605,
+          "gain": 0.016954516,
+          "gain_range": [
+            0.010824807,
+            0.010824807
+          ],
+          "predicted": 0.150500792,
+          "requests": 130,
+          "resolved": 83
+        },
+        "july": {
+          "denial_range": [
+            0.018779343,
+            0.018779343
+          ],
+          "denied": 4,
+          "detail": 0.247194321,
+          "gain": -0.004730441,
+          "gain_range": [
+            -0.004730441,
+            -0.004730441
+          ],
+          "predicted": 0.245887253,
+          "requests": 213,
+          "resolved": 213
+        },
+        "no_china": {
+          "denial_range": [
+            0.024096386,
+            0.253012048
+          ],
+          "denied": 2,
+          "detail": 0.078187903,
+          "gain": 0.002400114,
+          "gain_range": [
+            0.00185069,
+            0.00185069
+          ],
+          "predicted": 0.075876674,
+          "requests": 83,
+          "resolved": 64
+        }
+      },
+      "matched_cuts": {
+        "any_china": {
+          "denial_range": [
+            0.027777778,
+            0.027777778
+          ],
+          "denied": 1,
+          "detail": 0.055828265,
+          "gain": 0.006834268,
+          "gain_range": [
+            0.006834268,
+            0.006834268
+          ],
+          "predicted": 0.016940589,
+          "requests": 36,
+          "resolved": 36
+        },
+        "august": {
+          "denial_range": [
+            0.0,
+            0.0
+          ],
+          "denied": 0,
+          "detail": 0.084295165,
+          "gain": 0.067010707,
+          "gain_range": [
+            0.067010707,
+            0.067010707
+          ],
+          "predicted": 0.023844236,
+          "requests": 21,
+          "resolved": 21
+        },
+        "july": {
+          "denial_range": [
+            0.052631579,
+            0.052631579
+          ],
+          "denied": 1,
+          "detail": 0.02315298,
+          "gain": -0.05303073,
+          "gain_range": [
+            -0.05303073,
+            -0.05303073
+          ],
+          "predicted": 0.008500059,
+          "requests": 19,
+          "resolved": 19
+        },
+        "no_china": {
+          "denial_range": [
+            0.0,
+            0.0
+          ],
+          "denied": 0,
+          "detail": 0.050071882,
+          "gain": 0.038401828,
+          "gain_range": [
+            0.038401828,
+            0.038401828
+          ],
+          "predicted": 0.013092212,
+          "requests": 4,
+          "resolved": 4
+        }
+      },
+      "passed": false,
+      "scores": {
+        "any": {
+          "auc": 0.291952055,
+          "brier": 0.07740558,
+          "log": 0.288833437,
+          "mean": 0.206464244
+        },
+        "blanket": {
+          "auc": 0.479023973,
+          "brier": 0.029125968,
+          "log": 0.163993621,
+          "mean": 0.10594664
+        },
+        "detail": {
+          "auc": 0.564640411,
+          "brier": 0.080974457,
+          "log": 0.302280683,
+          "mean": 0.224369681
+        },
+        "learned": {
+          "auc": 0.30265411,
+          "brier": 0.098048852,
+          "log": 0.33079327,
+          "mean": 0.226287021
+        },
+        "learned_any": {
+          "auc": 0.297089041,
+          "brier": 0.098052913,
+          "log": 0.33195311,
+          "mean": 0.227539544
+        },
+        "recent": {
+          "auc": 0.622859589,
+          "brier": 0.015964166,
+          "log": 0.097804227,
+          "mean": 0.036025759
+        },
+        "short": {
+          "auc": 0.56635274,
+          "brier": 0.081726175,
+          "log": 0.303907696,
+          "mean": 0.229227159
+        },
+        "strict": {
+          "auc": 0.428082192,
+          "brier": 0.081442563,
+          "log": 0.300930545,
+          "mean": 0.219140374
+        }
+      },
+      "status": {
+        "DENIED": 4,
+        "GRANTED": 292,
+        "PENDING-REBUTTAL WINDOW CLOSED": 24,
+        "PENDING-SURREBUTTAL WINDOW CLOSED": 23
+      }
+    },
+    "other": {
+      "all": {
+        "denial_range": [
+          0.19650877,
+          0.338784849
+        ],
+        "denied": 2319,
+        "detail": 0.271506986,
+        "gain": 0.003240761,
+        "gain_range": [
+          -0.00457498,
+          0.004067051
+        ],
+        "predicted": 0.262087961,
+        "requests": 11801,
+        "resolved": 10122
+      },
+      "blocks": {
+        "buyer": {
+          "clusters": 307,
+          "equal_cluster": -0.003585043,
+          "max_fraction": 0.163900415,
+          "omit_range": [
+            0.001510955,
+            0.00461109
+          ],
+          "range95": [
+            -0.00451768,
+            0.009445888
+          ]
+        },
+        "month": {
+          "clusters": 2,
+          "equal_cluster": 0.005636646,
+          "max_fraction": 0.698478562,
+          "omit_range": [
+            -0.00039898,
+            0.011672271
+          ],
+          "range95": [
+            -0.00039898,
+            0.011672271
+          ]
+        }
+      },
+      "by_marker": {
+        "blank": {
+          "denial_range": [
+            0.249033256,
+            0.437548337
+          ],
+          "denied": 1288,
+          "detail": 0.402101915,
+          "gain": 0.0,
+          "gain_range": [
+            0.0,
+            0.0
+          ],
+          "predicted": 0.402101915,
+          "requests": 5172,
+          "resolved": 4197
+        },
+        "cited": {
+          "denial_range": [
+            0.224782506,
+            0.369621444
+          ],
+          "denied": 956,
+          "detail": 0.25014848,
+          "gain": 0.0,
+          "gain_range": [
+            0.0,
+            0.0
+          ],
+          "predicted": 0.25014848,
+          "requests": 4253,
+          "resolved": 3637
+        },
+        "match": {
+          "denial_range": [
+            0.031565657,
+            0.068602694
+          ],
+          "denied": 75,
+          "detail": 0.065901202,
+          "gain": 0.014336968,
+          "gain_range": [
+            -0.022722787,
+            0.020200031
+          ],
+          "predicted": 0.0242319,
+          "requests": 2376,
+          "resolved": 2288
+        }
+      },
+      "cuts": {
+        "any_china": {
+          "denial_range": [
+            0.05588585,
+            0.156956005
+          ],
+          "denied": 47,
+          "detail": 0.233972502,
+          "gain": -0.008429317,
+          "gain_range": [
+            -0.009056563,
+            -0.007408175
+          ],
+          "predicted": 0.230979621,
+          "requests": 841,
+          "resolved": 756
+        },
+        "august": {
+          "denial_range": [
+            0.045356836,
+            0.389294927
+          ],
+          "denied": 211,
+          "detail": 0.217967239,
+          "gain": 0.011672271,
+          "gain_range": [
+            -0.01071248,
+            0.010912266
+          ],
+          "predicted": 0.208592795,
+          "requests": 4652,
+          "resolved": 3052
+        },
+        "july": {
+          "denial_range": [
+            0.294866415,
+            0.305916911
+          ],
+          "denied": 2108,
+          "detail": 0.294619193,
+          "gain": -0.00039898,
+          "gain_range": [
+            -0.000581184,
+            -0.000387269
+          ],
+          "predicted": 0.285180925,
+          "requests": 7149,
+          "resolved": 7070
+        },
+        "no_china": {
+          "denial_range": [
+            0.20729927,
+            0.352737226
+          ],
+          "denied": 2272,
+          "detail": 0.274536675,
+          "gain": 0.00418274,
+          "gain_range": [
+            -0.004231092,
+            0.004947587
+          ],
+          "predicted": 0.264598949,
+          "requests": 10960,
+          "resolved": 9366
+        }
+      },
+      "matched_cuts": {
+        "any_china": {
+          "denial_range": [
+            0.068627451,
+            0.078431373
+          ],
+          "denied": 7,
+          "detail": 0.037355999,
+          "gain": -0.063094686,
+          "gain_range": [
+            -0.07467225,
+            -0.061081129
+          ],
+          "predicted": 0.01495384,
+          "requests": 102,
+          "resolved": 101
+        },
+        "august": {
+          "denial_range": [
+            0.007667032,
+            0.099671413
+          ],
+          "denied": 7,
+          "detail": 0.05898462,
+          "gain": 0.042971981,
+          "gain_range": [
+            -0.054583196,
+            0.055601164
+          ],
+          "predicted": 0.02447219,
+          "requests": 913,
+          "resolved": 829
+        },
+        "july": {
+          "denial_range": [
+            0.046479836,
+            0.049213944
+          ],
+          "denied": 68,
+          "detail": 0.069831185,
+          "gain": -0.001933372,
+          "gain_range": [
+            -0.002839974,
+            -0.001892405
+          ],
+          "predicted": 0.024095368,
+          "requests": 1463,
+          "resolved": 1459
+        },
+        "no_china": {
+          "denial_range": [
+            0.029903254,
+            0.068161829
+          ],
+          "denied": 68,
+          "detail": 0.067219476,
+          "gain": 0.017912915,
+          "gain_range": [
+            -0.0203926,
+            0.023845888
+          ],
+          "predicted": 0.02466038,
+          "requests": 2274,
+          "resolved": 2187
+        }
+      },
+      "passed": false,
+      "scores": {
+        "any": {
+          "auc": 0.848960774,
+          "brier": 0.127343036,
+          "log": 0.411121085,
+          "mean": 0.208326998
+        },
+        "blanket": {
+          "auc": 0.865647947,
+          "brier": 0.117810989,
+          "log": 0.378494617,
+          "mean": 0.19927381
+        },
+        "detail": {
+          "auc": 0.873883658,
+          "brier": 0.116716324,
+          "log": 0.370004697,
+          "mean": 0.271506986
+        },
+        "learned": {
+          "auc": 0.875802653,
+          "brier": 0.116131506,
+          "log": 0.377753146,
+          "mean": 0.279247769
+        },
+        "learned_any": {
+          "auc": 0.875670684,
+          "brier": 0.117004338,
+          "log": 0.379192781,
+          "mean": 0.281254165
+        },
+        "recent": {
+          "auc": 0.833437698,
+          "brier": 0.140782733,
+          "log": 0.425843764,
+          "mean": 0.261442454
+        },
+        "short": {
+          "auc": 0.875105339,
+          "brier": 0.115494333,
+          "log": 0.367520017,
+          "mean": 0.268419158
+        },
+        "strict": {
+          "auc": 0.875627661,
+          "brier": 0.115234724,
+          "log": 0.366763936,
+          "mean": 0.262087961
+        }
+      },
+      "status": {
+        "DENIED": 2319,
+        "GRANTED": 7803,
+        "PENDING-OBJECTION WINDOW CLOSED": 7,
+        "PENDING-REBUTTAL WINDOW CLOSED": 624,
+        "PENDING-SURREBUTTAL WINDOW CLOSED": 945,
+        "WITHDRAWN": 103
+      }
+    },
+    "seamless": {
+      "all": {
+        "denial_range": [
+          0.086719017,
+          0.196654148
+        ],
+        "denied": 254,
+        "detail": 0.134440817,
+        "gain": -0.016871316,
+        "gain_range": [
+          -0.016260097,
+          -0.014840199
+        ],
+        "predicted": 0.128268932,
+        "requests": 2929,
+        "resolved": 2607
+      },
+      "blocks": {
+        "buyer": {
+          "clusters": 85,
+          "equal_cluster": -0.015445625,
+          "max_fraction": 0.099347909,
+          "omit_range": [
+            -0.018318834,
+            -0.002551855
+          ],
+          "range95": [
+            -0.05011573,
+            0.000480883
+          ]
+        },
+        "month": {
+          "clusters": 2,
+          "equal_cluster": -0.011734306,
+          "max_fraction": 0.668200997,
+          "omit_range": [
+            -0.027004757,
+            0.003536146
+          ],
+          "range95": [
+            -0.027004757,
+            0.003536146
+          ]
+        }
+      },
+      "by_marker": {
+        "blank": {
+          "denial_range": [
+            0.117508813,
+            0.26439483
+          ],
+          "denied": 200,
+          "detail": 0.18642919,
+          "gain": 0.0,
+          "gain_range": [
+            0.0,
+            0.0
+          ],
+          "predicted": 0.18642919,
+          "requests": 1702,
+          "resolved": 1452
+        },
+        "cited": {
+          "denial_range": [
+            0.012640449,
+            0.109550562
+          ],
+          "denied": 9,
+          "detail": 0.088579582,
+          "gain": 0.0,
+          "gain_range": [
+            0.0,
+            0.0
+          ],
+          "predicted": 0.088579582,
+          "requests": 712,
+          "resolved": 643
+        },
+        "match": {
+          "denial_range": [
+            0.087378641,
+            0.093203883
+          ],
+          "denied": 45,
+          "detail": 0.044600302,
+          "gain": -0.085905315,
+          "gain_range": [
+            -0.09247733,
+            -0.084401829
+          ],
+          "predicted": 0.013174316,
+          "requests": 515,
+          "resolved": 512
+        }
+      },
+      "cuts": {
+        "any_china": {
+          "denial_range": [
+            0.118530885,
+            0.238731219
+          ],
+          "denied": 142,
+          "detail": 0.185266382,
+          "gain": -0.034472947,
+          "gain_range": [
+            -0.030329288,
+            -0.030329288
+          ],
+          "predicted": 0.176975023,
+          "requests": 1198,
+          "resolved": 1054
+        },
+        "august": {
+          "denial_range": [
+            0.007832898,
+            0.255004352
+          ],
+          "denied": 9,
+          "detail": 0.105356007,
+          "gain": 0.003536146,
+          "gain_range": [
+            -0.000507866,
+            0.003111702
+          ],
+          "predicted": 0.102014579,
+          "requests": 1149,
+          "resolved": 865
+        },
+        "july": {
+          "denial_range": [
+            0.137640449,
+            0.158988764
+          ],
+          "denied": 245,
+          "detail": 0.148883045,
+          "gain": -0.027004757,
+          "gain_range": [
+            -0.026428251,
+            -0.026428251
+          ],
+          "predicted": 0.14130568,
+          "requests": 1780,
+          "resolved": 1742
+        },
+        "no_china": {
+          "denial_range": [
+            0.064702484,
+            0.167533218
+          ],
+          "denied": 112,
+          "detail": 0.099946197,
+          "gain": -0.004925328,
+          "gain_range": [
+            -0.006523015,
+            -0.004120425
+          ],
+          "predicted": 0.095212769,
+          "requests": 1731,
+          "resolved": 1553
+        }
+      },
+      "matched_cuts": {
+        "any_china": {
+          "denial_range": [
+            0.161764706,
+            0.161764706
+          ],
+          "denied": 33,
+          "detail": 0.059021799,
+          "gain": -0.178110228,
+          "gain_range": [
+            -0.178110228,
+            -0.178110228
+          ],
+          "predicted": 0.016183112,
+          "requests": 204,
+          "resolved": 204
+        },
+        "august": {
+          "denial_range": [
+            0.0,
+            0.01863354
+          ],
+          "denied": 0,
+          "detail": 0.025093919,
+          "gain": 0.01935928,
+          "gain_range": [
+            -0.003624458,
+            0.022207114
+          ],
+          "predicted": 0.006800658,
+          "requests": 161,
+          "resolved": 158
+        },
+        "july": {
+          "denial_range": [
+            0.127118644,
+            0.127118644
+          ],
+          "denied": 45,
+          "detail": 0.053306541,
+          "gain": -0.132887817,
+          "gain_range": [
+            -0.132887817,
+            -0.132887817
+          ],
+          "predicted": 0.016019056,
+          "requests": 354,
+          "resolved": 354
+        },
+        "no_china": {
+          "denial_range": [
+            0.038585209,
+            0.048231511
+          ],
+          "denied": 12,
+          "detail": 0.035048401,
+          "gain": -0.024834528,
+          "gain_range": [
+            -0.036306555,
+            -0.02293394
+          ],
+          "predicted": 0.011181477,
+          "requests": 311,
+          "resolved": 308
+        }
+      },
+      "passed": false,
+      "scores": {
+        "any": {
+          "auc": 0.767186135,
+          "brier": 0.088459488,
+          "log": 0.301383303,
+          "mean": 0.113255489
+        },
+        "blanket": {
+          "auc": 0.762407515,
+          "brier": 0.086559952,
+          "log": 0.315645833,
+          "mean": 0.088253502
+        },
+        "detail": {
+          "auc": 0.758793432,
+          "brier": 0.08979346,
+          "log": 0.29786105,
+          "mean": 0.134440817
+        },
+        "learned": {
+          "auc": 0.722068661,
+          "brier": 0.094345695,
+          "log": 0.311798839,
+          "mean": 0.148078851
+        },
+        "learned_any": {
+          "auc": 0.756645897,
+          "brier": 0.093896519,
+          "log": 0.305777282,
+          "mean": 0.138807297
+        },
+        "recent": {
+          "auc": 0.679942007,
+          "brier": 0.091670137,
+          "log": 0.321642078,
+          "mean": 0.120779943
+        },
+        "short": {
+          "auc": 0.750988017,
+          "brier": 0.090043756,
+          "log": 0.297694221,
+          "mean": 0.139546846
+        },
+        "strict": {
+          "auc": 0.739701537,
+          "brier": 0.091942117,
+          "log": 0.314732366,
+          "mean": 0.128268932
+        }
+      },
+      "status": {
+        "DENIED": 254,
+        "GRANTED": 2353,
+        "PENDING-OBJECTION WINDOW CLOSED": 5,
+        "PENDING-REBUTTAL WINDOW CLOSED": 157,
+        "PENDING-SURREBUTTAL WINDOW CLOSED": 124,
+        "WITHDRAWN": 36
+      }
+    }
+  },
+  "passed": false
+}

@@ -228,3 +228,27 @@ def test_renewal_odds_rule():
     np.testing.assert_allclose(m["any"], [0.2, 0.2, 0.5])
     np.testing.assert_allclose(m["blanket"], [0.2] * 3)
     assert m["learned"][0] < m["learned"][1] < m["learned"][2]
+
+
+def test_joint_bounds_against_all_eight_states():
+    from itertools import product
+
+    from objection_dependence import conditional, joint
+    from scipy.optimize import linprog
+
+    states = np.array(list(product((0, 1), repeat=3)))
+    a = np.vstack([np.ones(8), states.T])
+    for p in np.random.default_rng(882).random((11, 3)):
+        d = joint(p[None, :])
+        for n, name in ((2, "multi"), (3, "all")):
+            indicator = (states.sum(axis=1) >= n).astype(float)
+            for j, sign in enumerate([1, -1]):
+                res = linprog(indicator * sign, A_eq=a, b_eq=np.r_[1.0, p], bounds=(0, 1))
+                assert res.success and res.fun * sign == pytest.approx(
+                    d["possible_" + name + "_means"][j], abs=1e-8
+                )
+    fixed = conditional(np.array([[1, 0, 1], [1, 1, 1], [1, 0, 1]]), [1] * 3, 13)
+    assert fixed["observed"] == fixed["expected"] == 3 and not fixed["two_vary"]
+    differing = conditional(np.array([[1, 1, 0], [0, 0, 0]]), [1, 1], 13)
+    assert differing["observed"] == 1 and differing["expected"] == 0.5
+    assert 0.46 < differing["upper_tail"] < 0.54
