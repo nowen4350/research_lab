@@ -1,0 +1,392 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:tariff-game-trade",
+      "title": "BACI HS17 V202601 outside supply and trade in both directions, 2017 and 2018",
+      "status": "observed",
+      "test": "Reconstruct the earlier 2017 measures, check quantities against value proxies and remove rows with incomplete outside weight."
+    },
+    {
+      "id": "evidence:tariff-game-exclusions",
+      "title": "Two exclusion cohorts in four Chinese decisions with six national annexes",
+      "status": "observed",
+      "test": "Verify all 166 sequential entries, count repeated codes and compare literal and whole-line scope."
+    },
+    {
+      "id": "assumption:tariff-game-proxies",
+      "title": "Public market shares, supplier counts and changes in outside tonnes proxy substitution costs and exposure",
+      "status": "scenario",
+      "test": "Obtain dated supplier offers and qualified alternatives, with reported quantities and applicant volumes."
+    },
+    {
+      "id": "assumption:tariff-game-private",
+      "title": "High-cost buyers can document their burden and silence is informative to Beijing",
+      "status": "hypothesis",
+      "test": "Check filing, denial and government access dates and allow imperfect verification or hidden family priority."
+    },
+    {
+      "id": "assumption:tariff-game-priority",
+      "title": "A two-state preference is shared by the family and unobserved by the analyst",
+      "status": "scenario",
+      "test": "Change the information the US schedule conveys about priority and purge industries crossing the evaluation folds."
+    },
+    {
+      "id": "assumption:tariff-game-options",
+      "title": "The US can change local pressure with a linear benefit and a costly opportunity to back down",
+      "status": "scenario",
+      "test": "Reconstruct binding eligibility and the feasible timing menu. Remove the zero option and vary the cost ceiling."
+    },
+    {
+      "id": "assumption:tariff-game-linkage",
+      "title": "Costs add in comparable units and one concession reward mechanism operates across products",
+      "status": "scenario",
+      "test": "Constrain changes within each family and let the reward rule differ by product."
+    },
+    {
+      "id": "model:tariff-game-response",
+      "title": "A privately informed buyer, Bayesian Chinese choice and costly US concessions",
+      "status": "scenario",
+      "test": "Verify both types' incentives independently and solve again after every US deviation."
+    },
+    {
+      "id": "model:tariff-game-transfer",
+      "title": "Blocked likelihood with one hidden priority per family and no sibling labels at prediction",
+      "status": "calibrated",
+      "test": "Poison held labels, check the analytic gradient and repeat after removing intersecting industries."
+    },
+    {
+      "id": "model:tariff-game-compose",
+      "title": "Combining local continuation costs into timing and fixed-pressure decisions",
+      "status": "scenario",
+      "test": "Compare exact integer search with exhaustive small menus, independently scored rational witnesses and a mixed-integer solver."
+    },
+    {
+      "id": "claim:tariff-game-prediction",
+      "title": "The dated game misses the required improvement over the family control",
+      "status": "exploratory",
+      "test": "Rebuild the locked distributions, omit chapters and check listing and timing separately."
+    },
+    {
+      "id": "claim:tariff-game-disclosure",
+      "title": "The reporting score trails bilateral value in the separately matched grant comparison",
+      "status": "exploratory",
+      "test": "Compare applicants including denials on exact product scope with time-stamped technical evidence."
+    },
+    {
+      "id": "claim:tariff-game-choice",
+      "title": "Identical conditional probabilities at the observed move permit different delay intervals",
+      "status": "conditional",
+      "test": "Keep the same observed probabilities and compare counterfactual loss, priority selection and payoff error bounds."
+    },
+    {
+      "id": "claim:tariff-game-package",
+      "title": "The guaranteed improvement from changing a fixed-total package depends on a common reward mechanism",
+      "status": "conditional",
+      "test": "Check the strongest package and error threshold with independent optimization and allow the rule to vary by product."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:tariff-game-trade",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-inputs.json#/documents/baci.zip",
+        "research/capital-worlds/tariff_game_inputs.py"
+      ],
+      "locator": "research/capital-worlds/tariff-game-evidence.md#alternative-information-and-controls",
+      "reason": "Add 2018 values and outside tonnes to the frozen menu and measure Chinese shares of US imports."
+    },
+    {
+      "source": "evidence:tariff-game-exclusions",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/bargaining-awards.json",
+        "research/capital-worlds/tariff_game_grants.py"
+      ],
+      "locator": "research/capital-worlds/tariff-game-evidence.md#testing-grants-separately",
+      "reason": "All ten archived files are required to distinguish approved sublines from the larger filing cohorts."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-design.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game-protocol.md",
+        "research/capital-worlds/target-prediction.json",
+        "research/capital-worlds/tariff-protocol.md",
+        "evidence:tariff-game-trade",
+        "evidence:tariff-us-revisions",
+        "evidence:tariff-calendar"
+      ],
+      "locator": "research/capital-worlds/tariff-game-design.md#inputs-and-fixed-scales",
+      "reason": "Fix units, the old eligible sample, dates and public variables before the new scores."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-composition.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game-design.md",
+        "evidence:tariff-us-revisions",
+        "evidence:tariff-history"
+      ],
+      "locator": "research/capital-worlds/tariff-game-composition.md#three-ways-to-compose-the-costs",
+      "reason": "Specify the signal and pressure constraints on the same dated proposal margin."
+    },
+    {
+      "source": "model:tariff-game-response",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game-design.md",
+        "research/capital-worlds/tariff_game_model.py",
+        "research/capital-worlds/tariff_game_predict.py",
+        "evidence:tariff-us-revisions",
+        "evidence:tariff-calendar",
+        "evidence:tariff-game-trade"
+      ],
+      "locator": "research/capital-worlds/tariff-game-design.md#exact-response-game",
+      "reason": "Solve the signaling equilibrium and separate the physical concession from its reward."
+    },
+    {
+      "source": "model:tariff-game-response",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-game-private",
+        "assumption:tariff-game-proxies",
+        "assumption:tariff-game-options"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#who-can-react",
+      "reason": "The records time the decisions but cannot calibrate reports, outside options or a concession cost distribution."
+    },
+    {
+      "source": "model:tariff-game-transfer",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game-design.md",
+        "research/capital-worlds/tariff_game_fit.py",
+        "research/capital-worlds/tariff_game_inputs.py",
+        "research/capital-worlds/tariff_inputs.py",
+        "research/capital-worlds/tariff_rank.py",
+        "research/capital-worlds/tariff_score.py",
+        "evidence:tariff-flows",
+        "evidence:tariff-history",
+        "evidence:tariff-annexes",
+        "evidence:tariff-districts",
+        "evidence:tariff-game-trade"
+      ],
+      "locator": "research/capital-worlds/tariff-game-design.md#fits-and-scores",
+      "reason": "Integrate the family joint likelihood on training sectors and reset its weights on test sectors."
+    },
+    {
+      "source": "model:tariff-game-transfer",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-game-priority",
+        "assumption:tariff-geography"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#which-model-transfers",
+      "reason": "Check the shared priority and the reuse of industry measures across sectors."
+    },
+    {
+      "source": "model:tariff-game-compose",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game-composition.md",
+        "research/capital-worlds/tariff_game_decision.py",
+        "research/capital-worlds/tariff_game_policy.py",
+        "research/capital-worlds/tariff_game_package.py",
+        "research/capital-worlds/tariff_game_milp.py",
+        "research/capital-worlds/tariff_game_challenge_score.py"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#can-several-changes-hedge-the-unknown-rule",
+      "reason": "Pass continuation costs into the first-choice and joint solvers and check the error threshold."
+    },
+    {
+      "source": "model:tariff-game-compose",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-game-options",
+        "assumption:tariff-game-linkage"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#one-date-or-many",
+      "reason": "Compare a common date, independent timing and a pressure total held fixed."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game-protocol.md",
+        "research/capital-worlds/tariff-game-design.md",
+        "research/capital-worlds/tariff-game-composition.md",
+        "research/capital-worlds/tariff-test.md",
+        "evidence:tariff-implementation",
+        "evidence:tariff-annexes",
+        "evidence:tariff-us-revisions"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#the-observed-decision",
+      "reason": "Define the direction, announcement dates, earlier sample and implementation outcomes."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff_game.py",
+        "research/capital-worlds/tariff_game_lock.py",
+        "research/capital-worlds/test_tariff_game.py",
+        "research/capital-worlds/tariff_game_exercise.py",
+        "research/capital-worlds/bargaining-prediction.json",
+        "research/capital-worlds/bargaining-results.json",
+        "releases/tariff-calendar-v1.json"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#replay",
+      "reason": "Check the prediction commitment and aggregate invariants before replaying original sources."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "q:worlds.ensemble",
+        "research/capital-worlds/tariff-choice.md"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#what-the-identical-fit-conceals",
+      "reason": "Relate the inferred menu and counterfactual responses to leverage and composition. Neither frontier test is settled."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-game-prediction"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#which-model-transfers",
+      "reason": "Compare held-sector losses against the locked threshold and controls."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game.md",
+      "relation": "uses",
+      "targets": [
+        "claim:tariff-game-choice",
+        "claim:tariff-game-disclosure"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#what-could-change-the-answer",
+      "reason": "Use separate timing and grant comparisons to identify the missing evidence."
+    },
+    {
+      "source": "claim:tariff-game-prediction",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-game-response",
+        "model:tariff-game-transfer",
+        "model:tariff-rank",
+        "research/capital-worlds/tariff_game_score.py",
+        "research/capital-worlds/bargaining-prediction.json",
+        "research/capital-worlds/bargaining-results.json",
+        "research/capital-worlds/target-results.json",
+        "field:research/capital-worlds/bargaining-results.json#/forecast/sector/primary/gain"
+      ],
+      "locator": "research/capital-worlds/tariff-game.md#which-model-transfers",
+      "reason": "Check the common menu, marginal loss, timing decomposition and earlier ranking comparisons."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-evidence.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-game-challenge-protocol.md",
+        "research/capital-worlds/tariff_game_challenge.py",
+        "research/capital-worlds/tariff_game_challenge_predict.py",
+        "research/capital-worlds/tariff_game_challenge_score.py",
+        "research/capital-worlds/bargaining-challenge-lock.json",
+        "research/capital-worlds/bargaining-challenge.json",
+        "evidence:tariff-calendar",
+        "evidence:tariff-annexes",
+        "evidence:tariff-game-trade",
+        "research/capital-worlds/bargaining-results.json"
+      ],
+      "locator": "research/capital-worlds/tariff-game-evidence.md#alternative-information-and-controls",
+      "reason": "Check the information available during each window and the robustness of the original estimates."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-evidence.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-game-disclosure"
+      ],
+      "locator": "research/capital-worlds/tariff-game-evidence.md#testing-grants-separately",
+      "reason": "Score the later published grant lists separately from the August decision."
+    },
+    {
+      "source": "claim:tariff-game-disclosure",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-game-response",
+        "model:tariff-game-transfer",
+        "evidence:tariff-game-exclusions",
+        "evidence:tariff-calendar",
+        "evidence:tariff-history",
+        "research/capital-worlds/bargaining-challenge-lock.json",
+        "research/capital-worlds/bargaining-challenge.json",
+        "research/capital-worlds/tariff_game_grants.py",
+        "field:research/capital-worlds/bargaining-challenge.json#/awards/second/matched/pooled/pt"
+      ],
+      "locator": "research/capital-worlds/tariff-game-evidence.md#testing-grants-separately",
+      "reason": "Condition on the prior listing pattern and check matched and partial-scope coverage."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-menus.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:tariff-us-revisions",
+        "evidence:tariff-game-trade",
+        "research/capital-worlds/tariff-game-composition.md",
+        "research/capital-worlds/test_tariff_game.py",
+        "research/capital-worlds/tariff_game_exercise.py"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#where-the-choice-set-can-fail",
+      "reason": "Cross-check institutional timing against the dated main model and the share proxy."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-menus.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-game-choice"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#priority-and-the-outside-option",
+      "reason": "Separate support under model uncertainty from favorable errors and an unavailable outside option."
+    },
+    {
+      "source": "claim:tariff-game-choice",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-game-compose",
+        "model:tariff-game-response",
+        "model:tariff-game-transfer",
+        "research/capital-worlds/bargaining-prediction.json",
+        "research/capital-worlds/bargaining-results.json",
+        "research/capital-worlds/bargaining-challenge.json"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#what-if-delay-itself-reveals-priority",
+      "reason": "Condition on the same pressure before comparing interval support under free and common benefits."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-menus.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-game-package"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#can-several-changes-hedge-the-unknown-rule",
+      "reason": "Report the exact guarantee, recompute the witness and challenge the cross-product restriction."
+    },
+    {
+      "source": "claim:tariff-game-package",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-game-compose",
+        "model:tariff-game-response",
+        "model:tariff-game-transfer",
+        "research/capital-worlds/bargaining-prediction.json",
+        "research/capital-worlds/bargaining-challenge.json",
+        "field:research/capital-worlds/bargaining-challenge.json#/estimates/packages/common/critical_error"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#can-several-changes-hedge-the-unknown-rule",
+      "reason": "Reallocate under both observed-equivalent mechanisms and all priority assignments."
+    }
+  ]
+}
