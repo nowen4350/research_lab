@@ -6,6 +6,8 @@ The [main report](retaliation-transfer.md) gives the economic conclusions. Dates
 
 Run `just verify-retaliation-transfer` for the public checks and 66 tests including the three numerical cases. Run `just verify-retaliation-transfer-data .local` with the 252 named inputs for the full reconstruction of twelve reports. The numerical environment is pinned in the recipes.
 
+Run the [frozen versions](../../releases/retaliation-transfer-v1.json) with `just replay retaliation-transfer-v1 retaliation-transfer`, `just replay retaliation-transfer-v1 retaliation-transfer-data` and `just replay retaliation-transfer-v1 knowledge`. Only the middle command needs the 252 saved inputs.
+
 From the repository root in the offline project environment, run the public consistency check first. It requires no individual observations. Use the two numerical packages in the locked offline cache for raw replay and all tests.
 
 ```sh
