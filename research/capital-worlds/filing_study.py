@@ -167,6 +167,24 @@ def check_pool(report):
         total += group["status"]["linked"]
     if report["combined"]["n"] != total:
         raise ValueError("Combined census")
+    integrity = report["integrity"]
+    for key, expected in (("fresh", last["all"]["n"]), ("1", 10814), ("2", 2869)):
+        if key == "fresh":
+            item = integrity[key]
+        else:
+            if integrity[key]["xml"] != expected:
+                raise ValueError("Direct XML count")
+            item = integrity[key]["first"]
+            expected = report["census"][key]["status"]["linked"]
+        if (
+            item["n"] != expected
+            or sum(item["defaults"].values()) != expected
+            or sum(item["status"].values()) != expected
+            or item["read_fields"] > 2 * expected
+            or item["conflicts"] != 0
+            or item["confirmed"]["n"] != item["status"]["agree"]
+        ):
+            raise ValueError("Review appearance evidence")
     network = report["reporting"]["conditional"]["combined"]
     if (
         network["n"] != total

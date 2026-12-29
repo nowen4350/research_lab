@@ -156,3 +156,48 @@ def test_remainder_and_content_history_are_predictable():
     assert result["code"] == ([0], [0.5])
     with pytest.raises(ValueError):
         earlier_answers(rows[:2], answers[::-1], held, 0.5)
+
+
+def test_choice_appearance_supports_literal_labels_only(monkeypatch):
+    import filing_integrity as appearance
+    from filing_forms import Response
+
+    displayed = appearance.displayed
+    assert displayed([(["No"], b"Tj")]) == 1
+    assert displayed([([["Y", 0.1, "ES"]], b"TJ")]) == 0
+    assert displayed([([b"NO"], b"'"), (["yes"], b"Tj")]) is None
+    assert displayed([]) is None
+    answer = Response(2, "linked", 1, 0)
+    monkeypatch.setattr(appearance, "check_pdf", lambda data: (["no", "no"], [1, 0]))
+    assert appearance.classify(answer, b"") == ("no", "agree", 2, 0)
+    monkeypatch.setattr(appearance, "check_pdf", lambda data: (["no", "empty"], [0, None]))
+    assert appearance.classify(answer, b"") == ("mixed", "conflict", 1, 1)
+    monkeypatch.setattr(appearance, "check_pdf", lambda data: (["empty", "empty"], [1, None]))
+    assert appearance.classify(answer, b"") == ("empty", "unknown", 1, 0)
+
+
+def test_direct_index_reading_catches_row_errors(monkeypatch, tmp_path):
+    from datetime import timedelta
+    from zipfile import ZipFile
+
+    import filing_integrity as integrity
+
+    path = tmp_path / "input.xlsx"
+    strings = ["REQUEST", "USTR-2018-0025-0212", "Applicant", "Granted"]
+    shared = "<sst>" + "".join(f"<si><t>{s}</t></si>" for s in strings) + "</sst>"
+    values = (0, 1, 2, 1234567890, 43012, 43040, 43045, 3)
+    cells = "".join(
+        f'<c r="{k}14"' + (' t="s"' if k in "ABCH" else "") + f"><v>{v}</v></c>"
+        for k, v in zip("ABCDEFGH", values, strict=True)
+    )
+    with ZipFile(path, "w") as archive:
+        archive.writestr("xl/sharedStrings.xml", shared)
+        archive.writestr(
+            "xl/worksheets/sheet1.xml",
+            f'<worksheet><sheetData><row r="14">{cells}</row></sheetData></worksheet>',
+        )
+    monkeypatch.setattr(integrity, "checked", lambda *args: path)
+    post = Post(212, "applicant", C, date(1899, 12, 30) + timedelta(days=43012), "Granted")
+    assert integrity.index_xml(tmp_path, 1, [post]) == 1
+    with pytest.raises(ValueError):
+        integrity.index_xml(tmp_path, 1, [replace(post, status="Denied")])

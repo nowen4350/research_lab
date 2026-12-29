@@ -197,3 +197,17 @@ def test_approval_and_reporting_accounting():
     joint["passes"] = not joint["passes"]
     with pytest.raises(ValueError, match="Pooling criterion"):
         validate(core)
+
+
+def test_rendered_duplicates_do_not_change_denominators():
+    from filing_study import check, validate
+
+    core = check()
+    verified = core["pooling"]["integrity"]["2"]
+    verified["xml"] -= 1
+    with pytest.raises(ValueError, match="Direct XML count"):
+        validate(core)
+    verified["xml"] += 1
+    verified["first"]["conflicts"] = 1
+    with pytest.raises(ValueError, match="appearance evidence"):
+        validate(core)

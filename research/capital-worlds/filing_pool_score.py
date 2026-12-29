@@ -296,6 +296,8 @@ def summarize(pool, raw, hashes, previous, plan, samples, examples, initial, ext
 
 
 def evaluate_pool(root, plan, samples, initial, extra):
+    from filing_integrity import audit
+
     examples = {n: pilot(root, n) for n in (1, 2)}
     pool, record = forecast(
         {n: s.menu for n, s in samples.items()},
@@ -330,4 +332,6 @@ def evaluate_pool(root, plan, samples, initial, extra):
     }
     with tarfile.open(path, "r|xz") as archive:
         responses = decode_archive(archive, 1, pool.selected)
-    return summarize(pool, responses, hashes, previous, plan, samples, examples, initial, extra)
+    result = summarize(pool, responses, hashes, previous, plan, samples, examples, initial, extra)
+    result["integrity"] = audit(root, samples, initial, extra, pool, responses)
+    return result

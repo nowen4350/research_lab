@@ -1636,6 +1636,140 @@
     "slopes": {"common": 0.0, "common_free": -0.05880520943, "private": 0.1240016826, "private_free": 0.1240016826},
     "status": {"code": 13, "http_403": 311, "incomplete": 4, "linked": 359, "no_fields": 198, "oversize": 1}
   },
+  "integrity": {
+    "1": {
+      "first": {
+        "condition": {
+          "at_least": 0,
+          "draws": 3999,
+          "gain": 0.1803798266,
+          "mutable": 463,
+          "n": 1116,
+          "range95": [0.01638694253, 0.05403021338]
+        },
+        "confirmed": {
+          "loss": {"code": 0.7030781519, "independent": 0.6531107035, "name": 0.4676256237},
+          "n": 1055,
+          "structure": {
+            "code": {"discordant": 785, "groups": 474, "mixed": 138, "pairs": 1855, "repeated": 213},
+            "name": {"discordant": 210, "groups": 539, "mixed": 24, "pairs": 2107, "repeated": 187}
+          },
+          "yes": 676
+        },
+        "conflicts": 0,
+        "defaults": {"empty": 409, "no": 707},
+        "empty_default": {
+          "loss": {"code": 0.7122415723, "independent": 0.6718626625, "name": 0.4437137149},
+          "n": 409,
+          "structure": {
+            "code": {"discordant": 110, "groups": 255, "mixed": 54, "pairs": 254, "repeated": 95},
+            "name": {"discordant": 139, "groups": 191, "mixed": 8, "pairs": 1180, "repeated": 69}
+          },
+          "yes": 248
+        },
+        "n": 1116,
+        "no_default": {
+          "loss": {"code": 0.6763271925, "independent": 0.6377032097, "name": 0.4880776551},
+          "n": 707,
+          "structure": {
+            "code": {"discordant": 367, "groups": 387, "mixed": 82, "pairs": 855, "repeated": 145},
+            "name": {"discordant": 137, "groups": 375, "mixed": 19, "pairs": 1348, "repeated": 123}
+          },
+          "yes": 473
+        },
+        "read_fields": 2112,
+        "status": {"agree": 1055, "unknown": 61}
+      },
+      "xml": 10814
+    },
+    "2": {
+      "first": {
+        "condition": {
+          "at_least": 0,
+          "draws": 3999,
+          "gain": 0.07832481813,
+          "mutable": 131,
+          "n": 280,
+          "range95": [-0.01924346328, 0.03326261714]
+        },
+        "confirmed": {
+          "loss": {"code": 0.6698606671, "independent": 0.6513767047, "name": 0.5788578366},
+          "n": 264,
+          "structure": {
+            "code": {"discordant": 187, "groups": 114, "mixed": 28, "pairs": 523, "repeated": 45},
+            "name": {"discordant": 12, "groups": 198, "mixed": 5, "pairs": 97, "repeated": 44}
+          },
+          "yes": 170
+        },
+        "conflicts": 0,
+        "defaults": {"empty": 244, "no": 36},
+        "empty_default": {
+          "loss": {"code": 0.653418178, "independent": 0.6516474916, "name": 0.5800362571},
+          "n": 244,
+          "structure": {
+            "code": {"discordant": 146, "groups": 109, "mixed": 25, "pairs": 446, "repeated": 43},
+            "name": {"discordant": 12, "groups": 184, "mixed": 5, "pairs": 89, "repeated": 40}
+          },
+          "yes": 157
+        },
+        "n": 280,
+        "no_default": {
+          "loss": {"code": 0.6129644594, "independent": 0.5784221939, "name": 0.4545941977},
+          "n": 36,
+          "structure": {
+            "code": {"discordant": 4, "groups": 31, "mixed": 2, "pairs": 8, "repeated": 3},
+            "name": {"discordant": 0, "groups": 22, "mixed": 0, "pairs": 37, "repeated": 6}
+          },
+          "yes": 28
+        },
+        "read_fields": 528,
+        "status": {"agree": 264, "unknown": 16}
+      },
+      "xml": 2869
+    },
+    "fresh": {
+      "condition": {
+        "at_least": 0,
+        "draws": 3999,
+        "gain": 0.1096466126,
+        "mutable": 88,
+        "n": 359,
+        "range95": [0.03549625381, 0.07914231174]
+      },
+      "confirmed": {
+        "loss": {"code": 0.7066012041, "independent": 0.6776473575, "name": 0.5760763707},
+        "n": 329,
+        "structure": {
+          "code": {"discordant": 137, "groups": 225, "mixed": 32, "pairs": 283, "repeated": 52},
+          "name": {"discordant": 24, "groups": 235, "mixed": 9, "pairs": 219, "repeated": 51}
+        },
+        "yes": 196
+      },
+      "conflicts": 0,
+      "defaults": {"empty": 114, "no": 245},
+      "empty_default": {
+        "loss": {"code": 0.6708330824, "independent": 0.682021946, "name": 0.5332339861},
+        "n": 114,
+        "structure": {
+          "code": {"discordant": 10, "groups": 95, "mixed": 5, "pairs": 26, "repeated": 15},
+          "name": {"discordant": 14, "groups": 74, "mixed": 2, "pairs": 133, "repeated": 17}
+        },
+        "yes": 67
+      },
+      "n": 359,
+      "no_default": {
+        "loss": {"code": 0.7085442722, "independent": 0.6686531868, "name": 0.5787746141},
+        "n": 245,
+        "structure": {
+          "code": {"discordant": 81, "groups": 179, "mixed": 25, "pairs": 155, "repeated": 37},
+          "name": {"discordant": 12, "groups": 175, "mixed": 7, "pairs": 192, "repeated": 37}
+        },
+        "yes": 150
+      },
+      "read_fields": 659,
+      "status": {"agree": 329, "unknown": 30}
+    }
+  },
   "reporting": {
     "across": {
       "all": {
