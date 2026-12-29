@@ -111,4 +111,4 @@ def extra(root, records, maps, rates):
                 item = objectives(inputs, actual, subset)
                 direct_check(inputs, actual, subset, item)
                 report[label] = item
-    return initial, national
+    return initial, national, menus, scenarios

@@ -8,6 +8,7 @@ from pathlib import Path
 import retaliation_arrivals as arrivals
 import retaliation_beef as beef
 import retaliation_dispatch as dispatch
+import retaliation_mobility as mobility
 from retaliation_availability import SUPPLEMENT
 from retaliation_data import HERE, PRIVATE, SOURCES, digest, sha
 from retaliation_inputs import LOCAL, OLD, TARIFF
@@ -49,6 +50,7 @@ def ledger():
     include(beef.DIR, json.loads(beef.LEDGER.read_bytes())["documents"], 45)
     include(dispatch.DIR, json.loads(dispatch.MDIC.read_bytes())["documents"], 6)
     include(arrivals.DIR, json.loads(arrivals.LEDGER.read_bytes())["documents"], 24)
+    include(mobility.DIR, json.loads(mobility.LEDGER.read_bytes())["documents"], 3)
     return entries
 
 
@@ -119,9 +121,13 @@ def rebuild(root):
     confirm("alignment", arrivals.reconciliation(root, codes, reporters, partners))
     from retaliation_robust import extra
 
-    preference, scope = extra(root, records, maps, rates)
+    preference, scope, menus, scenarios = extra(root, records, maps, rates)
     confirm("preference", preference)
     confirm("scope", scope)
+    confirm(
+        "mobility",
+        mobility.report(root, menus, scenarios, requests, imports, records, maps, rates, impact),
+    )
 
 
 def run(root=None):
@@ -129,7 +135,7 @@ def run(root=None):
         rebuild(root)
     data = quick()
     files = ledger()
-    require(len(files) == 246, "Unexpected number of source files")
+    require(len(files) == 249, "Unexpected number of source files")
     print(
         len(files),
         "source paths,",
@@ -138,7 +144,7 @@ def run(root=None):
         sum(x["bytes"] for x in files.values()),
         "bytes",
     )
-    print("Nine commitments and", len(data), "reports checked")
+    print("Ten commitments and", len(data), "reports checked")
     for case in ("both", "canada"):
         result = data["choice"]["composition"]["2023"][case]
         print(

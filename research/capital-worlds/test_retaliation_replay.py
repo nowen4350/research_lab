@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import retaliation_replay as replay
 from retaliation_data import PRIVATE
-from retaliation_verify import flows, menus, paired, partner_check, quick, rankings
+from retaliation_verify import flows, menus, mobility, paired, partner_check, quick, rankings
 
 
 def test_offline_without_inputs(monkeypatch, tmp_path):
@@ -15,11 +15,12 @@ def test_offline_without_inputs(monkeypatch, tmp_path):
     replay.run()
     assert not PRIVATE.exists()
     spec = replay.specification()
-    assert len(spec["files"]) == len(set(spec["files"])) == 246
+    assert len(spec["files"]) == len(set(spec["files"])) == 249
     assert all(Path(k).parts[0] in ("tariff-test", "retaliation-transfer") for k in spec["files"])
     assert sum(k.startswith("tariff-test/v1/") for k in spec["files"]) == 14
     assert sum(k.startswith("retaliation-transfer/v1/flows/") for k in spec["files"]) == 105
     assert sum(k.startswith("retaliation-transfer/v1/beef/") for k in spec["files"]) == 45
+    assert sum(k.startswith("retaliation-transfer/v1/mobility/") for k in spec["files"]) == 3
 
 
 def test_invalid_input_names(monkeypatch, tmp_path):
@@ -98,3 +99,14 @@ def test_strict_failure_and_missing_menus_remain_visible():
     x["uniform"]["share"]["fixed"]["half"]["exclude"] = x["uniform"]["families"] + 1
     with pytest.raises(ValueError, match="family"):
         menus(out)
+
+
+def test_all_alternatives_contribute_even_if_unresolved():
+    out = quick()
+    x = out["mobility"]["results"]["2023_mar"]["menus"]["near"]
+    x["main"]["later"]["joint"][2] = 0
+    with pytest.raises(ValueError, match="sign bounds"):
+        mobility(out)
+    x["ever_share"] = 0
+    with pytest.raises(ValueError, match="turnover"):
+        mobility(out)

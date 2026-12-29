@@ -4,6 +4,7 @@ import json
 
 import retaliation_beef_plan as meat
 import retaliation_dispatch as dispatch
+import retaliation_mobility_plan as mobile
 import retaliation_preference_plan as choices
 import retaliation_scope as national
 from retaliation_data import HERE, SEAL, sha
@@ -26,6 +27,7 @@ OUTPUTS = (
     "alignment",
     "preference",
     "scope",
+    "mobility",
 )
 
 
@@ -49,6 +51,7 @@ def locks():
         (json.loads(dispatch.SEAL.read_bytes())["methods"], dispatch.METHODS),
         (json.loads(choices.SEAL.read_bytes())["methods"], choices.PREMISES),
         (json.loads(national.SEAL.read_bytes())["methods"], national.RULES),
+        (json.loads(mobile.LOCK.read_bytes())["methods"], mobile.FILES),
         (json.loads(SHORTLIST.read_bytes())["methods"], EXTRA_METHODS),
         (source["files"], LOCKED),
         (flow["files"], FLOW_FILES),
@@ -398,6 +401,55 @@ def menus(data):
                 check(data["scope"][case][rule][k], n)
 
 
+def mobility(data):
+    locked = json.loads(mobile.LOCK.read_bytes())
+    report = data["mobility"]
+    counts = report["audit"]
+    require(
+        locked["previous"] == 86
+        and locked["products"] == 92
+        and counts["repeated"] + counts["repeated_absence"] == 86 * 6
+        and counts["observations"] == counts["repeated"] + 36,
+        "Inconsistent repeated extract",
+    )
+    for t in ("2023_feb", "2023_mar"):
+        obj = report["results"][t]
+        for name in ("near", "tight"):
+            cases = data["scope"][t][name]
+            for subset, reference in (
+                ("", data["preference"][t][name]),
+                ("_slots", cases["slots"]),
+                ("_industry", cases["industry"]),
+            ):
+                d = obj["menus"][name + subset]
+                n = reference["n"]
+                require(d["alternatives"] == n, "Unmatched choice sets")
+                if not n:
+                    continue
+                require(
+                    0 < d["one_share"] <= d["ever_share"] <= 1
+                    and 0 < d["movable"] <= obj["positions"]
+                    and 0 <= d["all_manufacturing_loss_share"] <= 1
+                    and d["unestimated"]["comparable"] <= d["main"]["comparable"],
+                    "Invalid turnover",
+                )
+                for mode in ("main", "unestimated"):
+                    group = d[mode]
+                    require(
+                        0 <= group["unseen_comparable"] <= group["comparable"] <= n,
+                        "Excess observations",
+                    )
+                    for window in ("earlier", "later"):
+                        values = group[window]
+                        require(
+                            set(values) == {"loss", "joint", "fall", "fill"}
+                            and all(
+                                len(z) == 3 and min(z) >= 0 and sum(z) == n for z in values.values()
+                            ),
+                            "Inconsistent sign bounds",
+                        )
+
+
 def quick():
     source = locks()
     data = {name: json.loads(published(name).read_bytes()) for name in OUTPUTS}
@@ -412,4 +464,5 @@ def quick():
     supplementary(data["shortlist"], data["access"], data["impact"])
     partner_check(data["partners"], data["alignment"])
     menus(data)
+    mobility(data)
     return data
