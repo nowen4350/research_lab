@@ -10,7 +10,7 @@ from mark_disclosures import company_rows
 from mark_influence import REFERENCE, compare, metrics
 from mark_inputs import HERE
 from mark_records import chain, contract_pair, review_labels, same_address
-from mark_recount import AFFILIATES, graph_totals
+from mark_recount import AFFILIATES, graph_totals, scratch_directory
 
 
 def stage(db, name):
@@ -357,6 +357,19 @@ def test_real_graph_supplement_is_disjoint():
     assert scopes["both"]["lost_edges"] == 12
     assert scopes["both"]["affected_primes"] == 9
     assert not any(r["isolated_primes"] for r in scopes.values())
+
+
+def test_recount_creates_private_scratch_in_a_fresh_checkout(tmp_path, monkeypatch):
+    monkeypatch.setattr("mark_recount.HERE", tmp_path / "research" / "company-evidence")
+    base = tmp_path / ".local/mark-influence/v1"
+    assert not base.exists()
+    for _ in range(2):
+        with scratch_directory() as name:
+            path = Path(name)
+            assert path.parent == base
+            assert path.stat().st_mode & 0o077 == 0
+            (path / "test").write_bytes(b"record")
+        assert not path.exists()
 
 
 def test_recount_collapses_repeats_and_rejects_two_ids():

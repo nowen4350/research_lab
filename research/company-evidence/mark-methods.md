@@ -16,11 +16,21 @@ just verify-mark-influence-collections "$INPUT"
 
 The first check needs only `web/`. It verifies digests and re-reads the parent filings and three order–contract pairs. The second needs only `source/`. It counts directly from the archives with Arrow, independently of the study database. The third joins the two, rebuilds all 62 tables in a fresh private directory and compares the resulting bytes to Git. The first two checks alone cannot validate the joined results.
 
+For the frozen version use the following commands. The first three use Git or the private release archive. The final two need the same external directory as above.
+
+```sh
+just replay mark-influence-v1 mark-influence
+just replay mark-influence-v1 mark-influence-data
+just replay mark-influence-v1 knowledge
+just replay mark-influence-v1 mark-recount "$INPUT"
+just replay mark-influence-v1 mark-influence-collections "$INPUT"
+```
+
 The external root holds `source-cache/` with the [locked collections](../../data/collections/), `industry/` with [annual subawards](../production-graph/years.json) and [August extracts](../production-graph/vintages.py), and `patents-history/` with the [earlier shards](../material-paths/history.md). Use the existing verified cache projections. Raw input hashes, code and results are checked separately. The input directory can use links to the existing archives.
 
 The [runner](mark_influence.py) uses four threads and a 12 GB DuckDB limit. It needs the locked environment, read-only source-cache projections and ZIPs, both August extracts, annual subawards, patents-history and the 144 private files in the manifest (134 distinct digests) including one review ledger. No network on replay. [Source verification](mark_inputs.py) precedes the screens. The [record checks](mark_records.py) match 16 individual positive actions, two options and 39 reports to public API records, including five Prestolite reports across four buyers. Three orders also match the underlying contracts by key, recipient and performance period. This checks transcription against the same source.
 
-Public pages were checked on 29 December 2026. The manifest records requests for 143 saved responses. The SEC closing reports linked for Planar and Lexmark were checked online. The replay uses the Leyard filing and the lab’s Lexmark dates. The 2024 Broad-Ocean report is saved from the East Money mirror. Some assignments required reading scans. The [issuer parser](mark_disclosures.py) verifies specific table cells. Recheck the cited passages for interpretation.
+Public pages were checked on 29 December 2026. The manifest records requests for 143 saved responses. The SEC closing reports linked for Planar and Lexmark and [GAO decision B-421566](https://www.gao.gov/assets/830/827207.pdf#page=2) were checked online. The GAO decision supplies the Army’s account of the earlier upgrade contract. The archive download returned HTTP 403, so this historical account sits outside the offline checks and supplies no input to the counts. The replay uses the Leyard filing and the lab’s Lexmark dates. The 2024 Broad-Ocean report is saved from the East Money mirror. Some assignments required reading scans. The [issuer parser](mark_disclosures.py) verifies specific table cells. Recheck the cited passages for interpretation.
 
 ## Filing and company denominators
 
@@ -50,6 +60,24 @@ The [parent screen](mark_industry.sql) requires a different parent label matchin
 [Rebuilding](mark_network.sql) the [FY2025 network](network.sql) reproduces all seven edge counts including 749 SEC–LEI links and 41,954 buyer–supplier pairs. Among 59,731 procurement IDs, 5,493 have normalized legal-name registry candidates. Only the known KUKA path reaches an explicit mainland ultimate in this join. Dematic stops at KION. Our supplement uses only four reviewed, unique FY2025 supplier IDs. Removing an ID deletes incident pairs. A buyer is isolated only if it loses its last external link. This diagnostic holds other transactions fixed. New bids, replacement qualification and unreported suppliers would change actual outcomes.
 
 **Prior discoveries.** Jinan’s wafer reports and the Dill, KUKA and Lexmark relationships were already documented. The production and robot graphs supplied 30 labels each. The sign filter kept 28 and 30, of which four and seven recur in prime descriptions. It kept 17 of 51 leverage labels and three of five route labels. One from each set recurs. These searches overlap and cannot transfer a design’s parts list to an order. A case-insensitive search of the base commit’s research files found no Dematic, Avmax, Prestolite or Planar Systems reference. The new result is the dated attribution of previously visible supplier records.
+
+### Counting a report
+
+As a separate check after seeing the results, we asked whether repeat reports explained the high parent match count. Run this against the private `study.duckdb` produced by the full rebuild. The [network query](mark_network.sql) checks that each selected label has one supplier ID. The query below retains every FY2025 row for those IDs.
+
+```sql
+WITH ids AS (
+  SELECT DISTINCT seller FROM sub
+  WHERE fy = 2025 AND label IN ('PRESTOLITE ELECTRIC INC', 'PLANAR SYSTEMS, INC.',
+    'AVMAX AIRCRAFT LEASING INC.', 'DEMATIC CORP')
+)
+SELECT count(DISTINCT report), count(DISTINCT award),
+       count(DISTINCT (award, subnumber)), count(DISTINCT (buyer, subnumber)),
+       countif(award IS NULL OR buyer IS NULL OR nullif(trim(subnumber), '') IS NULL)
+FROM sub WHERE fy = 2025 AND seller IN (SELECT seller FROM ids);
+```
+
+We get 57 report IDs, 20 prime awards, 57 award and subaward number pairs, 50 buyer and subaward number pairs, and zero missing keys. Buyers can use a number across awards. Neither counting convention establishes how many distinct items were delivered. The seven buyer–supplier pairs are a better count of the relationships we can document.
 
 ## False matches and controls
 

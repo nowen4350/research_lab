@@ -245,13 +245,19 @@ def expected_counts(record):
     return titles, spending
 
 
+def scratch_directory():
+    base = HERE.parents[1] / ".local/mark-influence/v1"
+    base.mkdir(mode=0o700, parents=True, exist_ok=True)
+    return TemporaryDirectory(dir=base)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("root", type=Path)
     ap.add_argument("--results", type=Path, default=HERE / "mark_results.json")
     args = ap.parse_args()
     os.umask(0o077)
-    with TemporaryDirectory(dir=HERE.parents[1] / ".local/mark-influence/v1") as tmp:
+    with scratch_directory() as tmp:
         titles = count_titles(args.root, Path(tmp))
         print("Titles", titles, flush=True)
         spending = count_spending(args.root)

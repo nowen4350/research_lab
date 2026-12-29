@@ -31,6 +31,12 @@
       "test": "Check modifications, solicitation number, intermediary holdings, minority voting control and other bidders. Seek the successor contract and evidence of independent maintenance rights."
     },
     {
+      "id": "claim:mark-upgrade",
+      "title": "The Army attributed termination of a competitor’s storage upgrade contract in June 2022 to missing data rights. GAO dismissed a later protest as premature.",
+      "status": "observed",
+      "test": "Read B-421566, pp. 2–4. Distinguish the agency’s account from GAO’s ruling and upgrade solicitation W912NW23R0007 from maintenance solicitation W912NW23R0008. Seek rights schedules and independent performance records."
+    },
+    {
       "id": "claim:mark-avmax",
       "title": "Twelve Avmax Aircraft Leasing reports lack parent fields. The Canadian group and Sunward name the ownership chain and describe limits to local authority.",
       "status": "observed",
@@ -141,6 +147,7 @@
       "targets": [
         "claim:mark-graph",
         "claim:mark-dematic",
+        "claim:mark-upgrade",
         "claim:mark-financing",
         "claim:mark-avmax"
       ],
@@ -189,6 +196,15 @@
       ],
       "locator": "research/company-evidence/mark-influence.md#the-maintenance-link",
       "reason": "The Army notice describes the buyer’s reason. Modifications give amounts and parent changes. Share tables, the accounting parent and Weichai’s voting explanation give distinct rights."
+    },
+    {
+      "source": "claim:mark-upgrade",
+      "relation": "uses",
+      "targets": [
+        "https://www.gao.gov/assets/830/827207.pdf#page=2"
+      ],
+      "locator": "research/company-evidence/mark-influence.md#an-earlier-attempt-to-switch-contractors",
+      "reason": "The public decision records the Army’s account of a failed switch. It does not decide the merits, establish continuing maintenance dependence or enter the counts. This online reading is separate from the archived records."
     },
     {
       "source": "claim:mark-avmax",

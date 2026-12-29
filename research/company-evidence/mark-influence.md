@@ -1,6 +1,6 @@
 # From US trademarks to Defense suppliers
 
-**The Army renewed maintenance twice with a US company in a group consolidated by Weichai Power.** The Army said Dematic held proprietary rights to the software and technical data for an automated storage and retrieval system. The two options totaled **$3,554,217.76**. A separate case links 12 reports with no parent listed to a Canadian aviation supplier whose mainland parent describes when headquarters approval is required.
+**The Army renewed maintenance twice with a US company in a group consolidated by Weichai Power.** The Army said Dematic held proprietary rights to the software and technical data for an automated storage and retrieval system. The two options totaled **$3,554,217.76** on a direct Army contract, separate from the FY2025 subcontracts below. A separate case links 12 reports with no parent listed to a Canadian aviation supplier whose mainland parent describes when headquarters approval is required.
 
 ## What changed in the graph
 
@@ -15,7 +15,9 @@ In the [original FY2025 graph](network.md), six of 146,094 reports named five ma
 | Avmax Aircraft Leasing, Canada | 2 | 1 | 1 |
 | Combined | 63 | 12 | 9 |
 
-Matching normalized seller and trade names to mainland trademark parties found **0 of the 57** added reports. Searching the parent field found **54**, all Prestolite or Planar. Dematic’s parent was German. Avmax’s fields were blank. Removing the combined set leaves 41,942 of 41,954 pairs. All nine buyers retain other recorded suppliers. The records cannot say which could substitute. All 57 are positive, Defense-funded reports. The four companies were selected after review. These counts measure documented connections. They give no estimate of total exposure and no evidence of political direction or misconduct.
+Matching normalized seller and trade names to mainland trademark parties found **0 of the 57** added reports. Searching parent names found **54 of 57 reports, five of seven pairs and two of four suppliers**. Prestolite alone contributed 52 reports. Leave it out and the parent search finds two of five reports, both Planar. Dematic’s listed parent was German and Avmax’s fields were blank. The [57 distinct report IDs span 20 prime awards](mark-methods.md#counting-a-report). Counting reports puts much more weight on repeat business with a single supplier.
+
+Removing the combined set leaves 41,942 of 41,954 pairs. All nine buyers retain other recorded suppliers. The records cannot say which could substitute. All 57 are positive, Defense-funded reports. The four companies were selected after review. These counts measure documented connections. They give no estimate of total exposure and no evidence of political direction or misconduct.
 
 Product names led elsewhere. Of [105 mark–award pairs reviewed](mark-methods.md#false-matches-and-controls), 17 fit the goods, 71 conflicted and 17 remained unclear. One DLA order via a US seller names [Quectel inside a router](mark-channels.md#marks-that-led-past-the-seller). The product family also has versions using another supplier’s modem. The order text ends before the model suffix.
 
@@ -31,6 +33,12 @@ For an already known supplier, [Dill Air Controls Products](mark-channels.md#two
 4. **Check the purchase.** The [7 June 2023 Army notice](https://sam.gov/opp/225344d2f9d44a6da28df28beadbba50/view) invited capability statements. [W912NW24P0017](https://www.usaspending.gov/award/CONT_AWD_W912NW24P0017_9700_-NONE-_-NONE-) links back by solicitation W912NW23R0008 and supplier code. One offer, noncompetitive. The $1,658,955.96 base on 8 January 2024 precedes our archive window. Modifications P00001 on 10 January 2025 ($1,736,203.80) and P00003 on 16 December ($1,818,013.96) exercised options with the same recipient ID. Together with the base they reconcile to $5,213,173.72.
 
 The first option names KION as parent. The second lists Dematic’s own ID. The two extracts for FY2025 agree on all 25 Dematic actions, including the switch. Across FY2025 and partial FY2026, 16 positive actions on 15 awards totaled $4,143,403.50. Fourteen zero actions and two reductions give $3,850,058.30 net across 21 awards. All 16 positives code US origin. Ten ($2,137,694.64) list Dematic itself as parent.
+
+### An earlier attempt to switch contractors
+
+The Army had already tried a competing supplier for **upgrades** to the storage system at Corpus Christi Army Depot. [GAO’s decision in CC Software, B-421566, pp. 2–4](https://www.gao.gov/assets/830/827207.pdf#page=2) records the Army’s account. After a competition, the Army awarded the work to CC Software on 30 December 2021. The Army said Dematic declined to share proprietary information and it could not secure the data rights CC Software needed. On 28 June 2022 the Army terminated the contract for convenience. This is evidence of a specific obstacle to changing suppliers even after a competitor won.
+
+GAO dismissed a protest of the proposed 2023 upgrade award (W912NW23R0007) as premature. It did not rule on exclusive capability or the merits of the rights dispute. The maintenance procurement above (W912NW23R0008) was separate. A restriction on upgrades need not apply to routine maintenance. Nothing in this record links the decision to Weichai or any government outside the US.
 
 **Next check** — the recorded term ends 11 January 2027. Obtain the successor award, data-rights schedule and agency evaluation of alternatives. A qualified independent maintainer would weaken the inference of switching difficulty. The evidence shows buyer reliance on this US supplier during the contract. It gives no evidence of parent access to equipment or data, intervention in a decision or continuing dependence after that term.
 
