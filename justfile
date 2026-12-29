@@ -1177,6 +1177,14 @@ verify-magnet-balance:
 verify-magnet-balance-data root=".local/trade-balance/v1":
     PYTHONPATH=. uv run --locked --offline python research/reallocation/magnet_balance.py {{quote(root)}}/input
 
+# Extra Japanese supply relative to a prior monthly production and inventory path.
+verify-magnet-window:
+    PYTHONPATH=. python3 research/reallocation/magnet_window.py
+    UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline python -m pytest -q research/reallocation/test_magnet_window.py
+
+verify-magnet-window-data root=".local/trade-balance/v1":
+    PYTHONPATH=. python3 research/reallocation/magnet_window.py --root {{quote(root)}}/input
+
 # Check the frozen import tests and aggregate history, including synthetic reader failures.
 verify-reallocation:
     PYTHONPATH=. uv run --locked --offline python research/reallocation/replay_offsets.py
