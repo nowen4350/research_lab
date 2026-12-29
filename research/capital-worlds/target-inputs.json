@@ -1,0 +1,217 @@
+{
+  "study": "Chinese tariff selection, 2018 to 2019",
+  "retrieved": "2026-12-28",
+  "search": {
+    "scope": "lab-papers search, abstract, all years, limit 4",
+    "snapshot": [
+      "pubmed full-pubmed26n1767-e21942ab6af869c6",
+      "arxiv reading-04566c8439fd6f69"
+    ],
+    "queries": {
+      "\"electoral\" \"tariff\" \"China\"": [],
+      "\"trade war\" \"retaliation\" \"products\"": [],
+      "\"trade war\" \"election\"": [
+        "pmid:35729893"
+      ],
+      "\"economic coercion\" \"tariff\"": [
+        "arxiv:2609.20282",
+        "pmid:41954013"
+      ]
+    },
+    "gap": "No product menu or matched prediction file. See tariff-inputs.json, electoral.html for the Kim and Margalit abstract. Could not retrieve replication files via the Harvard Dataverse API for doi:10.7910/DVN/1GGBBK (403). Independent reconstruction."
+  },
+  "documents": {
+    "co.zip": {
+      "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2016/cbp16co.zip",
+      "use": "Census 2016 County Business Patterns. cbp16co.txt, NAICS, FIPS and establishment count.",
+      "bytes": 16004229,
+      "sha256": "94956a68c9eb033f2a1d2d014c6b6b93a669768cb1ead66c28eda83a18797da3"
+    },
+    "county.zip": {
+      "url": "https://www2.census.gov/geo/tiger/GENZ2016/shp/cb_2016_us_county_within_cd115_500k.zip",
+      "use": "Census 2016 counties within 115th congressional districts. First three fields in dBase table.",
+      "bytes": 13058123,
+      "sha256": "82ddab19bca9f2b8b1d62bb1b4efa5d11d8c321da172edeadbac29f6f2eb0bc2"
+    },
+    "fec.xlsx": {
+      "url": "https://www.fec.gov/documents/1890/federalelections2016.xlsx",
+      "use": "FEC 2016 US House Results by State. Full-term winners, party and percentages. PA-07 district votes for missing percentage.",
+      "bytes": 1549194,
+      "sha256": "b4a1d1383602bc388cfbdf1fbea2476476d32e0b44b44236d3a3910fa9782eb6"
+    },
+    "state.txt": {
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "use": "Census state FIPS and postal codes.",
+      "bytes": 1485,
+      "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+    },
+    "exp.xls": {
+      "url": "https://www.census.gov/foreign-trade/reference/codes/concordance/expconcord17.xls",
+      "use": "Census 2017 export concordance. expconcord17 columns A and H.",
+      "bytes": 2813952,
+      "sha256": "776790e8d68038d275d4970dc09c287c378d0b15268043553df0cb99245f418f"
+    },
+    "baci.zip": {
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "use": "CEPII BACI HS17 release 202601. 2017 flows only, t,i,j,k,v,q. Retrospective harmonization.",
+      "bytes": 794583540,
+      "sha256": "16aaa22d3b000cc87744c2c28ac97ce44394c3adf315ec259451d5bb4fcae609"
+    },
+    "usprop.pdf": {
+      "url": "https://ustr.gov/sites/default/files/enforcement/301Investigations/84_FR_22564.pdf",
+      "use": "USTR May 2019 proposal. Printed product codes on PDF pages 3–76.",
+      "bytes": 547549,
+      "sha256": "c667502b169221c5726dee87d163d7fc12ae34a3708e9bfc78f8644f2d7de4e8"
+    },
+    "us4.pdf": {
+      "url": "https://ustr.gov/sites/default/files/enforcement/301Investigations/Notice_of_Modification_(List_4A_and_List_4B).pdf",
+      "use": "USTR August 20 List 4. Annex B pp. 27–140 and D pp. 147–168.",
+      "bytes": 9765277,
+      "sha256": "d0df1ca6ee0f9c08f31af519cab32ad2adb1607fd8a53880463bebb9136d939c"
+    },
+    "jul.pdf": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201806/P020180616034361843828.pdf",
+      "use": "China July 2018 annex, 545 codes.",
+      "bytes": 712415,
+      "sha256": "2a687a3388796df3d50a68dea8543aa1e868287579841dae9058cb0637b363a2"
+    },
+    "aug.pdf": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201808/P020180808696052416638.pdf",
+      "use": "China revised August 2018 annex, 333 codes.",
+      "bytes": 462496,
+      "sha256": "858d89841b7b165f979f5d2c4ed20358603a596eedfff50bde5b759a37d3966b"
+    },
+    "sep1.pdf": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201808/P020180803711628159425.pdf",
+      "use": "China September 2018 annex 1, 2493 codes.",
+      "bytes": 972848,
+      "sha256": "719c33e070b8fb56c0458e6f7f5c63effe2a47370e9009f82b4189d19755d68c"
+    },
+    "sep2.pdf": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201808/P020180803711628507212.pdf",
+      "use": "China September 2018 annex 2, 1078 codes.",
+      "bytes": 650945,
+      "sha256": "3435517a61df27f8d0ebe2a540271bf66753537f7f9b97a89a894a4ee419151c"
+    },
+    "sep3.pdf": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201808/P020180803711628844240.pdf",
+      "use": "China September 2018 annex 3, 974 codes.",
+      "bytes": 596820,
+      "sha256": "7516360adc0498de31cce55a474baa17135912329bbf741d5106885c291ec019"
+    },
+    "sep4.pdf": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201808/P020180803711629144210.pdf",
+      "use": "China September 2018 annex 4, 662 codes.",
+      "bytes": 479410,
+      "sha256": "03f9a9b2f7563ca2aeaa4f2ef5854a0883a977b6ba7e483527880c1e362a0c03"
+    },
+    "jun18.html": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201806/t20180616_2930325.htm",
+      "use": "June decision for July first tranche.",
+      "bytes": 17733,
+      "sha256": "dfb7ee1e8a2b90a6cdcbcf601ddbfca848ccef9df7dc8364cdf6295f9ca9ad12",
+      "format": "html",
+      "checks": [
+        {
+          "text": "545项"
+        }
+      ]
+    },
+    "aug18.html": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201808/t20180808_2983770.htm",
+      "use": "Revised August tranche.",
+      "bytes": 15111,
+      "sha256": "15f6c2e85d7b18ec9413bf6347f057213d2a4ac845ee7c0ba9027d226ce0c41e",
+      "format": "html",
+      "checks": [
+        {
+          "text": "自2018年8月23日12时01分起"
+        }
+      ]
+    },
+    "second.html": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201808/t20180803_2980950.htm",
+      "use": "August proposal, four annexes.",
+      "bytes": 17054,
+      "sha256": "f3df16ca9ed5e9b2e348341f4760f536416722095f415fa63cf702afff773b9e",
+      "format": "html",
+      "checks": [
+        {
+          "text": "5207个税目"
+        }
+      ]
+    },
+    "tariff18.html": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201809/t20180918_3022592.htm",
+      "use": "September implementation of those annexes at revised rates.",
+      "bytes": 15402,
+      "sha256": "ff7335106dd7132f2612d5b454629a68e592799ff0e42557ce6891af0373760c",
+      "format": "html",
+      "checks": [
+        {
+          "text": "2018年9月24日12时01分起"
+        },
+        {
+          "text": "2493个税目"
+        }
+      ]
+    },
+    "cn19.html": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201908/t20190823_3372928.htm",
+      "use": "China August 23 decision, 2019 No. 4. Two scheduled dates.",
+      "bytes": 17120,
+      "sha256": "0df439b52ea54a385ae0ea0ead771f78b07944434e95d283ca18efab6fd92264",
+      "format": "html",
+      "checks": [
+        {
+          "text": "2019年9月1日12时01分起"
+        },
+        {
+          "text": "270个税目"
+        },
+        {
+          "text": "2019年12月15日12时01分起"
+        },
+        {
+          "text": "1815个税目"
+        }
+      ]
+    },
+    "sept19.pdf": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201908/P020190823604938915640.pdf",
+      "use": "September 2019 annex 1, 1717 codes. Reserved outcome.",
+      "bytes": 437312,
+      "sha256": "c07cf28a9bba23bc299a0e430e34aacec2159553f65a3acf6c981e1a6118fb50"
+    },
+    "dec19.pdf": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201908/P020190823604939266141.pdf",
+      "use": "December 2019 annex 2, 3361 codes. Reserved outcome.",
+      "bytes": 650823,
+      "sha256": "06baf4503adf7977500c21ad1b7536a57d831f6a7ad9e45aba77259fc4b8ff00"
+    },
+    "dec.html": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/201912/t20191215_3441954.htm",
+      "use": "December deferral of annex 2.",
+      "bytes": 17096,
+      "sha256": "b28c340ab74283db300271415a26fb54197d82d9fe94a6796ddd7774a9705011",
+      "format": "html",
+      "checks": [
+        {
+          "text": "附件2商品暂不实施"
+        }
+      ]
+    },
+    "feb.html": {
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcejiedu/202002/t20200206_3466536.htm",
+      "use": "Finance ministry confirmation of September implementation.",
+      "bytes": 17874,
+      "sha256": "5af7abc61fff8bf32cc8c1cfaf197fdc721cc9eea7bd5217363be2653416e629",
+      "format": "html",
+      "checks": [
+        {
+          "text": "已于2019年9月1日起实施"
+        }
+      ]
+    }
+  }
+}
