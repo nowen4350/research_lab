@@ -5,6 +5,7 @@ import math
 from collections import Counter
 
 import objection_cadence
+import objection_cargo
 import objection_casters
 import objection_csi
 import objection_customs
@@ -16,11 +17,14 @@ import objection_geometry
 import objection_harbor
 import objection_ledger
 import objection_overlap
+import objection_pairing
 import objection_portal
 import objection_primal
 import objection_quarters
+import objection_range
 import objection_recover
 import objection_reserve
+import objection_sequence
 import objection_sources
 import objection_supply
 import objection_tubes
@@ -30,7 +34,17 @@ from objection_forms import CSI
 from objection_inputs import PREFIX, old_book
 from objection_release import artifact, exact
 
-EXHIBITS = ("accounting", "allocation", "geometry", "cadence", "external", "conduct", "reserve")
+EXHIBITS = (
+    "accounting",
+    "allocation",
+    "geometry",
+    "cadence",
+    "external",
+    "conduct",
+    "reserve",
+    "cargo",
+    "pairing",
+)
 
 
 def canonical(value):
@@ -160,6 +174,16 @@ def layouts(book, inputs, source):
     }
 
 
+def additional(root, work, book, inputs, trade, compare):
+    folder = root / PREFIX
+    source = folder / "us-quarters.json"
+    save(work, "pairing", objection_pairing.study(folder, book, inputs, trade), compare)
+    report, cells = objection_cargo.analyze(root, source)
+    report["sequence"] = objection_sequence.investigate(book, inputs, source, cells)
+    report["capacity"] = objection_range.investigate(book, inputs, source)
+    save(work, "cargo", report, compare)
+
+
 def rebuild(root, work, compare=True):
     folder = root / PREFIX
     source = folder / "us-quarters.json"
@@ -193,6 +217,8 @@ def rebuild(root, work, compare=True):
         book, inputs, source, reserve["production"]
     )
     save(work, "reserve", reserve, compare)
+    trade = objection_customs.archives(root)
+    additional(root, work, book, inputs, trade, compare)
     del inputs
     save(
         work,
@@ -200,7 +226,7 @@ def rebuild(root, work, compare=True):
         {
             "portal": objection_portal.check(episodes, ids),
             "tubes": objection_tubes.investigate(book, folder, episodes),
-            "customs": objection_customs.check(book, episodes, objection_customs.archives(root)),
+            "customs": objection_customs.check(book, episodes, trade),
         },
         compare,
     )

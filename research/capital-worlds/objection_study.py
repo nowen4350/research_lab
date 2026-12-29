@@ -193,8 +193,8 @@ def independent(external, conduct):
 def reserve(record):
     tapes = record["customs"]
     require(
-        len(tapes["tape_audit"]) == 10
-        and sum(x["detail"] for x in tapes["tape_audit"].values()) == 143455,
+        len(tapes["tape_audit"]) == 12
+        and sum(x["detail"] for x in tapes["tape_audit"].values()) == 172360,
         "Port checks",
     )
     a = tapes["early"]["two_years"]
@@ -268,6 +268,170 @@ def reserve(record):
     )
 
 
+def cargo(data):
+    audit = data["audit"]
+    require(
+        sum(data["direct_cell_checks"].values()) == 495
+        and len(audit["monthly_t"]) == 16
+        and audit["coverage"]["1905"] == {"active": 9, "derived_cells": 33}
+        and not audit["zero_and_rate_checks"]
+        and not any(
+            any(row) for row in audit["absolute_discrepancies_kg_general_kg_value_duty"].values()
+        ),
+        "Monthly reconciliation",
+    )
+    for lead, scopes in data["exposure"].items():
+        for name, q in scopes.items():
+            close(sum(q["jp_mx_t"]), q["tonnes"], 0.002)
+            if name in ("la_broad", "broad"):
+                continue
+            for mode, bounds in q.items():
+                if not isinstance(bounds, dict):
+                    continue
+                require(
+                    0 < bounds["inner"]["ratio"] <= bounds["outer"]["ratio"] + 1e-7,
+                    f"Timing order {lead} {name} {mode}",
+                )
+                for z in bounds.values():
+                    require(
+                        z["residual"] < 1e-6
+                        and z["network_relative_error"] < 1e-7
+                        and z["flow_gap_t"] < 1e-4
+                        and z["smooth_ratio"] <= z["ratio"] * (1 + 1e-7),
+                        "Cargo solution",
+                    )
+    x = data["exposure"]["80"]
+    s = data["sequence"]
+    close(x["duty"]["tonnes"], s["all"]["t"])
+    close(sum(s["entry_t"].values()), s["all"]["t"], 0.002)
+    require(
+        x["la"]["tonnes"] < 24 < x["west_broad"]["tonnes"]
+        and x["west_broad"]["rolling"]["inner"]["smooth_ratio"] > 1
+        and x["duty"]["parcels"]["inner"]["ratio"] > 1 > x["duty"]["rolling"]["outer"]["ratio"]
+        and s["matched_requests"] == 31
+        and s["matched_t"] == 1373000,
+        "Monthly reversal",
+    )
+    for case in ("all", "without_may"):
+        q = s[case]
+        require(q["early_inner"]["ratio"] > 1 > q["late_outer"]["ratio"], "Sequencing")
+        for direction in ("early_inner", "late_outer"):
+            r = q[direction]
+            due, cap = r["annual_bounds_t"]["valley"]
+            close(due * r["ratio"], cap, 0.002)
+    easy, hard = s["all"]["day_2_to_28"]
+    require(easy[0] > 0.5 > hard[1], "No smooth reversal")
+    for v in s["necessary_move"].values():
+        close(v["due_t"] - v["min_shared_t"], v["test"]["annual_bounds_t"]["valley"][1], 0.002)
+        close(v["test"]["ratio"], 1)
+    limits = data["capacity"]
+    for k, n in (("1", 7), ("2", 4), ("4", 1)):
+        block = limits[k]
+        require(block["whole"] == (k != "1") and len(block["ranges"]) == n, "Intervals")
+        pos, end = limits["range_t"]
+        for seg in block["ranges"]:
+            lo, hi = seg["cap_t"]
+            close(lo, pos, 1e-6)
+            require(
+                lo < hi
+                and min(seg["margin_t"]) >= 249.999
+                and seg["max_flow_error_t"] < 1e-4
+                and seg["max_residual"] < 1e-6
+                and min(seg["easy_inner_ratios"]) > 1 > seg["hard_outer_ratio"],
+                "Sensitivity certificate",
+            )
+            pos = hi
+        if block["whole"]:
+            close(pos, end, 1e-6)
+
+
+def pairing(data):
+    w = data["coverage"]
+    require(
+        w["new"] == sum(w["final"].values()) == 2578 and w["new_needs"] + w["new_offers"] == 2366,
+        "Additional forms",
+    )
+    for key in ("comparison", "comparison_ex_china", "china", "sole", "china_others", "slab"):
+        r = data[key]
+        z = r["by_stage"]
+        lo, hi = r["disputed_t"]
+        f = r["restricted_lower_t"]
+        require(
+            0
+            <= f["fast_full_chemistry"]
+            <= f["fast_comparable"]
+            <= f["no_slower"]
+            <= f["current"]
+            <= lo
+            <= hi
+            <= z["total"][1]
+            and z["both_full"][0]
+            <= z["disagree_current"][0]
+            <= z["disagree"][0]
+            <= z["both_shares"][0]
+            <= z["total"][0]
+            and all(sum(v.values()) == z[k][0] for k, v in r["outcomes"].items()),
+            "Pairing bounds",
+        )
+    for k, (n, t, _) in data["china"]["by_stage"].items():
+        u, v = (data[s]["by_stage"][k] for s in ("sole", "china_others"))
+        require(n == u[0] + v[0], "Origin overlap")
+        close(t, u[1] + v[1], 0.002)
+    c = data["china"]
+    require(
+        c["audit"]["objections"] == 1261
+        and c["by_stage"]["disagree"][0] == 762
+        and c["by_stage"]["fast_exact"] == [3, 325, 1]
+        and c["by_stage"]["fast_full_chemistry"][0] == 0,
+        "Paired cross-check",
+    )
+    line = data["line"]
+    p = line["panels"]
+    audit = line["audit"]
+    require(
+        sum(line["additional"].values()) == 383
+        and audit["links"] == audit["current"] == audit["full_shares"] == 408
+        and audit["direct_links"] == 281
+        and audit["direct_locations"] == 1,
+        "Single-seller coverage",
+    )
+    require(
+        line["tight"]["partial"]["requests"] == 36 and line["input"]["all"]["n"] == 93,
+        "Intake or specifications",
+    )
+    x = line["batch"]
+    gross = x["gross"]
+    for k in ("one", "three", "four"):
+        for method, v in x[k]["rates"].items():
+            close(v["annual_t"] * v["days"] / 365, v["cut_t"], 0.00001)
+            close(v["annual_t"] * x[k]["max_call_gross"][method], gross, 0.00005)
+    require(
+        x["od_bands"] == 4
+        and x["all_three_in_one_code"]
+        and x["three"]["n"] == 3
+        and x["one"]["rates"]["buyer"]["annual_t"] < gross < x["three"]["rates"]["wide"]["annual_t"]
+        and x["one"]["rates"]["seller"]["annual_t"] > gross,
+        "Batch critical rate",
+    )
+    for subset in p.values():
+        for m in ("direct", "production"):
+            d = subset[m]
+            for k, v in d["rates"].items():
+                q = d["imports_rates"][k]
+                close(q["annual_t"] * q["days"] / 365, q["cut_t"], 0.00001)
+                require(
+                    0 < q["annual_t"] <= v["annual_t"] + 1e-6 and v["residual_t"] <= 2e-5,
+                    "Demand restriction",
+                )
+    d = p["all"]["direct"]
+    require(
+        d["n"] == 270
+        and d["rates"]["wide"]["annual_t"] > sum(audit["annual_unique_t"])
+        and d["imports_rates"]["tight"]["annual_t"] < max(audit["annual_unique_t"]),
+        "Import reversal",
+    )
+
+
 def check():
     counts = check_scores()
     tables = {}
@@ -279,6 +443,8 @@ def check():
     allocation(tables["allocation"], tables["geometry"], tables["cadence"])
     independent(tables["external"], tables["conduct"])
     reserve(tables["reserve"])
+    cargo(tables["cargo"])
+    pairing(tables["pairing"])
     print(
         f"Checked {len(pins())} pin definitions, {len(LOCKS)} lock chains, "
         f"{sum(counts.values())} held probabilities by digest and {len(tables)} exploratory tables",

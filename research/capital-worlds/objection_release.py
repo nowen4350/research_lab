@@ -17,7 +17,7 @@ LOCKS = {
 SOURCES = HERE / "objection-inputs.json"
 TAPES = {
     f"reallocation/v1/IMDB{s}.ZIP"
-    for s in (1804, 1812, 1907, 1912, 2004, 2007, 2012, 2104, 2107, 2112)
+    for s in (1804, 1807, 1812, 1904, 1907, 1912, 2004, 2007, 2012, 2104, 2107, 2112)
 }
 
 
@@ -26,10 +26,14 @@ def index():
 
 
 def pins():
+    from objection_cargo import FILL, MONTHS, key
+
     docs = index()
     entries = {k: v["sha256"] for k, v in docs.items()}
     if (
-        len(entries) != 70
+        len(entries) != 89
+        or not {key(t) for t in MONTHS if t != FILL} <= entries.keys()
+        or key(FILL) in entries
         or len(set(entries.values())) != len(entries)
         or {k for k in entries if Path(k).parent != PREFIX} != TAPES
         or any(entries[str(PREFIX / k)] != v for k, v in CORE.items())

@@ -370,3 +370,33 @@ def test_merchant_network_against_independent_linprog():
         budget = [lot.demand for lot in jobs] + list(supply.ravel()) + [cap, cap]
         sol = linprog(-np.ones(len(edges)), A_ub=np.array(limits, dtype=float), b_ub=budget)
         assert sol.success and abs(got + sol.fun) < 1e-6 and err < 1e-6
+
+
+def test_guaranteed_program_against_plant_totals():
+    from datetime import date
+
+    from objection_cargo import program, reserve
+    from objection_casters import UNIT, capacity, ramp
+    from objection_supply import OUTPUT
+
+    targets = {2018: ([2784, 2841, 2933], [5626, 8558]), 2019: ([3075, 2984, 2783], [6059, 8842])}
+    start, end = date(2018, 1, 1), date(2019, 1, 1)
+    for j, m in ((500000, 100000), (50000, 500000), (310000, 320000)):
+        orders = [(start, end, "JAPAN", j), (start, end, "MEXICO", m)]
+        lots = reserve(orders, "all")
+        for alpha in (0, 0.5, 1):
+            slots = capacity(*ramp(lots), alpha)
+            spare = {
+                s: (sum(q for plant, a, _, q in slots if s == plant and a.year == 2018) - w) * UNIT
+                for s, w in OUTPUT[2018].items()
+            }
+            q = program(lots, targets, alpha=alpha)
+            ceiling = min(
+                spare["granite"] / j,
+                spare["valley"] / m,
+                (spare["gary"] + spare["granite"]) / (j + m),
+            )
+            assert q["ratio"] == pytest.approx(ceiling, abs=1e-8)
+            assert q["flow_gap_t"] < 1e-5 and q["residual"] < 1e-6
+    with pytest.raises(ValueError):
+        program(lots, targets, alpha=2)

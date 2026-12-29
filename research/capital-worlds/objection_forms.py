@@ -164,6 +164,7 @@ class Need:
     dimension_note: str = ""
     reason: str = ""
     explanation: str = ""
+    other_axes: tuple = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -188,6 +189,7 @@ class Offer:
     dims: tuple
     capability_note: str = ""
     dravosburg: bool = False
+    other_axes: tuple = ()
 
 
 def decode_request(d):
@@ -208,6 +210,7 @@ def decode_request(d):
         d.get("D79", ""),
         d.get("N33", ""),
         d.get("D34", ""),
+        intervals(d, "EFIJKL", 77),
     )
 
 
@@ -260,6 +263,7 @@ def decode_objection(d):
         dimensions(d, False),
         d.get("C42", ""),
         "DRAVOSBURG" in d.get("D27", ""),
+        intervals(d, "FGJKLM", 56),
     )
 
 

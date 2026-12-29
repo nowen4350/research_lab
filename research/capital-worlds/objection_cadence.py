@@ -84,6 +84,7 @@ def calendar(
     valley_rounding=0.0,
     call_t=CSI_TOTAL,
     bracket=None,
+    valley_gross_t=None,
 ):
     """Maximize a common call ratio or the volume of a freely chosen basket.
 
@@ -117,10 +118,17 @@ def calendar(
     ]
     base, delta = ramp(parts, early=early)
     slots = capacity(base, delta, alpha)
+    if valley_gross_t is not None:
+        if valley_gross_t <= 0:
+            raise ValueError("Unknown Mon Valley capability")
+        slots = [
+            (s, a, b, valley_gross_t / UNIT * (b - a).days / 365 if s == "valley" else v)
+            for s, a, b, v in slots
+        ]
     ledger = production(slots, targets)
     if (
         max(abs(granite_rounding), abs(valley_rounding), abs(granite_rounding + valley_rounding))
-        >= 0.5
+        > 0.5
     ):
         raise ValueError("Outside nearest-thousand rounding")
     # Opposite errors at Gary keep aggregate output fixed.

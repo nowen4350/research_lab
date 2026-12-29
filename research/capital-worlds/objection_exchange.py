@@ -149,10 +149,10 @@ def run_case(rows, targets, bracket, **kw):
     return calendar(rows, targets, call_t=REQUEST, bracket=bracket, network=True, **kw)
 
 
-def comparison(book, offers, rows, targets, scenarios, kind):
-    strict = kind != "two"
+def menu(book, offers, rows, *, strict, switches):
+    """Disjoint pairs and an attainable library of common denied applications."""
     swaps = alternatives(book, offers, rows, strict)
-    if len(swaps) != (1 if strict else 2):
+    if len(swaps) != switches:
         raise ValueError("Changed matched pair count")
     flex, only = map(list, zip(*swaps, strict=True))
     [reference] = [x for x in rows if x.req.doc == 5348 and x.sites == SHARED]
@@ -162,13 +162,25 @@ def comparison(book, offers, rows, targets, scenarios, kind):
         raise ValueError("Swaps cannot preserve counts")
     pool = {}
     for x in rows:
-        if shape(x) not in used:
+        if shape(x) not in used and "denied" in book.flags[x.req.doc]:
             pool.setdefault(shape(x), x)
     a, b = [[x for x in pool.values() if x.sites == s] for s in (VALLEY, SHARED)]
     n = SIZE - 1 - len(flex)
     step = sum(kt(flex))
     target = RETAINED_KT - sum(kt([reference])) - step
     reachable = subtotals(kt(a), kt(b), n, target)
+
+    def stem(v):
+        return [reference] + reconstruct(a, b, n, target, v)
+
+    return flex, only, step, reachable, stem
+
+
+def comparison(book, offers, rows, targets, scenarios, kind):
+    strict = kind != "two"
+    flex, only, step, reachable, build = menu(
+        book, offers, rows, strict=strict, switches=1 if strict else 2
+    )
     inner = due(FIRST_RESPONSE)
     outer = due(LAST_RESPONSE)
     low = min(s["inner"]["valley"]["t"] for s in scenarios.values())
@@ -183,7 +195,7 @@ def comparison(book, offers, rows, targets, scenarios, kind):
     v = max(reachable, key=margin)
     if margin(v) <= 0:
         raise ValueError("One swap does not separate the tests")
-    stem = [reference] + reconstruct(a, b, n, target, v)
+    stem = build(v)
     one, two = stem + flex, stem + only
     for bundle, d in ((one, v), (two, v + step)):
         if not (

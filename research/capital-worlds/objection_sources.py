@@ -44,6 +44,11 @@ PDF = {
     "24945-attachment_2": {1: ["10059"]},
     "37302-attachment_2": {1: ["22142"]},
     "37484-attachment_2": {1: ["18426"]},
+    "202827-attachment_1": {
+        1: ["162900", "Alloy 20 redraw hollows", "7304490060", "05/15/2019"],
+        2: ["I approve granting", "for one year"],
+    },
+    "tube-market": {1: ["Average Annual Consumption", "43,258MT", "7,230MT", "20-30%"]},
     "CSIreview": {
         5: ["170 exclusion requests", "5348"],
         7: ["2.3 million metric tons", "some lesser fraction", "pro rata"],
@@ -82,7 +87,10 @@ PDF = {
     "Calvert2021": {57: ["5.3 million tonnes", "2 million tonnes of slabs"]},
     "X2020": {34: ["In April 2020", "Lorain", "indefinite period"]},
     "X2021": {24: ["In April 2020", "Lorain", "indefinite period"]},
-    "AIST2021": {14: ["Gary Works", "Granite City", "Great Lakes", "Mon Valley"]},
+    "AIST2021": {
+        1: ["Stated", "mt/year"],
+        14: ["Gary Works", "Granite City", "Great Lakes", "Mon Valley"],
+    },
     **{
         "ASTM" + k.title(): {2: ["primary data 2021"], 4: [f"{v / 25.4:g}” thick slabs"]}
         for k, v in EPD.items()
@@ -118,6 +126,8 @@ HTML = {
         "unloaded from the importing vessel",
         "do not necessarily reflect amounts of duty paid",
         "Chapter 99 duties",
+        "suppress quantity",
+        "Statistics for two or more districts",
     ],
     "aist-gary.html": ["C Line slab caster", "12/12/2019"],
     "aist-restart.html": ["restart occurred last week", "06/21/2018"],
@@ -145,14 +155,22 @@ FORMS = {
         "C37": "manufacture",
         "C38": "foreign port",
         "C39": "distinct shipments",
+        "E75": "Inside Diameter",
+        "L75": "Hardness",
     },
     "0003": {
         "L17": "annual exclusion quantity requested",
         "C21": "within 8 weeks",
+        "P21": "current annual plant production capacity (mt)",
+        "R21": "plant utilization",
+        "C28": "substitute product",
+        "C81": "attempted to sell",
         "C70": "on a timely basis",
         "C71": "to ship",
         "C72": "manufacture",
         "C73": "loading dock",
+        "F54": "Inside Diameter",
+        "M54": "Hardness",
     },
 }
 

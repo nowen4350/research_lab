@@ -36,11 +36,14 @@ def main():
     rows, docs = panel(snapshot(args.root))
     print("Additional historical links and documents", len(rows), len(docs), flush=True)
     if args.live:
-        for name, fetch in ((FIRST, retrieve), (NEXT, capture)):
+        for name in (FIRST, NEXT):
             folder = LOCAL / ("capture-" + name)
             target = LOCAL / "inputs" / name
             if not target.exists():
-                fetch(docs, folder)
+                if name == FIRST:
+                    retrieve(folder, docs)
+                else:
+                    capture(docs, folder)
                 pack(folder, docs, target)
             docs = missing(target, docs)
             print("Missing after", name, len(docs), flush=True)
