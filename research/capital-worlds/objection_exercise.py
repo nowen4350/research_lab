@@ -210,3 +210,21 @@ def test_route_intervention_and_worst_status():
         (loss(v, a) - loss(v, b)).mean() for v in [(1, *q) for q in product([0, 1], repeat=2)]
     ]
     np.testing.assert_allclose(target, [min(outcomes), max(outcomes)])
+
+
+def test_renewal_odds_rule():
+    from datetime import date
+    from types import SimpleNamespace
+
+    from objection_renewal import predict
+
+    obs = SimpleNamespace(
+        day=date(2020, 7, 1), buyer="B", china=True, origins=("CHINA",), code="7304390080", tonnes=2
+    )
+    train = [(obs, "blank", 1), (obs, "match", 0)]
+    m = predict(train, [(obs, k) for k in ("match", "cited", "blank")])
+    np.testing.assert_allclose(m["detail"], [0.5] * 3)
+    np.testing.assert_allclose(m["strict"], [0.2, 0.5, 0.5])
+    np.testing.assert_allclose(m["any"], [0.2, 0.2, 0.5])
+    np.testing.assert_allclose(m["blanket"], [0.2] * 3)
+    assert m["learned"][0] < m["learned"][1] < m["learned"][2]
