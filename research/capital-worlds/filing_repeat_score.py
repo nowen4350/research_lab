@@ -12,7 +12,7 @@ from filing_inputs import HERE, LOCAL, sha
 from filing_lock import require
 from filing_replication import LOCK, assignment, frame, lock
 
-RECEIPTS = HERE / "filing-replica-sources.json"
+RECEIPTS = HERE / "filing-replica-archives.json"
 
 
 def sources():
