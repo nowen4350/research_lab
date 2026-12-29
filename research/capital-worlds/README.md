@@ -88,6 +88,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Can US steel suppliers fill the orders they oppose?](objection-supply.md) Three pipe applications fit individually but fail together on the stated line. A single shared order also fits. [Replay](objection-replay.md) with `just verify-objection-supply`.
 
+[When should a carmaker secure another magnet lot?](magnets.md) A US vehicle program, two buyers and one finishing line. [Three rival values](magnets.md#the-stopping-rule) settle the illustrative choice. [Replay](magnets.md#replay) with `just verify-magnets`, `just verify-proofs` and `just verify-magnets-data .local` for the originals.
+
 [Can an earlier tariff date pay for the information it brings?](tariff-learning.md) Solve a repeated choice under uncertainty about whether the same response rule will last. [Replay](tariff-learning.md#replay) with `just verify-tariff-learning`.
 
 [Can China replace lost US shipments?](trade_signal.md) Annual gains in imports from other origins can mask shortages within the year. [Replay](trade_signal.md#replay) with `just verify-trade-signal`.

@@ -1,0 +1,96 @@
+{
+  "as_of": "2026-12-29",
+  "source_dates": "magnet-files.json, documents[edge source].date. Dates of evidence, not effective transfer dates.",
+  "edges": [
+    ["program:LYRIQ", "marketed_by", "company:GM", "spring.html"],
+    ["program:LYRIQ", "retail_production_launch", "plant:Spring Hill", "spring.html"],
+    ["design:SGMXT00.0006", "covers", "program:LYRIQ", "epaRWD.pdf"],
+    ["design:SGMXT00.0006", "configured_with", "motor:PM rear 255 kW", "epaRWD.pdf", 1],
+    ["design:SGMXT00.0017", "covers", "program:LYRIQ", "awd.pdf"],
+    ["design:SGMXT00.0017", "configured_with", "motor:PM front 155 kW", "awd.pdf", 1],
+    ["design:SGMXT00.0017", "configured_with", "motor:PM rear 220 kW", "awd.pdf", 1],
+    ["design:SCRXT03.65PH", "covers", "program:Pacifica Hybrid", "chrysler.pdf"],
+    ["company:Stellantis", "oxide_term_sheet_with", "company:NioCorp", "nio.pdf"],
+    ["company:Stellantis", "reports_rare_earth_use", "use:e-drive permanent magnets", "stellantis25.pdf"],
+    ["company:MP", "announced_agreement_with", "company:GM", "mp22.html"],
+    ["plant:Independence", "intended_for", "program:LYRIQ", "mp22.html"],
+    ["plant:Independence", "operated_by", "company:MP", "mptrial.html"],
+    ["plant:Independence", "trial", "product:sintered NdFeB", "mptrial.html"],
+    ["plant:Independence", "precursor_deliveries_began", "quarter:2025-Q1", "mpq225.html"],
+    ["plant:Independence", "precursor_NdPr_metal_sold_to", "company:GM", "mp10q.pdf"],
+    ["plant:Independence", "magnet_manufacturing_began", "month:2025-12", "mpfy25.html"],
+    ["lab:Pontiac", "testing_magnets_from", "plant:Independence", "gm26.html"],
+    ["plant:Independence", "reported_qualification_for", "company:GM", "mpq3.html"],
+    ["plant:Independence", "saleable_start_report", "quarter:2026-Q4", "mpq3.html"],
+    ["plant:Independence", "expected_finished_GM_start", "quarter:2026-Q4", "mp10q.pdf"],
+    ["plant:Sumter", "announced_first_shipment", "product:NdFeB", "evac.html"],
+    ["rule:18", "license_required", "product:Tb-containing NdFeB", "mofcom_en.html"],
+    ["rule:18", "license_required", "product:Dy-containing NdFeB", "mofcom_en.html"],
+    ["rule:18", "generally_excludes", "product:specified rotor assemblies", "faq.html"],
+    ["flow:China to US", "classified_as", "HTS:8505110070", "monthly.json"],
+    ["HTS:8505110070", "covers", "product:sintered NdFeB", "h25.pdf"],
+    ["program:LYRIQ", "us_delivery_series", "flow:US LYRIQ deliveries", "q225.pdf"],
+    ["program:LYRIQ", "us_delivery_series", "flow:US LYRIQ deliveries", "q325.pdf"]
+  ],
+  "unresolved": [
+    "HTS:8505110070 to controlled composition, accepted drawing, customer and release time",
+    "motor to magnet chemistry, grade, mass, part counts and lot",
+    "plant to dated, additional program-qualified commercial bundles",
+    "US LYRIQ deliveries to variant mix, orders and production dates",
+    "Pacifica Hybrid to magnet supplier or competing order"
+  ],
+  "inputs": {
+    "imports": "China, HTS 8505110070, April to September, rows 2024 then 2025. General imports unless marked consumption.",
+    "us_deliveries": "US LYRIQ by calendar year, Q2 and Q3. Reprints checked at q226.pdf and q326.pdf.",
+    "checks": "Prior, current, peak cumulative loss, peak month, signed loss at end, first monthly return after deficit, first cumulative recovery following peak. Keys 1,3,4,5 are reset months. Fields count monthly, annual, broad, partners."
+  },
+  "us_deliveries": {"2024": [7294, 7224], "2025": [5017, 7309], "2026": [4208, 3617]},
+  "imports": {"kg": [[549728, 432239, 534195, 497139, 483272, 486264], [388616, 346875, 331022, 419255, 554591, 564397]], "articles": [[25590860, 27241623, 33224645, 30683180, 27315570, 26338416], [19877263, 8712176, 16873761, 32596423, 32226518, 36289233]], "consumption_kg": [[535109, 432093, 522534, 479877, 454485, 467015], [329210, 279487, 325271, 397108, 558002, 567966]]},
+  "checks": {
+    "fields": [368, 32, 1840, 2256],
+    "china_2025": {
+      "kg": {
+        "1": [5760525, 5547500, 540544, 7, 213025, 8, null],
+        "3": [4713644, 4444632, 596531, 7, 269012, 8, null],
+        "4": [4297359, 4097345, 527533, 7, 200014, 8, null],
+        "5": [3747631, 3708729, 366421, 7, 38902, 8, null]
+      },
+      "articles": {
+        "1": [314394743, 326507359, 22555906, 6, -12112616, 7, 11],
+        "3": [261683929, 263088177, 33264274, 6, -1404248, 7, 12],
+        "4": [241952959, 236027553, 40593928, 6, 5925406, 7, null],
+        "5": [216362099, 216150290, 34880331, 6, 211809, 7, null]
+      },
+      "consumption_kg": {
+        "1": [5536002, 5287807, 643824, 7, 248195, 8, null],
+        "3": [4530470, 4252967, 673132, 7, 277503, 8, null],
+        "4": [4160686, 3917778, 638537, 7, 242908, 8, null],
+        "5": [3625577, 3588568, 432638, 7, 37009, 8, null]
+      }
+    },
+    "april_kg": {
+      "2024": [4999211, 4297359, 701852, 12, 701852, null, null],
+      "2025": [4297359, 4097345, 527533, 7, 200014, 8, null],
+      "2026": [3025245, 3495084, 15541, 4, -469839, 5, 5]
+    },
+    "q2_kg": {
+      "world": [1860728, 1201413],
+      "others": [344566, 134900],
+      "germany": [252958, 22440]
+    },
+    "broad_census_comtrade": {
+      "jan_through_cut": [
+        [697800477, 624487433],
+        [705817876, 630466820]
+      ],
+      "early": [
+        [140277205, 82092161],
+        [140035234, 82084156]
+      ],
+      "late": [
+        [113656025, 116078911],
+        [116301468, 116169541]
+      ]
+    }
+  }
+}

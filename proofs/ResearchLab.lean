@@ -8,6 +8,7 @@ import ResearchLab.Information.Binary
 import ResearchLab.Information.RateAudit
 import ResearchLab.Information.Rollout
 import ResearchLab.Information.JointMove
+import ResearchLab.Information.SlotOption
 import ResearchLab.Information.Experiment
 import ResearchLab.Information.QueryDepth
 import ResearchLab.Information.RankEnvelope
@@ -86,6 +87,7 @@ import ResearchLab.Economics.StageShare
 import ResearchLab.Economics.CapitalLead
 import ResearchLab.Economics.Refusal
 import ResearchLab.Economics.DatedSupply
+import ResearchLab.Economics.ExtraStock
 import ResearchLab.Economics.QualifiedFlow
 import ResearchLab.Economics.SharedReserve
 import ResearchLab.Economics.DependencyPath

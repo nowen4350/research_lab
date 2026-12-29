@@ -1,0 +1,676 @@
+{
+  "as_of": "2026-12-29",
+  "directory": "world-resolution/v1/input",
+  "library": {
+    "snapshot": "full-pubmed26n1767-e21942ab6af869c6",
+    "scope": "PN51 PubMed titles and abstracts, all years, newest first, default exclusions, limit six. Each row records query, total, then returned IDs.",
+    "searches": [
+      [
+        "\"stellantis\" \"magnet*\"",
+        0,
+        []
+      ],
+      [
+        "\"Chrysler\" \"neodymium\"",
+        0,
+        []
+      ],
+      [
+        "\"rare earth\" \"magnets\" \"supply chain\"",
+        9,
+        [
+          "pmid:42625283",
+          "pmid:41681283",
+          "pmid:41223466",
+          "pmid:41021798",
+          "pmid:40731257",
+          "pmid:37709662"
+        ]
+      ],
+      [
+        "\"NdFeB\" \"traction motor*\"",
+        0,
+        []
+      ],
+      [
+        "\"rare earth\" \"export controls\"",
+        0,
+        []
+      ],
+      [
+        "\"neodymium\" \"vehicle*\" \"motor*\"",
+        10,
+        [
+          "pmid:40586796",
+          "pmid:37834718",
+          "pmid:36506373",
+          "pmid:35670821",
+          "pmid:30459019",
+          "pmid:29486124"
+        ]
+      ]
+    ],
+    "screen": "Read pmid:30459019 abstract. Conventional ancillary applications cannot establish traction supply. No arXiv metadata search on this host. Government and supplier records sought directly. No coefficients from abstracts."
+  },
+  "documents": {
+    "nio.pdf": {
+      "url": "https://www.stellantis.com/content/dam/stellantis-corporate/news/press-releases/2023/july/06-07-2023/17-00/en/EN-20230706-Joint-PR-Stellantis-NioCorp-re-Term-Sheet.pdf",
+      "date": "2023-07-06",
+      "locator": "Joint release p.1, proposal and conditions",
+      "bytes": 167853,
+      "format": "pdf",
+      "sha256": "e5f7beb348d9407b108d8744599b1796e1a7b263cc7199cc395455ab49cb9cb5",
+      "checks": [
+        {
+          "page": 1,
+          "text": "Term Sheet"
+        },
+        {
+          "page": 1,
+          "text": "neodymium-praseodymium oxide"
+        },
+        {
+          "page": 1,
+          "text": "subject to the receipt of adequate project financing"
+        }
+      ]
+    },
+    "chrysler.pdf": {
+      "url": "https://dis.epa.gov/otaqpub/display_file.jsp?docid=60882&flag=1",
+      "date": "2024-06-25",
+      "locator": "EPA doc 60882 p.1, FCA application cover",
+      "bytes": 2057533,
+      "format": "pdf",
+      "sha256": "73c2a1e7d7d80d3ee966513c2428b40e0a04ad070ca0e9d042cc2df4ba80c134",
+      "checks": [
+        {
+          "page": 1,
+          "text": "SCRXT03.65PH"
+        },
+        {
+          "page": 1,
+          "text": "Chrysler Pacifica Hybrid, FWD"
+        }
+      ]
+    },
+    "spring.html": {
+      "url": "https://news.gm.com/home.detail.html/Pages/news/us/en/2022/mar/0321-lyriq.html",
+      "date": "2022-03-21",
+      "locator": "GM launch, first paragraph",
+      "bytes": 73864,
+      "format": "html",
+      "sha256": "1552c57e56db740504846967e67675d7e51d9eaa80b8737dfe29e26b600c700a",
+      "checks": [
+        {
+          "text": "2022-03-21"
+        },
+        {
+          "text": "retail production of the 2023 Cadillac LYRIQ"
+        },
+        {
+          "text": "Spring Hill"
+        }
+      ]
+    },
+    "epaRWD.pdf": {
+      "url": "https://dis.epa.gov/otaqpub/display_file.jsp?docid=61430&flag=1",
+      "date": "2024-07-11",
+      "locator": "EPA doc 61430 pp.1, 6, 18, MY25 system",
+      "bytes": 235825,
+      "format": "pdf",
+      "sha256": "125090e11b4d6c3b7235e066f534992c1f30508054ab3fb6a8b4b9686d0d6130",
+      "checks": [
+        {
+          "page": 1,
+          "text": "SGMXT00.0006"
+        },
+        {
+          "page": 1,
+          "text": "Cadillac LYRIQ"
+        },
+        {
+          "page": 1,
+          "text": "2025 MODEL YEAR"
+        },
+        {
+          "page": 6,
+          "text": "AC PERMANENT MAGNET"
+        },
+        {
+          "page": 18,
+          "text": "One 3-Phase AC Permanent Magnet Electric motor (1 Rear)"
+        },
+        {
+          "page": 18,
+          "text": "255 kW"
+        }
+      ]
+    },
+    "awd.pdf": {
+      "url": "https://dis.epa.gov/otaqpub/display_file.jsp?docid=61535&flag=1",
+      "date": "2024-08-09",
+      "locator": "EPA doc 61535 pp.1, 14, MY25 update",
+      "bytes": 5850282,
+      "format": "pdf",
+      "sha256": "c07fc629479bbb8c8d7fa6dda41b48c7d89d9036f7b20e9feef236d931f97074",
+      "checks": [
+        {
+          "page": 1,
+          "text": "SGMXT00.0017"
+        },
+        {
+          "page": 1,
+          "text": "Cadillac LYRIQ AWD"
+        },
+        {
+          "page": 1,
+          "text": "2025 MODEL YEAR"
+        },
+        {
+          "page": 14,
+          "text": "Two AC Permanent Magnet electric motors"
+        },
+        {
+          "page": 14,
+          "text": "Front Drive Motor: 155 kW"
+        },
+        {
+          "page": 14,
+          "text": "Rear Drive Motor: 220 kW"
+        }
+      ]
+    },
+    "mp22.html": {
+      "url": "https://mpmaterials.com/news/mp-materials-begins-construction-on-texas-rare-earth-magnetics-factory-to-restore-full-us-supply-chain/",
+      "date": "2022-04-21",
+      "locator": "Groundbreaking dateline, agreement and quoted GM program list",
+      "bytes": 70200,
+      "format": "html",
+      "sha256": "baf8839024e05c253c03d734f0c31fdc6b6a2f2eb7e466d3ac4e00624fa813f5",
+      "checks": [
+        {
+          "text": "April 21, 2022"
+        },
+        {
+          "text": "definitive supply agreement"
+        },
+        {
+          "text": "Cadillac LYRIQ"
+        },
+        {
+          "text": "electric motors"
+        },
+        {
+          "text": "Fort Worth"
+        }
+      ]
+    },
+    "mptrial.html": {
+      "url": "https://mpmaterials.com/news/mp-materials-restores-u-s-rare-earth-magnet-production/",
+      "date": "2025-01-22",
+      "locator": "Independence, opening and ramp target",
+      "bytes": 51517,
+      "format": "html",
+      "sha256": "e76690f043eb521b4f37a039ae9e2a4d7ed423fde535d5a49e7d5424cfbb8ace",
+      "checks": [
+        {
+          "text": "January 22, 2025"
+        },
+        {
+          "text": "trial production of sintered magnets"
+        },
+        {
+          "text": "NdPr"
+        },
+        {
+          "text": "late 2025"
+        }
+      ]
+    },
+    "mpq225.html": {
+      "url": "https://mpmaterials.com/news/mp-materials-reports-second-quarter-2025-results",
+      "date": "2025-08-07",
+      "locator": "Magnetics segment, Q2 results",
+      "bytes": 985674,
+      "format": "html",
+      "sha256": "40edb99244c48d73ce1ac24ef33a26d4f8a0344aab9d0fb7a4de530f1124a481",
+      "checks": [
+        {
+          "text": "August 7, 2025"
+        },
+        {
+          "text": "initial magnetic precursor product deliveries began during the first quarter of 2025"
+        }
+      ]
+    },
+    "mpfy25.html": {
+      "url": "https://mpmaterials.com/news/mp-materials-reports-fourth-quarter-and-full-year-2025-results",
+      "date": "2026-02-26",
+      "locator": "Segment descriptions, start month",
+      "bytes": 1076816,
+      "format": "html",
+      "sha256": "68930300e5f3d96b44c914410441f086d5e412fd5c65757024fe98a4a0e634a3",
+      "checks": [
+        {
+          "text": "February 26, 2026"
+        },
+        {
+          "text": "manufacturing of neodymium-iron-boron"
+        },
+        {
+          "text": "permanent magnets in December 2025"
+        }
+      ]
+    },
+    "gm26.html": {
+      "url": "https://news.gm.com/home.detail.html/Pages/topic/us/en/2026/oct/1002-mine-magnet-motor.html",
+      "date": "2026-10-02",
+      "locator": "GM, Pontiac validation paragraph",
+      "bytes": 77923,
+      "format": "html",
+      "sha256": "45472d3114f609958592309e2a62a805eef8ae729079e78c7ffe0ae412605f4c",
+      "checks": [
+        {
+          "text": "2026-10-02"
+        },
+        {
+          "text": "testing and validating them in electric motors"
+        },
+        {
+          "text": "Pontiac"
+        },
+        {
+          "text": "Independence"
+        }
+      ]
+    },
+    "mpq3.html": {
+      "url": "https://www.mpmaterials.com/news/mp-materials-reports-third-quarter-2026-results",
+      "date": "2026-11-06",
+      "locator": "Web date, Nov 5 dateline and Q3 highlights",
+      "bytes": 970952,
+      "format": "html",
+      "sha256": "9a535d7f793d894c991d4ef7e66da6c94c0a2087a5d8b2fb32d2e02be8d3cfae",
+      "checks": [
+        {
+          "text": "11/06/2026"
+        },
+        {
+          "text": "November 5, 2026"
+        },
+        {
+          "text": "Completed GM magnet qualification"
+        },
+        {
+          "text": "saleable deliveries, revenue commencing in Q4"
+        }
+      ]
+    },
+    "evac.html": {
+      "url": "https://evacmagnetics.com/shared/eVAC-news-first-magnets",
+      "date": "2025-12-12",
+      "locator": "Sumter first shipment announcement, opening",
+      "bytes": 19933,
+      "format": "html",
+      "sha256": "3cd14cc87d4d99d2e9a373e69fa5e41e48a09881ccd126b32f4d5a35300ddc84",
+      "checks": [
+        {
+          "text": "December 12, 2025"
+        },
+        {
+          "text": "shipped the first neodymium-iron-boron"
+        },
+        {
+          "text": "Sumter"
+        }
+      ]
+    },
+    "mofcom_en.html": {
+      "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html",
+      "date": "2025-04-04",
+      "locator": "Notice 18, III and IV item (1)4, notes 3 and licensing paragraph",
+      "bytes": 19090,
+      "format": "html",
+      "sha256": "f14ccbc2a4d3f8a418ba3a4c778b6205203891301973bd214a13073a4b179230",
+      "checks": [
+        {
+          "text": "1C904.a"
+        },
+        {
+          "text": "Terbium-containing NdFeB"
+        },
+        {
+          "text": "1C905.a"
+        },
+        {
+          "text": "Dysprosium-containing NdFeB"
+        },
+        {
+          "text": "apply for the license"
+        },
+        {
+          "text": "date of issuance"
+        },
+        {
+          "text": "April 4, 2025"
+        }
+      ]
+    },
+    "faq.html": {
+      "url": "https://www.mofcom.gov.cn/hygq/art/2025/art_d0efa4e7555246b29dfa11cba0bcaf8c.html",
+      "date": "2025-09-16",
+      "locator": "MOFCOM FAQ 5 section I, motor assemblies",
+      "bytes": 13445,
+      "format": "html",
+      "sha256": "8a8995e6dafd79b63f22e44b6aada08129537d2471a7d838c4b5d9e0d3a78736",
+      "checks": [
+        {
+          "text": "2025-09-16"
+        },
+        {
+          "text": "电机转子、定子组件"
+        },
+        {
+          "text": "一般不属于18号公告管制范围"
+        }
+      ]
+    },
+    "methods.html": {
+      "url": "https://www.census.gov/foreign-trade/guide/sec2.html",
+      "date": "2026-12-29",
+      "locator": "Retrieved. Quantity and Shipping Weight and Reporting errors",
+      "bytes": 174434,
+      "format": "html",
+      "sha256": "11363cf38923995b71d6990ee83d2af7c4973a700202e8bf55e55d107c34ca06",
+      "checks": [
+        {
+          "text": "two units of quantity"
+        },
+        {
+          "text": "imputes"
+        },
+        {
+          "text": "Imports for Consumption"
+        }
+      ]
+    },
+    "quality.pdf": {
+      "url": "https://www.census.gov/foreign-trade/aip/quality_profile10032014.pdf",
+      "date": "2014",
+      "locator": "Census statistical quality profile, corrections p.11",
+      "bytes": 100003,
+      "format": "pdf",
+      "sha256": "243db483ef2f2ec9785f63f1c2201dc347067e2dd7d36a50cf3a318845a06646",
+      "checks": [
+        {
+          "page": 11,
+          "text": "imputing data on a shipment such as quantity"
+        }
+      ]
+    },
+    "h23.pdf": {
+      "url": "https://hts.usitc.gov/reststop/file?release=2023HTSABasic&filename=Chapter%2085",
+      "date": "2022-12-30",
+      "locator": "USITC Basic edition, Chapter 85 PDF p.22, statistical suffix 70",
+      "bytes": 1272649,
+      "format": "pdf",
+      "sha256": "0fc0966d9f51f0d886541d69de4b188fd08116910bb4c74c55c23c82ea3d6b7a",
+      "checks": [
+        {
+          "page": 22,
+          "text": "8505.11.00"
+        },
+        {
+          "page": 22,
+          "text": "Sintered neodymium-iron-boron"
+        },
+        {
+          "page": 22,
+          "text": "70 No. kg"
+        },
+        {
+          "page": 22,
+          "text": "States (2023)"
+        }
+      ]
+    },
+    "h24.pdf": {
+      "url": "https://hts.usitc.gov/reststop/file?release=2024HTSBasic&filename=Chapter%2085",
+      "date": "2023-12-29",
+      "locator": "USITC Basic edition, Chapter 85 PDF p.22, statistical suffix 70",
+      "bytes": 1269950,
+      "format": "pdf",
+      "sha256": "c18e3b2a9fde42dc020311cc19cc8ab57bc6cad85bec9bdc58c222dff6976d6c",
+      "checks": [
+        {
+          "page": 22,
+          "text": "8505.11.00"
+        },
+        {
+          "page": 22,
+          "text": "Sintered neodymium-iron-boron"
+        },
+        {
+          "page": 22,
+          "text": "70 No. kg"
+        },
+        {
+          "page": 22,
+          "text": "States (2024)"
+        }
+      ]
+    },
+    "h25.pdf": {
+      "url": "https://hts.usitc.gov/reststop/file?release=2025HTSBasic&filename=Chapter%2085",
+      "date": "2024-12-31",
+      "locator": "USITC Basic edition, Chapter 85 PDF p.22, statistical suffix 70",
+      "bytes": 1273255,
+      "format": "pdf",
+      "sha256": "4df0f253b35b96c64ed01c4fc5eb0d0aa1f76bf4a7d369dee3fd3a3bc7c2eb0b",
+      "checks": [
+        {
+          "page": 22,
+          "text": "8505.11.00"
+        },
+        {
+          "page": 22,
+          "text": "Sintered neodymium-iron-boron"
+        },
+        {
+          "page": 22,
+          "text": "70 No. kg"
+        },
+        {
+          "page": 22,
+          "text": "States (2025)"
+        }
+      ]
+    },
+    "h26.pdf": {
+      "url": "https://hts.usitc.gov/reststop/file?release=2026HTSBasic&filename=Chapter%2085",
+      "date": "2025-12-31",
+      "locator": "USITC Basic edition, Chapter 85 PDF p.22, statistical suffix 70",
+      "bytes": 1274404,
+      "format": "pdf",
+      "sha256": "9d56264bd9438f45a4bfeab5ddde7ab241e4c3bfa8e310faa3d7b79025aa6a8f",
+      "checks": [
+        {
+          "page": 22,
+          "text": "8505.11.00"
+        },
+        {
+          "page": 22,
+          "text": "Sintered neodymium-iron-boron"
+        },
+        {
+          "page": 22,
+          "text": "70 No. kg"
+        },
+        {
+          "page": 22,
+          "text": "States (2026)"
+        }
+      ]
+    },
+    "q225.pdf": {
+      "url": "https://media.gm.com/dld/content/Pages/news/us/en/2025/jul/0701-GM-posts-strong-Q2-first-half-sales-industry-leading-growth/_jcr_content/rightpar/sectioncontainer_0/par/download_1893561245/file.res/Q2-deliveries-2025.pdf",
+      "date": "2025-07-01",
+      "locator": "GM US deliveries, PDF p.1 LYRIQ, quarter and YTD",
+      "bytes": 107027,
+      "format": "pdf",
+      "sha256": "942b146e5062af60b234aa11848bd564c4e3512ce9d7be0b9d3778583c09d8a6",
+      "checks": [
+        {
+          "page": 1,
+          "text": "LYRIQ"
+        },
+        {
+          "page": 1,
+          "text": "QUARTER 2 2025"
+        }
+      ]
+    },
+    "q325.pdf": {
+      "url": "https://media.gm.com/dld/content/Pages/news/us/en/2025/oct/1001-gmsales/_jcr_content/rightpar/sectioncontainer_0/par/download_1893561245/file.res/Q3%20Deliveries%202025.pdf",
+      "date": "2025-10-01",
+      "locator": "GM US deliveries, PDF p.1 LYRIQ, quarter and YTD",
+      "bytes": 141577,
+      "format": "pdf",
+      "sha256": "5c42feaf165ef9264c6455de20f3ac572782396be7f06a131748da6f176a49d1",
+      "checks": [
+        {
+          "page": 1,
+          "text": "LYRIQ"
+        },
+        {
+          "page": 1,
+          "text": "QUARTER 3 2025"
+        }
+      ]
+    },
+    "q226.pdf": {
+      "url": "https://media.gm.com/dld/content/Pages/news/us/en/2026/jul/0701-gmsales/_jcr_content/rightpar/sectioncontainer_0/par/download/file.res/Deliveries-Q2-2026.pdf",
+      "date": "2026-07-01",
+      "locator": "GM US deliveries, PDF p.1 LYRIQ, quarter and YTD",
+      "bytes": 205167,
+      "format": "pdf",
+      "sha256": "1215ed5137dec88b5738598da02f8f34d43a47b454b0ce1d1a8395ff35819e15",
+      "checks": [
+        {
+          "page": 1,
+          "text": "LYRIQ"
+        },
+        {
+          "page": 1,
+          "text": "QUARTER 2 2026"
+        }
+      ]
+    },
+    "q326.pdf": {
+      "url": "https://media.gm.com/dld/content/Pages/news/us/en/2026/oct/1001-gmsales/_jcr_content/rightpar/sectioncontainer_0/par/download/file.res/GM-Deliveries-Q3-2026.pdf",
+      "date": "2026-10-01",
+      "locator": "GM US deliveries, PDF p.1 LYRIQ, quarter and YTD",
+      "bytes": 204498,
+      "format": "pdf",
+      "sha256": "b44a2156bc2b2a721cb9439d6c6c9396779f7ecf21e2ab94ba6c246b53a4b4b1",
+      "checks": [
+        {
+          "page": 1,
+          "text": "LYRIQ"
+        },
+        {
+          "page": 1,
+          "text": "QUARTER 3 2026"
+        }
+      ]
+    },
+    "origins.json": {
+      "url": "https://usatradeonline.census.gov/api/reports/get_country_genealogy?dataset=hs_i",
+      "date": "2026-12-29",
+      "locator": "level 1 code 1, world and 249 countries",
+      "bytes": 119273,
+      "format": "json",
+      "sha256": "701115c4fbe49105460840707ebf691efc016bc79bb3a4933a0c2170925d5404"
+    },
+    "annual.json": {
+      "url": "https://usatradeonline.census.gov/api/reports/build-totals-report",
+      "date": "2026-12-29",
+      "locator": "2023 to October 2026, separately selected annual totals including YTD",
+      "bytes": 3114,
+      "format": "json",
+      "sha256": "1ba2ef5e335b8a5181bf5e9ce03dc8a4bbfbeb6ff15fa3c84c66f633cf90a90f",
+      "post_sha256": "605d917d4fca4197da34c671251452aab48491ebcaeab7a467000e6ef451ecdd"
+    },
+    "monthly.json": {
+      "url": "https://usatradeonline.census.gov/api/reports/build-totals-report",
+      "date": "2026-12-29",
+      "locator": "46 months, China and World Total",
+      "bytes": 34443,
+      "format": "json",
+      "sha256": "12f1cd6dddfff992496b0fba27a7a401e8feef9b2daab76426bd3417bb1ea3d5",
+      "post_sha256": "3cdd468acb48c5dc09bb8d3f5578a8163154a4687a0e014fcc34312028735a9a"
+    },
+    "broad.json": {
+      "url": "https://usatradeonline.census.gov/api/reports/build-totals-report",
+      "date": "2026-12-29",
+      "locator": "Five 850511 suffixes, 46 months",
+      "bytes": 164981,
+      "format": "json",
+      "sha256": "1e231873ea28552035c91c2ec2bbc5e7a84acfe62e2159cd195ba9dbc0f41acb",
+      "post_sha256": "fe79adf764beacef984a8a8fd5f4720c18cd537f99866ccdac07933f1079d933"
+    },
+    "partners.json": {
+      "url": "https://usatradeonline.census.gov/api/reports/build-totals-report",
+      "date": "2026-12-29",
+      "locator": "24 months, 2024 and 2025, all individual countries and world",
+      "bytes": 203279,
+      "format": "json",
+      "sha256": "267267b7999a031c3710f325ba46645664c3e34bcf09d8edd796201f5fd42f60",
+      "post_sha256": "5c06491b86acb3329d399d1592cbc6314797e26b8b762923095f6b0632ef0533"
+    },
+    "stellantis25.pdf": {
+      "url": "https://www.stellantis.com/content/dam/stellantis-corporate/investors/financial-reports/Stellantis-NV-20251231-Annual-Report.pdf",
+      "date": "2026-02-26",
+      "locator": "FY2025 annual report, key resource inflows E5-4 p.262",
+      "bytes": 8821356,
+      "format": "pdf",
+      "sha256": "c82b8f488acea70725b6faae8a1273acd734a8e0a8f0cafe36778a7a885d3f73",
+      "checks": [
+        {
+          "page": 5,
+          "text": "February 26, 2026"
+        },
+        {
+          "page": 262,
+          "text": "rare earths for permanent magnets used for"
+        },
+        {
+          "page": 262,
+          "text": "e-drive motors"
+        }
+      ]
+    },
+    "mp10q.pdf": {
+      "url": "https://s25.q4cdn.com/570172628/files/content_files/10Q-MP-Q3-2026-Earnings-FINAL.pdf",
+      "date": "2026-11-05",
+      "locator": "Q3 2026 Form 10-Q, accession 0001801368-26-000057, revenue p.23 and liquidity p.46",
+      "bytes": 694506,
+      "format": "pdf",
+      "sha256": "283394e4fd8d78427ad7cd391aa34e09e48bdfe6f73b70b7e425202ea2d9dc91",
+      "checks": [
+        {
+          "page": 23,
+          "text": "NdPr metal produced at the Independence Facility"
+        },
+        {
+          "page": 46,
+          "text": "deliveries of saleable finished magnets to GM during the fourth quarter of 2026"
+        },
+        {
+          "page": 55,
+          "text": "November 5, 2026"
+        }
+      ]
+    }
+  }
+}
