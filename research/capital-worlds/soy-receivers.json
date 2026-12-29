@@ -1,0 +1,84 @@
+{
+  "unit": "tonnes, 2025 less 2024. Positive imports in both years outside China.",
+  "rows": 480,
+  "additional_origin_rows": 1004,
+  "China_US_to_Brazil": {
+    "2018": {
+      "floor_fixedfloor_cap": [3400432, 8386809, 15154271],
+      "common_other": 4986377,
+      "zero_at_ppm": null
+    },
+    "2025": {
+      "floor_fixedfloor_cap": [0, 508156, 5333109],
+      "common_other": 7865113,
+      "zero_at_ppm": 64609
+    }
+  },
+  "missing_kg": 14,
+  "single_columns": ["markets", "2024 non-China export ppm", "2025 ppm", "import change", "export change"],
+  "overlap_open": "US up, Brazil down. Both China margins. Untested legs unrestricted.",
+  "before_import_checks": 2331584,
+  "single": {
+    "US": [49, 838271, 813551, 2906361, 3838946],
+    "Brazil": [28, 599903, 602682, -1490591, -2061498],
+    "overlap_open": 1814699
+  },
+  "single_measured": {
+    "US": [41, 638078, 601618, 1737641, 2380869],
+    "Brazil": [25, 574028, 597943, -958290, -1488998],
+    "overlap_open": 1886750
+  },
+  "unmatched": "Markets and tonnes with receiver minimum above joint cap. Shift both export series earlier.",
+  "pair_columns": ["importers", "exporters", "both (before China cap)"],
+  "both": {
+    "markets": 18,
+    "US_coverage_ppm": [457991, 443383],
+    "Brazil_coverage_ppm": [556579, 552509],
+    "import_change_US_BR_world": [1792514, -1627090, -285453],
+    "export_change_US_BR": [2063584, -2063877],
+    "US_up_BR_down": [1228139, 861332, 707884],
+    "receiver_floor_one_net_exit_or_entry": 6776,
+    "fix_common_floor": 748964,
+    "complete_without_estimates": 8,
+    "unmatched_shift_0_to_3": [[1, 164148], [0, 0], [0, 0], [0, 0]],
+    "using_UN_exporters": [1, 141487],
+    "allow_other_turnover": [0, 0],
+    "positive_joint_markets": 5,
+    "joint_without_largest": 204740,
+    "BR_up_US_down": [0, 60906, 0]
+  },
+  "measured_routes": {
+    "markets": 13,
+    "US_coverage_ppm": [260404, 232356],
+    "Brazil_coverage_ppm": [513036, 536284],
+    "import_change_US_BR_world": [623129, -922365, -315293],
+    "export_change_US_BR": [567660, -1288170],
+    "US_up_BR_down": [704591, 286138, 204740],
+    "receiver_floor_one_net_exit_or_entry": 0,
+    "fix_common_floor": 245912,
+    "complete_without_estimates": 8,
+    "unmatched_shift_0_to_3": [[1, 164148], [0, 0], [0, 0], [0, 0]],
+    "using_UN_exporters": [1, 141487],
+    "allow_other_turnover": [0, 0],
+    "positive_joint_markets": 4,
+    "joint_without_largest": 115765,
+    "BR_up_US_down": [0, 0, 0]
+  },
+  "measured_all": {
+    "markets": 8,
+    "US_coverage_ppm": [164887, 139596],
+    "Brazil_coverage_ppm": [350660, 357594],
+    "import_change_US_BR_world": [328001, -1148077, -811093],
+    "export_change_US_BR": [128412, -1084193],
+    "US_up_BR_down": [615389, 142772, 115765],
+    "receiver_floor_one_net_exit_or_entry": 0,
+    "fix_common_floor": 188570,
+    "complete_without_estimates": 8,
+    "unmatched_shift_0_to_3": [[1, 164148], [0, 0], [0, 0], [0, 0]],
+    "using_UN_exporters": [1, 141487],
+    "allow_other_turnover": [0, 0],
+    "positive_joint_markets": 3,
+    "joint_without_largest": 34835,
+    "BR_up_US_down": [0, 0, 0]
+  }
+}

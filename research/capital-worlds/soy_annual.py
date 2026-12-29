@@ -43,6 +43,10 @@ def read(path, reporter, period, line=False):
     data = json.loads(path.read_bytes(), parse_float=Decimal)
     rows = data["data"]
     require(not data["error"] and 0 < len(rows) == data["count"] < 500, "Empty or capped result")
+    return dimensions(rows, reporter, period, line)
+
+
+def dimensions(rows, reporter, period, line=False):
     frequency = "A" if period < 10000 else "M"
     for r in rows:
         require(
@@ -64,8 +68,12 @@ def read(path, reporter, period, line=False):
 def trade(folder, reporter, period, *, imports=None):
     """Require an additive World row. Keep estimated kg, recording their volume."""
     rows = read(folder / f"un-{reporter}-{period}.json", reporter, period)
-    year = period if period < 10000 else period // 100
     flow = "M" if (reporter == CN if imports is None else imports) else "X"
+    return reconcile(rows, period, flow)
+
+
+def reconcile(rows, period, flow):
+    year = period if period < 10000 else period // 100
     mass, dollars, estimated = {}, {}, {}
     for r in rows:
         partner = r["partnerCode"]
