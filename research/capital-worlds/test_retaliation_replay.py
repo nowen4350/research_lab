@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import retaliation_replay as replay
 from retaliation_data import PRIVATE
-from retaliation_verify import flows, paired, partner_check, quick, rankings
+from retaliation_verify import flows, menus, paired, partner_check, quick, rankings
 
 
 def test_offline_without_inputs(monkeypatch, tmp_path):
@@ -84,3 +84,17 @@ def test_timing_and_gains_recompute():
     p["origins"]["2025"]["tonnes"]["gross_down"] += 10
     with pytest.raises(ValueError, match="Unbalanced"):
         partner_check(p, a)
+
+
+def test_strict_failure_and_missing_menus_remain_visible():
+    out = quick()
+    out["alignment"]["strict"] = True
+    with pytest.raises(ValueError, match="hidden"):
+        partner_check(out["partners"], out["alignment"])
+    x = out["scope"]["2023_mar"]["near"]
+    x["slots"]["amount"]["fewest"] = 0
+    with pytest.raises(ValueError, match="preference"):
+        menus(out)
+    x["uniform"]["share"]["fixed"]["half"]["exclude"] = x["uniform"]["families"] + 1
+    with pytest.raises(ValueError, match="family"):
+        menus(out)

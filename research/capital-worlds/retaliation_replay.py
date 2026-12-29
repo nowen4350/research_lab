@@ -117,6 +117,11 @@ def rebuild(root):
     partners = beef.report(root, codes, reporters, imports)
     confirm("partners", partners)
     confirm("alignment", arrivals.reconciliation(root, codes, reporters, partners))
+    from retaliation_robust import extra
+
+    preference, scope = extra(root, records, maps, rates)
+    confirm("preference", preference)
+    confirm("scope", scope)
 
 
 def run(root=None):
@@ -133,7 +138,7 @@ def run(root=None):
         sum(x["bytes"] for x in files.values()),
         "bytes",
     )
-    print("Seven commitments and", len(data), "reports checked")
+    print("Nine commitments and", len(data), "reports checked")
     for case in ("both", "canada"):
         result = data["choice"]["composition"]["2023"][case]
         print(

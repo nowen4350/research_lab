@@ -4,6 +4,8 @@ import json
 
 import retaliation_beef_plan as meat
 import retaliation_dispatch as dispatch
+import retaliation_preference_plan as choices
+import retaliation_scope as national
 from retaliation_data import HERE, SEAL, sha
 from retaliation_mirror_plan import MIRROR
 from retaliation_plan import FLOW_FILES, LOCK, MONTHS, PAIRS
@@ -22,6 +24,8 @@ OUTPUTS = (
     "access",
     "partners",
     "alignment",
+    "preference",
+    "scope",
 )
 
 
@@ -43,6 +47,8 @@ def locks():
     for locked, keys in (
         (json.loads(meat.LOCK.read_bytes())["methods"], meat.RULES),
         (json.loads(dispatch.SEAL.read_bytes())["methods"], dispatch.METHODS),
+        (json.loads(choices.SEAL.read_bytes())["methods"], choices.PREMISES),
+        (json.loads(national.SEAL.read_bytes())["methods"], national.RULES),
         (json.loads(SHORTLIST.read_bytes())["methods"], EXTRA_METHODS),
         (source["files"], LOCKED),
         (flow["files"], FLOW_FILES),
@@ -345,6 +351,53 @@ def partner_check(partners, alignment):
         )
 
 
+def menus(data):
+    summary = json.loads(choices.SEAL.read_bytes())["menus"]
+    screens = json.loads(national.SEAL.read_bytes())["menus"]
+
+    def check(result, n):
+        require(result["n"] == n, "Changed eligible baskets")
+        if not n:
+            require(result == {"n": 0}, "Missing support")
+            return
+        for key in ("amount", "share"):
+            x = result[key]
+            require(
+                0 <= x["both"]["exclude"] <= x["both"]["better"] <= x["fewest"] <= n
+                and x["exact"] == (x["fewest"] == 0)
+                and 0 <= x["first_weight"] <= 1
+                and x["min_bps"] >= 0,
+                "Inconsistent preference summary",
+            )
+            for m in x["fixed"].values():
+                require(
+                    x["fewest"] <= m["better"] <= n
+                    and x["both"]["exclude"] <= m["exclude"] <= min(m["better"], result["families"])
+                    and x["min_bps"] <= m["bps"],
+                    "Invalid family exclusions",
+                )
+
+    for case, measure in summary.items():
+        other = data["falsifiers"]["exact"][case]
+        require(
+            measure["within_budget"] == other["alternatives"]
+            and measure["sizes"]["near"] == other["near"],
+            "Changed budget",
+        )
+        for rule, size in measure["sizes"].items():
+            check(data["preference"][case][rule], size)
+            counts = screens[case]["counts"][rule]
+            require(
+                max(counts["industry"], counts["heading"])
+                <= counts["slots"]
+                <= counts["uniform"]
+                <= size,
+                "Non-nested scope",
+            )
+            for k, n in counts.items():
+                check(data["scope"][case][rule][k], n)
+
+
 def quick():
     source = locks()
     data = {name: json.loads(published(name).read_bytes()) for name in OUTPUTS}
@@ -358,4 +411,5 @@ def quick():
     flows(data["impact"], data["mirror"])
     supplementary(data["shortlist"], data["access"], data["impact"])
     partner_check(data["partners"], data["alignment"])
+    menus(data)
     return data

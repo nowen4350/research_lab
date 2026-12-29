@@ -1,6 +1,7 @@
 """Constructed line splits, rates and industry differences."""
 
 import pytest
+from retaliation_robust import national_check
 from retaliation_scope import filters
 
 
@@ -39,3 +40,14 @@ def test_only_one_rate_within_each_changed_chapter():
     assert not any(out.values())
     with pytest.raises(ValueError, match="Missing"):
         filters(set(info), [a, b], [(c, d)], info, national, {a: {10}})
+
+
+def test_transfer_items_one_by_one():
+    a, b, c = "112211", "112212", "112233"
+    keys = [a + "00", a + "10", b + "00", b + "10", c + "00"]
+    options = [(b,), (c,)]
+    assert national_check(keys, {10: keys[:2]}, [a], options) == {(b,)}
+    assert not national_check(keys, {10: [keys[0]], 15: [keys[1]]}, [a], options)
+    assert not national_check(keys, {10: [keys[0]]}, [a], options)
+    with pytest.raises(ValueError, match="Ambiguous"):
+        national_check(keys, {10: keys[:2], 15: keys[:1]}, [a], options)
