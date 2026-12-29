@@ -20,7 +20,7 @@ from steel_balance_sources import (
     verify,
 )
 from steel_balance_trade import trade
-from steel_balance_users import buyer_ranges, packer, producer, service_evidence
+from steel_balance_users import buyer_ranges, delivery_contrast, packer, producer, service_evidence
 from trade_forecast_data import check
 
 PUBLIC = HERE / "steel_balance_results.json"
@@ -186,6 +186,7 @@ def build(root):
             "both_q2_2020_to_2023": [d["single"][q] + d["double"][q] for q in (1, 5, 9, 13)],
         },
         "buyer_count_intersections": buyer_ranges(),
+        "otif_nonsubject_minus_domestic_pp_by_common_rater_count": delivery_contrast(),
         "purchasers": {
             "periods": [*FINAL[:3], "2023H1"],
             "purchases_short_tons": d["purchases"],

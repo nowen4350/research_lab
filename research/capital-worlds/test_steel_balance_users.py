@@ -3,6 +3,7 @@
 import json
 from collections import defaultdict
 from datetime import datetime
+from fractions import Fraction
 from hashlib import sha256
 from itertools import product
 from types import SimpleNamespace
@@ -41,6 +42,37 @@ def test_declining_demand_and_service_shortfalls_can_coexist():
     assert review["common_otif_raters_out_of_14"] == [6, 9]
     assert R["reported_supplier_tons"]["gap_at_conflicting_target"] == 62500
     assert R["reported_supplier_tons"]["gap_at_each_target_less_10pct"] == [55500, 60000]
+
+
+def test_constraint_change_is_bounded_with_demand_down_and_no_assumed_identities():
+    table = R["buyer_count_intersections"]["final_2024_n26"]
+    assert table["pre_constraints_and_post_none"] == [15, 18]
+    assert table["china_and_pre_constraints"] == [4, 12]
+    assert table["china_and_post_no_constraints"] == [9, 12]
+    assert table["china_and_pre_constraints_and_post_none"] == [1, 12]
+    assert table["domestic_and_china_and_post_none"] == [4, 12]
+    assert table["pre_constraints_and_post_none_and_market_down_2022_23"] == [4, 15]
+    assert table["pre_constraints_and_post_none_and_end_demand_down_overall"] == [2, 13]
+    assert table["can_maker_and_pre_constraints_and_post_none"] == [4, 15]
+    assert table["sought_less_2023_and_post_none"] == [5, 8]
+
+
+def test_rating_limits_attainable_at_every_binary_response_count():
+    # All subsets of the same size are equivalent up to permutation.
+    for n in range(1, 7):
+        for k in range(1, n + 1):
+            possible = defaultdict(set)
+            for ratings in product((0, 100), repeat=n):
+                possible[Fraction(sum(ratings), n)].add(Fraction(sum(ratings[:k]), k))
+            for mean, values in possible.items():
+                assert users.overlap_average(n, k, mean, 0) == (min(values), max(values))
+    with pytest.raises(ValueError, match="overlap"):
+        users.overlap_average(9, 10, 50, 0)
+    results = R["otif_nonsubject_minus_domestic_pp_by_common_rater_count"]
+    assert results == users.delivery_contrast()
+    assert results["6"] == [-44.62, 53.48]
+    assert all(lo < 0 < hi for lo, hi in list(results.values())[:-1])
+    assert results["9"][0] > 0
 
 
 def test_march_cutoff_without_partial_years():

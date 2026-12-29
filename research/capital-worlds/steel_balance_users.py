@@ -1,7 +1,9 @@
 """Separate a packer's reported material use from national supply and customer service."""
 
 import json
+import math
 import re
+from fractions import Fraction
 from hashlib import sha256
 
 from pypdf import PdfReader
@@ -116,6 +118,36 @@ def intersection(n, *counts):
     return [max(0, n - sum(n - t for t in counts)), min(counts)]
 
 
+def overlap_average(n, common, mean, radius):
+    """Limits on the common subgroup's mean. Each rating is between 0 and 100."""
+    check(
+        1 <= common <= n and 0 <= mean <= 100 and radius >= 0,
+        "Invalid rating or overlap",
+    )
+    # Put the unpaired ratings at 100 (lower bound) or zero (upper bound)
+    # with truncation to the feasible support of the paired observations.
+    return (
+        max(0, Fraction(n * (mean - radius) - 100 * (n - common), common)),
+        min(100, Fraction(n * (mean + radius), common)),
+    )
+
+
+def delivery_contrast():
+    """Sensitivity to unknown composition of the two 2023 purchaser groups.
+
+    Assume equal weights within each source and rounding to nearest 0.1 pp.
+    Using counts alone permits 6 to 9 common raters. A contrast is foreign
+    minus domestic among the SAME raters. No pairing between suppliers is needed.
+    """
+    lo, hi = intersection(14, 9, 11)
+    ranges = {}
+    for k in range(lo, hi + 1):
+        a, b = overlap_average(9, k, Fraction("64.4"), Fraction("0.05"))
+        c, d = overlap_average(11, k, Fraction("73.9"), Fraction("0.05"))
+        ranges[str(k)] = [math.floor(100 * (c - b)) / 100, math.ceil(100 * (d - a)) / 100]
+    return ranges
+
+
 def buyer_ranges():
     """One common respondent universe per calculation. Never match across inquiries."""
     return {
@@ -129,6 +161,21 @@ def buyer_ranges():
             "domestic_and_china": intersection(26, 21, 12),
             "can_maker_and_china": intersection(26, 15, 12),
             "can_maker_and_domestic_and_china": intersection(26, 15, 21, 12),
+            # Same 26 respondents before and after the January 2023 filing.
+            # Count explicit reports only. Missing answers are never promoted.
+            "china_and_pre_constraints": intersection(26, 12, 18),
+            "china_and_post_no_constraints": intersection(26, 12, 23),
+            "china_and_pre_constraints_and_post_none": intersection(26, 12, 18, 23),
+            "domestic_and_china_and_post_none": intersection(26, 21, 12, 23),
+            "pre_constraints_and_post_none": intersection(26, 18, 23),
+            "can_maker_and_pre_constraints_and_post_none": intersection(26, 15, 18, 23),
+            "pre_constraints_and_post_none_and_market_down_2022_23": intersection(
+                26, 18, 23, 8 + 7
+            ),
+            "pre_constraints_and_post_none_and_end_demand_down_overall": intersection(
+                26, 18, 23, 11 + 2
+            ),
+            "sought_less_2023_and_post_none": intersection(26, 8, 23),
         },
         "review_2024_n22": {
             "can_maker_constraints_no_declined_acceptance": intersection(22, 12, 17, 18),
@@ -164,6 +211,43 @@ def service_evidence(folder):
     require(final(64), "8.5 percent", "10 percent tolerances")
     require(final(107), "26 usable", "Fifteen", "8.5 million short tons", "more than once")
     require(final(107), "21 purchased domestic", "12 from China", "Fifteen purchasers are can")
+    require(
+        final(126),
+        "supply constraints since January 2020",
+        "18 of 26 purchasers reported that they had experienced",
+        "before the filing of the petition on January 18, 2023",
+    )
+    require(final(127), "delays, refusals, and allocation limits", "primarily in 2020 and 2021")
+    require(
+        final(129),
+        "post-petition period",
+        "23 of 26 purchasers indicated that there have been no supply constraints",
+    )
+    require(
+        final(146),
+        "Table II-15",
+        "Fluctuate down Steadily decrease",
+        "Domestic demand: 2022-23 Purchasers 0 4 3 8 7",
+        "products: All years Purchasers 1 2 3 11 2",
+    )
+    require(final(135), "little to no effect", "Five purchasers", "ten indicated")
+    require(
+        final(161),
+        "Table II-25",
+        "Superior Comparable Inferior",
+        "Availability – product >45 inches U.S. vs China 0 2 6",
+        "Delivery time U.S. vs China 7 4 1",
+        "Reliability of supply U.S. vs China 4 7 2",
+    )
+    require(final(152), "all of the specifications for four purchasers")
+    require(final(153), "did not supply totals")
+    require(final(154), "10 of 20", "United States 6 10 6 0 4")
+    require(final(130), "differs by contract")
+    for page in range(414, 422):
+        text = final(page)
+        require(text, f"Table F-{1 + (page - 414) // 2}", "three largest contracts")
+        rows = [line.split() for line in text.splitlines() if line.startswith("*** ")]
+        check(rows and all(set(row) == {"***"} for row in rows), "Review contract quantities")
     require(final(256), "sought any additional volumes", "table V-4")
     require(final(413), "Eighteen purchasers", "0-25 percent")
     later = pages(folder / "pub5507.pdf")
