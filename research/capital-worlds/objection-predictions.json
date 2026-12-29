@@ -1,0 +1,394 @@
+{
+  "code_sha256": {
+    "objection-protocol.md": "032e8cf2f23adca236f2ec251251bbf1ec46d5bdf402ab96af3e2295d894d8e9",
+    "objection_archive.py": "164dac329ef6f9b7ef9adce44fb8cde3ee32d89f1cada9de3396581dfb09d151",
+    "objection_game.py": "501d9ee00b55662db5ea95c587e43b909e68aad83c4cbb25367b8e654e51d316",
+    "objection_history.py": "d7e321b28f36d9b7d5ab54b822dde86f3726c7e2df974d86b617012a722df30f",
+    "objection_inputs.py": "ed65aaccbc1982275ca09e3d127ba395d98d105dfcd97d685dfbeef4ffe3572b",
+    "objection_lock.py": "1593ef09b68430236105b6c79776cc04922a3be462e54e0ba615f6499d6b7bb8"
+  },
+  "core": {
+    "new.zip": "22c482fbea155aaa89aa986a88ed97cafdd64da6adcc23bef9267047d098f89b",
+    "old.zip": "4105bdcb6acfa192814e76d57fd2fe0eb554957b7a3f917a2dd4fbfe47d9fabf",
+    "table.xlsx": "6edb6d8bbf8358285175b636f708fcece893a92c157dda85934d05b22206ae16"
+  },
+  "current": {
+    "depth": "c18b69caec35d74b78c262b5d154dbc5405f362221aebf803e99018ea13ab510",
+    "diagnostics": {
+      "adaptive": [
+        555,
+        0.0007511206579671192,
+        0.0
+      ],
+      "charge": [
+        334,
+        0.0019152549646764272,
+        0.0
+      ],
+      "frequency": [
+        0,
+        0.0,
+        0.0
+      ],
+      "full": [
+        353,
+        0.0004053578414442427,
+        2.7461366514103247e-13
+      ],
+      "game": [
+        310,
+        0.00033636302178319255,
+        3.198552533945076e-13
+      ],
+      "maximum": [
+        292,
+        0.0002307241782365521,
+        3.489430966396867e-13
+      ],
+      "pivotal": [
+        293,
+        0.0008790920127192958,
+        3.640976409258201e-13
+      ],
+      "rate": [
+        0,
+        0.0,
+        0.0
+      ],
+      "reverse": [
+        323,
+        0.0005663313590925922,
+        1.4915846335838978e-13
+      ],
+      "rich": [
+        406,
+        0.000200052809659306,
+        0.0
+      ],
+      "scale": [
+        148,
+        0.0019439503691272009,
+        0.0
+      ],
+      "shares": [
+        314,
+        0.0008162520905548032,
+        3.300137940698278e-13
+      ]
+    },
+    "features": "4d27336818fbf1a28f8ea7432dcfa5d8f7cb12de0b112e34034c4173360fef58",
+    "fit": {
+      "adaptive": "62fc2161aaa6e3e0f348a677d93a6b830b809a46967908e098fb6289e8911de9",
+      "charge": "6f25d1a8b0b423530aed0f824773ce944ddc2a84dc1259e137b93374353c251d",
+      "frequency": "ad214dfebcdd5350f58b4cfcdf6863d45e210d089bf6b2c8eeacdde5f35d65d3",
+      "full": "c225a5c0d888fab6083365605b0b745e262143606c65205be94af6245f14ea4f",
+      "game": "d448b3c854e253b24faf5cbf75533b375270725dcce9e6d604b3ca20b72e5e85",
+      "maximum": "77be3aee9ee1f98921bcba12b6ebab073be3458aea50d6c3aaca1b638f997e07",
+      "pivotal": "0c316a578a2d9efdc3db38d7d96ec40654cdcb9d25530c98c9eb20e86e41fc3b",
+      "rate": "04a619a5c73f55d2351e1f53261baff1b7c774fc40ad75858f7a07d0105d18b2",
+      "reverse": "dbd46f323c1e695f51bc88ac15042736343e72d602fffd101950af614712c890",
+      "rich": "7682b26f7e7ada9410090c5ff03ce9b91ba0d2ab7d85531e228f6393aae767ce",
+      "scale": "e5ea200fa6460cc57b1346ea15b27c6912c507d465762f4cc4545378108abbd5",
+      "shares": "0cd1024ec5436fe8e70bfa53e65bf5df74b74bb49d1c5f90b74b9d3f1a4168c6"
+    },
+    "future": 2868,
+    "held": {
+      "adaptive": "0a6d9c709b84ce58e4d6fa512808392b01e1d489514b229b39852342718a6695",
+      "charge": "6c2670c32f7f9f979df69eecf6fdee7f2416ee366847bcc277ced0694c065c7c",
+      "frequency": "9ca24975263f3afc15033f398266d1b47bc63a7be40901ddf8ed7bcf94d9a2a9",
+      "full": "ea0e0ce09d60bb39fa4144ab135d49cd43c3f3783c7def292fd859368406985c",
+      "game": "dfb5b67b7372e954582a9bdec43e43b3343b9570a6fddc6168c72b673098cb11",
+      "maximum": "f6c011cc9292d2dc9ed9d6b7372b4c97231d52634602d991f1ac461edb976785",
+      "pivotal": "937ab0dd96e854366f8ab3eeae6cf3ebd3448bf7fff7952b0a8876c9669bf50c",
+      "rate": "cc5b49f217a4b0a9bb2e1727bbc1b22232ef20c7248ed11312d0defccef5535a",
+      "reverse": "f9c837a2ab33ae5f0c3b71756aad1aaed971df35e3da3562bd1388e9f3a1f6f6",
+      "rich": "375b9a2f90e8bd13a46bcfcee30854d05c46353b30fe1e9713c230389758b159",
+      "scale": "a7581a6f8ffd1ab4ff89a730820ec654ae79574df8ae6eeb30eaefa42baf8076",
+      "shares": "9a8d2d9b859d3a3741766ca8b7d59762e1db170a3d00b372fb4d4657d850dcc0"
+    },
+    "loads": "07f7cd12fb197f7509941115c6bd8706e697ade6f509e8687b9eeda3d8349ecd",
+    "order": "05fabbfef4d2a2b12758c5d529f9459af6799f5c2cd210bd2c1822bf1523e64b",
+    "parameters": {
+      "adaptive": "cba0b73744f1a0fed6c7413c4f33d9a29ee05e958a27d8d6e3aaff062e6bf28b",
+      "charge": "22808fbefbf4499ea26630a178ec0018635daf6e0ee24a131c1ddd0c4d8d2e15",
+      "frequency": "91d6039a01f57163ec02db197e5481ffc170187e262006fa833b26f0cc064633",
+      "full": "56d721b9011664d1b27b9236759dca8419f4525f815fbb360469be0e805de022",
+      "game": "d520cfac1a4d59083bccaf4addb7d3baab7e52de8d8720b0331ff8c529accfe3",
+      "maximum": "fb4db597c6c3b082dd7beafb960a018536b7ca4f707ad993f9f4c6b72a0929f5",
+      "pivotal": "bcffe7a46431e724ed4af78a501a362cf16c210d2341ebca567b8b97b5936909",
+      "rate": "a9378121ae28e10dc79acc3987627ac3b54778cfb5e784245a20d204c4b45325",
+      "reverse": "e60d514273fc82d8d41e66939a27c3628a1b2c3276ebbeee9d503b628e03dc92",
+      "rich": "92d34a2a4128b0e98f83c639e0cfdde4efd54254e6f64904b80934d93899cef0",
+      "scale": "283787328c9af3ed9f14d3e1ae28dbe0e01bbb4dc387a8fb6a7ff38f0119cbfc",
+      "shares": "d047e641f3145b12899945d147ccdd0039f97cdc0aebbd1ad2eb8fa5b28c7d51"
+    },
+    "training": 20637,
+    "training_events": [
+      1493,
+      1080,
+      512
+    ],
+    "training_y": "86c17e2b74be0b32ff7d05e21e32071b393b57535bb574cbb5186cb5687e8a1d"
+  },
+  "definition": "Row-major little-endian f64 with ASCII Python shape tuple prefix",
+  "development": {
+    "links": "a5d0e9a9143af14071f45d2295ca8f58d686b4539a1a91e134c43f79397c1b55",
+    "portal": "abaa80ca0ad94a2e704b636143f7e41305ca34c1e1502c94e368acad4ad1f0a6",
+    "requests": "d62ae682518312825c31f00398b331a1febc436e312c9f6312bda7085f6df264"
+  },
+  "models": [
+    "rate",
+    "scale",
+    "frequency",
+    "adaptive",
+    "rich",
+    "pivotal",
+    "charge",
+    "game",
+    "full",
+    "shares",
+    "maximum",
+    "reverse"
+  ],
+  "old": {
+    "depth": "c18b69caec35d74b78c262b5d154dbc5405f362221aebf803e99018ea13ab510",
+    "diagnostics": {
+      "adaptive": [
+        400,
+        0.0010321434647510008,
+        0.0
+      ],
+      "charge": [
+        347,
+        0.002813407804211243,
+        0.0
+      ],
+      "frequency": [
+        0,
+        0.0,
+        0.0
+      ],
+      "full": [
+        389,
+        0.0004091903070855274,
+        2.3042678876095124e-13
+      ],
+      "game": [
+        339,
+        0.0012695018713121398,
+        1.7141843500212417e-13
+      ],
+      "maximum": [
+        307,
+        0.0023440389141655693,
+        2.0233814623793478e-13
+      ],
+      "pivotal": [
+        313,
+        0.00046391929295075407,
+        1.940114735532461e-13
+      ],
+      "rate": [
+        0,
+        0.0,
+        0.0
+      ],
+      "reverse": [
+        331,
+        0.0025506973011650835,
+        2.5701663020072374e-13
+      ],
+      "rich": [
+        424,
+        0.0005828678618621241,
+        0.0
+      ],
+      "scale": [
+        153,
+        0.002649331150365253,
+        0.0
+      ],
+      "shares": [
+        311,
+        0.000812538081832237,
+        2.0433654768226006e-13
+      ]
+    },
+    "features": "94b4fb472daf1048559ccbca2f9003bd0375ae140a6d69130a0ea71c17f57665",
+    "fit": {
+      "adaptive": "d74d46c0863984eb15318481e3c4715678dcb6341e00421d2de1048f7bad6c2e",
+      "charge": "36add998d9baca7d4fdd4e78d61d8c3f68abe562286b16bd4db634460bbec1a9",
+      "frequency": "14c64cbef89ee73eb1c3c32873372ad9496a4619c329307ea72242750b63ea9d",
+      "full": "806fc843337846ec9efe3964ac4d18f7034af05248acf701a65de5b647d5c0ef",
+      "game": "06e73395dbd1769becbb9071f2391e3213d3e2cc12272767ea8de6f0478a2830",
+      "maximum": "b435262bbcd5e43b3e783b38a80d9a4359c8d5a834620bf2c50c7f9ceccf5e62",
+      "pivotal": "0efd3e07c77d4ce58888a87d584a1fd2e806c1fbd7c0c7f0f77de5ea0dfe3b99",
+      "rate": "dcf5f2dd0d95edc4ff04a17a3449ece5d70b1f8ccf1f71db06998d089c6f06e1",
+      "reverse": "600e205d4147c72d0c2cbe6cd0c140bf4a2cafa87deba99a7724b283e7d9c012",
+      "rich": "eae2cb238310688600d635748f75670595a8c436b1edcbf695a00f00dcb82618",
+      "scale": "6bf6cdf121a6b933470536a387eef7b57dfad301066c430c9b8a89287e288ebe",
+      "shares": "4285c2fcb495a93ea0da9501fa590bdfbe170769caf6927dfd63ced2d6b67bfc"
+    },
+    "future": 2868,
+    "held": {
+      "adaptive": "8b9f702901a85eb53258556a73138e83ca5ac116c7ef5f9b4720e3890840f4cb",
+      "charge": "df76cae5d79a41799ac4e6638afb660da74c05caf94a4cff69e6559e4c10b735",
+      "frequency": "1dad25b2500d9945a44d185fc423b1dd0788fd0ad44eef963c1327f636ea9b8f",
+      "full": "408052457f452c3a6ea075020ad3150ac0dfff15a5dceae0f3f84520bbf87f27",
+      "game": "2d6adb0143106cdc69e4e711e88b9748077abcd94102270c54f5d4fd115b7fe2",
+      "maximum": "ba5a91d0b43d5b544f4ed2c0beb9e58712bcd64d983d0934b434119e869e9ac7",
+      "pivotal": "1a09a50e01d4b8bb6107f83c85ccb7a1b1b041e52f8a6bfcba34419f516dc041",
+      "rate": "c69fb4e1de0f80a668207a08f838ea6bf4ef8f0ac1236a689ed059f279e16e2b",
+      "reverse": "a177c9f671c3c95915965401797ad601c02d9e8e17c25e8031906db714728849",
+      "rich": "5974107c6170cf1b5feccb3543557f3defa5620297d5eda91584a4ccdad7a452",
+      "scale": "219c08ada3232a8d8b421b26cfdd8a6b310924581e5b73f3a18bd7d80f00194d",
+      "shares": "4fe3342f04265536e2d0501a12b8be6b1317d4e9a19da73ca38e6e8b2d279d79"
+    },
+    "loads": "ccbf62699ffee4c848ff557e754bcd1d33714c8fdeac7a309c33cfd8e95aaf98",
+    "order": "05fabbfef4d2a2b12758c5d529f9459af6799f5c2cd210bd2c1822bf1523e64b",
+    "parameters": {
+      "adaptive": "478a4cb6d1a31de061c3dbb2a05e724df38f757865fe3860ae40bb34ae322225",
+      "charge": "4489d3c396e788af61ded4a1a5c896d6f697152f10f012aa2040c1603312fff5",
+      "frequency": "91d6039a01f57163ec02db197e5481ffc170187e262006fa833b26f0cc064633",
+      "full": "9dda6fed9f36dfd4e4d3a7c5a0204a4f9842faba9f952872726eac19ea6dd30d",
+      "game": "2c5fae22ee5d05dad6a2a5a435e156d566f68611167307393e413d8803d62bd8",
+      "maximum": "d2f9287e50aa4e36d1aedf29969e2efcb93ea8093684e8d5f0e857db4d81bc5a",
+      "pivotal": "39beefd0803c327b13da627563059f886f8a7a06878dab6b2fa013caa20c1459",
+      "rate": "b49c16322dfce94a56c90ca16f3e5ac1721957188c5d505e6666f5b911c9ba77",
+      "reverse": "e9db3ddde4b4699946da9118371f28dce75b215b363af6ed555544f5af8cc77f",
+      "rich": "6779439b2bc6be1a8c6b2c8a9ca697edc75782df030f40eda51a760a70d71a55",
+      "scale": "532f3fa425bf32933a375bc4063e20b60ef589808fa706ce8f513e89867fab70",
+      "shares": "3737253f0580b22ec182865ba03a05bb20e93f6f3140ef23ab49280ba3f985e7"
+    },
+    "training": 20637,
+    "training_events": [
+      2298,
+      1288,
+      658
+    ],
+    "training_y": "30cfb67c24f82f89c65b0b0fa8c1517a523c0b79c7875d87ae502995bdf27d90"
+  },
+  "portal": {
+    "depth": "d2ffe15676fd12a98a9884225233258c2ef98af6f1b9711442d60ba2d2e22b02",
+    "diagnostics": {
+      "adaptive": [
+        216,
+        7.267550371592435e-05,
+        0.0
+      ],
+      "charge": [
+        146,
+        0.00019166077461973963,
+        0.0
+      ],
+      "frequency": [
+        0,
+        0.0,
+        0.0
+      ],
+      "full": [
+        198,
+        0.00012678341068014798,
+        3.3140157285060923e-13
+      ],
+      "game": [
+        216,
+        0.0003604553466521332,
+        2.923217223838037e-13
+      ],
+      "maximum": [
+        210,
+        7.194105696095576e-05,
+        2.894351425197783e-13
+      ],
+      "pivotal": [
+        218,
+        0.00010672652902932178,
+        2.845501612114276e-13
+      ],
+      "rate": [
+        0,
+        0.0,
+        0.0
+      ],
+      "reverse": [
+        194,
+        0.00033463083625911993,
+        2.76445533131664e-13
+      ],
+      "rich": [
+        270,
+        0.0004325456715397191,
+        0.0
+      ],
+      "scale": [
+        85,
+        0.000176468589957679,
+        0.0
+      ],
+      "shares": [
+        196,
+        0.0006818216527312293,
+        2.9198865547641617e-13
+      ]
+    },
+    "features": "efa070f533caf746141e2dd89ddf172359ae2caddee9d44eaf9997ed5006e06c",
+    "fit": {
+      "adaptive": "8dddb1d0938923ec4f7e69e8848e165d3bd998349971ded3a29589c6396ccdb0",
+      "charge": "3513d5a9d4f4206b3a863e1f8017ad1bfaea96c04fde1a141cf4672452375d35",
+      "frequency": "2576f30678d48ae6106f1cde76f81fd2ab6f3cce6c9f76562bb3bc087fd2fe2e",
+      "full": "9114aa8d5f4d6d5dc3fa1179b85a4981acabb06ef51f82ae6e5ae216671c9e70",
+      "game": "e9566a3e81befbd14807d9bb3a965a735260c86cf371a7370f966fc05fe0c305",
+      "maximum": "75dfb8df20dada7ba439bdbccca7815d7f343c0588e5cb6f2ab3b9f839599737",
+      "pivotal": "04c6d5980007eafdbf688e85a72a8366fb2c3952d3663f6653091f9e2a36b38d",
+      "rate": "a11ae8c8f7a363edcb6f706f78f23f2c5b3ce4b7db18e0e595fe484967934747",
+      "reverse": "8859efa337608222c4b4b1138e6a6cc44208627ea347b06a0fa5fe98ac83402e",
+      "rich": "ae0fee5264abb3e96861fb9e9aa676c67a506bc19c2b21cbe00a876799723572",
+      "scale": "6c9106134e9070f90b9aaf79f29de6a84e2de6d2cb551ac24534299bd6f0b19f",
+      "shares": "d4c4b827314ca383d15f67bf51edbcf9c59de27696558d0a2d41e58d83f51673"
+    },
+    "future": 21708,
+    "held": {
+      "adaptive": "8679f5bfaac079ac018bb005ef8389a2524261ab594083ac6dbcb637c32f19fe",
+      "charge": "6581cb1cf13ef30a9d04ba163cad9eb921b87f4b14931bfd8c701fef7dbcf3bf",
+      "frequency": "20a0723d7919635ad7c9e9731c3923402fd9e26d2cff026eff25563a75cb9bc5",
+      "full": "dccb9cc3e1bda6a9973b4d960b77441068034798ff597abb55b598722a151947",
+      "game": "2cc52d5af988a8932c7ba9f1451c2efb92f7db10c4166514df940934834712f6",
+      "maximum": "d2e5ccd20083d0da5b4c39844e483474cefc8c4555085533bcbf863a665b0b30",
+      "pivotal": "2d1c7e728f0d656fa9a2a3bb50a95420300cae8b784687e91d4092ceb1ff41c3",
+      "rate": "a25685ec3e9cfc16567913254e722e24478ee8fcca38fc216c5cc5af2d0f2cab",
+      "reverse": "28e2f3f44305f8133acba024040b10d0c170e8be8a806ee1016f302c60b1d283",
+      "rich": "996d4de5f75f222e360127a437d5f6b8076ec0727dec4163866fac0b4d1b6f4d",
+      "scale": "31a7aa0c633db9e5c520a15721e656e6c34d233843bd4760906b5d94e21b1e67",
+      "shares": "d4be2587710f5fc09320370ce0a923f3d1b99e54eba4c6c4c9c79d045d178009"
+    },
+    "loads": "f7a27fdb1456fdc5a57febabc29add371b383c679ebd1bc8f52e7b6b8f1a8455",
+    "order": "22add9ec71e7d3d8818e1e1a5581e8d4c5bddfcb9adb1d5fa8351eddebd73de4",
+    "parameters": {
+      "adaptive": "e5b22747af0e04bba94495e88b0c9ab22d0b7cea9d8e383c20ad8cb60fbdac98",
+      "charge": "611b5f09269dc6ba5a56c76493473147718a40df3fb6383009176f38460c3e32",
+      "frequency": "91d6039a01f57163ec02db197e5481ffc170187e262006fa833b26f0cc064633",
+      "full": "c6709dce5660ea9e887f1ad1cfa48f996966495dac1bad8a42650a93c02c8ed0",
+      "game": "52e3fa1940c51a8b5b04ccf1c5fb539e7bce13daaf8f948c8b68a8c4e505586d",
+      "maximum": "62483b6f7ccaa6938953facf88a504cbbf19944df9c2fcbec30e2564043ccdc0",
+      "pivotal": "5f9fb2a46d66913353a4b535510827161e2f6fb62254bf0639274e853177eb50",
+      "rate": "8e1c44b868284e717993f40ea76370a0f33c1f9d300a2897ff5778e1147080bc",
+      "reverse": "79f5a3f3817f0f49dac0a96ffb6e1004be9921b548dc5aff2e64429bf3bc8cae",
+      "rich": "c2dde7b11b2397bd00facd72671772e0aa2e49a5f2d1abc79d8eb77a289f170c",
+      "scale": "7964f156db0456d287154aaf50ab300fee6cb85aa7f333b66d2b0494751ed35f",
+      "shares": "30a6c45e56f65bf288828c82b886eac6915a23b7c32f110150c1c47ffa4b8e60"
+    },
+    "training": 18674,
+    "training_events": [
+      475,
+      459,
+      199
+    ],
+    "training_y": "acca07942944dd1120246559d3796305637b42f611713612c2ef27c5420f30ec"
+  },
+  "sellers": [
+    "Nucor Corporation",
+    "United States Steel Corporation",
+    "AK Steel Corporation"
+  ]
+}
