@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 import trade_forecast
+from trade_forecast_challenge import candidates, generate, path_counts, radius, smoothed
 from trade_forecast_data import (
     CLASSES,
     HERE,
@@ -27,6 +28,7 @@ from trade_forecast_data import (
     sha,
     sources,
 )
+from trade_forecast_early import ABSENT, LEDGER, Preliminary, documents, timely
 from trade_forecast_lock import public_check, summary, validate
 from trade_forecast_model import (
     DEVELOP,
@@ -293,3 +295,41 @@ def test_published_arithmetic_and_coverage_accounting():
     primary["metrics"]["pooled"]["below80"] += 1
     with pytest.raises(ValueError, match="accounting"):
         trade_forecast.check_summary(primary, 60)
+
+
+def test_ten_missing_early_reports_and_three_calendars():
+    files = json.loads(LEDGER.read_bytes())["documents"]
+    assert len(ABSENT) == 10
+    assert {name: pair[0] for name, pair in files.items()} == dict(documents())
+    assert sum(name.endswith(".pdf") for name in files) == 181
+    assert sum(name.endswith(".html") for name in files) == 3
+
+
+def test_early_information_and_revision_guard():
+    t = 108
+    h = reports(120)
+    early = {r.t: Preliminary(r.t, month(r.t + 1, 23), month(r.t + 1, 22), r.tonnes) for r in h}
+    assert timely(early, t)
+    prefix = available(h, t)
+    base, used = candidates(prefix, early, t)
+    assert used and base["raw"] == base["early"]
+    assert base["smooth"] == [round(simple(prefix, t, j)["smooth"]) for j in range(6)]
+    assert base["raw"][0] == smoothed([r.tonnes[0] for r in h[: t - 1]])
+    original = generate(h, early, [t])
+    shifted = {u: r for u, r in early.items() if u <= t - 2}
+    assert generate(prefix, shifted, [t]) == original
+    shifted[t - 2] = replace(early[t - 2], modified=cutoff(t))
+    assert not timely(shifted, t)
+    delayed, used = candidates(prefix, shifted, t)
+    assert not used and delayed["early"] == delayed["raw"] == delayed["smooth"]
+    assert candidates(prefix, {}, t) == (delayed, None)
+    assert candidates(prefix[:-1], early, t)[1] is None
+
+
+def test_resampling_preserves_the_decline_but_can_change_offset():
+    paths = [[1, 2, 2, 2, 2, 3], [3, 2, 2, 2, 2, 1]]
+    assert path_counts(paths, [2] * 6) == [1, 1]
+    assert path_counts(paths, [2] * 6, True) == [2, 1]
+    errors = [math.log(i + 1) for i in range(36)]
+    assert radius(errors, 0.8) == pytest.approx(30)
+    assert radius(errors, 0.5) == pytest.approx(19)
