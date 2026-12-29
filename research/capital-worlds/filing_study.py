@@ -5,10 +5,16 @@ import json
 import math
 from pathlib import Path
 
-from filing_inputs import HERE, inventory
-from filing_lock import check_recipe, dump, run, scalar
+from filing_forms import form_pins, source
+from filing_inputs import HERE, inventory, sha
+from filing_lock import check_recipe, digest, dump, run, scalar
+from filing_publication import notice_pins
 
-RESULTS = ("forecast",)
+RESULTS = ("forecast", "challenges", "answers")
+
+
+def pins():
+    return {**inventory(), **notice_pins(), **form_pins()}
 
 
 def normalized(obj):
@@ -87,6 +93,33 @@ def validate(result):
             raise ValueError("Decision threshold")
     if comparisons["joint"] != (comparisons["file"]["useful"] and comparisons["grant"]["useful"]):
         raise ValueError("Joint criterion")
+    challenges = result["challenges"]
+    for n, entries, whole in (("1", 727, 17), ("2", 270, 0)):
+        scope = challenges["publication"][n]["snapshot"]
+        if (scope["entries"], scope["whole_entries"]) != (entries, whole):
+            raise ValueError("Publication scope")
+    for rule in challenges["equivalence"]["equivalence"].values():
+        if rule["residual"] >= 1e-10:
+            raise ValueError("Counterfactual mismatch")
+    answers = result["answers"]
+    for n, key in ((1, "development"), (2, "held")):
+        cover = answers["coverage"][key]
+        counts = cover["status"]
+        cells = answers["selection"][key]["cells"]
+        if (
+            cover["selected"] != sum(counts.values())
+            or cover["selected"] != json.loads(source(n).read_text())["documents"]
+            or counts["linked"] != sum(cover["responses"].values())
+            or counts["linked"] != sum(map(sum, cells))
+            or cover["linked_grants"] != sum(row[1] for row in cells)
+        ):
+            raise ValueError("Claim coverage")
+    primary = answers["held"]["targets"]["neither"]
+    if (
+        primary["yes"] != answers["coverage"]["held"]["responses"]["11"]
+        or primary["n"] != answers["coverage"]["held"]["status"]["linked"]
+    ):
+        raise ValueError("Claim response changed")
 
 
 def artifact(name):
@@ -94,7 +127,21 @@ def artifact(name):
 
 
 def check():
-    check_recipe()
+    _, second = check_recipe()
+    claims = json.loads((HERE / "filing-claims-lock.json").read_text())
+    files = (
+        "filing-claims-protocol.md",
+        "filing-claims-challenge.md",
+        "filing_download.py",
+        "filing_forms.py",
+        "filing_claims.py",
+    )
+    if (
+        claims["documents"] != digest(second)
+        or claims["recipe"] != digest({key: sha(HERE / key) for key in files})
+        or claims["development_bundle"] != sha(source(1))
+    ):
+        raise ValueError("Claim lock chain")
     recorded = {name: json.loads(artifact(name).read_text()) for name in RESULTS}
     validate(recorded)
     return recorded
@@ -109,7 +156,7 @@ def main():
     choice.add_argument("--emit", choices=RESULTS)
     args = parser.parse_args()
     if args.pins:
-        print(dump({"files": inventory()}))
+        print(dump({"files": pins()}))
         return
     if args.check:
         check()
@@ -124,7 +171,7 @@ def main():
     for name in RESULTS:
         if artifact(name).read_text() != compact(generated[name]) + "\n":
             raise ValueError(f"Replay mismatch: {name}")
-    print(f"Exact replay of two prediction locks and {len(RESULTS)} aggregate files")
+    print(f"Exact replay of three prediction locks and {len(RESULTS)} aggregate files")
 
 
 if __name__ == "__main__":

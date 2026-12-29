@@ -159,6 +159,8 @@ def claim_results(result, selected, answers, decisions, known_names):
 
 
 def summary(result, selected_train, selected_test, answers_train, answers_test, records):
+    from filing_selection import analyze_claims
+
     use = np.array([a.status == "linked" for a in answers_train])
     development = {
         k: focus(result, slice(None, result.split), k, answers_train, use) for k in TARGETS
@@ -176,6 +178,10 @@ def summary(result, selected_train, selected_test, answers_train, answers_test, 
         },
         "development": development,
         "held": held,
+        "selection": {
+            "development": analyze_claims(selected_train, answers_train, records[1]),
+            "held": analyze_claims(selected_test, answers_test, records[2]),
+        },
         "coefficients": {
             k: v["beta"][-1]
             for k, v in result.fitted.items()

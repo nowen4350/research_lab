@@ -115,6 +115,8 @@ def inspection(root, key, original):
 def headline(key, text):
     count, full, covered = BATCH[key]
     require_phrases(text, "available for any product")
+    if key == "1a":
+        require_phrases(text, "subheadings cover 918 separate requests")
     if covered is not None:
         require_phrases(
             text,
@@ -238,9 +240,10 @@ def scope(rows, menu, articles):
     }
 
 
-def publication(root, samples):
+def publication(root, samples, parsed):
     rules(root)
-    parsed = notices(root)
+    from filing_metrics import score
+
     result = {}
     for n, sample in samples.items():
         batches = [k for k in parsed if k.startswith(str(n))]
@@ -251,11 +254,16 @@ def publication(root, samples):
         removed = Counter(all_entries) - Counter(by_date)
         if sum(removed.values()) != BATCH[later][0]:
             raise ValueError("Snapshot cutoff")
+        literal = {c for _, codes in by_date for c in codes}
+        cross = {m.code for i, alternative in samples.items() if i != n for m in alternative.menu}
+        models = {k: sample.products["any"][k] for k in ("game", "mixture", "full", "activity")}
         result[str(n)] = {
             "batches": len(batches),
             "reporting_batches": len(citations),
             "approx_requests_reported": sum(citations),
             "snapshot": scope(sample.rows, sample.menu, by_date),
             "all": scope(sample.rows, sample.menu, all_entries),
+            "other_list_suffix": sum(r.code in cross for r in sample.records),
+            "literal_forecast": score([int(m.code in literal) for m in sample.menu], models),
         }
     return result

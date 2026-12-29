@@ -180,3 +180,159 @@ def test_zero_repeats_cannot_change_a_first_forecast():
         repeated = score(np.repeat(selected, 7), {"p": np.repeat(predictions, 7)})
         identical = score(selected, {"p": predictions})
         assert repeated["values"]["p"] == pytest.approx(identical["values"]["p"])
+
+
+def test_missing_answer_bounds_are_sharp():
+    from itertools import product
+
+    from filing_claim_score import auc_bounds, difference_bounds
+    from filing_metrics import auc, loss
+
+    known = np.array([True, False, True, False, False, True, False])
+    y = np.array([1, 0, 0])
+    a = np.array([0.8, 0.65, 0.2, 0.1, 0.2, 0.3, 0.3])
+    b = np.array([0.5, 0.6, 0.15, 0.5, 0.1, 0.5, 0.2])
+    ranks = []
+    deltas = []
+    for choices in product([0, 1], repeat=int((~known).sum())):
+        complete = np.empty(len(a), dtype=int)
+        complete[known] = y
+        complete[~known] = choices
+        ranks.append(auc(complete, a))
+        deltas.append((loss(complete, b) - loss(complete, a)).mean())
+    assert auc_bounds(y, a, known) == pytest.approx([min(ranks), max(ranks)])
+    assert difference_bounds(y, a, b, known) == pytest.approx([min(deltas), max(deltas)])
+    assert auc_bounds(y, a[known], np.ones(len(y), dtype=bool)) == pytest.approx(
+        [auc(y, a[known])] * 2
+    )
+
+
+def test_constrained_fit_and_rank_strata():
+    from filing_claim_score import grouped_rank
+    from filing_claims import logistic
+
+    signal = np.arange(6)
+    design = np.column_stack((np.ones(len(signal)), signal))
+    y = np.array([1, 1, 0, 1, 0, 0])
+    train = np.arange(6)
+    constrained, info = logistic(design, train, y, positive=True)
+    assert info["beta"][-1] == 0
+    assert np.allclose(constrained, 0.5)
+    free, info = logistic(design, train, y)
+    assert info["beta"][-1] < 0 and free[0] > free[-1]
+    assert grouped_rank(y, signal, signal // 2) == {"groups": 1, "pairs": 1, "auc": 1.0}
+
+
+def test_count_and_occupancy_likelihoods():
+    from filing_competition import cloglog, count_objective, gamma_poisson
+    from scipy.stats import nbinom
+
+    x = np.column_stack([np.ones(5), np.linspace(-2.0, 2.0, 5)])
+    counts = np.array([0, 1, 0, 3, 14])
+    beta = np.array([0.4, 0.8])
+    shape = 0.7
+    assert np.allclose(
+        gamma_poisson(x @ beta, shape, counts),
+        nbinom.logpmf(counts, shape, shape / (shape + np.exp(x @ beta))),
+    )
+    values = [
+        (lambda b: cloglog(b, x, counts > 0, frailty=False), beta),
+        (lambda b: cloglog(b, x, counts > 0, frailty=True), beta),
+        (lambda b: count_objective(b, x, counts), np.r_[beta, np.log(shape)]),
+    ]
+    for fun, b in values:
+        approx = np.array([(fun(b + d)[0] - fun(b - d)[0]) / 2e-5 for d in np.eye(len(b)) * 1e-5])
+        assert np.max(abs(approx - fun(b)[1])) < 1e-8
+
+
+def test_hypergeometric_margins_match_enumeration():
+    from itertools import combinations
+
+    from filing_diagnostics import hypergeom
+
+    for n in range(1, 10):
+        for k in range(n + 1):
+            for g in range(n + 1):
+                successes = [sum(j < k for j in draw) for draw in combinations(range(n), g)]
+                truth = np.bincount(successes, minlength=min(k, g) + 1) / len(successes)
+                assert np.allclose(hypergeom(n, k, g), truth, rtol=0, atol=1e-13)
+
+
+def test_profit_inference_can_flip_under_the_same_arrivals():
+    from filing_identification import implied, silence
+
+    states, _ = build(np.ones((3, 1)), np.array([0.2, 0.51, 0.8]), np.array([1.0, -1.0]), Rule())
+    masses, error = implied(states.rate, states.success, GAIN, 0.25)
+    assert np.max(abs(masses - states.mass)) < 1e-12 and error < 1e-12
+    world = silence(states, np.array([True, False, True]))["worlds"]
+    assert world["aligned"]["falls"] == 3 and world["opposed"]["rises"] == 3
+    assert world["independent"]["falls"] == world["independent"]["rises"] == 0
+
+
+def test_adversarial_additions_have_the_claimed_extrema():
+    from itertools import combinations
+
+    from filing_diagnostics import additions
+
+    changes = np.array([-0.4, -0.9, 0.3, 0.1, 0.8, 0.25])
+    for k in range(len(changes) + 1):
+        values = [sum(g) for i in range(k + 1) for g in combinations(changes, i)]
+        assert additions(changes, k) == pytest.approx([min(values), max(values)])
+
+
+def test_exact_conditional_odds_agree_with_single_table_library():
+    from filing_selection import exact_odds
+    from scipy.stats.contingency import odds_ratio
+
+    table = np.array([[6, 1], [2, 7]])
+    pairs = [(i, j) for i in range(2) for j in range(2) for _ in range(table[i, j])]
+    found = exact_odds([pairs])
+    ref = odds_ratio(table, kind="conditional")
+    assert found["odds"] == pytest.approx(ref.statistic)
+    assert found["exact95"] == pytest.approx(tuple(ref.confidence_interval()))
+    assert exact_odds([[(1, 1), (1, 0)]]) == {"groups": 0, "n": 0}
+    assert exact_odds([[(0, 0), (1, 1)]])["odds"] is None
+    assert exact_odds([[(0, 1), (1, 0)]])["odds"] == 0.0
+
+
+def test_nonrandom_linkage_sensitivity_matches_enumerated_records():
+    from itertools import product
+
+    from filing_selection import selection_bounds
+
+    recorded = np.array([[2, 1], [2, 4]])
+    missing = [0, 0, 0, 1, 1]
+    result = selection_bounds(recorded, [7, 7])
+    assert result["assignments"] == 12
+    choices = []
+    for answers in product([0, 1], repeat=len(missing)):
+        table = recorded.copy()
+        for x, y in zip(answers, missing, strict=True):
+            table[x, y] += 1
+        rates = recorded / table
+        delta = table[1, 1] / table[1].sum() - table[0, 1] / table[0].sum()
+        choices.append((delta, rates.max() / rates.min()))
+    assert result["arbitrary"] == pytest.approx(
+        [min(d for d, _ in choices), max(d for d, _ in choices)]
+    )
+    assert result["minimum_to_reverse"] == pytest.approx(min(g for d, g in choices if d <= 0))
+
+
+def test_repeat_allocation_bounds_with_informative_and_flat_cases():
+    from itertools import product
+    from types import SimpleNamespace
+
+    from filing_repeat_score import completion_bounds, evaluate_groups
+
+    marks = [0, 1, 1, 0, 1, 0]
+    known = {0: 0, 1: 1}
+    group = [SimpleNamespace(post=SimpleNamespace(doc=i, label=y)) for i, y in enumerate(marks)]
+    bounds = completion_bounds(group, known)
+    values = []
+    for assignments in product([0, 1], repeat=4):
+        pairs = list(zip([0, 1, *assignments], marks, strict=True))
+        row = evaluate_groups([("1234", pairs)])
+        values.append(row["n"] * row["gain"])
+    assert bounds == pytest.approx([min(values), max(values)])
+    assert not evaluate_groups([("1234", [(1, 1), (1, 0)])])["passes"]
+    assert not evaluate_groups([("1234", [(0, 0), (1, 1)])])["passes"]
