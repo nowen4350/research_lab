@@ -41,11 +41,19 @@ def tabulate(data):
                 continue
             group = band(m.us.kg, m.kg)
             c = counts[str(year)][group]
-            r = event(m, data[year].get(k))
+            current = data[year].get(k)
+            r = event(m, current)
             c["eligible"] += 1
             c["known_us"] += int(r.loss is not None)
             c["loss"] += int(r.loss is True)
-            if not r.loss or r.change is None:
+            if not r.loss:
+                continue
+            if r.change is None:
+                # Nonnegative missing mass cannot undo the gain already observed.
+                change = current.kg - m.kg
+                c["rise_partial"] += int(change > 0)
+                c["half_partial"] += int(2 * change >= r.fall)
+                c["full_partial"] += int(change >= r.fall)
                 continue
             c["weighed_losses"] += 1
             c["rise"] += int(r.change > 0)
@@ -83,7 +91,7 @@ def summarize(c):
         raise ValueError("Non-nested coverage counts")
     # Every unobserved US outcome might itself be a loss. This also enlarges the denominator.
     possible_losses = d + n - known
-    return {
+    result = {
         "loss": interval(d, known, n),
         **{
             k + "_given_loss": interval(c[k], measured, possible_losses)
@@ -95,6 +103,17 @@ def summarize(c):
             for k in ("catch_up", "retain")
         },
     }
+    for k in ("rise", "half", "full"):
+        row = result[k + "_given_loss"]
+        partial = c[k + "_partial"]
+        if not 0 <= partial <= d - measured:
+            raise ValueError("Invalid partial count")
+        row["already_met_with_missing_weights"] = partial
+        if possible_losses:
+            row["bounds"][0] = (c[k] + partial) / possible_losses
+    short = result["loss_and_less_than_half"]
+    short["bounds"][1] = (possible_losses - c["half"] - c["half_partial"]) / n
+    return result
 
 
 def evidence(as_of: date, base: Base | None = None, *, retrospective=False, include_pilot=False):

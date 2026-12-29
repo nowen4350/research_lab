@@ -5,11 +5,13 @@ import json
 from pathlib import Path
 
 from trade_signal_data import CN, HERE, JP, PRIVATE
+from trade_signal_diagnostics import challenge, validate_challenge
 from trade_signal_fit import LOCKED, TASKS, YEARS, sha
 from trade_signal_prior import FILE, tabulate
 from trade_signal_score import evaluate, locked
 
 RESULTS = HERE / "trade_signal_results.json"
+CHECKS = HERE / "trade_signal_checks.json"
 
 
 def encode(obj):
@@ -76,13 +78,17 @@ def run(root=None, draft=False):
     if root:
         data, predictions = locked(root)
         observed, prior = evaluate(data, predictions), tabulate(data[CN])
+        diagnostics = challenge(data, predictions, root)
     elif draft:
         raise ValueError("No inputs for generation")
     else:
         observed, prior = json.loads(RESULTS.read_text()), json.loads(FILE.read_text())
+        diagnostics = json.loads(CHECKS.read_text())
     check(observed, prior)
+    validate_challenge(diagnostics, observed)
     compare(RESULTS, observed, draft)
     compare(FILE, prior, draft)
+    compare(CHECKS, diagnostics, draft)
 
 
 if __name__ == "__main__":

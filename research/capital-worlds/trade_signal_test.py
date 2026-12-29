@@ -13,6 +13,16 @@ from zipfile import ZipFile
 import duckdb
 import numpy as np
 from trade_signal_data import CN, JP, PRIVATE, US, Market, Route, World, annual, project
+from trade_signal_diagnostics import (
+    attribution,
+    contrasts,
+    coverage,
+    durable,
+    mass_balance,
+    observed,
+    same_origins,
+    world_stress,
+)
 from trade_signal_events import counts, event, exposed
 from trade_signal_fit import SCALE, design, features, origins, predict, ridge, train
 from trade_signal_prior import Base, band, evidence, interval, summarize
@@ -257,6 +267,68 @@ class EvidenceChecks(unittest.TestCase):
         self.assertEqual(latest["qualified_substitute_bounds"], [0, 1])
         old = evidence(date(2026, 1, 22), Base(2019, 10000, 0, 100000))
         self.assertEqual(old["training_outcome_years"], [2019])
+
+
+class Diagnostics(unittest.TestCase):
+    def test_different_products_do_not_cancel(self):
+        old = {"11": sample(10_000, 5000), "22": sample(10_000, 5000)}
+        end = {"11": sample(6000, 90000), "22": sample(4000, 2000)}
+        stat = mass_balance(observed({2023: old, 2024: end}, (2024,)))
+        self.assertEqual(stat["us_lost_kg"], 10000)
+        self.assertEqual(stat["matched_kg"], 4000)
+        self.assertEqual(stat["share_kg"], 0.4)
+        self.assertEqual(stat["leave_one_chapter"], [0, 1])
+
+    def test_joint_origin_floor(self):
+        for changes in itertools.product(range(3), repeat=6):
+            a, b, c = [sample(10_000, *changes[i : i + 2]) for i in (0, 2, 4)]
+            result = same_origins(a, b, c)
+            self.assertLessEqual(result, min(b.kg - a.kg, c.kg - a.kg))
+        data = {
+            2019: {"a": sample(10_000, 5_000, 5_000)},
+            2020: {"a": sample(6000, 10_000, 5_000)},
+            2021: {"a": sample(11_000, 5_000, 10_000)},
+        }
+        r = durable(data, [2020])["retain"]
+        self.assertEqual(r["full"], 1)
+        self.assertEqual(r["repeat_origins"], 0)
+        self.assertEqual(r["still_low"], 0)
+
+    def test_adversarial_debits(self):
+        m = Market.build({US: Route(100_000, 10_000), 344: Route(1000, 1000)}, World(10, 10))
+        n = Market.build(
+            {US: Route(50_000, 5000), 344: Route(61_000, 6100, via_kg=200)}, World(20, 20)
+        )
+        (p,) = observed({2019: {"a": m}, 2020: {"a": n}}, [2020])
+        flags = attribution(p)
+        self.assertEqual(flags["net_offset"], 1)
+        self.assertEqual(flags["no_transit_markets"], 0)
+        self.assertEqual(flags["less_possible_us_inflow"], 0)
+        self.assertEqual(flags["similar_prices"], 1)
+        self.assertEqual(world_stress([p])["expand_or_flat_adjusted"], 0)
+
+    def test_missing_outside_only_adds(self):
+        data = {
+            2019: {"a": sample(10_000), "b": sample(10_000, None)},
+            2020: {"a": sample(5000, 6000, None), "b": sample(5000, 3000)},
+        }
+        c = coverage(data, [2020])
+        self.assertEqual(c["eligible_bounds"], [1.0, 1.0])
+        self.assertEqual(c["any_bounds"], [0.5, 0.5])
+
+    def test_match_does_not_choose_by_offset(self):
+        before = {k: sample(20_000, 30_000) for k in ["111111", "111112", "221111"]}
+        end = {
+            "111111": sample(5000, 31000),
+            "111112": sample(20500, 1000),
+            "221111": sample(20000, 31000),
+        }
+        data = {2018: before, 2019: before, 2020: end}
+        for q in (0, 1000, 500_000):
+            end["111112"] = sample(20500, q)
+            n, sample_pairs = contrasts(data, list(observed(data, [2020])))
+            self.assertEqual(n, 1)
+            self.assertEqual(sample_pairs[0][1].hs, "111112")
 
 
 if __name__ == "__main__":
