@@ -82,6 +82,10 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Can identical tariff predictions support different US choices?](tariff-game.md) A buyer reporting game loses to a statistical control in held sectors. Changing the reward for concessions changes the answer about delay even when predictions at the observed pressure agree. [Replay](tariff-game.md#replay) with `just verify-tariff-game`.
 
+[Can China replace lost US shipments?](trade_signal.md) Annual gains in imports from other origins can mask shortages within the year. [Replay](trade_signal.md#replay) with `just verify-trade-signal`.
+
+[What steel will enter the US from China?](trade_forecast.md) Six January 2027 calls, historical interval scores and a test of whether new imports covered declines in the same products. [Replay](trade_forecast.md#replay) with `just verify-trade-forecast`.
+
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).
 
 ## How many robots can be in service by 2030?

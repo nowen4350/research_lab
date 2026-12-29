@@ -10,6 +10,8 @@
 
 ## A live test
 
+“Official” in this study means the lab’s preselected forecast. Census publishes the observations used for scoring.
+
 Use the [Census final steel supplement](https://www.census.gov/foreign-trade/Press-Release/steel_index.html), imports for consumption on a Census basis, unadjusted. Take China, first monthly Quantity column, metric tons. The official point and intervals were fixed by rule before scoring. The last three columns are competing point calls. [All seven methods' quantiles](trade_forecast_lock.json) are locked.
 
 | January 2027 | Official | Middle 50% | Middle 80% | Seasonal repeat | Smoothing | Pooled |
@@ -129,7 +131,7 @@ Local search used PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `readin
 
 ## Replay
 
-From the repository root with the locked environment, run the public checks first. They verify the January locks, published arithmetic and [tests](trade_forecast_test.py). Raw replay needs 563 files under `.local/trade-forecast/`. Place each ledger's `documents` entries under `v1/input/` (198), `preliminary/input/` (184) and `forms/input/` (181) respectively. There are 562 distinct SHA-256 objects and 224,438,191 bytes across the named paths. Regenerate panels, predictions and losses in each sibling `work/` folder. Replay is offline.
+Run `just verify-trade-forecast` for the public results and 48 tests. Use `just verify-trade-forecast-data .local` to rebuild every panel and check all 261 cutoffs. The individual commands below start with the public checks. They verify the January locks, published arithmetic and [tests](trade_forecast_test.py). Raw replay needs 563 files under `.local/trade-forecast/`. Place each ledger's `documents` entries under `v1/input/` (198), `preliminary/input/` (184) and `forms/input/` (181) respectively. There are 562 distinct SHA-256 objects and 224,438,191 bytes across the named paths. Regenerate panels, predictions and losses in each sibling `work/` folder. Replay is offline.
 
 ```sh
 D=research/capital-worlds

@@ -182,15 +182,14 @@ The most useful next evidence would be a buyer's complete order book around a do
 
 ## Replay
 
-Run from the repository root on the lab compute host. The first command after setup checks the aggregates without raw inputs. The full pass recomputes the prediction hashes and requires exact JSON equality, including the training-only counts, stresses and independent audits. A failed predictive test is a result. A changed digest, missing sample or arithmetic discrepancy fails the replay.
+Run `just verify-trade-signal` for the public results and 39 numerical tests. Run `just verify-trade-signal-data .local` to rebuild from 107 archived inputs. The individual commands below assume the repository root and the cached numerical environment. The first command after setup checks the aggregates without raw inputs. The full pass recomputes the prediction hashes and requires exact JSON equality, including the training-only counts, stresses and independent audits. A failed predictive test is a result. A changed digest, missing sample or arithmetic discrepancy fails the replay.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds
-export PATH=/srv/data/research-lab/repo/.local/bin:/srv/data/research-lab/lean433/bin:$PATH
 S=research/capital-worlds
 run_signal() { uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python "$@"; }
 run_signal "$S/trade_signal_replay.py"
-run_signal -m pytest -q "$S"/trade_signal*test.py
+run_signal -m pytest -q "$S"/trade_signal*exercise.py
 run_signal "$S/trade_signal_replay.py" --root .local/tariff-test/v1
 run_signal "$S/trade_signal_replay.py" --pin-spec
 ```

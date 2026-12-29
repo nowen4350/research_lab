@@ -1,4 +1,4 @@
-"""Offline checks. Run explicitly because this study owns only trade_signal* files."""
+"""Numerical checks for the shipping study, including in a release archive."""
 
 import itertools
 import json
@@ -67,7 +67,6 @@ class Projection(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     project(conn, z, 2017, path)
 
-    @unittest.skipUnless(Path(".git").exists(), "Requires a Git checkout")
     def test_private_outputs(self):
         names = (
             "RUN.md",
@@ -79,7 +78,13 @@ class Projection(unittest.TestCase):
             "flows.csv",
         )
         paths = [str(PRIVATE / name) for name in names]
-        ignored = subprocess.check_output(["git", "check-ignore", *paths], text=True)
+        with TemporaryDirectory() as checkout:
+            subprocess.run(["git", "init", "-q"], cwd=checkout, check=True)
+            root = Path(__file__).resolve().parents[2]
+            (Path(checkout) / ".gitignore").write_bytes((root / ".gitignore").read_bytes())
+            ignored = subprocess.check_output(
+                ["git", "check-ignore", *paths], text=True, cwd=checkout
+            )
         self.assertEqual(ignored.splitlines(), paths)
 
 
