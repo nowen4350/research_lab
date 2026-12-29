@@ -201,3 +201,23 @@ def test_exclusion_receipt_and_coverage():
     current["awards"]["first"]["positive"] += 1
     with pytest.raises(ValueError, match="population"):
         validate(current)
+
+
+def test_lottery_bounds_are_nested_and_use_four_errors_per_pair():
+    from tariff_game_challenge import RESULT, validate
+
+    from data.evidence import read
+
+    current = read(RESULT)
+    table = current["estimates"]["lotteries"]
+    assert table["base"]["common"]["critical_error"] > 0.001
+    assert table["common_scenarios"]["all"]["critical_error"] < 0.001
+    assert table["base"]["product"]["maximum"] > 0
+    assert table["base"]["after"]["maximum"] == 0
+    table["base"]["after"]["maximum"] = 1
+    with pytest.raises(ValueError, match="flexibility"):
+        validate(current)
+    table["base"]["after"]["maximum"] = 0
+    table["base"]["family"]["critical_error"] = 0
+    with pytest.raises(ValueError, match="bound"):
+        validate(current)

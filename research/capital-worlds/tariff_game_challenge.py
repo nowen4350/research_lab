@@ -15,6 +15,48 @@ RESULT = HERE / "bargaining-challenge.json"
 LOCK = HERE / "bargaining-challenge-lock.json"
 
 
+def check_lotteries(s):
+    """Check restrictions implied by the menu inclusions, allowing rounding."""
+    table = s["lotteries"]
+    keys = ("single_exchange", "maximum", "critical_error")
+    tol = 1e-8
+    for name in ("base", "above", "common_scenarios"):
+        for row in table[name].values():
+            pair = row["single_exchange"]
+            if row["maximum"] < max(0, pair) or abs(row["critical_error"] - max(0, pair / 4)) > tol:
+                raise ValueError("Invalid lottery bound")
+    for key in keys:
+        for name in ("base", "above"):
+            row = table[name]
+            if (
+                not row["common"][key]
+                >= row["family"][key]
+                >= row["product"][key]
+                >= row["after"][key]
+            ):
+                raise ValueError("Price of rule flexibility")
+        common = table["base"]["common"][key]
+        joint = table["common_scenarios"]
+        if any(
+            not joint["all"][key] <= joint[k][key] <= common for k in ("information", "payoffs")
+        ):
+            raise ValueError("Price of calibration uncertainty")
+        for rule in ("common", "family", "product", "after"):
+            if table["above"][rule][key] > table["base"][rule][key]:
+                raise ValueError("Restricted lottery improves")
+        if key != "single_exchange":
+            for rule, pure in (("common", "common"), ("product", "heterogeneous")):
+                if table["base"][rule][key] + tol < s["packages"][pure][key]:
+                    raise ValueError("Lottery excluded a feasible pure plan")
+    cases = table["single_by_scenario"]
+    if (
+        set(cases) != {"no_channel", "broad", "full", "low_ceiling", "high_ceiling", "no_reward"}
+        or any(not row["common"] >= row["product"] >= row["after"] for row in cases.values())
+        or len(set(cases["no_reward"].values())) != 1
+    ):
+        raise ValueError("Different lottery scenarios")
+
+
 def validate(result):
     lock = read(LOCK)
     if result["hashes"] != lock["hashes"] or any(
@@ -71,6 +113,7 @@ def validate(result):
         or common["critical_error"] + 1e-9 < s["both_rules"]["minimum_at_best_pair"] / 4
     ):
         raise ValueError("Incomplete package check")
+    check_lotteries(s)
     for case in s["reveal"].values():
         if (
             case["free_b_error"] > case["common_b_error"]

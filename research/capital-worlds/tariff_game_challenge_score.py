@@ -3,6 +3,7 @@
 import numpy as np
 from tariff_game_decision import ERRORS
 from tariff_game_fit import menu
+from tariff_game_lottery import lotteries
 from tariff_game_milp import verify
 from tariff_game_package import package
 from tariff_game_policy import exchange_gains, support
@@ -82,6 +83,7 @@ def evaluate(main, extra):
             name: reveal(cost[:, :, i], target) for i, name in enumerate(("responsive", "frozen"))
         },
         "packages": packages,
+        "lotteries": lotteries(main["costs"]["sector"], target, above),
         "milp_checks": checks,
     }
 

@@ -80,9 +80,21 @@
     },
     {
       "id": "claim:tariff-game-package",
-      "title": "The guaranteed improvement from changing a fixed-total package depends on a common reward mechanism",
+      "title": "The guaranteed improvement from a deterministic pressure package can vanish when reward rules vary by product",
       "status": "conditional",
       "test": "Check the strongest package and error threshold with independent optimization and allow the rule to vary by product."
+    },
+    {
+      "id": "assumption:tariff-game-commitment",
+      "title": "Washington can randomize over feasible packages before learning priority and evaluate expected savings",
+      "status": "scenario",
+      "test": "Determine whether each product's rule is fixed before policy moves and whether an enforceable random choice was available."
+    },
+    {
+      "id": "claim:tariff-game-lottery",
+      "title": "Balanced lotteries can hedge fixed unknown product rules but lose their guarantee against a response to the draw",
+      "status": "conditional",
+      "test": "Bound the lottery with balanced integer schedules and an adverse distribution. Require a single plan to work across reporting regimes and cost ceilings."
     }
   ],
   "links": [
@@ -387,6 +399,40 @@
       ],
       "locator": "research/capital-worlds/tariff-game-menus.md#can-several-changes-hedge-the-unknown-rule",
       "reason": "Reallocate under both observed-equivalent mechanisms and all priority assignments."
+    },
+    {
+      "source": "research/capital-worlds/tariff-game-menus.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tariff-game-lottery"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#does-the-rule-have-to-be-fixed-before-a-draw",
+      "reason": "Compare rules selected before and after a balanced draw under the main and adverse calibrations."
+    },
+    {
+      "source": "claim:tariff-game-lottery",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tariff-game-commitment"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#does-the-rule-have-to-be-fixed-before-a-draw",
+      "reason": "Interpret the lower bound as a guarantee in expectation over the policy lottery."
+    },
+    {
+      "source": "claim:tariff-game-lottery",
+      "relation": "uses",
+      "targets": [
+        "model:tariff-game-compose",
+        "model:tariff-game-response",
+        "model:tariff-game-transfer",
+        "research/capital-worlds/tariff_game_lottery.py",
+        "research/capital-worlds/tariff_game_bounds.py",
+        "research/capital-worlds/bargaining-prediction.json",
+        "research/capital-worlds/bargaining-challenge.json",
+        "field:research/capital-worlds/bargaining-challenge.json#/estimates/lotteries/base/product/maximum"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#does-the-rule-have-to-be-fixed-before-a-draw",
+      "reason": "Verify both bounds and calculate how much cost error any balanced lottery can tolerate."
     }
   ]
 }

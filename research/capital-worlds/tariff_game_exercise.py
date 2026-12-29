@@ -370,3 +370,93 @@ def test_revealed_support_against_all_priorities():
                 ((lower > b) | (upper + 8 * e < b)).sum(axis=1).min() for b in lower.ravel()
             )
             assert result["minimum_exceptions"][str(e)] == [minimum, with_common]
+
+
+def test_lottery_reduces_to_balance_even_if_one_product_can_be_hedged():
+    from tariff_game_lottery import certify
+
+    # Both endpoints save one on the first good and lose two on the second.
+    # A relaxation that balances only in expectation would wrongly save one.
+    cost = np.ones((2, 2, 2, 3))
+    cost[0, ..., ::2] = 0
+    cost[1, ..., ::2] = 3
+    assert certify(cost, [0, 1], "common") == (0, 0)
+    assert certify(cost, [0, 1], "common", single=True) == (-1, -1)
+
+    # Each product can save three at one endpoint and lose one at the other.
+    # Randomize over the two balanced assignments when its rule is fixed.
+    cost[:] = [0, 3, 4]
+    cost[:, :, 1, :] = [4, 3, 0]
+    assert certify(cost, [0, 1], "product") == (2, 2)
+    assert certify(cost, [0, 1], "after") == (0, 0)
+    assert certify(cost, [0, 1], "after", single=True) == (-2, -2)
+    cost[1, 0, 1, 1] = 0
+    with pytest.raises(ValueError, match="Invalid"):
+        certify(cost, [0, 1], "product")
+
+
+def test_lottery_verifier_rejects_unbalanced_draws():
+    from tariff_game_bounds import lower
+
+    # Half mass on removing one good and half mass on adding one is invalid.
+    with pytest.raises(ValueError, match="Unbalanced"):
+        lower(
+            np.zeros((2, 2, 2, 2)),
+            np.arange(2),
+            "product",
+            [(1, np.array([0, 2])), (1, np.array([1, 2]))],
+            False,
+        )
+
+
+def test_lottery_bounds_against_full_finite_matrix():
+    import warnings
+    from itertools import product
+
+    from scipy.optimize import linprog
+    from tariff_game_lottery import certify
+
+    rng = np.random.default_rng(301)
+    for n in (2, 3, 4, 5):
+        family = np.arange(n) % 2
+        acts = np.array([u for u in product(range(3), repeat=n) if sum(u) == n])
+        for rule in ("common", "family", "product", "after", "worlds"):
+            worlds = 6 if rule == "worlds" else 2
+            c = rng.integers(0, 60, (n, 2, worlds, 3)) / 8
+            c[:, :, 1::2, 1] = c[:, :, ::2, 1]
+            rows = []
+            # Independent full matrix over pure policies and adverse states.
+            for z in product(range(2), repeat=2):
+                block = c[np.arange(n), np.array(z)[family]]
+                if rule == "family":
+                    rules = [np.array(r)[family] for r in product(range(2), repeat=2)]
+                elif rule == "product":
+                    rules = list(product(range(2), repeat=n))
+                else:
+                    rules = [(r,) * n for r in range(worlds)]
+                for r in rules:
+                    table = block.max(axis=1) if rule == "after" else block[np.arange(n), r]
+                    rows.append(table[:, 1].sum() - table[np.arange(n), acts].sum(axis=1))
+            for single in (True, False):
+                keep = ((acts == 0).sum(axis=1) == 1) if single else np.ones(len(acts), dtype=bool)
+                pay = np.array(rows)[:, keep]
+                size = pay.shape[1]
+                with warnings.catch_warnings():
+                    warnings.filterwarnings(
+                        "ignore", message="Unrecognized options detected: .*threads"
+                    )
+                    truth = linprog(
+                        [0] * size + [-1],
+                        np.column_stack((-pay, np.ones(len(pay)))),
+                        np.zeros(len(pay)),
+                        [[1] * size + [0]],
+                        [1],
+                        bounds=[(0, None)] * size + [(None, None)],
+                        options={"threads": 1},
+                    )
+                assert truth.success
+                low, high = certify(
+                    c, family, "common" if rule == "worlds" else rule, single=single
+                )
+                assert float(low) - 1e-8 <= -truth.fun <= float(high) + 1e-8
+                assert low <= high and high - low < 1e-10

@@ -582,6 +582,101 @@
         "critical_error": 0.0
       }
     },
+    "lotteries": {
+      "base": {
+        "common": {
+          "single_exchange": 0.00707824,
+          "maximum": 0.01999264,
+          "critical_error": 0.00176956
+        },
+        "family": {
+          "single_exchange": 0.00700318,
+          "maximum": 0.01635408,
+          "critical_error": 0.00175079
+        },
+        "product": {
+          "single_exchange": 0.0013993,
+          "maximum": 0.00495336,
+          "critical_error": 0.00034982
+        },
+        "after": {
+          "single_exchange": -0.00012476,
+          "maximum": 0.0,
+          "critical_error": 0.0
+        }
+      },
+      "above": {
+        "common": {
+          "single_exchange": 0.00646129,
+          "maximum": 0.01588102,
+          "critical_error": 0.00161532
+        },
+        "family": {
+          "single_exchange": 0.00639912,
+          "maximum": 0.01286695,
+          "critical_error": 0.00159978
+        },
+        "product": {
+          "single_exchange": 0.0013993,
+          "maximum": 0.00419918,
+          "critical_error": 0.00034982
+        },
+        "after": {
+          "single_exchange": -0.0001612,
+          "maximum": 0.0,
+          "critical_error": 0.0
+        }
+      },
+      "common_scenarios": {
+        "information": {
+          "single_exchange": 0.00379961,
+          "maximum": 0.01321603,
+          "critical_error": 0.0009499
+        },
+        "payoffs": {
+          "single_exchange": 0.00298802,
+          "maximum": 0.00699935,
+          "critical_error": 0.000747
+        },
+        "all": {
+          "single_exchange": 0.00298802,
+          "maximum": 0.00699935,
+          "critical_error": 0.000747
+        }
+      },
+      "single_by_scenario": {
+        "no_channel": {
+          "common": 0.00707824,
+          "product": 0.0013993,
+          "after": -0.00012476
+        },
+        "broad": {
+          "common": 0.00637124,
+          "product": 0.00125988,
+          "after": -0.00012373
+        },
+        "full": {
+          "common": 0.00379961,
+          "product": 0.0007824,
+          "after": -0.00010696
+        },
+        "low_ceiling": {
+          "common": 0.01950839,
+          "product": 0.01218332,
+          "after": 0.00588432
+        },
+        "high_ceiling": {
+          "common": 0.00298802,
+          "product": 0.00025649,
+          "after": -6.349e-05
+        },
+        "no_reward": {
+          "common": 0.01411612,
+          "product": 0.01411612,
+          "after": 0.01411612
+        }
+      }
+    },
     "milp_checks": 11
   }
 }
