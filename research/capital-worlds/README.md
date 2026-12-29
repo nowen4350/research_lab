@@ -78,6 +78,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Can electoral exposure predict China's next tariffs?](tariff-test.md) A [frozen comparison](tariff-protocol.md) across 3,836 manufactured product groups and a [Lean bound on exceptions](tariff-test.md#which-swaps-contradict-the-model) to a model with arbitrary product family rewards. [Replay](tariff-test.md#replay) with `just verify-tariff-test`.
 
+[Tariffs, a scarce backup and public evidence](tariff-tree.md) solves a simultaneous game over 1,000 rounds. [Lean bounds](tariff-tree.md#checking-deviations) apply to a player who remembers every past action. Run `just verify-tariff-tree`.
+
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).
 
 ## How many robots can be in service by 2030?

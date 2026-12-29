@@ -256,6 +256,7 @@ verify-proofs:
     cd proofs && lake env lean CheckPadLoop.lean
     cd proofs && lake env lean CheckTariffChoice.lean
     cd proofs && lake env lean CheckTariffSwaps.lean
+    cd proofs && lake env lean CheckTariffDelay.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -707,6 +708,11 @@ verify-tariff-calendar:
 
 verify-tariff-calendar-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 python research/capital-worlds/tariff_calendar.py --root {{quote(root)}}
+
+# Private simultaneous actions with public learning and deviation bounds.
+verify-tariff-tree:
+    uv run --locked --offline python research/capital-worlds/tariff_tree.py --rebuild
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_tariff_tree.py
 
 # Annual regional flows and Brazilian export tonnage.
 verify-buyers:

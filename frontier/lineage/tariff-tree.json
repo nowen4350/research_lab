@@ -1,0 +1,223 @@
+{
+  "nodes": [
+    {
+      "id": "model:joint-move",
+      "title": "Two simultaneous choices, a public report and a continuation game",
+      "test": "Rebuild every live state and compare both players against full-history responses in small games.",
+      "status": "scenario"
+    },
+    {
+      "id": "evidence:joint-computations",
+      "title": "Synthetic two-family payoff enclosures and full-history comparisons",
+      "test": "Check all six records, both payoffs and the two covered successors before rounding.",
+      "status": "synthetic"
+    },
+    {
+      "id": "assumption:one-backup",
+      "title": "One precommitted backup can cover one of two product families",
+      "test": "Allow a second qualified source or reveal the target before backup choice.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:public-news",
+      "title": "A fixed hidden type generates shared independent reports and neither party privately knows the type",
+      "test": "Test order sufficiency against fresh private signals, selection of messages and hidden state changes.",
+      "status": "scenario"
+    },
+    {
+      "id": "assumption:common-pressure",
+      "title": "All three US schedules are feasible with a common benefit linear in pressure",
+      "test": "Remove the outside option or let different institutional constraints govern each timing.",
+      "status": "scenario"
+    },
+    {
+      "id": "claim:backup-inversion",
+      "title": "A larger uncovered loss can reduce the equilibrium chance of being targeted",
+      "test": "Hold other gaps fixed and check both indifference conditions and information timing.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:joint-deviation",
+      "title": "Local payoff bounds control deviations using full histories in a simultaneous game",
+      "test": "Check opponent independence, reachable successors, discounts and both local bounds for each player.",
+      "status": "conditional"
+    },
+    {
+      "id": "claim:delay-interval",
+      "title": "Delay is supportable exactly when the midpoint continuation cost is no larger than the average of the endpoints",
+      "test": "Test the three-action inequalities for each benefit and every joint error corner.",
+      "status": "conditional"
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/tariff-tree.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff_tree.py",
+        "research/capital-worlds/tree-results.json",
+        "research/capital-worlds/test_tariff_tree.py"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#replay",
+      "reason": "Compute small and deep payoff bounds with integer arithmetic and verify the saved totals."
+    },
+    {
+      "source": "research/capital-worlds/tariff-tree.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "claim:stage-compression",
+        "claim:tariff-transfer",
+        "research/capital-worlds/overnight.md",
+        "research/capital-worlds/tariff-test.md",
+        "research/capital-worlds/tariff-game-protocol.md"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#a-thousand-rounds",
+      "reason": "The prior compression result and the failed targeting prediction motivate changing what a player observes at a decision."
+    },
+    {
+      "source": "model:joint-move",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff_tree.py"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#a-thousand-rounds",
+      "reason": "Keep date and posterior odds. The policy only sees the public state."
+    },
+    {
+      "source": "evidence:joint-computations",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tree-results.json",
+        "research/capital-worlds/test_tariff_tree.py",
+        "field:research/capital-worlds/tree-results.json#/long/states",
+        "field:research/capital-worlds/tree-results.json#/long/max_gain_units",
+        "field:research/capital-worlds/tree-results.json#/long/scale",
+        "field:research/capital-worlds/tree-results.json#/long/examples/after_2_surplus_2/target",
+        "field:research/capital-worlds/tree-results.json#/long/examples/after_2_surplus_2/cover",
+        "field:research/capital-worlds/tree-results.json#/three/examples/after_2_surplus_2/target",
+        "field:research/capital-worlds/tree-results.json#/three/examples/after_2_surplus_2/cover"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#checking-deviations",
+      "reason": "Reproduce the numerical tables and compare exact rational deviations on full public histories."
+    },
+    {
+      "source": "research/capital-worlds/tariff-tree.md",
+      "relation": "reports",
+      "targets": [
+        "claim:backup-inversion"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#a-single-round",
+      "reason": "A larger uncovered loss can reduce the equilibrium chance of being targeted"
+    },
+    {
+      "source": "claim:backup-inversion",
+      "relation": "uses",
+      "targets": [
+        "model:joint-move",
+        "evidence:joint-computations"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#a-single-round",
+      "reason": "Hold other gaps fixed and check both indifference conditions and information timing."
+    },
+    {
+      "source": "claim:backup-inversion",
+      "relation": "assumes",
+      "targets": [
+        "assumption:one-backup"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#a-single-round",
+      "reason": "Hold other gaps fixed and check both indifference conditions and information timing."
+    },
+    {
+      "source": "claim:backup-inversion",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.TariffDelay.indifferent",
+        "lean:Studies.TariffDelay.inversion"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#a-single-round",
+      "reason": "Hold other gaps fixed and check both indifference conditions and information timing."
+    },
+    {
+      "source": "research/capital-worlds/tariff-tree.md",
+      "relation": "reports",
+      "targets": [
+        "claim:joint-deviation"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#checking-deviations",
+      "reason": "Local payoff bounds control deviations using full histories in a simultaneous game"
+    },
+    {
+      "source": "claim:joint-deviation",
+      "relation": "uses",
+      "targets": [
+        "model:joint-move",
+        "evidence:joint-computations"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#checking-deviations",
+      "reason": "Check opponent independence, reachable successors, discounts and both local bounds for each player."
+    },
+    {
+      "source": "claim:joint-deviation",
+      "relation": "assumes",
+      "targets": [
+        "assumption:one-backup",
+        "assumption:public-news"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#checking-deviations",
+      "reason": "Check opponent independence, reachable successors, discounts and both local bounds for each player."
+    },
+    {
+      "source": "claim:joint-deviation",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.JointMove.follow",
+        "lean:ResearchLab.JointMove.deviate",
+        "lean:ResearchLab.JointMove.gain"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#checking-deviations",
+      "reason": "Check opponent independence, reachable successors, discounts and both local bounds for each player."
+    },
+    {
+      "source": "research/capital-worlds/tariff-tree.md",
+      "relation": "reports",
+      "targets": [
+        "claim:delay-interval"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#when-can-delay-be-optimal",
+      "reason": "Delay is supportable exactly when the midpoint continuation cost is no larger than the average of the endpoints"
+    },
+    {
+      "source": "claim:delay-interval",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/test_tariff_tree.py",
+        "model:tariff-inverse"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#when-can-delay-be-optimal",
+      "reason": "Test the three-action inequalities for each benefit and every joint error corner."
+    },
+    {
+      "source": "claim:delay-interval",
+      "relation": "assumes",
+      "targets": [
+        "assumption:common-pressure"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#when-can-delay-be-optimal",
+      "reason": "Test the three-action inequalities for each benefit and every joint error corner."
+    },
+    {
+      "source": "claim:delay-interval",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.TariffDelay.interval",
+        "lean:Studies.TariffDelay.possible",
+        "lean:Studies.TariffDelay.reject",
+        "lean:Studies.TariffDelay.robust"
+      ],
+      "locator": "research/capital-worlds/tariff-tree.md#when-can-delay-be-optimal",
+      "reason": "Test the three-action inequalities for each benefit and every joint error corner."
+    }
+  ]
+}

@@ -5144,6 +5144,173 @@
         "ResearchLab.JobQueue.readState"
       ]
     },
+    "ResearchLab.JointMove.Branch": {
+      "kind": "structure",
+      "line": 30,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.JointMove.Certificate": {
+      "kind": "structure",
+      "line": 80,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.Game",
+        "ResearchLab.JointMove.arm",
+        "ResearchLab.JointMove.child",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
+    "ResearchLab.JointMove.Chance": {
+      "kind": "structure",
+      "line": 12,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": []
+    },
+    "ResearchLab.JointMove.Game": {
+      "kind": "structure",
+      "line": 37,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Branch",
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.JointMove.arm": {
+      "kind": "def",
+      "line": 46,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Branch",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.Game",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
+    "ResearchLab.JointMove.arm_mono": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Branch",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.Game",
+        "ResearchLab.JointMove.arm",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.JointMove.mix_mono"
+      ]
+    },
+    "ResearchLab.JointMove.attainable": {
+      "kind": "def",
+      "line": 64,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Branch",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.Game",
+        "ResearchLab.JointMove.arm",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
+    "ResearchLab.JointMove.child": {
+      "kind": "def",
+      "line": 52,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Branch",
+        "ResearchLab.JointMove.Game"
+      ]
+    },
+    "ResearchLab.JointMove.deviate": {
+      "kind": "theorem",
+      "line": 98,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Branch",
+        "ResearchLab.JointMove.Certificate",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.Game",
+        "ResearchLab.JointMove.arm",
+        "ResearchLab.JointMove.arm_mono",
+        "ResearchLab.JointMove.attainable",
+        "ResearchLab.JointMove.child",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.JointMove.mix_bound"
+      ]
+    },
+    "ResearchLab.JointMove.follow": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Branch",
+        "ResearchLab.JointMove.Certificate",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.Game",
+        "ResearchLab.JointMove.arm",
+        "ResearchLab.JointMove.arm_mono",
+        "ResearchLab.JointMove.child",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.JointMove.mix_mono",
+        "ResearchLab.JointMove.value"
+      ]
+    },
+    "ResearchLab.JointMove.gain": {
+      "kind": "theorem",
+      "line": 113,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Certificate",
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.Game",
+        "ResearchLab.JointMove.attainable",
+        "ResearchLab.JointMove.deviate",
+        "ResearchLab.JointMove.follow",
+        "ResearchLab.JointMove.value"
+      ]
+    },
+    "ResearchLab.JointMove.mix": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.JointMove.mix_bound": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.JointMove.mix_mono"
+      ]
+    },
+    "ResearchLab.JointMove.mix_mono": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
+    "ResearchLab.JointMove.value": {
+      "kind": "def",
+      "line": 70,
+      "path": "proofs/ResearchLab/Information/JointMove.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.Game",
+        "ResearchLab.JointMove.arm",
+        "ResearchLab.JointMove.child",
+        "ResearchLab.JointMove.mix"
+      ]
+    },
     "ResearchLab.JointOutput.Adequate": {
       "kind": "def",
       "line": 31,
@@ -20482,6 +20649,58 @@
       "path": "proofs/Studies/TariffChoice.lean",
       "uses": []
     },
+    "Studies.TariffDelay.best": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/TariffDelay.lean",
+      "uses": []
+    },
+    "Studies.TariffDelay.indifferent": {
+      "kind": "theorem",
+      "line": 56,
+      "path": "proofs/Studies/TariffDelay.lean",
+      "uses": []
+    },
+    "Studies.TariffDelay.interval": {
+      "kind": "theorem",
+      "line": 12,
+      "path": "proofs/Studies/TariffDelay.lean",
+      "uses": [
+        "Studies.TariffDelay.best"
+      ]
+    },
+    "Studies.TariffDelay.inversion": {
+      "kind": "theorem",
+      "line": 64,
+      "path": "proofs/Studies/TariffDelay.lean",
+      "uses": []
+    },
+    "Studies.TariffDelay.possible": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/TariffDelay.lean",
+      "uses": [
+        "Studies.TariffDelay.best",
+        "Studies.TariffDelay.interval"
+      ]
+    },
+    "Studies.TariffDelay.reject": {
+      "kind": "theorem",
+      "line": 27,
+      "path": "proofs/Studies/TariffDelay.lean",
+      "uses": [
+        "ResearchLab.InverseChoice.better_alternative"
+      ]
+    },
+    "Studies.TariffDelay.robust": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/Studies/TariffDelay.lean",
+      "uses": [
+        "Studies.TariffDelay.best",
+        "Studies.TariffDelay.interval"
+      ]
+    },
     "Studies.TariffSwaps.exceptions": {
       "kind": "theorem",
       "line": 33,
@@ -22170,6 +22389,7 @@
     "proofs/ResearchLab/Incentives.lean": "51c7242b43597d8faae9012cf46f2e0fe9d8731d72f13f9f06c105cee20299cf",
     "proofs/ResearchLab/Information.lean": "cf02f07ef3c12db17a94961f7fbbbc858a5d22024de1cfdbdad1146a378a9cf7",
     "proofs/ResearchLab/Information/Binary.lean": "55da34e12f3cc8fb3e0d40c94be1febcff5549ea8e105d7f27b462909a4fdc36",
+    "proofs/ResearchLab/Information/JointMove.lean": "85cbc61c86bc255f1a893f0a39b853c538dd1a4f548ef111bda77e5e1c75d3da",
     "proofs/ResearchLab/Information/Measurement.lean": "aa44d9b6e9edf34fd9af60963b48c20b3d4437ab348a03a12a52224a6427a8a3",
     "proofs/ResearchLab/Information/OpportunityCost.lean": "ad041a9f97b05ecc98768b041e33ce6f53edc4feb471cd5a5ab2fbc315cc2229",
     "proofs/ResearchLab/Information/RateAudit.lean": "fb975d77d8e59915953ae8887642558ac82aed935c018e12ed63fc9b9d218522",
@@ -22277,6 +22497,7 @@
     "proofs/Studies/SupplyReview.lean": "f41d11a80494f59a9bfd83a041186bfa386eea164eef1513cdfd827351648797",
     "proofs/Studies/Survival.lean": "0b77d1e6a4720f21f7c63492fe2505da93ab92132c2e7cb95c8728eedb7dd121",
     "proofs/Studies/TariffChoice.lean": "4f1cac310bc16ff5347cee53eee8d237cdb2d17194f8052dc4cff697190992ee",
+    "proofs/Studies/TariffDelay.lean": "1fc5b0c5e4b870ef923add55ce524d7c0e0dc4cad0e5a8f3d6cae50c9edeece6",
     "proofs/Studies/TariffSwaps.lean": "1bad3127ea637a6ed1d17dc60abae0a84eeb0e04aa0d0f154faa9b3ef8e6abf1",
     "proofs/Studies/ThaiClock.lean": "b30bd3ac7c576a25e94e454640869991f691f8df86e9874362b380716aff2311",
     "proofs/Studies/ThreatRanking.lean": "980f6ebea2227e6d661943de89160b9ff8a7a8c0b646bdd0d0db94b5d6573645",
