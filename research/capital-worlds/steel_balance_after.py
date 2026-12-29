@@ -10,6 +10,8 @@ from trade_forecast_data import check
 
 GROUPS = ("Subject sources", "Nonsubject sources", "All import sources")
 ORIGINS = ("China", "Taiwan", "Turkey")
+BORDER_2025 = dict(China=147303, Taiwan=131890, Turkey=78703)
+BORDER_OTHER_2025 = 1465349
 HEADER = "Item 2023 2024 2025 2023–25 2023–24 2024–25"
 
 
@@ -86,6 +88,11 @@ def arrows(doc, shipments):
             readings(doc(98), name + " %Δ Quantity", 3, str) == ["▲***"] * 3,
             "Change in import sign",
         )
+    border = doc(112).split("Table continued.")[0]
+    require(border, "Table 4.9", "border of entry, 2025", "Quantity in short tons", "All borders")
+    require(doc(112), "imports for consumption data series")
+    for name, total in [*BORDER_2025.items(), (GROUPS[1], BORDER_OTHER_2025)]:
+        check(readings(border, name, 5)[-1] == total, "Revisit border coverage sensitivity")
     require(
         doc(116),
         "U.S. shipments of imports from China decreased in 2024",
