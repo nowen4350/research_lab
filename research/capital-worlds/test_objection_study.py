@@ -21,7 +21,7 @@ def test_ordinary_artifacts_and_dependency_boundary():
 
 
 def test_pin_and_forecast_fail_closed(tmp_path, monkeypatch):
-    assert len(release.pins()) == 90
+    assert len(release.pins()) == 91
     docs = release.index()
     pin = next(iter(docs))
     monkeypatch.setattr(release, "index", lambda: docs)

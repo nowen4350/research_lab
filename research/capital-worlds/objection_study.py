@@ -5,7 +5,9 @@ import json
 from math import isclose
 from pathlib import Path
 
+import objection_menu
 from objection_archive import LOCAL, private
+from objection_calls import scenarios
 from objection_release import LOCKS, artifact, check_locks, exact, forecast, pins, verify_inputs
 from objection_results import EXHIBITS, canonical, compact, rebuild
 
@@ -499,6 +501,29 @@ def tails(study, conduct):
     )
 
 
+def check_menu():
+    text = artifact("menu").read_text()
+    value = json.loads(text)
+    require(text == compact(canonical(value)) + "\n", "Unstable supplementary evidence")
+    b = value["batch"]
+    large = b["products"]["7304490060"]
+    alt = b["products"]["7304416045"]
+    require(
+        (b["day"], b["profiles"], b["total_t"]) == (33, 33, 49500)
+        and large["od_separated"]
+        and not alt["od_separated"]
+        and large["ranks"]["code"]["placements"] == 2300
+        and large["ranks"]["combined"]["placements"] == 90
+        and large["ranks"]["combined"]["all_smallest"]
+        and b["repeated_groups"]["mixed"] == 30,
+        "Product mix",
+    )
+    require(value["calls"] == canonical(scenarios()), "Filing and call game")
+    require(
+        [value["campaigns"][k]["high"] for k in ("Q2", "Q3")] == [46, 19], "Campaign denominator"
+    )
+
+
 def check():
     counts = check_scores()
     tables = {}
@@ -514,9 +539,11 @@ def check():
     pairing(tables["pairing"])
     restart(tables["restart"])
     tails(tables["tails"], tables["conduct"])
+    check_menu()
     print(
         f"Checked {len(pins())} pin definitions, {len(LOCKS)} lock chains, "
-        f"{sum(counts.values())} held probabilities by digest and {len(tables)} exploratory tables",
+        f"{sum(counts.values())} held probabilities by digest "
+        f"and {len(tables) + 1} exploratory tables",
         flush=True,
     )
 
@@ -528,6 +555,11 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="Check public artifacts without inputs")
     mode.add_argument("--pins", action="store_true", help="Write a release pin map on stdout")
+    mode.add_argument(
+        "--finish",
+        action="store_true",
+        help="After the core replay, check its artifacts and repeat the menu and campaign audits",
+    )
     mode.add_argument(
         "--rebuild",
         action="store_true",
@@ -555,8 +587,15 @@ def main():
         for k in LOCKS:
             for what in ("predictions", "scores"):
                 exact(work, artifact(k + what))
-    rebuild(args.root, work)
-    print("Exact offline replay complete")
+    if args.finish:
+        for key in EXHIBITS:
+            exact(work, artifact(key))
+    else:
+        rebuild(args.root, work)
+    objection_menu.supplement(args.root, work)
+    print(
+        "Exact offline replay complete" if args.rebuild else "Exact supplementary replay complete"
+    )
 
 
 if __name__ == "__main__":
