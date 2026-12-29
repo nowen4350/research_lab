@@ -1,0 +1,278 @@
+{
+  "2025": {
+    "codes": 3429,
+    "dual": 300,
+    "eligible": 1235,
+    "kg_below_unit": 1005,
+    "masked": 117,
+    "rows": 50619
+  },
+  "full": {
+    "best": "china",
+    "brier": {
+      "china": 0.2530093,
+      "local": 0.2604396,
+      "monthly": 0.2638466,
+      "pool": 0.263994,
+      "scale": 0.2544772,
+      "share": 0.2578516
+    },
+    "families": 201,
+    "gain": -0.0108372,
+    "n": 309,
+    "omit_section": {
+      "15": -0.0080072,
+      "16": -0.0038808,
+      "17": -0.0113814,
+      "18": -0.0111666,
+      "6": -0.0194152,
+      "7": -0.0107944
+    },
+    "ranks": {
+      "auc_pooled_equal_cell": {
+        "china": [
+          0.5980429,
+          0.5970912
+        ],
+        "local": [
+          0.5634174,
+          0.6436748
+        ],
+        "monthly": [
+          0.5573956,
+          0.4934436
+        ],
+        "pool": [
+          0.5,
+          0.5
+        ],
+        "scale": [
+          0.5735792,
+          0.5673881
+        ],
+        "share": [
+          0.5698156,
+          0.5387346
+        ]
+      },
+      "cells": 21,
+      "pairs": 2657
+    },
+    "resample": [
+      -0.0240537,
+      0.0003059
+    ],
+    "yes": 144
+  },
+  "half": {
+    "best": "share",
+    "brier": {
+      "local": 0.2627128,
+      "monthly": 0.2689313,
+      "pool": 0.2617337,
+      "share": 0.2603277
+    },
+    "families": 201,
+    "gain": -0.0086037,
+    "n": 309,
+    "omit_section": {
+      "15": -0.0072676,
+      "16": -0.0028925,
+      "17": -0.0092579,
+      "18": -0.0090969,
+      "6": -0.0140492,
+      "7": -0.0098694
+    },
+    "ranks": {
+      "auc_pooled_equal_cell": {
+        "local": [
+          0.5324578,
+          0.6482334
+        ],
+        "monthly": [
+          0.532833,
+          0.5336009
+        ],
+        "pool": [
+          0.5,
+          0.5
+        ],
+        "share": [
+          0.5517824,
+          0.5045505
+        ]
+      },
+      "cells": 20,
+      "pairs": 2665
+    },
+    "resample": [
+      -0.0233822,
+      0.0022052
+    ],
+    "yes": 152
+  },
+  "later": {
+    "brier": {
+      "pool": 0.2647737,
+      "status": 0.1789461
+    },
+    "n": 346,
+    "ranks": {
+      "auc_pooled_equal_cell": {
+        "pool": [
+          0.5,
+          0.5
+        ],
+        "status": [
+          0.7680494,
+          0.7554403
+        ]
+      },
+      "cells": 23,
+      "pairs": 3158
+    },
+    "transitions": {
+      "catch_up": 55,
+      "catch_up_and_us_low": 36,
+      "catch_up_eligible": 228,
+      "catch_up_known": 227,
+      "retain": 97,
+      "retain_and_us_low": 67,
+      "retain_eligible": 119,
+      "retain_known": 119
+    },
+    "yes": 152
+  },
+  "loss": {
+    "best": "local",
+    "brier": {
+      "local": 0.1685059,
+      "monthly": 0.1673456,
+      "pool": 0.1878666,
+      "share": 0.1881434
+    },
+    "families": 391,
+    "gain": 0.0011603,
+    "n": 1238,
+    "omit_section": {
+      "15": 0.0010135,
+      "16": 0.001771,
+      "17": 0.0013378,
+      "18": 0.0009972,
+      "6": 0.0003202,
+      "7": 0.0014301
+    },
+    "ranks": {
+      "auc_pooled_equal_cell": {
+        "local": [
+          0.6859721,
+          0.674496
+        ],
+        "monthly": [
+          0.6922503,
+          0.6257984
+        ],
+        "pool": [
+          0.5,
+          0.5
+        ],
+        "share": [
+          0.5290563,
+          0.5913987
+        ]
+      },
+      "cells": 27,
+      "pairs": 25485
+    },
+    "resample": [
+      -0.0020378,
+      0.0042383
+    ],
+    "yes": 309
+  },
+  "masked_chapters": 17,
+  "quantities": {
+    "absent": 6,
+    "annual": 144,
+    "both_lost": 67,
+    "both_lost_kg0_no0": 21,
+    "both_lost_kg0_no1": 10,
+    "both_lost_kg1_no0": 11,
+    "both_lost_kg1_no1": 25,
+    "both_quarter_checks": 43,
+    "count_full": 48,
+    "count_losses": 94,
+    "cumulative": 106,
+    "dual_mass_full": 50,
+    "dual_mass_losses": 97,
+    "dual_observed": 299,
+    "each": 43,
+    "eligible": 1244,
+    "loss": 309,
+    "mass_full_no_count_loss": 14,
+    "observed": 1238,
+    "unmasked": 567,
+    "unmasked_full": 69,
+    "unmasked_losses": 142,
+    "us_exit": 18
+  },
+  "rise": {
+    "best": "pool",
+    "brier": {
+      "local": 0.2593666,
+      "monthly": 0.2602797,
+      "pool": 0.2570202,
+      "share": 0.2609305
+    },
+    "families": 201,
+    "gain": -0.0032595,
+    "n": 309,
+    "omit_section": {
+      "15": -0.0018354,
+      "16": 0.0003442,
+      "17": -0.0034719,
+      "18": -0.004355,
+      "6": -0.0100905,
+      "7": -0.0005232
+    },
+    "ranks": {
+      "auc_pooled_equal_cell": {
+        "local": [
+          0.5723149,
+          0.5345399
+        ],
+        "monthly": [
+          0.5513765,
+          0.4751573
+        ],
+        "pool": [
+          0.5,
+          0.5
+        ],
+        "share": [
+          0.5023265,
+          0.4912298
+        ]
+      },
+      "cells": 20,
+      "pairs": 2579
+    },
+    "resample": [
+      -0.0160228,
+      0.0074048
+    ],
+    "yes": 174
+  },
+  "six_digits": {
+    "multiple_eligible": 280,
+    "multiple_full": 29,
+    "multiple_full_exact": 15,
+    "multiple_loss": 59,
+    "single_eligible": 764,
+    "single_full": 99,
+    "single_full_exact": 99,
+    "single_loss": 206,
+    "stable": 2412,
+    "union": 2764
+  }
+}

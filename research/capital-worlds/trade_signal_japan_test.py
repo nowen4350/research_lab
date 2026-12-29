@@ -13,6 +13,7 @@ from trade_signal_japan import (
     threshold_draws,
     total,
 )
+from trade_signal_japan_score import at_six, quarter_check, stress
 
 
 def line(ukg, akg, unum=10, anum=20, units=("NO", "KG")):
@@ -23,6 +24,33 @@ def line(ukg, akg, unum=10, anum=20, units=("NO", "KG")):
 
 
 class JapanTest(unittest.TestCase):
+    def test_year_passes_but_quarter_fails(self):
+        a = line(10_000, 5000)
+        late = Line(
+            ("NO", "KG"),
+            {
+                USA: Flow(1000, (5000,) + (0,) * 11, 5),
+                1: Flow(1000, (5000, 0, 0, 5000) + (0,) * 8, 25),
+            },
+        )
+        self.assertTrue(label(a, late)["full"])
+        self.assertEqual(quarter_check(a, late), (False, False))
+        # Early excess shipments can bridge a later shortfall only with carry-over.
+        old = Line(("NO", "KG"), {USA: Flow(10000, (5000, 0, 0, 5000) + (0,) * 8, 10)})
+        self.assertEqual(quarter_check(old, line(5000, 5000)), (True, False))
+
+    def test_sublines_and_masks(self):
+        a, b = "841234567", "841234568"
+        first = {a: line(10_000, 5000), b: line(10_000, 5000)}
+        last = {a: line(2000, 5000), b: line(10_000, 13000)}
+        self.assertEqual(at_six(first, last)["multiple_full"], 1)
+        self.assertEqual(at_six(first, last).get("multiple_full_exact", 0), 0)
+        self.assertNotIn("multiple_full", at_six(first, {b: last[b]}))
+        c = stress(first, last, {"84"})
+        self.assertEqual(c["loss"], 1)
+        self.assertEqual(c.get("unmasked", 0), 0)
+        self.assertEqual(c["annual"], 0)
+
     def test_period_partner_and_quantity(self):
         fixture = ["2", "2023", "'841234567'", "304", "NO", "KG", "12", "24", "36"] + [
             "1",
