@@ -1,0 +1,738 @@
+{
+  "development": {
+    "by_class": {
+      "alloy": {
+        "last": {
+          "ae_t": 4416.88888889,
+          "inside50": 18,
+          "inside80": 29,
+          "n": 36,
+          "scaled_wis": 0.18174052,
+          "width80_t": 14944.16666667
+        },
+        "median6": {
+          "ae_t": 3994.77777778,
+          "inside50": 15,
+          "inside80": 25,
+          "n": 36,
+          "scaled_wis": 0.17144524,
+          "width80_t": 13043.13888889
+        },
+        "pooled": {
+          "ae_t": 3519.38888889,
+          "inside50": 19,
+          "inside80": 28,
+          "n": 36,
+          "scaled_wis": 0.1719743,
+          "width80_t": 15081.86111111
+        }
+      },
+      "carbon": {
+        "last": {
+          "ae_t": 8036.36111111,
+          "inside50": 16,
+          "inside80": 29,
+          "n": 36,
+          "scaled_wis": 0.15914806,
+          "width80_t": 24608.11111111
+        },
+        "median6": {
+          "ae_t": 7312.69444444,
+          "inside50": 20,
+          "inside80": 28,
+          "n": 36,
+          "scaled_wis": 0.1714427,
+          "width80_t": 26064.66666667
+        },
+        "pooled": {
+          "ae_t": 6826.36111111,
+          "inside50": 18,
+          "inside80": 28,
+          "n": 36,
+          "scaled_wis": 0.15400911,
+          "width80_t": 26956.11111111
+        }
+      },
+      "stainless": {
+        "last": {
+          "ae_t": 884.55555556,
+          "inside50": 17,
+          "inside80": 26,
+          "n": 36,
+          "scaled_wis": 0.15710612,
+          "width80_t": 2698.30555556
+        },
+        "median6": {
+          "ae_t": 852.33333333,
+          "inside50": 19,
+          "inside80": 27,
+          "n": 36,
+          "scaled_wis": 0.1603812,
+          "width80_t": 3374.19444444
+        },
+        "pooled": {
+          "ae_t": 790.63888889,
+          "inside50": 18,
+          "inside80": 26,
+          "n": 36,
+          "scaled_wis": 0.15802351,
+          "width80_t": 3042
+        }
+      }
+    },
+    "events": {
+      "china_down": {
+        "brier_frequency": 0.2646497,
+        "brier_paired": 0.26258199,
+        "n": 36,
+        "occurred": 23
+      },
+      "offset": {
+        "brier_frequency": 0.21045807,
+        "brier_paired": 0.14505059,
+        "n": 36,
+        "occurred": 8
+      }
+    },
+    "gate": {
+      "coverage80_in_range": true,
+      "gain_at_least_5pct": false,
+      "positive_lower_endpoint": false,
+      "scaled_ae_not_worse": true,
+      "width80_in_range": true
+    },
+    "maximum_official_absolute_error": {
+      "class": "carbon",
+      "month": "2019-11",
+      "tonnes": 23503
+    },
+    "metrics": {
+      "last": {
+        "above50": 30,
+        "above80": 14,
+        "ae_t": 4445.93518519,
+        "below50": 27,
+        "below80": 10,
+        "bias_t": 1078.0462963,
+        "inside50": 51,
+        "inside80": 84,
+        "n": 108,
+        "scaled_ae": 0.22719927,
+        "scaled_width50": 0.36799501,
+        "scaled_width80": 0.70638966,
+        "scaled_wis": 0.16599823,
+        "width50_t": 7328.61111111,
+        "width80_t": 14083.52777778,
+        "wis_t": 3190.77074074
+      },
+      "median6": {
+        "above50": 30,
+        "above80": 14,
+        "ae_t": 4053.26851852,
+        "below50": 24,
+        "below80": 14,
+        "bias_t": 1021.06481481,
+        "inside50": 54,
+        "inside80": 80,
+        "n": 108,
+        "scaled_ae": 0.21234441,
+        "scaled_width50": 0.38510669,
+        "scaled_width80": 0.73242315,
+        "scaled_wis": 0.16775638,
+        "width50_t": 6986.17592593,
+        "width80_t": 14160.66666667,
+        "wis_t": 3213.08685185
+      },
+      "no_economics": {
+        "above50": 29,
+        "above80": 13,
+        "ae_t": 3713.0462963,
+        "below50": 24,
+        "below80": 13,
+        "bias_t": -53.75,
+        "inside50": 55,
+        "inside80": 82,
+        "n": 108,
+        "scaled_ae": 0.19544628,
+        "scaled_width50": 0.37780113,
+        "scaled_width80": 0.79163994,
+        "scaled_wis": 0.16210189,
+        "width50_t": 7353.9537037,
+        "width80_t": 15979.62962963,
+        "wis_t": 3061.31574074
+      },
+      "pooled": {
+        "above50": 32,
+        "above80": 18,
+        "ae_t": 3712.12962963,
+        "below50": 21,
+        "below80": 8,
+        "bias_t": -471.33333333,
+        "inside50": 55,
+        "inside80": 82,
+        "n": 108,
+        "scaled_ae": 0.1938465,
+        "scaled_width50": 0.38302926,
+        "scaled_width80": 0.75073943,
+        "scaled_wis": 0.16133564,
+        "width50_t": 7548.56481481,
+        "width80_t": 15026.65740741,
+        "wis_t": 3035.05240741
+      },
+      "seasonal": {
+        "above50": 31,
+        "above80": 13,
+        "ae_t": 5571.62962963,
+        "below50": 16,
+        "below80": 6,
+        "bias_t": 2699.77777778,
+        "inside50": 61,
+        "inside80": 89,
+        "n": 108,
+        "scaled_ae": 0.30564184,
+        "scaled_width50": 0.64436843,
+        "scaled_width80": 1.0670121,
+        "scaled_wis": 0.22374813,
+        "width50_t": 12737.18518519,
+        "width80_t": 19357.86111111,
+        "wis_t": 4134.31814815
+      },
+      "smooth": {
+        "above50": 33,
+        "above80": 14,
+        "ae_t": 4193.87962963,
+        "below50": 19,
+        "below80": 10,
+        "bias_t": 1745.99074074,
+        "inside50": 56,
+        "inside80": 84,
+        "n": 108,
+        "scaled_ae": 0.21550565,
+        "scaled_width50": 0.41539973,
+        "scaled_width80": 0.72402828,
+        "scaled_wis": 0.16952579,
+        "width50_t": 7933.10185185,
+        "width80_t": 14307.65740741,
+        "wis_t": 3226.11462963
+      },
+      "trend": {
+        "above50": 20,
+        "above80": 6,
+        "ae_t": 5189.90740741,
+        "below50": 22,
+        "below80": 6,
+        "bias_t": 1233.44444444,
+        "inside50": 66,
+        "inside80": 96,
+        "n": 108,
+        "scaled_ae": 0.2549823,
+        "scaled_width50": 0.56947075,
+        "scaled_width80": 0.99592482,
+        "scaled_wis": 0.18590561,
+        "width50_t": 10602.84259259,
+        "width80_t": 19539.33333333,
+        "wis_t": 3645.9687037
+      }
+    },
+    "month_wins": {
+      "median6": {
+        "last": 22,
+        "median6": 0,
+        "seasonal": 30,
+        "smooth": 19,
+        "trend": 24
+      },
+      "pooled": {
+        "last": 17,
+        "median6": 16,
+        "seasonal": 32,
+        "smooth": 17,
+        "trend": 24
+      }
+    },
+    "origins": 36,
+    "paired": {
+      "best_baseline": "last",
+      "block_months": 12,
+      "candidate": "pooled",
+      "draws": 5000,
+      "gain": 0.02808823,
+      "gain_hi": 0.14103245,
+      "gain_lo": -0.11818345
+    },
+    "years": {
+      "2017": {
+        "last": {
+          "ae_t": 4363.66666667,
+          "inside50": 21,
+          "inside80": 27,
+          "n": 36,
+          "scaled_wis": 0.16166892,
+          "width80_t": 16922.77777778
+        },
+        "median6": {
+          "ae_t": 3530.94444444,
+          "inside50": 21,
+          "inside80": 29,
+          "n": 36,
+          "scaled_wis": 0.1628609,
+          "width80_t": 17319.5
+        },
+        "pooled": {
+          "ae_t": 3586,
+          "inside50": 22,
+          "inside80": 26,
+          "n": 36,
+          "scaled_wis": 0.18338378,
+          "width80_t": 18507.08333333
+        }
+      },
+      "2018": {
+        "last": {
+          "ae_t": 3997.22222222,
+          "inside50": 19,
+          "inside80": 33,
+          "n": 36,
+          "scaled_wis": 0.1345671,
+          "width80_t": 13760.58333333
+        },
+        "median6": {
+          "ae_t": 3492.02777778,
+          "inside50": 25,
+          "inside80": 33,
+          "n": 36,
+          "scaled_wis": 0.1243046,
+          "width80_t": 15238.11111111
+        },
+        "pooled": {
+          "ae_t": 3888.11111111,
+          "inside50": 22,
+          "inside80": 31,
+          "n": 36,
+          "scaled_wis": 0.13764236,
+          "width80_t": 15700.22222222
+        }
+      },
+      "2019": {
+        "last": {
+          "ae_t": 4976.91666667,
+          "inside50": 11,
+          "inside80": 24,
+          "n": 36,
+          "scaled_wis": 0.20175869,
+          "width80_t": 11567.22222222
+        },
+        "median6": {
+          "ae_t": 5136.83333333,
+          "inside50": 8,
+          "inside80": 18,
+          "n": 36,
+          "scaled_wis": 0.21610365,
+          "width80_t": 9924.38888889
+        },
+        "pooled": {
+          "ae_t": 3662.27777778,
+          "inside50": 11,
+          "inside80": 25,
+          "n": 36,
+          "scaled_wis": 0.16298077,
+          "width80_t": 10872.66666667
+        }
+      }
+    }
+  },
+  "primary": {
+    "by_class": {
+      "alloy": {
+        "median6": {
+          "ae_t": 2911.78333333,
+          "inside50": 25,
+          "inside80": 42,
+          "n": 60,
+          "scaled_wis": 0.26439929,
+          "width80_t": 8653
+        },
+        "pooled": {
+          "ae_t": 2892.98333333,
+          "inside50": 22,
+          "inside80": 42,
+          "n": 60,
+          "scaled_wis": 0.26836575,
+          "width80_t": 9099.1
+        },
+        "smooth": {
+          "ae_t": 2817.78333333,
+          "inside50": 26,
+          "inside80": 39,
+          "n": 60,
+          "scaled_wis": 0.25342135,
+          "width80_t": 7666.76666667
+        }
+      },
+      "carbon": {
+        "median6": {
+          "ae_t": 10376.28333333,
+          "inside50": 25,
+          "inside80": 43,
+          "n": 60,
+          "scaled_wis": 0.30585894,
+          "width80_t": 32153.66666667
+        },
+        "pooled": {
+          "ae_t": 10495.93333333,
+          "inside50": 25,
+          "inside80": 41,
+          "n": 60,
+          "scaled_wis": 0.29700877,
+          "width80_t": 29647.18333333
+        },
+        "smooth": {
+          "ae_t": 10419.9,
+          "inside50": 24,
+          "inside80": 42,
+          "n": 60,
+          "scaled_wis": 0.29482938,
+          "width80_t": 26871.33333333
+        }
+      },
+      "stainless": {
+        "median6": {
+          "ae_t": 1068.65,
+          "inside50": 30,
+          "inside80": 45,
+          "n": 60,
+          "scaled_wis": 0.2881498,
+          "width80_t": 4499.5
+        },
+        "pooled": {
+          "ae_t": 1022.51666667,
+          "inside50": 26,
+          "inside80": 43,
+          "n": 60,
+          "scaled_wis": 0.28610093,
+          "width80_t": 4752
+        },
+        "smooth": {
+          "ae_t": 1051.53333333,
+          "inside50": 35,
+          "inside80": 44,
+          "n": 60,
+          "scaled_wis": 0.27383674,
+          "width80_t": 3950.73333333
+        }
+      }
+    },
+    "events": {
+      "china_down": {
+        "brier_frequency": 0.28850309,
+        "brier_paired": 0.16300154,
+        "n": 60,
+        "occurred": 32
+      },
+      "offset": {
+        "brier_frequency": 0.14449588,
+        "brier_paired": 0.11507202,
+        "n": 60,
+        "occurred": 10
+      }
+    },
+    "gate": {
+      "coverage80_in_range": false,
+      "gain_at_least_5pct": false,
+      "positive_lower_endpoint": false,
+      "scaled_ae_not_worse": true,
+      "width80_in_range": true
+    },
+    "maximum_official_absolute_error": {
+      "class": "carbon",
+      "month": "2023-06",
+      "tonnes": 44126
+    },
+    "metrics": {
+      "last": {
+        "above50": 54,
+        "above80": 31,
+        "ae_t": 5651.4,
+        "below50": 50,
+        "below80": 23,
+        "bias_t": -296.7,
+        "inside50": 76,
+        "inside80": 126,
+        "n": 180,
+        "scaled_ae": 0.39706348,
+        "scaled_width50": 0.55349183,
+        "scaled_width80": 1.11367676,
+        "scaled_wis": 0.29688834,
+        "width50_t": 7621.25555556,
+        "width80_t": 16459.8,
+        "wis_t": 4176.59311111
+      },
+      "median6": {
+        "above50": 53,
+        "above80": 29,
+        "ae_t": 4785.57222222,
+        "below50": 47,
+        "below80": 21,
+        "bias_t": -1125.96111111,
+        "inside50": 80,
+        "inside80": 130,
+        "n": 180,
+        "scaled_ae": 0.36497882,
+        "scaled_width50": 0.53124098,
+        "scaled_width80": 1.08294232,
+        "scaled_wis": 0.28613601,
+        "width50_t": 7326.51666667,
+        "width80_t": 15102.05555556,
+        "wis_t": 3673.24833333
+      },
+      "no_economics": {
+        "above50": 53,
+        "above80": 32,
+        "ae_t": 4725.45,
+        "below50": 51,
+        "below80": 25,
+        "bias_t": -1572.63888889,
+        "inside50": 76,
+        "inside80": 123,
+        "n": 180,
+        "scaled_ae": 0.37142053,
+        "scaled_width50": 0.52929291,
+        "scaled_width80": 1.16968341,
+        "scaled_wis": 0.29943071,
+        "width50_t": 7111.27777778,
+        "width80_t": 16050.12222222,
+        "wis_t": 3810.60266667
+      },
+      "pooled": {
+        "above50": 49,
+        "above80": 30,
+        "ae_t": 4803.81111111,
+        "below50": 58,
+        "below80": 24,
+        "bias_t": -1568.37777778,
+        "inside50": 73,
+        "inside80": 126,
+        "n": 180,
+        "scaled_ae": 0.3626373,
+        "scaled_width50": 0.56687536,
+        "scaled_width80": 1.10416813,
+        "scaled_wis": 0.28382515,
+        "width50_t": 8220.24444444,
+        "width80_t": 14499.42777778,
+        "wis_t": 3618.12377778
+      },
+      "seasonal": {
+        "above50": 52,
+        "above80": 30,
+        "ae_t": 7025.78888889,
+        "below50": 53,
+        "below80": 27,
+        "bias_t": 152.02222222,
+        "inside50": 75,
+        "inside80": 123,
+        "n": 180,
+        "scaled_ae": 0.53308205,
+        "scaled_width50": 0.83380513,
+        "scaled_width80": 1.65839976,
+        "scaled_wis": 0.43034198,
+        "width50_t": 11500.84444444,
+        "width80_t": 23092.6,
+        "wis_t": 5450.54844444
+      },
+      "smooth": {
+        "above50": 51,
+        "above80": 32,
+        "ae_t": 4763.07222222,
+        "below50": 44,
+        "below80": 23,
+        "bias_t": -268.19444444,
+        "inside50": 85,
+        "inside80": 125,
+        "n": 180,
+        "scaled_ae": 0.35441182,
+        "scaled_width50": 0.50426096,
+        "scaled_width80": 0.94415081,
+        "scaled_wis": 0.27402916,
+        "width50_t": 6842.55,
+        "width80_t": 12829.61111111,
+        "wis_t": 3560.17611111
+      },
+      "trend": {
+        "above50": 57,
+        "above80": 30,
+        "ae_t": 5766.55,
+        "below50": 52,
+        "below80": 23,
+        "bias_t": 525.08333333,
+        "inside50": 71,
+        "inside80": 127,
+        "n": 180,
+        "scaled_ae": 0.41736684,
+        "scaled_width50": 0.59230214,
+        "scaled_width80": 1.17930366,
+        "scaled_wis": 0.30370456,
+        "width50_t": 8334.92222222,
+        "width80_t": 16225.73333333,
+        "wis_t": 4082.93155556
+      }
+    },
+    "month_wins": {
+      "median6": {
+        "last": 27,
+        "median6": 0,
+        "seasonal": 50,
+        "smooth": 20,
+        "trend": 31
+      },
+      "pooled": {
+        "last": 35,
+        "median6": 39,
+        "seasonal": 49,
+        "smooth": 32,
+        "trend": 29
+      }
+    },
+    "origins": 60,
+    "paired": {
+      "best_baseline": "smooth",
+      "block_months": 12,
+      "candidate": "pooled",
+      "draws": 5000,
+      "gain": -0.035748,
+      "gain_hi": 0.06133594,
+      "gain_lo": -0.19062487
+    },
+    "years": {
+      "2020": {
+        "median6": {
+          "ae_t": 4009.66666667,
+          "inside50": 9,
+          "inside80": 20,
+          "n": 36,
+          "scaled_wis": 0.24002705,
+          "width80_t": 6982.05555556
+        },
+        "pooled": {
+          "ae_t": 3495.52777778,
+          "inside50": 11,
+          "inside80": 21,
+          "n": 36,
+          "scaled_wis": 0.22878538,
+          "width80_t": 6227.88888889
+        },
+        "smooth": {
+          "ae_t": 3844.83333333,
+          "inside50": 13,
+          "inside80": 22,
+          "n": 36,
+          "scaled_wis": 0.2222589,
+          "width80_t": 6845.80555556
+        }
+      },
+      "2021": {
+        "median6": {
+          "ae_t": 4331.44444444,
+          "inside50": 12,
+          "inside80": 19,
+          "n": 36,
+          "scaled_wis": 0.48015808,
+          "width80_t": 9401.47222222
+        },
+        "pooled": {
+          "ae_t": 4334.41666667,
+          "inside50": 10,
+          "inside80": 20,
+          "n": 36,
+          "scaled_wis": 0.41120333,
+          "width80_t": 8933.66666667
+        },
+        "smooth": {
+          "ae_t": 3900.83333333,
+          "inside50": 14,
+          "inside80": 19,
+          "n": 36,
+          "scaled_wis": 0.45998987,
+          "width80_t": 8396.72222222
+        }
+      },
+      "2022": {
+        "median6": {
+          "ae_t": 5862.33333333,
+          "inside50": 20,
+          "inside80": 31,
+          "n": 36,
+          "scaled_wis": 0.27823621,
+          "width80_t": 21688.19444444
+        },
+        "pooled": {
+          "ae_t": 6765.16666667,
+          "inside50": 14,
+          "inside80": 23,
+          "n": 36,
+          "scaled_wis": 0.36882847,
+          "width80_t": 20050.55555556
+        },
+        "smooth": {
+          "ae_t": 5324.97222222,
+          "inside50": 22,
+          "inside80": 29,
+          "n": 36,
+          "scaled_wis": 0.25545209,
+          "width80_t": 17307.80555556
+        }
+      },
+      "2023": {
+        "median6": {
+          "ae_t": 5394.25,
+          "inside50": 21,
+          "inside80": 28,
+          "n": 36,
+          "scaled_wis": 0.21254574,
+          "width80_t": 22525.05555556
+        },
+        "pooled": {
+          "ae_t": 5174,
+          "inside50": 18,
+          "inside80": 32,
+          "n": 36,
+          "scaled_wis": 0.19778206,
+          "width80_t": 19500.16666667
+        },
+        "smooth": {
+          "ae_t": 6087.41666667,
+          "inside50": 21,
+          "inside80": 26,
+          "n": 36,
+          "scaled_wis": 0.217164,
+          "width80_t": 17856.5
+        }
+      },
+      "2024": {
+        "median6": {
+          "ae_t": 4330.16666667,
+          "inside50": 18,
+          "inside80": 32,
+          "n": 36,
+          "scaled_wis": 0.21971297,
+          "width80_t": 14913.5
+        },
+        "pooled": {
+          "ae_t": 4249.94444444,
+          "inside50": 20,
+          "inside80": 30,
+          "n": 36,
+          "scaled_wis": 0.21252652,
+          "width80_t": 17784.86111111
+        },
+        "smooth": {
+          "ae_t": 4657.30555556,
+          "inside50": 15,
+          "inside80": 29,
+          "n": 36,
+          "scaled_wis": 0.21528093,
+          "width80_t": 13741.22222222
+        }
+      }
+    }
+  }
+}

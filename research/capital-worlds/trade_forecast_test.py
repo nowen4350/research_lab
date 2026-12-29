@@ -5,10 +5,11 @@ import math
 import random
 import subprocess
 from dataclasses import replace
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
+import trade_forecast
 from trade_forecast_data import (
     CLASSES,
     HERE,
@@ -38,6 +39,7 @@ from trade_forecast_model import (
     ridge,
     simple,
 )
+from trade_forecast_score import aggregate, loss, paired, score_one
 
 
 def reports(n=86):
@@ -221,3 +223,73 @@ def test_public_lock_and_bad_scores():
     row["q10_25_50_75_90"]["median6"]["alloy"][1] = 0
     with pytest.raises(ValueError, match="quantiles"):
         validate(row, 192)
+
+
+def test_wis_equals_mean_quantile_score_including_ties():
+    rng = random.Random(41)
+    for _ in range(500):
+        values = sorted(rng.randrange(100) for _ in range(5))
+        y = rng.randrange(120)
+        result = loss(values, y, 10)
+        expected = (
+            math.fsum(
+                2 * (prob - (y < q)) * (y - q)
+                for prob, q in zip((0.1, 0.25, 0.5, 0.75, 0.9), values, strict=True)
+            )
+            / 5
+        )
+        assert result["wis_t"] == pytest.approx(expected)
+        assert result["scaled_wis"] == pytest.approx(expected / 10)
+    edges = [loss([1, 2, 3, 4, 5], y, 1) for y in range(7)]
+    totals = aggregate(edges)
+    assert (totals["inside80"], totals["inside50"]) == (5, 3)
+    assert totals["above80"] == totals["below80"] == 1
+    with pytest.raises(ValueError):
+        aggregate([])
+
+
+def test_paired_resampling_preserves_gain():
+    s = [float(n + 1) for n in range(23)]
+    panel = {"a": s, "b": [3 * x for x in s], "c": [x / 2 for x in s]}
+    result = paired(panel, "c", ("a", "b"), draws=80)
+    assert result["best_baseline"] == "a"
+    assert result["gain_lo"] == result["gain_hi"] == result["gain"] == 0.5
+    with pytest.raises(ValueError):
+        paired({"a": s, "c": s[:-1]}, "c", ("a",), draws=80)
+
+
+def test_wrong_resolution_month_fails_and_true_zero_counts():
+    lock = public_check()["january_2027"]
+    row = Report(192, month(194, 9), (0,) * 6, (0,) * 6)
+    scores = score_one(lock, row)
+    assert scores["outcomes"] == [1, 0]
+    assert scores["brier"]["paired"][1] == (2 / 36) ** 2
+    assert all(cell["below80"] for cell in scores["losses"]["median6"])
+    with pytest.raises(ValueError, match="Target clock"):
+        score_one(lock, replace(row, t=191))
+
+
+def test_resolution_receipt_cannot_rewrite_the_first_capture(monkeypatch, tmp_path):
+    row = Report(192, month(194, 9), (2000,) * 6, (1000,) * 6)
+    monkeypatch.setattr(trade_forecast, "read_pdf", lambda t, file: (row, None))
+    early = datetime(2027, 3, 9, 13, 29, tzinfo=UTC)
+    due = datetime(2027, 3, 9, 13, 30, tzinfo=UTC)
+    with pytest.raises(ValueError, match="time"):
+        trade_forecast.capture(tmp_path, b"fixture", early)
+    with pytest.raises(ValueError, match="original"):
+        trade_forecast.capture(tmp_path, b"fixture", due, True)
+    result = trade_forecast.capture(tmp_path, b"fixture", due)
+    assert result["resolution"]["metrics"]["pooled"]["n"] == 3
+    assert trade_forecast.capture(tmp_path, b"fixture", due) == result
+    with pytest.raises(ValueError, match="correction"):
+        trade_forecast.capture(tmp_path, b"changed", due)
+    later = trade_forecast.capture(tmp_path, b"changed", due, True)
+    assert later["correction"] and later["pdf_sha256"] != result["pdf_sha256"]
+    assert json.loads((tmp_path / "resolution" / "first.json").read_bytes()) == result
+
+
+def test_published_arithmetic_and_coverage_accounting():
+    primary = trade_forecast.public_results()["primary"]
+    primary["metrics"]["pooled"]["below80"] += 1
+    with pytest.raises(ValueError, match="accounting"):
+        trade_forecast.check_summary(primary, 60)
