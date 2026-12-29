@@ -1,0 +1,173 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:response-common",
+      "title": "One uniform cost ceiling and one nonnegative reward apply across the measured choices in a market",
+      "status": "scenario",
+      "test": "Allow discontinuous costs, common bargaining over a package, heterogeneous rewards or an unobserved eligibility veto."
+    },
+    {
+      "id": "model:response-family",
+      "title": "Per-product concessions with a common reward, a uniform cost and a fixed 40% relief fraction",
+      "status": "scenario",
+      "test": "Check all real cost ceilings and nonnegative rewards. Change the cost law in a separate model."
+    },
+    {
+      "id": "model:response-step",
+      "title": "The US concedes at a single threshold on vulnerability, with the reward held at 2.5",
+      "status": "scenario",
+      "test": "Change the threshold by 0.001, drop a chapter and remove the relief term."
+    },
+    {
+      "id": "evidence:response-cover",
+      "title": "Cell counts, exact rational bounds and attainable scores on two observed tariff menus",
+      "status": "synthetic",
+      "test": "Check each cell boundary, recover the original two controls and test the upper bounds against direct payoffs."
+    },
+    {
+      "id": "claim:response-bound",
+      "title": "Even with hindsight no common uniform ceiling and nonnegative reward can beat the frozen Chinese control on this ranking",
+      "status": "conditional",
+      "test": "Try to exceed the certified bound by allowing the reward to be arbitrarily large or by moving a response across saturation."
+    },
+    {
+      "id": "claim:response-step",
+      "title": "A single cost can reverse the small China ranking gap, but the gain disappears with a small change of cutoff",
+      "status": "exploratory",
+      "test": "Compare 0.284 and 0.285, apply the same threshold in Canada and omit each chapter."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/response-bound.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/response_bound.py",
+        "research/capital-worlds/test_response_bound.py",
+        "research/capital-worlds/response-bound.json"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#checks",
+      "reason": "Connect the result to the optimizer, finite checks and whole-interval certificate."
+    },
+    {
+      "source": "research/capital-worlds/response-bound.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.ensemble",
+        "claim:retaliation-ceiling",
+        "arxiv:2009.03844",
+        "research/capital-worlds/retaliation-transfer.md",
+        "research/capital-worlds/retaliation-evidence.md"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#what-can-be-changed",
+      "reason": "The fixed-rule ceiling motivated a different test over all parameter pairs. Compare other exact methods for maximizing rank correlation."
+    },
+    {
+      "source": "model:response-family",
+      "relation": "assumes",
+      "targets": [
+        "assumption:response-common",
+        "assumption:retaliation-response"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#what-can-be-changed",
+      "reason": "Allow all common parameters while holding fixed how concessions are triggered and paid."
+    },
+    {
+      "source": "model:response-family",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation_predict.py",
+        "research/capital-worlds/response_bound.py"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#what-can-be-changed",
+      "reason": "Reuse the exposure, cost and control inputs, preserving the net value and the fraction relieved."
+    },
+    {
+      "source": "model:response-step",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation_predict.py",
+        "research/capital-worlds/response_bound.py"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#what-breaks-the-result",
+      "reason": "Replace the uniform response by a single cutoff while retaining the same public scores."
+    },
+    {
+      "source": "evidence:response-cover",
+      "relation": "uses",
+      "targets": [
+        "evidence:retaliation-orders",
+        "evidence:retaliation-vintages",
+        "research/capital-worlds/retaliation-lock.json",
+        "research/capital-worlds/retaliation-choice.json",
+        "research/capital-worlds/retaliation_score.py",
+        "research/capital-worlds/retaliation_predict.py",
+        "research/capital-worlds/response-bound.json",
+        "research/capital-worlds/response_bound.py"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#how-the-bound-works",
+      "reason": "Regenerate both observed choice sets and score every selected and unlisted pair with its original chapter weight."
+    },
+    {
+      "source": "research/capital-worlds/response-bound.md",
+      "relation": "reports",
+      "targets": [
+        "claim:response-bound"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#what-can-be-changed",
+      "reason": "Separate a worst-case result about a model family from the observed score at a particular calibration."
+    },
+    {
+      "source": "claim:response-bound",
+      "relation": "uses",
+      "targets": [
+        "model:response-family",
+        "evidence:response-cover"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#how-the-bound-works",
+      "reason": "Apply the two-parameter bound to each market with a separate choice of parameters."
+    },
+    {
+      "source": "claim:response-bound",
+      "relation": "assumes",
+      "targets": [
+        "assumption:retaliation-eligibility"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#what-can-be-changed",
+      "reason": "Use the same observed comparison set by product and sector."
+    },
+    {
+      "source": "claim:response-bound",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.RankEnvelope.contact",
+        "lean:ResearchLab.RankEnvelope.price",
+        "lean:Studies.ResponseBound.unsaturated",
+        "lean:Studies.ResponseBound.saturated",
+        "lean:Studies.ResponseBound.pair_contact",
+        "lean:Studies.ResponseBound.net_monotone"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#checks",
+      "reason": "Bound the clipped affine comparisons and reduce all rewards to finite candidates. Python supplies the per-cell counts."
+    },
+    {
+      "source": "research/capital-worlds/response-bound.md",
+      "relation": "reports",
+      "targets": [
+        "claim:response-step"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#what-breaks-the-result",
+      "reason": "Show a counterexample to extending the claim to every cost distribution."
+    },
+    {
+      "source": "claim:response-step",
+      "relation": "uses",
+      "targets": [
+        "model:response-step",
+        "evidence:response-cover"
+      ],
+      "locator": "research/capital-worlds/response-bound.md#what-breaks-the-result",
+      "reason": "Re-evaluate the same ranked pairs at two selected thresholds and remove each chapter."
+    }
+  ]
+}

@@ -8275,6 +8275,27 @@
       "path": "proofs/ResearchLab/Ramp.lean",
       "uses": []
     },
+    "ResearchLab.RankEnvelope.contact": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/ResearchLab/Information/RankEnvelope.lean",
+      "uses": [
+        "ResearchLab.RankEnvelope.curve",
+        "_private.ResearchLab.Information.RankEnvelope.0.ResearchLab.RankEnvelope.shift"
+      ]
+    },
+    "ResearchLab.RankEnvelope.curve": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Information/RankEnvelope.lean",
+      "uses": []
+    },
+    "ResearchLab.RankEnvelope.price": {
+      "kind": "theorem",
+      "line": 72,
+      "path": "proofs/ResearchLab/Information/RankEnvelope.lean",
+      "uses": []
+    },
     "ResearchLab.RateAudit.CanErase": {
       "kind": "def",
       "line": 8,
@@ -19002,6 +19023,45 @@
         "ResearchLab.WarningTest.Counts"
       ]
     },
+    "Studies.ResponseBound.net_monotone": {
+      "kind": "theorem",
+      "line": 51,
+      "path": "proofs/Studies/ResponseBound.lean",
+      "uses": []
+    },
+    "Studies.ResponseBound.pair_contact": {
+      "kind": "theorem",
+      "line": 33,
+      "path": "proofs/Studies/ResponseBound.lean",
+      "uses": [
+        "ResearchLab.RankEnvelope.contact",
+        "ResearchLab.RankEnvelope.curve",
+        "Studies.ResponseBound.saturated",
+        "Studies.ResponseBound.score"
+      ]
+    },
+    "Studies.ResponseBound.saturated": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/ResponseBound.lean",
+      "uses": [
+        "Studies.ResponseBound.score"
+      ]
+    },
+    "Studies.ResponseBound.score": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/ResponseBound.lean",
+      "uses": []
+    },
+    "Studies.ResponseBound.unsaturated": {
+      "kind": "theorem",
+      "line": 14,
+      "path": "proofs/Studies/ResponseBound.lean",
+      "uses": [
+        "Studies.ResponseBound.score"
+      ]
+    },
     "Studies.RevenuePact.binding": {
       "kind": "theorem",
       "line": 50,
@@ -22816,6 +22876,14 @@
         "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.cap"
       ]
     },
+    "_private.ResearchLab.Information.RankEnvelope.0.ResearchLab.RankEnvelope.shift": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/ResearchLab/Information/RankEnvelope.lean",
+      "uses": [
+        "ResearchLab.RankEnvelope.curve"
+      ]
+    },
     "_private.Studies.LicenseDemand.0.Studies.LicenseDemand.lower": {
       "kind": "theorem",
       "line": 32,
@@ -22967,6 +23035,7 @@
     "proofs/ResearchLab/Information/Measurement.lean": "aa44d9b6e9edf34fd9af60963b48c20b3d4437ab348a03a12a52224a6427a8a3",
     "proofs/ResearchLab/Information/OpportunityCost.lean": "ad041a9f97b05ecc98768b041e33ce6f53edc4feb471cd5a5ab2fbc315cc2229",
     "proofs/ResearchLab/Information/QueryDepth.lean": "86153e8f4186a8042983b76ee932888c9462c048bff21f0c3e36918953f80ea5",
+    "proofs/ResearchLab/Information/RankEnvelope.lean": "04e2a1cf5d6322dfcfb71d51668057ef77cdd0447981e7bc0831854087cff101",
     "proofs/ResearchLab/Information/RateAudit.lean": "fb975d77d8e59915953ae8887642558ac82aed935c018e12ed63fc9b9d218522",
     "proofs/ResearchLab/Information/Rollout.lean": "63d88962bbee692e902789b68418111fe19bb4c17db0a6f3b16cc2f5470bd07d",
     "proofs/ResearchLab/Information/ThresholdMenu.lean": "793ea8f3be41b7d5bc0f21bb822d980f5ea6b65ef69894e29dda803db70cf8c2",
@@ -23050,6 +23119,7 @@
     "proofs/Studies/Repricing.lean": "808a96d5411d839ace8ae157a8f7213fe94e9e1e73f4ecf663c9bb00be1318db",
     "proofs/Studies/ResidentSessions.lean": "d53fc9ea89b263b4177fde7522a1a51a933deabd85a8ce3ccf99b46d85644692",
     "proofs/Studies/ResourceWarnings.lean": "6c3a853b29eb2479b9e842b2f3deda96dfaf02be296077b3521790250ba6386f",
+    "proofs/Studies/ResponseBound.lean": "1f4d406a0031f8d3c2d38ffeeb2569eded1a31370df2d59430756d2eef24a934",
     "proofs/Studies/RevenuePact.lean": "23ad6c8ab90b97975ae3be481ad955836c89e51cb76df4d1efe9be9c20b401c5",
     "proofs/Studies/RobotDeadline.lean": "c781d8a54c52283641185633355bb6c22b8a78f2ed117797cc08bbc358245e1c",
     "proofs/Studies/RobotFleet.lean": "066835fe3dbc5668120b813f5b9cd3e777f45a65fe582b8ea6087451dd6b539d",

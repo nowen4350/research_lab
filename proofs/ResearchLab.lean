@@ -10,6 +10,7 @@ import ResearchLab.Information.Rollout
 import ResearchLab.Information.JointMove
 import ResearchLab.Information.Experiment
 import ResearchLab.Information.QueryDepth
+import ResearchLab.Information.RankEnvelope
 import ResearchLab.Economics.Capacity
 import ResearchLab.Economics.Stocks
 import ResearchLab.Economics.Components

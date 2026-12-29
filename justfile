@@ -259,6 +259,7 @@ verify-proofs:
     cd proofs && lake env lean CheckTariffDelay.lean
     cd proofs && lake env lean CheckTariffLearning.lean
     cd proofs && lake env lean CheckGrantDepth.lean
+    cd proofs && lake env lean CheckResponseBound.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -767,6 +768,14 @@ verify-retaliation-transfer:
 
 verify-retaliation-transfer-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/retaliation_replay.py --root {{quote(root)}}
+
+# How much could tuning common concession parameters change the result?
+verify-response-bound:
+    uv run --locked --offline python research/capital-worlds/response_bound.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_response_bound.py
+
+verify-response-bound-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/response_bound.py --root {{quote(root)}}
 
 # Frozen US steel forecasts, release dates and matched product quantities.
 verify-trade-forecast:
