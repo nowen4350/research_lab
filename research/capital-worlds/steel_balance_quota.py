@@ -4,6 +4,7 @@ import json
 import re
 from collections import Counter
 from fractions import Fraction as F
+from hashlib import sha256
 from io import BytesIO
 from zipfile import ZipFile
 
@@ -132,6 +133,30 @@ def old_filings(folder):
     }
 
 
+def reviewed_fields(data, review):
+    """Re-extract all six observations from the separately retrieved reader text."""
+    check(sha256(data).hexdigest() == review["text_selection_sha256"], "Reader excerpt changed")
+    first, quality, order = data.decode("utf8").splitlines()
+    require(first, "2014", "Korea")
+    require(quality, "cut sheets")
+    require(order, "Shougang", "2016", "2017")
+    (period,) = re.findall(r"\b[0-9]{4}-[0-9]{4}\b", quality)
+    home, foreign, share = re.findall(r"([0-9]*\.[0-9]+)%", quality)
+    ((qty, delivery),) = re.findall(
+        r"purchase ([0-9,]+) metric tons .*?delivery in ([^.]+)\.", order
+    )
+    fields = dict(
+        agreed_tonnes=qty,
+        delivery_period=delivery,
+        domestic_pct=home,
+        import_pct=foreign,
+        period=period,
+        share_pct=share,
+    )
+    check(fields == review["fields"], "Letter and transcription differ")
+    return fields
+
+
 def accounts(folder):
     senate = pages(folder / "sen18.pdf")
     require(
@@ -155,7 +180,7 @@ def accounts(folder):
     )
     (pair,) = rejection
     review = json.loads((folder / "seneca_2018_review.json").read_bytes())
-    fields = review["fields"]
+    fields = reviewed_fields((folder / "seneca_2018_reader.txt").read_bytes(), review)
     home, foreign = (F(s) / 100 for s in pair)
     check(
         (home, foreign) == tuple(F(fields[k]) / 100 for k in ("domestic_pct", "import_pct"))

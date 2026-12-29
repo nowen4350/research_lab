@@ -45,6 +45,7 @@ def pins():
         ARCHIVE: index[old["index_file"]][1],
         str(NEW / rec["file"]): rec["sha256"],
         str(NEW / letter["file"]): letter["sha256"],
+        str(NEW / letter["reader_file"]): letter["reader_sha256"],
         **{str(OLD / n): docs[n][1] for n in inherited()},
         **{str(NEW / n): v[1] for n, v in ledger["documents"].items()},
     }

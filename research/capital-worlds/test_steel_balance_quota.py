@@ -10,6 +10,16 @@ import steel_balance_quota as q
 from steel_balance import PUBLIC
 
 
+def test_earlier_letter_and_review_have_separate_pins():
+    from steel_balance_sources import NEW, pins
+
+    archive = pins()
+    excerpt = archive[str(NEW / "seneca_2018_reader.txt")]
+    assert excerpt != archive[str(NEW / "seneca_2018_review.json")]
+    with pytest.raises(ValueError, match="Reader excerpt changed"):
+        q.reviewed_fields(b"", {"text_selection_sha256": excerpt})
+
+
 def test_timing_mass_bounds_are_attainable():
     for n in range(1, 6):
         for k in range(n + 1):
