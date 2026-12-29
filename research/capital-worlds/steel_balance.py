@@ -10,6 +10,7 @@ from steel_balance_harvest import harvest
 from steel_balance_history import history
 from steel_balance_mill import closure
 from steel_balance_plate import monthly
+from steel_balance_quota import episode
 from steel_balance_sources import (
     FINAL,
     HERE,
@@ -212,6 +213,7 @@ def build(root):
         "user_check": packer(root / NEW),
         "seneca_orders": buyer_case(root / NEW),
         "seneca_filings": paired_requests(root / NEW),
+        "korean_quota_2018_kg_except_where_marked": episode(root / NEW),
         "crop_check_short_tons_except_acres": harvest(root / NEW),
         "reported_supplier_tons": {
             "nominal_gap": gap,
@@ -244,10 +246,11 @@ def main():
         print(value, end="")
         return
     check(PUBLIC.read_bytes() == value.encode(), "Aggregate bytes differ")
+    extra = result["korean_quota_2018_kg_except_where_marked"]["detail_lines"]["additional"]
     print(
         f"{result['input_paths']} input paths, {result['screen']['detail_lines']} final lines,"
         f" {result['earlier_and_stress']['paired_detail']['accepted_detail_lines']} older lines,"
-        " 4 USITC reports, exact aggregate replay"
+        f" {extra} additional 2017–18 lines, 4 USITC reports, exact aggregate replay"
     )
 
 

@@ -40,29 +40,37 @@ def scale(folder):
     return number(terms.split()[1])
 
 
-def world_exports(text, year, code):
+def wits(text, year, code, flow):
     """WITS annual H0 values are only a stress case. No reliable monthly split."""
     require(
-        text, "HS Nomenclature used HS 1988/92 (H0)", f"HS Code {code}:", "Exports is gross exports"
+        text,
+        "HS Nomenclature used HS 1988/92 (H0)",
+        f"HS Code {code}:",
+        f"{flow}s is gross {flow.lower()}s",
     )
-    matches = []
+    matches = {}
     for raw in re.findall(r"<tr\b[^>]*>(.*?)</tr>", text, re.I | re.S):
         cells = [
             html.unescape(re.sub("<[^>]+>", "", s)).strip()
             for s in re.findall(r"<td\b[^>]*>(.*?)</td>", raw, re.I | re.S)
         ]
-        if "World" not in cells:
+        if "World" not in cells and (flow == "Export" or cells[:1] != ["United States"]):
             continue
         check(
             len(cells) == 9
-            and cells[:3] == ["United States", "Export", code]
-            and cells[4:6] == [str(year), "World"]
+            and cells[:3] == ["United States", flow, code]
+            and cells[4] == str(year)
+            and cells[5] not in matches
             and cells[-1] == "Kg",
             "Wrong WITS series",
         )
-        matches.append(number(cells[-2]))
-    check(len(matches) == 1 and matches[0] > 0, "Ambiguous world export cell")
-    return matches[0]
+        matches[cells[5]] = number(cells[-2])
+    check(matches.get("World", 0) > 0, "Missing world cell")
+    return matches
+
+
+def world_exports(text, year, code):
+    return wits(text, year, code, "Export")["World"]
 
 
 def deltas(kg, start, ref, length, mode):

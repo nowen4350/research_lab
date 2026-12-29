@@ -113,6 +113,36 @@
       "title": "Only Portage among the named U.S. Steel options remained active in April 2024",
       "status": "observed",
       "test": "Check 16 plant entries, the different periods of availability and both issuer dates. Vary the shipping clock without assigning any shipment to a plant."
+    },
+    {
+      "id": "evidence:quota-cans",
+      "title": "The 2018 tinplate quota, customer evidence and trade by origin",
+      "status": "observed",
+      "test": "Cross-check the July accounts, cut sheet basis and earlier order dates. Reconcile weekly counts and both annual vintages. Check product definitions and quota dates."
+    },
+    {
+      "id": "claim:tin-korea-backup",
+      "title": "Seneca reported expanding Chinese orders to cover interrupted Korean supply",
+      "status": "observed",
+      "test": "Check the dates of trials, the first agreement and the later expansion. Compare receipts with agreed amounts if observable."
+    },
+    {
+      "id": "claim:tin-service-stress",
+      "title": "Bounds on timely volume and accepted pieces turn on item weights and rework",
+      "status": "conditional",
+      "test": "Check the weekly totals. Assign extremal weights and allow independent recovery in each source."
+    },
+    {
+      "id": "assumption:tin-item-sizes",
+      "title": "The heaviest order item weighs at most twice the lightest in one log",
+      "status": "scenario",
+      "test": "Obtain actual order weights or relax to an unrestricted share."
+    },
+    {
+      "id": "claim:tin-2018-vintages",
+      "title": "The sign of US annual mill shipment growth flips but the combined volume falls under both vintages",
+      "status": "conditional",
+      "test": "Check the 2017–18 trade and shipment totals and the 2019 comparison. Stress export overlap and shipment rounding."
     }
   ],
   "links": [
@@ -184,7 +214,8 @@
         "research/capital-worlds/test_steel_balance_users.py",
         "research/capital-worlds/test_steel_balance_harvest.py",
         "research/capital-worlds/test_steel_balance_mill.py",
-        "research/capital-worlds/test_steel_balance_specs.py"
+        "research/capital-worlds/test_steel_balance_specs.py",
+        "research/capital-worlds/test_steel_balance_quota.py"
       ],
       "locator": "research/capital-worlds/steel_balance.md#evidence-and-replay",
       "reason": "The offline check uses the new register in full. Tests cover missing releases, ratios, units, bounds and extraction failures."
@@ -564,6 +595,140 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
       "reason": "Delivery failures and a crop-dependent mix can defeat both perfect availability and the assumption of a constant need."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-korea-backup"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "A named can maker describes an earlier episode of Chinese backup."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-service-stress"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "A late item need not represent the same tonnage as an on-time item."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:tin-2018-vintages"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "The national quantity check does not identify the issuer's actual receipts."
+    },
+    {
+      "source": "evidence:quota-cans",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-groups",
+        "research/capital-worlds/steel_balance_quota.py",
+        "research/capital-worlds/steel_balance_mill.py",
+        "research/capital-worlds/steel_balance_trade.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen18.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen18h.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201712.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201812.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/tin201912.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quota9740.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quota9759.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quota9777.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/food.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quant18.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2017721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2017721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2017721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2017721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2018721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2018721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2018721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/witsM2018721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2017721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2017721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2017721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2017721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2018721011.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2018721012.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2018721050.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/wits2018721210.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1710.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1711.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1712.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1801.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1802.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1803.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1804.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1805.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1806.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1807.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1808.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1809.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1810.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1811.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steelf-excel_1812.zip",
+        "sha256:2487c0e9b5d4ce5d3d4b792982118ecfa7eff487100d2402c713c5bef8a87922"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "The archived hearing and letter to the President locate buyer observations. The review covers selected fields in the earlier PDF letter. WITS and Census have different coverage."
+    },
+    {
+      "source": "claim:tin-korea-backup",
+      "relation": "uses",
+      "targets": [
+        "evidence:quota-cans",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/chinese_agreement_metric_tons",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/early_applications/requests"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "The prior agreement and overlapping petitions prevent attributing the full amount to the quota."
+    },
+    {
+      "source": "claim:tin-service-stress",
+      "relation": "uses",
+      "targets": [
+        "evidence:quota-cans",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/seneca_yield/domestic_extra_pct_to_match_no_rework",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/company_c/quarter_mass_fraction_at_size_ratio_two/0",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/buyers/company_c/quarter_mass_fraction_at_size_ratio_two/1"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "The two buyer accounts have different units. Keep the bounds separate."
+    },
+    {
+      "source": "claim:tin-service-stress",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-item-sizes"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#when-china-was-the-backup",
+      "reason": "The item size cap tightens a range that would otherwise approach the full unit interval."
+    },
+    {
+      "source": "claim:tin-2018-vintages",
+      "relation": "uses",
+      "targets": [
+        "evidence:quota-cans",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/census_pairs/after_letter/china",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/wits/flow_2018_later/outer/1",
+        "field:research/capital-worlds/steel_balance_results.json#/korean_quota_2018_kg_except_where_marked/korean_limits/C29"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "Quarterly clearance totals and reported foreign volumes cannot identify quota charges. Check the annual domestic sign under both readings."
+    },
+    {
+      "source": "claim:tin-2018-vintages",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-month-scope"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#did-the-national-flows-agree",
+      "reason": "This annual stress shares the product comparability and export overlap assumptions."
     }
   ]
 }

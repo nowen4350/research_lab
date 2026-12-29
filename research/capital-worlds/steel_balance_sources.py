@@ -39,10 +39,12 @@ def pins():
     )
     index = json.loads(index_path.read_text())["documents"]
     rec = ledger["transcription"]
+    letter = ledger["letter_review"]
     check(set(ledger["documents"]) == set(ledger["retrieved_utc"]), "Missing retrieval receipt")
     return {
         ARCHIVE: index[old["index_file"]][1],
         str(NEW / rec["file"]): rec["sha256"],
+        str(NEW / letter["file"]): letter["sha256"],
         **{str(OLD / n): docs[n][1] for n in inherited()},
         **{str(NEW / n): v[1] for n, v in ledger["documents"].items()},
     }
@@ -251,7 +253,7 @@ def customers(folder):
         return int(s.replace(".", ""))
 
     units = {}
-    for year in (2014, 2015, 2016, 2019, 2020, 2021, 2022, 2023):
+    for year in range(2014, 2024):
         data = readings(cans, str(year), 13, str)
         human, pet, total = map(millions, data[-3:])
         units[str(year)] = [human, pet, total]
