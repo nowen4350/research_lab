@@ -4107,6 +4107,75 @@
         "ResearchLab.Exposure.joint"
       ]
     },
+    "ResearchLab.ExtraStock.bracket": {
+      "kind": "theorem",
+      "line": 43,
+      "path": "proofs/ResearchLab/Economics/ExtraStock.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.marginal",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.ExtraStock.receipts",
+        "ResearchLab.ExtraStock.remaining",
+        "ResearchLab.ExtraStock.saved",
+        "ResearchLab.ExtraStock.shortage"
+      ]
+    },
+    "ResearchLab.ExtraStock.earlier": {
+      "kind": "theorem",
+      "line": 56,
+      "path": "proofs/ResearchLab/Economics/ExtraStock.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.marginal",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.ExtraStock.receipts",
+        "ResearchLab.ExtraStock.remaining",
+        "ResearchLab.ExtraStock.saved"
+      ]
+    },
+    "ResearchLab.ExtraStock.receipts": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/ExtraStock.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day"
+      ]
+    },
+    "ResearchLab.ExtraStock.remaining": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/ExtraStock.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.ExtraStock.receipts"
+      ]
+    },
+    "ResearchLab.ExtraStock.saved": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/ExtraStock.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.miss"
+      ]
+    },
+    "ResearchLab.ExtraStock.shortage": {
+      "kind": "theorem",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/ExtraStock.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.DatedSupply.miss",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.ExtraStock.receipts"
+      ]
+    },
     "ResearchLab.FailureRate.below_tenth_possible": {
       "kind": "theorem",
       "line": 50,
@@ -10812,6 +10881,91 @@
         "ResearchLab.Simultaneous.separate"
       ]
     },
+    "ResearchLab.SlotOption.Forecast": {
+      "kind": "structure",
+      "line": 17,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": []
+    },
+    "ResearchLab.SlotOption.Guards": {
+      "kind": "def",
+      "line": 79,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": []
+    },
+    "ResearchLab.SlotOption.Minimax": {
+      "kind": "def",
+      "line": 83,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Guards"
+      ]
+    },
+    "ResearchLab.SlotOption.at_atom": {
+      "kind": "theorem",
+      "line": 37,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Forecast",
+        "ResearchLab.SlotOption.certain",
+        "ResearchLab.SlotOption.surplus"
+      ]
+    },
+    "ResearchLab.SlotOption.can_pass": {
+      "kind": "theorem",
+      "line": 27,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Forecast",
+        "ResearchLab.SlotOption.surplus"
+      ]
+    },
+    "ResearchLab.SlotOption.certain": {
+      "kind": "def",
+      "line": 31,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Forecast"
+      ]
+    },
+    "ResearchLab.SlotOption.clipped": {
+      "kind": "theorem",
+      "line": 41,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance"
+      ]
+    },
+    "ResearchLab.SlotOption.separated": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Guards",
+        "ResearchLab.SlotOption.Minimax"
+      ]
+    },
+    "ResearchLab.SlotOption.substitute": {
+      "kind": "theorem",
+      "line": 54,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.JointMove.mix_mono",
+        "ResearchLab.SlotOption.Forecast",
+        "ResearchLab.SlotOption.clipped",
+        "ResearchLab.SlotOption.surplus"
+      ]
+    },
+    "ResearchLab.SlotOption.surplus": {
+      "kind": "def",
+      "line": 24,
+      "path": "proofs/ResearchLab/Information/SlotOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Forecast"
+      ]
+    },
     "ResearchLab.Sorting.change": {
       "kind": "def",
       "line": 18,
@@ -16986,6 +17140,426 @@
         "ResearchLab.PriorOrders.limit"
       ]
     },
+    "Studies.MagnetOption.Access": {
+      "kind": "inductive",
+      "line": 115,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": []
+    },
+    "Studies.MagnetOption.Common": {
+      "kind": "structure",
+      "line": 168,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table"
+      ]
+    },
+    "Studies.MagnetOption.Hidden": {
+      "kind": "abbrev",
+      "line": 16,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": []
+    },
+    "Studies.MagnetOption.Signal": {
+      "kind": "abbrev",
+      "line": 15,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": []
+    },
+    "Studies.MagnetOption.Table": {
+      "kind": "abbrev",
+      "line": 17,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal"
+      ]
+    },
+    "Studies.MagnetOption.World": {
+      "kind": "abbrev",
+      "line": 18,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Forecast",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal"
+      ]
+    },
+    "Studies.MagnetOption.a": {
+      "kind": "def",
+      "line": 44,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.arrival",
+        "Studies.MagnetOption.calls",
+        "Studies.MagnetOption.increment",
+        "Studies.MagnetOption.scheduleA"
+      ]
+    },
+    "Studies.MagnetOption.arrival": {
+      "kind": "def",
+      "line": 33,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden"
+      ]
+    },
+    "Studies.MagnetOption.b": {
+      "kind": "def",
+      "line": 47,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.arrival",
+        "Studies.MagnetOption.calls",
+        "Studies.MagnetOption.increment",
+        "Studies.MagnetOption.scheduleB"
+      ]
+    },
+    "Studies.MagnetOption.calls": {
+      "kind": "def",
+      "line": 30,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.scheduleA"
+      ]
+    },
+    "Studies.MagnetOption.expanded": {
+      "kind": "def",
+      "line": 52,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.b"
+      ]
+    },
+    "Studies.MagnetOption.floorN": {
+      "kind": "def",
+      "line": 55,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal"
+      ]
+    },
+    "Studies.MagnetOption.guard": {
+      "kind": "theorem",
+      "line": 126,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.SlotOption.Guards",
+        "ResearchLab.SlotOption.can_pass",
+        "ResearchLab.SlotOption.substitute",
+        "ResearchLab.SlotOption.surplus",
+        "Studies.MagnetOption.Access",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.World",
+        "Studies.MagnetOption.localBounds",
+        "Studies.MagnetOption.lower",
+        "Studies.MagnetOption.partialFloor",
+        "Studies.MagnetOption.payoff",
+        "Studies.MagnetOption.rush",
+        "Studies.MagnetOption.standard",
+        "Studies.MagnetOption.weight"
+      ]
+    },
+    "Studies.MagnetOption.increment": {
+      "kind": "def",
+      "line": 38,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.carry",
+        "ResearchLab.ExtraStock.receipts",
+        "ResearchLab.ExtraStock.saved"
+      ]
+    },
+    "Studies.MagnetOption.intermediate": {
+      "kind": "theorem",
+      "line": 109,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.SlotOption.substitute",
+        "ResearchLab.SlotOption.surplus",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.World",
+        "Studies.MagnetOption.localBounds",
+        "Studies.MagnetOption.lower",
+        "Studies.MagnetOption.partialFloor",
+        "Studies.MagnetOption.rush",
+        "Studies.MagnetOption.standard",
+        "Studies.MagnetOption.weight"
+      ]
+    },
+    "Studies.MagnetOption.localBounds": {
+      "kind": "theorem",
+      "line": 84,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.a",
+        "Studies.MagnetOption.floorN",
+        "Studies.MagnetOption.lower",
+        "Studies.MagnetOption.partialFloor",
+        "Studies.MagnetOption.partialN",
+        "Studies.MagnetOption.rush",
+        "Studies.MagnetOption.standard",
+        "Studies.MagnetOption.weight"
+      ]
+    },
+    "Studies.MagnetOption.lower": {
+      "kind": "def",
+      "line": 61,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.floorN"
+      ]
+    },
+    "Studies.MagnetOption.partialFloor": {
+      "kind": "def",
+      "line": 67,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.partialN"
+      ]
+    },
+    "Studies.MagnetOption.partialN": {
+      "kind": "def",
+      "line": 64,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal"
+      ]
+    },
+    "Studies.MagnetOption.payoff": {
+      "kind": "def",
+      "line": 121,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.surplus",
+        "Studies.MagnetOption.Access",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.World",
+        "Studies.MagnetOption.rush",
+        "Studies.MagnetOption.standard"
+      ]
+    },
+    "Studies.MagnetOption.priced": {
+      "kind": "theorem",
+      "line": 281,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Common",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.b",
+        "Studies.MagnetOption.expanded",
+        "Studies.MagnetOption.lower",
+        "Studies.MagnetOption.schedules",
+        "Studies.MagnetOption.weakest"
+      ]
+    },
+    "Studies.MagnetOption.profile": {
+      "kind": "theorem",
+      "line": 75,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.DatedSupply.Day",
+        "ResearchLab.DatedSupply.total",
+        "ResearchLab.ExtraStock.bracket",
+        "ResearchLab.ExtraStock.receipts",
+        "ResearchLab.ExtraStock.saved"
+      ]
+    },
+    "Studies.MagnetOption.reference": {
+      "kind": "theorem",
+      "line": 157,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Minimax",
+        "ResearchLab.SlotOption.at_atom",
+        "ResearchLab.SlotOption.certain",
+        "ResearchLab.SlotOption.surplus",
+        "Studies.MagnetOption.Access",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.World",
+        "Studies.MagnetOption.expanded",
+        "Studies.MagnetOption.lower",
+        "Studies.MagnetOption.payoff",
+        "Studies.MagnetOption.rush",
+        "Studies.MagnetOption.schedules",
+        "Studies.MagnetOption.standard",
+        "Studies.MagnetOption.unique"
+      ]
+    },
+    "Studies.MagnetOption.rows": {
+      "kind": "def",
+      "line": 287,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.a",
+        "Studies.MagnetOption.b",
+        "Studies.MagnetOption.calls",
+        "Studies.MagnetOption.floorN",
+        "Studies.MagnetOption.scheduleA",
+        "Studies.MagnetOption.scheduleB",
+        "Studies.MagnetOption.weakest"
+      ]
+    },
+    "Studies.MagnetOption.rush": {
+      "kind": "def",
+      "line": 51,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.a"
+      ]
+    },
+    "Studies.MagnetOption.scheduleA": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Signal"
+      ]
+    },
+    "Studies.MagnetOption.scheduleB": {
+      "kind": "def",
+      "line": 26,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Signal"
+      ]
+    },
+    "Studies.MagnetOption.schedules": {
+      "kind": "theorem",
+      "line": 101,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.b",
+        "Studies.MagnetOption.expanded",
+        "Studies.MagnetOption.floorN",
+        "Studies.MagnetOption.lower"
+      ]
+    },
+    "Studies.MagnetOption.standard": {
+      "kind": "def",
+      "line": 50,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.a"
+      ]
+    },
+    "Studies.MagnetOption.threshold": {
+      "kind": "theorem",
+      "line": 174,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "ResearchLab.JointMove.mix",
+        "ResearchLab.SlotOption.Guards",
+        "ResearchLab.SlotOption.Minimax",
+        "ResearchLab.SlotOption.at_atom",
+        "ResearchLab.SlotOption.can_pass",
+        "ResearchLab.SlotOption.certain",
+        "ResearchLab.SlotOption.substitute",
+        "ResearchLab.SlotOption.surplus",
+        "Studies.MagnetOption.Access",
+        "Studies.MagnetOption.Common",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.World",
+        "Studies.MagnetOption.a",
+        "Studies.MagnetOption.calls",
+        "Studies.MagnetOption.payoff",
+        "Studies.MagnetOption.rush",
+        "Studies.MagnetOption.standard",
+        "Studies.MagnetOption.weakest"
+      ]
+    },
+    "Studies.MagnetOption.unique": {
+      "kind": "theorem",
+      "line": 140,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.SlotOption.Minimax",
+        "ResearchLab.SlotOption.at_atom",
+        "ResearchLab.SlotOption.certain",
+        "ResearchLab.SlotOption.separated",
+        "ResearchLab.SlotOption.surplus",
+        "Studies.MagnetOption.Access",
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.World",
+        "Studies.MagnetOption.guard",
+        "Studies.MagnetOption.lower",
+        "Studies.MagnetOption.payoff",
+        "Studies.MagnetOption.rush",
+        "Studies.MagnetOption.standard"
+      ]
+    },
+    "Studies.MagnetOption.weakest": {
+      "kind": "def",
+      "line": 166,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "Studies.MagnetOption.Hidden",
+        "Studies.MagnetOption.Signal",
+        "Studies.MagnetOption.Table",
+        "Studies.MagnetOption.calls"
+      ]
+    },
+    "Studies.MagnetOption.weight": {
+      "kind": "def",
+      "line": 69,
+      "path": "proofs/Studies/MagnetOption.lean",
+      "uses": [
+        "ResearchLab.JointMove.Chance",
+        "Studies.MagnetOption.Signal"
+      ]
+    },
     "Studies.MandateComparison.annual_threshold": {
       "kind": "theorem",
       "line": 11,
@@ -23143,6 +23717,7 @@
     "proofs/ResearchLab/Economics/ExclusiveOffer.lean": "ab5f69c1ed38b9e3890597db1ba66c5c90bf476473eecbafcb429d02d5baaadb",
     "proofs/ResearchLab/Economics/Expansion.lean": "a653cbcdfb74c9aa94d658e467325208917383c7db47a149aec8b2a4664f5bfe",
     "proofs/ResearchLab/Economics/Exposure.lean": "e865a65cec93d5ee682626b8438a7293d000c03698534a3506023600fd3976e5",
+    "proofs/ResearchLab/Economics/ExtraStock.lean": "70688f0de5ec94988eba4e98f9096357278fd53e3303a7ad697b4194b8761149",
     "proofs/ResearchLab/Economics/FailureRate.lean": "4d89694e420b88d670db84b19e4ab1854e41db25c170723c30e5f44edb4157dd",
     "proofs/ResearchLab/Economics/FirstMove.lean": "0eec59f4b74fc7c42ca36dc3890855b390ece24b6001724ed8651ffdf94ed591",
     "proofs/ResearchLab/Economics/FirstVisit.lean": "de81572b7c37c9ac4e655565b927532e08f7dbacd004fb03b511be3a87322945",
@@ -23240,6 +23815,7 @@
     "proofs/ResearchLab/Information/RankEnvelope.lean": "04e2a1cf5d6322dfcfb71d51668057ef77cdd0447981e7bc0831854087cff101",
     "proofs/ResearchLab/Information/RateAudit.lean": "fb975d77d8e59915953ae8887642558ac82aed935c018e12ed63fc9b9d218522",
     "proofs/ResearchLab/Information/Rollout.lean": "63d88962bbee692e902789b68418111fe19bb4c17db0a6f3b16cc2f5470bd07d",
+    "proofs/ResearchLab/Information/SlotOption.lean": "4d77fb63d193d856c2268b786e9104cb92b79affea4fbd6f9502504d36bf3730",
     "proofs/ResearchLab/Information/ThresholdMenu.lean": "793ea8f3be41b7d5bc0f21bb822d980f5ea6b65ef69894e29dda803db70cf8c2",
     "proofs/ResearchLab/Projection.lean": "d9c7302d6eff727afcd0aa87ac3b6645a3ac53c3b7fd2e9912a2fd320e9fa6bc",
     "proofs/ResearchLab/Ramp.lean": "fa19ce44065bd6532f6f516aad7b85524030b427966ac435808e26788a17a629",
@@ -23294,6 +23870,7 @@
     "proofs/Studies/Income.lean": "d8b8371f2d9be0dc4234cf7fc350c2f70487867013f590ace92112ed6452a6db",
     "proofs/Studies/JointVenture.lean": "85b98bf0eeac43ae6f83f16010011b2209e60ba70f10e60fd51fbc6145f6a881",
     "proofs/Studies/LicenseDemand.lean": "14c9f53461acc8bf019e1f4a1b3a8a6ec3f2d546eff90118f1aa9301997aed31",
+    "proofs/Studies/MagnetOption.lean": "72305ccd54e22d4c632c41e15991a4c303d992599413b632377561a296a4ded5",
     "proofs/Studies/MandateComparison.lean": "81ac8fa8e12c45181e0aa448906504c7f63f198ed25c8f5783e1f9bf64676cc2",
     "proofs/Studies/Markets.lean": "cf8254c91de4e70f937315ebf1c25ab7a169699a5927dceec0fc7ff3e2ac1b4b",
     "proofs/Studies/Meter.lean": "da5422eba40678a52bbfe07d3813cbfea51885c8b540f6c16a96ae01bab50126",

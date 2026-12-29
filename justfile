@@ -261,6 +261,7 @@ verify-proofs:
     cd proofs && lake env lean CheckGrantDepth.lean
     cd proofs && lake env lean CheckResponseBound.lean
     cd proofs && lake env lean CheckSoyCalendar.lean
+    cd proofs && lake env lean CheckMagnetOption.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -737,6 +738,14 @@ verify-filing-signals:
 verify-filing-signals-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/filing_assignment_check.py --root {{quote(root)}}
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/filing_study.py --root {{quote(root)}}
+
+# Matched motor sets, bidding for a shared campaign and the stop rule.
+verify-magnets:
+    python3 research/capital-worlds/magnets.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_magnet_case.py research/capital-worlds/test_magnet_market.py
+
+verify-magnets-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/magnets.py --inputs {{quote(root)}}/world-resolution/v1/input
 
 # Supplier objections, alternative orders and simultaneous steel deliveries.
 verify-objection-supply:
