@@ -18,9 +18,12 @@ def inputs : Array (Nat × Nat × Nat) := Id.run do
 def main (args : List String) : IO Unit := do
   let ps := inputs
   let loops := (args.headD "1").toNat!
+  let arg ← IO.mkRef loops
+  let answer ← IO.mkRef 0
   let start ← IO.monoNanosNow
-  let total := tally ps loops
+  answer.set (tally ps (← arg.get))
   let elapsed := (← IO.monoNanosNow) - start
+  let total ← answer.get
   IO.println s!"{total} {elapsed}"
   if loops == 1 then
     IO.println (String.ofList (ps.toList.map fun (m,u,w) =>

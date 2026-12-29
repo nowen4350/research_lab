@@ -1167,6 +1167,22 @@ verify-trade-stop-examples:
 verify-trade-stop-data root=".local":
     PYTHONPATH=.:research/leverage uv run --locked --offline python research/trade-stop/replay_trade.py --data {{quote(root)}}/trade-stop/v1
 
+# A continuous stock guarantee, weighted allocation and competitive prices.
+verify-clearing:
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/clearing.py
+    UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline python -m pytest -q research/trade-stop/test_clearing.py
+
+verify-clearing-data root=".local":
+    PYTHONPATH=. uv run --locked --offline --with python-sat==1.9.dev28 python research/trade-stop/clearing.py --sources {{quote(root)}}/clearing/v1/raw
+
+# Candidate assemblies, the continuous converter envelope and netlist parity.
+verify-converter:
+    PYTHONPATH=. uv run --locked --offline python research/capital-worlds/converter.py
+    UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline python -m pytest -q research/capital-worlds/test_converter.py
+
+verify-converter-data root=".local":
+    PYTHONPATH=. OPENBLAS_NUM_THREADS=1 uv run --locked --offline --with olefile==0.47 --with shapely==2.2.0 --with scipy==1.18.1 --with numpy==2.6.0 python research/capital-worlds/converter.py --layout {{quote(root)}}/clearing/v1/layout
+
 # A decision from a rank-deficient calibration and a nonlinear inventory law.
 verify-stock-fit:
     PYTHONPATH=. uv run --locked --offline python research/trade-stop/stock_fit.py
