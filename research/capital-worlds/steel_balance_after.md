@@ -8,6 +8,8 @@ This is direct evidence about reported **new flow into the US market**. One impo
 
 Count tin- and chromium-coated steel, [including plastic-coated products in this investigation](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=56). Use calendar years and short tons. Take importer receipts from [table 4.2](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=96), US shipments from [4.11](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=117) and levels or signs from [C.1](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=203). The last table orders changes as 2023–25, 2023–24, 2024–25. Its signs include redacted cells. Check them against the [market discussion](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=30).
 
+[The producers reported all US shipments as commercial](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=88), with exports separate. [Table 2.2](https://www.usitc.gov/publications/701_731/pub5745.pdf#page=68) distinguishes distributors, can makers and other end users. The Commission describes can makers as the main customers of domestic producers and subject importers. The total includes material that may still be with distributors. A shipment to a US customer establishes fresh market supply without establishing line use.
+
 | Survey measure | 2023 | 2024 | 2025 |
 | --- | ---: | ---: | ---: |
 | Imported | 1,132,429 | 1,441,922 | 1,720,861 |

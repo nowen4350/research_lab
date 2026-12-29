@@ -509,6 +509,36 @@
       "title": "No complete rolling year from July 2024 to November 2025 starts with enough Turkish 721012 entries over twelve months to cover 90 million kg",
       "status": "conditional",
       "test": "Test the all-US ceiling, imported origin and survey width. Compare the German alternative under cumulative and per-month limits."
+    },
+    {
+      "id": "evidence:crown-comparison",
+      "title": "All 52 Crown thin tinplate filings created in 2024 and corresponding mill objections",
+      "status": "observed",
+      "test": "Check whole width intervals, reference fields, routes, lead times and the repeated German sourcing request."
+    },
+    {
+      "id": "model:crown-supplier-sets",
+      "title": "Minimum gap between applications and total available national entries under matching rules",
+      "status": "scenario",
+      "test": "Compare supply subsets with exhaustive small assignments. Enforce distinct origins and count each kg once."
+    },
+    {
+      "id": "assumption:crown-option-use",
+      "title": "Hypothetical distinct needs can use any compatible entry from the listed origin pool",
+      "status": "scenario",
+      "test": "Compare alternative aggregation of repeated filings. Test all 28 months and the absence of cross-supplier switching."
+    },
+    {
+      "id": "claim:crown-mill-split",
+      "title": "The mill objected to 32 of 32 narrow applications and none of 20 wide ones",
+      "status": "observed",
+      "test": "Retain only 95-day requests, check actual mill statements and compare the same item's opposite dispositions."
+    },
+    {
+      "id": "claim:crown-origin-gap",
+      "title": "Reported national entries fall at least 239638674 kg short in 2025 if the wide requests are additive obligations by origin",
+      "status": "conditional",
+      "test": "Compare exact technical ranges with common-point alternatives and count only one application per amount pair."
     }
   ],
   "links": [
@@ -2477,6 +2507,110 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
       "reason": "A mill disruption, monthly trade flows and the customer outcome have different clocks."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_options.md",
+      "relation": "reports",
+      "targets": [
+        "claim:crown-mill-split"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#a-comparison-within-one-buyer",
+      "reason": "The same applicant and code show sharply different supplier responses."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_options.md",
+      "relation": "reports",
+      "targets": [
+        "claim:crown-origin-gap"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#five-sets-of-origins-and-four-possible-needs",
+      "reason": "The generous geographic comparison still fails under the stated use assumption."
+    },
+    {
+      "source": "evidence:crown-comparison",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-dni",
+        "evidence:tin-survey-2026",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bis.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisuser.pdf",
+        "research/capital-worlds/steel_balance_options.py",
+        "research/capital-worlds/steel_balance_specs.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#a-comparison-within-one-buyer",
+      "reason": "Verify narrow and wide cases and the quantity field. Compare earlier descriptions and country links."
+    },
+    {
+      "source": "model:crown-supplier-sets",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_options.py",
+        "research/capital-worlds/test_steel_balance_options.py",
+        "model:monthly-carry-bound"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#how-freely-can-steel-move-between-these-uses",
+      "reason": "Verify the origin limits independently, then check uniform timing at full pooling."
+    },
+    {
+      "source": "claim:crown-mill-split",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-comparison",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/objections_narrow",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/objections_wide",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/narrow_at_95_days",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_at_95_days",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/repeated_narrow/lead_days",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/repeated_narrow/annual_each"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#a-comparison-within-one-buyer",
+      "reason": "Disposition does not measure service. Mill statements can vary between dates."
+    },
+    {
+      "source": "claim:crown-origin-gap",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-comparison",
+        "model:crown-supplier-sets",
+        "evidence:tin-customs-districts",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/annual_2025_origin_pool",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/route_rows",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/scenarios/filed/gap_2025",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/scenarios/same_limits/gap_2025",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/scenarios/common_point/gap_2025",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/scenarios/one_per_scale/need",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/other_applications/wide_routes/if_all_28_months/filed_gap"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#how-freely-can-steel-move-between-these-uses",
+      "reason": "A single country's flow cannot be assigned in full to several requests."
+    },
+    {
+      "source": "claim:crown-origin-gap",
+      "relation": "assumes",
+      "targets": [
+        "assumption:crown-option-use"
+      ],
+      "locator": "research/capital-worlds/steel_balance_options.md#how-freely-can-steel-move-between-these-uses",
+      "reason": "Changing access and counting repeated requirements differently can reverse feasibility."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_fire.md",
+      "relation": "uses",
+      "targets": [
+        "claim:crown-mill-split",
+        "claim:crown-origin-gap"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#two-supplier-requests-with-the-same-technical-specification",
+      "reason": "The control applications place the two supplier pairs in the full buyer record."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:crown-mill-split"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "Objection behavior differs within a tariff line."
     }
   ]
 }

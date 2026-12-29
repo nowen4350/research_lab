@@ -15,6 +15,7 @@ from steel_balance_after import GROUPS
 from steel_balance_buffer import at_rate
 from steel_balance_census import CN, CONS, DATES
 from steel_balance_mill import KG_PER_ST
+from steel_balance_options import COATING, allocation, comparison
 from steel_balance_routes import combine, crosswalk, geography
 from steel_balance_sources import compact, digest, number, pages, require
 from steel_balance_specs import ER, FIELDS, LIMITS, PLATE, rows
@@ -29,8 +30,16 @@ PORTS = {
 }
 CROWN = "Crown Cork & Seal USA, Inc."
 AMOUNT = "TotalRequestedAnnualExclusionQuantity"
-IDENTIFIERS = {"ERId", "Created", "PublishDate", "RequestingImporter_OrgLegalName"}
+IDENTIFIERS = {
+    "ERId",
+    "Created",
+    "PublishDate",
+    "RequestingImporter_OrgLegalName",
+    "PreviouslyGrantedER",
+}
 EXTRAS = (
+    *COATING,
+    "PreviouslyGrantedER",
     "PublishDate",
     "ExclusionExplanation_Comments",
     "ProductAvailability_ManufacturerComments",
@@ -71,7 +80,7 @@ def records(z):
             check(key not in line, "Repeated property")
             line[key] = (r["_value_min"], r["_value_max"])
     check(forms.keys() == suppliers.keys() == limits.keys(), "Missing origins or dimensions")
-    return forms, suppliers, limits
+    return forms, suppliers, limits, {r["ERId"]: r for r in selected}
 
 
 def identical(a, b, limits):
@@ -286,7 +295,8 @@ def windows(sums, origin, target):
 
 def crown(folder, doc, observed):
     with ZipFile(folder / "bis.zip") as z:
-        forms, suppliers, limits = records(z)
+        forms, suppliers, limits, all_forms = records(z)
+        wide, options = comparison(z, folder, forms, suppliers, limits, all_forms)
     joined = pairs(forms, suppliers, limits)
     requested = sum(x for x, _, _ in joined)
     reported = sum(x for _, x, _ in joined)
@@ -307,6 +317,8 @@ def crown(folder, doc, observed):
     dates = [t for t in DATES if t // 100 == 2025]
     for key, area in [("us", districts), ("four", core), ("plus_chicago", core | {"39"})]:
         series = combine(data, area)
+        if key == "us":
+            options["wide_routes"] = allocation(wide, forms, suppliers, limits, series)
         panel = {}
         for c in (TR, DE, CN):
             entries = [series[t, c, CONS] for t in dates]
@@ -319,6 +331,7 @@ def crown(folder, doc, observed):
             }
         result[key] = panel
     return {
+        "other_applications": options,
         "steel_filings": 461,
         "line_in_2024": len(forms),
         "pairs": len(joined),
