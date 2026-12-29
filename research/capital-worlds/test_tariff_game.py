@@ -19,8 +19,11 @@ def test_private_paths_and_canonical_hash(tmp_path):
         cwd=tmp_path,
         check=True,
     )
+    # Full QA puts tmp_path inside .local. Test the actual boundary in both modes.
     with pytest.raises(ValueError):
-        private(tmp_path)
+        private(HERE.parents[1] / ".local" / ".." / "results")
+    with pytest.raises(ValueError):
+        private(HERE.parents[1].parent)
     with pytest.raises(ValueError):
         private(Path(__file__).parent)
     assert digest({"b": 0, "a": [1, 2]}) == digest({"a": [1, 2], "b": 0})
