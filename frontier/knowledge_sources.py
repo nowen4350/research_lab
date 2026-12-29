@@ -426,6 +426,7 @@ def build(db, root, commit=None):
     for file, data in docs.items():
         if not file.startswith("frontier/") and file != "proofs/declarations.json":
             manifest(db, file, data)
+    db.register_papers(docs.get("frontier/full-papers.json", {}))
     notebook(db, docs)
     for file in sorted(files):
         digest = "sha256:" + db.nodes[file]["sha256"]

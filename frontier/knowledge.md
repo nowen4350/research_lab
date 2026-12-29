@@ -14,6 +14,10 @@ Start with a claim, a paper, a source file or a theorem. Follow **why** to its i
 
 The first example has two distinct paths. The **empirical** branch runs from `claim:proxy` through `assumption:breadth-transfer` to `evidence:export-counts`, the scale rule, code, input digests and Atlas downloads. Only the inputs to that rule are observed. The bridge to actual spare capacity remains contested. The **mathematical** branch goes through `claim:gain` to a theorem about common funding limits and usable stock. Evidence belongs on the application. Removing the bridge leaves the conditional theorem intact.
 
+## Full papers and review priority
+
+The [paper standard](../research/paper-standard.md) explains the [editorial register](full-papers.json). Each [full paper](knowledge-index.md#full-papers) appears first among matching `just knowledge find` results. `just knowledge priority --kind model` weights a model's downstream papers by editorial priority, two points for a full paper and one otherwise. Each distinct paper counts once, including indirect uses. Multiple paths, mere citations and self-reference add no points. The weights determine review order only. `just knowledge rank` keeps the original reuse counts.
+
 ## Look up a dependency
 
 For a trace from a measurement to a proof, try `just knowledge why claim:november-energy`. The [Texas study](../research/data-centers/texas.md#what-the-measured-peaks-bound) uses the sum of individual peaks reported on [page 9](https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf#page=9). The [record](lineage/peaks.json) names the archived file, extraction code, empirical assumption, coverage hypothesis, calendar convention and imported theorem. The [numerical check](../proofs/CheckPeak.lean) passes the reported integers through Lean. A change to the calendar alone should flag the monthly energy bound while leaving the common-hour power bound intact.

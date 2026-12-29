@@ -4,6 +4,10 @@
 
 This study separates three questions. What crossed a border, what could replace it by a deadline, and what service reached the customer? We can measure the first, bound parts of the second and still be missing the third.
 
+## Can a new pairing meet an inventory target?
+
+[Full paper on the missing supplier rate](stock-fit.md). A nearly exact prediction can give the wrong decision near a threshold. Run `just verify-stock-fit` for the matrix and trajectory checks, then [the proof and source replays](stock-fit.md#reproducibility).
+
 ## If office labor becomes nearly free
 
 [Follow compensation through the same suppliers](desk_prices.md) for the US and China. The comparison for electronics reverses when finance and insurance join the eligible industries. [Replay](desk_prices.md#replay).

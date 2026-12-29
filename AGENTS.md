@@ -18,6 +18,10 @@ Keep the research reproducible from Git. Keep the underlying collections private
 - A worktree has its own private files. When pinning new inputs on the PN51, copy the missing objects named by that release into `/srv/data/research-lab/repo/.local/releases/sha256` without overwriting existing files. From the checkout with the new manifests, run [`just verify-archive /srv/data/research-lab/repo/.local/releases/sha256`](releases/#check-a-restored-archive). Keep notebook backups and external datasets separate.
 - Put the replay command and input requirement in the [study index](research/README.md). Run `just docs` after moving pages. It checks local links, headings and the index against published paths. Use `python3 frontier next --goal ID` for work that advances a particular dependency chain.
 
+## Full research papers
+
+For a full paper or a brief worth promoting, follow the [paper standard](research/paper-standard.md). Keep the manuscript in its study folder. Record the exact version, headline claim, release and review in the [register](frontier/full-papers.json). Preserve ordinary briefs. The graph's review priority is editorial and has no bearing on evidential strength.
+
 ## Lean proofs
 
 - Follow [the Lean layout](proofs/#where-a-proof-belongs). Use the pinned project in `proofs/` for new work. Put reusable mathematics in `ResearchLab/` and study applications in `Studies/`. Keep published standalone proofs replayable.

@@ -13,6 +13,8 @@ just verify-proofs
 
 For a warm checkout run only `just verify-proofs`. It builds [ResearchLab](ResearchLab.lean) and [Studies](Studies.lean) and runs the [axiom checks](Audit.lean). The separate Python QA suite does not install Lean. Keep .lake local. Change the toolchain, dependency revision and manifest together on a deliberate upgrade.
 
+For the [inventory paper](../research/trade-stop/stock-fit.md), include `Mathlib.Analysis.ODE.Gronwall Mathlib.Analysis.SpecialFunctions.ExpDeriv Mathlib.Analysis.Calculus.Deriv.Pow Mathlib.Analysis.Calculus.Deriv.Inv` in the cache command above. The [path comparison](ResearchLab/Economics/Stock.lean) and [least-squares application](Studies/StockFit.lean) compare every point of the trajectory with two rational functions.
+
 ## Trace and revise a proof
 
 [Policy proofs](../research/trade-stop/policy-proof.md) compare path invariance, a deadline game and optimal exercise. The [envelope theorem](ResearchLab/Decision/ExerciseBound.lean) bounds a plan at any finite horizon using two local inequalities. `just verify-policy-proof` checks small cases independently.

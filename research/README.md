@@ -8,6 +8,12 @@
 
 To see the work blocking the main question, run `python3 frontier init` followed by `python3 frontier next --goal lab.challenge`. Read the [working guide](../AGENTS.md) before starting a new test.
 
+## Full papers
+
+[Certifying an inventory target from an incomplete supply network](trade-stop/stock-fit.md) connects a rank-deficient least-squares fit to a nonlinear differential equation. Run `just verify-stock-fit` from Git and `just verify-proofs` with the Lean package cache. `just replay stock-fit-v1 stock-fit-data` checks NumPy and [eight saved sources](../releases/stock-fit-v1.json).
+
+[Paper standard](paper-standard.md) · [Full papers in the graph](../frontier/knowledge-index.md#full-papers)
+
 ## Who gains when software costs fall?
 
 [What if almost all the office work were cheap?](capital-worlds/office.md) Start with claims automation, engineering bids and the split of income between workers and owners. The review connects evidence on the US and China with the bargaining games.

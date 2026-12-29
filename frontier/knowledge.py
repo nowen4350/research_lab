@@ -337,7 +337,38 @@ class Knowledge:
                 explanations[key] = trail + reasons[cause]
             yield key, label, self.nodes.get(key, old.nodes.get(key))["kind"]
 
-    def rank(self):
+    def register_papers(self, papers):
+        """Give editorial priority only to a specific version with a reviewed result."""
+        if not isinstance(papers, dict):
+            raise ValueError("Expected a full-paper register keyed by path")
+        for key, entry in papers.items():
+            node = self.nodes.get(key, {})
+            if (
+                node.get("kind") != "paper"
+                or not isinstance(entry, dict)
+                or set(entry) != {"version", "sha256", "claim", "release", "review"}
+                or not all(isinstance(v, str) and v.strip() for v in entry.values())
+                or entry["sha256"] != node.get("sha256")
+                or entry["review"] not in self.anchors.get(key, set())
+            ):
+                raise ValueError(f"Invalid or stale full paper: {key}")
+            reviewed = {(e.relation, e.target) for e in self.outgoing[key] if e.review}
+            claim = self.nodes.get(entry["claim"], {})
+            if (
+                ("reports", entry["claim"]) not in reviewed
+                or claim.get("kind") != "claim"
+                or claim.get("status") in {"withdrawn", "contested"}
+                or ("uses", entry["release"]) not in reviewed
+                or self.nodes.get(entry["release"], {}).get("kind") != "release"
+            ):
+                raise ValueError(f"Check the headline claim and release for {key}")
+            node["full_paper"] = entry
+
+    def reading_weight(self, key):
+        """Editorial attention only. Never use this to weight empirical evidence."""
+        return 2 if "full_paper" in self.nodes[key] else 1
+
+    def rank(self, *, priority=False):
         """Distinct dependents, not the number of paths to each paper."""
         rows = []
         for key, node in self.nodes.items():
@@ -355,7 +386,8 @@ class Knowledge:
             reached = self.walk(key, reverse=True)
             papers = {p for p in reached if self.nodes[p]["kind"] == "paper"}
             if papers:
-                rows.append((len(papers), len({p.split("/")[1] for p in papers}), key))
+                score = sum(self.reading_weight(p) for p in papers) if priority else len(papers)
+                rows.append((score, len({p.split("/")[1] for p in papers}), key))
         return sorted(rows, key=lambda row: (-row[0], -row[1], row[2]))
 
     def gaps(self):
@@ -431,7 +463,9 @@ class Knowledge:
 
 def describe(db, key):
     item = db.nodes[key]
-    return " · ".join(str(x) for x in (key, item.get("status"), item.get("title")) if x)
+    edition = item.get("full_paper")
+    tag = f"full paper v{edition['version']}" if edition else None
+    return " · ".join(str(x) for x in (key, tag, item.get("status"), item.get("title")) if x)
 
 
 def baseline(name, root):
@@ -525,16 +559,18 @@ def report(db, args):
                 for edge in sorted(challenges):
                     details.append(f"{edge.target} · {edge.reason}")
                 rows.append("\n    ".join([describe(db, key), *details, " · ".join(touched)]))
-    elif args.action == "rank":
+    elif args.action in ("rank", "priority"):
+        priority = args.action == "priority"
+        unit = "review points" if priority else "papers"
         rows = [
-            f"{n} papers · {m} studies · {describe(db, key)}"
-            for n, m, key in db.rank()
+            f"{n} {unit} · {m} studies · {describe(db, key)}"
+            for n, m, key in db.rank(priority=priority)
             if not args.kind or db.nodes[key]["kind"] == args.kind
         ]
     elif args.action == "find":
         rows = [
             describe(db, key)
-            for key in sorted(db.nodes)
+            for key in sorted(db.nodes, key=lambda k: (-db.reading_weight(k), k))
             if args.id.casefold() in describe(db, key).casefold()
         ]
     else:
@@ -584,6 +620,7 @@ def main():
         "find",
         "gaps",
         "rank",
+        "priority",
         "changes",
         "shared",
         "risks",
@@ -603,7 +640,7 @@ def main():
             cmd.add_argument("--explain", action="store_true", help="show one reason per alert")
         if action == "shared":
             cmd.add_argument("ids", nargs="+", help="look for inputs common to every ID")
-        if action in ("why", "impact", "rank", "changes", "shared"):
+        if action in ("why", "impact", "rank", "priority", "changes", "shared"):
             cmd.add_argument(
                 "--kind", help="filter the output, retaining traversal through other kinds"
             )

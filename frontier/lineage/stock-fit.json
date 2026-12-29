@@ -1,0 +1,367 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:stock-design",
+      "status": "scenario",
+      "title": "Two repeats on each of three observed pairs have exact values, equal weights and an additive fitted response",
+      "test": "Drop the connecting pair or let the displayed rates be rounded. Recheck the prediction with the same within-pair dispersion."
+    },
+    {
+      "id": "assumption:stock-transfer",
+      "status": "scenario",
+      "title": "The missing combination has no additional effect and the chosen rate persists through the whole period",
+      "test": "Measure the missing rate directly on the same specification. Test any delay, interaction or within-period change against the required lower bound."
+    },
+    {
+      "id": "assumption:stock-dynamics",
+      "status": "scenario",
+      "title": "Stock starts at zero, stays nonnegative and releases material at the square of the normalized level",
+      "test": "Check measured arrivals and withdrawals at full timestamps. Compare discrete batches and a different withdrawal policy before using this bridge."
+    },
+    {
+      "id": "assumption:stock-tolerance",
+      "status": "scenario",
+      "title": "The permitted excess sum of squares is one part in 1,500,000 and the terminal target is 0.761",
+      "test": "Raise the prediction radius by one percent or choose the target independently of the constructed demonstration."
+    },
+    {
+      "id": "model:stock-contrast",
+      "status": "scenario",
+      "title": "The missing rate is recovered by a contrast of three measured means",
+      "test": "Shift the coefficient vector in its null direction and test the exact excess cost at every fitted contrast."
+    },
+    {
+      "id": "model:stock-path",
+      "status": "scenario",
+      "title": "Signed residuals of two rational functions bound all admissible inventory paths",
+      "test": "Compare with a known solution and verify derivative signs on the whole time interval."
+    },
+    {
+      "id": "claim:stock-identification",
+      "status": "conditional",
+      "title": "The missing fitted value is one at every optimum and the full near-minimizer range is sharp",
+      "test": "Vary the normalization, delete a row or use a nonadditive response."
+    },
+    {
+      "id": "claim:stock-enclosure",
+      "status": "conditional",
+      "title": "Fifth and sixth convergents enclose the stock throughout the period with nominal gap at most one in nine million",
+      "test": "Change the law and check the signs again, including the initial contact."
+    },
+    {
+      "id": "claim:stock-guarantee",
+      "status": "conditional",
+      "title": "All qualifying additive fits maintained for the period clear a terminal stock of 0.761",
+      "test": "Check a small missed interaction, the actual delivery calendar, or a one percent larger prediction radius."
+    },
+    {
+      "id": "claim:stock-numerics",
+      "status": "conditional",
+      "title": "Eight classical Runge–Kutta steps reject a rate certified to clear the target",
+      "test": "Change step size, compare the upper and lower bounds and inspect unresolved endpoints."
+    },
+    {
+      "id": "claim:stock-reversal",
+      "status": "conditional",
+      "title": "An interaction of minus 0.00001 at the adverse end of the original band defeats the guarantee without changing the fit",
+      "test": "Observe the fourth pairing at the required precision or change the fit tolerance independently."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/stock-fit.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stock_fit.py",
+        "research/trade-stop/test_stock_fit.py",
+        "research/trade-stop/stock-fit.json",
+        "research/trade-stop/stock-search.json",
+        "releases/stock-fit-v1.json",
+        "data/evidence.py"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#reproducibility",
+      "reason": "The release pins the algorithm, synthetic cases and literature. The search record and checks retain coverage and failed comparisons."
+    },
+    {
+      "source": "research/trade-stop/stock-fit.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/policy-proof.md"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#the-decision",
+      "reason": "The preceding study motivates testing a bound for all admissible choices."
+    },
+    {
+      "source": "research/trade-stop/stock-fit.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/stock-readings.json",
+        "research/trade-stop/stock-readings.json#/documents/estimability",
+        "research/trade-stop/stock-readings.json#/documents/jochw",
+        "research/trade-stop/stock-readings.json#/documents/cf",
+        "research/trade-stop/stock-readings.json#/documents/barrier",
+        "research/trade-stop/stock-readings.json#/documents/immler",
+        "research/trade-stop/stock-readings.json#/documents/davies",
+        "research/trade-stop/stock-readings.json#/documents/degrave",
+        "research/trade-stop/stock-readings.json#/documents/quake"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#search-and-sources",
+      "reason": "Classical estimability, continued fractions, comparison and verified integration guide the derivation. The case studies guide reporting. All example observations are constructed."
+    },
+    {
+      "source": "model:stock-contrast",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/stock_fit.py",
+        "proofs/Studies/StockFit.lean",
+        "lean:Studies.StockFit.Effects",
+        "lean:Studies.StockFit.target",
+        "lean:Studies.StockFit.pairLoss",
+        "lean:Studies.StockFit.loss",
+        "lean:Studies.StockFit.optimum",
+        "lean:Studies.StockFit.witness",
+        "field:research/trade-stop/stock-fit.json#/minimum/0",
+        "field:research/trade-stop/stock-fit.json#/minimum/1",
+        "field:research/trade-stop/stock-fit.json#/observations/0/0",
+        "field:research/trade-stop/stock-fit.json#/observations/0/1",
+        "field:research/trade-stop/stock-fit.json#/observations/1/0",
+        "field:research/trade-stop/stock-fit.json#/observations/1/1",
+        "field:research/trade-stop/stock-fit.json#/observations/2/0",
+        "field:research/trade-stop/stock-fit.json#/observations/2/1",
+        "field:research/trade-stop/stock-fit.json#/observations/3/0",
+        "field:research/trade-stop/stock-fit.json#/observations/3/1",
+        "field:research/trade-stop/stock-fit.json#/observations/4/0",
+        "field:research/trade-stop/stock-fit.json#/observations/4/1",
+        "field:research/trade-stop/stock-fit.json#/observations/5/0",
+        "field:research/trade-stop/stock-fit.json#/observations/5/1"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#what-the-matrix-identifies",
+      "reason": "The loss refers to all six raw rates. The exact matrix and calibration centers are public."
+    },
+    {
+      "source": "model:stock-contrast",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stock-design"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#what-the-matrix-identifies",
+      "reason": "Row additivity and exact observation values define the regression target."
+    },
+    {
+      "source": "model:stock-path",
+      "relation": "uses",
+      "targets": [
+        "proofs/ResearchLab/Economics/Stock.lean",
+        "proofs/Studies/StockFit.lean",
+        "research/trade-stop/stock_fit.py",
+        "lean:Studies.StockFit.highD",
+        "lean:Studies.StockFit.high",
+        "lean:Studies.StockFit.lowD",
+        "lean:Studies.StockFit.low",
+        "lean:ResearchLab.Stock.Path",
+        "lean:ResearchLab.Stock.exactStock"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#a-local-check-for-a-whole-interval",
+      "reason": "The path law and exact solution provide the functions used to test barrier derivatives and existence."
+    },
+    {
+      "source": "model:stock-path",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stock-dynamics"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#from-a-fitted-rate-to-a-trajectory",
+      "reason": "Only differentiable paths with the specified release law enter the comparison."
+    },
+    {
+      "source": "research/trade-stop/stock-fit.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stock-identification"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#an-exact-price-for-changing-the-prediction",
+      "reason": "The lower bound applies to all coefficients. An explicit family attains equality for every contrast."
+    },
+    {
+      "source": "claim:stock-identification",
+      "relation": "uses",
+      "targets": [
+        "model:stock-contrast",
+        "field:research/trade-stop/stock-fit.json#/cases/center/rate/0",
+        "field:research/trade-stop/stock-fit.json#/cases/center/rate/1",
+        "field:research/trade-stop/stock-fit.json#/cases/low/rate/0",
+        "field:research/trade-stop/stock-fit.json#/cases/low/rate/1",
+        "field:research/trade-stop/stock-fit.json#/cases/high/rate/0",
+        "field:research/trade-stop/stock-fit.json#/cases/high/rate/1",
+        "field:research/trade-stop/stock-fit.json#/cases/low/excess/0",
+        "field:research/trade-stop/stock-fit.json#/cases/low/excess/1"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#an-exact-price-for-changing-the-prediction",
+      "reason": "The lower bound applies to all coefficients. An explicit family attains equality for every contrast."
+    },
+    {
+      "source": "claim:stock-identification",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.StockFit.least",
+        "lean:Studies.StockFit.attained",
+        "lean:Studies.StockFit.sharp_loss",
+        "lean:Studies.StockFit.rate_band"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#an-exact-price-for-changing-the-prediction",
+      "reason": "The lower bound applies to all coefficients. An explicit family attains equality for every contrast."
+    },
+    {
+      "source": "research/trade-stop/stock-fit.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stock-enclosure"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#a-local-check-for-a-whole-interval",
+      "reason": "A derivative comparison extends local residual signs to every time in the interval."
+    },
+    {
+      "source": "claim:stock-enclosure",
+      "relation": "uses",
+      "targets": [
+        "model:stock-path"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#a-local-check-for-a-whole-interval",
+      "reason": "A derivative comparison extends local residual signs to every time in the interval."
+    },
+    {
+      "source": "claim:stock-enclosure",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Stock.compare_paths",
+        "lean:ResearchLab.Stock.ordered",
+        "lean:ResearchLab.Stock.exists_constant",
+        "lean:Studies.StockFit.low_derivative",
+        "lean:Studies.StockFit.high_derivative",
+        "lean:Studies.StockFit.sandwich",
+        "lean:Studies.StockFit.gap",
+        "lean:Studies.StockFit.nominal_precision"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#a-local-check-for-a-whole-interval",
+      "reason": "A derivative comparison extends local residual signs to every time in the interval."
+    },
+    {
+      "source": "research/trade-stop/stock-fit.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stock-guarantee"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#results",
+      "reason": "The fitted rate band feeds the trajectory bounds. The bridge to a real delivery remains an assumption."
+    },
+    {
+      "source": "claim:stock-guarantee",
+      "relation": "uses",
+      "targets": [
+        "claim:stock-identification",
+        "claim:stock-enclosure",
+        "field:research/trade-stop/stock-fit.json#/target/0",
+        "field:research/trade-stop/stock-fit.json#/target/1",
+        "field:research/trade-stop/stock-fit.json#/cases/low/stock/6/0",
+        "field:research/trade-stop/stock-fit.json#/cases/low/stock/6/1",
+        "field:research/trade-stop/stock-fit.json#/cases/high/stock/5/0",
+        "field:research/trade-stop/stock-fit.json#/cases/high/stock/5/1"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#results",
+      "reason": "The fitted rate band feeds the trajectory bounds. The bridge to a real delivery remains an assumption."
+    },
+    {
+      "source": "claim:stock-guarantee",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.StockFit.safe",
+        "lean:Studies.StockFit.fitted_stock"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#results",
+      "reason": "The fitted rate band feeds the trajectory bounds. The bridge to a real delivery remains an assumption."
+    },
+    {
+      "source": "claim:stock-guarantee",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stock-transfer",
+        "assumption:stock-tolerance"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#results",
+      "reason": "Only the chosen fit allowance and persistence link make the guarantee about factory operations."
+    },
+    {
+      "source": "research/trade-stop/stock-fit.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stock-numerics"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#a-calculation-can-give-the-wrong-decision",
+      "reason": "The time-step results and finer bisection endpoints come from a separate numerical calculation."
+    },
+    {
+      "source": "claim:stock-numerics",
+      "relation": "uses",
+      "targets": [
+        "claim:stock-enclosure",
+        "research/trade-stop/stock-fit.json",
+        "research/trade-stop/test_stock_fit.py",
+        "field:research/trade-stop/stock-fit.json#/threshold/fails/0",
+        "field:research/trade-stop/stock-fit.json#/threshold/fails/1",
+        "field:research/trade-stop/stock-fit.json#/threshold/clears/0",
+        "field:research/trade-stop/stock-fit.json#/threshold/clears/1",
+        "field:research/trade-stop/stock-fit.json#/cases/low/margin_lower/0",
+        "field:research/trade-stop/stock-fit.json#/cases/low/margin_lower/1",
+        "field:research/trade-stop/stock-fit.json#/target/0",
+        "field:research/trade-stop/stock-fit.json#/target/1"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#a-calculation-can-give-the-wrong-decision",
+      "reason": "The time-step results and finer bisection endpoints come from a separate numerical calculation."
+    },
+    {
+      "source": "research/trade-stop/stock-fit.md",
+      "relation": "reports",
+      "targets": [
+        "claim:stock-reversal"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#two-failures-with-identical-terminal-stock",
+      "reason": "The two witnesses create the same failing trajectory through different mechanisms."
+    },
+    {
+      "source": "claim:stock-reversal",
+      "relation": "uses",
+      "targets": [
+        "model:stock-contrast",
+        "claim:stock-enclosure",
+        "field:research/trade-stop/stock-fit.json#/cases/miss/rate/0",
+        "field:research/trade-stop/stock-fit.json#/cases/miss/rate/1",
+        "field:research/trade-stop/stock-fit.json#/cases/miss/stock/5/0",
+        "field:research/trade-stop/stock-fit.json#/cases/miss/stock/5/1",
+        "field:research/trade-stop/stock-fit.json#/cases/miss/excess/0",
+        "field:research/trade-stop/stock-fit.json#/cases/miss/excess/1"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#two-failures-with-identical-terminal-stock",
+      "reason": "The two witnesses create the same failing trajectory through different mechanisms."
+    },
+    {
+      "source": "claim:stock-reversal",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.StockFit.below_target",
+        "lean:Studies.StockFit.interaction",
+        "lean:Studies.StockFit.miss"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#two-failures-with-identical-terminal-stock",
+      "reason": "The two witnesses create the same failing trajectory through different mechanisms."
+    },
+    {
+      "source": "claim:stock-reversal",
+      "relation": "assumes",
+      "targets": [
+        "assumption:stock-tolerance"
+      ],
+      "locator": "research/trade-stop/stock-fit.md#two-failures-with-identical-terminal-stock",
+      "reason": "The counterexample relaxes the transfer premise while keeping the original fit threshold in one case."
+    }
+  ]
+}

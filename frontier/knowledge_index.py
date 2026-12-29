@@ -65,7 +65,8 @@ def render(db):
     lines = [
         "# Papers, assumptions and proofs",
         "",
-        "[How to follow a dependency](knowledge.md) · [Challenges](#challenges) · "
+        "[How to follow a dependency](knowledge.md) · [Full papers](#full-papers) · "
+        "[Challenges](#challenges) · "
         "[Most reused papers](#most-reused-papers) · [Assumptions](#assumptions) · "
         "[Claims](#claims) · [Models](#models) · [Evidence](#evidence) · "
         "[Papers](#papers) · [Proofs](#proofs)",
@@ -76,11 +77,29 @@ def render(db):
         f"{len(theorems)} named theorems and {len(of_kind('definition'))} definitions. "
         "These are connections to review. A link alone does not validate a finding.",
         "",
-        "## Challenges",
+        "## Full papers",
         "",
-        "| Item to revisit | Why | Papers to check |",
-        "| --- | --- | --- |",
+        "These reports have a versioned [editorial review](../research/paper-standard.md). "
+        "They count twice in `just knowledge priority`. Reuse counts remain unweighted.",
+        "",
     ]
+    for key in papers:
+        paper = db.nodes[key]
+        if entry := paper.get("full_paper"):
+            title = link(key, paper["title"])
+            lines.append(
+                f"- {title} · v{label(entry['version'])} · "
+                f"[Scope and checks](../{key}#{entry['review']}) · {link(entry['release'])}"
+            )
+    lines.extend(
+        [
+            "",
+            "## Challenges",
+            "",
+            "| Item to revisit | Why | Papers to check |",
+            "| --- | --- | --- |",
+        ]
+    )
     for key in sorted(db.nodes):
         item = db.nodes[key]
         challenges = [e for e in db.outgoing.get(key, ()) if e.relation == "challenged_by"]
