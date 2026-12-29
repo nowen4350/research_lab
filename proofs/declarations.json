@@ -8005,6 +8005,59 @@
         "ResearchLab.QualifiedFlow.phases"
       ]
     },
+    "ResearchLab.QueryDepth.Can": {
+      "kind": "inductive",
+      "line": 20,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": []
+    },
+    "ResearchLab.QueryDepth.Pivot": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": []
+    },
+    "ResearchLab.QueryDepth.all": {
+      "kind": "theorem",
+      "line": 90,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.Can"
+      ]
+    },
+    "ResearchLab.QueryDepth.count_bound": {
+      "kind": "theorem",
+      "line": 101,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": []
+    },
+    "ResearchLab.QueryDepth.refusal": {
+      "kind": "theorem",
+      "line": 157,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.saving",
+        "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.flip",
+        "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.one_side"
+      ]
+    },
+    "ResearchLab.QueryDepth.saving": {
+      "kind": "def",
+      "line": 118,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": []
+    },
+    "ResearchLab.QueryDepth.worst_case": {
+      "kind": "theorem",
+      "line": 77,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.Can",
+        "ResearchLab.QueryDepth.Pivot",
+        "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.keep",
+        "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.must_ask"
+      ]
+    },
     "ResearchLab.QueueDecision.added_loss": {
       "kind": "theorem",
       "line": 43,
@@ -16308,6 +16361,56 @@
         "Studies.GasCalendar.pressure"
       ]
     },
+    "Studies.GrantDepth.Measured": {
+      "kind": "def",
+      "line": 37,
+      "path": "proofs/Studies/GrantDepth.lean",
+      "uses": [
+        "Studies.GrantDepth.Register"
+      ]
+    },
+    "Studies.GrantDepth.Register": {
+      "kind": "structure",
+      "line": 23,
+      "path": "proofs/Studies/GrantDepth.lean",
+      "uses": []
+    },
+    "Studies.GrantDepth.exact_depth": {
+      "kind": "theorem",
+      "line": 43,
+      "path": "proofs/Studies/GrantDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.Can",
+        "ResearchLab.QueryDepth.all",
+        "ResearchLab.QueryDepth.worst_case",
+        "Studies.GrantDepth.Measured",
+        "Studies.GrantDepth.Register",
+        "Studies.GrantDepth.first",
+        "Studies.GrantDepth.second"
+      ]
+    },
+    "Studies.GrantDepth.first": {
+      "kind": "def",
+      "line": 30,
+      "path": "proofs/Studies/GrantDepth.lean",
+      "uses": [
+        "Studies.GrantDepth.Register"
+      ]
+    },
+    "Studies.GrantDepth.reorient": {
+      "kind": "theorem",
+      "line": 15,
+      "path": "proofs/Studies/GrantDepth.lean",
+      "uses": []
+    },
+    "Studies.GrantDepth.second": {
+      "kind": "def",
+      "line": 31,
+      "path": "proofs/Studies/GrantDepth.lean",
+      "uses": [
+        "Studies.GrantDepth.Register"
+      ]
+    },
     "Studies.GrowthCases.comparison": {
       "kind": "def",
       "line": 11,
@@ -22672,6 +22775,47 @@
         "ResearchLab.CopyOutput.area"
       ]
     },
+    "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.cap": {
+      "kind": "theorem",
+      "line": 122,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.saving"
+      ]
+    },
+    "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.flip": {
+      "kind": "theorem",
+      "line": 135,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.saving"
+      ]
+    },
+    "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.keep": {
+      "kind": "theorem",
+      "line": 50,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.Pivot"
+      ]
+    },
+    "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.must_ask": {
+      "kind": "theorem",
+      "line": 33,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.Pivot"
+      ]
+    },
+    "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.one_side": {
+      "kind": "theorem",
+      "line": 142,
+      "path": "proofs/ResearchLab/Information/QueryDepth.lean",
+      "uses": [
+        "ResearchLab.QueryDepth.saving",
+        "_private.ResearchLab.Information.QueryDepth.0.ResearchLab.QueryDepth.cap"
+      ]
+    },
     "_private.Studies.LicenseDemand.0.Studies.LicenseDemand.lower": {
       "kind": "theorem",
       "line": 32,
@@ -22822,6 +22966,7 @@
     "proofs/ResearchLab/Information/JointMove.lean": "85cbc61c86bc255f1a893f0a39b853c538dd1a4f548ef111bda77e5e1c75d3da",
     "proofs/ResearchLab/Information/Measurement.lean": "aa44d9b6e9edf34fd9af60963b48c20b3d4437ab348a03a12a52224a6427a8a3",
     "proofs/ResearchLab/Information/OpportunityCost.lean": "ad041a9f97b05ecc98768b041e33ce6f53edc4feb471cd5a5ab2fbc315cc2229",
+    "proofs/ResearchLab/Information/QueryDepth.lean": "86153e8f4186a8042983b76ee932888c9462c048bff21f0c3e36918953f80ea5",
     "proofs/ResearchLab/Information/RateAudit.lean": "fb975d77d8e59915953ae8887642558ac82aed935c018e12ed63fc9b9d218522",
     "proofs/ResearchLab/Information/Rollout.lean": "63d88962bbee692e902789b68418111fe19bb4c17db0a6f3b16cc2f5470bd07d",
     "proofs/ResearchLab/Information/ThresholdMenu.lean": "793ea8f3be41b7d5bc0f21bb822d980f5ea6b65ef69894e29dda803db70cf8c2",
@@ -22869,6 +23014,7 @@
     "proofs/Studies/Forum.lean": "789ce994a1b4dea67354a8773b9ab9c2141cad8f7308e3ae32f0951f3fe488b0",
     "proofs/Studies/GasCalendar.lean": "7a86b751036dfec11bb8ac9e250659633de92ccaa28c30b4b8ae4c3cc8c8673c",
     "proofs/Studies/GpuRentals.lean": "44206098736cb0b726fce305a35f223a8435f001574d3a40312b77f90acc473e",
+    "proofs/Studies/GrantDepth.lean": "874bbad28e127f37a8cc9989367bb1e55c72c46098816e44d352f629308152d9",
     "proofs/Studies/GrowthCases.lean": "6eb400139b31295ce08fd38f7d2cad5dd9dca0834d375c238916bd9ff6006f77",
     "proofs/Studies/Hosts.lean": "1d64404b9a2e26f89e80713f1154d079f6acf066a76d3c5c318423b4c90eda46",
     "proofs/Studies/HourlyService.lean": "e3fd2786b2da9fe0c5cf1f710f6caf0e2db268c03a29cdc735606e1c27b191e6",

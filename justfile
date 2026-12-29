@@ -258,6 +258,7 @@ verify-proofs:
     cd proofs && lake env lean CheckTariffSwaps.lean
     cd proofs && lake env lean CheckTariffDelay.lean
     cd proofs && lake env lean CheckTariffLearning.lean
+    cd proofs && lake env lean CheckGrantDepth.lean
     python3 proofs/dependencies.py --check
     bash proofs/test-audit.sh
 
@@ -734,6 +735,14 @@ verify-filing-signals:
 verify-filing-signals-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/filing_assignment_check.py --root {{quote(root)}}
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/filing_study.py --root {{quote(root)}}
+
+# Recovering missing answers after fixing applicant and product grants.
+verify-grant-depth:
+    uv run --locked --offline python research/capital-worlds/grant_depth.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_grant_depth.py
+
+verify-grant-depth-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/grant_depth.py --root {{quote(root)}}
 
 # Information from timing a tariff. The deep calculation uses exact integer masses.
 verify-tariff-learning:

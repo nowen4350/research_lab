@@ -1,0 +1,182 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:grant-bits",
+      "title": "An answer on each unlinked first posting can be recovered as a binary claim and any completion is feasible",
+      "status": "scenario",
+      "test": "Find an undefined question, mandated common answer or other restriction linking possible replies. Recompute bounds on that smaller domain."
+    },
+    {
+      "id": "assumption:grant-disclosure",
+      "title": "The record holder answers disjoint counts exactly and may decline at most one of two requests after seeing both",
+      "status": "scenario",
+      "test": "Test incomplete counts, misreporting, overlapping cohorts, costs that depend on size, or a threshold for suppressing small groups."
+    },
+    {
+      "id": "model:grant-queries",
+      "title": "Choose individual queries or counts to minimize remaining uncertainty in the conditional grant score",
+      "status": "scenario",
+      "test": "Recompute width after all binary responses for small tables and consider informed withholding."
+    },
+    {
+      "id": "evidence:grant-queries",
+      "title": "Observed grant margins, linkage and exact conditional weights for 3,604 first filings",
+      "status": "observed",
+      "test": "Compare independent branch counts with the polynomial method and reconstruct the pivotal subsets from original attachments."
+    },
+    {
+      "id": "claim:grant-depth",
+      "title": "Any exact individual audit of positive association may require all 84 and 17 influential missing answers",
+      "status": "conditional",
+      "test": "Test whether the smallest absolute coefficient can reverse the score on each list and compare every adaptive tree on small examples."
+    },
+    {
+      "id": "claim:grant-counts",
+      "title": "Two optimized counts remove 64.60% and 66.07% of score width, with 29.93% and 28.57% guaranteed after one refusal",
+      "status": "conditional",
+      "test": "Compare all disjoint groups, both answer orders and all subsets under the stated disclosure rule. Check the two sign budgets independently."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/grant-depth.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/grant_depth.py",
+        "research/capital-worlds/grant_inputs.py",
+        "research/capital-worlds/grant-depth.json",
+        "research/capital-worlds/test_grant_depth.py"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#proof-and-replay",
+      "reason": "Trace integer results to executable checks and input selection."
+    },
+    {
+      "source": "research/capital-worlds/grant-depth.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.ensemble",
+        "arxiv:1303.0726",
+        "arxiv:1701.07204"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#proof-and-replay",
+      "reason": "Compare worst-case query depth with expected cost and the distance problem with one-dimensional median clustering."
+    },
+    {
+      "source": "research/capital-worlds/grant-depth.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/filing-signals.md",
+        "research/capital-worlds/filing-margins.md",
+        "assumption:filing-additive"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#which-sign-can-be-known",
+      "reason": "The earlier study motivates the fixed-margin score. Its logistic law is needed for the statistical interpretation only. The range calculation can stand even if the entry game fails."
+    },
+    {
+      "source": "model:grant-queries",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/grant_depth.py",
+        "research/capital-worlds/filing_support.py"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#why-these-counts-are-optimal",
+      "reason": "The coefficient of a claim is the observed grant minus the uniform conditional grant frequency."
+    },
+    {
+      "source": "model:grant-queries",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grant-bits",
+        "assumption:filing-names"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#which-sign-can-be-known",
+      "reason": "Preserve names and codes when forming fixed margins and let the unread bits vary freely."
+    },
+    {
+      "source": "evidence:grant-queries",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-registers",
+        "evidence:filing-answers",
+        "evidence:filing-last",
+        "research/capital-worlds/filing-pooling.json",
+        "research/capital-worlds/filing_assignment_check.py",
+        "research/capital-worlds/grant_inputs.py",
+        "research/capital-worlds/grant-depth.json",
+        "research/reallocation/files.json#/documents/IMDB1804.ZIP",
+        "research/capital-worlds/filing_study.py"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#proof-and-replay",
+      "reason": "Recover the two graph sizes, independent allocation counts, attachment coverage and certificate from the two exclusion registers."
+    },
+    {
+      "source": "research/capital-worlds/grant-depth.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grant-depth"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#which-sign-can-be-known",
+      "reason": "State exactly which binary decision the theorem resolves."
+    },
+    {
+      "source": "claim:grant-depth",
+      "relation": "uses",
+      "targets": [
+        "model:grant-queries",
+        "evidence:grant-queries"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#which-sign-can-be-known",
+      "reason": "Two empirical subsets make a smallest weight pivotal, one for each list."
+    },
+    {
+      "source": "claim:grant-depth",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.QueryDepth.worst_case",
+        "lean:ResearchLab.QueryDepth.all",
+        "lean:Studies.GrantDepth.reorient",
+        "lean:Studies.GrantDepth.exact_depth"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#proof-and-replay",
+      "reason": "Bound the depth of an adaptive audit conditional on the measured witness."
+    },
+    {
+      "source": "research/capital-worlds/grant-depth.md",
+      "relation": "reports",
+      "targets": [
+        "claim:grant-counts"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#what-a-refusal-costs",
+      "reason": "Compare conventional and targeted aggregate disclosure under strategic refusal."
+    },
+    {
+      "source": "claim:grant-counts",
+      "relation": "uses",
+      "targets": [
+        "model:grant-queries",
+        "evidence:grant-queries"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#why-these-counts-are-optimal",
+      "reason": "Use the exact weights to calculate worst-case residual ranges for both lists."
+    },
+    {
+      "source": "claim:grant-counts",
+      "relation": "assumes",
+      "targets": [
+        "assumption:grant-disclosure"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#what-a-refusal-costs",
+      "reason": "Only the aggregate result needs exact count replies with at most one refusal."
+    },
+    {
+      "source": "claim:grant-counts",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.QueryDepth.count_bound",
+        "lean:ResearchLab.QueryDepth.refusal"
+      ],
+      "locator": "research/capital-worlds/grant-depth.md#proof-and-replay",
+      "reason": "Bound equal-count score differences and the guarantee against one refusal. Check the single-count and mass premises and attainment numerically."
+    }
+  ]
+}
