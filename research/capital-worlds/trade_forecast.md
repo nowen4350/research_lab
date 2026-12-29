@@ -6,6 +6,8 @@
 
 [Earlier releases and joint coverage](#what-if-we-had-a-fresher-report) · [Second protocol](trade_forecast_challenge_protocol.md) · [Additional predictions](trade_forecast_challenge_lock.json) · [Late scores](trade_forecast_challenge_results.json)
 
+[Three specific products](#do-class-forecasts-transfer-to-products) · [Product protocol](trade_forecast_forms_protocol.md) · [Product lock](trade_forecast_forms_lock.json) · [Product scores and matching](trade_forecast_forms_results.json)
+
 ## A live test
 
 Use the [Census final steel supplement](https://www.census.gov/foreign-trade/Press-Release/steel_index.html), imports for consumption on a Census basis, unadjusted. Take China, first monthly Quantity column, metric tons. The official point and intervals were fixed by rule before scoring. The last three columns are competing point calls. [All seven methods' quantiles](trade_forecast_lock.json) are locked.
@@ -64,6 +66,31 @@ The pooled model lost 15.04% against smoothing. Its gain range was −28.25% to 
 
 **All three together.** The official 80% intervals caught all three outcomes in only 28 of 60 primary months and 7 of 22 late months. Taking the 30th smallest of 36 past *maximum* absolute log errors on the early method raised joint hits to 47 and 19. Compared with separate ranked bands around the same points, late joint hits rose from 8 to 19 while average width rose from 14,916 to 17,042 tons. The January simultaneous 80% check is alloy **3,384–11,760**, stainless **1,255–4,361**, carbon **17,950–62,388**. Its competing points are 6,308, 2,339 and 33,464 tons. Keep the original call for scoring.
 
+## Do class forecasts transfer to products?
+
+**There was a cost to assuming a fixed product mix.** In each class, take the heaviest China-origin product group in 2019 with positive reported tons every month. There were 10 eligible alloy groups, 11 stainless and 16 carbon. Fit from March 2020 after all of 2019 was available. We knew the class results when committing the [product test](trade_forecast_forms_protocol.md) at `a06f2c4` and [predictions](trade_forecast_forms_lock.json) at `b50dc27`. These are 58 overlapping January 2022–October 2026 origins. All 174 outcomes were positive.
+
+| Method | Scaled WIS | Mean absolute error in tons | Inside 50% | Inside 80% | Width 80% in tons |
+|---|---:|---:|---:|---:|---:|
+| Same month last year | 0.3577 | 894 | 78 | 123 | 3,141 |
+| Damped trend | 0.2959 | 842 | 89 | 130 | 2,973 |
+| Direct product smoothing | 0.2605 | 703 | 77 | 125 | 2,273 |
+| Allocate smoothed class | 0.2737 | 743 | 77 | 122 | 2,366 |
+| Allocate pooled class | 0.3304 | 902 | 81 | 121 | 3,004 |
+| Direct with preliminary | **0.2480** | **673** | 89 | 124 | 2,171 |
+
+[Allocating](trade_forecast_forms.py) the pooled forecast by the product's share of the last 12 available months lost **26.83%** against direct smoothing. The paired 12-month block gain range was −43.31% to −12.93%. Even the smoothed class allocation lost 5.07%, though it beat direct smoothing for stainless pipe. Appending the raw preliminary quantity when timely (49 of 58 months) improved direct smoothing by 4.79%, range +2.18% to +7.93%. Its narrower 80% bands covered one fewer outcome. See [all eight comparisons and product splits](trade_forecast_forms_results.json).
+
+**Supplementary January 2027 calls.** Use final imports for consumption from China, country 5700. The table gives metric tons to 0.001, with integer kilograms in the lock. Use direct smoothing and the same release deadline as the class calls. The two sets of calls are scored separately.
+
+| Census type and group | Direct | Middle 80% | Seasonal repeat | With preliminary |
+|---|---:|---:|---:|---:|
+| A 14 Hot-rolled alloy bars | 927.778 | 353.277–1,598.133 | 81.721 | 843.513 |
+| S 21C&D Stainless pipe and tubing | 1,539.134 | 783.989–2,525.705 | 1,719.979 | 1,438.304 |
+| C 23 Drawn carbon wire | 5,298.801 | 3,458.314–6,910.639 | 5,031.328 | 5,736.850 |
+
+The [detail reader](trade_forecast_forms_data.py) checks the reference month, member date, labels, [fixed-width fields](https://www.census.gov/foreign-trade/structures/stlstruc.txt) and agreement with the PDF to within half a reported unit. It reconciled 94,878 rows in 94 final ZIPs and 78,301 rows in 78 preliminary ZIPs. The [ledger](trade_forecast_forms_inputs.json) compares six [published HTS crosswalks](https://www.census.gov/foreign-trade/reference/steelprodcodes.html). The 2018 and 2022 files agree on 15 alloy and 25 stainless lines. Drawn wire goes from 47 to 48 lines with 7217901000 added. The posted 2024 and 2025 files have identical hashes. These files do not date each change precisely. We forecast the reported groups, including scope changes.
+
 ## What the imports can tell us
 
 Ask whether China falls from a year ago and all origins combined still reach last year's tons. Sum the three classes before comparing. The January lock puts **4 of 36** joint error paths on a China decline and **2 of 36** on this joint offset event. The respective trailing frequencies were 21 and 7 of 36. These counts are probabilities from replaying resolved shocks on current levels. They are neither independent trials nor confidence limits.
@@ -72,7 +99,9 @@ Across the primary period, China fell in 32 of 60 months and the joint event occ
 
 **That apparent edge failed a stronger comparison.** The earlier-release smoother scored 0.1122 on the primary offset event. In the late block China fell 11 times and the offset occurred only once. Ordinary smoothing scored 0.0352 against 0.0379 for the original paired forecast, 0.0455 for always predicting no offset and 0.0651 for trailing frequency. Breaking the cross-origin dependence improved the original primary result to 0.1132 but worsened the late one to 0.0421. Pairing the errors has no stable advantage here. In 9 of 10 primary offsets and the sole late one, every declining class was also covered by other origins within that class.
 
-[Imports for consumption](https://www.census.gov/foreign-trade/guide/sec2.html#con_imports) include goods cleared after withdrawal from storage. Buyers know needs and can accelerate clearance, use inventory or switch grades. Producers can change price, destination and timing. We observe neither orders nor rejected alternatives. Even a full tonnage offset can coincide with a missing qualified grade. Conversely a fall in all imports could reflect lower demand or more US production. To establish resilience one needs dated demand, grade-matched receipts, inventory draws, domestic deliveries and accepted substitutions by the service deadline.
+**Matching the goods changes the picture.** All 11 aggregate offsets survive measuring to the kilogram. Across all type × commodity groups in those months, gross declines from China totaled 223,299 tons. Taking the smaller of each decline and the same cell's net increase from other origins accounts for just **108,248 tons (48.48%)**. No month covered every falling cell. Excluding used rails gives 48.92%. Pooling all *positive* gains within a type before matching covers 100%. That looser calculation ignores declines in other-origin supply in other groups, unlike the preceding net class test. The [matching calculation](trade_forecast_forms_score.py) neither carries surpluses across months nor credits a gain above its corresponding loss.
+
+[Imports for consumption](https://www.census.gov/foreign-trade/guide/sec2.html#con_imports) include goods cleared after withdrawal from storage. Buyers know needs and can accelerate clearance, use inventory or switch grades. Producers can change price, destination and timing. We observe neither orders nor rejected alternatives. The 48.48% is an upper bound on matching the recorded net changes within these groups. It cannot bound actual replacement when demand, stocks or delivery dates change. Even a full tonnage offset can coincide with a missing qualified grade. Conversely a fall in all imports could reflect lower demand or more US production. To establish resilience one needs dated demand, grade-matched receipts, inventory draws, domestic deliveries and accepted substitutions by the service deadline.
 
 ## Evidence and timing
 
@@ -86,7 +115,7 @@ Local search used PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `readin
 
 ## Replay
 
-From the repository root with the locked environment, run the public checks first. They verify the January locks, published arithmetic and [tests](trade_forecast_test.py). Raw replay reads the pinned files in `.local/trade-forecast/v1/input/` and `.local/trade-forecast/preliminary/input/`. The panels, predictions and losses in each sibling `work/` folder can be regenerated. No network calls during replay.
+From the repository root with the locked environment, run the public checks first. They verify the January locks, published arithmetic and [tests](trade_forecast_test.py). Raw replay needs 563 files under `.local/trade-forecast/`. Place each ledger's `documents` entries under `v1/input/` (198), `preliminary/input/` (184) and `forms/input/` (181) respectively. There are 562 distinct SHA-256 objects and 224,438,191 bytes across the named paths. Regenerate panels, predictions and losses in each sibling `work/` folder. Replay is offline.
 
 ```sh
 D=research/capital-worlds
@@ -96,10 +125,11 @@ D=research/capital-worlds
 .venv/bin/python "$D/trade_forecast.py" replay
 ```
 
-The last command checks the panel digest and regenerates every forecast. It reopens the archived January 2023 final for a resolution rehearsal. Repeating the January 2027 check after publication requires only Git, the locked environment and that official report.
+The last command checks both panel digests, rereads the product archives and regenerates every forecast. It reopens the January 2023 final PDF and ZIP for a resolution rehearsal. The January 2027 check after publication requires only Git, the locked environment and the new official files.
 
 ```sh
 .venv/bin/python research/capital-worlds/trade_forecast.py resolve --fetch
+.venv/bin/python research/capital-worlds/trade_forecast.py resolve-products --fetch
 ```
 
-For an existing capture replace `--fetch` with `--pdf PATH`. Use `--correction` only for a changed later PDF. The receipt and original PDF stay in `.local/trade-forecast/v1/resolution/`. Preserve those separately from regenerable files.
+For saved files replace `--fetch` with `--pdf PATH` and `--zip PATH` respectively. Check `steelf_2701.pdf` first. A missing `steelf-excel_2701.zip` leaves products pending. A quantity shown as `(-)` counts as zero only with the Census rounding definition. Keep the first captures and receipts in `.local/trade-forecast/v1/resolution/` separately from regenerable files. Use `--correction` only for a changed later release. To check a ZIP with a captured PDF correction, also specify `--pdf-sha256 HASH` from that correction's receipt.

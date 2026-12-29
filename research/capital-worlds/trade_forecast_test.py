@@ -1,5 +1,6 @@
 """Small synthetic checks for the dated Census replay. No empirical outcomes here."""
 
+import io
 import json
 import math
 import random
@@ -7,6 +8,7 @@ import subprocess
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
+from zipfile import ZipFile, ZipInfo
 
 import pytest
 import trade_forecast
@@ -29,8 +31,9 @@ from trade_forecast_data import (
     sources,
 )
 from trade_forecast_early import ABSENT, LEDGER, Preliminary, documents, timely
-from trade_forecast_forms import bounds, form_points, generate_forms
-from trade_forecast_forms_data import GOODS, parse_line, select
+from trade_forecast_forms import bounds, form_points, generate_forms, public_forms
+from trade_forecast_forms_data import GOODS, detail, parse_line, select
+from trade_forecast_forms_score import match_kg, score_products, summarize_matches
 from trade_forecast_lock import public_check, summary, validate
 from trade_forecast_model import (
     DEVELOP,
@@ -112,6 +115,20 @@ def test_invalid_cover_and_companion():
         release_date(94, example_pages()[0].replace("2019", "2018"))
     with pytest.raises(ValueError, match="companion"):
         release_date(4, example_pages()[0], "other report")
+
+
+def test_official_marker_is_zero_only_with_the_definition():
+    pages = example_pages()
+    pages[1] = pages[1].replace("China 300", "China 200")
+    pages[2] = pages[2].replace("China 100", "China (-)")
+    with pytest.raises(ValueError, match="zero notation"):
+        trade_forecast.census_zero(pages[2])
+    pages[2] = trade_forecast.census_zero(
+        pages[2].replace(
+            "Rounding.", "(-) Represents zero or less than one half of measurement shown. Rounding."
+        )
+    )
+    assert parse(94, pages)[0].tonnes[:3] == (0, 100, 100)
 
 
 def test_delayed_report_and_future_mutations_do_not_change_a_prediction():
@@ -202,6 +219,20 @@ def test_generated_rows_are_ignored(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     (tmp_path / ".gitignore").write_bytes((HERE.parents[1] / ".gitignore").read_bytes())
     files = [ROOT / "work" / f"{stem}.jsonl" for stem in ("panel", "primary", "challenge")]
+    files.extend(
+        ROOT.parent / name
+        for name in (
+            "v1/resolution/first.json",
+            "v1/resolution/products/first.json",
+            "v1/resolution/products/example.zip",
+            "preliminary/work/early.jsonl",
+            "preliminary/work/challenge_scores.jsonl",
+            "forms/work/forms.jsonl",
+            "forms/work/scores.jsonl",
+            "forms/input/example.zip",
+            "pin_files.json",
+        )
+    )
     result = subprocess.run(
         ["git", "check-ignore", *map(str, files)],
         cwd=tmp_path,
@@ -423,3 +454,114 @@ def test_unpublished_product_changes_cannot_affect_a_rolling_forecast():
     assert len(original) == 1 and original[0]["calibration_n"] == 20
     reduced = {k: v for k, v in table.items() if k <= 129}
     assert original == generate_forms(reduced, {}, parents, early, through=132)
+
+
+def sample_zip(
+    *, empty=None, duplicate=False, reference="01 2027", name="fstldata.txt", reverse=False
+):
+    """Synthetic layout only. No empirical rows."""
+    lines = []
+    for steel, group, label in GOODS.values():
+        product = label.ljust(40 - len(group), ".") + group
+        for code, country in (("5700", "China"), ("1220", "Canada")):
+            if code == "5700" and steel == empty:
+                continue
+            lines.append(
+                f"{code} {country:30} {product} {steel} 0000000900 0000000001.102 "
+                f"000000816.70 0000000001.001 000000899.10 {reference}"
+            )
+    if duplicate:
+        lines.append(lines[0])
+    if reverse:
+        lines.reverse()
+    data = io.BytesIO()
+    with ZipFile(data, "w") as archive:
+        archive.writestr(ZipInfo(name), "\r\n".join(lines))
+    return data.getvalue()
+
+
+def test_reported_zero_is_distinct_from_a_missing_file_or_nonreconciling_row():
+    values = (1, 1, 0, 1, 1, 1)
+    row = Report(192, month(194, 9), values, values)
+    table, count = detail(io.BytesIO(sample_zip(empty="C")), row)
+    assert count == 5 and table["C", "23"] == [0, 1001]
+    data = public_forms()["january_2027"]
+    result = score_products(data, table, 192)
+    assert result["china_kg"]["carbon_wire"] == 0
+    assert result["losses"]["direct"][2]["below80"] == 1
+    assert result["losses"]["direct"][2]["ae_t"] == 5298.801
+    with pytest.raises(ValueError, match="Wrong product call"):
+        score_products(data, table, 191)
+    for parameters, issue in [
+        ({}, "China total"),
+        ({"duplicate": True}, "Duplicate"),
+        ({"name": "pstldata.txt"}, "Missing"),
+        ({"reference": "12 2026"}, "Wrong month"),
+    ]:
+        with pytest.raises(ValueError, match=issue):
+            detail(io.BytesIO(sample_zip(**parameters)), row)
+
+
+def test_product_capture_needs_and_preserves_the_original_pdf(monkeypatch, tmp_path):
+    row = Report(192, month(194, 9), (1,) * 6, (1,) * 6)
+    monkeypatch.setattr(trade_forecast, "read_pdf", lambda t, file: (row, None))
+    due = datetime(2027, 3, 9, 13, 30, tzinfo=UTC)
+    first, changed = sample_zip(), sample_zip(reverse=True)
+    save = trade_forecast.capture_products
+    with pytest.raises(ValueError, match="first"):
+        save(tmp_path, first, due)
+    original = trade_forecast.capture(tmp_path, b"pdf", due)
+    saved = save(tmp_path, first, due)
+    assert saved["pdf_sha256"] == original["pdf_sha256"]
+    assert saved["resolution"]["china_kg"] == dict.fromkeys(GOODS, 1001)
+    assert saved == save(tmp_path, first, due)
+    with pytest.raises(ValueError, match="correction"):
+        save(tmp_path, changed, due)
+    corrected = save(tmp_path, changed, due, True)
+    assert corrected["zip_sha256"] != saved["zip_sha256"]
+    updated = trade_forecast.capture(tmp_path, b"another pdf", due, True)
+    pair = save(tmp_path, first, due, True, updated["pdf_sha256"])
+    assert pair["zip_sha256"] == saved["zip_sha256"] and pair["pdf_sha256"] != saved["pdf_sha256"]
+    folder = tmp_path / "resolution"
+    assert json.loads((folder / "products" / "first.json").read_bytes()) == saved
+    (folder / (original["pdf_sha256"] + ".pdf")).write_bytes(b"wrong")
+    with pytest.raises(ValueError, match="Saved PDF changed"):
+        save(tmp_path, first, due)
+
+
+def test_gross_offset_can_strictly_increase_twice_without_more_trade():
+    old = {("C", "23"): [10, 2], ("A", "41"): [20, 0]}
+    new = {("C", "23"): [4, 4], ("C", "24"): [2, 4], ("S", "99"): [0, 20]}
+    result = match_kg(new, old)
+    assert result == {"gross": 26, "same_group_type": 2, "same_type": 6, "national": 26}
+    assert match_kg(new, old, True)["gross"] == 6
+    mates = summarize_matches([result, match_kg(new, old, True)])
+    assert mates["same_group_type"]["fraction"] == 4 / 32
+    assert mates["same_type"]["full_months"] == 1 and mates["national"]["full_months"] == 2
+    with pytest.raises(ValueError):
+        summarize_matches([])
+
+
+def test_offset_bounds_when_goods_enter_or_leave():
+    rng = random.Random(35)
+
+    def draw():
+        return {
+            (k, str(g)): (rng.randrange(10), rng.randrange(10))
+            for k in "ASC"
+            for g in range(6)
+            if rng.random() > 0.25
+        }
+
+    for _ in range(500):
+        current, old = draw(), draw()
+        outcome = match_kg(current, old)
+        keys = set(current) | set(old)
+        differences = [
+            tuple(a - b for a, b in zip(old.get(k, (0, 0)), current.get(k, (0, 0)), strict=True))
+            for k in keys
+        ]
+        lost = sum(d for d, _ in differences if d > 0)
+        unmet = sum(min(d, max(0, d + g)) for d, g in differences if d > 0)
+        assert outcome["gross"] == lost and outcome["same_group_type"] == lost - unmet
+        assert lost >= outcome["national"] >= outcome["same_type"] >= lost - unmet >= 0
