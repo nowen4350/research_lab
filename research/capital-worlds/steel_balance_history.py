@@ -5,6 +5,7 @@ import math
 from fractions import Fraction
 from zipfile import ZipFile
 
+from steel_balance_cans import compare
 from steel_balance_mix import mix_interval, two_years
 from steel_balance_sources import pages, readings, require
 from steel_balance_trade import TIN, read_month, zipname
@@ -363,6 +364,7 @@ def demand(folder, early, national, cans):
             "food_loading_break_even_pct": float(round(100 * (1 - b / target), 3)),
         }
     out["two_year_paths"] = two_years(levels, units, cans)
+    out["epa_scale_stress"] = compare(folder, levels, units)
     return out
 
 

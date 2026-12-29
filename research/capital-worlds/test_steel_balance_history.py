@@ -6,6 +6,7 @@ from itertools import product
 
 import pytest
 from steel_balance import PUBLIC
+from steel_balance_cans import scaled
 from steel_balance_history import reported
 from steel_balance_mix import deficits, least_peak, mix_interval, stocks
 
@@ -67,6 +68,32 @@ def test_reject_incomplete_preview(tmp_path):
     f.write_text('{"count": 11, "data": []}')
     with pytest.raises(ValueError, match="missing subheading"):
         reported(f, 2014)
+
+
+def test_epa_vintages_reverse_the_apparent_mass_trend():
+    check = R["mix_sensitivity_short_tons"]["epa_scale_stress"]
+    old, new = check["as_first_printed"], check["revised_base"]
+    assert old["generation_change_pct"] > 0 > new["generation_change_pct"]
+    assert old["required_opening_st"] == 544916
+    assert new["required_opening_if_nearest_10000_st"][0] == 0
+    assert 10016 < new["required_opening_st"] < 10017
+    assert (
+        check["min_loading_cut_pct_if_same_cans"] > check["min_cut_pct_with_favorable_rounding"] > 2
+    )
+    assert -new["generation_change_pct"] > check["fastest_cmi_drop_pct"]
+
+
+def test_simultaneous_rounding_extrema_and_no_borrowing_from_year_two():
+    supply = [200, 152, 260]
+    assert scaled(supply, [20, 17, 21]) == (18, 18)
+    vals = [
+        scaled(supply, [i, j, k])[1]
+        for i, j, k in product((19, 20, 21), (16, 17, 18), (20, 21, 22))
+    ]
+    assert min(vals) == scaled(supply, [20, 17, 21], 1)[1]
+    assert max(vals) == scaled(supply, [20, 17, 21], -1)[1]
+    with pytest.raises(ValueError):
+        scaled(supply, [0, 5, 12])
 
 
 def test_generated_exact_peak_and_witness():
