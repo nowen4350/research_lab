@@ -136,3 +136,47 @@ def test_neighborhood_compression_matches_subsets():
     for row, qty in zip(rows, sums, strict=True):
         assert exact.pop(tuple(row)) == pytest.approx(qty)
     assert not exact
+
+
+def test_minimum_reassignment_matches_network_cut():
+    from datetime import date, timedelta
+
+    from objection_flow import Lot, Rate, compress
+    from objection_witness import switch
+
+    d = date(2018, 4, 2)
+    t = d + timedelta(days=1)
+    p = compress(
+        [Lot(d, t, ("x",), 400), Lot(d, t, ("y",), 600)],
+        [Rate("x", d, t, 150), Rate("y", d, t, 600)],
+    )
+    same = switch(p, 300)
+    assert same["shift_t"] == 0
+    exchange = switch(p, 500)
+    assert exchange["shift_t"] == 50
+    assert exchange["certified_gap_t"] == 50
+    assert exchange["direct_pro_rata_service_t"] == 450
+    assert switch(p, 800)["shift_t"] is None
+
+
+def test_single_demands_need_not_compose():
+    from dataclasses import replace
+
+    from objection_witness import opposing, same_operations, smooth
+    from test_objection_supply import order
+
+    targets = {
+        2018: ([2784, 2841, 2933], [5626, 8558]),
+        2019: ([3075, 2984, 2783], [6059, 8842]),
+    }
+    items = [order(i, 1e6) for i in range(8)]
+    restricted = [replace(v, sites=("gary",)) if i < 6 else v for i, v in enumerate(items)]
+    case = opposing(items, restricted, targets)
+    assert case["margin"] > 0
+    assert case["narrow"]["full_single_ok"] == len(items)
+    assert case["broad"]["common_ratio"] > 1 > case["narrow"]["common_ratio"]
+    with pytest.raises(ValueError, match="remove routes"):
+        opposing(restricted, items, targets)
+    rates, stats = smooth(targets)
+    assert max(t["reported_gap_kt"] for t in stats.values()) < 1e-6
+    assert same_operations(items, restricted, rates)["reversal"]

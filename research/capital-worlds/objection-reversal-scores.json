@@ -1,0 +1,1098 @@
+{
+  "Q2": {
+    "age_adjusted_log_charge": [
+      [
+        0.126162607,
+        0.181908907,
+        0.241823086
+      ],
+      [
+        0.178195197,
+        0.249489185,
+        0.325159141
+      ],
+      [
+        0.117416121,
+        0.16821894,
+        0.223015374
+      ]
+    ],
+    "any_china": {
+      "events": 244,
+      "expected": {
+        "calibrated": 192.985829028,
+        "free": 221.137033337,
+        "frequency": 104.435142302,
+        "ordinary": 201.354197554,
+        "outside_reverse": 184.751028922,
+        "pivotal": 193.227924576,
+        "reverse": 184.890959898
+      },
+      "loss": {
+        "calibrated": 0.025895074,
+        "free": 0.024768154,
+        "frequency": 0.036991671,
+        "ordinary": 0.025440337,
+        "outside_reverse": 0.026717162,
+        "pivotal": 0.026012255,
+        "reverse": 0.026702941
+      },
+      "n": 13989
+    },
+    "china_only": {
+      "events": 15,
+      "expected": {
+        "calibrated": 55.49728107,
+        "free": 63.189668073,
+        "frequency": 33.247599178,
+        "ordinary": 57.165308151,
+        "outside_reverse": 54.486692776,
+        "pivotal": 55.780838427,
+        "reverse": 54.514044491
+      },
+      "loss": {
+        "calibrated": 0.007776987,
+        "free": 0.008698291,
+        "frequency": 0.006025094,
+        "ordinary": 0.008027298,
+        "outside_reverse": 0.00777398,
+        "pivotal": 0.007885508,
+        "reverse": 0.007774351
+      },
+      "n": 10512
+    },
+    "exact_us_steel": {
+      "events": 482,
+      "expected": {
+        "calibrated": 481.593355823,
+        "free": 516.002722431,
+        "frequency": 351.908430375,
+        "ordinary": 485.180959072,
+        "outside_reverse": 458.6180274,
+        "pivotal": 472.945820225,
+        "reverse": 460.110422684
+      },
+      "loss": {
+        "calibrated": 0.044929866,
+        "free": 0.044602368,
+        "frequency": 0.051668351,
+        "ordinary": 0.043741466,
+        "outside_reverse": 0.04439735,
+        "pivotal": 0.044086139,
+        "reverse": 0.044547884
+      },
+      "n": 26008
+    },
+    "held_count_oracle": {
+      "calibrated": 0.021543008,
+      "floor_frequency": 0.02434614,
+      "floor_ordinary": 0.02116827,
+      "floor_pivotal": 0.02134786,
+      "floor_reverse": 0.021569923,
+      "free": 0.021372491,
+      "frequency": 0.024132005,
+      "frozen": 0.020806082,
+      "frozen_reverse": 0.021135524,
+      "ordinary": 0.020787651,
+      "outside": 0.020890299,
+      "outside_reverse": 0.021048936,
+      "pivotal": 0.02094658,
+      "rate": 0.041118765,
+      "recent": 0.024005943,
+      "reverse": 0.021152586,
+      "reverse_alone": 0.02174952
+    },
+    "hits": 609,
+    "n": 78024,
+    "passes": false,
+    "reverse_gains": {
+      "calibrated": {
+        "buyer": {
+          "clusters": 358,
+          "equal_cluster": -0.000560635,
+          "max_fraction": 0.178406644,
+          "omit_range": [
+            -0.000355332,
+            0.001090262
+          ],
+          "range95": [
+            -0.000665792,
+            0.004283774
+          ]
+        },
+        "heading": {
+          "clusters": 28,
+          "equal_cluster": 0.018360176,
+          "max_fraction": 0.371770225,
+          "omit_range": [
+            -0.000330166,
+            0.001677566
+          ],
+          "range95": [
+            -0.00051934,
+            0.007104746
+          ]
+        },
+        "leave_seller": [
+          0.000973692,
+          0.001157248,
+          0.000565537
+        ],
+        "overall": 0.000898826
+      },
+      "free": {
+        "buyer": {
+          "clusters": 358,
+          "equal_cluster": -0.003460735,
+          "max_fraction": 0.178406644,
+          "omit_range": [
+            -0.000702504,
+            0.001284936
+          ],
+          "range95": [
+            -0.00156141,
+            0.00556457
+          ]
+        },
+        "heading": {
+          "clusters": 28,
+          "equal_cluster": 0.023897059,
+          "max_fraction": 0.371770225,
+          "omit_range": [
+            -0.000569481,
+            0.001996988
+          ],
+          "range95": [
+            -0.000935775,
+            0.008851448
+          ]
+        },
+        "leave_seller": [
+          0.001180195,
+          0.001420482,
+          0.000294771
+        ],
+        "overall": 0.00096515
+      },
+      "frequency": {
+        "buyer": {
+          "clusters": 358,
+          "equal_cluster": 0.002189637,
+          "max_fraction": 0.178406644,
+          "omit_range": [
+            0.002519034,
+            0.00536081
+          ],
+          "range95": [
+            5.9966e-05,
+            0.011761763
+          ]
+        },
+        "heading": {
+          "clusters": 28,
+          "equal_cluster": 0.025295619,
+          "max_fraction": 0.371770225,
+          "omit_range": [
+            0.003432857,
+            0.00645328
+          ],
+          "range95": [
+            0.00139862,
+            0.01540787
+          ]
+        },
+        "leave_seller": [
+          0.005260726,
+          0.003538838,
+          0.00539858
+        ],
+        "overall": 0.004732714
+      },
+      "ordinary": {
+        "buyer": {
+          "clusters": 358,
+          "equal_cluster": -0.002101924,
+          "max_fraction": 0.178406644,
+          "omit_range": [
+            -0.000465399,
+            -0.000140109
+          ],
+          "range95": [
+            -0.000999414,
+            0.000145364
+          ]
+        },
+        "heading": {
+          "clusters": 28,
+          "equal_cluster": -0.000890398,
+          "max_fraction": 0.371770225,
+          "omit_range": [
+            -0.00040311,
+            -0.000157835
+          ],
+          "range95": [
+            -0.000594524,
+            0.000110279
+          ]
+        },
+        "leave_seller": [
+          -0.000338078,
+          -0.000120255,
+          -0.000588596
+        ],
+        "overall": -0.000348976
+      },
+      "pivotal": {
+        "buyer": {
+          "clusters": 358,
+          "equal_cluster": -0.001116551,
+          "max_fraction": 0.178406644,
+          "omit_range": [
+            -0.00026175,
+            -8.9831e-05
+          ],
+          "range95": [
+            -0.000553865,
+            4.7213e-05
+          ]
+        },
+        "heading": {
+          "clusters": 28,
+          "equal_cluster": -0.00067301,
+          "max_fraction": 0.371770225,
+          "omit_range": [
+            -0.000231507,
+            -0.000103123
+          ],
+          "range95": [
+            -0.00033473,
+            1.1688e-05
+          ]
+        },
+        "leave_seller": [
+          -0.000200868,
+          -7.4598e-05,
+          -0.000335476
+        ],
+        "overall": -0.000203647
+      },
+      "reverse_alone": {
+        "buyer": {
+          "clusters": 358,
+          "equal_cluster": 0.000605321,
+          "max_fraction": 0.178406644,
+          "omit_range": [
+            -0.000113122,
+            0.001333417
+          ],
+          "range95": [
+            -0.00028189,
+            0.004384914
+          ]
+        },
+        "heading": {
+          "clusters": 28,
+          "equal_cluster": 0.018904284,
+          "max_fraction": 0.371770225,
+          "omit_range": [
+            -0.000103641,
+            0.001773045
+          ],
+          "range95": [
+            -0.00030683,
+            0.007103433
+          ]
+        },
+        "leave_seller": [
+          0.001171141,
+          0.001222365,
+          0.000898621
+        ],
+        "overall": 0.001097376
+      }
+    },
+    "scores": {
+      "calibrated": {
+        "auc": 0.985738137,
+        "brier": 0.006276245,
+        "log": 0.024080012,
+        "mean": 0.008437967
+      },
+      "floor_frequency": {
+        "auc": 0.970039761,
+        "brier": 0.007597261,
+        "log": 0.028442418,
+        "mean": 0.009028157
+      },
+      "floor_ordinary": {
+        "auc": 0.977156014,
+        "brier": 0.006144651,
+        "log": 0.023515894,
+        "mean": 0.009398546
+      },
+      "floor_pivotal": {
+        "auc": 0.976268182,
+        "brier": 0.006175198,
+        "log": 0.023659925,
+        "mean": 0.009207751
+      },
+      "floor_reverse": {
+        "auc": 0.976099524,
+        "brier": 0.006218029,
+        "log": 0.023858424,
+        "mean": 0.009015682
+      },
+      "free": {
+        "auc": 0.986385396,
+        "brier": 0.006248376,
+        "log": 0.024146336,
+        "mean": 0.009271119
+      },
+      "frequency": {
+        "auc": 0.982660701,
+        "brier": 0.007596678,
+        "log": 0.027913901,
+        "mean": 0.008149578
+      },
+      "frozen": {
+        "auc": 0.98566479,
+        "brier": 0.00613432,
+        "log": 0.022839087,
+        "mean": 0.008426679
+      },
+      "frozen_reverse": {
+        "auc": 0.985155773,
+        "brier": 0.006225267,
+        "log": 0.023168569,
+        "mean": 0.008350309
+      },
+      "ordinary": {
+        "auc": 0.985681854,
+        "brier": 0.006143986,
+        "log": 0.02283221,
+        "mean": 0.00858068
+      },
+      "outside": {
+        "auc": 0.985612749,
+        "brier": 0.006163864,
+        "log": 0.023020349,
+        "mean": 0.008606325
+      },
+      "outside_reverse": {
+        "auc": 0.985332491,
+        "brier": 0.006194557,
+        "log": 0.022996058,
+        "mean": 0.008173246
+      },
+      "pivotal": {
+        "auc": 0.985494701,
+        "brier": 0.006174537,
+        "log": 0.022977539,
+        "mean": 0.008391374
+      },
+      "rate": {
+        "auc": 0.765344214,
+        "brier": 0.007736071,
+        "log": 0.04485844,
+        "mean": 0.01508247
+      },
+      "recent": {
+        "auc": 0.980141533,
+        "brier": 0.007346364,
+        "log": 0.026158549,
+        "mean": 0.008476348
+      },
+      "reverse": {
+        "auc": 0.985302456,
+        "brier": 0.006217375,
+        "log": 0.023181187,
+        "mean": 0.00819996
+      },
+      "reverse_alone": {
+        "auc": 0.985607235,
+        "brier": 0.006320538,
+        "log": 0.024278562,
+        "mean": 0.008253937
+      }
+    },
+    "seller": {
+      "AK Steel Corporation": {
+        "events": 1,
+        "expected": {
+          "calibrated": 70.032719908,
+          "free": 73.957546893,
+          "frequency": 100.371723285,
+          "ordinary": 71.266631575,
+          "outside_reverse": 70.692706808,
+          "pivotal": 71.174713934,
+          "reverse": 71.110468888
+        },
+        "loss": {
+          "calibrated": 0.007848337,
+          "free": 0.00858884,
+          "frequency": 0.009683918,
+          "ordinary": 0.006413197,
+          "outside_reverse": 0.006026353,
+          "pivotal": 0.006342944,
+          "reverse": 0.006282934
+        },
+        "n": 26008
+      },
+      "Nucor Corporation": {
+        "events": 126,
+        "expected": {
+          "calibrated": 106.737841007,
+          "free": 133.409557131,
+          "frequency": 183.582496344,
+          "ordinary": 113.051355259,
+          "outside_reverse": 108.398620931,
+          "pivotal": 110.60802842,
+          "reverse": 108.572761103
+        },
+        "loss": {
+          "calibrated": 0.019461835,
+          "free": 0.0192478,
+          "frequency": 0.022389434,
+          "ordinary": 0.018341968,
+          "outside_reverse": 0.018564472,
+          "pivotal": 0.018503535,
+          "reverse": 0.018712741
+        },
+        "n": 26008
+      },
+      "United States Steel Corporation": {
+        "events": 482,
+        "expected": {
+          "calibrated": 481.593355823,
+          "free": 516.002722431,
+          "frequency": 351.908430375,
+          "ordinary": 485.180959072,
+          "outside_reverse": 458.6180274,
+          "pivotal": 472.945820225,
+          "reverse": 460.110422684
+        },
+        "loss": {
+          "calibrated": 0.044929866,
+          "free": 0.044602368,
+          "frequency": 0.051668351,
+          "ordinary": 0.043741466,
+          "outside_reverse": 0.04439735,
+          "pivotal": 0.044086139,
+          "reverse": 0.044547884
+        },
+        "n": 26008
+      }
+    }
+  },
+  "Q3": {
+    "age_adjusted_log_charge": [
+      [
+        0.010255829,
+        0.063071825,
+        0.146125881
+      ],
+      [
+        0.024534204,
+        0.095581049,
+        0.190391521
+      ],
+      [
+        0.009856084,
+        0.059071284,
+        0.139382071
+      ]
+    ],
+    "any_china": {
+      "events": 187,
+      "expected": {
+        "calibrated": 200.783146065,
+        "free": 280.898716814,
+        "frequency": 89.882927691,
+        "ordinary": 228.034644911,
+        "outside_reverse": 178.308485484,
+        "pivotal": 202.733386144,
+        "reverse": 177.438563431
+      },
+      "loss": {
+        "calibrated": 0.02084053,
+        "free": 0.022927339,
+        "frequency": 0.019385074,
+        "ordinary": 0.021563421,
+        "outside_reverse": 0.021419084,
+        "pivotal": 0.021318626,
+        "reverse": 0.021402049
+      },
+      "n": 21321
+    },
+    "china_only": {
+      "events": 20,
+      "expected": {
+        "calibrated": 56.983553297,
+        "free": 70.642945369,
+        "frequency": 29.251923722,
+        "ordinary": 62.523749343,
+        "outside_reverse": 52.913546196,
+        "pivotal": 57.638155506,
+        "reverse": 52.804988963
+      },
+      "loss": {
+        "calibrated": 0.006021166,
+        "free": 0.007136423,
+        "frequency": 0.003635445,
+        "ordinary": 0.006470453,
+        "outside_reverse": 0.00588415,
+        "pivotal": 0.006149738,
+        "reverse": 0.005868944
+      },
+      "n": 17970
+    },
+    "exact_us_steel": {
+      "events": 409,
+      "expected": {
+        "calibrated": 456.804733129,
+        "free": 658.394444241,
+        "frequency": 345.667173711,
+        "ordinary": 507.235571961,
+        "outside_reverse": 395.557378289,
+        "pivotal": 449.536399956,
+        "reverse": 394.221973782
+      },
+      "loss": {
+        "calibrated": 0.039486876,
+        "free": 0.043104829,
+        "frequency": 0.032240331,
+        "ordinary": 0.040490687,
+        "outside_reverse": 0.040569303,
+        "pivotal": 0.040250035,
+        "reverse": 0.040506598
+      },
+      "n": 29352
+    },
+    "held_count_oracle": {
+      "calibrated": 0.018340015,
+      "floor_frequency": 0.016396004,
+      "floor_ordinary": 0.019131854,
+      "floor_pivotal": 0.019421736,
+      "floor_reverse": 0.01976699,
+      "free": 0.01795215,
+      "frequency": 0.016004729,
+      "frozen": 0.018375188,
+      "frozen_reverse": 0.019031441,
+      "ordinary": 0.018453983,
+      "outside": 0.018415102,
+      "outside_reverse": 0.018993056,
+      "pivotal": 0.018681248,
+      "rate": 0.035689173,
+      "recent": 0.025508641,
+      "reverse": 0.018956601,
+      "reverse_alone": 0.018635142
+    },
+    "hits": 554,
+    "n": 88056,
+    "passes": false,
+    "reverse_gains": {
+      "calibrated": {
+        "buyer": {
+          "clusters": 379,
+          "equal_cluster": -0.002551721,
+          "max_fraction": 0.143227037,
+          "omit_range": [
+            -0.000913491,
+            -0.000381871
+          ],
+          "range95": [
+            -0.001579328,
+            0.000309664
+          ]
+        },
+        "heading": {
+          "clusters": 27,
+          "equal_cluster": -0.00276855,
+          "max_fraction": 0.333333333,
+          "omit_range": [
+            -0.000736512,
+            -0.000365315
+          ],
+          "range95": [
+            -0.001644516,
+            -0.000140281
+          ]
+        },
+        "leave_seller": [
+          -0.00057329,
+          -0.00032293,
+          -0.000769362
+        ],
+        "overall": -0.000555194
+      },
+      "free": {
+        "buyer": {
+          "clusters": 379,
+          "equal_cluster": -0.003492995,
+          "max_fraction": 0.143227037,
+          "omit_range": [
+            -0.001338357,
+            0.000636468
+          ],
+          "range95": [
+            -0.003315998,
+            0.003779955
+          ]
+        },
+        "heading": {
+          "clusters": 27,
+          "equal_cluster": -0.003992658,
+          "max_fraction": 0.333333333,
+          "omit_range": [
+            -0.001439765,
+            0.000670786
+          ],
+          "range95": [
+            -0.004497051,
+            0.001989391
+          ]
+        },
+        "leave_seller": [
+          0.001187489,
+          -0.001126727,
+          0.000284015
+        ],
+        "overall": 0.000114926
+      },
+      "frequency": {
+        "buyer": {
+          "clusters": 379,
+          "equal_cluster": -0.010215931,
+          "max_fraction": 0.143227037,
+          "omit_range": [
+            -0.003391751,
+            -0.001828279
+          ],
+          "range95": [
+            -0.007320365,
+            -5.546e-05
+          ]
+        },
+        "heading": {
+          "clusters": 27,
+          "equal_cluster": -0.010709356,
+          "max_fraction": 0.333333333,
+          "omit_range": [
+            -0.003842834,
+            -0.001461385
+          ],
+          "range95": [
+            -0.007720188,
+            0.001099067
+          ]
+        },
+        "leave_seller": [
+          -0.003713055,
+          -0.000213478,
+          -0.00476669
+        ],
+        "overall": -0.002897741
+      },
+      "ordinary": {
+        "buyer": {
+          "clusters": 379,
+          "equal_cluster": -0.001994093,
+          "max_fraction": 0.143227037,
+          "omit_range": [
+            -0.000809237,
+            -0.000113592
+          ],
+          "range95": [
+            -0.001718164,
+            0.000766666
+          ]
+        },
+        "heading": {
+          "clusters": 27,
+          "equal_cluster": -0.001914186,
+          "max_fraction": 0.333333333,
+          "omit_range": [
+            -0.000733459,
+            -8.2057e-05
+          ],
+          "range95": [
+            -0.002327208,
+            0.000295523
+          ]
+        },
+        "leave_seller": [
+          -3.8023e-05,
+          -0.000548497,
+          -0.000526385
+        ],
+        "overall": -0.000370968
+      },
+      "pivotal": {
+        "buyer": {
+          "clusters": 379,
+          "equal_cluster": -0.001158537,
+          "max_fraction": 0.143227037,
+          "omit_range": [
+            -0.00047892,
+            -0.000145519
+          ],
+          "range95": [
+            -0.000937207,
+            0.000264502
+          ]
+        },
+        "heading": {
+          "clusters": 27,
+          "equal_cluster": -0.001143748,
+          "max_fraction": 0.333333333,
+          "omit_range": [
+            -0.000397376,
+            -0.000126175
+          ],
+          "range95": [
+            -0.001226395,
+            5.6206e-05
+          ]
+        },
+        "leave_seller": [
+          -0.000144241,
+          -0.000287197,
+          -0.000399519
+        ],
+        "overall": -0.000276986
+      },
+      "reverse_alone": {
+        "buyer": {
+          "clusters": 379,
+          "equal_cluster": -0.001183545,
+          "max_fraction": 0.143227037,
+          "omit_range": [
+            -0.000412015,
+            -0.000160864
+          ],
+          "range95": [
+            -0.000734945,
+            0.000110454
+          ]
+        },
+        "heading": {
+          "clusters": 27,
+          "equal_cluster": -0.001430128,
+          "max_fraction": 0.333333333,
+          "omit_range": [
+            -0.000341665,
+            -0.000158393
+          ],
+          "range95": [
+            -0.000568625,
+            -1.7505e-05
+          ]
+        },
+        "leave_seller": [
+          -0.000416039,
+          -2.926e-05,
+          -0.000348677
+        ],
+        "overall": -0.000264659
+      }
+    },
+    "scores": {
+      "calibrated": {
+        "auc": 0.985303441,
+        "brier": 0.004918183,
+        "log": 0.018662919,
+        "mean": 0.006407447
+      },
+      "floor_frequency": {
+        "auc": 0.980039982,
+        "brier": 0.004422652,
+        "log": 0.017001695,
+        "mean": 0.007090415
+      },
+      "floor_ordinary": {
+        "auc": 0.981000218,
+        "brier": 0.005081392,
+        "log": 0.01966645,
+        "mean": 0.007949848
+      },
+      "floor_pivotal": {
+        "auc": 0.980398932,
+        "brier": 0.004952249,
+        "log": 0.01974949,
+        "mean": 0.007231642
+      },
+      "floor_reverse": {
+        "auc": 0.978883598,
+        "brier": 0.004874775,
+        "log": 0.020014494,
+        "mean": 0.006548881
+      },
+      "free": {
+        "auc": 0.987406755,
+        "brier": 0.005625285,
+        "log": 0.019333039,
+        "mean": 0.008881848
+      },
+      "frequency": {
+        "auc": 0.988565511,
+        "brier": 0.004421933,
+        "log": 0.016320372,
+        "mean": 0.006177
+      },
+      "frozen": {
+        "auc": 0.985861963,
+        "brier": 0.004922284,
+        "log": 0.018668727,
+        "mean": 0.006381762
+      },
+      "frozen_reverse": {
+        "auc": 0.983997684,
+        "brier": 0.004986329,
+        "log": 0.019256472,
+        "mean": 0.00640834
+      },
+      "ordinary": {
+        "auc": 0.985680482,
+        "brier": 0.005080556,
+        "log": 0.018847145,
+        "mean": 0.007120001
+      },
+      "outside": {
+        "auc": 0.985784966,
+        "brier": 0.005071399,
+        "log": 0.018805092,
+        "mean": 0.007103885
+      },
+      "outside_reverse": {
+        "auc": 0.984117918,
+        "brier": 0.004879606,
+        "log": 0.019251716,
+        "mean": 0.005726289
+      },
+      "pivotal": {
+        "auc": 0.985008739,
+        "brier": 0.004951432,
+        "log": 0.018941127,
+        "mean": 0.006398242
+      },
+      "rate": {
+        "auc": 0.729482284,
+        "brier": 0.006303999,
+        "log": 0.039524812,
+        "mean": 0.01508247
+      },
+      "recent": {
+        "auc": 0.952107201,
+        "brier": 0.017932879,
+        "log": 0.051247341,
+        "mean": 0.031753361
+      },
+      "reverse": {
+        "auc": 0.984226714,
+        "brier": 0.004873974,
+        "log": 0.019218113,
+        "mean": 0.005711049
+      },
+      "reverse_alone": {
+        "auc": 0.98455436,
+        "brier": 0.004848632,
+        "log": 0.018953454,
+        "mean": 0.00571945
+      }
+    },
+    "seller": {
+      "AK Steel Corporation": {
+        "events": 30,
+        "expected": {
+          "calibrated": 39.931748868,
+          "free": 43.866294658,
+          "frequency": 57.830208969,
+          "ordinary": 43.227665929,
+          "outside_reverse": 40.178057511,
+          "pivotal": 41.746174806,
+          "reverse": 40.242677873
+        },
+        "loss": {
+          "calibrated": 0.002521047,
+          "free": 0.002424652,
+          "frequency": 0.003488062,
+          "ordinary": 0.00258777,
+          "outside_reverse": 0.002672351,
+          "pivotal": 0.002615985,
+          "reverse": 0.002647905
+        },
+        "n": 29352
+      },
+      "Nucor Corporation": {
+        "events": 115,
+        "expected": {
+          "calibrated": 67.477664835,
+          "free": 79.839239949,
+          "frequency": 140.424524406,
+          "ordinary": 76.495600734,
+          "outside_reverse": 68.49866033,
+          "pivotal": 72.121012067,
+          "reverse": 68.427436241
+        },
+        "loss": {
+          "calibrated": 0.013980834,
+          "free": 0.012469635,
+          "frequency": 0.013232723,
+          "ordinary": 0.013462977,
+          "outside_reverse": 0.014513494,
+          "pivotal": 0.013957361,
+          "reverse": 0.014499836
+        },
+        "n": 29352
+      },
+      "United States Steel Corporation": {
+        "events": 409,
+        "expected": {
+          "calibrated": 456.804733129,
+          "free": 658.394444241,
+          "frequency": 345.667173711,
+          "ordinary": 507.235571961,
+          "outside_reverse": 395.557378289,
+          "pivotal": 449.536399956,
+          "reverse": 394.221973782
+        },
+        "loss": {
+          "calibrated": 0.039486876,
+          "free": 0.043104829,
+          "frequency": 0.032240331,
+          "ordinary": 0.040490687,
+          "outside_reverse": 0.040569303,
+          "pivotal": 0.040250035,
+          "reverse": 0.040506598
+        },
+        "n": 29352
+      }
+    }
+  },
+  "audit": {
+    "ambiguous": 0,
+    "bad_date": 0,
+    "lag_max_over_60": 115,
+    "lag_min_over_60": 115,
+    "named": 1165,
+    "repeat": 2,
+    "triple": 23484
+  },
+  "cutoff": 0.001,
+  "joint_pass": false,
+  "lock_sha256": "1536eaa36d821f0ff0e7a6cf1290eab7108a4b32742a12b66dc36b51480fc05f",
+  "repetitions": 4000,
+  "sellers": [
+    "Nucor Corporation",
+    "United States Steel Corporation",
+    "AK Steel Corporation"
+  ],
+  "training": {
+    "hits": 1122,
+    "n": 74391,
+    "scores": {
+      "calibrated": {
+        "auc": 0.975736997,
+        "brier": 0.008473546,
+        "log": 0.033573611,
+        "mean": 0.01508247
+      },
+      "floor_frequency": {
+        "auc": 0.911728335,
+        "brier": 0.013669422,
+        "log": 0.063853743,
+        "mean": 0.011855814
+      },
+      "floor_ordinary": {
+        "auc": 0.971534368,
+        "brier": 0.008751163,
+        "log": 0.035005494,
+        "mean": 0.015376498
+      },
+      "floor_pivotal": {
+        "auc": 0.972658768,
+        "brier": 0.008840965,
+        "log": 0.035199408,
+        "mean": 0.015364691
+      },
+      "floor_reverse": {
+        "auc": 0.973019434,
+        "brier": 0.008949967,
+        "log": 0.035479969,
+        "mean": 0.015358137
+      },
+      "free": {
+        "auc": 0.974996228,
+        "brier": 0.008277775,
+        "log": 0.033156423,
+        "mean": 0.01508247
+      },
+      "frequency": {
+        "auc": 0.933213901,
+        "brier": 0.013669391,
+        "log": 0.063707453,
+        "mean": 0.011090244
+      },
+      "frozen": {
+        "auc": 0.974151625,
+        "brier": 0.008744469,
+        "log": 0.034430177,
+        "mean": 0.014794929
+      },
+      "frozen_reverse": {
+        "auc": 0.974474964,
+        "brier": 0.008957563,
+        "log": 0.034933883,
+        "mean": 0.01477954
+      },
+      "ordinary": {
+        "auc": 0.974150871,
+        "brier": 0.008750569,
+        "log": 0.034443038,
+        "mean": 0.014794122
+      },
+      "outside": {
+        "auc": 0.97416368,
+        "brier": 0.008748567,
+        "log": 0.034438178,
+        "mean": 0.014794367
+      },
+      "outside_reverse": {
+        "auc": 0.974452448,
+        "brier": 0.008950433,
+        "log": 0.034913525,
+        "mean": 0.014779637
+      },
+      "pivotal": {
+        "auc": 0.974393098,
+        "brier": 0.008840363,
+        "log": 0.0346335,
+        "mean": 0.014785491
+      },
+      "rate": {
+        "auc": 0.636943642,
+        "brier": 0.014793107,
+        "log": 0.076232641,
+        "mean": 0.01508247
+      },
+      "recent": {
+        "auc": 0.934516502,
+        "brier": 0.013726899,
+        "log": 0.063791403,
+        "mean": 0.011121681
+      },
+      "reverse": {
+        "auc": 0.974468773,
+        "brier": 0.008949361,
+        "log": 0.034911774,
+        "mean": 0.014780076
+      },
+      "reverse_alone": {
+        "auc": 0.975804461,
+        "brier": 0.008583404,
+        "log": 0.033850421,
+        "mean": 0.015082472
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ from datetime import date
 from objection_supply import AK, AK_CAP, AK_USAGE, CSI, CSI_TOTAL, MOTION, NET, OUTPUT, US, US_CAP
 
 
-def direct(orders, targets, priority=False, chargeable=1.0):
+def direct(orders, targets, priority=False, chargeable=1.0, *, schedule=False):
     import numpy as np
     from scipy.optimize import linprog
     from scipy.sparse import coo_matrix
@@ -112,13 +112,22 @@ def direct(orders, targets, priority=False, chargeable=1.0):
     )
     if not error < 1e-6:
         raise ArithmeticError("Direct LP residual")
-    return {
+    result = {
         "variables": nvar,
         "inequalities": len(limits),
         "equalities": len(equalities),
         "residual": round(error, 12),
-        "ratio": round(float(fit.x[t]), 9),
+        "ratio": max(0.0, round(float(fit.x[t]), 9)),
     }
+    if not schedule:
+        return result
+    from objection_flow import Rate
+
+    rates = [
+        Rate(p, a, b, max(0.0, (amounts[i] - fit.x[i]) * chargeable) * 1000 * NET / (b - a).days)
+        for i, (a, b, p) in enumerate(cells)
+    ]
+    return result, rates
 
 
 def independent(sets, targets, results):

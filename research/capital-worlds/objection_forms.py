@@ -22,6 +22,8 @@ REQUEST_FIELDS = {
     "N28",
     "C32",
     "P32",
+    "N33",
+    "D34",
     "P35",
     "P36",
     "P37",
@@ -34,6 +36,7 @@ REQUEST_FIELDS = {
     "C75",
     "D75",
     "H75",
+    "D79",
 }
 REPLY_FIELDS = {
     "F7",
@@ -54,6 +57,7 @@ REPLY_FIELDS = {
     "S82",
     "S83",
     "D58",
+    "C42",
 }
 SITES = (22, 23, 25, 26, 29, 30, 32, 33)
 USED_CELLS = (
@@ -155,6 +159,11 @@ class Need:
     slab: str
     chem: tuple
     dims: tuple
+    manufacture: float | None = None
+    ocean: float | None = None
+    dimension_note: str = ""
+    reason: str = ""
+    explanation: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,6 +186,7 @@ class Offer:
     named: tuple
     chem: tuple
     dims: tuple
+    capability_note: str = ""
 
 
 def decode_request(d):
@@ -192,6 +202,11 @@ def decode_request(d):
         yes_no(d.get("C58")),
         chemistry(d, True),
         dimensions(d, True),
+        number(d.get("P37")),
+        number(d.get("P38")),
+        d.get("D79", ""),
+        d.get("N33", ""),
+        d.get("D34", ""),
     )
 
 
@@ -242,6 +257,7 @@ def decode_objection(d):
         named,
         chemistry(d, False),
         dimensions(d, False),
+        d.get("C42", ""),
     )
 
 
