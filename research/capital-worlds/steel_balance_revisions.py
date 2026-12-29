@@ -8,6 +8,7 @@ from fractions import Fraction
 
 from openpyxl import load_workbook
 from steel_balance_census import CN, CONS, DATES, ORIGINS, WORLD, read_report, reconcile
+from steel_balance_districts import study as location_check
 from steel_balance_sources import compact, require
 from steel_balance_trade import MONTHS, TIN, changes, credits, is_offset, screen
 from trade_forecast_data import check, tag
@@ -236,6 +237,7 @@ def channel(old, folder, kg, tin):
             totals_for[groupname] = [loss, paid]
         contributions[name] = totals_for
     return current, {
+        "location_check_kg": location_check(folder, reports, series, totals, cross, current, full),
         "codes": len(cross),
         "groups": len(set(cross.values())),
         "monthly_quantities": len(series),

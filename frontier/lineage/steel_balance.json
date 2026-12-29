@@ -431,6 +431,36 @@
       "title": "The March request can fit in four district-months at unequal sizes but only one full equal lot fits by denial month",
       "status": "conditional",
       "test": "Check the quantity sums, shipment fields, country and port selections. Treat a denial date as a scenario cutoff only."
+    },
+    {
+      "id": "evidence:steel-districts",
+      "title": "Consumption entries in 44 US districts by HTSUS code and month",
+      "status": "observed",
+      "test": "Require agreement with national and annual controls. Use a second SQL aggregation from the raw documents with the same product map."
+    },
+    {
+      "id": "assumption:steel-pair-restrictions",
+      "title": "Broad losses and gains can be netted anywhere in the group before pairing",
+      "status": "scenario",
+      "test": "Compare local cancellation, nationally pooled net changes, unconstrained district matching and direct gross losses."
+    },
+    {
+      "id": "model:steel-paths",
+      "title": "Cap feasible matches by gross fine changes and both net parent changes",
+      "status": "scenario",
+      "test": "Check both extrema by enumerating all allocations and the code-or-district case with a certified cut and independent assignment."
+    },
+    {
+      "id": "claim:steel-district-ceiling",
+      "title": "At most 22,929,079 of 238,667,194 kg of later-vintage Chinese loss coincide locally at the same ten digits",
+      "status": "conditional",
+      "test": "Hold the eleven months fixed. Drop a month or the code transition and compare an unrestricted routing alternative. No physical shortage follows."
+    },
+    {
+      "id": "claim:steel-local-ranking",
+      "title": "The eleven offset months lose their local advantage with gross losses at district and tariff level",
+      "status": "observed",
+      "test": "Compare the other 71 months under both denominators and keep the broad-group screen fixed."
     }
   ],
   "links": [
@@ -2082,6 +2112,131 @@
       ],
       "locator": "research/capital-worlds/steel_balance_routes.md#recheck-the-quantities",
       "reason": "Recheck the route assumption with a buyer ordering before filing."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_districts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:steel-district-ceiling"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#one-denominator",
+      "reason": "A finer coincidence test preserves the original screen."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_districts.md",
+      "relation": "reports",
+      "targets": [
+        "claim:steel-local-ranking"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#what-can-reverse-the-comparison",
+      "reason": "Netting changes the comparison to other dates."
+    },
+    {
+      "source": "evidence:steel-districts",
+      "relation": "uses",
+      "targets": [
+        "evidence:census-steel-revisions",
+        "evidence:tin-customs-districts",
+        "research/capital-worlds/steel_balance_districts.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/dist_i.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_annual.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2019.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2020.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2021.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2022.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2024.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2025.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/uto_geo_2026.json",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/checks/monthly_fields",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/checks/annual_fields",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/checks/monthly_controls"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#controls-on-the-calculation",
+      "reason": "Reconcile two Census selections before assigning losses and gains to district cells."
+    },
+    {
+      "source": "model:steel-paths",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_districts.py",
+        "research/capital-worlds/test_steel_balance_districts.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#what-can-reverse-the-comparison",
+      "reason": "Compute the minimum for all possible net quantities left by cancellation and verify by enumeration."
+    },
+    {
+      "source": "claim:steel-district-ceiling",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-districts",
+        "model:steel-paths",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/parent",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/loss",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/lower",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/same",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/code",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/either",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/coatings/same",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/tinplate/code"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#one-denominator",
+      "reason": "Gross changes in the fine cells can explain only part of the matched net losses under local pairing."
+    },
+    {
+      "source": "claim:steel-district-ceiling",
+      "relation": "assumes",
+      "targets": [
+        "assumption:steel-pair-restrictions"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#one-denominator",
+      "reason": "The most generous accounting allocates surviving quantities to retain co-located pairs first."
+    },
+    {
+      "source": "claim:steel-local-ranking",
+      "relation": "uses",
+      "targets": [
+        "evidence:steel-districts",
+        "model:steel-paths",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/same",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/loss",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/gross_fine_matched",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/selected/gross_fine_loss",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/other/same",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/other/loss",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/other/gross_fine_matched",
+        "field:research/capital-worlds/steel_balance_results.json#/later_census/codes_and_revisions/location_check_kg/by_scope/other/gross_fine_loss"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#what-can-reverse-the-comparison",
+      "reason": "Recompute numerator and denominator together under both conventions."
+    },
+    {
+      "source": "claim:steel-local-ranking",
+      "relation": "assumes",
+      "targets": [
+        "assumption:steel-pair-restrictions"
+      ],
+      "locator": "research/capital-worlds/steel_balance_districts.md#what-can-reverse-the-comparison",
+      "reason": "A netting convention determines which units can count as matches."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_vintages.md",
+      "relation": "uses",
+      "targets": [
+        "claim:steel-district-ceiling"
+      ],
+      "locator": "research/capital-worlds/steel_balance_vintages.md#same-trade-question-in-another-vintage",
+      "reason": "Check whether the revised national ratio survives disaggregation."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:steel-district-ceiling",
+        "claim:steel-local-ranking"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "Replacement through a different district is feasible. Neither test establishes delivery to a buyer."
     }
   ]
 }

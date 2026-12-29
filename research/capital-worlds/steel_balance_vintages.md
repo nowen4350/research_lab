@@ -19,6 +19,8 @@ The first column uses archived FT900A monthly finals, the second the [Census USA
 | Match with all 82 months included | 26.81% | 27.77% |
 | Drop any one of the 11 months | 44.85–51.41% | 45.70–53.32% |
 
+[Requiring the same ten-digit code and customs district](steel_balance_districts.md) cuts the later 49.51% to at most 9.61% of those same losses. Allowing routing across districts can explain much of the difference.
+
 The same rule pays the smaller of a positive net gain from other origins and a Chinese loss in each cell. Dropping one month pushes the result above half three times in the first vintage and five in the second. This measures sensitivity to individual months. The eleven overlap in economic conditions. There is no sampling interval.
 
 * Updating **only** the two coatings would give **53.26%**. Adding the rest brings it back below 50%. The largest unmatched cell changes from carbon tinplate to alloy oil country goods. The new leading three are A19, C29 and C23, with 11.55, 11.41 and 11.35 million kg unmatched. The choice of cans used the original ranking.
