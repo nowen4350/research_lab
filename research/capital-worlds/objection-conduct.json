@@ -1,0 +1,878 @@
+{
+  "dependence": {
+    "Q2": {
+      "agency": {
+        "by_named_seller": {
+          "AK Steel Corporation": {"alone": 1, "denied": 0, "denied_alone": 0, "events": 1},
+          "Nucor Corporation": {"alone": 33, "denied": 110, "denied_alone": 29, "events": 126},
+          "United States Steel Corporation": {"alone": 393, "denied": 297, "denied_alone": 218, "events": 482}
+        },
+        "cliffs_other_name": 0,
+        "exact_cell_challenge": {
+          "closed_resolved": {
+            "cells": 4301,
+            "expected": 44.333333333,
+            "null_95": [44.0, 45.0],
+            "observed": 45,
+            "rows": 25536,
+            "rows_in_two_vary": 6,
+            "two_vary": 1,
+            "upper_tail": 0.333166708
+          },
+          "other": {
+            "cells": 4354,
+            "expected": 21.333333333,
+            "null_95": [21.0, 22.0],
+            "observed": 22,
+            "rows": 25952,
+            "rows_in_two_vary": 6,
+            "two_vary": 1,
+            "upper_tail": 0.346163459
+          },
+          "other_closed_resolved": {
+            "cells": 4298,
+            "expected": 21.333333333,
+            "null_95": [21.0, 22.0],
+            "observed": 22,
+            "rows": 25513,
+            "rows_in_two_vary": 6,
+            "two_vary": 1,
+            "upper_tail": 0.346663334
+          },
+          "resolved": {
+            "cells": 4301,
+            "expected": 43.383333333,
+            "null_95": [43.0, 44.0],
+            "observed": 45,
+            "rows": 25537,
+            "rows_in_two_vary": 26,
+            "two_vary": 2,
+            "upper_tail": 0.015746063
+          }
+        },
+        "later_status_by_names_capped_2": {
+          "0": {"DENIED": 1, "GRANTED": 17210, "WITHDRAWN": 471},
+          "1": {"DENIED": 6124, "GRANTED": 1065},
+          "2": {"DENIED": 1100, "GRANTED": 37}
+        },
+        "open_window_early_status": 1,
+        "resolved_only_gain": -0.000236769,
+        "unrestricted_effect_on_denial": [-0.043192231, 0.956807769],
+        "withdrew": 471
+      },
+      "baseline": "pivotal",
+      "calls_by_names": [25444, 519, 45, 0],
+      "conditional": {
+        "buyer_product_month": {
+          "cells": 1778,
+          "expected": 30.345652174,
+          "null_95": [27.0, 34.0],
+          "observed": 45,
+          "rows_in_two_vary": 74,
+          "two_vary": 4,
+          "upper_tail": 0.000249938
+        },
+        "buyer_product_origin_day": {
+          "cells": 4358,
+          "expected": 36.767948718,
+          "null_95": [34.0, 39.0],
+          "observed": 45,
+          "rows_in_two_vary": 58,
+          "two_vary": 4,
+          "upper_tail": 0.000249938
+        },
+        "heading": {
+          "cells": 28,
+          "expected": 15.98717691,
+          "null_95": [11.0, 21.0],
+          "observed": 45,
+          "rows_in_two_vary": 1276,
+          "two_vary": 6,
+          "upper_tail": 0.000249938
+        },
+        "product": {
+          "cells": 398,
+          "expected": 22.842224677,
+          "null_95": [18.0, 27.0],
+          "observed": 45,
+          "rows_in_two_vary": 267,
+          "two_vary": 10,
+          "upper_tail": 0.000249938
+        }
+      },
+      "gain_equal_signature": -0.000268658,
+      "gain_oracle": -0.000206006,
+      "gain_raw": -0.000203647,
+      "main": "reverse",
+      "multi": {
+        "frequency": {
+          "oracle": {
+            "independent_all": 0.93150885,
+            "independent_multi": 55.234988814,
+            "possible_all_means": [0.0, 0.979106365],
+            "possible_multi_means": [46.128590332, 82.396387352]
+          },
+          "raw": {
+            "independent_all": 44.602753454,
+            "independent_multi": 58.805644376,
+            "possible_all_means": [44.554737068, 46.909996034],
+            "possible_multi_means": [47.347881354, 84.212647448]
+          }
+        },
+        "pivotal": {
+          "oracle": {
+            "independent_all": 0.884138222,
+            "independent_multi": 49.43268412,
+            "possible_all_means": [0.056944974, 0.998588455],
+            "possible_multi_means": [43.265223113, 70.152632339]
+          },
+          "raw": {
+            "independent_all": 39.307383432,
+            "independent_multi": 52.542595394,
+            "possible_all_means": [38.709437614, 47.719096429],
+            "possible_multi_means": [42.891546925, 73.763329506]
+          }
+        },
+        "reverse": {
+          "oracle": {
+            "independent_all": 0.883520224,
+            "independent_multi": 49.769991191,
+            "possible_all_means": [0.060474672, 0.999417261],
+            "possible_multi_means": [42.827355426, 71.705885702]
+          },
+          "raw": {
+            "independent_all": 39.175494985,
+            "independent_multi": 52.401284404,
+            "possible_all_means": [38.554962996, 47.861975594],
+            "possible_multi_means": [42.410726459, 74.388565133]
+          }
+        }
+      },
+      "named": [126, 482, 1],
+      "oracle_losses": {
+        "calibrated": 0.021543008,
+        "floor_frequency": 0.02434614,
+        "floor_ordinary": 0.02116827,
+        "floor_pivotal": 0.02134786,
+        "floor_reverse": 0.021569923,
+        "free": 0.021372491,
+        "frequency": 0.024132005,
+        "frozen": 0.020806082,
+        "frozen_reverse": 0.021135524,
+        "ordinary": 0.020787651,
+        "outside": 0.020890299,
+        "outside_reverse": 0.021048936,
+        "pivotal": 0.02094658,
+        "rate": 0.041118765,
+        "recent": 0.024005943,
+        "reverse": 0.021152586,
+        "reverse_alone": 0.02174952
+      },
+      "signatures": 10867
+    },
+    "Q3": {
+      "agency": {
+        "by_named_seller": {
+          "AK Steel Corporation": {"alone": 4, "denied": 28, "denied_alone": 2, "events": 30},
+          "Nucor Corporation": {"alone": 71, "denied": 90, "denied_alone": 48, "events": 115},
+          "United States Steel Corporation": {"alone": 329, "denied": 125, "denied_alone": 47, "events": 409}
+        },
+        "cliffs_other_name": 0,
+        "exact_cell_challenge": {
+          "closed_resolved": {
+            "cells": 4449,
+            "expected": 34.0,
+            "null_95": [34.0, 34.0],
+            "observed": 34,
+            "rows": 27926,
+            "rows_in_two_vary": 0,
+            "two_vary": 0,
+            "upper_tail": 1.0
+          },
+          "other": {
+            "cells": 4551,
+            "expected": 34.0,
+            "null_95": [34.0, 34.0],
+            "observed": 34,
+            "rows": 29352,
+            "rows_in_two_vary": 0,
+            "two_vary": 0,
+            "upper_tail": 1.0
+          },
+          "other_closed_resolved": {
+            "cells": 4449,
+            "expected": 34.0,
+            "null_95": [34.0, 34.0],
+            "observed": 34,
+            "rows": 27926,
+            "rows_in_two_vary": 0,
+            "two_vary": 0,
+            "upper_tail": 1.0
+          },
+          "resolved": {
+            "cells": 4449,
+            "expected": 34.0,
+            "null_95": [34.0, 34.0],
+            "observed": 34,
+            "rows": 27926,
+            "rows_in_two_vary": 0,
+            "two_vary": 0,
+            "upper_tail": 1.0
+          }
+        },
+        "later_status_by_names_capped_2": {
+          "0": {"DENIED": 11, "GRANTED": 17862, "WITHDRAWN": 1426},
+          "1": {"DENIED": 5897, "GRANTED": 1317},
+          "2": {"DENIED": 2750, "GRANTED": 89}
+        },
+        "open_window_early_status": 0,
+        "resolved_only_gain": -0.000316203,
+        "unrestricted_effect_on_denial": [-0.050741245, 0.949258755],
+        "withdrew": 1426
+      },
+      "baseline": "pivotal",
+      "calls_by_names": [28858, 460, 8, 26],
+      "conditional": {
+        "buyer_product_month": {
+          "cells": 1992,
+          "expected": 33.055555556,
+          "null_95": [32.0, 34.0],
+          "observed": 34,
+          "rows_in_two_vary": 11,
+          "two_vary": 2,
+          "upper_tail": 0.281179705
+        },
+        "buyer_product_origin_day": {
+          "cells": 4551,
+          "expected": 34.0,
+          "null_95": [34.0, 34.0],
+          "observed": 34,
+          "rows_in_two_vary": 0,
+          "two_vary": 0,
+          "upper_tail": 1.0
+        },
+        "heading": {
+          "cells": 27,
+          "expected": 9.673314227,
+          "null_95": [5.0, 15.0],
+          "observed": 34,
+          "rows_in_two_vary": 2732,
+          "two_vary": 8,
+          "upper_tail": 0.000249938
+        },
+        "product": {
+          "cells": 403,
+          "expected": 24.235679887,
+          "null_95": [22.0, 27.0],
+          "observed": 34,
+          "rows_in_two_vary": 1408,
+          "two_vary": 9,
+          "upper_tail": 0.000249938
+        }
+      },
+      "gain_equal_signature": -0.001092327,
+      "gain_oracle": -0.000275353,
+      "gain_raw": -0.000276986,
+      "july": {
+        "events": [26, 26, 26],
+        "expected": {
+          "frequency": [18.634962055, 18.632558837, 18.545187701],
+          "ordinary": [17.429019197, 18.223469265, 17.314825324],
+          "pivotal": [17.206084563, 18.108418355, 17.064263733],
+          "reverse": [16.9718737, 17.987646847, 16.798770547]
+        },
+        "other_gain": -0.000221225
+      },
+      "main": "reverse",
+      "multi": {
+        "frequency": {
+          "oracle": {
+            "independent_all": 16.713032733,
+            "independent_multi": 25.024143015,
+            "possible_all_means": [16.621354977, 17.68964467],
+            "possible_multi_means": [18.211815156, 41.310190576]
+          },
+          "raw": {
+            "independent_all": 17.824881827,
+            "independent_multi": 25.45192766,
+            "possible_all_means": [17.788368111, 19.301847403],
+            "possible_multi_means": [18.394184055, 43.054039435]
+          }
+        },
+        "pivotal": {
+          "oracle": {
+            "independent_all": 14.374671224,
+            "independent_multi": 25.646280836,
+            "possible_all_means": [13.648278695, 21.834501843],
+            "possible_multi_means": [18.967095678, 47.829426935]
+          },
+          "raw": {
+            "independent_all": 15.038208677,
+            "independent_multi": 24.428914114,
+            "possible_all_means": [14.28960578, 22.855686139],
+            "possible_multi_means": [17.945831908, 44.874189149]
+          }
+        },
+        "reverse": {
+          "oracle": {
+            "independent_all": 14.290837225,
+            "independent_multi": 26.356308232,
+            "possible_all_means": [13.495969393, 22.406462565],
+            "possible_multi_means": [19.318266446, 50.004081023]
+          },
+          "raw": {
+            "independent_all": 14.565194459,
+            "independent_multi": 23.991351949,
+            "possible_all_means": [13.683549703, 22.455217413],
+            "possible_multi_means": [17.576302786, 43.643234713]
+          }
+        }
+      },
+      "named": [115, 409, 30],
+      "oracle_losses": {
+        "calibrated": 0.018340015,
+        "floor_frequency": 0.016396004,
+        "floor_ordinary": 0.019131854,
+        "floor_pivotal": 0.019421736,
+        "floor_reverse": 0.01976699,
+        "free": 0.01795215,
+        "frequency": 0.016004729,
+        "frozen": 0.018375188,
+        "frozen_reverse": 0.019031441,
+        "ordinary": 0.018453983,
+        "outside": 0.018415102,
+        "outside_reverse": 0.018993056,
+        "pivotal": 0.018681248,
+        "rate": 0.035689173,
+        "recent": 0.025508641,
+        "reverse": 0.018956601,
+        "reverse_alone": 0.018635142
+      },
+      "signatures": 9617
+    },
+    "current": {
+      "baseline": "rich",
+      "calls_by_names": [2798, 59, 11, 0],
+      "conditional": {
+        "buyer_product_month": {
+          "cells": 251,
+          "expected": 11.0,
+          "null_95": [11.0, 11.0],
+          "observed": 11,
+          "rows_in_two_vary": 0,
+          "two_vary": 0,
+          "upper_tail": 1.0
+        },
+        "buyer_product_origin_day": {
+          "cells": 472,
+          "expected": 11.0,
+          "null_95": [11.0, 11.0],
+          "observed": 11,
+          "rows_in_two_vary": 0,
+          "two_vary": 0,
+          "upper_tail": 1.0
+        },
+        "heading": {
+          "cells": 25,
+          "expected": 5.5,
+          "null_95": [3.0, 8.0],
+          "observed": 11,
+          "rows_in_two_vary": 22,
+          "two_vary": 1,
+          "upper_tail": 0.000249938
+        },
+        "product": {
+          "cells": 159,
+          "expected": 11.0,
+          "null_95": [11.0, 11.0],
+          "observed": 11,
+          "rows_in_two_vary": 0,
+          "two_vary": 0,
+          "upper_tail": 1.0
+        }
+      },
+      "gain_equal_signature": -0.001590018,
+      "gain_oracle": 0.000636064,
+      "gain_raw": -0.001171885,
+      "main": "game",
+      "multi": {
+        "frequency": {
+          "oracle": {
+            "independent_all": 0.0,
+            "independent_multi": 0.363083254,
+            "possible_all_means": [0.0, 0.0],
+            "possible_multi_means": [0.0, 1.398063518]
+          },
+          "raw": {
+            "independent_all": 0.259085716,
+            "independent_multi": 8.797875035,
+            "possible_all_means": [0.0, 2.230068705],
+            "possible_multi_means": [2.773967424, 17.566080353]
+          }
+        },
+        "game": {
+          "oracle": {
+            "independent_all": 0.0,
+            "independent_multi": 0.106100436,
+            "possible_all_means": [0.0, 0.0],
+            "possible_multi_means": [0.0, 0.634167155]
+          },
+          "raw": {
+            "independent_all": 0.341147671,
+            "independent_multi": 18.815021072,
+            "possible_all_means": [0.0, 1.526462622],
+            "possible_multi_means": [15.613079658, 25.903400256]
+          }
+        },
+        "rich": {
+          "oracle": {
+            "independent_all": 0.0,
+            "independent_multi": 0.097261625,
+            "possible_all_means": [0.0, 0.0],
+            "possible_multi_means": [0.0, 0.572501306]
+          },
+          "raw": {
+            "independent_all": 0.262391888,
+            "independent_multi": 16.336167555,
+            "possible_all_means": [0.0, 1.052940522],
+            "possible_multi_means": [14.021629557, 21.336762704]
+          }
+        }
+      },
+      "named": [22, 59, 0],
+      "oracle_losses": {
+        "adaptive": 0.030987224,
+        "charge": 0.03087502,
+        "frequency": 0.034469017,
+        "full": 0.030360606,
+        "game": 0.030404183,
+        "maximum": 0.030491982,
+        "pivotal": 0.030530046,
+        "rate": 0.048419069,
+        "reverse": 0.030674838,
+        "rich": 0.031040247,
+        "scale": 0.041414853,
+        "shares": 0.030449479
+      },
+      "signatures": 1193
+    },
+    "draws": 4000,
+    "old": {
+      "baseline": "rich",
+      "calls_by_names": [2787, 70, 11, 0],
+      "conditional": {
+        "buyer_product_month": {
+          "cells": 251,
+          "expected": 11.0,
+          "null_95": [11.0, 11.0],
+          "observed": 11,
+          "rows_in_two_vary": 0,
+          "two_vary": 0,
+          "upper_tail": 1.0
+        },
+        "buyer_product_origin_day": {
+          "cells": 472,
+          "expected": 11.0,
+          "null_95": [11.0, 11.0],
+          "observed": 11,
+          "rows_in_two_vary": 0,
+          "two_vary": 0,
+          "upper_tail": 1.0
+        },
+        "heading": {
+          "cells": 25,
+          "expected": 5.5,
+          "null_95": [3.0, 8.0],
+          "observed": 11,
+          "rows_in_two_vary": 22,
+          "two_vary": 1,
+          "upper_tail": 0.000249938
+        },
+        "product": {
+          "cells": 159,
+          "expected": 11.0,
+          "null_95": [11.0, 11.0],
+          "observed": 11,
+          "rows_in_two_vary": 0,
+          "two_vary": 0,
+          "upper_tail": 1.0
+        }
+      },
+      "gain_equal_signature": -0.017114624,
+      "gain_oracle": 0.000318052,
+      "gain_raw": -0.010521757,
+      "main": "game",
+      "multi": {
+        "frequency": {
+          "oracle": {
+            "independent_all": 0.0,
+            "independent_multi": 5.567224132,
+            "possible_all_means": [0.0, 0.0],
+            "possible_multi_means": [2.285987276, 11.912411672]
+          },
+          "raw": {
+            "independent_all": 3.926797768,
+            "independent_multi": 19.911754554,
+            "possible_all_means": [0.762172285, 8.318570126],
+            "possible_multi_means": [10.912370969, 34.483515052]
+          }
+        },
+        "game": {
+          "oracle": {
+            "independent_all": 0.0,
+            "independent_multi": 10.240028114,
+            "possible_all_means": [0.0, 0.0],
+            "possible_multi_means": [9.931104786, 13.024094495]
+          },
+          "raw": {
+            "independent_all": 10.611199862,
+            "independent_multi": 22.930079262,
+            "possible_all_means": [10.023101887, 14.379957134],
+            "possible_multi_means": [15.057058182, 39.402241675]
+          }
+        },
+        "rich": {
+          "oracle": {
+            "independent_all": 0.0,
+            "independent_multi": 10.283320277,
+            "possible_all_means": [0.0, 0.0],
+            "possible_multi_means": [10.004996905, 12.68495912]
+          },
+          "raw": {
+            "independent_all": 8.889051454,
+            "independent_multi": 16.88731039,
+            "possible_all_means": [8.669389124, 10.840749803],
+            "possible_multi_means": [11.47821275, 26.959785825]
+          }
+        }
+      },
+      "named": [31, 61, 0],
+      "oracle_losses": {
+        "adaptive": 0.024808462,
+        "charge": 0.023485976,
+        "frequency": 0.025866786,
+        "full": 0.023432638,
+        "game": 0.023468054,
+        "maximum": 0.023618175,
+        "pivotal": 0.023596925,
+        "rate": 0.054208234,
+        "reverse": 0.02381736,
+        "rich": 0.023786106,
+        "scale": 0.040400873,
+        "shares": 0.023559562
+      },
+      "signatures": 1193
+    },
+    "portal": {
+      "agency": {
+        "by_named_seller": {
+          "AK Steel Corporation": {"alone": 35, "denied": 29, "denied_alone": 24, "events": 40},
+          "Nucor Corporation": {"alone": 34, "denied": 702, "denied_alone": 25, "events": 711},
+          "United States Steel Corporation": {"alone": 293, "denied": 314, "denied_alone": 285, "events": 339}
+        },
+        "cliffs_other_name": 0,
+        "exact_cell_challenge": {
+          "closed_resolved": {
+            "cells": 3592,
+            "expected": 9.666666667,
+            "null_95": [9.0, 10.0],
+            "observed": 10,
+            "rows": 21196,
+            "rows_in_two_vary": 3,
+            "two_vary": 1,
+            "upper_tail": 0.670832292
+          },
+          "other": {
+            "cells": 3634,
+            "expected": 9.0,
+            "null_95": [8.0, 10.0],
+            "observed": 10,
+            "rows": 21708,
+            "rows_in_two_vary": 6,
+            "two_vary": 2,
+            "upper_tail": 0.209197701
+          },
+          "other_closed_resolved": {
+            "cells": 3592,
+            "expected": 9.666666667,
+            "null_95": [9.0, 10.0],
+            "observed": 10,
+            "rows": 21196,
+            "rows_in_two_vary": 3,
+            "two_vary": 1,
+            "upper_tail": 0.68107973
+          },
+          "resolved": {
+            "cells": 3592,
+            "expected": 9.666666667,
+            "null_95": [9.0, 10.0],
+            "observed": 10,
+            "rows": 21196,
+            "rows_in_two_vary": 3,
+            "two_vary": 1,
+            "upper_tail": 0.659085229
+          }
+        },
+        "later_status_by_names_capped_2": {
+          "0": {"DENIED": 1, "GRANTED": 14952, "WITHDRAWN": 512},
+          "1": {"DENIED": 4225, "GRANTED": 672},
+          "2": {"DENIED": 1311, "GRANTED": 35}
+        },
+        "open_window_early_status": 0,
+        "resolved_only_gain": -0.006886158,
+        "unrestricted_effect_on_denial": [-0.033402529, 0.966597471],
+        "withdrew": 512
+      },
+      "baseline": "rich",
+      "calls_by_names": [20628, 1070, 10, 0],
+      "conditional": {
+        "buyer_product_month": {
+          "cells": 1666,
+          "expected": 8.166666667,
+          "null_95": [7.0, 10.0],
+          "observed": 10,
+          "rows_in_two_vary": 10,
+          "two_vary": 2,
+          "upper_tail": 0.037490627
+        },
+        "buyer_product_origin_day": {
+          "cells": 3634,
+          "expected": 9.0,
+          "null_95": [8.0, 10.0],
+          "observed": 10,
+          "rows_in_two_vary": 6,
+          "two_vary": 2,
+          "upper_tail": 0.214696326
+        },
+        "heading": {
+          "cells": 28,
+          "expected": 8.528448483,
+          "null_95": [5.0, 13.0],
+          "observed": 10,
+          "rows_in_two_vary": 1375,
+          "two_vary": 4,
+          "upper_tail": 0.311922019
+        },
+        "product": {
+          "cells": 394,
+          "expected": 3.919082126,
+          "null_95": [2.0, 6.0],
+          "observed": 10,
+          "rows_in_two_vary": 88,
+          "two_vary": 3,
+          "upper_tail": 0.000249938
+        }
+      },
+      "gain_equal_signature": -0.00085674,
+      "gain_oracle": -0.004885055,
+      "gain_raw": -0.006704647,
+      "main": "game",
+      "multi": {
+        "frequency": {
+          "oracle": {
+            "independent_all": 0.051795902,
+            "independent_multi": 31.845547399,
+            "possible_all_means": [0.0, 2.414975558],
+            "possible_multi_means": [2.132789926, 71.916879802]
+          },
+          "raw": {
+            "independent_all": 0.015711515,
+            "independent_multi": 11.236028566,
+            "possible_all_means": [0.0, 2.221268227],
+            "possible_multi_means": [0.0, 40.702698016]
+          }
+        },
+        "game": {
+          "oracle": {
+            "independent_all": 2.366348223,
+            "independent_multi": 48.944164764,
+            "possible_all_means": [0.0, 11.224167204],
+            "possible_multi_means": [18.692046603, 84.096786837]
+          },
+          "raw": {
+            "independent_all": 0.77446481,
+            "independent_multi": 8.946881753,
+            "possible_all_means": [0.0, 9.719254505],
+            "possible_multi_means": [1.832136625, 30.056568679]
+          }
+        },
+        "rich": {
+          "oracle": {
+            "independent_all": 2.700733025,
+            "independent_multi": 48.536378537,
+            "possible_all_means": [0.041390254, 11.570355152],
+            "possible_multi_means": [18.370680806, 85.826082783]
+          },
+          "raw": {
+            "independent_all": 1.28599025,
+            "independent_multi": 11.292431095,
+            "possible_all_means": [0.0, 11.989810587],
+            "possible_multi_means": [3.100363987, 34.792986772]
+          }
+        }
+      },
+      "named": [711, 339, 40],
+      "oracle_losses": {
+        "adaptive": 0.079562572,
+        "charge": 0.080648631,
+        "frequency": 0.045452348,
+        "full": 0.085094373,
+        "game": 0.085837248,
+        "maximum": 0.086035125,
+        "pivotal": 0.086145281,
+        "rate": 0.079359091,
+        "reverse": 0.086483677,
+        "rich": 0.080952193,
+        "scale": 0.054769542,
+        "shares": 0.085934437
+      },
+      "signatures": 8611
+    }
+  },
+  "discovery": {
+    "by_history": {
+      "all": {
+        "after": [891, 32],
+        "also_china": {
+          "buyers": 11,
+          "cells": 31,
+          "change_range": [-0.659375, -0.546875],
+          "difference_count": [-211, -175],
+          "pairs": 320
+        },
+        "also_kg": {
+          "buyers": 9,
+          "cells": 23,
+          "change_range": [-0.1684211, -0.0631579],
+          "difference_count": [-16, -6],
+          "pairs": 95
+        },
+        "also_origins": {
+          "buyers": 11,
+          "cells": 34,
+          "change_range": [-0.3120567, -0.1560284],
+          "difference_count": [-44, -22],
+          "pairs": 141
+        },
+        "before": [722, 322],
+        "buyer_product": {
+          "buyers": 12,
+          "cells": 29,
+          "change_range": [-0.65625, -0.5454545],
+          "difference_count": [-231, -192],
+          "pairs": 352
+        },
+        "dominant_buyer": [[219, 198], [214, 3]],
+        "without_dominant": {
+          "buyers": 11,
+          "cells": 23,
+          "change_range": [-0.3522727, -0.2272727],
+          "difference_count": [-62, -40],
+          "pairs": 176
+        }
+      },
+      "blank": {
+        "after": [394, 32],
+        "also_china": {
+          "buyers": 8,
+          "cells": 28,
+          "change_range": [-0.838843, -0.6983471],
+          "difference_count": [-203, -169],
+          "pairs": 242
+        },
+        "also_kg": {
+          "buyers": 6,
+          "cells": 20,
+          "change_range": [-0.4642857, -0.1785714],
+          "difference_count": [-13, -5],
+          "pairs": 28
+        },
+        "also_origins": {
+          "buyers": 8,
+          "cells": 31,
+          "change_range": [-0.5454545, -0.2424242],
+          "difference_count": [-36, -16],
+          "pairs": 66
+        },
+        "before": [532, 319],
+        "buyer_product": {
+          "buyers": 9,
+          "cells": 26,
+          "change_range": [-0.8138686, -0.6788321],
+          "difference_count": [-223, -186],
+          "pairs": 274
+        },
+        "dominant_buyer": [[219, 198], [214, 3]],
+        "without_dominant": {
+          "buyers": 8,
+          "cells": 20,
+          "change_range": [-0.5510204, -0.3469388],
+          "difference_count": [-54, -34],
+          "pairs": 98
+        }
+      },
+      "cited": {
+        "after": [33, 0],
+        "also_china": {
+          "buyers": 2,
+          "cells": 2,
+          "change_range": [-0.0714286, 0.0],
+          "difference_count": [-2, 0],
+          "pairs": 28
+        },
+        "also_kg": {
+          "buyers": 2,
+          "cells": 2,
+          "change_range": [-0.0714286, 0.0],
+          "difference_count": [-2, 0],
+          "pairs": 28
+        },
+        "also_origins": {
+          "buyers": 2,
+          "cells": 2,
+          "change_range": [-0.0714286, 0.0],
+          "difference_count": [-2, 0],
+          "pairs": 28
+        },
+        "before": [44, 2],
+        "buyer_product": {
+          "buyers": 2,
+          "cells": 2,
+          "change_range": [-0.0714286, 0.0],
+          "difference_count": [-2, 0],
+          "pairs": 28
+        },
+        "dominant_buyer": [[0, 0], [0, 0]],
+        "without_dominant": {
+          "buyers": 2,
+          "cells": 2,
+          "change_range": [-0.0714286, 0.0],
+          "difference_count": [-2, 0],
+          "pairs": 28
+        }
+      },
+      "match": {
+        "after": [464, 0],
+        "also_china": {"buyers": 4, "cells": 4, "change_range": [0.0, 0.0], "difference_count": [0, 0], "pairs": 39},
+        "also_kg": {"buyers": 2, "cells": 2, "change_range": [0.0, 0.0], "difference_count": [0, 0], "pairs": 36},
+        "also_origins": {"buyers": 3, "cells": 3, "change_range": [0.0, 0.0], "difference_count": [0, 0], "pairs": 38},
+        "before": [146, 1],
+        "buyer_product": {"buyers": 4, "cells": 4, "change_range": [0.0, 0.0], "difference_count": [0, 0], "pairs": 39},
+        "dominant_buyer": [[0, 0], [0, 0]],
+        "without_dominant": {"buyers": 4, "cells": 4, "change_range": [0.0, 0.0], "difference_count": [0, 0], "pairs": 39}
+      },
+      "prior_sole_us": {
+        "after": [2, 0],
+        "also_china": {"buyers": 0, "cells": 0, "change_range": null, "difference_count": [0, 0], "pairs": 0},
+        "also_kg": {"buyers": 0, "cells": 0, "change_range": null, "difference_count": [0, 0], "pairs": 0},
+        "also_origins": {"buyers": 0, "cells": 0, "change_range": null, "difference_count": [0, 0], "pairs": 0},
+        "before": [5, 1],
+        "buyer_product": {"buyers": 0, "cells": 0, "change_range": null, "difference_count": [0, 0], "pairs": 0},
+        "dominant_buyer": [[0, 0], [0, 0]],
+        "without_dominant": {"buyers": 0, "cells": 0, "change_range": null, "difference_count": [0, 0], "pairs": 0}
+      }
+    },
+    "distinct_previous": 596,
+    "match_vs_blank": {"buyers": 8, "cells": 16, "change_range": [0.075, 0.125], "difference_count": [3, 5], "pairs": 40}
+  }
+}

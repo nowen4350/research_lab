@@ -1,0 +1,1071 @@
+{
+  "audit": {
+    "absolute_discrepancies_kg_general_kg_value_duty": {
+      "broad": [0, 0, 0, 0],
+      "broad_duty": [0, 0, 0, 0],
+      "chapter": [0, 0, 0, 0],
+      "codes": [0, 0, 0, 0],
+      "duty": [0, 0, 0, 0],
+      "la": [0, 0, 0, 0],
+      "la_broad": [0, 0, 0, 0],
+      "la_duty": [0, 0, 0, 0],
+      "west_broad": [0, 0, 0, 0]
+    },
+    "columns": ["la", "la_duty", "la_broad", "west_broad", "codes", "duty", "chapter", "broad", "broad_duty"],
+    "coverage": {
+      "1804": {"detail": 11620, "items": 521},
+      "1805": {"detail": 13855, "items": 522},
+      "1806": {"detail": 17342, "items": 522},
+      "1807": {"detail": 19021, "items": 524},
+      "1808": {"detail": 20407, "items": 524},
+      "1809": {"detail": 21532, "items": 525},
+      "1810": {"detail": 22690, "items": 526},
+      "1811": {"detail": 23611, "items": 526},
+      "1812": {"detail": 24512, "items": 527},
+      "1901": {"detail": 4958, "items": 480},
+      "1902": {"detail": 6765, "items": 502},
+      "1903": {"detail": 8404, "items": 508},
+      "1904": {"detail": 9884, "items": 513},
+      "1905": {"active": 9, "derived_cells": 33},
+      "1906": {"detail": 12771, "items": 517},
+      "1907": {"detail": 13790, "items": 518}
+    },
+    "monthly_t": {
+      "1804": [51429.25, 0.0, 51429.25, 51429.25, 119983.237, 0.0, 0.0, 124317.189, 0.0],
+      "1805": [37865.17, 26228.24, 37865.17, 49384.747, 97340.014, 26228.24, 26228.24, 123754.849, 26686.276],
+      "1806": [49587.75, 49587.75, 49587.75, 68132.945, 100781.319, 100781.319, 100781.319, 101278.322, 100786.966],
+      "1807": [50118.585, 1520.76, 50119.993, 68529.279, 82116.196, 33518.371, 33518.371, 104279.516, 36838.469],
+      "1808": [12.486, 0.0, 14.704, 14.704, 77832.255, 77819.769, 77819.769, 83890.967, 81581.808],
+      "1809": [0.0, 0.0, 0.0, 0.0, 82067.498, 42202.997, 42202.997, 86523.939, 45679.13],
+      "1810": [20.885, 0.917, 20.885, 24300.098, 145321.018, 92605.356, 92605.356, 156692.391, 92605.381],
+      "1811": [1.112, 1.112, 1.112, 24021.099, 114402.471, 90713.667, 90713.667, 117002.57, 90779.216],
+      "1812": [1.097, 1.097, 4.812, 4.812, 89844.731, 48276.071, 48276.071, 91708.921, 49139.234],
+      "1901": [0.0, 0.0, 0.0, 16524.65, 126252.808, 58249.821, 58249.821, 140609.818, 65953.956],
+      "1902": [0.0, 0.0, 0.0, 0.0, 56275.705, 25068.027, 25068.027, 57861.859, 26499.328],
+      "1903": [0.0, 0.0, 5.956, 7.934, 123756.11, 62934.136, 62934.136, 124631.117, 62990.858],
+      "1904": [0.0, 0.0, 0.0, 0.0, 83174.559, 24167.249, 24167.249, 97647.198, 24310.792],
+      "1905": [0.0, 0.0, 29.081, 29.081, 79570.559, 40687.62, 40687.62, 79954.574, 40799.771],
+      "1906": [0.0, 0.0, 29.46, 16360.491, 82709.783, 0.0, 0.0, 105141.84, 29.474],
+      "1907": [0.0, 0.0, 0.0, 0.0, 132134.741, 0.0, 0.0, 133043.625, 34.846]
+    },
+    "zero_and_rate_checks": {}
+  },
+  "capacity": {
+    "1": {
+      "changed_t": 125000,
+      "count": 1,
+      "matched_counts": ["410778882", "414175422", "29595482", "262330764", "449188830", "220392705", "34902072"],
+      "ranges": [{"cap_t": [2541000, 2561019.676786], "easy_inner_ratios": [1.008547207, 1.00230129], "hard_outer_ratio": 0.9985008, "largest_t": 150000.0, "margin_t": [334.25, 250.0], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 0, "valley_t": [344000, 469000]}, {"cap_t": [2561019.676786, 2577730.787897], "easy_inner_ratios": [1.008581236, 1.003086107], "hard_outer_ratio": 0.998637355, "largest_t": 150000.0, "margin_t": [509.482, 250.0], "max_flow_error_t": 0.0, "max_residual": 2e-11, "pending": 0, "valley_t": [391000, 516000]}, {"cap_t": [2577730.787897, 2591953.010119], "easy_inner_ratios": [1.006807913, 1.001822773], "hard_outer_ratio": 0.998735387, "largest_t": 125000.0, "margin_t": [331.704, 250.0], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 0, "valley_t": [431000, 556000]}, {"cap_t": [2591953.010119, 2603686.343452], "easy_inner_ratios": [1.007798321, 1.003167728], "hard_outer_ratio": 0.998806239, "largest_t": 150000.0, "margin_t": [620.593, 250.0], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 0, "valley_t": [464000, 589000]}, {"cap_t": [2603686.343452, 2613641.899008], "easy_inner_ratios": [1.006926615, 1.002559551], "hard_outer_ratio": 0.998860413, "largest_t": 150000.0, "margin_t": [531.704, 250.0], "max_flow_error_t": 0.0, "max_residual": 2e-11, "pending": 0, "valley_t": [492000, 617000]}, {"cap_t": [2613641.899008, 2622175.232341], "easy_inner_ratios": [1.005788454, 1.001624509], "hard_outer_ratio": 0.998903081, "largest_t": 150000.0, "margin_t": [353.926, 250.0], "max_flow_error_t": 0.0, "max_residual": 0.0, "pending": 0, "valley_t": [516000, 641000]}, {"cap_t": [2622175.232341, 2627153.010119], "easy_inner_ratios": [1.017353525, 1.013299572], "hard_outer_ratio": 0.998926527, "largest_t": 150000.0, "margin_t": [2976.149, 250.0], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 0, "valley_t": [530000, 655000]}],
+      "whole": false
+    },
+    "2": {
+      "changed_t": 225000,
+      "count": 2,
+      "matched_counts": ["95525436", "30512525", "11477566", "4522012"],
+      "ranges": [{"cap_t": [2541000, 2596575.232341], "easy_inner_ratios": [1.008547207, 1.00230129], "hard_outer_ratio": 0.998764279, "largest_t": 125000.0, "margin_t": [334.25, 250.0], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 0, "valley_t": [344000, 569000]}, {"cap_t": [2596575.232341, 2643153.010119], "easy_inner_ratios": [1.007506925, 1.002983566], "hard_outer_ratio": 0.998995536, "largest_t": 150000.0, "margin_t": [598.371, 250.0], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 0, "valley_t": [475000, 700000]}, {"cap_t": [2643153.010119, 2662708.565674], "easy_inner_ratios": [1.111097319, 1.107043365], "hard_outer_ratio": 0.999068709, "largest_t": 150000.0, "margin_t": [23953.926, 250.0], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 0, "valley_t": [530000, 755000]}, {"cap_t": [2662708.565674, 2676194.983], "easy_inner_ratios": [1.008249791, 1.004839322], "hard_outer_ratio": 0.926581782, "largest_t": 150000.0, "margin_t": [1287.26, 22319.138], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 0, "valley_t": [630000, 855000]}],
+      "whole": true
+    },
+    "4": {
+      "changed_t": 450000,
+      "count": 4,
+      "matched_counts": ["31668080"],
+      "ranges": [{"cap_t": [2541000, 2676194.983], "easy_inner_ratios": [1.008547207, 1.00230129], "hard_outer_ratio": 0.997767536, "largest_t": 125000.0, "margin_t": [334.25, 630.249], "max_flow_error_t": 0.0, "max_residual": 1e-11, "pending": 2, "valley_t": [344000, 794000]}],
+      "whole": true
+    },
+    "allowed_output_error_t": 453.59237,
+    "central_easy_at_caster": {
+      "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [195555.556, 146032.286]},
+      "flow_gap_t": 0.0,
+      "group_parcels": 135,
+      "items": 31,
+      "min_tonnes_reassigned": null,
+      "parcels": 1395,
+      "possible_t": 1025296.002,
+      "ratio": 0.74675601,
+      "reoptimized_mix": false,
+      "residual": 1e-11,
+      "variables": 614
+    },
+    "central_hard_at_high": {
+      "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [240000.0, 281227.269]},
+      "flow_gap_t": 0.0,
+      "group_parcels": 90,
+      "items": 31,
+      "min_tonnes_reassigned": null,
+      "parcels": 1395,
+      "possible_t": 1608854.337,
+      "ratio": 1.171780289,
+      "reoptimized_mix": false,
+      "residual": 0.0,
+      "variables": 465
+    },
+    "output_t": 2394967.7136,
+    "range_t": [2541000, 2676194.983],
+    "raw_nameplate_t": 2630835.7460000003
+  },
+  "direct_cell_checks": {
+    "1805": 30,
+    "1806": 36,
+    "1807": 43,
+    "1808": 49,
+    "1809": 50,
+    "1810": 52,
+    "1811": 55,
+    "1812": 56,
+    "1901": 15,
+    "1902": 19,
+    "1903": 25,
+    "1904": 27,
+    "1907": 38
+  },
+  "exposure": {
+    "56": {
+      "broad": {"by_year_end_t": 535818.788, "jp_mx_t": [10673.012, 1264035.807], "tonnes": 1274708.819},
+      "broad_duty": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [14.983, 210292.879], "valley": [425723.742, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.554040118,
+            "residual": 0.0,
+            "smooth_ratio": 0.283285166
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [9.151, 210292.879], "valley": [359775.618, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.655597602,
+            "residual": 0.0,
+            "smooth_ratio": 0.386252405
+          }
+        },
+        "by_year_end_t": 359784.769,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.779716652,
+            "residual": 0.0,
+            "smooth_ratio": 1.490799083
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.472595526,
+            "residual": 0.0,
+            "smooth_ratio": 2.801700636
+          }
+        },
+        "jp_mx_t": [114.407, 580289.387],
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [53.39, 210292.879], "valley": [270801.714, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.870999038,
+            "residual": 0.0,
+            "smooth_ratio": 0.460764524
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [45.763, 210292.879], "valley": [232115.755, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 1.016165545,
+            "residual": 0.0,
+            "smooth_ratio": 0.591030221
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [14.983, 210292.879], "valley": [425723.742, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.554040118,
+            "residual": 0.0,
+            "smooth_ratio": 0.191897686
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [9.151, 210292.879], "valley": [359775.618, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.655597602,
+            "residual": 0.0,
+            "smooth_ratio": 0.386252405
+          }
+        },
+        "tonnes": 580403.794
+      },
+      "codes": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [35.58, 210292.879], "valley": [635685.201, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.371045341,
+            "residual": 0.0,
+            "smooth_ratio": 0.200345358
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [35.58, 210292.879], "valley": [509432.393, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.463001638,
+            "residual": 0.0,
+            "smooth_ratio": 0.274789701
+          }
+        },
+        "by_year_end_t": 509467.973,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 2.531255539,
+            "residual": 0.0,
+            "smooth_ratio": 0.950007225
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.158533673,
+            "residual": 0.0,
+            "smooth_ratio": 1.899457559
+          }
+        },
+        "jp_mx_t": [35.58, 1193306.658],
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [16.604, 210292.879], "valley": [556876.44, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.423555416,
+            "residual": 1e-11,
+            "smooth_ratio": 0.224063749
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [14.232, 210292.879], "valley": [477322.663, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.494147985,
+            "residual": 0.0,
+            "smooth_ratio": 0.28741025
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [35.58, 210292.879], "valley": [635685.201, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.371045341,
+            "residual": 0.0,
+            "smooth_ratio": 0.132867662
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [35.58, 210292.879], "valley": [509432.393, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.463001638,
+            "residual": 0.0,
+            "smooth_ratio": 0.274789701
+          }
+        },
+        "tonnes": 1193342.238
+      },
+      "duty": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [409864.555, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.575477995,
+            "residual": 0.0,
+            "smooth_ratio": 0.290103898
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [351614.734, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.670813847,
+            "residual": 0.0,
+            "smooth_ratio": 0.395549579
+          }
+        },
+        "by_year_end_t": 351617.86,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.926076201,
+            "residual": 0.0,
+            "smooth_ratio": 1.490799486
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.576478988,
+            "residual": 0.0,
+            "smooth_ratio": 2.869158898
+          }
+        },
+        "jp_mx_t": [3.126, 562721.587],
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [1.459, 210292.879], "valley": [262603.407, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.898191059,
+            "residual": 0.0,
+            "smooth_ratio": 0.475149291
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [1.25, 210292.879], "valley": [225088.635, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 1.047889569,
+            "residual": 0.0,
+            "smooth_ratio": 0.609481798
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [409864.555, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.575477995,
+            "residual": 0.0,
+            "smooth_ratio": 0.192036311
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [351614.734, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.670813847,
+            "residual": 0.0,
+            "smooth_ratio": 0.395549579
+          }
+        },
+        "tonnes": 562724.713
+      },
+      "la": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [35.58, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 5910.423806772,
+            "residual": 0.0,
+            "smooth_ratio": 2192.728583672
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [35.58, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 5910.423806772,
+            "residual": 0.0,
+            "smooth_ratio": 3821.24740652
+          }
+        },
+        "by_year_end_t": 35.58,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 27847.374127725,
+            "residual": 0.0,
+            "smooth_ratio": 6610.295288939
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 45226.861948424,
+            "residual": 0.0,
+            "smooth_ratio": 21443.76823343
+          }
+        },
+        "jp_mx_t": [35.58, 0.0],
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [16.604, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 12665.193871653,
+            "residual": 1e-11,
+            "smooth_ratio": 11027.398081102
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [14.232, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 14776.059516929,
+            "residual": 0.0,
+            "smooth_ratio": 14277.292172995
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [35.58, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4641.229021287,
+            "residual": 0.0,
+            "smooth_ratio": 1035.166705502
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [35.58, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 5910.423806772,
+            "residual": 0.0,
+            "smooth_ratio": 3821.24740652
+          }
+        },
+        "tonnes": 35.58
+      },
+      "la_broad": {"by_year_end_t": 41.513, "jp_mx_t": [106.01, 0.0], "tonnes": 106.01},
+      "west_broad": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [41.513, 210292.879], "valley": [64823.85, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.638599565,
+            "residual": 0.0,
+            "smooth_ratio": 1.821977315
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [41.513, 210292.879], "valley": [48299.2, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.883477002,
+            "residual": 0.0,
+            "smooth_ratio": 2.484221571
+          }
+        },
+        "by_year_end_t": 48340.713,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 21.273948634,
+            "residual": 0.0,
+            "smooth_ratio": 5.681294664
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 33.288126059,
+            "residual": 0.0,
+            "smooth_ratio": 12.5581125
+          }
+        },
+        "jp_mx_t": [107.988, 81154.881],
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [50.394, 210292.879], "valley": [37872.278, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 6.227986435,
+            "residual": 0.0,
+            "smooth_ratio": 3.29464796
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [43.195, 210292.879], "valley": [32461.952, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 7.265984174,
+            "residual": 0.0,
+            "smooth_ratio": 4.226099037
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [41.513, 210292.879], "valley": [64823.85, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.638599565,
+            "residual": 0.0,
+            "smooth_ratio": 0.725233716
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [41.513, 210292.879], "valley": [48299.2, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.883477002,
+            "residual": 0.0,
+            "smooth_ratio": 1.697410155
+          }
+        },
+        "tonnes": 81262.869
+      }
+    },
+    "80": {
+      "broad": {"by_year_end_t": 451927.821, "jp_mx_t": [10099.044, 1180718.808], "tonnes": 1190817.852},
+      "broad_duty": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [12.755, 210292.879], "valley": [344144.162, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.685375661,
+            "residual": 0.0,
+            "smooth_ratio": 0.370067527
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [6.923, 210292.879], "valley": [278196.038, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.84784828,
+            "residual": 0.0,
+            "smooth_ratio": 0.503194712
+          }
+        },
+        "by_year_end_t": 278202.961,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.675692013,
+            "residual": 0.0,
+            "smooth_ratio": 2.319638677
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 5.784164706,
+            "residual": 0.0,
+            "smooth_ratio": 3.56139159
+          }
+        },
+        "jp_mx_t": [112.179, 498709.807],
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [47.364, 210292.879], "valley": [210566.363, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 1.120160073,
+            "residual": 0.0,
+            "smooth_ratio": 0.592572437
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [39.886, 210292.879], "valley": [177319.042, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 1.330190086,
+            "residual": 0.0,
+            "smooth_ratio": 0.776009168
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [12.755, 210292.879], "valley": [344144.162, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.685375661,
+            "residual": 0.0,
+            "smooth_ratio": 0.31975109
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [6.923, 210292.879], "valley": [278196.038, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.84784828,
+            "residual": 0.0,
+            "smooth_ratio": 0.503194712
+          }
+        },
+        "tonnes": 498821.986
+      },
+      "codes": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [23.094, 210292.879], "valley": [557865.432, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.422804531,
+            "residual": 0.0,
+            "smooth_ratio": 0.228292652
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [23.094, 210292.879], "valley": [431612.624, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.546480847,
+            "residual": 0.0,
+            "smooth_ratio": 0.324334293
+          }
+        },
+        "by_year_end_t": 431635.718,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 2.884396565,
+            "residual": 0.0,
+            "smooth_ratio": 1.555239107
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.394368911,
+            "residual": 0.0,
+            "smooth_ratio": 2.031988032
+          }
+        },
+        "jp_mx_t": [23.094, 1115486.889],
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [9.751, 210292.879], "valley": [470983.353, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.500799085,
+            "residual": 0.0,
+            "smooth_ratio": 0.264926185
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [8.211, 210292.879], "valley": [396617.561, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.594698914,
+            "residual": 0.0,
+            "smooth_ratio": 0.346936738
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [23.094, 210292.879], "valley": [557865.432, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.422804531,
+            "residual": 0.0,
+            "smooth_ratio": 0.205955695
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [23.094, 210292.879], "valley": [431612.624, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.546480847,
+            "residual": 0.0,
+            "smooth_ratio": 0.324334293
+          }
+        },
+        "tonnes": 1115509.983
+      },
+      "duty": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [332044.786, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.710350056,
+            "residual": 0.0,
+            "smooth_ratio": 0.383552413
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [273794.965, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.861476881,
+            "residual": 0.0,
+            "smooth_ratio": 0.511283234
+          }
+        },
+        "by_year_end_t": 273798.091,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.846203484,
+            "residual": 0.0,
+            "smooth_ratio": 2.320468422
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 5.877220481,
+            "residual": 0.0,
+            "smooth_ratio": 3.69126715
+          }
+        },
+        "jp_mx_t": [3.126, 484901.818],
+        "no_backup": {
+          "inner": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [332044.786, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.710350056,
+            "residual": 0.0,
+            "smooth_ratio": 0.31986539
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [273794.965, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.861476881,
+            "residual": 0.0,
+            "smooth_ratio": 0.511283234
+          }
+        },
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [1.32, 210292.879], "valley": [204736.323, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 1.152057577,
+            "residual": 0.0,
+            "smooth_ratio": 0.609446438
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [1.111, 210292.879], "valley": [172409.535, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 1.368068373,
+            "residual": 0.0,
+            "smooth_ratio": 0.798106685
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [332044.786, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.710350056,
+            "residual": 0.0,
+            "smooth_ratio": 0.31986539
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [3.126, 210292.879], "valley": [273794.965, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.861476881,
+            "residual": 0.0,
+            "smooth_ratio": 0.511283234
+          }
+        },
+        "slow": {
+          "inner": {
+            "annual_bounds_t": {"granite": [3.126, 43022.926], "valley": [332044.786, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.710350056,
+            "residual": 0.0,
+            "smooth_ratio": 0.336980384
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [3.126, 43022.926], "valley": [273794.965, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 0.861476881,
+            "residual": 0.0,
+            "smooth_ratio": 0.528152251
+          }
+        },
+        "tonnes": 484904.944
+      },
+      "la": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [23.094, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 9105.953020046,
+            "residual": 0.0,
+            "smooth_ratio": 3503.641157085
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [23.094, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 9105.953020046,
+            "residual": 0.0,
+            "smooth_ratio": 6105.762375054
+          }
+        },
+        "by_year_end_t": 23.094,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 44534.377547338,
+            "residual": 1e-11,
+            "smooth_ratio": 12712.106324882
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 69679.213134361,
+            "residual": 1.2e-10,
+            "smooth_ratio": 27748.31449572
+          }
+        },
+        "jp_mx_t": [23.094, 0.0],
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [9.751, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 21566.73083695,
+            "residual": 0.0,
+            "smooth_ratio": 19446.299307165
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [8.211, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 25610.492868878,
+            "residual": 0.0,
+            "smooth_ratio": 22735.138641389
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [23.094, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 8925.440425553,
+            "residual": 0.0,
+            "smooth_ratio": 1990.705202889
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [23.094, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 9105.953020046,
+            "residual": 0.0,
+            "smooth_ratio": 5087.481393599
+          }
+        },
+        "tonnes": 23.094
+      },
+      "la_broad": {"by_year_end_t": 26.809, "jp_mx_t": [91.306, 0.0], "tonnes": 91.306},
+      "west_broad": {
+        "advance": {
+          "inner": {
+            "annual_bounds_t": {"granite": [26.809, 210292.879], "valley": [64823.85, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.638599565,
+            "residual": 0.0,
+            "smooth_ratio": 1.821977315
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [26.809, 210292.879], "valley": [48299.2, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.883477002,
+            "residual": 0.0,
+            "smooth_ratio": 2.484221571
+          }
+        },
+        "by_year_end_t": 48326.009,
+        "flexible_only": {
+          "inner": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 24.813498782,
+            "residual": 0.0,
+            "smooth_ratio": 8.803300216
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [0.0, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 33.29825453,
+            "residual": 0.0,
+            "smooth_ratio": 15.1953883
+          }
+        },
+        "jp_mx_t": [93.284, 81154.881],
+        "no_backup": {
+          "inner": {
+            "annual_bounds_t": {"granite": [26.809, 210292.879], "valley": [64823.85, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.638599565,
+            "residual": 0.0,
+            "smooth_ratio": 1.214031741
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [26.809, 210292.879], "valley": [48299.2, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.883477002,
+            "residual": 0.0,
+            "smooth_ratio": 2.081375781
+          }
+        },
+        "parcels": {
+          "inner": {
+            "annual_bounds_t": {"granite": [39.387, 210292.879], "valley": [34265.394, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 6.883563954,
+            "residual": 0.0,
+            "smooth_ratio": 3.641453008
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [33.168, 210292.879], "valley": [28855.069, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 8.174232196,
+            "residual": 1e-11,
+            "smooth_ratio": 4.768701251
+          }
+        },
+        "rolling": {
+          "inner": {
+            "annual_bounds_t": {"granite": [26.809, 210292.879], "valley": [64823.85, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.638599565,
+            "residual": 0.0,
+            "smooth_ratio": 1.214031741
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [26.809, 210292.879], "valley": [48299.2, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.883477002,
+            "residual": 0.0,
+            "smooth_ratio": 2.081375781
+          }
+        },
+        "slow": {
+          "inner": {
+            "annual_bounds_t": {"granite": [26.809, 43022.926], "valley": [64823.85, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 3.638599565,
+            "residual": 0.0,
+            "smooth_ratio": 1.278990772
+          },
+          "outer": {
+            "annual_bounds_t": {"granite": [26.809, 43022.926], "valley": [48299.2, 235868.032]},
+            "flow_gap_t": 0.0,
+            "network_relative_error": 0.0,
+            "ratio": 4.883477002,
+            "residual": 0.0,
+            "smooth_ratio": 2.184462871
+          }
+        },
+        "tonnes": 81248.165
+      }
+    }
+  },
+  "sequence": {
+    "all": {
+      "active_classes": 4,
+      "day_2_to_28": [[0.564013025, 0.623797301], [0.420210093, 0.433008417]],
+      "early_inner": {
+        "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [232044.786, 235868.032]},
+        "flow_gap_t": 0.0,
+        "network_relative_error": 0.0,
+        "ratio": 1.01647633,
+        "residual": 0.0,
+        "smooth_ratio": 0.446028918
+      },
+      "late_outer": {
+        "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [273794.965, 235868.032]},
+        "flow_gap_t": 0.0,
+        "network_relative_error": 0.0,
+        "ratio": 0.861476881,
+        "residual": 0.0,
+        "smooth_ratio": 0.511283234
+      },
+      "monthly_cells": 20,
+      "shared_alloy_t": 100000.0,
+      "t": 484904.944
+    },
+    "entry_t": {"17": 3.126, "19": 346285.254, "29": 64823.85, "53": 73792.714},
+    "larger": {
+      "active_classes": 4,
+      "early_inner": {
+        "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [207044.786, 235868.032]},
+        "flow_gap_t": 0.0,
+        "network_relative_error": 0.0,
+        "ratio": 1.139212617,
+        "residual": 0.0,
+        "smooth_ratio": 0.513208097
+      },
+      "late_outer": {
+        "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [273794.965, 235868.032]},
+        "flow_gap_t": 0.0,
+        "network_relative_error": 0.0,
+        "ratio": 0.861476881,
+        "residual": 0.0,
+        "smooth_ratio": 0.511283234
+      },
+      "monthly_cells": 20,
+      "shared_alloy_t": 125000.0,
+      "t": 484904.944
+    },
+    "matched_requests": 31,
+    "matched_t": 1373000,
+    "mexico_2018_t": {"19": 153591.864, "29": 48299.2, "53": 71903.901},
+    "necessary_move": {
+      "inner": {
+        "due_t": 332044.786,
+        "min_shared_t": 96176.754,
+        "test": {
+          "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [235868.032, 235868.032]},
+          "flow_gap_t": 0.0,
+          "network_relative_error": 0.0,
+          "ratio": 1.0,
+          "residual": 0.0
+        }
+      },
+      "outer": {
+        "due_t": 273794.965,
+        "min_shared_t": 37926.933,
+        "test": {
+          "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [235868.032, 235868.032]},
+          "flow_gap_t": 0.0,
+          "network_relative_error": 0.0,
+          "ratio": 1.0,
+          "residual": 0.0
+        }
+      }
+    },
+    "without_may": {
+      "active_classes": 4,
+      "early_inner": {
+        "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [232044.786, 235868.032]},
+        "flow_gap_t": 0.0,
+        "network_relative_error": 0.0,
+        "ratio": 1.01647633,
+        "residual": 0.0,
+        "smooth_ratio": 0.446028918
+      },
+      "late_outer": {
+        "annual_bounds_t": {"granite": [0.0, 210292.879], "valley": [273794.965, 235868.032]},
+        "flow_gap_t": 0.0,
+        "network_relative_error": 0.0,
+        "ratio": 0.861476881,
+        "residual": 0.0,
+        "smooth_ratio": 0.511283234
+      },
+      "monthly_cells": 18,
+      "shared_alloy_t": 100000.0,
+      "t": 444217.324
+    },
+    "without_mobile_rest_t": 138619.69
+  }
+}
