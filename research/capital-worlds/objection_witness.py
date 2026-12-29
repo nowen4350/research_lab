@@ -159,7 +159,7 @@ def reversals(book, inputs, source):
     return out
 
 
-def smooth(targets, tolerance=1.0):
+def smooth(targets, tolerance=1.0, *, slots=None):
     """Request-free reference. Maximize binary entropy of each unit's usage.
 
     Site-year and firm-quarter output constraints give an additive site +
@@ -172,7 +172,8 @@ def smooth(targets, tolerance=1.0):
     from scipy.optimize import root
     from scipy.special import expit
 
-    slots = segments([])
+    if slots is None:
+        slots = segments([])
     cap = np.asarray([v for s, a, z, v in slots])
     x = np.zeros_like(cap)
     stats = {}

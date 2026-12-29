@@ -252,3 +252,45 @@ def test_joint_bounds_against_all_eight_states():
     differing = conditional(np.array([[1, 1, 0], [0, 0, 0]]), [1, 1], 13)
     assert differing["observed"] == 1 and differing["expected"] == 0.5
     assert 0.46 < differing["upper_tail"] < 0.54
+
+
+def test_ratio_and_shift_independent_parcel_inventory():
+    from dataclasses import replace
+    from datetime import date
+
+    from objection_cadence import calendar
+    from objection_casters import program
+    from test_objection_supply import order
+
+    targets = {2018: ([2784, 2841, 2933], [5626, 8558]), 2019: ([3075, 2984, 2783], [6059, 8842])}
+    rows = []
+    for n, (places, t) in enumerate(
+        [(("gary", "granite"), 3e6), (("valley",), 2.5e6), (("granite",), 2.2e6)]
+    ):
+        x = order(n, t)
+        x.form.shipments = 45
+        rows.append(replace(x, sites=places, req=replace(x.req, day=date(2018, 5, 17 + n))))
+    for alpha in (0.0, 0.5, 1.0):
+        a = program(rows, targets, alpha=alpha)
+        b = calendar(rows, targets, alpha=alpha, lead=365, parcels=1, network=True)
+        assert a["common_ratio"] == pytest.approx(b["ratio"], abs=1e-7)
+        assert b["flow_gap_t"] < 1e-5
+        m = program(rows, targets, alpha=alpha, kind="mix")
+        other = calendar(rows, targets, alpha=alpha, lead=365, parcels=1, free=True)
+        assert m["max_t"] == pytest.approx(other["possible_t"], abs=0.002)
+        if m["max_t"] > 2.3e6:
+            reallocation = program(rows, targets, alpha=alpha, kind="move")
+            shift = calendar(rows, targets, alpha=alpha, lead=365, parcels=1, free=True, shift=True)
+            assert reallocation["change_t"] == pytest.approx(
+                shift["min_tonnes_reassigned"], abs=0.002
+            )
+    cadence = calendar(rows, targets, network=True)
+    assert cadence["flow_gap_t"] < 1e-5 and cadence["ratio"] < b["ratio"]
+    with pytest.raises(ValueError):
+        calendar(rows, targets, granite_rounding=0.501)
+    optimistic = calendar(rows, targets, granite_rounding=-0.49)
+    from objection_casters import UNIT
+
+    got = optimistic["annual_bounds_t"]["granite"][1] - cadence["annual_bounds_t"]["granite"][1]
+    assert got == pytest.approx(0.49 * UNIT, abs=0.002)
+    assert optimistic["ratio"] >= cadence["ratio"]
