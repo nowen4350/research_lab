@@ -804,6 +804,15 @@ verify-calendar-flow:
 verify-calendar-flow-data root=".local":
     uv run --locked --offline python research/capital-worlds/calendar_flow.py --root {{quote(root)}}
 
+# What did tin mill users receive after the shift in imports?
+verify-steel-balance-public:
+    mkdir -p .local/tmp
+    TMPDIR="$PWD/.local/tmp" PYTHONPATH=.:research/capital-worlds UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_steel_balance*.py
+
+verify-steel-balance root=".local":
+    mkdir -p .local/tmp
+    TMPDIR="$PWD/.local/tmp" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/steel_balance.py check --root {{quote(root)}}
+
 # Frozen US steel forecasts, release dates and matched product quantities.
 verify-trade-forecast:
     PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/trade_forecast.py check

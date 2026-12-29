@@ -86,7 +86,7 @@ I compared the cells with separate [Census USA Trade Online](https://usatradeonl
 | CIF plus duty in thousands, literal eight | **36** | **51** |
 | CIF plus duty in thousands, linked | 18 | 33 |
 
-The leading match has 21 exact named-country cells, 15 other and 15 world. The columns are dependent. Even allowing one printed unit of difference does not rescue a physical cell. **Twenty-four cells remain unmatched** under the leading explanation. These comparisons use later Census data after [annual revisions](https://www.census.gov/foreign-trade/guide/revisions.html). The pattern strongly suggests a unit problem. It cannot tell us which query produced every number. A frozen copy of the May 10 extract with measure definitions could settle it.
+The 51 matches include one rounding tie. In 2023 Q1, sources outside the three named countries sum to $462,753,500 under the CIF plus duty calculation. The printed integer is 462,754. Counting only distances strictly below half a printed unit gives 50 matches. Counting a tie with either nearest integer gives 51. The leading match has 21 named-country cells, 15 other and 15 world. The columns are dependent. Even allowing one printed unit of difference does not rescue a physical cell. **Twenty-four cells remain unmatched** under the leading explanation. These comparisons use later Census data after [annual revisions](https://www.census.gov/foreign-trade/guide/revisions.html). The pattern strongly suggests a unit problem. It cannot tell us which query produced every number. A frozen copy of the May 10 extract with measure definitions could settle it.
 
 | Change for China + Taiwan + Turkey from 2021 | 2024 | 2025 |
 | --- | ---: | ---: |
