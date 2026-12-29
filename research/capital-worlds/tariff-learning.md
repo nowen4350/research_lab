@@ -78,4 +78,6 @@ For methodological context see [Niño-Mora, pp. 2–3](https://arxiv.org/pdf/220
 
 ## Replay
 
+The [frozen release](../../releases/tariff-learning-v1.json) includes the six costs, six reporting probabilities and the executable question. Run `just replay tariff-learning-v1 tariff-learning` for the short checks, `just replay tariff-learning-v1 tariff-learning-deep` for all 1,000 rounds and `just replay tariff-learning-v1 knowledge` for the graph.
+
 Run `just verify-tariff-learning` for the ordinary results, cutoff and tests. Run `just verify-tariff-learning-deep` to include all 1,000 rounds and `just verify-proofs` for the formal checks. No private files are needed. The [input study](tariff-game.md#replay) has a separate full replay from 35 archived sources.
