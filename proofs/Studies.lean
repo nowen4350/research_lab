@@ -123,3 +123,7 @@ import Studies.ResponseBound
 import Studies.SoyCalendar
 import Studies.MagnetOption
 import Studies.CivilReserve
+import Studies.AdvanceOrders
+import Studies.Exercise
+import Studies.PutRatio
+import Studies.Retry

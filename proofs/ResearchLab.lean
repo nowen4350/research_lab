@@ -142,3 +142,7 @@ import ResearchLab.Economics.TwoMarkets
 import ResearchLab.Ramp
 import ResearchLab.FieldEnergy
 import ResearchLab.Economics.InverseChoice
+import ResearchLab.Decision.Exercise
+import ResearchLab.Decision.ExerciseBound
+import ResearchLab.Economics.AdvanceOrders
+import ResearchLab.Information.Retry

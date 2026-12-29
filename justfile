@@ -1167,6 +1167,14 @@ verify-trade-stop-examples:
 verify-trade-stop-data root=".local":
     PYTHONPATH=.:research/leverage uv run --locked --offline python research/trade-stop/replay_trade.py --data {{quote(root)}}/trade-stop/v1
 
+# Test small decision problems with exact rationals and verify the method sources.
+verify-policy-proof:
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/policy_proof.py
+    UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline python -m pytest -q research/trade-stop/test_policy_proof.py
+
+verify-policy-proof-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/policy_proof.py --evidence {{quote(root)}}/policy-proof/v1/evidence
+
 # Compare standing orders, responsive buyers and two supplier rules.
 verify-order-agents:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline --with numpy==2.5.5 python -m pytest -q research/trade-stop/test_order_agents.py
