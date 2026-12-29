@@ -1,0 +1,749 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:filing-registers",
+      "title": "US Section 301 Lists 1 and 2, exact eligible lines and final request indexes",
+      "status": "observed",
+      "test": "Reconcile enacted ten-digit suffixes, unmatched requests, unique docket IDs, names, posting dates and dispositions."
+    },
+    {
+      "id": "evidence:filing-coverage",
+      "title": "Original exclusions in US grant notices with literal statistical numbers",
+      "status": "observed",
+      "test": "Check all initial entries against the notice counts, the index cutoff and replacement of a published exclusion."
+    },
+    {
+      "id": "evidence:filing-trade",
+      "title": "US consumption imports, activity and supplier proxies before the application windows",
+      "status": "observed",
+      "test": "Reconcile all monthly tape detail to published totals and count changes in descriptions and reporting units."
+    },
+    {
+      "id": "evidence:filing-answers",
+      "title": "Linked native statements of domestic and third-country availability on first applications",
+      "status": "observed",
+      "test": "Keep failed attempts, compare exact product fields with the index and enumerate how much missing answers could change gains."
+    },
+    {
+      "id": "evidence:filing-additional",
+      "title": "Unopened additional applications chosen by a rule conditional on known decisions",
+      "status": "observed",
+      "test": "Check distinct selection, prior byte overlap, repeated applications and every readable matched pair."
+    },
+    {
+      "id": "evidence:filing-last",
+      "title": "Final untouched List 1 sample and complete first-application attempt inventory",
+      "status": "observed",
+      "test": "Reconstruct the remainder after both prior designs and verify the one pilot per list exclusion."
+    },
+    {
+      "id": "assumption:filing-entry",
+      "title": "Difficulty is shared by a product and only high applicants can verify an important burden",
+      "status": "hypothesis",
+      "test": "Allow different types within products, no premium for proof, adverse screening and a separate latent administrative state."
+    },
+    {
+      "id": "assumption:filing-pool",
+      "title": "Opportunity mass is independent of difficulty and any other grant overlaps with probability one quarter",
+      "status": "scenario",
+      "test": "Measure potential importers, exact specifications and actual beneficiaries. Compare equivalent opportunity schedules."
+    },
+    {
+      "id": "assumption:filing-clock",
+      "title": "Historical posting dates reveal earlier activity on a common clock independent of decisions",
+      "status": "hypothesis",
+      "test": "Recover submission, publication and agency access times and repeat forecast updates before closing."
+    },
+    {
+      "id": "assumption:filing-response",
+      "title": "Reported unavailability is positively associated with underlying substitution difficulty",
+      "status": "hypothesis",
+      "test": "Compare claims to dated qualifying offers and agency verification records for a sample including nonapplicants."
+    },
+    {
+      "id": "assumption:filing-names",
+      "title": "Normalized applicant names represent persistent organizations or reporting practices",
+      "status": "hypothesis",
+      "test": "Match independent company and representative identifiers and compare unrelated product families under alternative name definitions."
+    },
+    {
+      "id": "assumption:filing-selection",
+      "title": "Readable application responses are exchangeable given the declared product or name margins",
+      "status": "hypothesis",
+      "test": "Recover missing and alternative forms, condition on both margins and bound reversal under adverse linkage."
+    },
+    {
+      "id": "model:filing-entry",
+      "title": "Private documentation costs, overlapping relief and a logistic agency response",
+      "status": "calibrated",
+      "test": "Reproduce the joint marked Poisson likelihood, scalar equilibria and locked forecasts without held decisions."
+    },
+    {
+      "id": "model:filing-individual",
+      "title": "Independent difficulties per applicant and a statistical hurdle with correlated grant probabilities",
+      "status": "calibrated",
+      "test": "Reverse the estimation lists for unobserved statements and compare independent calculations of ordered mark likelihoods."
+    },
+    {
+      "id": "model:filing-statement",
+      "title": "Claim calibration, conditional assignment weights and alternative joint reporting propensities",
+      "status": "calibrated",
+      "test": "Check all probabilities on small assignments, group deletions and denominators before comparing held statements."
+    },
+    {
+      "id": "claim:filing-transfer",
+      "title": "The common-state game passes the posting threshold and fails the approval threshold",
+      "status": "exploratory",
+      "test": "Remove whole chapters, inspect the early horizon and compare with an opposite proof premium and activity-only controls."
+    },
+    {
+      "id": "claim:filing-silence",
+      "title": "Equivalent posting and decision laws permit opposite inferences from silence",
+      "status": "conditional",
+      "test": "Hold every mark probability and intensity fixed while changing the pool and its relation to true hardship."
+    },
+    {
+      "id": "claim:filing-availability",
+      "title": "Game posteriors fail to add predictive value for held availability answers",
+      "status": "exploratory",
+      "test": "Check raw ranks, opposite signs, marginal response targets and adverse completion of every missing answer."
+    },
+    {
+      "id": "claim:filing-repeat",
+      "title": "An association within products replicates on selected first applications and fails on repeats",
+      "status": "exploratory",
+      "test": "Check conditional assignment scores on fresh forms, identical answers within name and code, and adverse extra links."
+    },
+    {
+      "id": "claim:filing-applicant",
+      "title": "Name pooling beats product pooling on readable fresh statements while the approval comparison has no variation at both margins",
+      "status": "exploratory",
+      "test": "Rebuild both response histories and the alternating cycles, optimize over missing values and compare earlier answers across sectors."
+    },
+    {
+      "id": "claim:filing-competition",
+      "title": "Private applicant difficulties improve the old approval score but miss the fresh statement criterion",
+      "status": "exploratory",
+      "test": "Compare the complete count and mark likelihood against a correlated activity benchmark and check claims on the reverse transfer."
+    },
+    {
+      "id": "assumption:filing-additive",
+      "title": "Grant log odds add separate applicant and product effects and a common response to a statement",
+      "status": "hypothesis",
+      "test": "Recover precise article coverage, linked submissions and correlated agency decisions, then condition on applicant and product interactions."
+    },
+    {
+      "id": "claim:filing-margins",
+      "title": "The linked first filings have one grant allocation at fixed margins, and four missing answers can reverse a completed conditional sign",
+      "status": "exploratory",
+      "test": "Verify both allocation polynomials, the two equal-margin witnesses per list and the minimum four-edge difference. Recover unavailable attachments on informative cycles."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:filing-registers",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/filing-inputs.json",
+        "research/capital-worlds/filing_inputs.py",
+        "research/capital-worlds/filing_posts.py"
+      ],
+      "locator": "research/capital-worlds/filing-sources.md#unit-and-calendar",
+      "reason": "Join both statutory enumerations and descriptions to the schedule, then audit every terminal index row."
+    },
+    {
+      "source": "evidence:filing-coverage",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-registers",
+        "research/capital-worlds/filing-notices.json",
+        "research/capital-worlds/filing_publication.py"
+      ],
+      "locator": "research/capital-worlds/filing-sources.md#what-can-be-shared",
+      "reason": "Separate original entries and whole reporting numbers from reused or narrower descriptions at each snapshot."
+    },
+    {
+      "source": "evidence:filing-trade",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/filing_inputs.py",
+        "research/reallocation/trade_tape.py",
+        "research/reallocation/files.json#/documents/IMDB1612.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1712.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1804.ZIP"
+      ],
+      "locator": "research/capital-worlds/filing-sources.md#market-controls-and-prior-work",
+      "reason": "The original economics use December annual tapes and April nomenclature. The post-score activity comparison also reads year-to-date April values."
+    },
+    {
+      "source": "evidence:filing-answers",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-registers",
+        "research/capital-worlds/filing-forms1.json",
+        "research/capital-worlds/filing-forms2.json",
+        "research/capital-worlds/filing_forms.py",
+        "research/capital-worlds/filing_download.py",
+        "research/capital-worlds/filing-claims-protocol.md"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#the-question-on-the-form",
+      "reason": "Link actual availability fields only after recording inaccessible and unmatched first applications."
+    },
+    {
+      "source": "evidence:filing-additional",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-answers",
+        "research/capital-worlds/filing-replication-protocol.md",
+        "research/capital-worlds/filing-replica-archives.json",
+        "research/capital-worlds/filing_replication.py",
+        "research/capital-worlds/filing-replication-lock.json"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#a-fresh-repetition",
+      "reason": "Exclude all previous attempts and use the locked additional first, repeat and paired samples."
+    },
+    {
+      "source": "evidence:filing-last",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-additional",
+        "research/capital-worlds/filing-pool-protocol.md",
+        "research/capital-worlds/filing-remainder.json",
+        "research/capital-worlds/filing-pool-lock.json"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#the-last-unread-first-filings",
+      "reason": "Allocate the remaining applications without overlapping an earlier sample."
+    },
+    {
+      "source": "model:filing-entry",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-trade",
+        "evidence:filing-registers",
+        "research/capital-worlds/filing_game.py",
+        "research/capital-worlds/filing_predict.py",
+        "research/capital-worlds/filing_lock.py",
+        "research/capital-worlds/filing-protocol.md"
+      ],
+      "locator": "research/capital-worlds/filing-model.md#entry-and-screening",
+      "reason": "Estimate application intensity and grant chances and integrate over activity and a common hidden state."
+    },
+    {
+      "source": "model:filing-entry",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filing-entry",
+        "assumption:filing-pool",
+        "assumption:filing-clock"
+      ],
+      "locator": "research/capital-worlds/filing-model.md#likelihood-and-information",
+      "reason": "Entry and agency responses follow the stated private cost and information assumptions."
+    },
+    {
+      "source": "model:filing-individual",
+      "relation": "uses",
+      "targets": [
+        "model:filing-entry",
+        "research/capital-worlds/filing_private.py",
+        "research/capital-worlds/filing_hurdle.py",
+        "research/capital-worlds/filing_pool.py"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#an-adverse-model-of-private-difficulty",
+      "reason": "Solve a competing response model with individual types. Fit grouped controls with an independent source of mark dependence."
+    },
+    {
+      "source": "model:filing-individual",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filing-clock",
+        "assumption:filing-pool"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#an-adverse-model-of-private-difficulty",
+      "reason": "Keep the activity and clock assumptions when varying the assignment of difficulty."
+    },
+    {
+      "source": "model:filing-statement",
+      "relation": "uses",
+      "targets": [
+        "model:filing-entry",
+        "evidence:filing-answers",
+        "research/capital-worlds/filing_claims.py",
+        "research/capital-worlds/filing-claims-lock.json",
+        "research/capital-worlds/filing-claims-challenge.md"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#predicting-the-claim",
+      "reason": "Calibrate the locked signals on first application answers and allow opposite sign slopes."
+    },
+    {
+      "source": "model:filing-statement",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filing-response"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#why-a-statement-cannot-simply-stand-for-proof",
+      "reason": "Positive calibration tests one particular interpretation of the form."
+    },
+    {
+      "source": "claim:filing-transfer",
+      "relation": "uses",
+      "targets": [
+        "model:filing-entry",
+        "evidence:filing-coverage",
+        "research/capital-worlds/filing-product-lock.json",
+        "research/capital-worlds/filing-document-lock.json",
+        "research/capital-worlds/filing-forecast.json",
+        "research/capital-worlds/filing-challenges.json",
+        "research/capital-worlds/filing_score.py",
+        "research/capital-worlds/filing_metrics.py",
+        "research/capital-worlds/filing_diagnostics.py",
+        "research/capital-worlds/filing_competition.py",
+        "research/capital-worlds/filing_applicants.py",
+        "research/capital-worlds/filing_landmarks.py"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#how-much-transfers",
+      "reason": "Score at the menu and arrival dates and challenge performance under alternative denominators and clocks."
+    },
+    {
+      "source": "claim:filing-silence",
+      "relation": "uses",
+      "targets": [
+        "model:filing-entry",
+        "research/capital-worlds/filing-challenges.json",
+        "research/capital-worlds/filing_identification.py"
+      ],
+      "locator": "research/capital-worlds/filing-model.md#same-records-opposite-inferences",
+      "reason": "Invert the entry cutoff under several overlap assumptions and couple priority to actual difficulty at a fixed prior."
+    },
+    {
+      "source": "claim:filing-availability",
+      "relation": "uses",
+      "targets": [
+        "model:filing-statement",
+        "research/capital-worlds/filing-answers.json",
+        "research/capital-worlds/filing_claim_score.py",
+        "research/capital-worlds/filing_measurement.py"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#predicting-the-claim",
+      "reason": "Score the raw and calibrated beliefs on exact answers and bound the gain with nonresponse."
+    },
+    {
+      "source": "claim:filing-repeat",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-additional",
+        "research/capital-worlds/filing_selection.py",
+        "research/capital-worlds/filing_repeat_score.py",
+        "research/capital-worlds/filing-answers.json",
+        "research/capital-worlds/filing-repetition.json"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#a-fresh-repetition",
+      "reason": "Condition on group margins and compare predicted allocations of claims with uniform assignment."
+    },
+    {
+      "source": "claim:filing-repeat",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filing-selection",
+        "assumption:filing-names"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#predicting-statements-from-decisions",
+      "reason": "Within-product inference requires selection and applicant definitions beyond the observed scores."
+    },
+    {
+      "source": "claim:filing-applicant",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-last",
+        "research/capital-worlds/filing_pool.py",
+        "research/capital-worlds/filing_pool_score.py",
+        "research/capital-worlds/filing_reporting.py",
+        "research/capital-worlds/filing_measurement.py",
+        "research/capital-worlds/filing-pooling.json"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#the-last-unread-first-filings",
+      "reason": "Score integrated predictions on the same readable remainder and count the assignments that can vary at fixed margins."
+    },
+    {
+      "source": "claim:filing-applicant",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filing-names",
+        "assumption:filing-clock"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#what-a-previous-posting-tells-us",
+      "reason": "Interpret the name match and the visibility of older responses before a posting."
+    },
+    {
+      "source": "claim:filing-competition",
+      "relation": "uses",
+      "targets": [
+        "model:filing-individual",
+        "evidence:filing-last",
+        "research/capital-worlds/filing-pooling.json",
+        "research/capital-worlds/filing_pool_score.py",
+        "research/capital-worlds/filing-pool-lock.json"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#an-adverse-model-of-private-difficulty",
+      "reason": "Distinguish exploratory improvements on previously scored decisions from transport to unread answers."
+    },
+    {
+      "source": "assumption:filing-entry",
+      "relation": "challenged_by",
+      "targets": [
+        "claim:filing-competition",
+        "claim:filing-availability"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#an-adverse-model-of-private-difficulty",
+      "reason": "The concentration of inferred high types and their rank depend strongly on within-product heterogeneity."
+    },
+    {
+      "source": "assumption:filing-response",
+      "relation": "challenged_by",
+      "targets": [
+        "claim:filing-applicant"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#what-a-previous-posting-tells-us",
+      "reason": "Persistence at a name is compatible with reporting conventions as well as persistent sourcing difficulty."
+    },
+    {
+      "source": "assumption:filing-selection",
+      "relation": "challenged_by",
+      "targets": [
+        "claim:filing-applicant"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#how-much-is-left-after-controlling-for-the-applicant",
+      "reason": "Holding both sides fixed removes all variation in the overlap with grants."
+    },
+    {
+      "source": "evidence:filing-registers",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/filing_integrity.py",
+        "research/capital-worlds/filing_vintages.py",
+        "research/reallocation/files.json#/documents/IMDB1807.ZIP",
+        "research/reallocation/files.json#/documents/IMDB1812.ZIP"
+      ],
+      "locator": "research/capital-worlds/filing-sources.md#unit-and-calendar",
+      "reason": "Reconstruct the data rows from XML and compare eligible suffixes at three dates. Later schedules never supply forecast features."
+    },
+    {
+      "source": "evidence:filing-answers",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/filing_integrity.py"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#could-the-form-itself-produce-this-pattern",
+      "reason": "Read native choice values, appearances and default metadata separately to challenge an interpretation based on one encoding."
+    },
+    {
+      "source": "claim:filing-transfer",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/filing_vintages.py",
+        "research/capital-worlds/filing_order.py",
+        "research/capital-worlds/filing_hurdle.py"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#giving-both-sides-the-newer-activity-measures",
+      "reason": "Challenge the filing advantage using the same extra activity on both sides. Decompose probability and rank differences and recalibrate by development heading."
+    },
+    {
+      "source": "claim:filing-margins",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-last",
+        "research/capital-worlds/filing-pooling.json",
+        "research/capital-worlds/filing_support.py",
+        "research/capital-worlds/filing_switch.py",
+        "research/capital-worlds/filing_measurement.py",
+        "research/capital-worlds/filing_assignment_check.py"
+      ],
+      "locator": "research/capital-worlds/filing-margins.md#which-variation-is-left",
+      "reason": "Count grant reallocations, bound missing statement effects and construct four-edge changes under fixed applicant and product margins."
+    },
+    {
+      "source": "claim:filing-margins",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filing-names",
+        "assumption:filing-additive"
+      ],
+      "locator": "research/capital-worlds/filing-margins.md#which-variation-is-left",
+      "reason": "The counting argument uses the filing graph. The statistical interpretation needs the stated logistic law."
+    },
+    {
+      "source": "assumption:filing-selection",
+      "relation": "challenged_by",
+      "targets": [
+        "claim:filing-margins"
+      ],
+      "locator": "research/capital-worlds/filing-margins.md#can-the-same-summaries-lead-to-different-answers",
+      "reason": "All one-way margins can agree even when the adjusted signs differ."
+    },
+    {
+      "source": "research/capital-worlds/filing-protocol.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-registers",
+        "evidence:filing-trade"
+      ],
+      "locator": "research/capital-worlds/filing-protocol.md#units-and-timing",
+      "reason": "Specify the timing, recognition and historical trade inputs for the locked comparison."
+    },
+    {
+      "source": "research/capital-worlds/filing-protocol.md",
+      "relation": "context",
+      "targets": [
+        "claim:tariff-game-disclosure"
+      ],
+      "locator": "research/capital-worlds/filing-protocol.md#separation-and-prior-looks",
+      "reason": "US requests are a follow-up by analogy to earlier unranked Chinese exclusions."
+    },
+    {
+      "source": "research/capital-worlds/filing-sources.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-registers",
+        "evidence:filing-coverage",
+        "evidence:filing-trade",
+        "research/capital-worlds/filing-challenges.json"
+      ],
+      "locator": "research/capital-worlds/filing-sources.md#unit-and-calendar",
+      "reason": "Distinguish posted rows, product descriptions, timing, exposure and unobserved attempts."
+    },
+    {
+      "source": "research/capital-worlds/filing-sources.md",
+      "relation": "context",
+      "targets": [
+        "claim:tariff-game-disclosure"
+      ],
+      "locator": "research/capital-worlds/filing-sources.md#where-the-chinese-evidence-stops",
+      "reason": "Pair the Chinese application rules with the separately documented published outcomes."
+    },
+    {
+      "source": "research/capital-worlds/filing-model.md",
+      "relation": "uses",
+      "targets": [
+        "model:filing-entry",
+        "evidence:filing-trade",
+        "research/capital-worlds/filing-forecast.json"
+      ],
+      "locator": "research/capital-worlds/filing-model.md#estimation",
+      "reason": "Set economic inputs, read the fit diagnostics and describe the competing priors."
+    },
+    {
+      "source": "research/capital-worlds/filing-model.md",
+      "relation": "context",
+      "targets": [
+        "model:tariff-game-response"
+      ],
+      "locator": "research/capital-worlds/filing-model.md#entry-and-screening",
+      "reason": "Reuse the idea of costly verification with a different agency and multiple applicants."
+    },
+    {
+      "source": "research/capital-worlds/filing-model.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filing-silence"
+      ],
+      "locator": "research/capital-worlds/filing-model.md#same-records-opposite-inferences",
+      "reason": "The two instruments can generate identical observed response laws and different hardship updates."
+    },
+    {
+      "source": "research/capital-worlds/filing-claims-protocol.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-registers",
+        "research/capital-worlds/filing-protocol.md",
+        "research/capital-worlds/filing-product-lock.json"
+      ],
+      "locator": "research/capital-worlds/filing-claims-protocol.md#new-evidence",
+      "reason": "The official request form fixes the new measurement. Prior filing units and locked response probabilities define prediction."
+    },
+    {
+      "source": "research/capital-worlds/filing-claims-challenge.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-answers",
+        "research/capital-worlds/filing-claims-protocol.md"
+      ],
+      "locator": "research/capital-worlds/filing-claims-challenge.md",
+      "reason": "After inspecting development statements, allow a slope sign reversal before obtaining the held forms."
+    },
+    {
+      "source": "research/capital-worlds/filing-replication-protocol.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-answers",
+        "research/capital-worlds/filing-claims-lock.json"
+      ],
+      "locator": "research/capital-worlds/filing-replication-protocol.md#freeze-before-retrieval",
+      "reason": "Hold the original attempt list out of all newly sampled comparisons."
+    },
+    {
+      "source": "research/capital-worlds/filing-pool-protocol.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:filing-additional",
+        "evidence:filing-answers"
+      ],
+      "locator": "research/capital-worlds/filing-pool-protocol.md#fresh-responses",
+      "reason": "The two initial samples define the untouched remainder before its statements open."
+    },
+    {
+      "source": "research/capital-worlds/filing-answers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filing-availability"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#predicting-the-claim",
+      "reason": "Evaluate the original forecasts against calibrated controls and nonresponse bounds."
+    },
+    {
+      "source": "research/capital-worlds/filing-answers.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filing-repeat"
+      ],
+      "locator": "research/capital-worlds/filing-answers.md#a-fresh-repetition",
+      "reason": "Compare known grant margins with statements in different fresh samples."
+    },
+    {
+      "source": "research/capital-worlds/filing-pooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filing-applicant"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#the-last-unread-first-filings",
+      "reason": "Show the benefit and limits of grouping by applicant."
+    },
+    {
+      "source": "research/capital-worlds/filing-pooling.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filing-competition"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#an-adverse-model-of-private-difficulty",
+      "reason": "Change the assignment of applicant difficulties and compare correlated mark controls."
+    },
+    {
+      "source": "research/capital-worlds/filing-signals.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filing-transfer"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#how-much-transfers",
+      "reason": "Distinguish historical fit, held-list prediction and posting-calendar checks."
+    },
+    {
+      "source": "research/capital-worlds/filing-signals.md",
+      "relation": "uses",
+      "targets": [
+        "claim:filing-availability",
+        "claim:filing-repeat",
+        "claim:filing-applicant",
+        "claim:filing-competition"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#what-survives-the-application-tests",
+      "reason": "Distinguish predicting a statement from predicting an agency decision."
+    },
+    {
+      "source": "research/capital-worlds/filing-signals.md",
+      "relation": "uses",
+      "targets": [
+        "claim:filing-silence"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#what-would-discriminate",
+      "reason": "Relate the same observables to several possible counterfactual policies."
+    },
+    {
+      "source": "research/capital-worlds/filing-signals.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/filing_study.py",
+        "research/capital-worlds/test_filing_signals.py",
+        "research/capital-worlds/test_filing_forms.py",
+        "research/capital-worlds/filing_exercise.py",
+        "research/capital-worlds/filing-protocol.md"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#rebuild",
+      "reason": "Verify the digest chain, original inputs, fitted probabilities, denominators and numerical implications."
+    },
+    {
+      "source": "research/capital-worlds/filing-signals.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.ensemble",
+        "q:worlds.signals",
+        "claim:tariff-game-disclosure"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#what-would-discriminate",
+      "reason": "Compare information available to decision makers and composition across markets. These are methodological links to separate questions."
+    },
+    {
+      "source": "research/capital-worlds/filing-sources.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/bargaining-awards.json#/documents/first-sep",
+        "research/capital-worlds/bargaining-awards.json#/documents/first-dec"
+      ],
+      "locator": "research/capital-worlds/filing-sources.md#where-the-chinese-evidence-stops",
+      "reason": "The prior Chinese releases illustrate publication of successful products. They supply no application labels for the US tests."
+    },
+    {
+      "source": "research/capital-worlds/filing-sources.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1imdb.html"
+      ],
+      "locator": "research/capital-worlds/filing-sources.md#market-controls-and-prior-work",
+      "reason": "The Census layout page explains the archive structure. The historical ZIPs contain the actual layouts used."
+    },
+    {
+      "source": "research/capital-worlds/filing-margins.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filing-margins"
+      ],
+      "locator": "research/capital-worlds/filing-margins.md#can-the-same-summaries-lead-to-different-answers",
+      "reason": "Compare completions of unread reports without changing their hypothesized marginal counts or any observed statements."
+    },
+    {
+      "source": "research/capital-worlds/filing-pooling.md",
+      "relation": "uses",
+      "targets": [
+        "claim:filing-margins"
+      ],
+      "locator": "research/capital-worlds/filing-pooling.md#how-much-is-left-after-controlling-for-the-applicant",
+      "reason": "Contrast variation in decisions with variation in reports on the same applicant and code graph."
+    },
+    {
+      "source": "research/capital-worlds/filing-signals.md",
+      "relation": "uses",
+      "targets": [
+        "claim:filing-margins"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#what-survives-the-application-tests",
+      "reason": "Explain the support limit for adjusting for both parties to the match."
+    },
+    {
+      "source": "research/capital-worlds/filing-model.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/filing_order.py",
+        "research/capital-worlds/filing-pooling.json",
+        "research/capital-worlds/filing-challenges.json"
+      ],
+      "locator": "research/capital-worlds/filing-model.md#ordering-and-calibration",
+      "reason": "Reassign probability distributions on the existing risk sets and learn marginal corrections by omitted development headings."
+    },
+    {
+      "source": "claim:filing-competition",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/filing_order.py"
+      ],
+      "locator": "research/capital-worlds/filing-signals.md#ranking-products-or-assigning-probabilities",
+      "reason": "Use the same omitted headings, arrival clocks and logit adjustment to test how much of the loss comes from probability calibration."
+    }
+  ]
+}
