@@ -15,17 +15,18 @@ from filing_publication import notice_pins
 from filing_repeat_score import replica_pins, sources
 from filing_replication import LOCK as REPEAT
 from filing_replication import ODDS
+from filing_vintages import vintage_pins
 
 RESULTS = ("forecast", "challenges", "answers", "repetition", "pooling")
 
 
 def pins():
-    index = {**inventory(), **notice_pins(), **form_pins(), **replica_pins()}
+    index = {**inventory(), **notice_pins(), **form_pins(), **replica_pins(), **vintage_pins()}
     last = json.loads((HERE / "filing-remainder.json").read_text())
     if last["name"] != "remainder.tar.xz" or last["documents"] != 886:
         raise ValueError("Wrong final archive")
     index[str(LOCAL / last["name"])] = last["sha256"]
-    if len(index) != 42 or any(not re.fullmatch(r"[a-f0-9]{64}", key) for key in index.values()):
+    if len(index) != 44 or any(not re.fullmatch(r"[a-f0-9]{64}", key) for key in index.values()):
         raise ValueError("Incomplete release")
     return index
 
@@ -114,6 +115,7 @@ def validate(result):
     if comparisons["joint"] != (comparisons["file"]["useful"] and comparisons["grant"]["useful"]):
         raise ValueError("Joint criterion")
     challenges = result["challenges"]
+    check_vintages(core, challenges["vintages"])
     for n, entries, whole in (("1", 727, 17), ("2", 270, 0)):
         scope = challenges["publication"][n]["snapshot"]
         if (scope["entries"], scope["whole_entries"]) != (entries, whole):
@@ -142,6 +144,49 @@ def validate(result):
         raise ValueError("Claim response changed")
     check_repetition(answers, result["repetition"])
     check_pool(result["pooling"])
+
+
+def check_vintages(core, report):
+    april = report["schedules"]["1804"]
+    updated = report["updated"]
+    if (
+        report["schedules"]["1807"] != april
+        or report["schedules"]["1812"] != april
+        or report["cards"] != 28345229
+        or report["april"]["detail_rows"] != 1272894
+    ):
+        raise ValueError("Census vintage reconciliation")
+    for n, key in (("1", "development"), ("2", "held")):
+        audit = core["audit"][key]
+        if april[n]["eligible"] != audit["eligible_10"] or april[n]["outside"] != sum(
+            audit["outside"].values()
+        ):
+            raise ValueError("Different vintage scope")
+    for stage in ("file", "early", "grant", "any"):
+        old = core["held"][stage]
+        table = report["scores"][stage]["score"]
+        game = "game_post" if stage == "grant" else "game"
+        if (
+            table["values"]["game"] != old["values"][game]
+            or table["values"]["annual"] != old["values"]["activity"]
+            or (table["n"], table["yes"]) != (old["n"], old["yes"])
+        ):
+            raise ValueError("Changed comparison sample")
+        if stage in ("file", "grant"):
+            refreshed = updated[stage]["score"]
+            if refreshed["values"]["activity"] != table["values"]["combined"] or (
+                refreshed["n"],
+                refreshed["yes"],
+            ) != (table["n"], table["yes"]):
+                raise ValueError("Different refreshed controls")
+    if max(updated["residual"].values()) >= 1e-12:
+        raise ValueError("Late equilibrium error")
+    for fits in updated["starts"].values():
+        if min(fits, key=lambda a: a["objective"])["max_gradient"] > 2e-5:
+            raise ValueError("Late objective unstable")
+    for rule in ("full", "activity"):
+        if updated["hurdles"][rule]["held"]["beta"] != updated["joint"][rule + "_beta"]:
+            raise ValueError("Late mark score mismatch")
 
 
 def check_pool(report):

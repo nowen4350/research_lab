@@ -45,25 +45,30 @@ def choose_precision(mean, k, g):
 
 def hurdle(plan, train, test, key):
     x = design(train.menu + test.menu, plan.split, key)
+    return hurdle_scores(x, train, test, key, plan.static["grant"][key], plan.static["file"][key])
+
+
+def hurdle_scores(x, train, test, key, mean, occurrence):
+    """Reuse the same dispersion and count estimation in the calendar sensitivity."""
+    split = len(train.menu)
     positive = train.counts > 0
-    active = x[: plan.split][positive]
+    active = x[:split][positive]
     k = train.counts[positive] - 1
     b, diag = optimize(lambda b: count_objective(b, active, k), np.zeros(x.shape[1] + 1))
     if abs(b[-1]) >= 8:
         raise ValueError("Check count shape")
-    mean = plan.static["grant"][key]
-    precision = choose_precision(mean[: plan.split], train.counts, train.grants)
+    precision = choose_precision(mean[:split], train.counts, train.grants)
     shape = np.exp(b[-1])
     result = {"precision": precision, "shape": shape, "max_gradient": diag["max_gradient"]}
     hold = {}
     for series, name, index in (
-        (train, "development", slice(0, plan.split)),
-        (test, "held", slice(plan.split, None)),
+        (train, "development", slice(0, split)),
+        (test, "held", slice(split, None)),
     ):
         counts = series.counts
         grants = series.grants
         mu = x[index] @ b[:-1]
-        file = series.products["file"][key]
+        file = occurrence[index]
         count_loss = loss(counts > 0, file)
         active = counts > 0
         count_loss[active] -= gamma_poisson(mu[active], shape, counts[active] - 1)

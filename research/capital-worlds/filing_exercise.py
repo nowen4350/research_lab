@@ -670,3 +670,25 @@ def test_document_input_ignores_outcomes_and_future_reports():
         (replace(rival, doc=5, day=d + timedelta(days=1)), 1),
     ]
     assert np.array_equal(document_inputs(altered, target), correct)
+
+
+def test_proofless_boundary_constant_and_gradient():
+    from filing_vintages import cap_constraint
+
+    row = np.array([1.0, -1.0, 0.3])
+    beta = np.array([1.15, 0.2, 0.1, 0.6, -0.4, 0.2])
+    rule = REGIMES["no_proof"]
+    p = np.array([0.4])
+    law, _ = build(row[None, :], p, beta, rule)
+    for j in (3, 4, 5):
+
+        def gap(b, level=M[j]):
+            return cap_constraint(b, row, level, rule.overlap)
+
+        value, jac = gap(beta)
+        a = law.success[0, j]
+        expected = np.log(2 * a) - rule.overlap * a * law.mass[0, j]
+        assert value == pytest.approx(expected)
+        assert (value > 0) == (law.rate[0, j] == law.mass[0, j])
+        actual = [(gap(beta + d)[0] - gap(beta - d)[0]) / 2e-6 for d in 1e-6 * np.eye(len(beta))]
+        assert max(abs(np.asarray(actual) - jac)) < 1e-8

@@ -170,7 +170,8 @@ def test_release_chain_and_repetition():
     from filing_study import check, pins, validate
 
     release = pins()
-    assert len(release) == 42
+    assert len(release) == 44
+    assert sum(k.startswith("reallocation/") for k in release) == 5
     assert sum(k.endswith(".tar.xz") for k in release) == 5
     core = check()
     score = core["repetition"]["1"]["codes"]["score"]
@@ -211,3 +212,46 @@ def test_rendered_duplicates_do_not_change_denominators():
     verified["first"]["conflicts"] = 1
     with pytest.raises(ValueError, match="appearance evidence"):
         validate(core)
+
+
+def test_later_menus_and_spring_activity():
+    from types import SimpleNamespace
+
+    from filing_vintages import activity, match
+
+    extra = "0000000000"
+    rows = [Post(i + 1, "a", c, DAY, "Granted") for i, c in enumerate((C, D, C[:-1] + "9", extra))]
+    assert match(MENU, rows, {C, D, extra}) == {
+        "eligible": 2,
+        "outside": 2,
+        "valid_elsewhere": 1,
+        "valid_elsewhere_granted": 1,
+        "invalid_suffix_same_line": 1,
+    }
+    for schedule in ({C, extra}, {C, D, C[:-1] + "8", extra}):
+        with pytest.raises(ValueError, match="suffixes"):
+            match(MENU, rows, schedule)
+    c = C.encode()
+    origins = {c: {CHINA: (0, 0, 0, 44), b"1030": (12, 17, 21, 2)}}
+    tape = SimpleNamespace(origin=origins)
+    cards = {c: 6}
+    ports = {c: {b"01": 22, b"02": 22, b"03": 0}}
+    expected = replace(MENU[0], china=44, outside=2, cards=6, ports=2, port_hhi=0.5)
+    assert activity(MENU[0], tape, cards, ports) == expected.activity()
+    ports[c][b"03"] = 1
+    with pytest.raises(ValueError, match="district totals"):
+        activity(MENU[0], tape, cards, ports)
+
+
+def test_late_challenge_keeps_locked_sample():
+    from filing_study import check, validate
+
+    result = check()
+    vintages = result["challenges"]["vintages"]
+    vintages["schedules"]["1812"]["2"]["outside"] += 1
+    with pytest.raises(ValueError, match="vintage reconciliation"):
+        validate(result)
+    vintages["schedules"]["1812"]["2"]["outside"] -= 1
+    vintages["updated"]["grant"]["score"]["values"]["activity"][0] += 0.01
+    with pytest.raises(ValueError, match="refreshed controls"):
+        validate(result)

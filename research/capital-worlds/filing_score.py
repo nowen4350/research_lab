@@ -284,6 +284,7 @@ def challenges(root, train, test, plan):
     from filing_identification import analyze
     from filing_landmarks import landmarks
     from filing_publication import notices, publication
+    from filing_vintages import check as late_controls
 
     batches = notices(root)
     return {
@@ -294,6 +295,7 @@ def challenges(root, train, test, plan):
         "equivalence": analyze(plan, test),
         "publication": publication(root, {1: train, 2: test}, batches),
         "applicants": applicants(plan, train, test, batches),
+        "vintages": late_controls(root, train, test),
     }
 
 
