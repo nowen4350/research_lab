@@ -87,8 +87,8 @@ def packer(folder):
     return rows
 
 
-def order_windows(first, later):
-    """Check filing windows in the two public decisions. These are not transit times."""
+def filing_dates(first):
+    """Private link keys and filing dates in the first decision."""
     dates = {}
     for line in first.splitlines():
         if not re.match(r"^\d{6} ", line):
@@ -97,6 +97,12 @@ def order_windows(first, later):
         check(key not in dates, "Duplicate petition")
         month = {"Oct.": 10, "Jan.": 1, "Mar.": 3}[m]
         dates[key] = date(int(y), month, int(d.rstrip(",")))
+    return dates
+
+
+def order_windows(first, later):
+    """Check filing windows in the two public decisions. These are not transit times."""
+    dates = filing_dates(first)
     rows = re.findall(
         r"((?:\d{6}; )*\d{6}) (April|October|January|March) (\d+), (\d{4}) \((\d+) days\)",
         compact(later),

@@ -38,7 +38,7 @@ def test_pins_and_private_names():
     assert sum(n.startswith("steelf-excel_") for n in local_zips) == 45
     assert local_zips == {n for n in local_zips if n.startswith("steelf-excel_")} | {
         f"veg{y}.zip" for y in (16, 17, 23, 24, 25, 26)
-    }
+    } | {"bis.zip", "quant232.zip"}
     assert all("steelp-" not in key and "1304.zip" not in key for key in mapping)
     assert {x.split("/")[0] for x in mapping} == {"trade-forecast", "steel-balance"}
     assert all(

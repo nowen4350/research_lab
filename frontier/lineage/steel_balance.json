@@ -89,6 +89,30 @@
       "title": "A first-year import gain above historical sales can coexist with an early pooled deficit and a coating mismatch",
       "status": "conditional",
       "test": "Rebuild each reference path and the exact convex bounds. Check first-year totals, the initial trough and all 30 months."
+    },
+    {
+      "id": "evidence:seneca-filings",
+      "title": "Twenty-five tin product filings, eight matched mill objections and eight buyer rebuttals",
+      "status": "observed",
+      "test": "Reconcile source country, kg and mill response by litigation ID. Check units and location fields against the guide and earlier snapshot."
+    },
+    {
+      "id": "assumption:seneca-backup",
+      "title": "Other filed amounts are fully spare and can be matched once at compatible dimensions",
+      "status": "scenario",
+      "test": "Check against actual purchase obligations, qualified receipts, trimming losses and decision dates."
+    },
+    {
+      "id": "claim:seneca-matching",
+      "title": "Date and tolerance requirements greatly reduce apparent replacement within the buyer's own filings",
+      "status": "conditional",
+      "test": "Compare all eight litigated forms and the larger buyer pool. Enumerate the small graph cuts and verify against exhaustive volume assignments."
+    },
+    {
+      "id": "claim:seneca-plants",
+      "title": "Only Portage among the named U.S. Steel options remained active in April 2024",
+      "status": "observed",
+      "test": "Check 16 plant entries, the different periods of availability and both issuer dates. Vary the shipping clock without assigning any shipment to a plant."
     }
   ],
   "links": [
@@ -159,7 +183,8 @@
         "research/capital-worlds/test_steel_balance_plate.py",
         "research/capital-worlds/test_steel_balance_users.py",
         "research/capital-worlds/test_steel_balance_harvest.py",
-        "research/capital-worlds/test_steel_balance_mill.py"
+        "research/capital-worlds/test_steel_balance_mill.py",
+        "research/capital-worlds/test_steel_balance_specs.py"
       ],
       "locator": "research/capital-worlds/steel_balance.md#evidence-and-replay",
       "reason": "The offline check uses the new register in full. Tests cover missing releases, ratios, units, bounds and extraction failures."
@@ -461,6 +486,84 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#service-at-the-plant",
       "reason": "Customer needs can change. Supply is qualified by grade and completed orders can differ from targets."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-matching"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "This is a comparison of requests. Filed kg need not be additional physical supply."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "reports",
+      "targets": [
+        "claim:seneca-plants"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#two-claims-about-the-same-steel",
+      "reason": "Current and potential mills have different relevance to the buyer's time window."
+    },
+    {
+      "source": "evidence:seneca-filings",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_specs.py",
+        "research/capital-worlds/steel_balance_users.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bis.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/quant232.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bisuser.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen23cit.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/sen24cit.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/nist.pdf"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#two-claims-about-the-same-steel",
+      "reason": "Use the BIS archive tables with qualifying keys. The portal guide defines timing, quantity and dimension fields and the old extract tests five published requests."
+    },
+    {
+      "source": "claim:seneca-plants",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-filings",
+        "evidence:tin-surveys",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/steel24.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/pub5507.pdf",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/mill_claims/manufacturing_links",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/tinplate_kg_windows_vs_december_2022/delivery_plus_shipping/after"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#two-claims-about-the-same-steel",
+      "reason": "The dated plant events constrain the list of potential sites, without showing actual interruption or lost output."
+    },
+    {
+      "source": "claim:seneca-matching",
+      "relation": "uses",
+      "targets": [
+        "evidence:seneca-filings",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/court_pairing/filed_by_chinese_request_kg_by_rule/overlap",
+        "field:research/capital-worlds/steel_balance_results.json#/seneca_filings/all_buyer_pairing/filed_by_chinese_request_kg_by_rule/finish"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "All comparisons keep the same three Chinese requests and vary the set and timing of alternatives."
+    },
+    {
+      "source": "claim:seneca-matching",
+      "relation": "assumes",
+      "targets": [
+        "assumption:seneca-backup"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "Treat each labeled kg as unused once and ask how much could be paired given only the selected attributes."
+    },
+    {
+      "source": "assumption:seneca-backup",
+      "relation": "challenged_by",
+      "targets": [
+        "evidence:tin-orders",
+        "evidence:seneca-steel"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#how-far-could-the-named-alternatives-go",
+      "reason": "Delivery failures and a crop-dependent mix can defeat both perfect availability and the assumption of a constant need."
     }
   ]
 }
