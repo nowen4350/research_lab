@@ -65,6 +65,21 @@ def priority(costs):
     }
 
 
+def exchange_gains(c, families):
+    """Send i to zero and j to immediate. Members of a family share priority."""
+    left = c[:, :, 1] - c[:, :, 0]
+    right = c[:, :, 1] - c[:, :, 2]
+    same = families[:, None] == families[None, :]
+    robust = np.where(
+        same,
+        (left[:, None, :] + right[None, :, :]).min(axis=2),
+        left.min(axis=1)[:, None] + right.min(axis=1)[None, :],
+    )
+    valid = ~np.eye(len(c), dtype=bool)
+    expected = left.mean(axis=1)[:, None] + right.mean(axis=1)[None, :]
+    return expected[valid], robust[valid]
+
+
 def linked(c, families):
     """One rule. Retain the shared state of products from the same heading."""
     n = len(c)
@@ -80,19 +95,7 @@ def linked(c, families):
     expected = c.mean(axis=1)
     savings, count = reallocate(expected)
 
-    # Sending i to zero and j to immediate. Within a heading the two states
-    # must coincide. Otherwise the worst case can differ across products.
-    left = c[:, :, 1] - c[:, :, 0]
-    right = c[:, :, 1] - c[:, :, 2]
-    same = key[:, None] == key[None, :]
-    robust = np.where(
-        same,
-        (left[:, None, :] + right[None, :, :]).min(axis=2),
-        left.min(axis=1)[:, None] + right.min(axis=1)[None, :],
-    )
-    valid = ~np.eye(n, dtype=bool)
-    gains = (left.mean(axis=1)[:, None] + right.mean(axis=1)[None, :])[valid]
-    robust = robust[valid]
+    gains, robust = exchange_gains(c, families)
     return {
         "products": n,
         "families": len(groups),

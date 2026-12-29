@@ -161,3 +161,43 @@ def test_prediction_check_rejects_changed_payload(tmp_path, monkeypatch):
     for k in bundle:
         with pytest.raises(ValueError):
             lock.check({**bundle, k: []})
+
+
+def test_exclusion_annex_and_partial_scope():
+    from tariff_game_grants import parse
+
+    # Repeated national code with narrower descriptions must not collapse yet.
+    text = "序号 EX\n1 ex 00000001 partial\n2 EX 00000001 other\n3 12345678 whole"
+    assert parse(text, 3) == [("00000001", True), ("00000001", True), ("12345678", False)]
+    for broken in ("", "1 ex 000000001", "1 12345678\n3 00000001", "2 00000001"):
+        with pytest.raises(ValueError):
+            parse(broken, 1 if "\n" not in broken else 2)
+
+
+def test_exclusion_pairs_match_presence_and_chapter():
+    from tariff_game_grants import ranks
+
+    rows = [
+        {"hs": f"{h}000{i}", "history": [n, 0, 0, 0, 0, 0]}
+        for i, (h, n) in enumerate([(11, 1), (11, 2), (11, 0), (12, 1), (12, 1)])
+    ]
+    scores = {"pt": [5, 6, 9, 3, 3], "p": [5, 2, 1, 3, 3], "value": [4, 2, 1, 7, 3]}
+    result = ranks(rows, range(5), {0, 3}, scores, matched=True)
+    assert result["pairs"] == 2 and result["products"] == 4
+    assert result["pooled"] == {"pt": 0.25, "p": 0.75, "value": 1}
+    assert result["omit_advantage"]["value"] == [-1, -0.5]
+    assert ranks(rows, range(5), {0, 3}, scores, matched=False)["pairs"] == 6
+    assert ranks(rows, range(5), {2}, scores, matched=True)["pairs"] == 0
+
+
+def test_exclusion_receipt_and_coverage():
+    from tariff_game_challenge import RESULT, validate
+
+    from data.evidence import read
+
+    current = read(RESULT)
+    validate(current)
+    assert current["awards"]["second"]["matched"]["pairs"] == 2208
+    current["awards"]["first"]["positive"] += 1
+    with pytest.raises(ValueError, match="population"):
+        validate(current)
