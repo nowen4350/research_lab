@@ -203,11 +203,24 @@ def filings(z, dates):
         rows(
             z,
             "ERSourceCountries",
-            ("ERID", "OriginCountry", "ExclusionQty", "ExportCountry"),
+            ("ERID", "OriginCountry", "ExclusionQty", "ExportCountry", "Manufacturer"),
             ids=ids,
         ),
         "ERID",
         ids,
+    )
+    check(
+        Counter(
+            (s["OriginCountry"], s["Manufacturer"])
+            for i, s in sources.items()
+            if forms[i]["HTSUSCode"] == PLATE
+        )
+        == {
+            ("Turkey", "Toyo"): 4,
+            ("China", "Shougang Jingtang Steel"): 1,
+            ("China", "Shougang"): 1,
+        },
+        "Different named manufacturers in earlier tinplate requests",
     )
     sizes_by_request = sizes(rows(z, "ERProductDimensions", ("ERID", *LIMITS), ids=ids), ids)
     strength = by_id(

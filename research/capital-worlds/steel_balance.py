@@ -10,6 +10,7 @@ from steel_balance_after import after, calendar_stress
 from steel_balance_appendix import appendix
 from steel_balance_containers import containers, food_levels
 from steel_balance_contracts import controls
+from steel_balance_fire import fire
 from steel_balance_flows import revised
 from steel_balance_harvest import harvest
 from steel_balance_history import history
@@ -212,6 +213,7 @@ def build(root):
     )
     return {
         "after_closure_short_tons": observed,
+        "fire_kg": fire(root / NEW, doc, observed),
         "silgan_kg": silgan(root / NEW),
         "appendix_units": appendix(root / NEW, root / OLD, doc, observed["surveys"]),
         "later_census": updated,

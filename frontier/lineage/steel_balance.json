@@ -461,6 +461,54 @@
       "title": "The eleven offset months lose their local advantage with gross losses at district and tariff level",
       "status": "observed",
       "test": "Compare the other 71 months under both denominators and keep the broad-group screen fixed."
+    },
+    {
+      "id": "evidence:turkey-tin-mirror",
+      "title": "Turkish 721012 export aggregates and US imports by month",
+      "status": "observed",
+      "test": "Check declared territory, monthly flags and annual consistency. Rebuild the control using all printed numbers in 4.10."
+    },
+    {
+      "id": "evidence:crown-dni",
+      "title": "Crown steel requests by manufacturer, mill dimensional ranges and North American food-can volumes",
+      "status": "observed",
+      "test": "Compare descriptions, properties and timing by source. Verify the catalog tables and signed filings. The third-quarter comment is qualitative."
+    },
+    {
+      "id": "model:tin-mirror-transport",
+      "title": "Align dispatches and arrivals within a delay window with open ends",
+      "status": "scenario",
+      "test": "Test the cumulative bounds against maximum assignment on both sides. Enumerate opening volumes on small integer cases."
+    },
+    {
+      "id": "assumption:tin-mirror-delay",
+      "title": "Every US arrival in a line can be assigned to dispatches in the partner series",
+      "status": "scenario",
+      "test": "Vary both delays and first year. Check the effect of recording, transshipment and country definitions."
+    },
+    {
+      "id": "assumption:crown-demand",
+      "title": "Use the paired quantities once, with perfect access to qualified imports and flat monthly need",
+      "status": "scenario",
+      "test": "Try reported average usage and other dates. Check orders, inventory and qualification if observed."
+    },
+    {
+      "id": "claim:turkey-tin-in-transit",
+      "title": "At a one to four month delay over 99 percent of Q2 2025 US arrivals from Turkey had to leave earlier",
+      "status": "conditional",
+      "test": "Assign May exports to June or July and verify both extremes. Add 2023 and check residuals."
+    },
+    {
+      "id": "claim:crown-volumes",
+      "title": "Reported North American food-can volume rose despite the disruption at a named source",
+      "status": "observed",
+      "test": "Verify issuer and buyer relationship. Look for a plant-specific outage and compare the quarterly and cumulative descriptions."
+    },
+    {
+      "id": "claim:crown-width",
+      "title": "No complete rolling year from July 2024 to November 2025 starts with enough Turkish 721012 entries over twelve months to cover 90 million kg",
+      "status": "conditional",
+      "test": "Test the all-US ceiling, imported origin and survey width. Compare the German alternative under cumulative and per-month limits."
     }
   ],
   "links": [
@@ -2237,6 +2285,198 @@
       ],
       "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
       "reason": "Replacement through a different district is feasible. Neither test establishes delivery to a buyer."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_fire.md",
+      "relation": "reports",
+      "targets": [
+        "claim:turkey-tin-in-transit"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#can-timing-alone-explain-both-series",
+      "reason": "A source interruption can coincide with an arrival boom."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_fire.md",
+      "relation": "reports",
+      "targets": [
+        "claim:crown-width"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#could-one-source-cover-the-whole-amount",
+      "reason": "Duplicated requests cannot be added to identify need."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance_fire.md",
+      "relation": "reports",
+      "targets": [
+        "claim:crown-volumes"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#what-happened-in-food-cans",
+      "reason": "Company volume is a check on the scope of a disruption."
+    },
+    {
+      "source": "evidence:turkey-tin-mirror",
+      "relation": "uses",
+      "targets": [
+        "evidence:tin-survey-2026",
+        "evidence:tin-appendix-census",
+        "evidence:tin-customs-districts",
+        "research/capital-worlds/steel_balance_fire.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireA792_2024.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202401.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202402.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202403.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202404.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202405.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202406.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202407.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202408.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202409.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202410.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202411.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202412.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireA792_2025.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202501.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202502.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202503.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202504.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202505.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202506.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202507.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202508.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202509.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202510.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202511.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireM792_202512.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/firepartners.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/firereporters.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/imtstime.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/fireGMK.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/proc10896.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/proc10947.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagA792_2023.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202301.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202302.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202303.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202304.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202305.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202306.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202307.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202308.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202309.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202310.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202311.json",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/lagM792_202312.json",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/export_audit/records",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/table_4_10/short_tons",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/table_4_10/cif_duty_thousands"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#an-apparent-replacement-changes-sign",
+      "reason": "Compare the USITC table with the same two units as Appendix E. Observe both sides on separate clocks."
+    },
+    {
+      "source": "evidence:crown-dni",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_crown.py",
+        "research/capital-worlds/steel_balance_specs.py",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/bis.zip",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/toyo25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/portIndiana.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crownToledo.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crown25web2.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crown25web3.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crownCMC2.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crownCMC3.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/crown25.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/rasselDWI.html",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/rassel.pdf",
+        "research/capital-worlds/steel_balance_inputs.json#/documents/cckfool3.html",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/pairs",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/annual_scale",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/reported_average_scale"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#two-supplier-requests-with-the-same-technical-specification",
+      "reason": "Link supplier-specific requests before interpreting the volumes."
+    },
+    {
+      "source": "model:tin-mirror-transport",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/steel_balance_fire.py",
+        "research/capital-worlds/test_steel_balance_fire.py"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#can-timing-alone-explain-both-series",
+      "reason": "Match in calendar order or count both sets of mismatches."
+    },
+    {
+      "source": "claim:turkey-tin-in-transit",
+      "relation": "uses",
+      "targets": [
+        "evidence:turkey-tin-mirror",
+        "model:tin-mirror-transport",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/q2_2025_general_outside_same_quarter",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/alignment/general/two_sided_by_first_year_and_low_delay/2024/1/minimum_feasible_max_delay"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#can-timing-alone-explain-both-series",
+      "reason": "An exact two-year timing solution fails when an earlier year is added."
+    },
+    {
+      "source": "claim:turkey-tin-in-transit",
+      "relation": "assumes",
+      "targets": [
+        "assumption:tin-mirror-delay"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#can-timing-alone-explain-both-series",
+      "reason": "Delays are sensitivity parameters."
+    },
+    {
+      "source": "claim:crown-volumes",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-dni",
+        "evidence:turkey-tin-mirror",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/food_can_volume_pct/q2",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/food_can_volume_pct/annual"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#what-happened-in-food-cans",
+      "reason": "A specific manufacturer appears in both records but neither actual procurement nor grade-specific throughput is visible."
+    },
+    {
+      "source": "claim:crown-width",
+      "relation": "uses",
+      "targets": [
+        "evidence:crown-dni",
+        "model:monthly-carry-bound",
+        "evidence:tin-customs-districts",
+        "model:tin-share-inequality",
+        "evidence:tin-survey-2026",
+        "research/capital-worlds/test_steel_balance_crown.py",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/china_survey/if_under_39_at_least_as_large_as_45_plus_below",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/consumption_entries/us/Turkey/annual",
+        "field:research/capital-worlds/steel_balance_results.json#/fire_kg/crown/consumption_entries/four/Germany/requested_ppm/no_carry"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#could-one-source-cover-the-whole-amount",
+      "reason": "Keep survey shipment ceilings separate from entries into US customs districts."
+    },
+    {
+      "source": "claim:crown-width",
+      "relation": "assumes",
+      "targets": [
+        "assumption:crown-demand"
+      ],
+      "locator": "research/capital-worlds/steel_balance_fire.md#could-one-source-cover-the-whole-amount",
+      "reason": "The need scale is hypothetical even after duplicate applications are removed."
+    },
+    {
+      "source": "research/capital-worlds/steel_balance.md",
+      "relation": "uses",
+      "targets": [
+        "claim:turkey-tin-in-transit",
+        "claim:crown-volumes",
+        "claim:crown-width"
+      ],
+      "locator": "research/capital-worlds/steel_balance.md#selection-and-scope",
+      "reason": "A mill disruption, monthly trade flows and the customer outcome have different clocks."
     }
   ]
 }
