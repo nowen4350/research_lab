@@ -25,6 +25,7 @@ from trade_signal_prior import band, summarize, tabulate
 
 LOCKED = (
     "retaliation-protocol.md",
+    "retaliation-comparisons.md",
     "retaliation-inputs.json",
     "retaliation_inputs.py",
     "retaliation_data.py",
@@ -58,8 +59,10 @@ RELEASES = {2023: TRADE, 2022: EARLY}
 
 
 def logit(p):
-    if not 0 < p < 1:
-        raise ValueError("No finite log odds")
+    """Finite limit at a rounded endpoint of the frozen 1e-8 grid."""
+    if not 0 <= p <= 1:
+        raise ValueError("Outside probability range")
+    p = min(1 - 5e-9, max(5e-9, p))
     return math.log(p / (1 - p))
 
 
@@ -286,6 +289,9 @@ def snapshot(root, end, keep, past, private):
             "eligible": len(rows),
             "positive": sum("usd" in r for r in rows),
             "signals": sum("coverage" in r for r in rows),
+            "endpoints": {
+                field: sum(r.get(field) in (0, 1) for r in rows) for field in ("loss", "coverage")
+            },
             "scores": sum(len(r.get("scores", {})) for r in rows),
             "sha256": digest(rows),
         }

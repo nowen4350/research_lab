@@ -104,6 +104,7 @@ def test_distinct_industries_and_past_only():
 
 
 def test_separate_reward_from_relief():
+    assert -20 < logit(0) < logit(1e-8) < 0 < logit(1 - 1e-8) < logit(1) < 20
     count = 0
     for i, j in product(range(101), repeat=2):
         v, p = i / 100, j / 100
