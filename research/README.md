@@ -10,6 +10,10 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 ## Full papers
 
+[When the best allocation has no clearing prices](trade-stop/clearing.md) solves a storage ODE, an allocation problem and competitive prices together. Run `just verify-clearing` and `just verify-proofs`. [Archived readings, timing receipts and MaxSAT](../releases/clearing-v1.json) use `just replay clearing-v1 clearing-data`.
+
+[A buck–boost board can miss its next cycle](capital-worlds/converter.md) connects a current-limit counterexample to a routed candidate. Run `just verify-converter` and `just verify-proofs`. [Private drawings, data sheets and CAD reports](../releases/converter-v1.json) use `just replay converter-v1 converter-data`.
+
 [Certifying an inventory target from an incomplete supply network](trade-stop/stock-fit.md) connects a rank-deficient least-squares fit to a nonlinear differential equation. Run `just verify-stock-fit` from Git and `just verify-proofs` with the Lean package cache. `just replay stock-fit-v1 stock-fit-data` checks NumPy and [eight saved sources](../releases/stock-fit-v1.json).
 
 [Paper standard](paper-standard.md) · [Full papers in the graph](../frontier/knowledge-index.md#full-papers)

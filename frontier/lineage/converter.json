@@ -1,0 +1,251 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:kit-drawings",
+      "status": "observed",
+      "title": "The two TI revisions and the two WE-PD drawings give distinct component and clearance readings",
+      "test": "Read R3 and C11 from the fitted board and check the supplier land patterns."
+    },
+    {
+      "id": "assumption:kit-electrical",
+      "status": "scenario",
+      "title": "The chip regulates in continuous conduction with the assumed clock range, effective L and bias-adjusted C floors",
+      "test": "Measure both L extremes and C under bias. Test light load and current-limit operation at low line."
+    },
+    {
+      "id": "assumption:kit-keepout",
+      "status": "scenario",
+      "title": "Treat the package projection as a 524 mil square exclusion for via centers",
+      "test": "Change placement tolerance or via size and repeat clearance checks."
+    },
+    {
+      "id": "model:converter-screen",
+      "status": "scenario",
+      "title": "Conditional continuous operating envelope for two RT settings and two inductors",
+      "test": "Find a counterexample below the assumed effective capacitance or above the assumed clock."
+    },
+    {
+      "id": "claim:converter-geometry",
+      "status": "conditional",
+      "title": "A 63 mil center displacement uniquely minimizes distance under the chosen keepout",
+      "test": "Change the body tolerance or request a larger assembly margin."
+    },
+    {
+      "id": "claim:converter-valley",
+      "status": "conditional",
+      "title": "A nominal 12 µH part can exceed the minimum valley current limit even with ample capacitance",
+      "test": "Inspect clock extension under full load, high output magnitude and low line."
+    },
+    {
+      "id": "claim:converter-optimal",
+      "status": "conditional",
+      "title": "A revised fast 6.8 µH candidate jointly achieves the capacitor and via minima within the screen",
+      "test": "Reduce the capacitance floor to 3.9 µF and recheck the bank count."
+    },
+    {
+      "id": "claim:converter-parity",
+      "status": "conditional",
+      "title": "All 86 numbered pad nets match the edited PCB and the separate logical sheet",
+      "test": "Check physical pin functions against the package and investigate every DRC warning."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/converter.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/converter.py",
+        "research/capital-worlds/test_converter.py",
+        "research/capital-worlds/converter-results.json",
+        "research/capital-worlds/converter-readings.json",
+        "research/capital-worlds/converter-search.json",
+        "data/evidence.py",
+        "releases/converter-v1.json",
+        "research/capital-worlds/converter_layout.py",
+        "research/capital-worlds/converter_drawing.py",
+        "research/capital-worlds/pad_field.py"
+      ],
+      "locator": "research/capital-worlds/converter.md#sources-and-replay",
+      "reason": "The release fixes the studies, input versions and their verification code."
+    },
+    {
+      "source": "research/capital-worlds/converter.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/proof-bench.md",
+        "research/capital-worlds/pad-loop.md",
+        "research/capital-worlds/converter-readings.json#/documents/l12",
+        "research/capital-worlds/converter-readings.json#/documents/l68",
+        "research/capital-worlds/converter-readings.json#/documents/ti-chip",
+        "research/capital-worlds/converter-readings.json#/documents/ti-bom",
+        "research/capital-worlds/converter-readings.json#/documents/ti-board"
+      ],
+      "locator": "research/capital-worlds/converter.md#reconciling-the-hardware",
+      "reason": "The studies share source documents. A typical capacitor curve motivates the sensitivity test."
+    },
+    {
+      "source": "evidence:kit-drawings",
+      "relation": "uses",
+      "targets": [
+        "evidence:pad-cad",
+        "evidence:r3-conflict",
+        "research/capital-worlds/converter-readings.json#/documents/ti-bom",
+        "research/capital-worlds/converter-readings.json#/documents/ti-board",
+        "research/capital-worlds/converter-readings.json#/documents/ti-chip",
+        "research/capital-worlds/converter-readings.json#/documents/l12",
+        "research/capital-worlds/converter-readings.json#/documents/l68"
+      ],
+      "locator": "research/capital-worlds/converter.md#reconciling-the-hardware",
+      "reason": "Compare the native records, guide revision, electrical tables and manually transcribed inductor dimensions."
+    },
+    {
+      "source": "model:converter-screen",
+      "relation": "uses",
+      "targets": [
+        "evidence:kit-drawings",
+        "proofs/Studies/Converter.lean",
+        "lean:Studies.Converter.Operating",
+        "lean:Studies.Converter.slowest",
+        "lean:Studies.Converter.fastest",
+        "lean:Studies.Converter.Screen"
+      ],
+      "locator": "research/capital-worlds/converter.md#continuous-operating-envelope",
+      "reason": "Electrical ranges define the screen and the ideal switching equations."
+    },
+    {
+      "source": "model:converter-screen",
+      "relation": "assumes",
+      "targets": [
+        "assumption:kit-electrical"
+      ],
+      "locator": "research/capital-worlds/converter.md#continuous-operating-envelope",
+      "reason": "The effective component ranges and reserve are assumptions."
+    },
+    {
+      "source": "research/capital-worlds/converter.md",
+      "relation": "reports",
+      "targets": [
+        "claim:converter-geometry"
+      ],
+      "locator": "research/capital-worlds/converter.md#shortest-via-move",
+      "reason": "Square exclusion and the native relative via center give a sharp geometric bound."
+    },
+    {
+      "source": "claim:converter-geometry",
+      "relation": "uses",
+      "targets": [
+        "evidence:kit-drawings",
+        "lean:Studies.Converter.outside",
+        "lean:Studies.Converter.cost",
+        "field:research/capital-worlds/converter-results.json#/positions_mil/move",
+        "field:research/capital-worlds/converter-results.json#/positions_mm/length"
+      ],
+      "locator": "research/capital-worlds/converter.md#shortest-via-move",
+      "reason": "Square exclusion and the native relative via center give a sharp geometric bound."
+    },
+    {
+      "source": "claim:converter-geometry",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Converter.shortest"
+      ],
+      "locator": "research/capital-worlds/converter.md#shortest-via-move",
+      "reason": "Square exclusion and the native relative via center give a sharp geometric bound."
+    },
+    {
+      "source": "claim:converter-geometry",
+      "relation": "assumes",
+      "targets": [
+        "assumption:kit-keepout"
+      ],
+      "locator": "research/capital-worlds/converter.md#shortest-via-move",
+      "reason": "Only the stated keepout is optimized."
+    },
+    {
+      "source": "research/capital-worlds/converter.md",
+      "relation": "reports",
+      "targets": [
+        "claim:converter-valley"
+      ],
+      "locator": "research/capital-worlds/converter.md#the-rejected-design",
+      "reason": "The counterexample is within the test envelope."
+    },
+    {
+      "source": "claim:converter-valley",
+      "relation": "uses",
+      "targets": [
+        "model:converter-screen",
+        "field:research/capital-worlds/converter-results.json#/old_valley_a"
+      ],
+      "locator": "research/capital-worlds/converter.md#the-rejected-design",
+      "reason": "The counterexample is within the test envelope."
+    },
+    {
+      "source": "claim:converter-valley",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Converter.valley"
+      ],
+      "locator": "research/capital-worlds/converter.md#the-rejected-design",
+      "reason": "The counterexample is within the test envelope."
+    },
+    {
+      "source": "research/capital-worlds/converter.md",
+      "relation": "reports",
+      "targets": [
+        "claim:converter-optimal"
+      ],
+      "locator": "research/capital-worlds/converter.md#optimality-and-reversal",
+      "reason": "One design attains both bounds and the electrical witness rules out one part."
+    },
+    {
+      "source": "claim:converter-optimal",
+      "relation": "uses",
+      "targets": [
+        "model:converter-screen",
+        "claim:converter-valley",
+        "claim:converter-geometry",
+        "field:research/capital-worlds/converter-results.json#/threshold_uf",
+        "field:research/capital-worlds/converter-results.json#/swing_mv/fast_two",
+        "field:research/capital-worlds/converter-results.json#/swing_mv/stress_two"
+      ],
+      "locator": "research/capital-worlds/converter.md#optimality-and-reversal",
+      "reason": "One design attains both bounds and the electrical witness rules out one part."
+    },
+    {
+      "source": "claim:converter-optimal",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Converter.divider",
+        "lean:Studies.Converter.enough",
+        "lean:Studies.Converter.necessary",
+        "lean:Studies.Converter.optimal"
+      ],
+      "locator": "research/capital-worlds/converter.md#optimality-and-reversal",
+      "reason": "One design attains both bounds and the electrical witness rules out one part."
+    },
+    {
+      "source": "research/capital-worlds/converter.md",
+      "relation": "reports",
+      "targets": [
+        "claim:converter-parity"
+      ],
+      "locator": "research/capital-worlds/converter.md#cad-and-independent-checks",
+      "reason": "Independent connectivity extraction and KiCad reports check the saved design. They do not certify physical operation."
+    },
+    {
+      "source": "claim:converter-parity",
+      "relation": "uses",
+      "targets": [
+        "evidence:kit-drawings",
+        "research/capital-worlds/converter.py",
+        "research/capital-worlds/converter_layout.py",
+        "research/capital-worlds/converter_drawing.py",
+        "research/capital-worlds/pad_field.py",
+        "releases/converter-v1.json"
+      ],
+      "locator": "research/capital-worlds/converter.md#cad-and-independent-checks",
+      "reason": "Independent connectivity extraction and KiCad reports check the saved design. They do not certify physical operation."
+    }
+  ]
+}

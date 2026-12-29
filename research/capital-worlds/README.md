@@ -1,5 +1,7 @@
 # What if the software for every machine were free?
 
+[The complete converter candidate](converter.md) puts the ripple and layout studies together. Run `just verify-converter` for the component menu, then check the [drawing and private CAD inputs](converter.md#sources-and-replay).
+
 **A bigger productivity gain can coincide with fewer equipment purchases.** The same control improvement can even push orders in opposite directions in China and the United States. Which machines it reaches matters as much as the cost of creating it.
 
 [Robot trade and retaliation](ai_trade.md) · [Two fleets and the denominator revision](fleets.md) · [Seven customs tests](trade.md) · [Model and results](vintage.json) · [Checks](#checks)

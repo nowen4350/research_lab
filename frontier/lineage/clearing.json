@@ -1,0 +1,279 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:batch-decay",
+      "status": "scenario",
+      "title": "Instant batches and nonnegative exposure drive quadratic loss between arrivals",
+      "test": "Re-estimate loss versus stock or require a mid-period minimum."
+    },
+    {
+      "id": "assumption:kit-bids",
+      "status": "scenario",
+      "title": "One complete kit competes with one unit-demand shop at quasilinear prices and no resale",
+      "test": "Collect both losing valuations, a second use of the same part and any resale rights."
+    },
+    {
+      "id": "assumption:kit-commitment",
+      "status": "scenario",
+      "title": "Commit before the schedule, with linear terminal value and worst-case evaluation",
+      "test": "Give the factory a mid-period decision or compare with a known history."
+    },
+    {
+      "id": "model:batch-storage",
+      "status": "scenario",
+      "title": "The history begins empty and exposure accumulates continuously between deliveries",
+      "test": "Test the interval by moving the whole delivery to the calculated interior time."
+    },
+    {
+      "id": "model:kit-market",
+      "status": "scenario",
+      "title": "An allocation has to clear both buyers and every unsold price",
+      "test": "Enumerate deviations by both agents at the candidate prices."
+    },
+    {
+      "id": "claim:batch-range",
+      "status": "conditional",
+      "title": "Every terminal stock between the all-early and all-late outcomes occurs",
+      "test": "Verify a realizing history including the zero-stock case."
+    },
+    {
+      "id": "claim:kit-optimum",
+      "status": "conditional",
+      "title": "The best of guaranteed stock and the top single bid is a sharp maximin value",
+      "test": "Change the commitment date and allow mid-period sales."
+    },
+    {
+      "id": "claim:kit-equilibrium",
+      "status": "conditional",
+      "title": "A market can have the same efficient winner for every delivery schedule and still lose price support",
+      "test": "Change only the second repair valuation and test a common price vector."
+    },
+    {
+      "id": "claim:kit-timing",
+      "status": "conditional",
+      "title": "The compiled rule beat the first decision-correct RK4 grid but the integer rule in C was faster",
+      "test": "Time an independent implementation on fresh grids with more ties."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/clearing.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/clearing.py",
+        "research/trade-stop/test_clearing.py",
+        "research/trade-stop/clearing-times.json",
+        "research/trade-stop/clearing-readings.json",
+        "research/trade-stop/clearing-search.json",
+        "data/evidence.py",
+        "releases/clearing-v1.json",
+        "research/trade-stop/clearing_bench.py",
+        "research/trade-stop/clearing_bench.c",
+        "research/trade-stop/clearing_bench.lean.in",
+        "research/trade-stop/clearing-protocol.md"
+      ],
+      "locator": "research/trade-stop/clearing.md#reproduction",
+      "reason": "The release fixes the studies, input versions and their verification code."
+    },
+    {
+      "source": "research/trade-stop/clearing.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/stock-fit.md",
+        "research/trade-stop/policy-proof.md",
+        "research/trade-stop/clearing-readings.json#/documents/immler",
+        "research/trade-stop/clearing-readings.json#/documents/maxsat",
+        "research/trade-stop/clearing-readings.json#/documents/cert",
+        "research/trade-stop/clearing-readings.json#/documents/auction"
+      ],
+      "locator": "research/trade-stop/clearing.md#relation-to-other-work",
+      "reason": "Earlier proofs show path comparison and decision bounds. The two-bidder values come from Example 1.1, while solver comparisons supply methodological context."
+    },
+    {
+      "source": "model:batch-storage",
+      "relation": "uses",
+      "targets": [
+        "proofs/ResearchLab/Economics/Decay.lean",
+        "lean:ResearchLab.Decay.Clock",
+        "lean:ResearchLab.Decay.Flow",
+        "lean:ResearchLab.Decay.Run",
+        "lean:ResearchLab.Decay.keep"
+      ],
+      "locator": "research/trade-stop/clearing.md#exact-range-of-histories",
+      "reason": "The path semantics retains total deliveries and exposure."
+    },
+    {
+      "source": "model:batch-storage",
+      "relation": "assumes",
+      "targets": [
+        "assumption:batch-decay"
+      ],
+      "locator": "research/trade-stop/clearing.md#exact-range-of-histories",
+      "reason": "The exact reduction requires the specified loss law."
+    },
+    {
+      "source": "model:kit-market",
+      "relation": "uses",
+      "targets": [
+        "proofs/ResearchLab/Economics/KitMarket.lean",
+        "proofs/Studies/Clearing.lean",
+        "lean:ResearchLab.KitMarket.Hard",
+        "lean:ResearchLab.KitMarket.Sale",
+        "lean:ResearchLab.KitMarket.score",
+        "lean:ResearchLab.KitMarket.Clears"
+      ],
+      "locator": "research/trade-stop/clearing.md#allocation-and-equilibrium",
+      "reason": "The hard clauses, objective and price conditions are explicit."
+    },
+    {
+      "source": "model:kit-market",
+      "relation": "assumes",
+      "targets": [
+        "assumption:kit-bids"
+      ],
+      "locator": "research/trade-stop/clearing.md#allocation-and-equilibrium",
+      "reason": "A losing part may be a buyer’s next best substitute."
+    },
+    {
+      "source": "research/trade-stop/clearing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:batch-range"
+      ],
+      "locator": "research/trade-stop/clearing.md#exact-range-of-histories",
+      "reason": "Combining clocks and postponing a batch yields both directions."
+    },
+    {
+      "source": "claim:batch-range",
+      "relation": "uses",
+      "targets": [
+        "model:batch-storage"
+      ],
+      "locator": "research/trade-stop/clearing.md#exact-range-of-histories",
+      "reason": "Combining clocks and postponing a batch yields both directions."
+    },
+    {
+      "source": "claim:batch-range",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Decay.nonneg",
+        "lean:ResearchLab.Decay.solution",
+        "lean:ResearchLab.Decay.ordered",
+        "lean:ResearchLab.Decay.endpoint",
+        "lean:ResearchLab.Decay.regular",
+        "lean:ResearchLab.Decay.monotone",
+        "lean:ResearchLab.Decay.merge",
+        "lean:ResearchLab.Decay.later",
+        "lean:ResearchLab.Decay.bounds",
+        "lean:ResearchLab.Decay.step",
+        "lean:ResearchLab.Decay.choose",
+        "lean:ResearchLab.Decay.reachable"
+      ],
+      "locator": "research/trade-stop/clearing.md#exact-range-of-histories",
+      "reason": "Combining clocks and postponing a batch yields both directions."
+    },
+    {
+      "source": "research/trade-stop/clearing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:kit-optimum"
+      ],
+      "locator": "research/trade-stop/clearing.md#allocation-and-equilibrium",
+      "reason": "The all-early delivery history is adverse for every feasible assignment."
+    },
+    {
+      "source": "claim:kit-optimum",
+      "relation": "uses",
+      "targets": [
+        "claim:batch-range",
+        "model:kit-market",
+        "lean:Studies.Clearing.buy"
+      ],
+      "locator": "research/trade-stop/clearing.md#allocation-and-equilibrium",
+      "reason": "The all-early delivery history is adverse for every feasible assignment."
+    },
+    {
+      "source": "claim:kit-optimum",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.KitMarket.forms",
+        "lean:ResearchLab.KitMarket.optimum",
+        "lean:Studies.Clearing.solve",
+        "lean:Studies.Clearing.buy_iff",
+        "lean:Studies.Clearing.guarantee"
+      ],
+      "locator": "research/trade-stop/clearing.md#allocation-and-equilibrium",
+      "reason": "The all-early delivery history is adverse for every feasible assignment."
+    },
+    {
+      "source": "claim:kit-optimum",
+      "relation": "assumes",
+      "targets": [
+        "assumption:kit-commitment"
+      ],
+      "locator": "research/trade-stop/clearing.md#allocation-and-equilibrium",
+      "reason": "The planner makes one advance allocation."
+    },
+    {
+      "source": "research/trade-stop/clearing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:kit-equilibrium"
+      ],
+      "locator": "research/trade-stop/clearing.md#a-losing-bid-changes-the-outcome",
+      "reason": "The sum of the losing bids governs kit pricing despite an unchanged maximum."
+    },
+    {
+      "source": "claim:kit-equilibrium",
+      "relation": "uses",
+      "targets": [
+        "claim:kit-optimum",
+        "research/trade-stop/clearing-readings.json#/documents/auction"
+      ],
+      "locator": "research/trade-stop/clearing.md#a-losing-bid-changes-the-outcome",
+      "reason": "The sum of the losing bids governs kit pricing despite an unchanged maximum."
+    },
+    {
+      "source": "claim:kit-equilibrium",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.KitMarket.equilibrium",
+        "lean:ResearchLab.KitMarket.part_price",
+        "lean:ResearchLab.KitMarket.kit_price",
+        "lean:Studies.Clearing.robust_price",
+        "lean:Studies.Clearing.switch",
+        "lean:Studies.Clearing.timing",
+        "lean:Studies.Clearing.alternative"
+      ],
+      "locator": "research/trade-stop/clearing.md#a-losing-bid-changes-the-outcome",
+      "reason": "The sum of the losing bids governs kit pricing despite an unchanged maximum."
+    },
+    {
+      "source": "research/trade-stop/clearing.md",
+      "relation": "reports",
+      "targets": [
+        "claim:kit-timing"
+      ],
+      "locator": "research/trade-stop/clearing.md#speed-and-independent-checks",
+      "reason": "All decisions and errors are checked independently. Time includes the language-specific inner loops."
+    },
+    {
+      "source": "claim:kit-timing",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/clearing_bench.py",
+        "research/trade-stop/clearing_bench.c",
+        "research/trade-stop/clearing_bench.lean.in",
+        "lean:Studies.Clearing.buy",
+        "field:research/trade-stop/clearing-times.json#/triples",
+        "field:research/trade-stop/clearing-times.json#/ties",
+        "field:research/trade-stop/clearing-times.json#/yes",
+        "field:research/trade-stop/clearing-times.json#/summary/lean/ns_per_query/1",
+        "field:research/trade-stop/clearing-times.json#/summary/2/ns_per_query/1",
+        "field:research/trade-stop/clearing-times.json#/summary/-1/ns_per_query/1"
+      ],
+      "locator": "research/trade-stop/clearing.md#speed-and-independent-checks",
+      "reason": "All decisions and errors are checked independently. Time includes the language-specific inner loops."
+    }
+  ]
+}

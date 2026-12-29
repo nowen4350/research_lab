@@ -15,6 +15,8 @@ For a warm checkout run only `just verify-proofs`. It builds [ResearchLab](Resea
 
 For the [inventory paper](../research/trade-stop/stock-fit.md), include `Mathlib.Analysis.ODE.Gronwall Mathlib.Analysis.SpecialFunctions.ExpDeriv Mathlib.Analysis.Calculus.Deriv.Pow Mathlib.Analysis.Calculus.Deriv.Inv` in the cache command above. The [path comparison](ResearchLab/Economics/Stock.lean) and [least-squares application](Studies/StockFit.lean) compare every point of the trajectory with two rational functions.
 
+For [inventory and pricing](../research/trade-stop/clearing.md), [Decay](ResearchLab/Economics/Decay.lean) composes exact solutions across deliveries. [KitMarket](ResearchLab/Economics/KitMarket.lean) classifies all price equilibria, and [Clearing](Studies/Clearing.lean) proves the allocation chosen before delivery timing resolves. [Converter](Studies/Converter.lean) proves the continuous operating and geometry bounds for the [buck–boost candidate](../research/capital-worlds/converter.md). The separate CAD checks verify the saved artifacts.
+
 ## Trace and revise a proof
 
 [Policy proofs](../research/trade-stop/policy-proof.md) compare path invariance, a deadline game and optimal exercise. The [envelope theorem](ResearchLab/Decision/ExerciseBound.lean) bounds a plan at any finite horizon using two local inequalities. `just verify-policy-proof` checks small cases independently.
