@@ -1177,6 +1177,10 @@ verify-magnet-balance:
 verify-magnet-balance-data root=".local/trade-balance/v1":
     PYTHONPATH=. uv run --locked --offline python research/reallocation/magnet_balance.py {{quote(root)}}/input
 
+# The three selected case reports are not observations of US deliveries.
+verify-magnet-cases-data root=".local/trade-balance/v1":
+    PYTHONPATH=. uv run --locked --offline python research/reallocation/magnet_cases.py {{quote(root)}}/checks
+
 # Extra Japanese supply relative to a prior monthly production and inventory path.
 verify-magnet-window:
     PYTHONPATH=. python3 research/reallocation/magnet_window.py
