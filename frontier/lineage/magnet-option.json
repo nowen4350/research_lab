@@ -1,0 +1,238 @@
+{
+  "nodes": [
+    {
+      "id": "claim:magnet-gate",
+      "title": "The named MP route does not document an extra finished LYRIQ lot by September 2025",
+      "status": "observed",
+      "test": "Require dated program approval and a free lot after allocations. Check metal, trial output, finished magnets and program acceptance separately."
+    },
+    {
+      "id": "claim:magnet-reset",
+      "title": "China-origin US sintered NdFeB articles rose in 2025 but kg fell. The April-reset kg gap at year end was 200,014.",
+      "status": "observed",
+      "test": "Repeat the monthly and annual extractions for 8505110070. Check origin sums, both quantity fields, consumption and reset months. Obtain matched grade shares and orders."
+    },
+    {
+      "id": "evidence:magnet-program",
+      "title": "MY2025 LYRIQ motor configurations and quarterly US deliveries",
+      "status": "observed",
+      "test": "Read EPA applications 61430 and 61535 by motor position. Reconcile the 2025 GM quarters with the reprints and year to date columns."
+    },
+    {
+      "id": "evidence:magnet-flow",
+      "title": "April controls and monthly USA Trade Online observations for the sintered category",
+      "status": "observed",
+      "test": "Repeat the four request bodies and compare tariff suffix, second quantity, coverage and dates. Identify the subset requiring a license before assigning exposure."
+    },
+    {
+      "id": "assumption:magnet-transfer",
+      "title": "Quarterly sales stand in for expiring plant orders and a capped monthly import ratio scales complete releases to both plants",
+      "status": "scenario",
+      "test": "Replace with model-specific production, order timestamps, approved recipes, inventories and actual joint releases. Check whether the same upstream shock reaches each lot."
+    },
+    {
+      "id": "assumption:magnet-institution",
+      "title": "One setup, shared execution, linear lost sales, binding second price, common conditional forecast and fixed participation",
+      "status": "scenario",
+      "test": "Check title and payment at failure, information timing, alternative loads, qualification dates and entry costs. Let a rival withdraw after seeing the preparation."
+    },
+    {
+      "id": "model:magnet-campaign",
+      "title": "Three preparation decisions with contingent exercise for one finishing line and two production calendars",
+      "status": "scenario",
+      "test": "Check the joint forecast before bidding, settle only one lot, exhaust tiny independent production programs and reprice the same offer under shared failure."
+    },
+    {
+      "id": "claim:magnet-threshold",
+      "title": "The standard commitment minimizes deterministic worst regret at 308. The least of three competing uses selects the action at a threshold of 400.",
+      "status": "conditional",
+      "test": "Open the rival calendar after stopping, verify the coupled upper bounds and witnesses, vary each critical use independently, and check exact equality."
+    },
+    {
+      "id": "claim:magnet-entry",
+      "title": "Changing the commitment order can shift 305 sales to A while displacing 442 at B",
+      "status": "conditional",
+      "test": "Check backward induction on the known profile with 2025 pulls and the open interval of B entry costs between 137 and 442."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/capital-worlds/magnets.md",
+      "relation": "reports",
+      "targets": ["claim:magnet-gate", "claim:magnet-reset", "claim:magnet-threshold", "claim:magnet-entry"],
+      "locator": "research/capital-worlds/magnets.md",
+      "reason": "Separate observed constraints, conditional procurement and strategic response."
+    },
+    {
+      "source": "claim:magnet-gate",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-program",
+        "research/capital-worlds/magnet-files.json#/documents/chrysler.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/stellantis25.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/nio.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/spring.html",
+        "research/capital-worlds/magnet-files.json#/documents/mp22.html",
+        "research/capital-worlds/magnet-files.json#/documents/mptrial.html",
+        "research/capital-worlds/magnet-files.json#/documents/mpq225.html",
+        "research/capital-worlds/magnet-files.json#/documents/mpfy25.html",
+        "research/capital-worlds/magnet-files.json#/documents/gm26.html",
+        "research/capital-worlds/magnet-files.json#/documents/mpq3.html",
+        "research/capital-worlds/magnet-files.json#/documents/mp10q.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/evac.html",
+        "research/capital-worlds/magnet_case.py",
+        "research/capital-worlds/magnet-graph.json"
+      ],
+      "locator": "research/capital-worlds/magnets.md#what-the-graph-identifies",
+      "reason": "Compare candidate programs, tracing the MP agreement through metal deliveries and the later customer qualification. Preserve the incomplete Chrysler link."
+    },
+    {
+      "source": "evidence:magnet-program",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/magnet-files.json#/documents/epaRWD.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/awd.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/q225.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/q325.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/q226.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/q326.pdf",
+        "research/capital-worlds/magnet_sources.py"
+      ],
+      "locator": "research/capital-worlds/magnets.md#what-the-graph-identifies",
+      "reason": "Read vehicle configurations and aggregate model deliveries independently of magnet sourcing."
+    },
+    {
+      "source": "evidence:magnet-flow",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/magnet-files.json#/documents/mofcom_en.html",
+        "research/capital-worlds/magnet-files.json#/documents/faq.html",
+        "research/capital-worlds/magnet-files.json#/documents/methods.html",
+        "research/capital-worlds/magnet-files.json#/documents/quality.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/h23.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/h24.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/h25.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/h26.pdf",
+        "research/capital-worlds/magnet-files.json#/documents/origins.json",
+        "research/capital-worlds/magnet-files.json#/documents/annual.json",
+        "research/capital-worlds/magnet-files.json#/documents/monthly.json",
+        "research/capital-worlds/magnet-files.json#/documents/broad.json",
+        "research/capital-worlds/magnet-files.json#/documents/partners.json",
+        "research/capital-worlds/magnet_sources.py",
+        "research/capital-worlds/steel_balance_census.py",
+        "data/evidence.py"
+      ],
+      "locator": "research/capital-worlds/magnets.md#what-crossed-the-border",
+      "reason": "Distinguish the controlled composition from the statistical category. Check counts and kg separately across requests and basic tariff editions."
+    },
+    {
+      "source": "claim:magnet-reset",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-flow",
+        "research/capital-worlds/magnet-graph.json",
+        "research/capital-worlds/steel_balance_buffer.py"
+      ],
+      "locator": "research/capital-worlds/magnets.md#what-crossed-the-border",
+      "reason": "Use the peak prefix deficit against a seasonal repeat for the narrower US tariff suffix."
+    },
+    {
+      "source": "research/capital-worlds/magnets.md",
+      "relation": "uses",
+      "targets": ["research/leverage/trade.md", "research/leverage/shipments.json"],
+      "locator": "research/capital-worlds/magnets.md#what-crossed-the-border",
+      "reason": "Compare the earlier broad windows and report the annual level discrepancy separately from the suffix calculation."
+    },
+    {
+      "source": "model:magnet-campaign",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-program", "evidence:magnet-flow",
+        "research/capital-worlds/magnet-graph.json",
+        "research/capital-worlds/magnet_case.py",
+        "research/capital-worlds/magnet_market.py",
+        "research/capital-worlds/world_kernel.py"
+      ],
+      "locator": "research/capital-worlds/magnets.md#one-campaign-and-two-buyers",
+      "reason": "Compile a scenario from design counts and monthly measurements. Normalize joint weights before either firm bids."
+    },
+    {
+      "source": "model:magnet-campaign",
+      "relation": "assumes",
+      "targets": ["assumption:magnet-transfer", "assumption:magnet-institution"],
+      "locator": "research/capital-worlds/magnets.md#one-campaign-and-two-buyers",
+      "reason": "The exposure and market rules are designed stress cases. Neither the approval record nor the tariffs identify them."
+    },
+    {
+      "source": "claim:magnet-threshold",
+      "relation": "uses",
+      "targets": [
+        "model:magnet-campaign",
+        "research/capital-worlds/slot_bound.py",
+        "research/capital-worlds/magnets.py",
+        "research/capital-worlds/magnet-results.json",
+        "research/capital-worlds/test_magnet_market.py",
+        "research/capital-worlds/test_magnet_case.py",
+        "lean:Studies.MagnetOption.rows"
+      ],
+      "locator": "research/capital-worlds/magnets.md#the-stopping-rule",
+      "reason": "Score paired changes at common laws, query only decision-relevant continuations and match the numerical inputs to checked schedules."
+    },
+    {
+      "source": "claim:magnet-threshold",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.ExtraStock.shortage", "lean:ResearchLab.ExtraStock.remaining",
+        "lean:ResearchLab.ExtraStock.bracket", "lean:ResearchLab.ExtraStock.earlier",
+        "lean:ResearchLab.SlotOption.can_pass", "lean:ResearchLab.SlotOption.at_atom",
+        "lean:ResearchLab.SlotOption.clipped", "lean:ResearchLab.SlotOption.substitute",
+        "lean:ResearchLab.SlotOption.separated",
+        "lean:Studies.MagnetOption.profile", "lean:Studies.MagnetOption.localBounds",
+        "lean:Studies.MagnetOption.schedules", "lean:Studies.MagnetOption.intermediate",
+        "lean:Studies.MagnetOption.guard", "lean:Studies.MagnetOption.unique",
+        "lean:Studies.MagnetOption.reference", "lean:Studies.MagnetOption.threshold",
+        "lean:Studies.MagnetOption.priced"
+      ],
+      "locator": "research/capital-worlds/magnets.md#what-lean-certifies",
+      "reason": "No overflow, common opposing values and an observable signal allow a surplus bound for every joint law. Check separation and the boundary case."
+    },
+    {
+      "source": "claim:magnet-entry",
+      "relation": "uses",
+      "targets": [
+        "evidence:magnet-program", "evidence:magnet-flow",
+        "research/capital-worlds/magnet_market.py",
+        "research/capital-worlds/magnets.py",
+        "research/capital-worlds/test_magnet_case.py",
+        "research/capital-worlds/magnet-results.json"
+      ],
+      "locator": "research/capital-worlds/magnets.md#how-the-answer-breaks",
+      "reason": "Use the same physical paths and truthful bids with endogenous participation. The fixed-participation threshold need not hold."
+    },
+    {
+      "source": "claim:magnet-entry",
+      "relation": "assumes",
+      "targets": ["assumption:magnet-transfer"],
+      "locator": "research/capital-worlds/magnets.md#how-the-answer-breaks",
+      "reason": "The illustrative point forecast uses the same delivery and release proxies."
+    },
+    {
+      "source": "research/capital-worlds/magnets.md",
+      "relation": "uses",
+      "targets": ["research/capital-worlds/magnet-files.json", "research/capital-worlds/trade_forecast_data.py"],
+      "locator": "research/capital-worlds/magnets.md#replay",
+      "reason": "Check all originals and exact request hashes offline using the shared input checks."
+    },
+    {
+      "source": "research/capital-worlds/magnets.md",
+      "relation": "context",
+      "targets": [
+        "q:capacity.cumulative", "q:capacity.graph", "research/production-graph/product_graph.py",
+        "research/capital-worlds/world_kernel.md", "research/capital-worlds/objection-supply.md",
+        "research/trade-stop/selection.md"
+      ],
+      "locator": "research/capital-worlds/magnets.md#replay",
+      "reason": "The graph format, shared line and timing challenge extend earlier examples. Matched orders and firm exposure remain unresolved."
+    }
+  ]
+}
