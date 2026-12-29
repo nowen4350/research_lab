@@ -1,0 +1,25 @@
+# Does a monthly signal work on Japanese national lines?
+
+This is a new retrospective challenge after the [BACI benchmark](trade_signal_protocol.md) failed on full coverage. We have seen those scores through 2024, the Japanese 2022–24 national data and the 2025 catalogue. We have not fetched the 2025 Japanese national files. Commit this protocol and the [fitting code](trade_signal_japan.py), then the probability digest, before downloading them. The question concerns a different buyer country and an additional year. The 2025 declarations are outside the BACI years. Earlier Japanese declarations may also have contributed to BACI.
+
+## Screen
+
+Use [Japan Ministry of Finance, Commodity by Country](https://www.customs.go.jp/toukei/info/tsdl_e.htm), import, December fixed files. Select sections VI, VII, XV, XVI, XVII and XVIII (chapters 28–40 and 72–92) to include industrial materials, machinery, vehicles and instruments. Include all numeric national nine-digit codes in those sections with second unit KG, US shipments of at least 10,000 kg and value of at least 10,000 thousands of yen at baseline. No tariff or Census industry match. This is an industrial comparison sample, including some unprocessed products.
+
+Sum all non-US origins on the same code. Verify all three annual fields against the twelve monthly fields in every row. Respect reported zeros, even though small shipments can round down. Exclude masked codes and flag chapters with masking. Require a matching code and unit pair at scoring. A missing US route on such a line is zero. Missing lines stay unknown. Use reported kilograms and, separately, first unit NO when available. No conversion from price or mass to item counts. Fixed files are retrospective, without reconstructing first publication dates.
+
+## Models
+
+Apply the [same loss and offset thresholds](trade_signal_protocol.md#population-and-timing). Fit on outcomes ending in 2024, using 2022 and 2023 inputs. Score all eligible 2024 lines for 2025, using 2023 and 2024 inputs. No 2025 predictor, tuning or refit. For the following-year outcome use the 2023–24 losses, including exits, and the observed full status in 2024. Compare a pooled probability with two probabilities by earlier full status, both trained on follow-up in 2024 to losses in 2023.
+
+- Compare the Japanese pooled training rate, rates for US mass shares below 5%, from 5% up to 20% and at least 20%, and a model using local flows. For full coverage also compare the earlier China training rates in those bands and a mechanical benchmark. For each positive-outside-base Japanese training loss draw its paired proportional US loss d and outside growth g. For the new line with baseline masses U and A count how often gA ≥ dU, keeping the pair intact. Use the pooled rate if A is zero.
+- Local uses prior-year US mass share, log(0.01 + A/U), log US mass, log US unit value, US value share, symmetric changes in US and outside mass (zero with missing history), a history gap marker and chapter indicators. Monthly adds log one plus the number of outside suppliers with positive kg, HHI, mass shares near US unit value, present in at least nine months and present in the previous year, the smallest month's fraction relative to an average month, mean absolute deviation relative to an average month and the fourth-quarter share. Use the same standardized ridge logistic fit and probability rounding as before.
+
+Primary comparison is the monthly model versus the strongest simple alternative for full annual kilogram coverage conditional on a US loss. Require 0.002 Brier improvement with positive 2.5th percentile across 5,000 HS4 family resamples (NumPy default_rng 301, preserving all siblings and reselecting the best baseline). Report all errors, within-chapter ranking and removal of each industrial section. Other outcomes and filters are secondary. No claim of independent economic shocks across families.
+
+## Harder physical tests
+
+- Among codes reporting both NO and KG, count how often the US declines by 30% in both measures and how often apparent full coverage holds in both. Report disagreements and cases without a measured count loss separately.
+- For annual losses require that cumulative non-US gains also cover any cumulative US losses at each quarter end relative to the same months a year earlier. Also count coverage in each US-down quarter separately. No opening inventory. These are timing stresses without order data.
+- Aggregate to six digits only when all national sublines of a group have unchanged membership and units in both years and report KG. Compare annual full coverage to a requirement that each losing subline have its own offset, even for a small decline. Keep single-line and multiple-line groups separate. No inference about within-line compatibility.
+- Report attrition, the effect of excluding masked chapters and following-year retention and catch-up against a fixed original gap. Even a strict pass has no information on plant ownership, approved substitutions, end use, extra capacity or the trigger for a loss.
