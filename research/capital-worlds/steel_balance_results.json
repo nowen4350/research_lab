@@ -364,7 +364,7 @@
       24383
     ]
   },
-  "input_paths": 160,
+  "input_paths": 173,
   "proxy_signed_gap_short_tons": {
     "2021-2022": {
       "all": -40768,
@@ -453,7 +453,7 @@
       }
     },
     "comparisons": 82,
-    "d2_difference_millinettons": [
+    "d2_difference_thousandths_of_net_ton": [
       113810,
       -43664,
       859,
@@ -482,6 +482,13 @@
       }
     },
     "selected_two_coatings_china_falls": 7,
+    "sima": {
+      "absolute_difference_kg": 41453,
+      "census_rows": 80,
+      "china_2022_h1_kg": 113826309,
+      "china_2022_kg": 183440852,
+      "differences": 2
+    },
     "top_unmatched": [
       [
         "C29",
@@ -496,7 +503,39 @@
         11051121
       ]
     ],
-    "yoy_two_coatings_millinettons_china_rest": {
+    "two_coatings_fiscal_ending_march_net_tons": {
+      "2022": {
+        "all_steel_offset_months": 3,
+        "both": 1319058.234,
+        "china": 161377.276,
+        "other": 1157680.958
+      },
+      "2023": {
+        "all_steel_offset_months": 1,
+        "both": 1412493.129,
+        "china": 207203.154,
+        "other": 1205289.975
+      },
+      "2024": {
+        "all_steel_offset_months": 1,
+        "both": 963155.931,
+        "china": 24893.689,
+        "other": 938262.242
+      },
+      "2025": {
+        "all_steel_offset_months": 5,
+        "both": 1481844.509,
+        "china": 138030.883,
+        "other": 1343813.626
+      },
+      "2026": {
+        "all_steel_offset_months": 1,
+        "both": 1478410.883,
+        "china": 121843.875,
+        "other": 1356567.008
+      }
+    },
+    "yoy_two_coatings_thousandths_of_net_ton_china_rest": {
       "2020": [
         -6307529,
         77685702
@@ -627,27 +666,60 @@
       }
     }
   },
-  "us_steel_north_america_thousand_net_tons_2019_to_2023": {
+  "us_steel_north_america_thousand_net_tons_2019_to_2024": {
     "all": [
       11469,
       9175,
       11692,
       11183,
-      11608
+      11608,
+      10628
     ],
+    "incomparable_2014_15_change": -595,
     "packaging": [
       652,
       913,
       959,
       706,
-      571
+      571,
+      364
     ],
     "transport": [
       2620,
       2012,
       2372,
       2631,
-      2893
+      2893,
+      3403
     ]
+  },
+  "user_check": {
+    "2024": {
+      "agree": true,
+      "pie_pct": 81.3,
+      "primary_lb": 241149992,
+      "steel_lb": 196000000,
+      "table_share_pct": 81.277
+    },
+    "2025": {
+      "agree": false,
+      "other_change_lb": -1914540,
+      "pie_pct": 81.3,
+      "primary_lb": 198112727,
+      "steel_change_lb": -41122725,
+      "steel_change_pct": -20.981,
+      "steel_lb": 154877275,
+      "table_share_pct": 78.176
+    },
+    "2026": {
+      "agree": true,
+      "other_change_lb": -2006238,
+      "pie_pct": 82.5,
+      "primary_lb": 235686601,
+      "steel_change_lb": 39580112,
+      "steel_change_pct": 25.556,
+      "steel_lb": 194457387,
+      "table_share_pct": 82.507
+    }
   }
 }

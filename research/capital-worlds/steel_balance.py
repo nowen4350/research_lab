@@ -19,6 +19,7 @@ from steel_balance_sources import (
     verify,
 )
 from steel_balance_trade import trade
+from steel_balance_users import packer, producer, service_evidence
 from trade_forecast_data import check
 
 PUBLIC = HERE / "steel_balance_results.json"
@@ -163,7 +164,8 @@ def unfilled(target, received, replacement=0, stock=0, need_cut=0):
 def build(root):
     n = verify(root)
     d = surveys(root / NEW)
-    screening = trade(root / OLD, d["china_d2"], d["hts"])
+    screening = trade(root / OLD, d["china_d2"], d["hts"], root / NEW / "simalong.xlsx")
+    service_evidence(root / NEW)
     flows = importer_flows(d)
     single, double = map(subset, (d["single"], d["double"]))
     us, cans, (nominal, receipt) = customers(root / NEW)
@@ -188,7 +190,8 @@ def build(root):
         "tccss_annual_short_tons_2021_to_2023": d["national"],
         "food_million_cans_human_pet_total": cans,
         "proxy_signed_gap_short_tons": stress(d["national"], cans),
-        "us_steel_north_america_thousand_net_tons_2019_to_2023": us,
+        "us_steel_north_america_thousand_net_tons_2019_to_2024": producer(root / NEW, us),
+        "user_check": packer(root / NEW),
         "reported_supplier_tons": {
             "nominal_gap": gap,
             "gap_at_10pct_below": unfilled(nominal * 9 // 10, receipt),

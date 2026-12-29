@@ -32,9 +32,17 @@ def pins():
     ledger_path = HERE / old["ledger"]
     check(digest(ledger_path) == old["sha256"], "Reference ledger changed")
     docs = json.loads(ledger_path.read_text())["documents"]
-    index = json.loads((HERE / "trade_forecast_inputs.json").read_text())["documents"]
+    index_path = HERE / old["index"]
+    check(
+        digest(index_path) == old["index_sha256"] and Path(ARCHIVE).name == old["index_file"],
+        "Catalog ledger changed",
+    )
+    index = json.loads(index_path.read_text())["documents"]
+    rec = ledger["transcription"]
+    check(set(ledger["documents"]) == set(ledger["retrieved_utc"]), "Missing retrieval receipt")
     return {
-        ARCHIVE: index["steel_hist.html"][1],
+        ARCHIVE: index[old["index_file"]][1],
+        str(NEW / rec["file"]): rec["sha256"],
         **{str(OLD / n): docs[n][1] for n in inherited()},
         **{str(NEW / n): v[1] for n, v in ledger["documents"].items()},
     }
