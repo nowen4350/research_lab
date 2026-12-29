@@ -18,6 +18,8 @@ This study separates three questions. What crossed a border, what could replace 
 
 [What if buyers order early after a short shipment?](order-agents.md) Compare the effect of one buyer reacting with all buyers following suit. Run `just verify-order-agents` for the small examples and `just replay order-agents-v1 order-agents-data` for the network and evidence.
 
+[When can a proof replace a simulation?](policy-proof.md) See when early orders have no physical effect, when a fair coin achieves 95% of the best delivery guarantee and how a price tree reveals future information by mistake. Run `just verify-policy-proof` for the exact examples and `just verify-proofs` for the general results.
+
 ## If trade stopped tomorrow
 
 Illustrations using the earlier patterns of trade as a requirement. No claim that a stop will happen, that any government will choose a particular action or that firms follow the model.

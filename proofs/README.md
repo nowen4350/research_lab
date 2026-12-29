@@ -15,6 +15,8 @@ For a warm checkout run only `just verify-proofs`. It builds [ResearchLab](Resea
 
 ## Trace and revise a proof
 
+[Policy proofs](../research/trade-stop/policy-proof.md) compare path invariance, a deadline game and optimal exercise. The [envelope theorem](ResearchLab/Decision/ExerciseBound.lean) bounds a plan at any finite horizon using two local inequalities. `just verify-policy-proof` checks small cases independently.
+
 For a worked example follow [the Texas report](../research/data-centers/texas.md#what-the-measured-peaks-bound) through [the graph](../frontier/lineage/peaks.json). Run `just verify-operators .local` for the nine archived sources. During `just verify-proofs`, [CheckPeak.lean](CheckPeak.lean) reads the published integer MW, hours and MWh and checks that `Studies.DataCenters.november_peak_bound` actually yields those bounds. Its input is the public aggregate. Verifying what the meters cover remains a separate task.
 
 [Expansion](ResearchLab/Economics/Expansion.lean) derives the funding ceiling directly from the bill and solves for an optional project's price. [The two sites](Studies/Expansion.lean) show why an advantage in final output need not imply a larger response to a price drop. See [the assumptions and numerical checks](../research/productive-capacity/expansion.md).

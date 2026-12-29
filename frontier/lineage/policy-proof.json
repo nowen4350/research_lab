@@ -1,0 +1,524 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:current-book",
+      "status": "scenario",
+      "title": "Suppliers verify current claims before advances, cap diversion at original orders and start without advance credit",
+      "test": "Test both rule changes separately and check whether a rejected bid changes future capacity."
+    },
+    {
+      "id": "model:protected-path",
+      "status": "scenario",
+      "title": "Suppliers ration original route quantities and production responds only to actual shipments, time and the physical state",
+      "test": "Compare route deliveries and credit for every policy, including the first period and zero available supply."
+    },
+    {
+      "id": "claim:protected-path",
+      "status": "conditional",
+      "title": "With current priority and the original ceiling, all early bidding policies give identical delivery and production paths",
+      "test": "Compare a pooled claim and an uncapped surplus with the fixed schedule."
+    },
+    {
+      "id": "assumption:retry-private",
+      "status": "scenario",
+      "title": "Current choices are independent given public failed moves, and a matched line delivers with conditional probability at least three quarters or one half",
+      "test": "Let the allocator see the draw and compare a predictable rule. Look for failure streaks below the conditional floors."
+    },
+    {
+      "id": "assumption:retry-outage",
+      "status": "scenario",
+      "title": "An independent 10% closure either resets each round or lasts the whole episode",
+      "test": "Compare runs of missed deliveries across buyers at a common supplier. A persistent outage changes the conditional law after a miss."
+    },
+    {
+      "id": "model:retry-game",
+      "status": "scenario",
+      "title": "A buyer and allocator choose which single line to use under an adversarial deadline",
+      "test": "Compare a fair mix with the equalizing mix and enumerate two rounds of adaptive rules."
+    },
+    {
+      "id": "claim:retry-fraction",
+      "status": "conditional",
+      "title": "The fair coin guarantees 95% of the optimal worst-case value from eight attempts onward and less than 90% service at eight",
+      "test": "Find a legal response beating the upper bound or a conditional failure path invalidating the lower one."
+    },
+    {
+      "id": "claim:retry-outage",
+      "status": "conditional",
+      "title": "A persistent closure gives a higher relative score and lower service than a fresh risk at every attempt in the eight-round case",
+      "test": "Move the common probability from each conditional step to a single initial draw and recompute each absolute guarantee."
+    },
+    {
+      "id": "assumption:exercise-information",
+      "status": "scenario",
+      "title": "Only waiting reveals the next price and private lotteries give no information about that price",
+      "test": "Compare admissible plans with a program that chooses after observing the final move."
+    },
+    {
+      "id": "model:option-exercise",
+      "status": "scenario",
+      "title": "A single exercise payoff and a discounted binary recursion price every finite adapted strategy",
+      "test": "Enumerate the five pure plans independently and compare expiry-only and anticipative rules."
+    },
+    {
+      "id": "claim:put-preview",
+      "status": "conditional",
+      "title": "Every admissible plan in the two-step put earns at most 15.60, while access to the last price before deciding yields 17",
+      "test": "Check both date-one decisions and the information available before each comparison."
+    },
+    {
+      "id": "assumption:put-reciprocal",
+      "status": "scenario",
+      "title": "The discounted expected reciprocal of the next positive price is no greater than the current reciprocal",
+      "test": "Keep the discounted mean equal to spot but allow a jump to 130 or a drop to 10/3 with equal probabilities."
+    },
+    {
+      "id": "model:put-bound",
+      "status": "scenario",
+      "title": "A reciprocal upper bound dominates an American put payoff now and after one further move",
+      "test": "Vary the horizon and try one-step rare upside jumps approaching the uniform limit."
+    },
+    {
+      "id": "claim:put-bound",
+      "status": "conditional",
+      "title": "Immediate exercise at 60 secures a sharp uniform 96% for a strike of 100 under the reciprocal condition at every positive price",
+      "test": "Raise the target above 96% and shrink the probability of the upside jump. Then drop the reciprocal condition and test 95%."
+    },
+    {
+      "id": "claim:put-continuation",
+      "status": "conditional",
+      "title": "At 60 under the example price law, exercise pays 40 and waiting is worth at most 37.50 at every finite positive horizon",
+      "test": "Change the multipliers or discount, recheck the reciprocal condition and recompute the one-step ceiling at both possible next prices."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/policy_proof.py",
+        "research/trade-stop/test_policy_proof.py",
+        "research/trade-stop/policy-proof.json",
+        "releases/policy-proof-v1.json",
+        "data/evidence.py"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#replay",
+      "reason": "The driver reports exact rational pairs. Tests evaluate independent cases and the named release freezes code and readings."
+    },
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/policy-readings.json",
+        "research/trade-stop/policy-readings.json#/documents/games",
+        "research/trade-stop/policy-readings.json#/documents/put",
+        "research/trade-stop/policy-readings.json#/documents/mdp"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#method-and-search",
+      "reason": "The lectures and abstract motivate timing and verification. They supply no numerical parameters."
+    },
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/tariff-tree.md",
+        "proofs/ResearchLab/Information/JointMove.lean"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-deadline-game",
+      "reason": "The retry recursion reuses the conditional mixtures and monotonicity result from the simultaneous move calculation."
+    },
+    {
+      "source": "model:protected-path",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/policy_proof.py",
+        "proofs/ResearchLab/Economics/AdvanceOrders.lean",
+        "proofs/Studies/AdvanceOrders.lean",
+        "lean:ResearchLab.AdvanceOrders.Economy",
+        "lean:ResearchLab.AdvanceOrders.Policy",
+        "lean:ResearchLab.AdvanceOrders.Routes",
+        "lean:ResearchLab.AdvanceOrders.State",
+        "lean:ResearchLab.AdvanceOrders.allocate",
+        "lean:ResearchLab.AdvanceOrders.clear",
+        "lean:ResearchLab.AdvanceOrders.deliveries",
+        "lean:ResearchLab.AdvanceOrders.fixed",
+        "lean:ResearchLab.AdvanceOrders.nextCredit",
+        "lean:ResearchLab.AdvanceOrders.run",
+        "lean:ResearchLab.AdvanceOrders.scheduled",
+        "lean:ResearchLab.AdvanceOrders.ship",
+        "lean:Studies.AdvanceOrders.carRate",
+        "lean:Studies.AdvanceOrders.due",
+        "lean:Studies.AdvanceOrders.oneEarly",
+        "lean:Studies.AdvanceOrders.reference"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#when-early-orders-disappear",
+      "reason": "Induction preserves zero credit when due claims exhaust the capped diversion. Stock can still change."
+    },
+    {
+      "source": "model:protected-path",
+      "relation": "assumes",
+      "targets": [
+        "assumption:current-book"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#when-early-orders-disappear",
+      "reason": "Induction preserves zero credit when due claims exhaust the capped diversion. Stock can still change."
+    },
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "reports",
+      "targets": [
+        "claim:protected-path"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#when-early-orders-disappear",
+      "reason": "The previous calculation supplies the reference terms and rounded comparison. The conditional theorem quantifies over the complete bid history."
+    },
+    {
+      "source": "claim:protected-path",
+      "relation": "uses",
+      "targets": [
+        "model:protected-path",
+        "research/trade-stop/order-agents.md",
+        "research/trade-stop/order-agents.json",
+        "research/trade-stop/order_agents.py",
+        "releases/order-agents-v1.json",
+        "field:research/trade-stop/policy-proof.json#/protected/cases",
+        "field:research/trade-stop/policy-proof.json#/protected/windows",
+        "field:research/trade-stop/policy-proof.json#/protected/different_requests"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#when-early-orders-disappear",
+      "reason": "The previous calculation supplies the reference terms and rounded comparison. The conditional theorem quantifies over the complete bid history."
+    },
+    {
+      "source": "claim:protected-path",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.AdvanceOrders.policy_invariant",
+        "lean:ResearchLab.AdvanceOrders.withdrawals",
+        "lean:ResearchLab.AdvanceOrders.clear_eq_iff",
+        "lean:Studies.AdvanceOrders.reference_paths",
+        "lean:Studies.AdvanceOrders.without_priority",
+        "lean:Studies.AdvanceOrders.without_limit"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#when-early-orders-disappear",
+      "reason": "The previous calculation supplies the reference terms and rounded comparison. The conditional theorem quantifies over the complete bid history."
+    },
+    {
+      "source": "model:retry-game",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/policy_proof.py",
+        "proofs/ResearchLab/Information/Retry.lean",
+        "proofs/Studies/Retry.lean",
+        "lean:ResearchLab.Retry.History",
+        "lean:ResearchLab.Retry.Rates",
+        "lean:ResearchLab.Retry.Strategy",
+        "lean:ResearchLab.Retry.curve",
+        "lean:ResearchLab.Retry.now",
+        "lean:ResearchLab.Retry.opposite",
+        "lean:ResearchLab.Retry.play",
+        "lean:ResearchLab.Retry.scaled",
+        "lean:ResearchLab.Retry.step",
+        "lean:ResearchLab.Retry.thin",
+        "lean:Studies.Retry.admissible",
+        "lean:Studies.Retry.best",
+        "lean:Studies.Retry.cheap",
+        "lean:Studies.Retry.constant",
+        "lean:Studies.Retry.equalizer",
+        "lean:Studies.Retry.fair",
+        "lean:Studies.Retry.nine_tenths",
+        "lean:Studies.Retry.onlyB",
+        "lean:Studies.Retry.weakest"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-deadline-game",
+      "reason": "The continuation depends on all four failed pairs. Local inequalities bound both policy classes at any deadline."
+    },
+    {
+      "source": "model:retry-game",
+      "relation": "assumes",
+      "targets": [
+        "assumption:retry-private"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-deadline-game",
+      "reason": "The continuation depends on all four failed pairs. Local inequalities bound both policy classes at any deadline."
+    },
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retry-fraction"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-deadline-game",
+      "reason": "Separate the worst-case guarantee from its ratio to the best guarantee and test the first crossing."
+    },
+    {
+      "source": "claim:retry-fraction",
+      "relation": "uses",
+      "targets": [
+        "model:retry-game",
+        "field:research/trade-stop/policy-proof.json#/retry/7/ratio/0",
+        "field:research/trade-stop/policy-proof.json#/retry/7/ratio/1",
+        "field:research/trade-stop/policy-proof.json#/retry/8/mix/0",
+        "field:research/trade-stop/policy-proof.json#/retry/8/mix/1",
+        "field:research/trade-stop/policy-proof.json#/retry/8/best/0",
+        "field:research/trade-stop/policy-proof.json#/retry/8/best/1",
+        "field:research/trade-stop/policy-proof.json#/retry/8/fair/0",
+        "field:research/trade-stop/policy-proof.json#/retry/8/fair/1",
+        "field:research/trade-stop/policy-proof.json#/retry/8/ratio/0",
+        "field:research/trade-stop/policy-proof.json#/retry/8/ratio/1",
+        "field:research/trade-stop/policy-proof.json#/retry/9/ratio/0",
+        "field:research/trade-stop/policy-proof.json#/retry/9/ratio/1"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-deadline-game",
+      "reason": "Separate the worst-case guarantee from its ratio to the best guarantee and test the first crossing."
+    },
+    {
+      "source": "claim:retry-fraction",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Retry.predictable",
+        "lean:ResearchLab.Retry.relative",
+        "lean:Studies.Retry.value",
+        "lean:Studies.Retry.fair_worst",
+        "lean:Studies.Retry.ninety_five",
+        "lean:Studies.Retry.early",
+        "lean:Studies.Retry.under_ninety"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-deadline-game",
+      "reason": "Separate the worst-case guarantee from its ratio to the best guarantee and test the first crossing."
+    },
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retry-outage"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#an-outage-can-improve-the-ratio",
+      "reason": "Lean covers the baseline and scaled conditional rates. The independent persistent closure multiplies both whole-episode values in the exact calculation."
+    },
+    {
+      "source": "claim:retry-outage",
+      "relation": "uses",
+      "targets": [
+        "model:retry-game",
+        "field:research/trade-stop/policy-proof.json#/reset/8/best/0",
+        "field:research/trade-stop/policy-proof.json#/reset/8/best/1",
+        "field:research/trade-stop/policy-proof.json#/reset/8/fair/0",
+        "field:research/trade-stop/policy-proof.json#/reset/8/fair/1",
+        "field:research/trade-stop/policy-proof.json#/reset/8/ratio/0",
+        "field:research/trade-stop/policy-proof.json#/reset/8/ratio/1",
+        "field:research/trade-stop/policy-proof.json#/reset/9/ratio/0",
+        "field:research/trade-stop/policy-proof.json#/reset/9/ratio/1",
+        "field:research/trade-stop/policy-proof.json#/persistent/best/0",
+        "field:research/trade-stop/policy-proof.json#/persistent/best/1",
+        "field:research/trade-stop/policy-proof.json#/persistent/fair/0",
+        "field:research/trade-stop/policy-proof.json#/persistent/fair/1",
+        "field:research/trade-stop/policy-proof.json#/persistent/ratio/0",
+        "field:research/trade-stop/policy-proof.json#/persistent/ratio/1"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#an-outage-can-improve-the-ratio",
+      "reason": "Lean covers the baseline and scaled conditional rates. The independent persistent closure multiplies both whole-episode values in the exact calculation."
+    },
+    {
+      "source": "claim:retry-outage",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Retry.scaled_value",
+        "lean:Studies.Retry.scaled_fair",
+        "lean:Studies.Retry.delay",
+        "lean:Studies.Retry.value",
+        "lean:Studies.Retry.fair_worst"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#an-outage-can-improve-the-ratio",
+      "reason": "Lean covers the baseline and scaled conditional rates. The independent persistent closure multiplies both whole-episode values in the exact calculation."
+    },
+    {
+      "source": "claim:retry-outage",
+      "relation": "assumes",
+      "targets": [
+        "assumption:retry-outage"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#an-outage-can-improve-the-ratio",
+      "reason": "Identical marginal closures need not have the same duration."
+    },
+    {
+      "source": "model:option-exercise",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/policy_proof.py",
+        "proofs/ResearchLab/Decision/Exercise.lean",
+        "proofs/Studies/Exercise.lean",
+        "lean:ResearchLab.Decision.Exercise.Model",
+        "lean:ResearchLab.Decision.Exercise.Strategy",
+        "lean:ResearchLab.Decision.Exercise.expected",
+        "lean:ResearchLab.Decision.Exercise.optimal",
+        "lean:ResearchLab.Decision.Exercise.step",
+        "lean:ResearchLab.Decision.Exercise.value",
+        "lean:Studies.Exercise.exerciseDown",
+        "lean:Studies.Exercise.expiryOnly",
+        "lean:Studies.Exercise.hold",
+        "lean:Studies.Exercise.preview",
+        "lean:Studies.Exercise.put"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-price-tree-with-a-hidden-mistake",
+      "reason": "The recursion uses the specified conditional price law. A hidden lottery may mix plans at any history."
+    },
+    {
+      "source": "model:option-exercise",
+      "relation": "assumes",
+      "targets": [
+        "assumption:exercise-information"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-price-tree-with-a-hidden-mistake",
+      "reason": "The recursion uses the specified conditional price law. A hidden lottery may mix plans at any history."
+    },
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "reports",
+      "targets": [
+        "claim:put-preview"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-price-tree-with-a-hidden-mistake",
+      "reason": "Only the holder who waits can condition on the actual next move. Price units are hypothetical."
+    },
+    {
+      "source": "claim:put-preview",
+      "relation": "uses",
+      "targets": [
+        "model:option-exercise",
+        "field:research/trade-stop/policy-proof.json#/exercise/best/0",
+        "field:research/trade-stop/policy-proof.json#/exercise/best/1",
+        "field:research/trade-stop/policy-proof.json#/exercise/preview/0",
+        "field:research/trade-stop/policy-proof.json#/exercise/preview/1",
+        "field:research/trade-stop/policy-proof.json#/exercise/plans/stop/0",
+        "field:research/trade-stop/policy-proof.json#/exercise/plans/stop/1"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-price-tree-with-a-hidden-mistake",
+      "reason": "Only the holder who waits can condition on the actual next move. Price units are hypothetical."
+    },
+    {
+      "source": "claim:put-preview",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Decision.Exercise.upper",
+        "lean:ResearchLab.Decision.Exercise.attain",
+        "lean:Studies.Exercise.risk_neutral",
+        "lean:Studies.Exercise.first_move",
+        "lean:Studies.Exercise.optimal_policy",
+        "lean:Studies.Exercise.american_put",
+        "lean:Studies.Exercise.expiry_gap",
+        "lean:Studies.Exercise.preview_gap"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-price-tree-with-a-hidden-mistake",
+      "reason": "Only the holder who waits can condition on the actual next move. Price units are hypothetical."
+    },
+    {
+      "source": "model:put-bound",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/policy_proof.py",
+        "proofs/ResearchLab/Decision/ExerciseBound.lean",
+        "proofs/Studies/PutRatio.lean",
+        "lean:Studies.PutRatio.Allowed",
+        "lean:Studies.PutRatio.exception",
+        "lean:Studies.PutRatio.family",
+        "lean:Studies.PutRatio.waitOne"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-bound-without-pricing-the-tree",
+      "reason": "An envelope bounds arbitrary exercise plans without computing the optimal continuation."
+    },
+    {
+      "source": "model:put-bound",
+      "relation": "assumes",
+      "targets": [
+        "assumption:exercise-information",
+        "assumption:put-reciprocal"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-bound-without-pricing-the-tree",
+      "reason": "An envelope bounds arbitrary exercise plans without computing the optimal continuation."
+    },
+    {
+      "source": "model:put-bound",
+      "relation": "uses",
+      "targets": [
+        "model:option-exercise"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-bound-without-pricing-the-tree",
+      "reason": "The envelope uses the same waiting, randomization and discounting rules. The price parameters can change."
+    },
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "reports",
+      "targets": [
+        "claim:put-bound"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-bound-without-pricing-the-tree",
+      "reason": "The waiting policy in a one-period family approaches the ceiling. The pricing identity alone gives a counterexample."
+    },
+    {
+      "source": "claim:put-bound",
+      "relation": "uses",
+      "targets": [
+        "model:put-bound",
+        "field:research/trade-stop/policy-proof.json#/envelope/cap/0",
+        "field:research/trade-stop/policy-proof.json#/envelope/cap/1",
+        "field:research/trade-stop/policy-proof.json#/envelope/uniform_ratio/0",
+        "field:research/trade-stop/policy-proof.json#/envelope/uniform_ratio/1",
+        "field:research/trade-stop/policy-proof.json#/envelope/rare_up/hold/0",
+        "field:research/trade-stop/policy-proof.json#/envelope/rare_up/hold/1",
+        "field:research/trade-stop/policy-proof.json#/envelope/exception/hold/0",
+        "field:research/trade-stop/policy-proof.json#/envelope/exception/hold/1",
+        "field:research/trade-stop/policy-proof.json#/envelope/exception/stop_ratio/0",
+        "field:research/trade-stop/policy-proof.json#/envelope/exception/stop_ratio/1"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-bound-without-pricing-the-tree",
+      "reason": "The waiting policy in a one-period family approaches the ceiling. The pricing identity alone gives a counterexample."
+    },
+    {
+      "source": "claim:put-bound",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Decision.Exercise.envelope",
+        "lean:Studies.PutRatio.cap",
+        "lean:Studies.PutRatio.guarantee",
+        "lean:Studies.PutRatio.member",
+        "lean:Studies.PutRatio.wait_value",
+        "lean:Studies.PutRatio.sharp",
+        "lean:Studies.PutRatio.fails_without_drift"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#a-bound-without-pricing-the-tree",
+      "reason": "The waiting policy in a one-period family approaches the ceiling. The pricing identity alone gives a counterexample."
+    },
+    {
+      "source": "research/trade-stop/policy-proof.md",
+      "relation": "reports",
+      "targets": [
+        "claim:put-continuation"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#combining-the-two-option-proofs",
+      "reason": "This worked example composes the two applications at a different starting price and every finite horizon."
+    },
+    {
+      "source": "claim:put-continuation",
+      "relation": "uses",
+      "targets": [
+        "model:option-exercise",
+        "proofs/Studies/Exercise.lean",
+        "proofs/Studies/PutRatio.lean"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#combining-the-two-option-proofs",
+      "reason": "Use exactly the multipliers, probabilities and discount of the first tree. Its law implies the reciprocal condition directly."
+    },
+    {
+      "source": "claim:put-continuation",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Exercise.risk_neutral",
+        "lean:ResearchLab.Decision.Exercise.attain",
+        "lean:ResearchLab.Decision.Exercise.upper",
+        "lean:Studies.PutRatio.cap"
+      ],
+      "locator": "research/trade-stop/policy-proof.md#combining-the-two-option-proofs",
+      "reason": "Bound the achievable continuation at the next two prices. The result verifies the extra hypothesis for the specific tree."
+    }
+  ]
+}
