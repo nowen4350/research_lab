@@ -40,6 +40,12 @@ The Army had already tried a competing supplier for **upgrades** to the storage 
 
 GAO dismissed a protest of the proposed 2023 upgrade award (W912NW23R0007) as premature. It did not rule on exclusive capability or the merits of the rights dispute. The maintenance procurement above (W912NW23R0008) was separate. A restriction on upgrades need not apply to routine maintenance. Nothing in this record links the decision to Weichai or any government outside the US.
 
+### Which work could another supplier win?
+
+The same Army contracting office reported **three offers for data migration** and **one for maintenance**. During Dematic’s maintenance term, the Army awarded [Mattox Incorporated $13,500 on 1 November 2024](https://www.usaspending.gov/award/CONT_AWD_W912NW25P0007_9700_-NONE-_-NONE-) under solicitation W912NW24Q0082. [Dematic’s maintenance contract](https://www.usaspending.gov/award/CONT_AWD_W912NW24P0017_9700_-NONE-_-NONE-) was noncompetitive. Both records name automated storage and retrieval work at Corpus Christi. The records do not identify individual machines.
+
+This example rules out treating every related service as reserved to Dematic. It leaves open whether Mattox completed the migration, had rights to change the software or qualified to maintain it. A count of offers cannot answer those questions. In a model of alternatives, keep migration, maintenance and upgrades as separate tasks. [Reproduce the comparison](mark-methods.md#comparing-tasks).
+
 **Next check** — the recorded term ends 11 January 2027. Obtain the successor award, data-rights schedule and agency evaluation of alternatives. A qualified independent maintainer would weaken the inference of switching difficulty. The evidence shows buyer reliance on this US supplier during the contract. It gives no evidence of parent access to equipment or data, intervention in a decision or continuing dependence after that term.
 
 ## A Canadian seller with no parent on file

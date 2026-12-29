@@ -31,6 +31,12 @@
       "test": "Check modifications, solicitation number, intermediary holdings, minority voting control and other bidders. Seek the successor contract and evidence of independent maintenance rights."
     },
     {
+      "id": "claim:mark-tasks",
+      "title": "The same Army office reported three offers for data migration and one for maintenance. Mattox won migration while the Dematic contract was in effect.",
+      "status": "observed",
+      "test": "Match each offer count to its solicitation and work description. Require acceptance, rights and qualification records before treating migration as evidence of independent maintenance."
+    },
+    {
       "id": "claim:mark-upgrade",
       "title": "The Army attributed termination of a competitor’s storage upgrade contract in June 2022 to missing data rights. GAO dismissed a later protest as premature.",
       "status": "observed",
@@ -130,6 +136,7 @@
       "source": "evidence:mark-archive",
       "relation": "uses",
       "targets": [
+        "releases/mark-influence-v1.json",
         "research/company-evidence/mark_evidence.json",
         "research/company-evidence/mark_records.py",
         "research/company-evidence/mark_disclosures.py",
@@ -148,6 +155,7 @@
         "claim:mark-graph",
         "claim:mark-dematic",
         "claim:mark-upgrade",
+        "claim:mark-tasks",
         "claim:mark-financing",
         "claim:mark-avmax"
       ],
@@ -196,6 +204,19 @@
       ],
       "locator": "research/company-evidence/mark-influence.md#the-maintenance-link",
       "reason": "The Army notice describes the buyer’s reason. Modifications give amounts and parent changes. Share tables, the accounting parent and Weichai’s voting explanation give distinct rights."
+    },
+    {
+      "source": "claim:mark-tasks",
+      "relation": "uses",
+      "targets": [
+        "research/company-evidence/mark_tasks.py",
+        "data/collections/contracts-v1.json",
+        "research/company-evidence/mark_evidence.json#/documents/dematic.json",
+        "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W912NW25P0007_9700_-NONE-_-NONE-/",
+        "https://www.usaspending.gov/award/CONT_AWD_W912NW24P0017_9700_-NONE-_-NONE-"
+      ],
+      "locator": "research/company-evidence/mark-influence.md#which-work-could-another-supplier-win",
+      "reason": "The award responses identify the same office, overlapping terms, different services and distinct competitions. The bulk record and API have a shared origin."
     },
     {
       "source": "claim:mark-upgrade",

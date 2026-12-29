@@ -359,6 +359,10 @@ verify-mark-influence:
 verify-mark-influence-data root=".local/mark-influence/v1":
     PYTHONPATH=. uv run --locked --offline python research/company-evidence/mark_influence.py {{quote(root)}}/web
 
+# Compare the scope and competition of two purchases by the same office.
+verify-mark-tasks root=".local/mark-influence/v1":
+    PYTHONPATH=. uv run --locked --offline python research/company-evidence/mark_tasks.py {{quote(root)}}
+
 verify-mark-recount root=".local/mark-influence/v1":
     PYTHONPATH=. uv run --locked --offline python -u research/company-evidence/mark_recount.py {{quote(root)}}/source
 

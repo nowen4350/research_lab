@@ -32,6 +32,12 @@ The [runner](mark_influence.py) uses four threads and a 12 GB DuckDB limit. It n
 
 Public pages were checked on 29 December 2026. The manifest records requests for 143 saved responses. The SEC closing reports linked for Planar and Lexmark and [GAO decision B-421566](https://www.gao.gov/assets/830/827207.pdf#page=2) were checked online. The GAO decision supplies the Army’s account of the earlier upgrade contract. The archive download returned HTTP 403, so this historical account sits outside the offline checks and supplies no input to the counts. The replay uses the Leyard filing and the lab’s Lexmark dates. The 2024 Broad-Ocean report is saved from the East Money mirror. Some assignments required reading scans. The [issuer parser](mark_disclosures.py) verifies specific table cells. Recheck the cited passages for interpretation.
 
+### Comparing tasks
+
+After finding the GAO decision, we searched the two Defense prime archives for evidence against an exclusive relationship. We checked the depot’s award descriptions for storage and retrieval, warehouse management or data migration. The [Mattox award response](https://api.usaspending.gov/api/v2/awards/CONT_AWD_W912NW25P0007_9700_-NONE-_-NONE-/) retrieved 29 December 2026 agrees with the FY2025 record on award, buyer, date, obligation, solicitation and offer count. This is another view of the same source. We selected this comparison after seeing both outcomes.
+
+`just replay mark-tasks-v1 mark-tasks` uses two archived USAspending responses. The [check](mark_tasks.py) pairs each award with its own solicitation, service description, seller and competition fields and verifies that the migration award falls inside the maintenance term. It reuses `web/dematic.json` and adds `checks/mattox.json` separately from the 144 original files. With those two paths under `$INPUT`, use `just verify-mark-tasks "$INPUT"` for the current tree. The historical search and GAO reading are outside this two-record check.
+
 ## Filing and company denominators
 
 [USPTO mirror](../../data/collections/trademarks-v1.json) revision `8ebca96fccb92622b2892676620a444ede336f57`, [parts](../../data/collections/trademark-parts.json), through 30 November 2026. No orphan owner rows. Of 14,456,825 unique serials, 12,945,835 have text. Uppercase, replace runs outside A–Z and 0–9 with spaces, retain one to three words, 3–48 characters including a letter. This leaves 10,866,698 cases. Designs and other scripts are poorly covered. Whole signs only, with consecutive tokens.
