@@ -14,6 +14,7 @@ from objection_game import MODELS, data
 from objection_inputs import old_book, portal_book
 from objection_lock import programs, read, require, verify
 from objection_score import loss, outcome, r
+from objection_tail import panel as tails
 
 DRAWS = 4000
 
@@ -198,7 +199,7 @@ def decisions(rows, y, p, main, base, lookup):
     return out
 
 
-def run(root, work, episodes):
+def run(root, work, episodes, joint_report=None):
     import numpy as np
 
     verify(root, work)
@@ -213,6 +214,8 @@ def run(root, work, episodes):
         y = outcome(held, rows, name)
         p = {k: probs[k][-len(y) :] for k in MODELS}
         result = diagnostics(rows, y, p, "game", "rich")
+        if joint_report is not None:
+            joint_report[name] = tails(rows, y, p, "game", "rich")
         if name == "portal":
             result["agency"] = decisions(rows, y, p, "game", "rich", lookup)
         out[name] = result
@@ -224,6 +227,8 @@ def run(root, work, episodes):
         y = np.array([[int(k in lookup[v.doc].unique) for k in SELLERS] for v in rows], dtype=float)
         predictions = {k: a[sl] for k, a in p.items()}
         result = diagnostics(rows, y, predictions, "reverse", "pivotal")
+        if joint_report is not None:
+            joint_report[key] = tails(rows, y, predictions, "reverse", "pivotal")
         result["agency"] = decisions(rows, y, predictions, "reverse", "pivotal", lookup)
         if key == "Q3":
             july = np.array(

@@ -46,6 +46,7 @@ EXHIBITS = (
     "cargo",
     "pairing",
     "restart",
+    "tails",
 )
 
 
@@ -233,13 +234,15 @@ def rebuild(root, work, compare=True):
         compare,
     )
     del book
+    joint_report = {}
     save(
         work,
         "conduct",
         {
-            "dependence": objection_dependence.run(root, work, episodes),
+            "dependence": objection_dependence.run(root, work, episodes, joint_report),
             "discovery": objection_tubes.decision_changes(root, episodes),
         },
         compare,
     )
     save(work, "restart", objection_restart.combined(folder), compare)
+    save(work, "tails", joint_report, compare)

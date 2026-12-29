@@ -75,3 +75,18 @@ def test_restart_days_and_critical_lag():
     t["years"]["idle"]["selected_t"]["2020-04-01"][0] += 1
     with pytest.raises(ValueError):
         study.restart(t)
+
+
+def test_bounds_without_case_independence():
+    from objection_tail import block_zero, upper_tail
+
+    assert upper_tail([0.7, 0.1, 0.1], 2) == pytest.approx(0.2)
+    assert upper_tail([1.0, 0.0], 2) == 0
+    assert upper_tail([0.0, 0.0], 0) == 1
+    assert upper_tail([0.2, 0.8], 3) == 0
+    assert block_zero("aba", [0.6, 0.7, 0.8]) == [2, 0.06]
+    assert block_zero("aaa", [0.6, 0.7, 0.8]) == [1, 0.2]
+    with pytest.raises(ValueError, match="Invalid count"):
+        upper_tail([1.0, float("nan")], 1)
+    with pytest.raises(ValueError, match="Invalid event"):
+        block_zero(["x"], [-1])

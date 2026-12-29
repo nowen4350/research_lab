@@ -469,6 +469,36 @@ def restart(source):
     )
 
 
+def tails(study, conduct):
+    ref = conduct["dependence"]
+    require(set(study) == {"Q2", "Q3", "portal", "old", "current"}, "Panels missing")
+    for key, d in study.items():
+        counts = ref[key]["calls_by_names"]
+        require(d["triples"] == counts[-1] and d["n"] == sum(counts), "Triple opportunities")
+        require(set(d["models"]) == set(ref[key]["multi"]), "Missing competitor")
+        for m, t in d["models"].items():
+            old = ref[key]["multi"][m]["raw"]["possible_all_means"]
+            for x, y in zip(t["expected_range"], old, strict=True):
+                close(x, y, 2e-8)
+            q = t["at_most_0_1_5_10"]
+            grouped = t["zero_independent_blocks"]
+            require(
+                sorted(q) == q
+                and 0 <= min(q) <= max(q) <= 1
+                and all(0 <= b <= q[0] + 2e-10 for n, b in grouped.values())
+                and all(grouped["request"][1] <= b + 2e-10 for n, b in grouped.values()),
+                "Tail inequality",
+            )
+    focus = study["Q2"]["models"]["reverse"]
+    require(
+        0.05 < focus["at_most_0_1_5_10"][0] < 0.06
+        and focus["zero_independent_blocks"]["request"][1] < 1e-36
+        and study["Q3"]["triples"] == 26
+        and study["Q3"]["triple_buyers"] == 1,
+        "Dependence sensitivity",
+    )
+
+
 def check():
     counts = check_scores()
     tables = {}
@@ -483,6 +513,7 @@ def check():
     cargo(tables["cargo"])
     pairing(tables["pairing"])
     restart(tables["restart"])
+    tails(tables["tails"], tables["conduct"])
     print(
         f"Checked {len(pins())} pin definitions, {len(LOCKS)} lock chains, "
         f"{sum(counts.values())} held probabilities by digest and {len(tables)} exploratory tables",

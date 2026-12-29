@@ -438,3 +438,30 @@ def test_restart_uniform_placement_between_both_optima():
     assert lo < smooth(start, end, periods) < hi
     with pytest.raises(ValueError, match="Window"):
         budget(end, start, sites, periods)
+
+
+def test_sharp_totals_without_seller_or_request_independence():
+    from itertools import product
+
+    from objection_tail import upper_tail
+    from scipy.optimize import linprog
+
+    rng = np.random.default_rng(5251)
+    for n in range(1, 4):
+        marks = np.asarray(list(product((0, 1), repeat=3 * n)), dtype=float)
+        counts = (marks.reshape(-1, n, 3).sum(axis=2) == 3).sum(axis=1)
+        constraints = np.vstack([np.ones(len(marks)), marks.T])
+        for _ in range(6):
+            p = rng.uniform(0.48, 1, size=(n, 3))
+            lo = np.maximum(p.sum(axis=1) - 2, 0)
+            hi = p.min(axis=1)
+            for k in range(n + 1):
+                for event, forecast in [
+                    (counts >= k, upper_tail(hi, k)),
+                    (counts <= k, upper_tail(1 - lo, n - k)),
+                ]:
+                    fit = linprog(
+                        -event.astype(float), A_eq=constraints, b_eq=np.r_[1.0, p.ravel()]
+                    )
+                    assert fit.success
+                    assert -fit.fun == pytest.approx(forecast, abs=2e-9)
