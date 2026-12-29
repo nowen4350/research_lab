@@ -180,3 +180,33 @@ def test_single_demands_need_not_compose():
     rates, stats = smooth(targets)
     assert max(t["reported_gap_kt"] for t in stats.values()) < 1e-6
     assert same_operations(items, restricted, rates)["reversal"]
+
+
+def test_route_intervention_and_worst_status():
+    from datetime import date
+    from itertools import product
+    from types import SimpleNamespace
+
+    from objection_decision import adversary
+    from objection_route import MAIN, predict
+    from objection_score import loss
+
+    def obs(c):
+        return SimpleNamespace(
+            day=date(2020, 9, 17), buyer="b", china=True, origins=("CHINA",), code=c, tonnes=4
+        )
+
+    large, small = obs("7304390080"), obs("7304390044")
+    train = [(large, 3)] * 5 + [(small, 1)] * 4 + [(large, 0)]
+    p, joint = predict(train, [large, small])
+    np.testing.assert_allclose(p["hierarchy"], joint[:, [1, 3]].sum(axis=1))
+    assert p[MAIN][0] == pytest.approx(joint[0, 1] + 0.1 * sum(joint[0, 2:]))
+    assert p[MAIN][1] == p["hierarchy"][1]
+    assert p[MAIN][0] < p["hierarchy"][0]
+    np.testing.assert_allclose(p["q3"], p["hierarchy"])
+    a, b = np.array([0.1, 0.8, 0.5]), np.array([0.4, 0.7, 0.25])
+    target = adversary(np.array([1.0, 0.0, 0.0]), a, b, np.array([True, False, False]))
+    outcomes = [
+        (loss(v, a) - loss(v, b)).mean() for v in [(1, *q) for q in product([0, 1], repeat=2)]
+    ]
+    np.testing.assert_allclose(target, [min(outcomes), max(outcomes)])
