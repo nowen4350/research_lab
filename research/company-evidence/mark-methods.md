@@ -1,0 +1,106 @@
+# How the trademark and Defense search was checked
+
+[Findings](mark-influence.md) · [Commercial evidence](mark-channels.md) · [Results](mark_results.json) · [Evidence manifest](mark_evidence.json)
+
+Could a mark, a parent or a product identify a documented connection missed by the seller’s legal name? We looked retrospectively. A qualifying graph addition needs a seller ID, a dated commercial report and a separate issuer record supporting the chain in that period. We chose thresholds, companies and examples after inspecting hits. No withheld labels, predictive comparison, probability sample or estimated total exposure. The [blind invoice question](../../frontier/questions.md#capacity-chips) remains open.
+
+## Replay
+
+From the repository root on the PN51, check the archived results first. The tests exercise the matching logic and published aggregates. The independent reader counts raw records without opening the study database. Use a fresh private directory for a full build.
+
+```sh
+export PATH=/srv/data/research-lab/repo/.local/bin:$PATH
+export PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 UV_NO_CACHE=1
+export UV_PROJECT_ENVIRONMENT=/srv/data/research-lab/repo/.venv
+R=research/company-evidence
+P=$PWD/.local/mark-influence/v1
+S=/srv/data/research-lab/repo/.local
+export TMPDIR=$P/tmp XDG_CACHE_HOME=$P/cache
+uv run --offline --locked --no-sync python "$R/mark_influence.py" "$P/web" --check "$P/reference/results.json"
+uv run --offline --locked --no-sync python -m pytest -q -p no:cacheprovider "$R/test_mark_influence.py"
+uv run --offline --locked --no-sync python "$R/mark_recount.py" "$S"
+uv run --offline --locked --no-sync python "$R/mark_influence.py" "$P/web" --root "$S" --build "$P/new-run"
+cmp "$P/new-run/results.json" "$R/mark_results.json"
+```
+
+The [runner](mark_influence.py) uses four threads and a 12 GB DuckDB limit. It needs the locked environment, read-only source-cache projections and ZIPs, both August extracts, annual subawards, patents-history and the 144 private objects in the manifest including one review ledger. No network on replay. [Source verification](mark_inputs.py) precedes the screens. The [record checks](mark_records.py) match 16 individual positive actions, two options and 39 reports to public API records, including five Prestolite reports across four buyers. Three orders also match the underlying contracts by key, recipient and performance period. This checks transcription against the same source.
+
+Public pages were checked on 29 December 2026. The manifest records requests for 143 saved responses. The SEC closing reports linked for Planar and Lexmark were checked online. The replay uses the Leyard filing and the lab’s Lexmark dates. The 2024 Broad-Ocean report is saved from the East Money mirror. Some assignments required reading scans. The [issuer parser](mark_disclosures.py) verifies specific table cells. Recheck the cited passages for interpretation.
+
+## Filing and company denominators
+
+[USPTO mirror](../../data/collections/trademarks-v1.json) revision `8ebca96fccb92622b2892676620a444ede336f57`, [parts](../../data/collections/trademark-parts.json), through 30 November 2026. No orphan owner rows. Of 14,456,825 unique serials, 12,945,835 have text. Uppercase, replace runs outside A–Z and 0–9 with spaces, retain one to three words, 3–48 characters including a letter. This leaves 10,866,698 cases. Designs and other scripts are poorly covered. Whole signs only, with consecutive tokens.
+
+The [owner screen](mark_frame.sql) keeps legal suffixes and removes punctuation and spaces for name keys. Reuse [entity codes and role conventions](../leverage/companies.md#two-names-out-of-26) 03, 09, 10, 11, 16, 99. This broad filter yields 26,073,544 nonempty rows. Require both recorded country fields to agree. Mainland agreement on 2,069,391 rows excludes 186 jurisdiction-only and 921 address-only. The 874,865 distinct key–serial pairs include overlapping roles. Excluding miscellaneous code 99 leaves only 119,266 mainland keys.
+
+| Jurisdiction | Filings, all roles | Name keys | Original applicant keys | Unique candidate LEIs |
+| --- | ---: | ---: | ---: | ---: |
+| Mainland China | 823,350 | 528,873 | 467,012 | 862 |
+| Hong Kong | 67,350 | 27,881 | 23,410 | 344 |
+| Taiwan | 39,478 | 15,188 | 14,454 | 154 |
+| Macao | 359 | 115 | 102 | 0 |
+
+Role 10 reproduces 763,278 mainland applications. Role 30 appears on 561,179 registrations. Higher roles occur on 95,144 serials, an ASGN event on 125,306 and both on 93,391. Neither dates a sale. We checked 33 serials in Assignment Center, 80 entries and 11 empty responses. An empty response cannot certify unbroken title.
+
+[GLEIF, 21 December 2026](../../data/collections/gleif-v1.json), 3,535,322 entities. Match at least six characters, same jurisdiction, ACTIVE, legal name or first projected other name or transliteration. For mainland keys, six ambiguous, 528,005 unresolved including short keys, 862 with one candidate across 4,787 filings. Of those 862 LEIs, 854 have authority RA000092 and only 100 have ISSUED status. Treat them as candidates. Reject multiple active published ultimate consolidators. Relationship periods do not date acquisitions. Of 530 foreign children under mainland groups, 32 joined title roles across 375 serials and 20 groups.
+
+## Orders and the existing graph
+
+The [Defense award archives](../../data/collections/contracts-v1.json) use awarding agency 097. FY2025 has 4,490,292 actions in the 6 December 2026 extract. Partial FY2026 has 2,529,673 through 4 August in the 6 August extract. The [earlier FY2025 extract](../production-graph/vintages.py) adds only a revision check. The [description search](mark_spend.sql) reduces 7,019,965 actions to 6,344,947 positive, 6,344,921 with text and 6,343,596 with one valid 12-character seller UEI across positive actions per award. These cover 6,149,845 awards. [FY2011–26](../production-graph/years.json) adds 2,323,335 reports, 2,274,204 eligible on 170,245 prime keys. Require positive amount, seller ID, prime key and description. Together there are 6,576,644 distinct normalized descriptions. Use transaction language, excluding base text carried forward.
+
+**The two search orders matter.** Exact seller keys on the full roster hit mainland trademark parties on three of 51,962 prime IDs and nine of 76,755 subrecipient IDs. All three prime IDs were US-coded. Two share a key. None of the 148 positive actions contained the associated marks. The listed goods include lights or safes while orders include software and engineering. We accepted none of those three identities. The [patent comparison](../material-paths/history.md) adds 10,134 shared keys across 2,706,519 applications in 2021–25, last vintage partial. Only one key also matches a prime label.
+
+The [parent screen](mark_industry.sql) requires a different parent label matching a mainland party. Four prime IDs on 42 actions fall to two on 25 positive actions with a prior registration and no cancellation by that day. Twelve supplier IDs on 410 subreports fall to nine on 250 reports by the same rule. We followed the Sunward name to its subsidiary table and Weichai’s hydraulic investment to KION’s filings. KION’s 193 and 184 rows in 2024 and 2025 each give one exact vendor, Dematic. Folding accents also reaches German STILL. We excluded it from the US and Canadian comparison. Across 70,671 US awards with eligible positives on multiple days, 279 changed from an external parent ID to the seller’s ID at least once. Dematic’s pattern recurs elsewhere.
+
+[Rebuilding](mark_network.sql) the [FY2025 network](network.sql) reproduces all seven edge counts including 749 SEC–LEI links and 41,954 buyer–supplier pairs. Among 59,731 procurement IDs, 5,493 have normalized legal-name registry candidates. Only the known KUKA path reaches an explicit mainland ultimate in this join. Dematic stops at KION. Our supplement uses only four reviewed, unique FY2025 supplier IDs. Removing an ID deletes incident pairs. A buyer is isolated only if it loses its last external link. This diagnostic holds other transactions fixed. New bids, replacement qualification and unreported suppliers would change actual outcomes.
+
+**Prior discoveries.** Jinan’s wafer reports and the Dill, KUKA and Lexmark relationships were already documented. The production and robot graphs supplied 30 labels each. The sign filter kept 28 and 30, of which four and seven recur in prime descriptions. It kept 17 of 51 leverage labels and three of five route labels. One from each set recurs. These searches overlap and cannot transfer a design’s parts list to an order. A case-insensitive search of the base commit’s research files found no Dematic, Avmax, Prestolite or Planar Systems reference. The new result is the dated attribution of previously visible supplier records.
+
+## False matches and controls
+
+Of 637,747 mainland signs, 505,565 have a registration. Strictly between registration and cancellation if present, 5,576 appear on 1,297,547 prime awards. That includes ordinary language. We reviewed two complete, deliberately small slices against the recorded goods and product context. One reviewer, no blinding, one judgment per sign–award. The private ledger and digest preserve the 105 judgments.
+
+| Retrospective slice | Fits | Conflicts | Unclear |
+| --- | ---: | ---: | ---: |
+| At least five letters/digits (2,421 signs), one corporate title key worldwide with a mainland title in date (434), sign in legal name (56 signs on 3,257 awards), then exactly one award | 4 | 21 | 7 |
+| Indirect chain inside registry dates (56 signs on 17,360 awards), at least six characters and at most ten awards (20 signs) | 13 | 50 | 10 |
+
+The four direct fits were [SHINING 3D](https://www.usaspending.gov/award/CONT_AWD_W912NW25P0041_9700_-NONE-_-NONE-) (90639906, [scanner p. 8](https://campaign.shining3d.com/hubfs/FreeScan%20Combo-EN%2020220209-V1.1.pdf?hsLang=en#page=8)), [RAKwireless](https://www.usaspending.gov/award/CONT_AWD_SPE8EL25FJ4Q9_9700_SPE8EJ21D0025_9700) (79332341, [repeater p. 1](https://downloads.rakwireless.com/Meshtastic/Quick%20Start%20Guide_WisMesh%20Repeater%20Mini.pdf#page=1)), [Mindray](https://www.usaspending.gov/award/CONT_AWD_W81K0025PA134_9700_-NONE-_-NONE-) and Quectel. The indirect fits were ten LEDVANCE, two OCTRON and one NEXSEAL. INVICTUS headsets and spine items conflict with welding goods. DAYLIGHT stayed unresolved. For every fit, the action named a sign absent from seller, trade and parent labels on the award. No label exactly matched a corporate holder key. Counting every uncertainty as a fit raises 17 to 34 of 105. No receipt verified.
+
+Five awards paired DJI with OSMO, MAVIC or ZENMUSE on one action, excluding nested phrases and requiring the same original registrant and unique registry candidate. Four code US origin. DJI alone also finds two awards coded DJI for Djibouti. DELL, the positive retrieval control, appears on 1,638 awards including 226 with the name in a seller or parent field. Two invented strings had zero hits.
+
+### Matched applicants
+
+[Match](mark_peers.sql) one eligible filing per original country–name key without replacement. Require one qualifying original, key length ≥6, first listed class, 2010–23 filing and live registration on 30 September 2024. Match by filing year, class, code 99, word count, digit, sign length (3–4, 5–7, 8–11, longer) and portfolio size (1, 2–5, larger). Digest order breaks ties. Of 212,314 mainland and 81,821 pooled JP/KR/DE/GB/FR/CA/AU/NL/CH/IT keys, 36,647 pairs remain.
+
+| Keys with a hit in the same eligible prime universe | Mainland | Peer |
+| --- | ---: | ---: |
+| Whole sign in action during registration | 1,183 | 3,815 |
+| Whole sign in a seller, DBA or parent label, including raw labels | 577 | 2,266 |
+| Exact legal key in those fields | 2 | 136 |
+| In description only | 765 | 2,035 |
+
+Both sides hit descriptions in 402 pairs. [Name tests](mark_compare.sql) allow the whole window and never cross fields. In a stricter check, reject both members if either sign has fewer than six letters or digits combined or belongs to another key in the eligible filing pool. In the remaining 22,199 pairs, description hits fall to 92 and 364, respectively, with 80 and 313 in descriptions alone. Generic words, industry mix within class, alias availability and unmatched portfolios prevent interpreting counts as sourcing rates.
+
+Of 1,640,023 eligible filings across countries, most [counsel and office](correspondence.md) clues on matched mainland filings recur on other keys (24,985/25,089 counsel, 18,475/18,593 offices, 4,020/36,647 signs). Among uniquely mapped applicants with explicit consolidation, 906 of 2,405,951 US–foreign LEI pairs share an ultimate. Common groups occur on 307/2,227 pairs sharing attorney text, 152/2,117 sharing street and ZIP, 3/199 sharing marks and 201/339 sharing the first six legal-name characters. Without that prefix, sharing both counsel and office produced 65/811 against 126/1,291 with counsel alone. The clues concentrate related firms in this subset but mostly collide. Only two mainland entities were eligible and neither shared a clue with the US side. No mainland calibration.
+
+### Dates that break a match
+
+- The [Lexmark sale](https://www.sec.gov/Archives/edgar/data/1770450/000119312525155007/d91487d8k.htm) splits 183 positive actions mentioning Lexmark. We found 77 inside the [investor period](../production-graph/periods.json) and excluded two on 1 July 2025. Afterward, 104 actions across 103 awards would be misdated by carrying that ownership forward.
+- Twenty-one FlipChip reports naming Huatian collapse to one award–number pair on 11 December 2013. [Completion was 1 April 2015](https://www.prnewswire.com/news-releases/tianshui-huatian-technology-company-ltd-announce-the-acquisition-of-flipchip-international-llc-300075294.html). Reject all 21 for that ownership period.
+- US registrant → later mainland owner → US prime name produced two name pairs, four serials, three seller IDs. Besides Yaham, the [2005 corrective filing, pp. 3–4](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/trademark/3096/0600) identifies Hong Kong and an undivided half for MARKSMAN and MAPSTAR (74509049, 75415464). The [2025 Navy order](https://www.usaspending.gov/award/CONT_AWD_N6426725FG101_9700_GS07F9617S_4730) names a different product. The corresponding subcontract search found 22 serials. LOREX (86710837) passed to Dahua in 2018 (6336/0783) and back to a Canadian holder in 2022 (7929/0453). The six reports matching the former US registrant ended in May 2016.
+
+## Search limits
+
+Searched the local library first. PubMed `full-pubmed26n1767-e21942ab6af869c6` covers 41,559,710 records with 29,746,049 abstracts. Abstract scope, no date filter, newest five, AND within each line below. All six returned zero.
+
+```text
+"trademark*" "defense procurement"
+"trademark*" "beneficial ownership"
+"trademark*" "supply chain" China
+"China" "military procurement"
+"entity resolution" procurement
+"trademark*" "corporate ownership"
+```
+
+Also zero on 167,600 local physics records and the wider arXiv snapshot `64afbfa92b18789ab91e5f6cb84543202187d49a` (1,730,536 IDs, 1990–2026, title and abstract substrings without the asterisk). Trademark alone returned 105. Poor coverage of law and business. Online follow-up used serial numbers, award keys, claimant and subsidiary names in US, Canadian, mainland, Hong Kong and European records. The [earlier brand](../production-graph/brands.md), [distribution](../production-graph/distribution.md), [supplier](../leverage/companies.md) and [chain](../trade-stop/chains.md) studies supply comparisons. No attribution from trade concentration. The December PUB LOG file index does not establish approved sources. DLA’s bid site returned only a consent screen for SPE7L019RX059 and SPE7L720RX001. Lower tiers, licenses, contract changes and end users remain incomplete.

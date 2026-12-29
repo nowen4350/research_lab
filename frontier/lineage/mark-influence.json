@@ -1,0 +1,321 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:mark-populations",
+      "title": "823,350 mainland trademark serials yield 528,873 name keys and 862 unique candidate LEIs.",
+      "status": "observed",
+      "test": "Recount the two country fields and the first role separately. Check entity code 99, excluded scripts, alias collisions, LEI status and assignment dates."
+    },
+    {
+      "id": "evidence:mark-orders",
+      "title": "The Defense screen covers 7,019,965 prime actions and 2,323,335 subreports across distinct windows.",
+      "status": "observed",
+      "test": "Match fiscal years, source digests and agency before filtering unstable IDs and missing descriptions. Compare raw and standardized parent fields across both FY2025 snapshots."
+    },
+    {
+      "id": "evidence:mark-archive",
+      "title": "The record checks compare 16 positive actions, three underlying contracts, two options, 39 subreports, 33 USPTO responses and two device examples to saved source files.",
+      "status": "observed",
+      "test": "Check complete award keys, dates and amendments against the original public records. Read the scanned instruments and table notes rather than treating a digest as verification of meaning."
+    },
+    {
+      "id": "claim:mark-graph",
+      "title": "Four selected US or Canadian affiliates add seven FY2025 buyer and supplier pairs to the five reached by mainland country codes. No buyer loses its last external link.",
+      "status": "observed",
+      "test": "Reconcile the two company lists, issuer periods, UEIs and all incident edges. Check approved replacement sources before interpreting the remaining links as substitutes."
+    },
+    {
+      "id": "claim:mark-dematic",
+      "title": "Two Army options with Dematic total $3,554,217.76. The US parent field changes while issuer filings retain the Weichai chain.",
+      "status": "observed",
+      "test": "Check modifications, solicitation number, intermediary holdings, minority voting control and other bidders. Seek the successor contract and evidence of independent maintenance rights."
+    },
+    {
+      "id": "claim:mark-avmax",
+      "title": "Twelve Avmax Aircraft Leasing reports lack parent fields. The Canadian group and Sunward name the ownership chain and describe limits to local authority.",
+      "status": "observed",
+      "test": "Test the two distinct Canadian sellers and buyer ID against the original reports. Obtain the authority schedule and a sign-off before attributing an order to headquarters."
+    },
+    {
+      "id": "claim:mark-products",
+      "title": "Product and assignment records identify commercial channels through other sellers. Delivery, place of manufacture and state intervention remain unresolved.",
+      "status": "exploratory",
+      "test": "Look for a different registered owner, licensee, catalog variant, successful equivalent offer, acceptance record or lot that breaks the proposed match."
+    },
+    {
+      "id": "claim:mark-financing",
+      "title": "At 31 December 2023, Dill’s two Baolong shareholders owed the US supplier RMB 644,525,700. The checked Defense orders came later.",
+      "status": "observed",
+      "test": "Check direction, reporting units, named uses, interest and maturity against the issuer response. Seek a later balance or repayment before carrying financing forward."
+    },
+    {
+      "id": "claim:mark-device",
+      "title": "Nineteen Cardinal Health device IDs link to two Jiangsu Caina submissions. Their exact model tokens produced no eligible Defense description hits.",
+      "status": "observed",
+      "test": "Verify both directions of importer records, labeler identity and alternative submissions. Compare lot records and model revisions rather than extending the link to a whole brand."
+    },
+    {
+      "id": "claim:mark-collisions",
+      "title": "Only 17 of 105 selected sign and award pairs fit the goods in review. Shared counsel or correspondence does not establish common control.",
+      "status": "exploratory",
+      "test": "Recheck the 71 conflicts and 17 abstentions, matched country strata and overlap of clues. A blind invoice sample with independent legal identifiers could test transfer."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/company-evidence/mark-methods.md",
+      "relation": "reports",
+      "targets": [
+        "evidence:mark-populations",
+        "evidence:mark-orders",
+        "evidence:mark-archive",
+        "claim:mark-collisions"
+      ],
+      "locator": "research/company-evidence/mark-methods.md#replay",
+      "reason": "The source coverage, control sets, failed matches and separate readers define the scope of the comparisons."
+    },
+    {
+      "source": "evidence:mark-populations",
+      "relation": "uses",
+      "targets": [
+        "data/collections/trademarks-v1.json",
+        "data/collections/trademark-parts.json",
+        "data/collections/gleif-v1.json",
+        "data/collections/patents-v1.json",
+        "research/material-paths/history.py",
+        "research/material-paths/history_files.py",
+        "research/material-paths/history-parts.json",
+        "research/leverage/companies.md",
+        "research/leverage/files.json#/documents/tmtypes.pdf",
+        "research/leverage/files.json#/documents/tmguide.pdf",
+        "research/production-graph/parent_check.py",
+        "research/company-evidence/mark_frame.sql",
+        "research/company-evidence/mark_paths.sql",
+        "field:research/company-evidence/mark_results.json#/region/0/keys",
+        "field:research/company-evidence/mark_results.json#/region/0/unique_lei"
+      ],
+      "locator": "research/company-evidence/mark-methods.md#filing-and-company-denominators",
+      "reason": "Party roles, geography, projected names, patent coverage and consolidation periods determine the candidate population."
+    },
+    {
+      "source": "evidence:mark-orders",
+      "relation": "uses",
+      "targets": [
+        "data/collections/contracts-v1.json",
+        "data/collections/subawards-v1.json",
+        "research/production-graph/years.json",
+        "research/production-graph/treasury_inputs.py",
+        "research/production-graph/vintages.py",
+        "research/production-graph/procurement.md",
+        "research/company-evidence/mark_inputs.py",
+        "research/company-evidence/mark_spend.sql",
+        "research/company-evidence/mark_industry.sql",
+        "research/company-evidence/mark_metrics.sql",
+        "research/company-evidence/mark_results.json",
+        "research/production-graph/graph.json",
+        "research/production-graph/robot-parts.json",
+        "research/leverage/relationships.json",
+        "research/trade-stop/routes.json"
+      ],
+      "locator": "research/company-evidence/mark-methods.md#orders-and-the-existing-graph",
+      "reason": "The two vintages, 16 annual report files and four previously curated label sets enter the replay under separate keys."
+    },
+    {
+      "source": "evidence:mark-archive",
+      "relation": "uses",
+      "targets": [
+        "research/company-evidence/mark_evidence.json",
+        "research/company-evidence/mark_records.py",
+        "research/company-evidence/mark_disclosures.py",
+        "research/company-evidence/mark_influence.py",
+        "research/company-evidence/mark_recount.py",
+        "research/company-evidence/test_mark_influence.py",
+        "field:research/company-evidence/mark_results.json#/document_checks/0/sub_reports"
+      ],
+      "locator": "research/company-evidence/mark-methods.md#replay",
+      "reason": "The offline check requires the entire manifest including dated disclosures, the review digest and API pages. The second reader uses raw archives independently of the SQL."
+    },
+    {
+      "source": "research/company-evidence/mark-influence.md",
+      "relation": "reports",
+      "targets": [
+        "claim:mark-graph",
+        "claim:mark-dematic",
+        "claim:mark-financing",
+        "claim:mark-avmax"
+      ],
+      "locator": "research/company-evidence/mark-influence.md#what-changed-in-the-graph",
+      "reason": "The main note separates the supplier graph comparison from dated evidence for individual links."
+    },
+    {
+      "source": "claim:mark-graph",
+      "relation": "uses",
+      "targets": [
+        "claim:mark-dematic",
+        "claim:mark-avmax",
+        "data/collections/filers-v1.json",
+        "research/company-evidence/network.md",
+        "research/company-evidence/network.sql",
+        "research/company-evidence/network.json",
+        "research/company-evidence/mark_network.sql",
+        "research/company-evidence/mark_evidence.json#/documents/broad24.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/broad25.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/prest26h.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/leyard25.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/SPE7L020D5003.json",
+        "research/company-evidence/mark_evidence.json#/documents/SPE7L720D0006.json",
+        "field:research/company-evidence/mark_results.json#/operator/0/excluded",
+        "field:research/company-evidence/mark_results.json#/competition/0/vehicle_offers",
+        "field:research/company-evidence/mark_results.json#/network_removal/1/lost_edges"
+      ],
+      "locator": "research/company-evidence/mark-influence.md#two-us-industrial-suppliers",
+      "reason": "The original graph supplies the pair denominator. Issuer tables establish the two additional US group paths. The selected IDs are checked for overlap and incident edges."
+    },
+    {
+      "source": "claim:mark-dematic",
+      "relation": "uses",
+      "targets": [
+        "evidence:mark-populations",
+        "evidence:mark-orders",
+        "evidence:mark-archive",
+        "research/company-evidence/mark_evidence.json#/documents/dem-main.json",
+        "research/company-evidence/mark_evidence.json#/documents/dem-trans.json",
+        "research/company-evidence/mark_evidence.json#/documents/kionshares24.html",
+        "research/company-evidence/mark_evidence.json#/documents/kionshares.html",
+        "research/company-evidence/mark_evidence.json#/documents/kionparent.html",
+        "research/company-evidence/mark_evidence.json#/documents/weichai25.pdf",
+        "field:research/company-evidence/mark_results.json#/dematic_options/0/parents",
+        "field:research/company-evidence/mark_results.json#/dematic/0/positive"
+      ],
+      "locator": "research/company-evidence/mark-influence.md#the-maintenance-link",
+      "reason": "The Army notice describes the buyer’s reason. Modifications give amounts and parent changes. Share tables, the accounting parent and Weichai’s voting explanation give distinct rights."
+    },
+    {
+      "source": "claim:mark-avmax",
+      "relation": "uses",
+      "targets": [
+        "evidence:mark-populations",
+        "evidence:mark-orders",
+        "evidence:mark-archive",
+        "research/company-evidence/mark_evidence.json#/documents/av23r.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/av24.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/av25.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/av26h.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/avcorp.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/ind-FA862024FB024-1.json",
+        "field:research/company-evidence/mark_results.json#/channel/0/blank"
+      ],
+      "locator": "research/company-evidence/mark-influence.md#a-canadian-seller-with-no-parent-on-file",
+      "reason": "The issuer’s subsidiary and control notes, the Canadian subsidiary statement and two distinct seller IDs on the same award supply the missing group attribution."
+    },
+    {
+      "source": "research/company-evidence/mark-channels.md",
+      "relation": "reports",
+      "targets": [
+        "claim:mark-products",
+        "claim:mark-financing",
+        "claim:mark-device"
+      ],
+      "locator": "research/company-evidence/mark-channels.md",
+      "reason": "The companion note records separate identification tests for services, resale, component compatibility and manufacturing."
+    },
+    {
+      "source": "claim:mark-products",
+      "relation": "uses",
+      "targets": [
+        "evidence:mark-populations",
+        "evidence:mark-orders",
+        "evidence:mark-archive",
+        "research/company-evidence/mark_evidence.json#/documents/reel-8064.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/can5.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/tac.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/SPE8EJ21D0022.json",
+        "research/company-evidence/mark_evidence.json#/documents/nexseal.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/ledreport.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/h30-bf636f.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/dill24.pdf"
+      ],
+      "locator": "research/company-evidence/mark-channels.md#marks-that-led-past-the-seller",
+      "reason": "The dated procurement descriptions, assignments, corporate records and product variants constrain the interpretation of the commercial links."
+    },
+    {
+      "source": "claim:mark-financing",
+      "relation": "uses",
+      "targets": [
+        "evidence:mark-archive",
+        "evidence:mark-orders",
+        "research/production-graph/procurement.md",
+        "research/company-evidence/mark_evidence.json#/documents/dill24.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/dill24y.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/dill25x.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/SPE7L225F0067.json",
+        "research/company-evidence/mark_evidence.json#/documents/SPE7L126F7303.json",
+        "field:research/company-evidence/mark_results.json#/vintage/1/ids"
+      ],
+      "locator": "research/company-evidence/mark-channels.md#two-tests-of-a-reported-parent",
+      "reason": "The exchange response gives the loan balance, direction and uses. Annual reports and valve orders establish shareholdings and subsequent procurement separately."
+    },
+    {
+      "source": "claim:mark-device",
+      "relation": "uses",
+      "targets": [
+        "evidence:mark-populations",
+        "evidence:mark-orders",
+        "evidence:mark-archive",
+        "data/collections/device-registry-v1.json",
+        "data/collections/gudid-v1.json",
+        "research/company-evidence/mark_devices.sql",
+        "research/company-evidence/mark_evidence.json#/documents/k190502.json",
+        "research/company-evidence/mark_evidence.json#/documents/k230635.json",
+        "field:research/company-evidence/mark_results.json#/device/0/code_hits"
+      ],
+      "locator": "research/company-evidence/mark-channels.md#a-named-manufacturer-and-a-failed-purchase-match",
+      "reason": "Facility roles, both registration directions, premarket submissions, labelers and exact catalog tokens constrain the manufacturer comparison."
+    },
+    {
+      "source": "claim:mark-collisions",
+      "relation": "uses",
+      "targets": [
+        "evidence:mark-populations",
+        "evidence:mark-orders",
+        "evidence:mark-archive",
+        "research/company-evidence/correspondence.md",
+        "research/company-evidence/mark_peers.sql",
+        "research/company-evidence/mark_compare.sql",
+        "research/production-graph/periods.json",
+        "research/company-evidence/mark_evidence.json#/documents/reel-3096.pdf",
+        "research/company-evidence/mark_evidence.json#/documents/fc15.html",
+        "field:research/company-evidence/mark_results.json#/sensitivity/0/text_only",
+        "field:research/company-evidence/mark_results.json#/title_timing/0/reports",
+        "field:research/company-evidence/mark_results.json#/discordance/0/paired"
+      ],
+      "locator": "research/company-evidence/mark-methods.md#false-matches-and-controls",
+      "reason": "Common clues, country controls, two purchase windows and counterexamples bound what a match can establish."
+    },
+    {
+      "source": "claim:mark-collisions",
+      "relation": "context",
+      "targets": [
+        "research/production-graph/brands.md",
+        "research/production-graph/distribution.md",
+        "research/trade-stop/chains.md",
+        "research/company-evidence/registries.md",
+        "claim:supplier-names",
+        "claim:supplier-rights"
+      ],
+      "locator": "research/company-evidence/mark-methods.md#search-limits",
+      "reason": "These earlier studies motivate the search and supply comparisons. They do not supply truth labels for the new review."
+    },
+    {
+      "source": "q:capacity.chips",
+      "relation": "context",
+      "targets": [
+        "claim:mark-graph",
+        "claim:mark-products",
+        "claim:mark-collisions"
+      ],
+      "locator": "research/company-evidence/mark-methods.md",
+      "reason": "The retrospective search suggests which dated product and reseller IDs to check. The question still calls for blind review against invoices."
+    }
+  ]
+}
