@@ -333,6 +333,144 @@
     },
     "useful": false
   },
+  "literal": {
+    "development": {
+      "claims": 188,
+      "codes": 212,
+      "common_state_conflicts": 33,
+      "conditional_grants": {
+        "n": 297,
+        "values": {
+          "linear": [0.4764220949, 0.1515730613, 0.2683222177, 0.6997384657],
+          "observed_history": [0.5360977862, 0.1759170209, 0.3596785853, 0.6592341738],
+          "reveals_proof": [0.7765014579, 0.2888739106, 0.5081554307, 0.6042113734],
+          "reveals_state": [0.6172897351, 0.2174257736, 0.4165907421, 0.6113868026]
+        },
+        "yes": 64
+      },
+      "expected_if_proof": 79.60896726,
+      "flexibility": {
+        "alias": {"codes": 212, "mutable": 0, "names": 206},
+        "four": {"codes": 75, "mutable": 7, "names": 206},
+        "n": 297,
+        "ten": {"codes": 212, "mutable": 0, "names": 206}
+      },
+      "lower_bound": {
+        "active": 756,
+        "high": {
+          "adverse": {
+            "at_least_observed": 1.0,
+            "markov": [0.3262648124, 1.0, 1.0],
+            "mean": 289.2488762,
+            "upper95": 309
+          },
+          "game": {
+            "at_least_observed": 1.0,
+            "markov": [0.05214853279, 0.07254356223, 0.2366049128],
+            "mean": 248.8328648,
+            "upper95": 265
+          },
+          "no_proof": {
+            "at_least_observed": 1.0,
+            "markov": [0.2065257338, 0.4979380596, 1.0],
+            "mean": 302.3845211,
+            "upper95": 321
+          },
+          "pooled": {"at_least_observed": 1.0, "markov": [1.0, 1.0, 1.0], "mean": 241.081083, "upper95": 262},
+          "separate": {
+            "at_least_observed": 1.0,
+            "markov": [9.207831432e-12, 2.174264332e-10, 5.349424208e-05],
+            "mean": 206.7556414,
+            "upper95": 221
+          },
+          "shared": {
+            "at_least_observed": 1.0,
+            "markov": [0.05430514164, 0.1172560736, 0.9938873216],
+            "mean": 297.7254083,
+            "upper95": 316
+          }
+        },
+        "minimum_statements": 188,
+        "proof": {"mean_answers": 786.6965737, "mean_codes": 215.6787434, "tail_answers": 1.0, "tail_codes": 1.0},
+        "reported": 146
+      },
+      "n": 297,
+      "upper_tail_if_proof": 1.668890307e-38
+    },
+    "held": {
+      "claims": 185,
+      "codes": 120,
+      "common_state_conflicts": 46,
+      "conditional_grants": {
+        "n": 280,
+        "values": {
+          "linear": [0.5822428993, 0.1974880719, 0.3181905943, 0.6086329047],
+          "observed_history": [0.619927305, 0.2154744516, 0.3976445962, 0.5795394909],
+          "reveals_proof": [0.7608196432, 0.2776663554, 0.5438116966, 0.6980123327],
+          "reveals_state": [0.6227252856, 0.218777105, 0.4481522768, 0.6962411441]
+        },
+        "yes": 74
+      },
+      "expected_if_proof": 76.31297408,
+      "flexibility": {
+        "alias": {"codes": 120, "mutable": 0, "names": 205},
+        "four": {"codes": 47, "mutable": 0, "names": 206},
+        "n": 280,
+        "ten": {"codes": 120, "mutable": 0, "names": 206}
+      },
+      "lower_bound": {
+        "active": 187,
+        "high": {
+          "adverse": {
+            "at_least_observed": 0.001652988637,
+            "markov": [0.01337633133, 0.1313899381, 0.7669814081],
+            "mean": 69.17804945,
+            "upper95": 79
+          },
+          "game": {
+            "at_least_observed": 6.342343948e-11,
+            "markov": [0.00142043002, 0.01588659416, 0.07149554782],
+            "mean": 56.76660618,
+            "upper95": 64
+          },
+          "no_proof": {
+            "at_least_observed": 0.0006010262587,
+            "markov": [0.002790174569, 0.04728027042, 0.5546728086],
+            "mean": 68.95422739,
+            "upper95": 78
+          },
+          "pooled": {
+            "at_least_observed": 0.0001092808074,
+            "markov": [0.7469215015, 0.7580778256, 0.8049111238],
+            "mean": 62.38610261,
+            "upper95": 73
+          },
+          "separate": {
+            "at_least_observed": 9.624504744e-21,
+            "markov": [3.658132843e-20, 2.90713306e-12, 4.567553485e-05],
+            "mean": 46.73310498,
+            "upper95": 54
+          },
+          "shared": {
+            "at_least_observed": 0.0002411034552,
+            "markov": [0.01568519503, 0.2290984578, 0.5651795145],
+            "mean": 67.49852033,
+            "upper95": 76
+          }
+        },
+        "minimum_statements": 185,
+        "proof": {
+          "mean_answers": 201.1716422,
+          "mean_codes": 48.99907795,
+          "tail_answers": 0.7168526057,
+          "tail_codes": 1.550243546e-15
+        },
+        "reported": 87
+      },
+      "n": 280,
+      "upper_tail_if_proof": 4.895281296e-27
+    }
+  },
   "max_gradient": 7.105355471e-08,
   "selection": {
     "development": {

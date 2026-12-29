@@ -138,6 +138,31 @@ def partial_only(training, test, blanket):
     }
 
 
+def documents(plan, training, test):
+    """Re-estimate each control on all posts with repeated filings included."""
+    menus = training.menu + test.menu
+    rows = training.rows + test.rows
+    index = plan.positions(rows)
+    split = len(training.rows)
+    models = {}
+    for name in ("rate", "scale", "activity", "full", "quadratic", "time", "both", "docs"):
+        if name in ("time", "both", "docs"):
+            history = history_matrix(rows, name)
+            extra = Scale.learn(history[:split]).apply(history)
+            x = np.column_stack((plan.features[index], extra))
+        else:
+            x = design(menus, plan.split, name)[index]
+        beta, _ = binary_fit(x[:split], training.y["docs"])
+        models[name] = expit(x[split:] @ beta)
+    if not np.allclose(models["docs"], test.decisions["docs"], rtol=0, atol=1e-10):
+        raise ValueError("Document training changed")
+    models["game_post"] = test.decisions["game_post"]
+    return {
+        key: score(test.y["docs"][keep], {m: p[keep] for m, p in models.items()})
+        for key, keep in (("all", slice(None)), ("first", test.initial), ("repeat", ~test.initial))
+    }
+
+
 def applicants(plan, training, test, batches):
     blanket = {
         c
@@ -152,4 +177,5 @@ def applicants(plan, training, test, batches):
         "one_code": single_product(test),
         "names": aliases(plan, test),
         "without_blanket": partial_only(training, test, blanket),
+        "documents": documents(plan, training, test),
     }

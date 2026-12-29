@@ -41,7 +41,15 @@ def test_inventory_and_existing_ignores(tmp_path):
     )
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     (tmp_path / ".gitignore").write_bytes((HERE.parents[1] / ".gitignore").read_bytes())
-    for name in ("inputs/requests2.xlsx", "pin-files.json", "RUN.md", "probe/rows.json"):
+    for name in (
+        "inputs/requests2.xlsx",
+        "pin-files.json",
+        "RUN.md",
+        "probe/rows.json",
+        "inputs/forms1.tar.xz",
+        "inputs/replica2.tar.xz",
+        "inputs/extra1/receipt.json",
+    ):
         subprocess.run(
             ["git", "check-ignore", "--quiet", ".local/filing-signals/v1/" + name],
             check=True,
@@ -135,7 +143,7 @@ def test_opening_cutoff_never_reads_marks():
 
 def test_ordinary_import_does_not_load_scipy():
     code = (
-        "import filing_lock, sys, json\n"
+        "import filing_lock, filing_study, sys, json\n"
         "print(json.dumps([k for k in ('scipy', 'numpy') if k in sys.modules]))"
     )
     result = subprocess.run(
@@ -155,4 +163,21 @@ def test_aggregate_checks_and_corruption():
     core = check()
     core["forecast"]["comparisons"]["file"]["primary"]["gain"] *= -1
     with pytest.raises(ValueError, match="inconsistent"):
+        validate(core)
+
+
+def test_release_chain_and_repetition():
+    from filing_study import check, pins, validate
+
+    release = pins()
+    assert len(release) == 41
+    assert sum(k.endswith(".tar.xz") for k in release) == 4
+    core = check()
+    score = core["repetition"]["1"]["codes"]["score"]
+    score["passes"] = not score["passes"]
+    with pytest.raises(ValueError, match="Repetition score"):
+        validate(core)
+    score["passes"] = not score["passes"]
+    core["repetition"]["pooled"]["grant_only"] += 1
+    with pytest.raises(ValueError, match="Paired counts"):
         validate(core)

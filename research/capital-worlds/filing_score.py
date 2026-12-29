@@ -282,12 +282,14 @@ def challenges(root, train, test, plan):
     from filing_competition import binary_alternatives
     from filing_diagnostics import diagnostics, information
     from filing_identification import analyze
+    from filing_landmarks import landmarks
     from filing_publication import notices, publication
 
     batches = notices(root)
     return {
         "diagnostics": diagnostics(train, test),
         "clocks": {str(s.n): information(plan, s) for s in (train, test)},
+        "landmarks": landmarks(plan, train, test),
         "competition": binary_alternatives(plan, train, test),
         "equivalence": analyze(plan, test),
         "publication": publication(root, {1: train, 2: test}, batches),
@@ -297,11 +299,14 @@ def challenges(root, train, test, plan):
 
 def evaluate(root, menus, checks, records, plan, probabilities):
     from filing_claim_score import evaluate_claims
+    from filing_repeat_score import evaluate_replication
 
     train = collect(1, menus[1], records[1], plan, None)
     test = collect(2, menus[2], records[2], plan, probabilities)
+    answers, linked = evaluate_claims(root, plan, train, test, records)
     return {
         "forecast": prediction_record(train, test, plan, checks),
         "challenges": challenges(root, train, test, plan),
-        "answers": evaluate_claims(root, plan, train, test, records),
+        "answers": answers,
+        "repetition": evaluate_replication(root, train, test, linked),
     }

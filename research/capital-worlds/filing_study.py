@@ -3,18 +3,32 @@
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 from filing_forms import form_pins, source
 from filing_inputs import HERE, inventory, sha
 from filing_lock import check_recipe, digest, dump, run, scalar
 from filing_publication import notice_pins
+from filing_repeat_score import replica_pins, sources
+from filing_replication import LOCK as REPEAT
+from filing_replication import ODDS
 
-RESULTS = ("forecast", "challenges", "answers")
+RESULTS = ("forecast", "challenges", "answers", "repetition")
 
 
 def pins():
-    return {**inventory(), **notice_pins(), **form_pins()}
+    index = {**inventory(), **notice_pins(), **form_pins(), **replica_pins()}
+    if len(index) != 41 or any(not re.fullmatch(r"[a-f0-9]{64}", key) for key in index.values()):
+        raise ValueError("Incomplete release")
+    return index
+
+
+def verify_inputs(root):
+    # Verify contextual originals too, including rules read in the source audit.
+    for relative, expected in pins().items():
+        if sha(root / relative) != expected:
+            raise ValueError(f"Input changed: {relative}")
 
 
 def normalized(obj):
@@ -120,6 +134,65 @@ def validate(result):
         or primary["n"] != answers["coverage"]["held"]["status"]["linked"]
     ):
         raise ValueError("Claim response changed")
+    check_repetition(answers, result["repetition"])
+
+
+def check_repetition(answers, repetition):
+    seal = json.loads(REPEAT.read_text())
+    combined = 0
+    for n, key in (("1", "development"), ("2", "held")):
+        item = repetition[n]
+        lock = seal["lists"][n]
+        counts = item["codes"]
+        literal = answers["literal"][key]
+        cells = literal["lower_bound"]
+        if (
+            cells["minimum_statements"] != literal["claims"]
+            or cells["reported"] > literal["codes"]
+            or cells["active"] < literal["codes"]
+            or answers["coverage"][key]["status"]["linked"] != literal["n"]
+            or sum(item["decoded"].values()) != lock["unique"]
+            or item["attempted"] != lock["unique"]
+            or sources()[f"replica{n}.tar.xz"]["documents"] != lock["unique"]
+            or counts["frame"] != lock["code_docs"]
+            or counts["codes"] != lock["code_groups"]
+            or counts["readable"] != item["flexibility"]["n"]
+            or counts["readable"] + item["stress"]["unlinked"] != counts["frame"]
+            or abs(item["stress"]["worst_full_per_row"] - counts["all_row_bounds"][0]) > 1e-8
+        ):
+            raise ValueError("Repetition coverage")
+        combined += literal["n"]
+        if n == "1":
+            combined += counts["readable"]
+        for record in (counts, item["unique_codes"]):
+            case = record["score"]
+            admissible = bool(
+                case["informative"] >= 10
+                and case["gain"] >= 0.01
+                and case["leave_heading"]
+                and case["leave_heading"][0] > 0
+            )
+            if (
+                case["passes"] != admissible
+                or case["n"] > record["readable"]
+                or record["readable"] > record["frame"]
+                or case["n"] != case["association"]["n"]
+                or (
+                    case["n"]
+                    and abs(case["loss_uniform"] - case["loss_tripled"] - case["gain"]) > 1e-8
+                )
+            ):
+                raise ValueError("Repetition score")
+    if repetition["combined_first"]["n"] != combined:
+        raise ValueError("Combined graph changed")
+    for item in (
+        repetition["1"]["paired"],
+        repetition["2"]["paired"],
+        repetition["pooled"],
+        repetition["one_group_per_name"],
+    ):
+        if item["both"] != item["same_answer"] + item["grant_only"] + item["denial_only"]:
+            raise ValueError("Paired counts changed")
 
 
 def artifact(name):
@@ -127,6 +200,7 @@ def artifact(name):
 
 
 def check():
+    pins()
     _, second = check_recipe()
     claims = json.loads((HERE / "filing-claims-lock.json").read_text())
     files = (
@@ -142,6 +216,21 @@ def check():
         or claims["development_bundle"] != sha(source(1))
     ):
         raise ValueError("Claim lock chain")
+    repeat = json.loads(REPEAT.read_text())
+    repeat_files = (
+        "filing-replication-protocol.md",
+        "filing_replication.py",
+        "filing_download.py",
+        "filing_forms.py",
+        "filing_posts.py",
+        "filing-claims-lock.json",
+        "filing-document-lock.json",
+    )
+    if (
+        repeat["recipe"] != digest({key: sha(HERE / key) for key in repeat_files})
+        or repeat["odds"] != ODDS
+    ):
+        raise ValueError("Conditional prediction lock chain")
     recorded = {name: json.loads(artifact(name).read_text()) for name in RESULTS}
     validate(recorded)
     return recorded
@@ -162,6 +251,7 @@ def main():
         check()
         print("Aggregate invariants, source recipe and lock chain verified")
         return
+    verify_inputs(args.root)
     generated = normalized(run(args.root, "score"))
     validate(generated)
     if args.emit:
@@ -171,7 +261,7 @@ def main():
     for name in RESULTS:
         if artifact(name).read_text() != compact(generated[name]) + "\n":
             raise ValueError(f"Replay mismatch: {name}")
-    print(f"Exact replay of three prediction locks and {len(RESULTS)} aggregate files")
+    print(f"Exact replay of four prediction locks and {len(RESULTS)} aggregate files")
 
 
 if __name__ == "__main__":

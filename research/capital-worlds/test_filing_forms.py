@@ -129,3 +129,30 @@ def test_new_application_frames_preserve_priors_and_ties():
     for left, right in frame2.same:
         assert len(left) == len(right) == 3
         assert all(r.post.label == 0 for r in left) and all(r.post.label == 1 for r in right)
+
+
+def test_remainder_and_content_history_are_predictable():
+    from filing_forms import Response
+    from filing_pool import earlier_answers, remainder
+    from filing_posts import DOCKET
+
+    m = [SimpleNamespace(code=c) for c in (C, "1234567891", "1234567892", "1234567893")]
+    rows = histories(
+        [
+            Post(13, "a", C, date(2018, 7, 12), "Granted"),
+            Post(14, "b", "1234567891", date(2018, 7, 13), "Denied"),
+            Post(16, "a", "1234567891", date(2018, 7, 13), "Denied"),
+            Post(17, "c", "1234567892", date(2018, 7, 15), "Granted"),
+            Post(18, "c", "1234567893", date(2018, 7, 16), "Granted"),
+        ],
+        m,
+        1,
+    )
+    held = remainder(rows, rows[:2], rows[3:4], DOCKET[1] + "-0018")
+    assert [r.post.doc for r in held] == [16] and held[0].post.status is None
+    answers = [Response(13, "linked", 1, 1), Response(14, "linked", 1, 1)]
+    result = earlier_answers(rows[:2], answers, held, 0.5)
+    assert result["name"] == ([1], [0.75])
+    assert result["code"] == ([0], [0.5])
+    with pytest.raises(ValueError):
+        earlier_answers(rows[:2], answers[::-1], held, 0.5)

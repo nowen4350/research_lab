@@ -336,3 +336,189 @@ def test_repeat_allocation_bounds_with_informative_and_flat_cases():
     assert bounds == pytest.approx([min(values), max(values)])
     assert not evaluate_groups([("1234", [(1, 1), (1, 0)])])["passes"]
     assert not evaluate_groups([("1234", [(0, 0), (1, 1)])])["passes"]
+
+
+def test_mutable_edges_equal_exhaustive_joint_margins():
+    from collections import defaultdict
+    from itertools import product
+
+    from filing_measurement import cycle_support
+
+    # Two overlapping cycles, a parallel pair and a leaf. Keep event IDs distinct.
+    graph = [
+        ("a", "u"),
+        ("a", "v"),
+        ("b", "u"),
+        ("b", "v"),
+        ("b", "w"),
+        ("a", "w"),
+        ("a", "u"),
+        ("c", "w"),
+    ]
+    tables = defaultdict(list)
+    for vector in product((0, 1), repeat=len(graph)):
+        margins = tuple(
+            sum(bit for edge, bit in zip(graph, vector, strict=True) if level in edge)
+            for level in "abcuvw"
+        )
+        tables[margins].append(vector)
+    for choices in tables.values():
+        expected = np.ptp(choices, axis=0).astype(bool)
+        for vector in choices:
+            actual = cycle_support([(a, b, x) for (a, b), x in zip(graph, vector, strict=True)])
+            assert np.array_equal(actual, expected)
+    with pytest.raises(ValueError):
+        cycle_support([])
+
+
+def test_claim_distributions_have_one_state_per_product():
+    from filing_measurement import common_claims, high_envelope
+
+    assert common_claims([2], [0.5], 1) == pytest.approx([0.5, 0, 0.5])
+    assert common_claims([2, 1], [0.5, 0.25], 0.5) == pytest.approx(
+        np.convolve([0.625, 0.25, 0.125], [0.875, 0.125])
+    )
+    result = high_envelope(
+        np.array([0.2, 0.1, 0.5]), np.array([False, True, True]), expected_active=3
+    )
+    assert result["mean"] == pytest.approx(0.8)
+    assert result["at_least_observed"] == pytest.approx(0.15)
+    assert result["markov"] == pytest.approx([0.25, 1, 1])
+    with pytest.raises(ValueError):
+        common_claims([0], [1], 0.7)
+
+
+def test_selective_additions_match_all_ternary_completions():
+    from itertools import product
+    from types import SimpleNamespace
+
+    from filing_repeat_score import adverse_costs, group_gain, stress
+
+    labels = (0, 1, 1, 1, 0, 0, 1, 0, 0)
+    known = {0: 0, 1: 1, 5: 1, 6: 1}
+    rows = [
+        SimpleNamespace(post=SimpleNamespace(doc=i, label=v, name=i)) for i, v in enumerate(labels)
+    ]
+    blocks = [rows[:5], rows[5:]]
+    missing = sorted(set(range(len(rows))) - set(known))
+    best = np.full(len(missing) + 1, np.inf)
+    local = np.full(4, np.inf)
+    for pattern in product((None, 0, 1), repeat=len(missing)):
+        used = {**known, **{k: v for k, v in zip(missing, pattern, strict=True) if v is not None}}
+        gain = 0
+        for i, block in enumerate(blocks):
+            values = [(used[r.post.doc], r.post.label) for r in block if r.post.doc in used]
+            gain += group_gain(
+                len(values),
+                sum(y for _, y in values),
+                sum(x for x, _ in values),
+                sum(x * y for x, y in values),
+            )
+            if i == 0:
+                added = len(values) - 2
+                local[added] = min(local[added], gain)
+        total = len(used) - len(known)
+        best[total] = min(best[total], gain)
+    assert adverse_costs(blocks[0], known) == pytest.approx(local)
+    check = stress(blocks, known)
+    assert check["minimum_extra_to_reverse"] == np.flatnonzero(best <= 0)[0]
+    assert check["worst_full_per_row"] == pytest.approx(best[-1] / len(rows))
+
+
+def test_arrival_windows_do_not_use_decisions_or_future_peers():
+    from types import SimpleNamespace
+
+    from filing_landmarks import window
+
+    c, d = "1234567890", "1234567891"
+    menu = [SimpleNamespace(code=key) for key in [c, d]]
+    when = date(2018, 7, 11)
+    posts = [
+        Post(i, name, code, when + timedelta(days=age))
+        for i, (name, code, age) in enumerate(
+            [
+                ("a", c, 1),
+                ("a", c, 2),
+                ("a", d, 2),
+                ("a", d, 3),
+                ("b", d, 3),
+                ("b", d, 4),
+                ("c", c, 5),
+                ("d", c, 8),
+                ("c", d, 9),
+            ]
+        )
+    ]
+    rows = histories(posts, menu, 1)
+    features, new, repeat = window(menu, rows, 3, 5)
+    assert features.tolist() == [[1, 1, 1], [1, 0, 1]]
+    assert new.tolist() == [0, 1]
+    assert repeat.tolist() == [0, 1]
+    small = window(menu, histories(posts[:6], menu, 1), 3, 5)
+    assert all(np.array_equal(a, b) for a, b in zip((features, new, repeat), small, strict=True))
+
+
+def test_poisson_window_matches_joint_likelihood():
+    from filing_game import States
+    from filing_landmarks import probability
+
+    weight = np.array([[0.1, 0.3, 0.6], [0.5, 0.4, 0.1]])
+    rates = np.array([[0.05, 0.4, 2], [0.1, 1, 8]])
+    law = States(weight, rates, rates, np.full_like(weight, 0.5))
+    k = np.array([0, 2])
+    p = probability(law, np.array([0, 1]), 0.4, 0.3, k)
+    x = weight * np.exp(-0.4 * rates) * (0.4 * rates) ** k[:, None]
+    no_more = (x * np.exp(-0.3 * rates)).sum(axis=1) / x.sum(axis=1)
+    assert p["posterior"] == pytest.approx(1 - no_more)
+    assert p["posterior"][0] == pytest.approx(p["silence"][0])
+    assert p["posterior"][1] > p["silence"][1]
+    with pytest.raises(ValueError):
+        probability(law, np.array([0, 1]), 0.75, 0.4, k)
+
+
+def test_independent_applicant_equilibrium_and_limits():
+    from filing_private import H, equilibrium
+
+    rng = np.random.default_rng(753)
+    potential = np.exp(rng.uniform(-4, 6, size=(60, 2)))
+    a = rng.uniform(0.02, 0.99, size=(60, 2))
+    for rho in (0, 0.25, 1):
+        rate, cutoff = equilibrium(potential, a, rho)
+        assert np.all(cutoff[:, 0] < 1) and np.any(cutoff[:, 1] > 1)
+
+        def check_one(s, m, prob, rho=rho):
+            return s - np.sum(m * prob * np.minimum(1.0, 2 * H * prob * np.exp(-rho * s)))
+
+        for mass, prob, actual in zip(potential, a, rate, strict=True):
+            intensity = brentq(check_one, 0.0, mass.sum(), args=(mass, prob))
+            assert intensity == pytest.approx(actual @ prob, abs=1e-9)
+
+
+def test_independent_applicant_mark_gradient_and_margins():
+    from filing_private import build as heterogeneous
+    from filing_private import objective as private_loss
+    from scipy.stats import poisson
+
+    rng = np.random.default_rng(963)
+    x = np.column_stack((np.ones(10), rng.normal(size=(10, 2))))
+    param = rng.normal(size=6)
+    p = rng.uniform(0.1, 0.8, size=len(x))
+    counts = np.arange(10)
+    grants = counts // 3
+
+    def f(b):
+        return private_loss(b, x, p, counts, grants)
+
+    loss, grad = f(param)
+    directions = 1e-5 * np.eye(len(param))
+    numeric = np.array([(f(param + d)[0] - f(param - d)[0]) / 2e-5 for d in directions])
+    assert np.allclose(grad, numeric, atol=1e-7, rtol=1e-7)
+    law, _ = heterogeneous(x, p, param)
+    states = law.states
+    ordered = states.success ** grants[:, None] * (1 - states.success) ** (counts - grants)[:, None]
+    likelihood = states.average(poisson.pmf(counts[:, None], states.rate) * ordered)
+    assert 0 < law.high.min() <= law.high.max() < 1
+    assert law.error < 1e-12
+    assert loss == pytest.approx(
+        -np.log(likelihood).mean() + 0.005 / 2 * sum(param[i] ** 2 for i in (1, 2, 4, 5))
+    )

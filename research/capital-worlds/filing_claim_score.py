@@ -193,8 +193,15 @@ def summary(result, selected_train, selected_test, answers_train, answers_test, 
 
 
 def evaluate_claims(root, plan, train, test, records):
+    from filing_measurement import linked, literal
+
     blind = [replace(a, post=replace(a.post, status=None)) for a in test.rows]
     result, record, first, second, answers = generate(root, train.rows, blind, plan)
     require(LOCK, record)
     other = read_forms(root, 2, second)
-    return summary(result, first, second, answers, other, records)
+    report = summary(result, first, second, answers, other, records)
+    report["literal"] = {
+        "development": literal(plan, train, first, answers),
+        "held": literal(plan, test, second, other),
+    }
+    return report, [*linked(first, answers), *linked(second, other)]

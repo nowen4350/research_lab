@@ -133,9 +133,12 @@ def same_name(pairs):
     }
 
 
-def summarize(frames, responses, hashes, previous):
+def summarize(frames, responses, hashes, previous, earlier):
+    from filing_measurement import flexibility
+
     result = {}
     all_pairs = []
+    first = list(earlier)
     for f in frames:
         n = f.listing
         answers = responses[n]
@@ -150,6 +153,14 @@ def summarize(frames, responses, hashes, previous):
         }
         paired = paired_names(f, usable)
         all_pairs += paired
+        cross = [
+            (row.post, usable[row.post.doc])
+            for group in f.code
+            for row in group
+            if row.post.doc in usable
+        ]
+        if n == 1:
+            first.extend(cross)
         result[str(n)] = {
             "attempted": len(f.union),
             "decoded": dict(Counter(a.status for a in answers)),
@@ -158,6 +169,8 @@ def summarize(frames, responses, hashes, previous):
             "codes": different_names(f, usable),
             "unique_codes": different_names(f, unique),
             "paired": same_name(paired),
+            "flexibility": flexibility(cross),
+            "stress": stress(f.code, usable),
         }
     by_name = {}
     # Frame order is list then normalized name and code. Choose before checking disagreement.
@@ -165,6 +178,9 @@ def summarize(frames, responses, hashes, previous):
         by_name.setdefault(p[0], p)
     result["pooled"] = same_name(all_pairs)
     result["one_group_per_name"] = same_name(list(by_name.values()))
+    if len({p.pair for p, _ in first}) != len(first):
+        raise ValueError("Expected distinct first applications")
+    result["combined_first"] = flexibility(first)
     return result
 
 
@@ -173,7 +189,7 @@ def manifest(path):
         return json.loads(part(z, "receipts.json", 1_000_000))
 
 
-def evaluate_replication(root, training, test):
+def evaluate_replication(root, training, test, earlier):
     frames = [frame(s.n, s.rows, pilot(root, s.n)) for s in (training, test)]
     require(LOCK, lock(frames))
     previous = set()
@@ -196,4 +212,73 @@ def evaluate_replication(root, training, test):
         }
         with tarfile.open(path, "r|xz") as archive:
             responses[n] = decode_archive(archive, n, f.union)
-    return summarize(frames, responses, hashes, previous)
+    return summarize(frames, responses, hashes, previous, earlier)
+
+
+def adverse_costs(group, usable):
+    """Smallest total log advantage for each number of extra readable forms.
+
+    A newly revealed denial most hurts the alternative when it reports no
+    source. A newly revealed grant most hurts when it reports an alternative.
+    For fixed margins except the number of claims, changing one answer
+    increases the log normalizer ratio by between zero and log(3). Couple
+    adjacent uniform assignments by adding a uniformly chosen remaining claim.
+    """
+    known = [(usable[r.post.doc], r.post.label) for r in group if r.post.doc in usable]
+    n = len(known)
+    g = sum(y for _, y in known)
+    m = sum(x for x, _ in known)
+    h = sum(x * y for x, y in known)
+    extra_g = sum(r.post.label for r in group) - g
+    extra_d = len(group) - n - extra_g
+    out = [float("inf")] * (extra_g + extra_d + 1)
+    for i in range(extra_g + 1):
+        for j in range(extra_d + 1):
+            value = group_gain(n + i + j, g + i, m + j, h)
+            out[i + j] = min(out[i + j], value)
+    return out
+
+
+def stress(groups, usable):
+    """Undo the sign by extra selective linking, or remove each name in turn."""
+    import numpy as np
+
+    worst = np.zeros(1)
+    names = set()
+    observed = []
+    for group in groups:
+        entries = [
+            (r.post.name, usable[r.post.doc], r.post.label) for r in group if r.post.doc in usable
+        ]
+        observed.append(entries)
+        names.update(a for a, _, _ in entries)
+        costs = adverse_costs(group, usable)
+        updated = np.full(len(worst) + len(costs) - 1, np.inf)
+        for k, value in enumerate(costs):
+            chunk = updated[k : k + len(worst)]
+            np.minimum(chunk, worst + value, out=chunk)
+        worst = updated
+    reversal = np.flatnonzero(worst <= 1e-12)
+    shifts = []
+    for name in sorted(names):
+        total = 0.0
+        used = 0
+        for block in observed:
+            kept = [(x, y) for a, x, y in block if a != name]
+            n = len(kept)
+            m = sum(x for x, _ in kept)
+            g = sum(y for _, y in kept)
+            if 0 < m < n and 0 < g < n:
+                total += group_gain(n, g, m, sum(x * y for x, y in kept))
+                used += n
+        if used:
+            shifts.append(total / used)
+    return {
+        "total_advantage": worst[0],
+        "minimum_extra_to_reverse": int(reversal[0]) if len(reversal) else None,
+        "unlinked": len(worst) - 1,
+        "worst_full_per_row": worst[-1] / sum(map(len, groups)),
+        "names": len(names),
+        "deletions": len(shifts),
+        "leave_name": [min(shifts), max(shifts)] if shifts else None,
+    }
