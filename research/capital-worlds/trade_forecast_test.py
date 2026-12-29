@@ -1,0 +1,205 @@
+"""Small synthetic checks for the dated Census replay. No empirical outcomes here."""
+
+import json
+import math
+import random
+import subprocess
+from dataclasses import replace
+from datetime import date
+from pathlib import Path
+
+import pytest
+from trade_forecast_data import (
+    CLASSES,
+    HERE,
+    LAST,
+    ROOT,
+    TITLES,
+    Report,
+    check,
+    cutoff,
+    encode,
+    month,
+    parse,
+    read_panel,
+    release_date,
+    sha,
+    sources,
+)
+from trade_forecast_model import (
+    DEVELOP,
+    METHODS,
+    available,
+    events,
+    features,
+    interval,
+    predict,
+    ridge,
+    simple,
+)
+
+
+def reports(n=86):
+    rng = random.Random(99)
+    return [
+        Report(
+            t,
+            month(t + 2, 7),
+            tuple(rng.randrange(500, 3000) for _ in range(6)),
+            tuple(rng.randrange(500, 3000) for _ in range(6)),
+        )
+        for t in range(n)
+    ]
+
+
+def example_pages():
+    pages = ["FOR RELEASE AT 8:30 AM EST, FEBRUARY 6, 2019 FINAL STEEL PRODUCTS NOVEMBER 2018"]
+    for name, title in zip(("2", "2a", "2b", "2c"), TITLES, strict=True):
+        pages.append(
+            f"Not seasonally adjusted Exhibit {name}. U.S. Imports for consumption of "
+            f"{title}Steel Products From Selected Countries and Areas\n"
+            "Quantity in metric tons/value in thousands of dollars. Rounding.\n"
+            "2018 Data November October November October Final Final Final Final\n"
+            "Areas Quantity Value\n"
+            f"Total Census Basis {'3,300 6,000' if name == '2' else '1,100 2,000'} "
+            "999 998 997 996 995 994\n"
+            f"China {'300 600' if name == '2' else '100 200'} 888 887 886 885 884 883\n"
+            "Hong Kong 0 0 0 0 0 0 0 0\n"
+        )
+    return pages
+
+
+def test_exhibit_current_column_country_and_class_order():
+    pages = example_pages()
+    row, tables = parse(94, pages[:1] + pages[2:] + pages[1:2])
+    assert row.release == date(2019, 2, 6)
+    assert row.tonnes == (100, 100, 100, 1000, 1000, 1000)
+    assert row.usd_k == (200, 200, 200, 1800, 1800, 1800)
+    assert tables[1][0][2] == 888
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("China ", "Taiwan "),
+        ("China ", "China 1 2\nChina "),
+        ("1,100", "bad"),
+        ("metric tons", "net tons"),
+        ("November", "July"),
+        ("2018", "2017"),
+        ("Exhibit 2a.", "Exhibit 2b."),
+        ("100 200", "199 200"),
+        ("Final Final", "Preliminary Final"),
+    ],
+)
+def test_exhibit_rejects_changed_scope_or_incomplete_data(old, new):
+    pages = example_pages()
+    assert old in pages[2]
+    pages[2] = pages[2].replace(old, new)
+    with pytest.raises(ValueError):
+        parse(94, pages)
+
+
+def test_invalid_cover_and_companion():
+    with pytest.raises(ValueError, match="before month end"):
+        release_date(94, example_pages()[0].replace("2019", "2018"))
+    with pytest.raises(ValueError, match="companion"):
+        release_date(4, example_pages()[0], "other report")
+
+
+def test_delayed_report_and_future_mutations_do_not_change_a_prediction():
+    t = DEVELOP.start
+    history = reports()
+    history[t - 3] = replace(history[t - 3], release=cutoff(t))
+    assert available(history, t)[-1].t == t - 4
+    expected = predict(history, [t])
+    assert expected[0]["h"] == 4
+    altered = history[: t - 3] + [
+        replace(r, tonnes=(10**8,) * 6, usd_k=(1,) * 6) for r in history[t - 3 :]
+    ]
+    assert predict(altered, [t]) == expected == predict(history[: t - 3], [t])
+    assert predict(altered, [t + 1]) != predict(history, [t + 1])
+
+
+def test_consecutive_inputs_required():
+    series = reports()
+    with pytest.raises(ValueError):
+        available(series[:40] + series[41:], DEVELOP.start)
+    for targets in ([], [72, 72], [71], [74, 72]):
+        with pytest.raises(ValueError):
+            predict(series, targets)
+
+
+def test_seasonal_and_constant_baselines():
+    series = reports()
+    t = DEVELOP.start
+    prefix = available(series, t)
+    assert simple(prefix, t, 0)["seasonal"] == series[t - 12].tonnes[0]
+    constant = [replace(r, tonnes=(1500,) * 6) for r in series]
+    row = predict(constant, [t])[0]
+    assert set(row["q10_25_50_75_90"]) == set(METHODS)
+    for entries in row["q10_25_50_75_90"].values():
+        assert set(entries) == set(CLASSES)
+        assert all(q == [1500] * 5 for q in entries.values())
+
+
+def test_ridge_normal_equations_even_with_duplicate_columns():
+    rng = random.Random(7)
+    for n in (1, 4, 25):
+        for width in (2, 5, 11):
+            rows = [[rng.random() for _ in range(width - 1)] + [1.0] for _ in range(n)]
+            for row in rows:
+                row[0] = 1.0
+            labels = [rng.random() for _ in rows]
+            penalties = [2] + [8] * (width - 1)
+            fit = ridge(rows, labels, penalties)
+            for j in range(width):
+                errors = (
+                    x[j] * (math.sumprod(x, fit) - y) for x, y in zip(rows, labels, strict=True)
+                )
+                assert abs(math.fsum(errors) + penalties[j] * fit[j]) < 1e-10
+
+
+def test_only_economic_features_see_relative_prices():
+    t = 72
+    sample = list(available(reports(), t))
+    expensive = [*sample[:-1], replace(sample[-1], usd_k=(10**7, *sample[-1].usd_k[1:]))]
+    assert features(sample, t, 0, False) == features(expensive, t, 0, False)
+    assert features(sample, t, 0, True) != features(expensive, t, 0, True)
+
+
+def test_interval_calibration_and_event_boundary():
+    with pytest.raises(ValueError):
+        interval(10, [1] * 17)
+    assert interval(100, [1.2] * 36) == [100, 100, 100, 120, 120]
+    assert interval(100, [0.5 + i / 20 for i in range(21)]) == [60, 75, 100, 125, 140]
+    prior = [2, 2, 2, 2, 2, 2]
+    assert events(prior, prior) == (0, 0)
+    assert events([1, 2, 2, 2, 2, 2], prior) == (1, 0)
+    assert events([1, 2, 2, 2, 2, 3], prior) == (1, 1)
+
+
+def test_inputs_complete_and_private_panel_locked(tmp_path):
+    lock = json.loads((HERE / "trade_forecast_inputs.json").read_bytes())
+    files = dict(sources())
+    assert {k: v[0] for k, v in lock["documents"].items()} == files
+    assert sum(k.startswith("steelf_") for k in files) == LAST + 1
+    assert all(len(v[1]) == 64 for v in lock["documents"].values())
+    (tmp_path / "work").mkdir()
+    (tmp_path / "work" / "panel.jsonl").write_bytes(encode({"example": 0}))
+    with pytest.raises(ValueError, match="Panel digest"):
+        read_panel(tmp_path, sha(b"locked"))
+
+
+def test_generated_rows_are_ignored(tmp_path):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / ".gitignore").write_bytes((HERE.parents[1] / ".gitignore").read_bytes())
+    files = [ROOT / "work" / f"{stem}.jsonl" for stem in ("panel", "primary", "challenge")]
+    result = subprocess.run(
+        ["git", "check-ignore", *map(str, files)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    check([Path(x) for x in result.stdout.splitlines()] == files, "Private file not ignored")

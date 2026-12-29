@@ -1,0 +1,820 @@
+{
+  "audit": {
+    "lag_days_min_median_max": [
+      32,
+      36.0,
+      80
+    ],
+    "month_count": 190,
+    "present_cells": 3040,
+    "repeated_cells": {
+      "12m_tonnes_changed": 105,
+      "12m_tonnes_max_abs": 232997,
+      "12m_tonnes_n": 1068,
+      "12m_usd_k_changed": 106,
+      "12m_usd_k_max_abs": 17733,
+      "12m_usd_k_n": 1068,
+      "1m_tonnes_changed": 6,
+      "1m_tonnes_max_abs": 9391,
+      "1m_tonnes_n": 1134,
+      "1m_usd_k_changed": 6,
+      "1m_usd_k_max_abs": 8711,
+      "1m_usd_k_n": 1134
+    }
+  },
+  "documents": {
+    "ft900_1105.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_1105.pdf",
+      "df6b69327e8180b9829b9629a6e811601e902fb3f07e761cec4318df1d620362"
+    ],
+    "ft900_1911.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_1911.pdf",
+      "ee47b8b38158f6e368eb92ccc37dd57d45677d998990fa3c309d6d40e1907952"
+    ],
+    "ft900_2101.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2101.pdf",
+      "652c639ba59b9533af44b034a9cfe6eb4b4468890e5aa267e186233d755610b7"
+    ],
+    "ft900_2212.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/ft900/ft900_2212.pdf",
+      "e18ca70c37083727204a2013c4bece279e4692b48048695172b0b8b50458b655"
+    ],
+    "schedule.html": [
+      "https://www.census.gov/foreign-trade/schedule.html",
+      "24edc50c62e808ba41d9e83760e7262febfb3cf1f09f5306ed0d93b445d850d2"
+    ],
+    "sec2.html": [
+      "https://www.census.gov/foreign-trade/guide/sec2.html",
+      "a67ada86250cbfb37ea97902399884a2d2f7fa5aed2a7a550699504a01955dc8"
+    ],
+    "steel_hist.html": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel_hist.html",
+      "751db8e87d4d244fbf8d21a57fc1486cf9e6987f0598bd86792f21d718a53820"
+    ],
+    "steel_index.html": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel_index.html",
+      "77ec6b1a730deb86d227ce7a567bd005137dc2a4244e86bfb6c82ff0b06b09f2"
+    ],
+    "steelf_1101.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1101.pdf",
+      "7644b05d16d5c48dd7e9227a69f96d0d7723515f3bb11ae0b5688b137d859cc8"
+    ],
+    "steelf_1102.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1102.pdf",
+      "8031432c59f666721cf4c74aae0862f0d4dd8a9ba14ceeca98de403f2b654070"
+    ],
+    "steelf_1103.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1103.pdf",
+      "ba8ed7aa40e1da7f699f157a72fcfe037584a11000a21d6a89d0c56d4a433e5a"
+    ],
+    "steelf_1104.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1104.pdf",
+      "dac01a3ab8dff1774767e9d546d6c28eb68b79eaab02ada5fdf3d7db4bd628c6"
+    ],
+    "steelf_1105.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1105.pdf",
+      "55f8f43551903591cc346d78679bd4a3aa7da7287a253a7338eb1361316f8f92"
+    ],
+    "steelf_1106.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1106.pdf",
+      "4229687bfe43d5177bf8a27df81446d39aa4f71f0d2bd057ab04c1baa76ef702"
+    ],
+    "steelf_1107.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1107.pdf",
+      "213c7444aeb8ef956a89c95d3a14387e3dc9d8c3b040720599a34e1af8db5b8b"
+    ],
+    "steelf_1108.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1108.pdf",
+      "ceb73d22296c7acd6281a9ccb3efa6f3a48cdb56a2ac6e6e92c5325c5bde7fb6"
+    ],
+    "steelf_1109.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1109.pdf",
+      "6f72d0a58944862fc131feee25f6b2e0ba26a89e454a727751616f7d7780d046"
+    ],
+    "steelf_1110.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1110.pdf",
+      "79ff2b128281286b297ed936c0de528f47f4282bdad1ee12cdfec02ee17b6e13"
+    ],
+    "steelf_1111.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1111.pdf",
+      "5ac6d82d03361ecc2f51b6096dfd32ffbb9c1d775f24a8807c20eba5bef0269b"
+    ],
+    "steelf_1112.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1112.pdf",
+      "24bc4076ff00e1644c06c22355690e108b2585ce055167b403eee8eb94a09f60"
+    ],
+    "steelf_1201.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1201.pdf",
+      "6d00dea2a0f2d66b20fd63956f4b1ed019a24920f1dc1d7b63a493c4ea6bb0bd"
+    ],
+    "steelf_1202.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1202.pdf",
+      "da1b71deffbf0ac163e5136b209dcfa44aa9704140b55edf4e601d1412b5f6ec"
+    ],
+    "steelf_1203.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1203.pdf",
+      "ed11fdfa4110ac964116089332e6f351e8c07aa11bf06b12bc5f8ee775a10a4a"
+    ],
+    "steelf_1204.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1204.pdf",
+      "bea87e9a067bb7950c2d0ffbd388e0de326f0e2722d9c3838a3c3e7eeb908270"
+    ],
+    "steelf_1205.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1205.pdf",
+      "739aae4c31eca863bd91c7d27bdf3d06fe8ef8810f8e907c897733ffc1c0140e"
+    ],
+    "steelf_1206.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1206.pdf",
+      "93d3892c40c9a5d1d70b696dbdaa1acdff9ca49d9f512c967d3bf91235468767"
+    ],
+    "steelf_1207.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1207.pdf",
+      "7b560d8d26c100ebe31848782d2a77dfdd50736f90977dcd405329acdf7cbff0"
+    ],
+    "steelf_1208.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1208.pdf",
+      "020af399c4407fd354fd097b984a5e66c92f44f9b037a1297b0092b5b69d8bae"
+    ],
+    "steelf_1209.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1209.pdf",
+      "9b7e14615deaa245a258e790f6c49616366c26a460230c7b81e44b55a9603f27"
+    ],
+    "steelf_1210.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1210.pdf",
+      "11a9fe8e24ce8b1970e785b6e9a975a897191fa83a9cca31d68e676b1d85acfe"
+    ],
+    "steelf_1211.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1211.pdf",
+      "29321d6511ee617ab01a411fc6171cbe1da02d35253795db25eebafda7a758d1"
+    ],
+    "steelf_1212.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1212.pdf",
+      "bdde3e16aef7ecf69cbcbd62412509c9e5e6042e88fbc47b4de83f885759d06f"
+    ],
+    "steelf_1301.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1301.pdf",
+      "5504698313d0773bbff3e0d0ec904ca6177cb60c30817ca86f94ce455e487600"
+    ],
+    "steelf_1302.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1302.pdf",
+      "90960c82cba55aae131bde9e35f773179daa29ee481c1d7e1a6d81bc13077b19"
+    ],
+    "steelf_1303.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1303.pdf",
+      "bf4712f5311b1182d15193bbe916cf62eca51e818f2f1f9ea714b003e9cc5158"
+    ],
+    "steelf_1304.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1304.pdf",
+      "c92780a41b992f0975c8bc9250424f03d135ad7ffbb63fbf247ee57bff9b7dad"
+    ],
+    "steelf_1305.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1305.pdf",
+      "926c664f17ab73534a3907491627113979c764c4c711f6d0f34e38693798ce76"
+    ],
+    "steelf_1306.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1306.pdf",
+      "796e35974fb3c88e6aad51ada816d1a18a516379c9a9ca3b3c6555021163a3ce"
+    ],
+    "steelf_1307.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1307.pdf",
+      "04cd49b02636826e32469e0910d030a487b532be99a2a14023a866cccc2cd54e"
+    ],
+    "steelf_1308.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1308.pdf",
+      "ec20e5d10b733f99863dd6483a9e3ba407400661443558c1641be56330bbbea6"
+    ],
+    "steelf_1309.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1309.pdf",
+      "4ebb55fa5628af3f0c15290145c9d9be6d836250d772a084a99b85940e7b545b"
+    ],
+    "steelf_1310.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1310.pdf",
+      "575401973ce6864d36cbdebc1373e34fc4c6ad42306ebb8aab62015ccad7d584"
+    ],
+    "steelf_1311.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1311.pdf",
+      "77e68032cc9dfa10b115f9137386738d3cfbb1bb079c33be669d2d6959a16a53"
+    ],
+    "steelf_1312.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1312.pdf",
+      "597bedc2e450f6098985ffd7f8ab6f2bc963b7a20e874e3617b986bded14a12e"
+    ],
+    "steelf_1401.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1401.pdf",
+      "18a47ad74b4bc8e1fd09d944863d8f78ad47e4afe09d017a2bbc0af97f5f655d"
+    ],
+    "steelf_1402.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1402.pdf",
+      "5ec672778af076993923725ab91a81ff64d2766b097bad37b8593f2f00a9340f"
+    ],
+    "steelf_1403.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1403.pdf",
+      "92aa4cc5d23e1c52badb02a8dc52ea1e096ebe98b6ad204e9c4abc68a67f4104"
+    ],
+    "steelf_1404.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1404.pdf",
+      "03dbe6dec60164077f36624419ee432814ef9e8501f95f5290756b4b60c7c3bc"
+    ],
+    "steelf_1405.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1405.pdf",
+      "4383c4ffec096c4dca6aa8594117f25b340a9bf7dba296895f388c06a3279dcb"
+    ],
+    "steelf_1406.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1406.pdf",
+      "c8722869f16119f09f229a07ddbfcbb0a42e92d99fce53c9dc5c16b533407cfe"
+    ],
+    "steelf_1407.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1407.pdf",
+      "d9ff4d605982fbb9fc8fefe5cd67318664a11925ff60b640bf8092686e9a32b2"
+    ],
+    "steelf_1408.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1408.pdf",
+      "fc55f416c2ae42fed36bd2fa44e3049f5bf3dadf9f663838a26e9e25d90cd864"
+    ],
+    "steelf_1409.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1409.pdf",
+      "17a8dde9a458e4e064776033c884bfb38a4b8bd1a875237e16cb21f2898082f4"
+    ],
+    "steelf_1410.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1410.pdf",
+      "88a4fd3754550c40e72afec0da2776c508c5a2457d0aa4c5eddb53d9121fa0f1"
+    ],
+    "steelf_1411.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1411.pdf",
+      "2cf7b9828b54141ed6a2e8aded81a4f07ba68e860c11bb928b00fc300e952e7b"
+    ],
+    "steelf_1412.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1412.pdf",
+      "e48f8afc5bf638743f0dadf794c9e31b14ee9bfe8beabe83ea96aa2e3bff110c"
+    ],
+    "steelf_1501.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1501.pdf",
+      "4157be70314d13679c4e6199c2954e5cc45c06858b7d281dd0b8a3e93bb89a3d"
+    ],
+    "steelf_1502.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1502.pdf",
+      "3fd252b8a4c62edaca3ae07fde536f8d71258ac1ee672ce2081d287b05e7c5ff"
+    ],
+    "steelf_1503.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1503.pdf",
+      "b241b61b7aa56ae04bf05270430b587589a3f76a6a2ac8486ee570b240b0c920"
+    ],
+    "steelf_1504.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1504.pdf",
+      "b6d9f71922767c79d8d79502844e051485eab103a554ac103c78c84a7e04cc82"
+    ],
+    "steelf_1505.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1505.pdf",
+      "9d6bdcb934bb76d75c078758a0f9dc83c27bf49f99abb07877755847522deb79"
+    ],
+    "steelf_1506.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1506.pdf",
+      "3433f29c3ce26d473d80b496d95247e0f4f062fa58e2b729f35f43352210fd44"
+    ],
+    "steelf_1507.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1507.pdf",
+      "df5fea9f6a65d9ff8cd9b88088c9b88a11ecc739a816d5f5c793542ae2aba784"
+    ],
+    "steelf_1508.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1508.pdf",
+      "f62a4f96122f8942df2eb9298a930740da86e7e175b6012bbf4fc71e711d1783"
+    ],
+    "steelf_1509.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1509.pdf",
+      "d60aa2d85f26e9b6fac98cec6d5a11b2423121477ad4e7b2f70b9002b163457b"
+    ],
+    "steelf_1510.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1510.pdf",
+      "3c9c0547eac29504c8c3fee062d47d8759304e9f695e91481cdd3796d175f68c"
+    ],
+    "steelf_1511.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1511.pdf",
+      "5b5959b663e85e2d671c6e2b27d828fc2eae2dc776044edafcc74f30722e9320"
+    ],
+    "steelf_1512.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1512.pdf",
+      "83dce565234ca23bd5f149391b03d36fd81de453e7d66afc9dd3be143ff245a4"
+    ],
+    "steelf_1601.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1601.pdf",
+      "9ec9b70a36df540db6bc98cfe6e15cc9a53dc61610f6c4a906d8292dbb753d90"
+    ],
+    "steelf_1602.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1602.pdf",
+      "c9eaeb6d524c40d2800ca95f522fd697c4d5cc6144ca846f5b503bdbfc286859"
+    ],
+    "steelf_1603.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1603.pdf",
+      "1045d17021a2ef3fc0d12e951e0a2986c53dc3d9cd23b6b4bcd0f29db00e928f"
+    ],
+    "steelf_1604.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1604.pdf",
+      "66e6ca6fa782b684edf9dea061fa1578d6aa957f95323144229eb9a139b3618f"
+    ],
+    "steelf_1605.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1605.pdf",
+      "01ce155ffa5037b5c84562b3faa7a5a5692705115932ac266d877eb3004e115d"
+    ],
+    "steelf_1606.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1606.pdf",
+      "25cf0ea0831214c766b0182322d51ae7da283eb82006368175b3daea9e300e84"
+    ],
+    "steelf_1607.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1607.pdf",
+      "c67e6c16d68be88923491d86482d9d65a2f82178b402ec28db276a72460f0db0"
+    ],
+    "steelf_1608.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1608.pdf",
+      "f4c1cc677f3828965dd801da9318b9578563bf1f6e2417a410929c765a47acdb"
+    ],
+    "steelf_1609.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1609.pdf",
+      "c758f66322c4fb43de828dc64875db74a8c7cd33efcf10ed941af51ee6474ea5"
+    ],
+    "steelf_1610.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1610.pdf",
+      "cc5ccec4df6390c2371d22a7a12641f0ff4865af48db6e43c094933f144b082e"
+    ],
+    "steelf_1611.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1611.pdf",
+      "32eb7335576c87c378599ecdfd57c5dcd12a753056589fa22b390f5bec902424"
+    ],
+    "steelf_1612.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1612.pdf",
+      "d9c6cb0939b6189af1228e168f493e547edb06f1c5f6b22701643e0c527372c9"
+    ],
+    "steelf_1701.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1701.pdf",
+      "48110714e681ac13b4b9f341a3dc7fefdc7fad64403e4fa81f54b7ebaf6870d7"
+    ],
+    "steelf_1702.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1702.pdf",
+      "a8ee91b924341694c2e4ca8d5a5c5f6866892be3051c82d93a32fb425f50a555"
+    ],
+    "steelf_1703.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1703.pdf",
+      "90127c645729746031cc480e7a931839e019c0b0b12df4e8d485ee1f54758870"
+    ],
+    "steelf_1704.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1704.pdf",
+      "262b83c3a072e935550c7458c508847f4e951463cd1356f31b398d758b10a1e2"
+    ],
+    "steelf_1705.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1705.pdf",
+      "b4659a58d84add31451f4480138d66ee90c98281ba621946c532c714e08d2ca9"
+    ],
+    "steelf_1706.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1706.pdf",
+      "d2320a690e271c62bb73ffc80e1110397b6a48756911e28c66559e8161100589"
+    ],
+    "steelf_1707.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1707.pdf",
+      "097460adcc756436f209113e8c97997fa188b22d1c65f0423385d518c56c7f0d"
+    ],
+    "steelf_1708.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1708.pdf",
+      "dc82ef7d78c45f3126102bbd026d3267970e630ebd6fc397fe3a924ad3da27aa"
+    ],
+    "steelf_1709.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1709.pdf",
+      "3c8e563ec6104558128894a8a06d5d6ce4d1100f347e6ec39f4424ebf52a31f9"
+    ],
+    "steelf_1710.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1710.pdf",
+      "86aac29cf1c5f827e28f972e716e7ef72a32774a523f3c4effc5580429c3bd7d"
+    ],
+    "steelf_1711.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1711.pdf",
+      "0ec4dc550f34b5884275a7ca3b0a1e198e1db13ddfdcd188d03d436b0d622778"
+    ],
+    "steelf_1712.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1712.pdf",
+      "0c9d1cf8ff888e0eb258ed1c944a2ac4f69d1fe883a235660343f5c553bf509a"
+    ],
+    "steelf_1801.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1801.pdf",
+      "5b06874ca1264f6a9b0a78b66e4747c9945be2de89242057ea4fe3a76e28c2a3"
+    ],
+    "steelf_1802.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1802.pdf",
+      "874cec7db0fa1135a7587bac15f08736e3340c4225853a816c440d661cc8ee1c"
+    ],
+    "steelf_1803.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1803.pdf",
+      "b491d4cb80680c521a5e68a2565d578c8c784ff734471d66cde446ab06d4be19"
+    ],
+    "steelf_1804.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1804.pdf",
+      "397f2d7abb59a00dba1a204dc86995d75ab155d692c8b496513b94165b27d5bf"
+    ],
+    "steelf_1805.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1805.pdf",
+      "e038371fcae98e9f575ae70d98d764b9bfb1abfec96d1a6bc1b0e7499121568c"
+    ],
+    "steelf_1806.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1806.pdf",
+      "e7f63a13d1006e16667aa94cde674bd004a3861d7cb0a89c0be9348c4ebf2abb"
+    ],
+    "steelf_1807.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1807.pdf",
+      "d4e9653bc1d0dc584e2e6640223a913d537e8c4242965d48bb28e410ffb64ac3"
+    ],
+    "steelf_1808.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1808.pdf",
+      "0c016c690479eb88264c195c2ecc375cb0378cd9eb3307b89d9fcd8d132fe0ce"
+    ],
+    "steelf_1809.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1809.pdf",
+      "c543fa5df504e8b14b157abe82e64a59aabf0927c202ce8d0c24cdb2d0993740"
+    ],
+    "steelf_1810.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1810.pdf",
+      "0eb60f94a891ee53040d8ecfa920bf8da0ece3a18f948ada55cd5ca2beaade86"
+    ],
+    "steelf_1811.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1811.pdf",
+      "203c44e8c9dc8a873208527562a32d53323daf56a3d8c3d5e98d17eba0e9f825"
+    ],
+    "steelf_1812.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1812.pdf",
+      "9226c769e943613eeeb17a70245f7b578d2f0799ed6f31f5d3f5254658fda777"
+    ],
+    "steelf_1901.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1901.pdf",
+      "3f6adfe457a317c59cdc478d5a4c7279ca02424876045e8f6d3d7f2837208603"
+    ],
+    "steelf_1902.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1902.pdf",
+      "26ceb1701b35616d642c8d6a9390bd9b59b36cc4e29501bfe70dd77cee550dc1"
+    ],
+    "steelf_1903.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1903.pdf",
+      "c4c2910847ec984c38a1d1d28863528c620cf142eb0041ac7987bd7ce5b24868"
+    ],
+    "steelf_1904.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1904.pdf",
+      "61a2f0fd41c6b5a37065437fa2e24233c1e423e9a21dbbf800d99d906c3b4032"
+    ],
+    "steelf_1905.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1905.pdf",
+      "de5649f699d74bd5be6ab0a0b6a90d597c033832afd090fcca7f8cd46bcdbe30"
+    ],
+    "steelf_1906.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1906.pdf",
+      "033512e75c8e8a8cb3c9280e157663e08ec856ab3853f026218f95fec75d21e1"
+    ],
+    "steelf_1907.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1907.pdf",
+      "b5accc4ee420bc42dc35b14fcccd866a1d1f034ada04a5ca97d9a31b179e7349"
+    ],
+    "steelf_1908.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1908.pdf",
+      "795fa5da8ad40c3cbf3c99d824058ef16246b39c096d4ad914a51f0c79b53502"
+    ],
+    "steelf_1909.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1909.pdf",
+      "40273be245189219a81d4b5f098ce78c39315db7d14d112a758c44440733adcf"
+    ],
+    "steelf_1910.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1910.pdf",
+      "38ca6025dc964fe1323e6b41103aa67b89b3bcec12d285ef9895ebec7ecc1fe8"
+    ],
+    "steelf_1911.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1911.pdf",
+      "da18d95ee156ed10337e5f2633a27cb001362a68c6a91ca1c7fa5d778c4a0b0b"
+    ],
+    "steelf_1912.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_1912.pdf",
+      "344d4eb9c96437d4f6e71dae87bcbfe3d00ba718f3823433da75d0eab048a91e"
+    ],
+    "steelf_2001.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2001.pdf",
+      "c2cc6dbf3d54e715e44659939cd7d844591055483cd7037414cc9f17445aabd4"
+    ],
+    "steelf_2002.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2002.pdf",
+      "10215411abc4f51d73f929aa667c78cb895756f734f78756e66fa82b3addb3a1"
+    ],
+    "steelf_2003.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2003.pdf",
+      "ac800555ac37245e2bfd59187ecc94a44878c29cd4df6cee212314eabf325931"
+    ],
+    "steelf_2004.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2004.pdf",
+      "c15d62b332c56d57cb8c1870a2a4c0a6b7befaab9312401125ee5befd64738b5"
+    ],
+    "steelf_2005.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2005.pdf",
+      "d87b1d7806709b1d7694c60027f5a2f2939dcec099bcc751e13b07d90afcbd07"
+    ],
+    "steelf_2006.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2006.pdf",
+      "81d7036aaf1de4777631f16dcb7a20269b9690d9abdf429f2b418450af46b395"
+    ],
+    "steelf_2007.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2007.pdf",
+      "7026254f675d63243bcf42211f40400e3c1014da858986c98edefc6043761336"
+    ],
+    "steelf_2008.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2008.pdf",
+      "96d31c96fe238333c0a507719edbb4c65af01b275997137daed3df9f5356c3d4"
+    ],
+    "steelf_2009.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2009.pdf",
+      "df8e6e9e07e69cbabd3b9662fc3c7fb4b112a4028ca9a01483c8198d002515a0"
+    ],
+    "steelf_2010.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2010.pdf",
+      "4d0684640c168351e64bb663dc0455a31b630316c6eda9626d70cc2a7b567172"
+    ],
+    "steelf_2011.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2011.pdf",
+      "fd7fd4ecf43dfeafeedbf5624e4e885d4ec4c5d8ef9d69b4169c59c6a509b5a6"
+    ],
+    "steelf_2012.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2012.pdf",
+      "efc9496ce63111e4ec82956f272a5947f3f213f9c071425e8800c9773cd8f5be"
+    ],
+    "steelf_2101.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2101.pdf",
+      "521569ac94753c6accdadbac1e1ad8c7d29090fe4e526074f2f1757adbf68827"
+    ],
+    "steelf_2102.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2102.pdf",
+      "4c7aa43e88ebe4ad859504cc3fd2928eaffd98dc7d872e5dc99b1cc8d656ad69"
+    ],
+    "steelf_2103.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2103.pdf",
+      "8859528b1fa0275015fa2e7285765ee6e3aebd48267e010099de1bd6fab54c1a"
+    ],
+    "steelf_2104.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2104.pdf",
+      "87bf46cc9ed75e9706ae1aa7168afb02ea2f799515575d3c5c005d0e20739f21"
+    ],
+    "steelf_2105.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2105.pdf",
+      "adeff098ac0f61f05bded28e5d1907a16de73327aa7184d5cf86d97a014c9c2b"
+    ],
+    "steelf_2106.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2106.pdf",
+      "0d4ec8616b62fcf1e6484044fd2b0c13d1920ad6824123818ec7a00a14c83058"
+    ],
+    "steelf_2107.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2107.pdf",
+      "455e4184a93f1133bd3092234101c976d8666fc5f0d8ae3eb2664022733b1bd6"
+    ],
+    "steelf_2108.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2108.pdf",
+      "4cadd40671f451f29a2ba4658375274f1094d643004c4aaacb8b682ad1d43af9"
+    ],
+    "steelf_2109.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2109.pdf",
+      "2f2973b7db24b7f885b5f0ac46bae3a16c0edeb393c403588368ee3e6c996994"
+    ],
+    "steelf_2110.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2110.pdf",
+      "d5b3e03cce2653f8a5ff8c33c813a97d265bbbf7335ded665924e711596cd082"
+    ],
+    "steelf_2111.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2111.pdf",
+      "2ce678dd368e235455dc17f4f35a33d785d5bc8b0d923b1a4f46b9f3446a6a6f"
+    ],
+    "steelf_2112.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2112.pdf",
+      "6dea4ce4936dacb59454dec986b2816f097d6ea06485d9edf7a93e53749ba1e8"
+    ],
+    "steelf_2201.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2201.pdf",
+      "0ec05ea6c3f758d3670b67e03918fe88b48aa0592eb3221e0adf456f8631c8a7"
+    ],
+    "steelf_2202.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2202.pdf",
+      "5cfea08aa7eb3d59f392fc68e2c38eab855772246c6d37f595ab9ae395f4fadf"
+    ],
+    "steelf_2203.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2203.pdf",
+      "60c00ea5ecf2722a60c7ea78ad2d5bab5770c4a318b55a489d3e0f0e54897f03"
+    ],
+    "steelf_2204.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2204.pdf",
+      "73d7b4f4d20069cf41031c3c35c4676ccbb6bb540f05acac59018e54e091ca25"
+    ],
+    "steelf_2205.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2205.pdf",
+      "49892e87cb5af130c3c6c17f0d23d22f4e1132c193a5d49b54ccda1b4dda515b"
+    ],
+    "steelf_2206.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2206.pdf",
+      "44c601f07c3610a02f2be070f8adaf6eec551343b74f62895dfcaf437167f5aa"
+    ],
+    "steelf_2207.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2207.pdf",
+      "e72ef608b57940012cb652714fbfc4146455fc37ca8b2e39ef56e13c22846fa9"
+    ],
+    "steelf_2208.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2208.pdf",
+      "52347c9c7666a101b17e253800af7bc8abbb9bbdc9045a4d1590c312cee38283"
+    ],
+    "steelf_2209.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2209.pdf",
+      "eea4a121d100c7581d34992d81580bfdceb3385f4d325a363f070ea925193513"
+    ],
+    "steelf_2210.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2210.pdf",
+      "0270ddaa561357a8aa69760cb30cb1876d0302e38bfca2ba205bf863ed39f85e"
+    ],
+    "steelf_2211.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2211.pdf",
+      "553ab24a6e5e0c1a1279f00617cde9c80d987a29e89ed09ab8c4f0bd135f778c"
+    ],
+    "steelf_2212.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2212.pdf",
+      "8abad04194da37513b4941b5575569af15530c1052b23b32d911b11e8d169805"
+    ],
+    "steelf_2301.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2301.pdf",
+      "14073580565f9a8ccca2e48ae1b8961b13a3b19f4b4fb561486ef9b8bc678749"
+    ],
+    "steelf_2302.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2302.pdf",
+      "7bdfc0606f0d058712d7034e700332f4c62f7652a6430353900aa8c7a0e08851"
+    ],
+    "steelf_2303.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2303.pdf",
+      "f7602fc4b84128f0a49857e14fd3950d2a35568f6a5b9cf524619e3d67dd19bb"
+    ],
+    "steelf_2304.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2304.pdf",
+      "8599a12fbc3fed7816c8f7f4188e9e3c9aa0f09eaac199ff1ee3338176f4d78c"
+    ],
+    "steelf_2305.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2305.pdf",
+      "5e06a33d6aac4df87619b312398cb357f5229f6c8cf676ec0982a10c7249c841"
+    ],
+    "steelf_2306.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2306.pdf",
+      "f8607328c45467c8bc4fbe52a22bb56fb5902206938543ff7b1ca14b3435bb41"
+    ],
+    "steelf_2307.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2307.pdf",
+      "ac7492c68e1226ea3ad51372d3ce3eca01568c970d856817e08d3aafbe8873d4"
+    ],
+    "steelf_2308.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2308.pdf",
+      "2c1a13a80d6ffae94d6dfdc75d494fa0c8e0b24b7eb744500ec8bf96e0b525e5"
+    ],
+    "steelf_2309.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2309.pdf",
+      "2aacaffa6cc64cbbc4739b05cd401c148f5fbd2615de0f4f2e94ee56dae9c9b2"
+    ],
+    "steelf_2310.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2310.pdf",
+      "ea008f6b7ef1880428d56fbd4ca0d867305d9a39e8fcacf9605e4ef190ec8239"
+    ],
+    "steelf_2311.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2311.pdf",
+      "19b6b44385d96ab15022b76da62c72b585229f296ab27da08d95c3ee0aa89fc5"
+    ],
+    "steelf_2312.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2312.pdf",
+      "d959f5e7488f6c648fa18b968a0754e44dc82a0c39a868f0dbcced75547d77a7"
+    ],
+    "steelf_2401.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2401.pdf",
+      "b5db55de45c983b25f04cde53302eafdc6d132fd8e2e0f6c2c0a5e2d5330096d"
+    ],
+    "steelf_2402.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2402.pdf",
+      "eb6075a7d495281200c80601694bad30ebba47c619ae6fe0de360450f25bb6cf"
+    ],
+    "steelf_2403.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2403.pdf",
+      "df5add56903edca7480a41f3ee2da1fcbf38cb59672a445d9b460e78d300854c"
+    ],
+    "steelf_2404.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2404.pdf",
+      "bebaea854d640ebe281a7a38166e411aef55437b9be0d53fb5a37e405dfab144"
+    ],
+    "steelf_2405.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2405.pdf",
+      "1b4f8a828bbb2d2ef8500ff7042d1843f1804127895d5227f9a311788c68d405"
+    ],
+    "steelf_2406.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2406.pdf",
+      "adbdee02687a423be3060a73305fe68ba008c4617b4bdd6f58f8f3e60e7c92b1"
+    ],
+    "steelf_2407.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2407.pdf",
+      "c48f9949f1e73108221acc2fea28b528dfeba985be3caf867927284fab15228b"
+    ],
+    "steelf_2408.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2408.pdf",
+      "9b9db0ce04c82709fff7bdefb49cefe78f748b3f6c07f766c8d81d1dd5332102"
+    ],
+    "steelf_2409.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2409.pdf",
+      "6346624844cca58286651a49cdd8129867d08df714aea39d95d2aa2888ee6de8"
+    ],
+    "steelf_2410.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2410.pdf",
+      "8667ce9571e7b83f8d78cd8ad7f58c08ef4e74c86c95191a05d6716ad4ebdb5c"
+    ],
+    "steelf_2411.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2411.pdf",
+      "fa2196b7d91cb114f9b465c2dc5a4002ba5f771c654ec24d50dd6003ea1d0cc2"
+    ],
+    "steelf_2412.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2412.pdf",
+      "b725a8092d39ed9889a3b7f890c526c754f4c23104c03563b1e97c7ecd4ce766"
+    ],
+    "steelf_2501.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2501.pdf",
+      "af2255b22567649d3ab9a9c76f1fb5cc00a3667f9fbd4516361e4045021a11c8"
+    ],
+    "steelf_2502.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2502.pdf",
+      "d49fa4e0ffaa54e9f0977c8aacfa13487827ab19b1b1f5c8c70380287d1a52a8"
+    ],
+    "steelf_2503.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2503.pdf",
+      "635363238c16cdd84499575e474683f0604e70ed403e3b164be8100dbd19f7ec"
+    ],
+    "steelf_2504.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2504.pdf",
+      "84c782013349d772cfd1a1c1acd28d92d33c285701dc4c430c1b26dad663ad6d"
+    ],
+    "steelf_2505.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2505.pdf",
+      "dbddcd5cfdd4d0fe612c049d12cc33f079e0faaabf2503925cbf720242bbe67b"
+    ],
+    "steelf_2506.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2506.pdf",
+      "96c34f146f13f986570b0944b54553a5abb39f222ff3d0b5cfc98e4b3b204ded"
+    ],
+    "steelf_2507.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2507.pdf",
+      "55863519916ccfb0af96f2852953d889bcf2531d111c96b442f83e49b1b1025f"
+    ],
+    "steelf_2508.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2508.pdf",
+      "831f2e195410de072c2e3c0b51eb0a2bed35107f581bc223d34f6fb850027f01"
+    ],
+    "steelf_2509.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2509.pdf",
+      "ecdaf430baab974724c5eca97dc76cb7341e2bd6a0c830babe2705e69c6d1131"
+    ],
+    "steelf_2510.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2510.pdf",
+      "5e2c5fffc47a1ac2dc480274e67dbd5c7c019a4ec1ed92b6cc58fa70d62fe668"
+    ],
+    "steelf_2511.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2511.pdf",
+      "924681c6c093899bb42d24610540588e4f1ebf4e706860cdb502ce53ecee8c91"
+    ],
+    "steelf_2512.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2512.pdf",
+      "8184c28cad27dd02c84f807733aee0506966f27c046359abe485ddfcc07d6832"
+    ],
+    "steelf_2601.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2601.pdf",
+      "f6faa3fe31d2492c8fab94f6636f8e8d72c9e39e3d1ab4d64343cab290b1709d"
+    ],
+    "steelf_2602.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2602.pdf",
+      "f163f9c389407ee8060d0d1aec0d1ca5d93cf43764a5501996d91f2af37526c2"
+    ],
+    "steelf_2603.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2603.pdf",
+      "6fd9874665052dab4302481c7c55b7cf69707d4f741dba305bd6b198dcf71498"
+    ],
+    "steelf_2604.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2604.pdf",
+      "ac7db18a532e0b027b0e33947f99a06f3db6a2ac55468ee69c201aab270c37ec"
+    ],
+    "steelf_2605.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2605.pdf",
+      "f6efa58fa492e1565a814f7bea5bf13d1a4e8ee4ce86b7f2163fe2f7d2bf5976"
+    ],
+    "steelf_2606.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2606.pdf",
+      "3a3811939d0059ae73950cb1310b6cfdb3a5505404413e6f2eae68ce36e1c16f"
+    ],
+    "steelf_2607.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2607.pdf",
+      "671b410bb7f02e33357f88c6ffe5d86a5d0b40ee34b5f8957f15fbce13d17fe0"
+    ],
+    "steelf_2608.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2608.pdf",
+      "c7621818888cf8b96bc4c27c2fd2b6f547944b9f798a2ebf8923bc4ae5660472"
+    ],
+    "steelf_2609.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2609.pdf",
+      "e62b520790f158a8a7bce2db22d722771586a72b07dffdbf4b6eda9f06d3d16f"
+    ],
+    "steelf_2610.pdf": [
+      "https://www.census.gov/foreign-trade/Press-Release/steel/steelf_2610.pdf",
+      "7ceb0f62356724a6ab927759de369f0f908d44ae32b749095c34d900e6ac0958"
+    ]
+  },
+  "panel_sha256": "a0d9fd53c0a0f80b4120fd6828010b1e5cabae1c40af93d614fb6d9ee752dc19"
+}
