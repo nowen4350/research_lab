@@ -68,6 +68,8 @@ Chinese imports rose from 109.36 to 111.74 Mt in the October year. All three [us
 
 [Design](soy-protocol.md) · [Checks](soy-checks.md) · [Sources, assumptions and failures](soy-methods.md)
 
+Run `just verify-soy-trade` to check the public files and tests. Run `just verify-soy-trade-data .local` for the full comparison. The equivalent commands follow.
+
 From the repository root in the locked environment, the first command checks public bytes and identities. The second verifies 234 private files under `.local/soy-trade/v1/inputs` and recomputes eight summaries byte for byte offline. No prior study files enter the calculations.
 
 ```sh

@@ -94,6 +94,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Can tuning rescue the tariff game?](response-bound.md) Holding the observed choices fixed, every common uniform cost ceiling and nonnegative reward loses to the Chinese control. A fixed US cost can reverse the order. [Replay](response-bound.md#checks) with `just verify-response-bound` and `just verify-proofs`.
 
+[When did China cover the US soybean loss?](soy-trade.md) Net growth from other origins covered 54% of the US decline in 2018 and all of it in 2025. For the 2025 measure, the 180-day answer depends on clearance dates. [Replay](soy-trade.md#replay) with `just verify-soy-trade`.
+
 [What steel will enter the US from China?](trade_forecast.md) Six January 2027 calls, historical interval scores and a test of whether new imports covered declines in the same products. [Replay](trade_forecast.md#replay) with `just verify-trade-forecast`.
 
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).

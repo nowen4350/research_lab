@@ -777,6 +777,14 @@ verify-response-bound:
 verify-response-bound-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/response_bound.py --root {{quote(root)}}
 
+# When did Chinese receipts of soybeans catch up, and where did US sales go?
+verify-soy-trade:
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/soy_replay.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_soy_*.py
+
+verify-soy-trade-data root=".local":
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/soy_replay.py --root {{quote(root)}}
+
 # Frozen US steel forecasts, release dates and matched product quantities.
 verify-trade-forecast:
     PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/trade_forecast.py check
