@@ -4,6 +4,8 @@
 
 Run `just verify-objection-supply` for all public checks and `just verify-objection-supply-data .local` for the cold rebuild. The second command makes a fresh private replay directory each time. The equivalent direct commands follow.
 
+Use the [frozen release](../../releases/objection-supply-v1.json) with `just replay objection-supply-v1 objection-supply`, `just replay objection-supply-v1 objection-supply-data` and `just replay objection-supply-v1 knowledge`. The middle command needs all 91 inputs.
+
 ## Public check
 
 From the repository root with the locked environment on PN51, no archive required.
