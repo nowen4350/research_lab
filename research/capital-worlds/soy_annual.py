@@ -132,6 +132,7 @@ def national(folder, year, weights, dollars):
         require(not missing and known == weights and selected[US] == known[US], "Subline mass")
     return selected, {
         "records": len(rows),
+        "US_value_USD": round(dollars[US]),
         "unweighed": missing,
         "seed_kg": int(seed),
         "excluded_nonseed_kg": int(sum(known.values()) - sum(selected.values())),
@@ -231,6 +232,12 @@ def compute(folder):
         "estimated_rows": sum(x["estimated"] for x in stats),
         "max_imbalance_g": max(x["gap_g"] for x in stats),
         "china_items": lines,
+        "levels_columns": ["US", "Brazil", "Argentina", "total"],
+        "China_receipts": {
+            str(y): [tonnes(m.get(i, 0)) for i in (US, BR, 32)] + [tonnes(sum(m.values()))]
+            for (c, y), m in markets.items()
+            if c == CN
+        },
         "listed_only": receipts(selected[2024], selected[2025]),
         "estimated_us_2025_ppm": round(estimated * 1000000 / sum(markets[US, 2025].values())),
         "episodes": episodes,

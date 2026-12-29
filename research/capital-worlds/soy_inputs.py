@@ -18,7 +18,18 @@ def sha(path):
 
 
 def render(value):
-    return (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
+    """One row per quantitative array, keyed groups on separate lines."""
+
+    def show(node, indent=""):
+        if not isinstance(node, dict) or not node:
+            return json.dumps(node, ensure_ascii=False, allow_nan=False)
+        pad = indent + "  "
+        fields = [
+            pad + json.dumps(k, ensure_ascii=False) + ": " + show(v, pad) for k, v in node.items()
+        ]
+        return "{\n" + ",\n".join(fields) + "\n" + indent + "}"
+
+    return (show(value) + "\n").encode()
 
 
 def manifest(group):
