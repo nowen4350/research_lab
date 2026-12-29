@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import retaliation_replay as replay
 from retaliation_data import PRIVATE
-from retaliation_verify import flows, paired, quick, rankings
+from retaliation_verify import flows, paired, partner_check, quick, rankings
 
 
 def test_offline_without_inputs(monkeypatch, tmp_path):
@@ -15,10 +15,11 @@ def test_offline_without_inputs(monkeypatch, tmp_path):
     replay.run()
     assert not PRIVATE.exists()
     spec = replay.specification()
-    assert len(spec["files"]) == len(set(spec["files"])) == 171
+    assert len(spec["files"]) == len(set(spec["files"])) == 246
     assert all(Path(k).parts[0] in ("tariff-test", "retaliation-transfer") for k in spec["files"])
     assert sum(k.startswith("tariff-test/v1/") for k in spec["files"]) == 14
     assert sum(k.startswith("retaliation-transfer/v1/flows/") for k in spec["files"]) == 105
+    assert sum(k.startswith("retaliation-transfer/v1/beef/") for k in spec["files"]) == 45
 
 
 def test_invalid_input_names(monkeypatch, tmp_path):
@@ -72,3 +73,14 @@ def test_nonempty_evidence_and_no_rows():
                 inspect(v)
 
     inspect(out)
+
+
+def test_timing_and_gains_recompute():
+    out = quick()
+    p, a = out["partners"], out["alignment"]
+    a["monthly"]["2024"]["improvement"] += 0.1
+    with pytest.raises(ValueError, match="timing"):
+        partner_check(p, a)
+    p["origins"]["2025"]["tonnes"]["gross_down"] += 10
+    with pytest.raises(ValueError, match="Unbalanced"):
+        partner_check(p, a)

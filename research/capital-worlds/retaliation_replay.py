@@ -5,6 +5,9 @@ import json
 import re
 from pathlib import Path
 
+import retaliation_arrivals as arrivals
+import retaliation_beef as beef
+import retaliation_dispatch as dispatch
 from retaliation_availability import SUPPLEMENT
 from retaliation_data import HERE, PRIVATE, SOURCES, digest, sha
 from retaliation_inputs import LOCAL, OLD, TARIFF
@@ -43,6 +46,9 @@ def ledger():
     include(LOCAL, {"us-month.json": new["catalog"]}, 1)
     include(FLOW_DIR, new["documents"], 24)
     include(LOCAL, json.loads(ADDITIONS.read_bytes())["documents"], 9)
+    include(beef.DIR, json.loads(beef.LEDGER.read_bytes())["documents"], 45)
+    include(dispatch.DIR, json.loads(dispatch.MDIC.read_bytes())["documents"], 6)
+    include(arrivals.DIR, json.loads(arrivals.LEDGER.read_bytes())["documents"], 24)
     return entries
 
 
@@ -99,6 +105,18 @@ def rebuild(root):
 
     confirm("shortlist", compare(root, records, maps))
     confirm("access", comparison(root, records, maps, rates, pairs, imports, impact))
+    from retaliation_audit import september
+    from retaliation_beef_plan import confirm as verify_beef
+
+    print(
+        "Canadian March 13 items removed in September and additional exclusions",
+        *september(root / LOCAL),
+        flush=True,
+    )
+    codes, reporters = verify_beef(root, records, maps, pairs)
+    partners = beef.report(root, codes, reporters, imports)
+    confirm("partners", partners)
+    confirm("alignment", arrivals.reconciliation(root, codes, reporters, partners))
 
 
 def run(root=None):
@@ -106,7 +124,7 @@ def run(root=None):
         rebuild(root)
     data = quick()
     files = ledger()
-    require(len(files) == 171, "Unexpected number of source files")
+    require(len(files) == 246, "Unexpected number of source files")
     print(
         len(files),
         "source paths,",
@@ -115,7 +133,7 @@ def run(root=None):
         sum(x["bytes"] for x in files.values()),
         "bytes",
     )
-    print("Five commitments and", len(data), "reports checked")
+    print("Seven commitments and", len(data), "reports checked")
     for case in ("both", "canada"):
         result = data["choice"]["composition"]["2023"][case]
         print(

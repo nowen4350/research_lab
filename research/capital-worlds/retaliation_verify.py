@@ -2,6 +2,8 @@
 
 import json
 
+import retaliation_beef_plan as meat
+import retaliation_dispatch as dispatch
 from retaliation_data import HERE, SEAL, sha
 from retaliation_mirror_plan import MIRROR
 from retaliation_plan import FLOW_FILES, LOCK, MONTHS, PAIRS
@@ -10,7 +12,17 @@ from retaliation_shortlist_plan import METHODS as EXTRA_METHODS
 from retaliation_shortlist_plan import SHORTLIST
 from retaliation_timing import METHODS, TIMING
 
-OUTPUTS = ("choice", "revisions", "falsifiers", "impact", "mirror", "shortlist", "access")
+OUTPUTS = (
+    "choice",
+    "revisions",
+    "falsifiers",
+    "impact",
+    "mirror",
+    "shortlist",
+    "access",
+    "partners",
+    "alignment",
+)
 
 
 def require(condition, label):
@@ -29,6 +41,8 @@ def locks():
         json.loads(f.read_bytes()) for f in (SEAL, LOCK, TIMING, MIRROR)
     )
     for locked, keys in (
+        (json.loads(meat.LOCK.read_bytes())["methods"], meat.RULES),
+        (json.loads(dispatch.SEAL.read_bytes())["methods"], dispatch.METHODS),
         (json.loads(SHORTLIST.read_bytes())["methods"], EXTRA_METHODS),
         (source["files"], LOCKED),
         (flow["files"], FLOW_FILES),
@@ -247,6 +261,90 @@ def supplementary(shortlist, access, impact):
             paired(result)
 
 
+def partner_check(partners, alignment):
+    source = json.loads(meat.LOCK.read_bytes())
+    grid = json.loads(dispatch.SEAL.read_bytes())
+    require(
+        source["goods"] == alignment["goods"] == 4
+        and source["outside_suppliers"] == 5
+        and source["us_monthly"] == MONTHS
+        and grid["cells"] == 864,
+        "Changed partner population",
+    )
+    require(
+        sum(v["files"] for v in partners["inputs"].values()) == 45
+        and partners["inputs"]["buyer"]["estimated"] == 0
+        and partners["origins"]["matched_aggregates"] == 24,
+        "Missing partners",
+    )
+    for year in ("2024", "2025"):
+        obj = partners["origins"][year]
+        q = obj["tonnes"]
+        require(
+            abs(q["gross_up"] - q["gross_down"] - q["outside_change"]) < 0.002
+            and abs(q["initial"] - q["us_initial"] - q["outside_initial"]) < 0.002
+            and abs(q["final"] - q["us_final"] - q["outside_final"]) < 0.002
+            and 0 <= q["net_clipped"] <= q["gross_clipped"] <= q["event_loss"],
+            "Unbalanced gains",
+        )
+        for group in ("suppliers", "us"):
+            record = partners["exporters"][group][year]["net"]
+            m = record["mirror"]
+            require(
+                0 < m["common"] <= record["routes"]
+                and m["same_direction"] <= m["common"]
+                and 0 <= record["tonnes"]["possible_shift"] <= record["tonnes"]["gross_up"],
+                "Unsupported exporter claims",
+            )
+    for cases in partners["exporters"]["fixed_timing"].values():
+        require(
+            len(cases) == 4 and len({v["routes"] for v in cases.values()}) == 1,
+            "Different window support",
+        )
+    calendar = alignment["monthly"]
+    annual = alignment["annual"]
+    checks = alignment["reconciliation"]
+    picked = calendar["best_by_observed_months"]
+    threshold = calendar["correction_threshold_kg"]
+    require(
+        not alignment["strict"]
+        and not checks["2023"]["strict"]
+        and checks["2024"]["strict"]
+        and checks["2023"]["absolute_gap_kg"] == 56100
+        and checks["2024"]["absolute_gap_kg"] == 0
+        and threshold * 2 == calendar["margin_kg"]
+        and calendar["picked"] == (picked if threshold > 56100 else None),
+        "Failed timing reconciliation hidden or sensitivity overstated",
+    )
+    require(
+        0 < alignment["common_goods"] <= 4
+        and calendar["2023"]["methods"][picked]["absolute"]
+        == min(v["absolute"] for v in calendar["2023"]["methods"].values())
+        and annual["common_routes"]
+        == partners["exporters"]["suppliers"]["2025"]["net"]["mirror"]["common"],
+        "Missing or selected timing comparison",
+    )
+    for k in ("2023", "2024"):
+        m = calendar[k]
+        require(
+            m["months"] == 12
+            and list(m["methods"]) == list(dispatch.LAGS)
+            and abs(
+                m["methods"]["same"]["absolute"]
+                - m["methods"][picked]["absolute"]
+                - m["improvement"]
+            )
+            < 2e-7,
+            "Broken timing arithmetic",
+        )
+    for r in annual["methods"].values():
+        require(
+            abs(r["absolute_gap_fraction"] - abs(r["gap_tonnes"] / annual["original_gap_tonnes"]))
+            < 1e-6,
+            "Bad remaining gap",
+        )
+
+
 def quick():
     source = locks()
     data = {name: json.loads(published(name).read_bytes()) for name in OUTPUTS}
@@ -259,4 +357,5 @@ def quick():
     rankings(data["choice"], data["falsifiers"])
     flows(data["impact"], data["mirror"])
     supplementary(data["shortlist"], data["access"], data["impact"])
+    partner_check(data["partners"], data["alignment"])
     return data

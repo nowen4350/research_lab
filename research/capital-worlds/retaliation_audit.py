@@ -183,3 +183,34 @@ def diagnostics(root, records, maps, rates, data, pairs, flows):
         "notices": lists(root / LOCAL, rates, maps),
         "outcomes": annual_check(data, pairs, flows["annual"]),
     }
+
+
+def september(folder):
+    """Check how the original chapter screen differs from the eventual legal partition."""
+    second = (folder / "ca-second.html").read_text("latin1")
+    repeal = (folder / "canada-repeal.html").read_text("latin1")
+
+    def groups(body):
+        return [
+            set(re.findall(r"<li>\s*(\d{4}\.\d\d\.\d\d)\s*</li>", group))
+            for group in re.split(r"<h3>SCHEDULE&nbsp;\d+</h3>", body)[1:]
+        ]
+
+    other, steel, special = groups(second)
+    # Each amendment names both the amending Schedule and the one it replaces.
+    _, _, _, retained, _, _ = groups(repeal)
+    if not (
+        "9 Schedule&nbsp;1 to the Order is replaced by the Schedule&nbsp;1" in repeal
+        and "all of the non-steel and non-aluminum goods" in repeal
+        and (len(other), len(steel), len(special), len(retained)) == (274, 265, 14, 29)
+        and {k[:2] for k in steel} == {"72", "73"}
+        and {k[:2] for k in retained} == {"76"}
+        and retained < other
+        and not other & steel
+    ):
+        raise ValueError("Unexpected September amendment")
+    removed = other - retained
+    missed = {k for k in removed if k[:2] in {"72", "73", "76"}}
+    if len(missed) != 5 or any(k[:2] != "73" for k in missed):
+        raise ValueError("Changed scope of non-core goods")
+    return len(removed), len(missed)

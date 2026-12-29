@@ -55,7 +55,7 @@ def propose(path, requests):
     }
 
 
-def parse(f, reporter, period, group, *, flow="M", partners=(0, US)):
+def parse(f, reporter, period, group, *, flow="M", partners=(0, US), classification="H6"):
     obj = json.loads(f.read_bytes(), parse_float=Decimal)
     data = obj["data"]
     if obj.get("error") or not isinstance(data, list) or not 0 < len(data) == obj["count"] < 500:
@@ -79,7 +79,7 @@ def parse(f, reporter, period, group, *, flow="M", partners=(0, US)):
             and partner in partners
             and r["cmdCode"] in group
             and r["aggrLevel"] == 6
-            and r["classificationCode"] == "H6"
+            and r["classificationCode"] == classification
             and r["isOriginalClassification"] is True
             and r["primaryValue"] > 0
         ):
