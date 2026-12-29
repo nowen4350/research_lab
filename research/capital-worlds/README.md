@@ -90,6 +90,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Can China replace lost US shipments?](trade_signal.md) Annual gains in imports from other origins can mask shortages within the year. [Replay](trade_signal.md#replay) with `just verify-trade-signal`.
 
+[Did Beijing target US goods it could replace?](retaliation-transfer.md) The strategic response barely changes the ranking relative to a linear control. In four beef groups, counting declining suppliers cuts apparent coverage from 99.9% to 38.5%. [Replay](retaliation-evidence.md#replay) with `just verify-retaliation-transfer`.
+
 [What steel will enter the US from China?](trade_forecast.md) Six January 2027 calls, historical interval scores and a test of whether new imports covered declines in the same products. [Replay](trade_forecast.md#replay) with `just verify-trade-forecast`.
 
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).

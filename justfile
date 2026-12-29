@@ -760,6 +760,14 @@ verify-trade-signal:
 verify-trade-signal-data root=".local":
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/trade_signal_replay.py --root {{quote(root)}}/tariff-test/v1 --supplements {{quote(root)}}/trade_signal/v1
 
+# Reconstruct Chinese and Canadian tariff choices on the dated menus.
+verify-retaliation-transfer:
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/retaliation_replay.py
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds UV_NO_DEV=0 uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python -m pytest -q research/capital-worlds/test_retaliation_*.py
+
+verify-retaliation-transfer-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/retaliation_replay.py --root {{quote(root)}}
+
 # Frozen US steel forecasts, release dates and matched product quantities.
 verify-trade-forecast:
     PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/trade_forecast.py check

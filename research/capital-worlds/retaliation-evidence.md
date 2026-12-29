@@ -4,12 +4,13 @@ The [main report](retaliation-transfer.md) gives the economic conclusions. Dates
 
 ## Replay
 
+Run `just verify-retaliation-transfer` for the public checks and 66 tests including the three numerical cases. Run `just verify-retaliation-transfer-data .local` with the 252 named inputs for the full reconstruction of twelve reports. The numerical environment is pinned in the recipes.
+
 From the repository root in the offline project environment, run the public consistency check first. It requires no individual observations. Use the two numerical packages in the locked offline cache for raw replay and all tests.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export PYTHONPATH=.:research/capital-worlds
-export PATH=/srv/data/research-lab/repo/.local/bin:/srv/data/research-lab/lean433/bin:$PATH
 S=research/capital-worlds
 uv run --locked --offline python "$S/retaliation_replay.py"
 uv run --locked --offline python "$S/retaliation_replay.py" --pin-spec
