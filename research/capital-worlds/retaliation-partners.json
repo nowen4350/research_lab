@@ -1,0 +1,1165 @@
+{
+  "inputs": {
+    "buyer": {
+      "files": 3,
+      "records": 152,
+      "estimated": 0,
+      "missing": 0,
+      "alternative_kg": 152
+    },
+    "us": {
+      "files": 3,
+      "records": 36,
+      "estimated": 12,
+      "missing": 0,
+      "alternative_kg": 24
+    },
+    "suppliers": {
+      "files": 15,
+      "records": 164,
+      "estimated": 6,
+      "missing": 0,
+      "alternative_kg": 164
+    },
+    "monthly_us": {
+      "files": 24,
+      "records": 274,
+      "estimated": 207,
+      "missing": 0,
+      "alternative_kg": 67
+    }
+  },
+  "origins": {
+    "matched_aggregates": 24,
+    "2024": {
+      "losses": 2,
+      "full": 1,
+      "tonnes": {
+        "initial": 2735747.022,
+        "final": 2874124.497,
+        "us_initial": 156071.702,
+        "us_final": 138136.159,
+        "outside_initial": 2579675.32,
+        "outside_final": 2735988.338,
+        "outside_change": 156313.018,
+        "gross_up": 300382.667,
+        "gross_down": 144069.649,
+        "incumbent_change": 134996.597,
+        "entry": 1866.229,
+        "exit": 232.267,
+        "event_loss": 10247.113,
+        "net_clipped": 10159.419,
+        "gross_clipped": 10185.698,
+        "continuing_base": 2579443.053,
+        "continuing_change": 154679.056,
+        "continuing_clipped": 10159.419,
+        "broad_base": 2172160.156,
+        "broad_change": 91278.305,
+        "broad_clipped": 0.0,
+        "close_base": 162602.554,
+        "close_change": -27683.764,
+        "close_clipped": 0.0
+      },
+      "pre_value_fill": 0.9672941,
+      "gross_fraction": 0.9940066,
+      "net_fraction": 0.9914421,
+      "continuing_fraction": 0.9914421,
+      "broad_fraction": 0.0,
+      "close_fraction": 0.0,
+      "continuing_base_share": 0.99991,
+      "broad_base_share": 0.8420285,
+      "close_base_share": 0.0630322,
+      "pool_fraction": 1.0
+    },
+    "2025": {
+      "losses": 4,
+      "full": 0,
+      "tonnes": {
+        "initial": 2874124.497,
+        "final": 2802144.775,
+        "us_initial": 138136.159,
+        "us_final": 55782.575,
+        "outside_initial": 2735988.338,
+        "outside_final": 2746362.2,
+        "outside_change": 10373.862,
+        "gross_up": 231435.162,
+        "gross_down": 221061.3,
+        "incumbent_change": 10373.651,
+        "entry": 12.0,
+        "exit": 962.689,
+        "event_loss": 82353.584,
+        "net_clipped": 31736.876,
+        "gross_clipped": 82247.36,
+        "continuing_base": 2735025.649,
+        "continuing_change": 11324.551,
+        "continuing_clipped": 32699.565,
+        "broad_base": 274648.518,
+        "broad_change": 36673.802,
+        "broad_clipped": 36586.098,
+        "close_base": 124497.395,
+        "close_change": 61470.82,
+        "close_clipped": 61470.82
+      },
+      "pre_value_fill": 0.4272568,
+      "gross_fraction": 0.9987101,
+      "net_fraction": 0.3853733,
+      "continuing_fraction": 0.397063,
+      "broad_fraction": 0.4442563,
+      "close_fraction": 0.7464256,
+      "continuing_base_share": 0.9996481,
+      "broad_base_share": 0.1003837,
+      "close_base_share": 0.0455036,
+      "pool_fraction": 0.1259673
+    }
+  },
+  "exporters": {
+    "us": {
+      "2024": {
+        "net": {
+          "routes": 4,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 165726.712,
+            "final": 157335.84,
+            "other_initial": 805492.928,
+            "other_final": 803073.944,
+            "gross_up": 796.533,
+            "gross_down": 9187.405,
+            "possible_shift": 796.533,
+            "change": -8390.872,
+            "elsewhere": -2418.984
+          },
+          "target_growth": -0.0506308,
+          "other_growth": -0.0030031,
+          "coincident": 1.0,
+          "mirror": {
+            "common": 4,
+            "same_direction": 3,
+            "levels_within_tenth": 3,
+            "tonnes": {
+              "reported_by_china": -17935.543,
+              "reported_by_exporters": -8390.872,
+              "positive_import_changes": 1726.19,
+              "positive_export_changes": 796.533
+            }
+          }
+        },
+        "direct": {
+          "routes": 4,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 165726.712,
+            "final": 157335.84,
+            "other_initial": 805492.928,
+            "other_final": 803073.944,
+            "gross_up": 796.533,
+            "gross_down": 9187.405,
+            "possible_shift": 796.533,
+            "change": -8390.872,
+            "elsewhere": -2418.984
+          },
+          "target_growth": -0.0506308,
+          "other_growth": -0.0030031,
+          "coincident": 1.0,
+          "mirror": {
+            "common": 4,
+            "same_direction": 3,
+            "levels_within_tenth": 3,
+            "tonnes": {
+              "reported_by_china": -17935.543,
+              "reported_by_exporters": -8390.872,
+              "positive_import_changes": 1726.19,
+              "positive_export_changes": 796.533
+            }
+          }
+        },
+        "alternate": {
+          "routes": 4,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 165726.712,
+            "final": 157335.84,
+            "other_initial": 805492.928,
+            "other_final": 803073.944,
+            "gross_up": 796.533,
+            "gross_down": 9187.405,
+            "possible_shift": 796.533,
+            "change": -8390.872,
+            "elsewhere": -2418.984
+          },
+          "target_growth": -0.0506308,
+          "other_growth": -0.0030031,
+          "coincident": 1.0,
+          "mirror": {
+            "common": 4,
+            "same_direction": 3,
+            "levels_within_tenth": 3,
+            "tonnes": {
+              "reported_by_china": -17935.543,
+              "reported_by_exporters": -8390.872,
+              "positive_import_changes": 1726.19,
+              "positive_export_changes": 796.533
+            }
+          }
+        },
+        "including_hk": {
+          "routes": 4,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 195034.26,
+            "final": 184805.259,
+            "other_initial": 776185.38,
+            "other_final": 775604.525,
+            "gross_up": 441.38,
+            "gross_down": 10670.381,
+            "possible_shift": 441.38,
+            "change": -10229.001,
+            "elsewhere": -580.855
+          },
+          "target_growth": -0.0524472,
+          "other_growth": -0.0007483,
+          "coincident": 1.0
+        },
+        "dollars": {
+          "routes": 4,
+          "reporters": 1,
+          "usd": {
+            "initial": 1495087251,
+            "final": 1500785430,
+            "other_initial": 7076878255,
+            "other_final": 7615185346,
+            "gross_up": 19977994,
+            "gross_down": 14279815,
+            "possible_shift": 0,
+            "change": 5698179,
+            "elsewhere": 538307091
+          },
+          "target_growth": 0.0038113,
+          "other_growth": 0.0760656,
+          "coincident": 0.0
+        }
+      },
+      "2025": {
+        "net": {
+          "routes": 4,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 157335.84,
+            "final": 75950.635,
+            "other_initial": 803073.944,
+            "other_final": 950600.919,
+            "gross_up": 0.0,
+            "gross_down": 81385.205,
+            "possible_shift": 0.0,
+            "change": -81385.205,
+            "elsewhere": 147526.975
+          },
+          "target_growth": -0.5172706,
+          "other_growth": 0.1837029,
+          "coincident": null,
+          "mirror": {
+            "common": 4,
+            "same_direction": 4,
+            "levels_within_tenth": 3,
+            "tonnes": {
+              "reported_by_china": -82353.584,
+              "reported_by_exporters": -81385.205,
+              "positive_import_changes": 0.0,
+              "positive_export_changes": 0.0
+            }
+          }
+        },
+        "direct": {
+          "routes": 0,
+          "reporters": 0,
+          "mirror": {
+            "common": 0,
+            "same_direction": 0,
+            "levels_within_tenth": 0,
+            "tonnes": {}
+          }
+        },
+        "alternate": {
+          "routes": 0,
+          "reporters": 0,
+          "mirror": {
+            "common": 0,
+            "same_direction": 0,
+            "levels_within_tenth": 0,
+            "tonnes": {}
+          }
+        },
+        "including_hk": {
+          "routes": 4,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 184805.259,
+            "final": 133576.763,
+            "other_initial": 775604.525,
+            "other_final": 892974.792,
+            "gross_up": 0.0,
+            "gross_down": 51228.496,
+            "possible_shift": 0.0,
+            "change": -51228.496,
+            "elsewhere": 117370.267
+          },
+          "target_growth": -0.2772026,
+          "other_growth": 0.1513275,
+          "coincident": null
+        },
+        "dollars": {
+          "routes": 4,
+          "reporters": 1,
+          "usd": {
+            "initial": 1500785430,
+            "final": 468376701,
+            "other_initial": 7615185346,
+            "other_final": 7549008994,
+            "gross_up": 0,
+            "gross_down": 1032408729,
+            "possible_shift": 0,
+            "change": -1032408729,
+            "elsewhere": -66176352
+          },
+          "target_growth": -0.6879123,
+          "other_growth": -0.0086901,
+          "coincident": null
+        }
+      }
+    },
+    "suppliers": {
+      "2024": {
+        "net": {
+          "routes": 18,
+          "reporters": 5,
+          "tonnes": {
+            "initial": 2395048.055,
+            "final": 2412521.663,
+            "other_initial": 2338997.015,
+            "other_final": 3147484.52,
+            "gross_up": 190234.377,
+            "gross_down": 172760.769,
+            "possible_shift": 0.0,
+            "change": 17473.608,
+            "elsewhere": 808487.505
+          },
+          "target_growth": 0.0072957,
+          "other_growth": 0.3456556,
+          "coincident": 0.0,
+          "mirror": {
+            "common": 15,
+            "same_direction": 12,
+            "levels_within_tenth": 24,
+            "tonnes": {
+              "reported_by_china": 134996.597,
+              "reported_by_exporters": 17450.317,
+              "positive_import_changes": 251737.349,
+              "positive_export_changes": 190210.722
+            }
+          }
+        },
+        "direct": {
+          "routes": 15,
+          "reporters": 5,
+          "tonnes": {
+            "initial": 2394350.775,
+            "final": 2411526.491,
+            "other_initial": 2115247.331,
+            "other_final": 2796010.969,
+            "gross_up": 189936.457,
+            "gross_down": 172760.741,
+            "possible_shift": 0.0,
+            "change": 17175.716,
+            "elsewhere": 680763.637
+          },
+          "target_growth": 0.0071734,
+          "other_growth": 0.3218364,
+          "coincident": 0.0,
+          "mirror": {
+            "common": 14,
+            "same_direction": 11,
+            "levels_within_tenth": 23,
+            "tonnes": {
+              "reported_by_china": 134653.88,
+              "reported_by_exporters": 17176.052,
+              "positive_import_changes": 251394.632,
+              "positive_export_changes": 189936.457
+            }
+          }
+        },
+        "alternate": {
+          "routes": 18,
+          "reporters": 5,
+          "tonnes": {
+            "initial": 2395025.407,
+            "final": 2412527.603,
+            "other_initial": 2338985.439,
+            "other_final": 3147423.616,
+            "gross_up": 190263.008,
+            "gross_down": 172760.812,
+            "possible_shift": 0.0,
+            "change": 17502.196,
+            "elsewhere": 808438.177
+          },
+          "target_growth": 0.0073077,
+          "other_growth": 0.3456363,
+          "coincident": 0.0,
+          "mirror": {
+            "common": 15,
+            "same_direction": 12,
+            "levels_within_tenth": 24,
+            "tonnes": {
+              "reported_by_china": 134996.597,
+              "reported_by_exporters": 17478.951,
+              "positive_import_changes": 251737.349,
+              "positive_export_changes": 190239.356
+            }
+          }
+        },
+        "including_hk": {
+          "routes": 17,
+          "reporters": 5,
+          "tonnes": {
+            "initial": 2371144.509,
+            "final": 2401729.131,
+            "other_initial": 2292290.633,
+            "other_final": 3102419.488,
+            "gross_up": 188831.481,
+            "gross_down": 158246.86,
+            "possible_shift": 0.0,
+            "change": 30584.622,
+            "elsewhere": 810128.855
+          },
+          "target_growth": 0.0128987,
+          "other_growth": 0.3534145,
+          "coincident": 0.0
+        },
+        "dollars": {
+          "routes": 18,
+          "reporters": 5,
+          "usd": {
+            "initial": 10960568976,
+            "final": 10303412726,
+            "other_initial": 13675724280,
+            "other_final": 18257457209,
+            "gross_up": 357686442,
+            "gross_down": 1014842693,
+            "possible_shift": 0,
+            "change": -657156250,
+            "elsewhere": 4581732928
+          },
+          "target_growth": -0.0599564,
+          "other_growth": 0.3350267,
+          "coincident": 0.0
+        }
+      },
+      "2025": {
+        "net": {
+          "routes": 18,
+          "reporters": 5,
+          "tonnes": {
+            "initial": 2412521.663,
+            "final": 2727371.415,
+            "other_initial": 3147484.52,
+            "other_final": 3555139.064,
+            "gross_up": 426380.094,
+            "gross_down": 111530.343,
+            "possible_shift": 64.639,
+            "change": 314849.752,
+            "elsewhere": 407654.544
+          },
+          "target_growth": 0.1305065,
+          "other_growth": 0.1295176,
+          "coincident": 0.0001516,
+          "mirror": {
+            "common": 15,
+            "same_direction": 12,
+            "levels_within_tenth": 20,
+            "tonnes": {
+              "reported_by_china": 10373.651,
+              "reported_by_exporters": 314894.22,
+              "positive_import_changes": 208332.658,
+              "positive_export_changes": 426368.254
+            }
+          }
+        },
+        "direct": {
+          "routes": 15,
+          "reporters": 5,
+          "tonnes": {
+            "initial": 2412450.827,
+            "final": 2727351.472,
+            "other_initial": 2837896.034,
+            "other_final": 3198836.626,
+            "gross_up": 426368.254,
+            "gross_down": 111467.61,
+            "possible_shift": 52.799,
+            "change": 314900.645,
+            "elsewhere": 360940.592
+          },
+          "target_growth": 0.1305314,
+          "other_growth": 0.127186,
+          "coincident": 0.0001238,
+          "mirror": {
+            "common": 14,
+            "same_direction": 11,
+            "levels_within_tenth": 19,
+            "tonnes": {
+              "reported_by_china": 10378.896,
+              "reported_by_exporters": 314900.794,
+              "positive_import_changes": 208332.658,
+              "positive_export_changes": 426368.254
+            }
+          }
+        },
+        "alternate": {
+          "routes": 18,
+          "reporters": 5,
+          "tonnes": {
+            "initial": 2412527.603,
+            "final": 2727371.415,
+            "other_initial": 3147423.616,
+            "other_final": 3555202.67,
+            "gross_up": 426374.154,
+            "gross_down": 111530.343,
+            "possible_shift": 64.639,
+            "change": 314843.812,
+            "elsewhere": 407779.054
+          },
+          "target_growth": 0.1305037,
+          "other_growth": 0.1295596,
+          "coincident": 0.0001516,
+          "mirror": {
+            "common": 15,
+            "same_direction": 12,
+            "levels_within_tenth": 20,
+            "tonnes": {
+              "reported_by_china": 10373.651,
+              "reported_by_exporters": 314888.28,
+              "positive_import_changes": 208332.658,
+              "positive_export_changes": 426362.314
+            }
+          }
+        },
+        "including_hk": {
+          "routes": 16,
+          "reporters": 5,
+          "tonnes": {
+            "initial": 2400792.635,
+            "final": 2715327.624,
+            "other_initial": 3059774.062,
+            "other_final": 3461405.531,
+            "gross_up": 425264.241,
+            "gross_down": 110729.252,
+            "possible_shift": 252.774,
+            "change": 314534.989,
+            "elsewhere": 401631.469
+          },
+          "target_growth": 0.131013,
+          "other_growth": 0.1312618,
+          "coincident": 0.0005944
+        },
+        "dollars": {
+          "routes": 18,
+          "reporters": 5,
+          "usd": {
+            "initial": 10303412726,
+            "final": 14211245911,
+            "other_initial": 18257457209,
+            "other_final": 23802332484,
+            "gross_up": 4036028381,
+            "gross_down": 128195196,
+            "possible_shift": 932879,
+            "change": 3907833185,
+            "elsewhere": 5544875275
+          },
+          "target_growth": 0.3792756,
+          "other_growth": 0.3037047,
+          "coincident": 0.0002311
+        }
+      }
+    },
+    "timing": {
+      "before": {
+        "net": {
+          "routes": 4,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 23950.077,
+            "final": 41892.722,
+            "other_initial": 127800.67,
+            "other_final": 175968.039,
+            "gross_up": 17942.645,
+            "gross_down": 0.0,
+            "possible_shift": 0.0,
+            "change": 17942.645,
+            "elsewhere": 48167.369
+          },
+          "target_growth": 0.7491686,
+          "other_growth": 0.3768945,
+          "coincident": 0.0
+        },
+        "direct": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "alternate": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "including_hk": {
+          "routes": 4,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 28579.905,
+            "final": 49413.593,
+            "other_initial": 123170.842,
+            "other_final": 168447.168,
+            "gross_up": 20833.688,
+            "gross_down": 0.0,
+            "possible_shift": 0.0,
+            "change": 20833.688,
+            "elsewhere": 45276.326
+          },
+          "target_growth": 0.7289628,
+          "other_growth": 0.3675896,
+          "coincident": 0.0
+        },
+        "dollars": {
+          "routes": 4,
+          "reporters": 1,
+          "usd": {
+            "initial": 224027432,
+            "final": 234830036,
+            "other_initial": 1157569357,
+            "other_final": 1165450671,
+            "gross_up": 15087666,
+            "gross_down": 4285062,
+            "possible_shift": 1803836,
+            "change": 10802604,
+            "elsewhere": 7881314
+          },
+          "target_growth": 0.04822,
+          "other_growth": 0.0068085,
+          "coincident": 0.119557
+        }
+      },
+      "spring": {
+        "net": {
+          "routes": 3,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 62691.794,
+            "final": 34268.586,
+            "other_initial": 250690.506,
+            "other_final": 306558.964,
+            "gross_up": 0.0,
+            "gross_down": 28423.208,
+            "possible_shift": 0.0,
+            "change": -28423.208,
+            "elsewhere": 55868.458
+          },
+          "target_growth": -0.45338,
+          "other_growth": 0.2228583,
+          "coincident": null
+        },
+        "direct": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "alternate": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "including_hk": {
+          "routes": 3,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 74584.087,
+            "final": 51314.79,
+            "other_initial": 238798.213,
+            "other_final": 289512.76,
+            "gross_up": 0.0,
+            "gross_down": 23269.297,
+            "possible_shift": 0.0,
+            "change": -23269.297,
+            "elsewhere": 50714.547
+          },
+          "target_growth": -0.3119874,
+          "other_growth": 0.2123741,
+          "coincident": null
+        },
+        "dollars": {
+          "routes": 3,
+          "reporters": 1,
+          "usd": {
+            "initial": 400827826,
+            "final": 189326132,
+            "other_initial": 1857380334,
+            "other_final": 1979002279,
+            "gross_up": 0,
+            "gross_down": 211501694,
+            "possible_shift": 0,
+            "change": -211501694,
+            "elsewhere": 121621945
+          },
+          "target_growth": -0.5276622,
+          "other_growth": 0.0654804,
+          "coincident": null
+        }
+      },
+      "summer": {
+        "net": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 94910.094,
+            "final": 7474.586,
+            "other_initial": 288010.278,
+            "other_final": 221517.255,
+            "gross_up": 0.0,
+            "gross_down": 87435.508,
+            "possible_shift": 0.0,
+            "change": -87435.508,
+            "elsewhere": -66493.023
+          },
+          "target_growth": -0.9212456,
+          "other_growth": -0.2308703,
+          "coincident": null
+        },
+        "direct": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "alternate": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "including_hk": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 120474.052,
+            "final": 27944.546,
+            "other_initial": 262446.32,
+            "other_final": 201047.294,
+            "gross_up": 0.0,
+            "gross_down": 92529.506,
+            "possible_shift": 0.0,
+            "change": -92529.506,
+            "elsewhere": -61399.026
+          },
+          "target_growth": -0.7680451,
+          "other_growth": -0.2339489,
+          "coincident": null
+        },
+        "dollars": {
+          "routes": 2,
+          "reporters": 1,
+          "usd": {
+            "initial": 488419300,
+            "final": 36741593,
+            "other_initial": 1474630183,
+            "other_final": 1406697147,
+            "gross_up": 0,
+            "gross_down": 451677707,
+            "possible_shift": 0,
+            "change": -451677707,
+            "elsewhere": -67933036
+          },
+          "target_growth": -0.9247745,
+          "other_growth": -0.0460678,
+          "coincident": null
+        }
+      },
+      "end": {
+        "net": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 37845.561,
+            "final": 1317.542,
+            "other_initial": 118624.617,
+            "other_final": 106818.406,
+            "gross_up": 0.0,
+            "gross_down": 36528.019,
+            "possible_shift": 0.0,
+            "change": -36528.019,
+            "elsewhere": -11806.211
+          },
+          "target_growth": -0.9651864,
+          "other_growth": -0.0995258,
+          "coincident": null
+        },
+        "direct": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "alternate": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "including_hk": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 48403.491,
+            "final": 16119.229,
+            "other_initial": 108066.687,
+            "other_final": 92016.719,
+            "gross_up": 0.0,
+            "gross_down": 32284.262,
+            "possible_shift": 0.0,
+            "change": -32284.262,
+            "elsewhere": -16049.969
+          },
+          "target_growth": -0.6669821,
+          "other_growth": -0.1485191,
+          "coincident": null
+        },
+        "dollars": {
+          "routes": 2,
+          "reporters": 1,
+          "usd": {
+            "initial": 194588941,
+            "final": 7056944,
+            "other_initial": 603990990,
+            "other_final": 602616938,
+            "gross_up": 0,
+            "gross_down": 187531997,
+            "possible_shift": 0,
+            "change": -187531997,
+            "elsewhere": -1374052
+          },
+          "target_growth": -0.9637341,
+          "other_growth": -0.002275,
+          "coincident": null
+        }
+      },
+      "year": {
+        "net": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 209102.18,
+            "final": 76710.444,
+            "other_initial": 626213.217,
+            "other_final": 639680.175,
+            "gross_up": 0.0,
+            "gross_down": 132391.737,
+            "possible_shift": 0.0,
+            "change": -132391.737,
+            "elsewhere": 13466.958
+          },
+          "target_growth": -0.6331437,
+          "other_growth": 0.0215054,
+          "coincident": null
+        },
+        "direct": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "alternate": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "including_hk": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 260668.957,
+            "final": 134687.633,
+            "other_initial": 574646.44,
+            "other_final": 581702.985,
+            "gross_up": 0.0,
+            "gross_down": 125981.324,
+            "possible_shift": 0.0,
+            "change": -125981.324,
+            "elsewhere": 7056.546
+          },
+          "target_growth": -0.4833001,
+          "other_growth": 0.0122798,
+          "coincident": null
+        },
+        "dollars": {
+          "routes": 2,
+          "reporters": 1,
+          "usd": {
+            "initial": 1187921686,
+            "final": 392053845,
+            "other_initial": 3480867595,
+            "other_final": 3590776819,
+            "gross_up": 0,
+            "gross_down": 795867841,
+            "possible_shift": 0,
+            "change": -795867841,
+            "elsewhere": 109909224
+          },
+          "target_growth": -0.6699666,
+          "other_growth": 0.0315752,
+          "coincident": null
+        }
+      }
+    },
+    "fixed_timing": {
+      "net": {
+        "before": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 20989.249,
+            "final": 36971.967,
+            "other_initial": 68916.019,
+            "other_final": 106643.917,
+            "gross_up": 15982.718,
+            "gross_down": 0.0,
+            "possible_shift": 0.0,
+            "change": 15982.718,
+            "elsewhere": 37727.898
+          },
+          "target_growth": 0.7614717,
+          "other_growth": 0.5474474,
+          "coincident": 0.0
+        },
+        "spring": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 55357.276,
+            "final": 30946.349,
+            "other_initial": 150662.302,
+            "other_final": 204700.597,
+            "gross_up": 0.0,
+            "gross_down": 24410.927,
+            "possible_shift": 0.0,
+            "change": -24410.927,
+            "elsewhere": 54038.295
+          },
+          "target_growth": -0.4409705,
+          "other_growth": 0.3586716,
+          "coincident": null
+        },
+        "summer": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 94910.094,
+            "final": 7474.586,
+            "other_initial": 288010.278,
+            "other_final": 221517.255,
+            "gross_up": 0.0,
+            "gross_down": 87435.508,
+            "possible_shift": 0.0,
+            "change": -87435.508,
+            "elsewhere": -66493.023
+          },
+          "target_growth": -0.9212456,
+          "other_growth": -0.2308703,
+          "coincident": null
+        },
+        "end": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 37845.561,
+            "final": 1317.542,
+            "other_initial": 118624.617,
+            "other_final": 106818.406,
+            "gross_up": 0.0,
+            "gross_down": 36528.019,
+            "possible_shift": 0.0,
+            "change": -36528.019,
+            "elsewhere": -11806.211
+          },
+          "target_growth": -0.9651864,
+          "other_growth": -0.0995258,
+          "coincident": null
+        }
+      },
+      "direct": {
+        "before": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "spring": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "summer": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "end": {
+          "routes": 0,
+          "reporters": 0
+        }
+      },
+      "alternate": {
+        "before": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "spring": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "summer": {
+          "routes": 0,
+          "reporters": 0
+        },
+        "end": {
+          "routes": 0,
+          "reporters": 0
+        }
+      },
+      "including_hk": {
+        "before": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 25255.378,
+            "final": 43771.405,
+            "other_initial": 64649.89,
+            "other_final": 99844.48,
+            "gross_up": 18516.027,
+            "gross_down": 0.0,
+            "possible_shift": 0.0,
+            "change": 18516.027,
+            "elsewhere": 35194.59
+          },
+          "target_growth": 0.7331518,
+          "other_growth": 0.5443875,
+          "coincident": 0.0
+        },
+        "spring": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 66536.036,
+            "final": 46852.453,
+            "other_initial": 139483.542,
+            "other_final": 188794.493,
+            "gross_up": 0.0,
+            "gross_down": 19683.583,
+            "possible_shift": 0.0,
+            "change": -19683.583,
+            "elsewhere": 49310.95
+          },
+          "target_growth": -0.2958334,
+          "other_growth": 0.3535252,
+          "coincident": null
+        },
+        "summer": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 120474.052,
+            "final": 27944.546,
+            "other_initial": 262446.32,
+            "other_final": 201047.294,
+            "gross_up": 0.0,
+            "gross_down": 92529.506,
+            "possible_shift": 0.0,
+            "change": -92529.506,
+            "elsewhere": -61399.026
+          },
+          "target_growth": -0.7680451,
+          "other_growth": -0.2339489,
+          "coincident": null
+        },
+        "end": {
+          "routes": 2,
+          "reporters": 1,
+          "tonnes": {
+            "initial": 48403.491,
+            "final": 16119.229,
+            "other_initial": 108066.687,
+            "other_final": 92016.719,
+            "gross_up": 0.0,
+            "gross_down": 32284.262,
+            "possible_shift": 0.0,
+            "change": -32284.262,
+            "elsewhere": -16049.969
+          },
+          "target_growth": -0.6669821,
+          "other_growth": -0.1485191,
+          "coincident": null
+        }
+      },
+      "dollars": {
+        "before": {
+          "routes": 2,
+          "reporters": 1,
+          "usd": {
+            "initial": 180558637,
+            "final": 189557405,
+            "other_initial": 514631443,
+            "other_final": 541508831,
+            "gross_up": 13283830,
+            "gross_down": 4285062,
+            "possible_shift": 0,
+            "change": 8998768,
+            "elsewhere": 26877388
+          },
+          "target_growth": 0.0498385,
+          "other_growth": 0.0522265,
+          "coincident": 0.0
+        },
+        "spring": {
+          "routes": 2,
+          "reporters": 1,
+          "usd": {
+            "initial": 324354808,
+            "final": 158697903,
+            "other_initial": 887614979,
+            "other_final": 1039953903,
+            "gross_up": 0,
+            "gross_down": 165656905,
+            "possible_shift": 0,
+            "change": -165656905,
+            "elsewhere": 152338924
+          },
+          "target_growth": -0.5107275,
+          "other_growth": 0.1716273,
+          "coincident": null
+        },
+        "summer": {
+          "routes": 2,
+          "reporters": 1,
+          "usd": {
+            "initial": 488419300,
+            "final": 36741593,
+            "other_initial": 1474630183,
+            "other_final": 1406697147,
+            "gross_up": 0,
+            "gross_down": 451677707,
+            "possible_shift": 0,
+            "change": -451677707,
+            "elsewhere": -67933036
+          },
+          "target_growth": -0.9247745,
+          "other_growth": -0.0460678,
+          "coincident": null
+        },
+        "end": {
+          "routes": 2,
+          "reporters": 1,
+          "usd": {
+            "initial": 194588941,
+            "final": 7056944,
+            "other_initial": 603990990,
+            "other_final": 602616938,
+            "gross_up": 0,
+            "gross_down": 187531997,
+            "possible_shift": 0,
+            "change": -187531997,
+            "elsewhere": -1374052
+          },
+          "target_growth": -0.9637341,
+          "other_growth": -0.002275,
+          "coincident": null
+        }
+      }
+    }
+  }
+}

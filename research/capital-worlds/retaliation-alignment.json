@@ -1,0 +1,143 @@
+{
+  "goods": 4,
+  "common_goods": 1,
+  "reconciliation": {
+    "2023": {
+      "total_difference_kg": 56100.0,
+      "absolute_gap_kg": 56100.0,
+      "strict": false
+    },
+    "2024": {
+      "total_difference_kg": 0.0,
+      "absolute_gap_kg": 0.0,
+      "strict": true
+    }
+  },
+  "strict": false,
+  "monthly": {
+    "margin_kg": 15603433.0,
+    "correction_threshold_kg": 7801716.5,
+    "best_by_observed_months": "one_two",
+    "picked": "one_two",
+    "2023": {
+      "months": 12,
+      "methods": {
+        "same": {
+          "absolute": 0.2636455,
+          "signed": 0.0160921
+        },
+        "one": {
+          "absolute": 0.1395178,
+          "signed": 0.0010556
+        },
+        "two": {
+          "absolute": 0.1903492,
+          "signed": -0.0131884
+        },
+        "three": {
+          "absolute": 0.2796276,
+          "signed": -0.0039454
+        },
+        "one_two": {
+          "absolute": 0.1262612,
+          "signed": -0.0060664
+        },
+        "two_three": {
+          "absolute": 0.195669,
+          "signed": -0.0085669
+        }
+      },
+      "improvement": 0.1373842,
+      "omit_month": [
+        0.0861722,
+        0.1595713
+      ],
+      "improved": true
+    },
+    "2024": {
+      "months": 12,
+      "methods": {
+        "same": {
+          "absolute": 0.1584343,
+          "signed": -0.0128741
+        },
+        "one": {
+          "absolute": 0.0823015,
+          "signed": -0.0109361
+        },
+        "two": {
+          "absolute": 0.1109075,
+          "signed": -0.0201418
+        },
+        "three": {
+          "absolute": 0.1110266,
+          "signed": -0.0498943
+        },
+        "one_two": {
+          "absolute": 0.065441,
+          "signed": -0.015539
+        },
+        "two_three": {
+          "absolute": 0.0881062,
+          "signed": -0.0350181
+        }
+      },
+      "improvement": 0.0929934,
+      "omit_month": [
+        0.0816426,
+        0.1059777
+      ],
+      "improved": true
+    }
+  },
+  "annual": {
+    "calendar_years": {
+      "2023": {
+        "dispatch_share": 0.9999666,
+        "annual_export_error": -1e-07
+      },
+      "2024": {
+        "dispatch_share": 0.9999522,
+        "annual_export_error": -2e-07
+      },
+      "2025": {
+        "dispatch_share": 0.9999886,
+        "annual_export_error": -5.12e-05
+      }
+    },
+    "common_routes": 15,
+    "original_gap_tonnes": 304520.569,
+    "methods": {
+      "same": {
+        "revised_change_tonnes": 314810.147,
+        "gap_tonnes": 304436.496,
+        "absolute_gap_fraction": 0.9997239
+      },
+      "one": {
+        "revised_change_tonnes": 276689.617,
+        "gap_tonnes": 266315.966,
+        "absolute_gap_fraction": 0.8745418
+      },
+      "two": {
+        "revised_change_tonnes": 235630.503,
+        "gap_tonnes": 225256.852,
+        "absolute_gap_fraction": 0.7397098
+      },
+      "three": {
+        "revised_change_tonnes": 245583.164,
+        "gap_tonnes": 235209.513,
+        "absolute_gap_fraction": 0.7723929
+      },
+      "one_two": {
+        "revised_change_tonnes": 256160.06,
+        "gap_tonnes": 245786.409,
+        "absolute_gap_fraction": 0.8071258
+      },
+      "two_three": {
+        "revised_change_tonnes": 240606.834,
+        "gap_tonnes": 230233.182,
+        "absolute_gap_fraction": 0.7560513
+      }
+    }
+  }
+}

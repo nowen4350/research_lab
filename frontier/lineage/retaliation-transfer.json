@@ -1,0 +1,787 @@
+{
+  "nodes": [
+    {
+      "id": "evidence:retaliation-vintages",
+      "title": "HS17 inputs released before the February and March choices",
+      "status": "observed",
+      "test": "Check archive Readme dates, members and bridge. Count only sales in the last released year and rebuild both denominators independently."
+    },
+    {
+      "id": "evidence:retaliation-orders",
+      "title": "Chinese and Canadian item lists and national schedules",
+      "status": "observed",
+      "test": "Read the four Chinese annexes in two ways. Verify Canadian publication and implementation sets and distinguish suspension and repeal."
+    },
+    {
+      "id": "evidence:retaliation-proposal",
+      "title": "The March 4 Canadian proposal recovered from two captures",
+      "status": "observed",
+      "test": "Check timestamps and digests against the archive index and reconcile adoption at eight digits."
+    },
+    {
+      "id": "evidence:retaliation-imports",
+      "title": "Chinese and Canadian quantities and tariff-line US values",
+      "status": "observed",
+      "test": "Verify reporter, classification, units, period and release dates. Compare World and US masses and partial-item totals."
+    },
+    {
+      "id": "evidence:retaliation-exports",
+      "title": "US reports by destination and calendar month",
+      "status": "observed",
+      "test": "Check the catalog and monthly export requests, then restrict to comparable reporter and partner cells."
+    },
+    {
+      "id": "evidence:retaliation-beef",
+      "title": "China's origins and the leading suppliers' export records for four meat groups",
+      "status": "observed",
+      "test": "Reconcile buyer imports to World totals and both sets of earlier observations. Separate estimated export weights from values."
+    },
+    {
+      "id": "evidence:retaliation-dispatch",
+      "title": "Monthly Brazilian net kg and Chinese imports from Brazil",
+      "status": "observed",
+      "test": "Check the destination, prior calendar offsets and all 24 observed months separately against annual declarations."
+    },
+    {
+      "id": "assumption:retaliation-eligibility",
+      "title": "Analyst restrictions define which omitted items could have been chosen",
+      "status": "scenario",
+      "test": "Change the chapter, rate, national line, family and bill restrictions. Count alternatives lost and use announced candidates separately."
+    },
+    {
+      "id": "assumption:retaliation-response",
+      "title": "An immediate tariff may induce a US concession with a uniform private cost",
+      "status": "scenario",
+      "test": "Change the cost ceiling and reward, allow a single package response and compare the induced ranking to static exposure."
+    },
+    {
+      "id": "assumption:retaliation-objectives",
+      "title": "US loss and a joint loss with net outside coverage can enter a common score",
+      "status": "scenario",
+      "test": "Vary their relative weight over the closed interval, replace dollar averages with totals and allow signed omitted preferences."
+    },
+    {
+      "id": "model:retaliation-scores",
+      "title": "Two dated score sets using only pre-decision data",
+      "status": "calibrated",
+      "test": "Reproduce the complete scalar score digests and the 2019 through 2021 training counts. Reject changed code, endpoints and future inputs."
+    },
+    {
+      "id": "model:retaliation-menus",
+      "title": "Sector-conditional ranks, exchanges and feasible choices",
+      "status": "scenario",
+      "test": "Enumerate fixed-count assignments on small examples. Verify chapter ceilings against exhaustive ranks, vary the baseline and reverse the buyer."
+    },
+    {
+      "id": "model:retaliation-preference",
+      "title": "Constrained trade-offs over earlier Chinese manufacturing positions",
+      "status": "scenario",
+      "test": "Exhaustively check small envelopes and exclusions, restore eight-digit duties and recompute every reported fixed-weight comparison."
+    },
+    {
+      "id": "model:retaliation-matched",
+      "title": "Preselected product and period comparisons for subsequent physical flows",
+      "status": "scenario",
+      "test": "Verify assignment digests, unmatched coverage, net kg arithmetic, missing cases and timing controls."
+    },
+    {
+      "id": "claim:retaliation-choice",
+      "title": "Shipment and strategic rules miss the best simple ranking within sectors",
+      "status": "conditional",
+      "test": "Repeat the chapter comparison, support rule, strongest control and adverse buyer test for each decision and vintage."
+    },
+    {
+      "id": "claim:retaliation-ceiling",
+      "title": "The strategic interaction cannot clear the stated rank gain on the main chapter quotas",
+      "status": "conditional",
+      "test": "Recompute the sharp difference bound from every within-chapter midrank and vary the allowable response."
+    },
+    {
+      "id": "claim:retaliation-proposal",
+      "title": "Observed adoption among proposed Canadian positions favors the static comparator",
+      "status": "exploratory",
+      "test": "Drop the metal chapters, resolve partial proposals and repeat on the older dated inputs."
+    },
+    {
+      "id": "claim:retaliation-sensitivity",
+      "title": "The apparent March loss advantage depends on vintage and feasible alternatives",
+      "status": "exploratory",
+      "test": "Compare same-year revisions and national line constraints. Check if any blend rationalizes the actual choices."
+    },
+    {
+      "id": "claim:retaliation-flows",
+      "title": "Pairs cover little of the weighted Chinese loss and Canadian declines persist after repeal",
+      "status": "exploratory",
+      "test": "Recompute timing and negative controls, exclude later orders and estimated weights and reweight by nominal exposure."
+    },
+    {
+      "id": "claim:retaliation-partners",
+      "title": "Gross supplier growth overstates net beef coverage and the reports disagree",
+      "status": "exploratory",
+      "test": "Reconcile all origins, compare declines elsewhere and retain the failed strict timing check alongside its sensitivity."
+    },
+    {
+      "id": "claim:retaliation-mobility",
+      "title": "Most of the March bill and measured shortfall cannot move across the close alternatives",
+      "status": "exploratory",
+      "test": "Reconstruct intersections, repeated observations and worst-case comparisons on every changing position."
+    },
+    {
+      "id": "evidence:retaliation-history",
+      "title": "Original Canadian orders and amendments confirm the later historical table",
+      "status": "observed",
+      "test": "Rebuild 225 effective eight-digit codes from 2018 and 2019 law and compare the complete set to the table modified in 2025."
+    }
+  ],
+  "links": [
+    {
+      "source": "evidence:retaliation-vintages",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/target-inputs.json#/documents/co.zip",
+        "research/capital-worlds/target-inputs.json#/documents/exp.xls",
+        "research/capital-worlds/target-inputs.json#/documents/county.zip",
+        "research/capital-worlds/target-inputs.json#/documents/state.txt",
+        "research/capital-worlds/target-inputs.json#/documents/fec.xlsx",
+        "research/capital-worlds/target-inputs.json#/documents/jul.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/aug.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sep1.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sep2.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sep3.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sep4.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/sept19.pdf",
+        "research/capital-worlds/target-inputs.json#/documents/dec19.pdf",
+        "research/capital-worlds/retaliation-inputs.json#/documents/baci17-202401b.zip",
+        "research/capital-worlds/retaliation-inputs.json#/documents/baci17-202501.zip",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-2018.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/wco-i.pdf",
+        "research/capital-worlds/retaliation-inputs.json#/documents/wco-ii.pdf",
+        "research/capital-worlds/tariff_inputs.py",
+        "research/capital-worlds/tariff-protocol.md",
+        "research/capital-worlds/trade_signal_data.py",
+        "research/capital-worlds/retaliation_data.py",
+        "research/capital-worlds/retaliation_inputs.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#classification-and-dates",
+      "reason": "Use only 18 dated inputs for the old manufacturing menu, prior listing history and two trade releases. Later revisions have a separate role."
+    },
+    {
+      "source": "evidence:retaliation-orders",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-inputs.json#/documents/apr.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/april125.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/aug.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-archive.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-feb.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-march.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-order-feb.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-order.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-repeal.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-schedule.pdf",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-tariff.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/escalate.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/extended.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/feb.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/feb10.pdf",
+        "research/capital-worlds/retaliation-inputs.json#/documents/feb15.pdf",
+        "research/capital-worlds/retaliation-inputs.json#/documents/mar.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/mar10.pdf",
+        "research/capital-worlds/retaliation-inputs.json#/documents/mar15.pdf",
+        "research/capital-worlds/retaliation-inputs.json#/documents/may.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/nov.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/schedule.html",
+        "research/capital-worlds/retaliation-inputs.json#/documents/schedule.pdf",
+        "research/capital-worlds/retaliation-supplement.json#/documents/ca-auto.html",
+        "research/capital-worlds/retaliation-supplement.json#/documents/ca-fix.html",
+        "research/capital-worlds/retaliation-supplement.json#/documents/ca-list2.html",
+        "research/capital-worlds/retaliation-supplement.json#/documents/ca-second.html",
+        "research/capital-worlds/retaliation_lists.py",
+        "research/capital-worlds/retaliation_availability.py",
+        "research/capital-worlds/retaliation_canada.py",
+        "research/capital-worlds/retaliation_audit.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#policy-clock",
+      "reason": "Reconstruct adoptions, overlaps and effective dates independently of trade rankings."
+    },
+    {
+      "source": "evidence:retaliation-proposal",
+      "relation": "uses",
+      "targets": [
+        "evidence:retaliation-orders",
+        "research/capital-worlds/retaliation-addendum.json#/documents/ca-announce.html",
+        "research/capital-worlds/retaliation-addendum.json#/documents/ca-cdx.json",
+        "research/capital-worlds/retaliation-addendum.json#/documents/ca-draft05.html.gz",
+        "research/capital-worlds/retaliation-addendum.json#/documents/ca-draft06.html.gz",
+        "research/capital-worlds/retaliation-addendum.json#/documents/ca-proposal.html",
+        "research/capital-worlds/retaliation_shortlist_plan.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#policy-clock",
+      "reason": "Recover the prospective table before linking to the second action. Recapture of the same source checks transcription."
+    },
+    {
+      "source": "evidence:retaliation-imports",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-supplement.json",
+        "research/capital-worlds/retaliation-customs.json",
+        "research/capital-worlds/retaliation_observations.py",
+        "research/capital-worlds/retaliation_valuation.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#flow-evidence",
+      "reason": "Check availability and annual totals separately from subsequent flows and national-line allocation."
+    },
+    {
+      "source": "evidence:retaliation-exports",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-mirror-inputs.json",
+        "research/capital-worlds/retaliation_mirror_plan.py",
+        "research/capital-worlds/retaliation_mirror.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#flow-evidence",
+      "reason": "Use exporter reports to challenge the interpretation of China annual totals."
+    },
+    {
+      "source": "evidence:retaliation-beef",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-beef-inputs.json",
+        "research/capital-worlds/retaliation-addendum.json#/documents/annual-access.pdf",
+        "research/capital-worlds/retaliation-addendum.json#/documents/registrations.pdf",
+        "research/capital-worlds/retaliation_beef_plan.py",
+        "research/capital-worlds/retaliation_beef.py",
+        "research/capital-worlds/retaliation_exports.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#the-beef-discrepancy",
+      "reason": "Release-specific partner reports and registration notices distinguish shipment weights and access timing."
+    },
+    {
+      "source": "evidence:retaliation-dispatch",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-arrival-inputs.json",
+        "research/capital-worlds/retaliation-dispatch-inputs.json",
+        "research/capital-worlds/retaliation_dispatch.py",
+        "research/capital-worlds/retaliation_arrivals.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#the-beef-discrepancy",
+      "reason": "Construct dated calendar shifts from MDIC and independently observe reported monthly imports from Brazil."
+    },
+    {
+      "source": "model:retaliation-scores",
+      "relation": "uses",
+      "targets": [
+        "evidence:retaliation-vintages",
+        "research/capital-worlds/retaliation_predict.py",
+        "research/capital-worlds/retaliation-protocol.md",
+        "research/capital-worlds/retaliation-comparisons.md",
+        "research/capital-worlds/retaliation-lock.json",
+        "research/capital-worlds/trade_signal_events.py",
+        "research/capital-worlds/trade_signal_prior.py",
+        "research/capital-worlds/trade_signal_fit.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#classification-and-dates",
+      "reason": "Reuse only the old equations and re-estimate from earlier vintages without the old held-out outcomes or later archive."
+    },
+    {
+      "source": "model:retaliation-scores",
+      "relation": "assumes",
+      "targets": [
+        "assumption:retaliation-response",
+        "assumption:trade-signal-coverage"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#strategic-identification",
+      "reason": "The cost index and response are scenarios. Each measured outside gain is compared to the pre-existing US gap."
+    },
+    {
+      "source": "model:retaliation-scores",
+      "relation": "context",
+      "targets": [
+        "model:trade-signal-comparison",
+        "research/capital-worlds/trade_signal.md",
+        "research/capital-worlds/tariff-choice.md"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#classification-and-dates",
+      "reason": "The historical investigations motivate separate risk and coverage measures. Their later data do not supply the dated scores."
+    },
+    {
+      "source": "model:retaliation-menus",
+      "relation": "uses",
+      "targets": [
+        "model:retaliation-scores",
+        "evidence:retaliation-orders",
+        "research/capital-worlds/retaliation_score.py",
+        "research/capital-worlds/retaliation_composition.py",
+        "research/capital-worlds/retaliation_baskets.py",
+        "research/capital-worlds/retaliation_blocks.py",
+        "research/capital-worlds/retaliation_challenge.py",
+        "research/capital-worlds/retaliation_contest.py",
+        "research/capital-worlds/retaliation_crossfit.py",
+        "research/capital-worlds/retaliation_exact.py",
+        "research/capital-worlds/retaliation_match.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#strategic-identification",
+      "reason": "Join assigned scores to later choices and measure support, rank ceilings, across-chapter fits and matched changes."
+    },
+    {
+      "source": "model:retaliation-menus",
+      "relation": "assumes",
+      "targets": [
+        "assumption:retaliation-eligibility"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#the-feasible-alternatives",
+      "reason": "Comparisons condition on the analyst's feasible sets and observed chapter counts."
+    },
+    {
+      "source": "model:retaliation-preference",
+      "relation": "uses",
+      "targets": [
+        "model:retaliation-menus",
+        "research/capital-worlds/retaliation_preference_plan.py",
+        "research/capital-worlds/retaliation_preference.py",
+        "research/capital-worlds/retaliation_scope.py",
+        "research/capital-worlds/retaliation_robust.py",
+        "research/capital-worlds/retaliation-preference-lock.json",
+        "research/capital-worlds/retaliation-scope-lock.json",
+        "research/capital-worlds/retaliation-preference.md",
+        "research/capital-worlds/retaliation-scope.md"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#the-feasible-alternatives",
+      "reason": "Reuse the exact menus and evaluate both total and per-dollar gains under additional national line restrictions."
+    },
+    {
+      "source": "model:retaliation-preference",
+      "relation": "assumes",
+      "targets": [
+        "assumption:retaliation-objectives"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#the-feasible-alternatives",
+      "reason": "A choice can be consistent with either objective or a convex blend, conditional on the feasible options."
+    },
+    {
+      "source": "model:retaliation-matched",
+      "relation": "uses",
+      "targets": [
+        "model:retaliation-scores",
+        "evidence:retaliation-orders",
+        "research/capital-worlds/retaliation-flow-protocol.md",
+        "research/capital-worlds/retaliation-timing.md",
+        "research/capital-worlds/retaliation-mirror.md",
+        "research/capital-worlds/retaliation_plan.py",
+        "research/capital-worlds/retaliation_timing.py",
+        "research/capital-worlds/retaliation_match.py",
+        "research/capital-worlds/retaliation_flows.py",
+        "research/capital-worlds/retaliation-flow-lock.json",
+        "research/capital-worlds/retaliation-timing-lock.json",
+        "research/capital-worlds/retaliation-mirror-lock.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#flow-evidence",
+      "reason": "Use known policy assignments and dated exposures to freeze pairs before linking observed masses."
+    },
+    {
+      "source": "model:retaliation-matched",
+      "relation": "assumes",
+      "targets": [
+        "assumption:trade-signal-coverage"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#flow-evidence",
+      "reason": "Compare increases within the same product to the fall in US kg."
+    },
+    {
+      "source": "claim:retaliation-choice",
+      "relation": "uses",
+      "targets": [
+        "model:retaliation-menus",
+        "research/capital-worlds/retaliation-choice.json",
+        "research/capital-worlds/retaliation-falsifiers.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#which-signals-survived",
+      "reason": "The main historical rankings, adverse models and support tests use the same assignments."
+    },
+    {
+      "source": "claim:retaliation-ceiling",
+      "relation": "uses",
+      "targets": [
+        "model:retaliation-menus",
+        "research/capital-worlds/retaliation-choice.json",
+        "research/capital-worlds/retaliation-falsifiers.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#strategic-identification",
+      "reason": "The rank bound compares each response with an equally weighted linear term and permits any labels at the given chapter counts."
+    },
+    {
+      "source": "claim:retaliation-proposal",
+      "relation": "uses",
+      "targets": [
+        "evidence:retaliation-proposal",
+        "model:retaliation-menus",
+        "research/capital-worlds/retaliation_shortlist.py",
+        "research/capital-worlds/retaliation-shortlist-lock.json",
+        "research/capital-worlds/retaliation-shortlist.json",
+        "research/capital-worlds/retaliation-shortlist.md"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#a-publicly-named-alternative-set",
+      "reason": "Test the dated rules on exact matches to publicly proposed items after dropping earlier actions."
+    },
+    {
+      "source": "claim:retaliation-sensitivity",
+      "relation": "uses",
+      "targets": [
+        "model:retaliation-preference",
+        "research/capital-worlds/target-inputs.json#/documents/baci.zip",
+        "research/capital-worlds/trade_signal_prior.json",
+        "research/capital-worlds/retaliation_revision.py",
+        "research/capital-worlds/retaliation-revisions.json",
+        "research/capital-worlds/retaliation-preference.json",
+        "research/capital-worlds/retaliation-scope.json",
+        "research/capital-worlds/retaliation-falsifiers.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#the-feasible-alternatives",
+      "reason": "Keep the V202601 comparison outside prediction. Vary budgets, releases, industry and item slots before interpreting a superior alternative."
+    },
+    {
+      "source": "claim:retaliation-flows",
+      "relation": "uses",
+      "targets": [
+        "evidence:retaliation-imports",
+        "evidence:retaliation-exports",
+        "model:retaliation-matched",
+        "research/capital-worlds/retaliation_access.py",
+        "research/capital-worlds/retaliation_shortfall.py",
+        "research/capital-worlds/retaliation_results.py",
+        "research/capital-worlds/retaliation_sensitivity.py",
+        "research/capital-worlds/retaliation-impact.json",
+        "research/capital-worlds/retaliation-mirror.json",
+        "research/capital-worlds/retaliation-access.json",
+        "research/capital-worlds/retaliation-addendum.json#/documents/canada-remission.html",
+        "research/capital-worlds/retaliation-addendum.json#/documents/ontario.html",
+        "research/capital-worlds/retaliation-addendum.json#/documents/annual-access.pdf",
+        "research/capital-worlds/retaliation-addendum.json#/documents/registrations.pdf"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#quantity-and-revenue",
+      "reason": "Use the recorded mass and US bill with and without direct confounders. Annual and monthly comparisons have different support."
+    },
+    {
+      "source": "claim:retaliation-partners",
+      "relation": "uses",
+      "targets": [
+        "claim:retaliation-flows",
+        "evidence:retaliation-beef",
+        "evidence:retaliation-dispatch",
+        "research/capital-worlds/retaliation-alignment.md",
+        "research/capital-worlds/retaliation-gap.md",
+        "research/capital-worlds/retaliation-beef.md",
+        "research/capital-worlds/retaliation-beef-lock.json",
+        "research/capital-worlds/retaliation-alignment-lock.json",
+        "research/capital-worlds/retaliation-partners.json",
+        "research/capital-worlds/retaliation-alignment.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#the-beef-discrepancy",
+      "reason": "The four groups were chosen after the aggregate result. Origin accounts and bilateral timing checks use separate preregistered rosters."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-transfer.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-choice"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#which-signals-survived",
+      "reason": "Compare the fixed scores to simple controls in each market."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-transfer.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-ceiling"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#alternative-baskets-and-bargaining",
+      "reason": "Distinguish lack of test power from evidence against strategy."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-transfer.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-sensitivity"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#alternative-baskets-and-bargaining",
+      "reason": "Change the trade vintage and realistic national restrictions on alternative baskets."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-transfer.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-proposal"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#a-publicly-named-alternative-set",
+      "reason": "Use candidates named before the second Canadian decision."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-transfer.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-flows"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#what-moved-afterwards",
+      "reason": "Compare the shortfalls to measured exposure and missing matches."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-transfer.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-partners"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#what-moved-afterwards",
+      "reason": "Challenge the interpretation of the largest apparent source of outside replacement."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-evidence.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-choice",
+        "claim:retaliation-ceiling",
+        "claim:retaliation-sensitivity",
+        "claim:retaliation-proposal",
+        "claim:retaliation-flows",
+        "claim:retaliation-partners"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#replay",
+      "reason": "Give sources, technical derivations and replay details for the main findings."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-evidence.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation_replay.py",
+        "research/capital-worlds/retaliation_verify.py",
+        "research/capital-worlds/retaliation-inputs.json",
+        "research/capital-worlds/retaliation-addendum.json",
+        "research/capital-worlds/test_retaliation_alignment.py",
+        "research/capital-worlds/test_retaliation_audit.py",
+        "research/capital-worlds/test_retaliation_beef.py",
+        "research/capital-worlds/test_retaliation_challenge.py",
+        "research/capital-worlds/test_retaliation_flows.py",
+        "research/capital-worlds/test_retaliation_predict.py",
+        "research/capital-worlds/test_retaliation_preference.py",
+        "research/capital-worlds/test_retaliation_replay.py",
+        "research/capital-worlds/test_retaliation_scope.py",
+        "research/capital-worlds/test_retaliation_selection.py",
+        "research/capital-worlds/test_retaliation_shortlist.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#replay",
+      "reason": "Check all input names, locked protocols, independently recomputed arithmetic and negative cases for the complete study."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-transfer.md",
+      "relation": "context",
+      "targets": [
+        "q:worlds.power",
+        "q:capacity.alternatives",
+        "q:capacity.redirect",
+        "research/capital-worlds/trade_signal.md",
+        "research/capital-worlds/tariff-choice.md"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#what-moved-afterwards",
+      "reason": "Keep observed losses, visible transfers and the unknown ability to substitute separate."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-evidence.md",
+      "relation": "context",
+      "targets": [
+        "research/leverage/buyers.md",
+        "research/leverage/buyer-inputs.json#/documents/EXP_2025.csv",
+        "research/leverage/buyer-inputs.json#/documents/PAIS.csv"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#sources-and-search",
+      "reason": "Reuse two archived public files for other products. The earlier results and programs do not enter."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-comparisons.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-protocol.md",
+        "evidence:retaliation-vintages"
+      ],
+      "locator": "research/capital-worlds/retaliation-comparisons.md",
+      "reason": "Specify common-support rankings and alternatives using the dated evidence."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-timing.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:retaliation-orders",
+        "research/capital-worlds/retaliation-flow-protocol.md",
+        "research/capital-worlds/retaliation-flow-lock.json",
+        "research/capital-worlds/retaliation-supplement.json#/documents/ca-month.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-timing.md",
+      "reason": "The annual comparison motivated an additional measurement on the same cases."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-mirror.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-flow-protocol.md",
+        "research/capital-worlds/retaliation-flow-lock.json",
+        "research/capital-worlds/retaliation-supplement.json#/documents/china-month.json",
+        "research/capital-worlds/retaliation-supplement.json#/documents/china-tar-month.json",
+        "research/capital-worlds/retaliation-mirror-inputs.json#/catalog"
+      ],
+      "locator": "research/capital-worlds/retaliation-mirror.md",
+      "reason": "The existing recipient calendar limits the preselected export-side timing comparison."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-shortlist.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:retaliation-proposal",
+        "research/capital-worlds/retaliation-lock.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-shortlist.md",
+      "reason": "Anchor eligibility in two archived versions of the named Canadian menu."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-beef.md",
+      "relation": "uses",
+      "targets": [
+        "claim:retaliation-flows",
+        "research/capital-worlds/retaliation-addendum.json#/documents/annual-access.pdf",
+        "research/capital-worlds/retaliation-addendum.json#/documents/registrations.pdf"
+      ],
+      "locator": "research/capital-worlds/retaliation-beef.md",
+      "reason": "Use observed exposure and documented registration lapses to select this challenge."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-alignment.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-partners.json",
+        "research/capital-worlds/retaliation-beef-lock.json",
+        "research/capital-worlds/retaliation-dispatch-inputs.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-alignment.md",
+      "reason": "Choose the calendar test after the annual exporter discrepancy, before the monthly buyer comparison."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-gap.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-alignment.md",
+        "research/capital-worlds/retaliation-arrival-inputs.json",
+        "research/capital-worlds/retaliation-alignment-lock.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-gap.md",
+      "reason": "Preserve the failed reconciliation and bound the influence of any same-direction correction."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-preference.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-choice.json",
+        "research/capital-worlds/retaliation-falsifiers.json",
+        "research/capital-worlds/retaliation-lock.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-preference.md",
+      "reason": "The apparent rank contrast motivated a direct dominance and hidden-constraint check."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-scope.md",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-preference.md",
+        "research/capital-worlds/retaliation-preference-lock.json",
+        "research/capital-worlds/retaliation-preference.json",
+        "evidence:retaliation-orders"
+      ],
+      "locator": "research/capital-worlds/retaliation-scope.md",
+      "reason": "Audit whether alternatives also fit the national item structure."
+    },
+    {
+      "source": "research/leverage/buyers.md",
+      "relation": "context",
+      "targets": [
+        "research/capital-worlds/retaliation-dispatch-inputs.json#/documents/mdic.html"
+      ],
+      "locator": "research/leverage/buyers.md#the-same-tonnes-on-both-sides",
+      "reason": "The earlier paper links to the same official definition page. Its own archive establishes the data it used. This later page capture supplies context only."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-mobility.md",
+      "relation": "uses",
+      "targets": [
+        "model:retaliation-preference",
+        "claim:retaliation-flows",
+        "research/capital-worlds/retaliation-scope.json",
+        "research/capital-worlds/retaliation-preference.json"
+      ],
+      "locator": "research/capital-worlds/retaliation-mobility.md",
+      "reason": "Identify the later coverage test after seeing most choices and outcomes and before adding six products."
+    },
+    {
+      "source": "claim:retaliation-mobility",
+      "relation": "uses",
+      "targets": [
+        "model:retaliation-preference",
+        "claim:retaliation-flows",
+        "research/capital-worlds/retaliation-mobility.md",
+        "research/capital-worlds/retaliation-mobility-lock.json",
+        "research/capital-worlds/retaliation-mobile-inputs.json",
+        "research/capital-worlds/retaliation-mobility.json",
+        "research/capital-worlds/retaliation_mobility_plan.py",
+        "research/capital-worlds/retaliation_mobility.py",
+        "research/capital-worlds/test_retaliation_mobility.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#how-little-can-change",
+      "reason": "Lock the union, repeat old reports, cancel common goods and bound outcomes of all screened-out products."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-transfer.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-mobility"
+      ],
+      "locator": "research/capital-worlds/retaliation-transfer.md#alternative-baskets-and-bargaining",
+      "reason": "Identify the limited quantity variation that the many simulated baskets can distinguish."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-evidence.md",
+      "relation": "reports",
+      "targets": [
+        "claim:retaliation-mobility"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#how-little-can-change",
+      "reason": "Show how the intervals for realized losses depend on the period, weights and size rule."
+    },
+    {
+      "source": "evidence:retaliation-history",
+      "relation": "uses",
+      "targets": [
+        "research/capital-worlds/retaliation-history-inputs.json",
+        "research/capital-worlds/retaliation-inputs.json#/documents/canada-2018.html",
+        "research/capital-worlds/retaliation_history.py",
+        "research/capital-worlds/test_retaliation_history.py"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#classification-and-dates",
+      "reason": "Audit the amended roster after the original predictions. Adding, deleting or swapping even one item fails the comparison."
+    },
+    {
+      "source": "research/capital-worlds/retaliation-evidence.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:retaliation-history"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#classification-and-dates",
+      "reason": "Date and identify the Canadian historical material independently of the metadata on the current publication."
+    },
+    {
+      "source": "evidence:retaliation-vintages",
+      "relation": "context",
+      "targets": [
+        "evidence:retaliation-history"
+      ],
+      "locator": "research/capital-worlds/retaliation-evidence.md#classification-and-dates",
+      "reason": "This post-score audit confirms the historical content. The original score calculation still reads precisely the 18 sealed entries."
+    }
+  ]
+}
