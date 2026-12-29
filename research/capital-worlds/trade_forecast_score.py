@@ -5,6 +5,7 @@ import random
 from collections import Counter
 from statistics import mean
 
+from trade_forecast_challenge import EVENT_ALTERNATIVES, NEW, validate_new
 from trade_forecast_data import CLASSES, check, ym
 from trade_forecast_lock import validate
 from trade_forecast_model import METHODS, SIMPLE, events
@@ -77,7 +78,7 @@ def monthly(scores, methods):
     }
 
 
-def paired(months, candidate="pooled", opponents=SIMPLE, length=12, draws=5000):
+def paired(months, candidate="pooled", opponents=SIMPLE, length=12, draws=5000, relative=True):
     """Resample intact origins. The best simple method can change on every draw."""
     n = len(months[candidate])
     check(n > 0 and length > 0 and draws > 0 and draws % 40 == 0, "Invalid block sample")
@@ -85,7 +86,8 @@ def paired(months, candidate="pooled", opponents=SIMPLE, length=12, draws=5000):
 
     def gain(sample):
         other = min(math.fsum(months[key][i] for i in sample) for key in opponents)
-        return 1 - math.fsum(months[candidate][i] for i in sample) / other
+        own = math.fsum(months[candidate][i] for i in sample)
+        return 1 - own / other if relative else (other - own) / len(sample)
 
     rng = random.Random(301)
     samples = []
@@ -209,3 +211,86 @@ def evaluate(panel, forecasts, targets, methods=METHODS):
     scores = [score_one(row, panel[t], methods) for row, t in zip(forecasts, targets, strict=True)]
     check(len(Counter(s["target"] for s in scores)) == len(targets), "Duplicate origins")
     return scores, rounded(summarize(scores, methods))
+
+
+def within_class_offset(current, previous):
+    """Can all lost tons be matched to other-origin gains in the same steel class?"""
+    return all(
+        c >= p or c + r >= p + s
+        for c, p, r, s in zip(current[:3], previous[:3], current[3:], previous[3:], strict=True)
+    )
+
+
+def score_new(base, extra, observed):
+    validate_new(base, extra)
+    merged = {
+        **base,
+        "q10_25_50_75_90": {**base["q10_25_50_75_90"], **extra["quantiles"]},
+    }
+    score = score_one(merged, observed, (*METHODS, *NEW))
+    for name in EVENT_ALTERNATIVES:
+        down, offset, n = extra["events_down_offset_n"][name]
+        score["brier"][name] = [
+            (p / n - y) ** 2 for p, y in zip((down, offset), score["outcomes"], strict=True)
+        ]
+    score["used"] = bool(extra["preliminary_usable"])
+    score["same_class"] = int(
+        bool(score["outcomes"][1])
+        and within_class_offset(observed.tonnes, base["prior_year_tonnes"])
+    )
+    score["losses"]["joint"] = []
+    for j, product in enumerate(CLASSES):
+        lo, hi = extra["joint80"][product]
+        y = observed.tonnes[j]
+        score["losses"]["joint"].append(
+            {
+                "width80_t": hi - lo,
+                "scaled_width80": 12 * (hi - lo) / base["scale_12m_sum"][j],
+                "inside80": int(lo <= y <= hi),
+            }
+        )
+    return score
+
+
+def simultaneous(scores):
+    results = {}
+    for name in ("median6", "smooth", "early", "ranked", "joint"):
+        rows = [s["losses"][name] for s in scores]
+        results[name] = {
+            "origins": len(rows),
+            "all_three_inside": sum(all(c["inside80"] for c in row) for row in rows),
+            "width80_t": mean(c["width80_t"] for row in rows for c in row),
+            "scaled_width80": mean(c["scaled_width80"] for row in rows for c in row),
+        }
+    return results
+
+
+def additional_results(scores):
+    check(scores, "No supplemental forecasts")
+    metrics = {key: aggregate([cell for s in scores for cell in s["losses"][key]]) for key in NEW}
+    months = monthly(scores, (*SIMPLE, *NEW))
+    fast = paired(months, "early", ("smooth",))
+    comparisons = {}
+    for used in (False, True):
+        group = [s for s in scores if s["used"] == used]
+        check(group, "Expected both timely and fallback origins")
+        comparisons["timely" if used else "fallback"] = {
+            method: reduced(aggregate([cell for s in group for cell in s["losses"][method]]))
+            for method in ("smooth", "early")
+        }
+
+    opponents = ("frequency", *EVENT_ALTERNATIVES)
+    event_losses = {k: [score["brier"][k][1] for score in scores] for k in ("paired", *opponents)}
+    return rounded(
+        {
+            "metrics": metrics,
+            "by_availability": comparisons,
+            "early_vs_smooth": fast,
+            "passes": fast["gain"] >= 0.05 and fast["gain_lo"] > 0,
+            "early_vs_best": paired(months, "early"),
+            "events": event_summary(scores),
+            "offset_brier_difference": paired(event_losses, "paired", opponents, relative=False),
+            "same_class_offset_n": sum(s["same_class"] for s in scores),
+            "joint_coverage": simultaneous(scores),
+        }
+    )

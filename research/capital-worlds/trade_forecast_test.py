@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 import trade_forecast
-from trade_forecast_challenge import candidates, generate, path_counts, radius, smoothed
+from trade_forecast_challenge import candidates, generate, path_counts, public_new, radius, smoothed
 from trade_forecast_data import (
     CLASSES,
     HERE,
@@ -41,7 +41,7 @@ from trade_forecast_model import (
     ridge,
     simple,
 )
-from trade_forecast_score import aggregate, loss, paired, score_one
+from trade_forecast_score import aggregate, loss, paired, score_new, score_one, within_class_offset
 
 
 def reports(n=86):
@@ -333,3 +333,30 @@ def test_resampling_preserves_the_decline_but_can_change_offset():
     errors = [math.log(i + 1) for i in range(36)]
     assert radius(errors, 0.8) == pytest.approx(30)
     assert radius(errors, 0.5) == pytest.approx(19)
+
+
+def test_apparent_offset_can_hide_uncovered_classes():
+    previous = [2] * 6
+    current = [1, 1, 2, 2, 2, 4]
+    assert events(current, previous) == (1, 1)
+    assert not within_class_offset(current, previous)
+    assert within_class_offset([1, 1, 2, 3, 3, 2], previous)
+    assert within_class_offset([2, 1, 2, 2, 3, 2], previous)
+
+
+def test_supplement_digest_and_score_comparison():
+    base = public_check()["january_2027"]
+    lock = public_new(base)
+    assert lock["history"]["challenge"]["preliminary_used"] == 17
+    assert lock["history"]["primary"]["preliminary_used"] == 56
+    sample = Report(192, month(194, 9), (5000, 2100, 29000, 3, 4, 5), (12,) * 6)
+    trial = score_new(base, lock["january_2027"], sample)
+    assert all(c["inside80"] == 1 for c in trial["losses"]["joint"])
+    assert trial["losses"]["smooth"] == score_one(base, sample)["losses"]["smooth"]
+    assert trial["brier"]["independent"][0] == trial["brier"]["paired"][0]
+
+
+def test_absolute_brier_resampling_with_zero_losses():
+    daily = {"zero": [0.0] * 12, "paired": [0.25] * 12}
+    results = paired(daily, "paired", ("zero",), draws=80, relative=False)
+    assert results["gain"] == results["gain_lo"] == results["gain_hi"] == -0.25

@@ -4,6 +4,8 @@
 
 [Protocol](trade_forecast_protocol.md) · [Forecast lock](trade_forecast_lock.json) · [Original scores](trade_forecast_results.json) · [Inputs](trade_forecast_inputs.json) · [Replay](#replay)
 
+[Earlier releases and joint coverage](#what-if-we-had-a-fresher-report) · [Second protocol](trade_forecast_challenge_protocol.md) · [Additional predictions](trade_forecast_challenge_lock.json) · [Late scores](trade_forecast_challenge_results.json)
+
 ## A live test
 
 Use the [Census final steel supplement](https://www.census.gov/foreign-trade/Press-Release/steel_index.html), imports for consumption on a Census basis, unadjusted. Take China, first monthly Quantity column, metric tons. The official point and intervals were fixed by rule before scoring. The last three columns are competing point calls. [All seven methods' quantiles](trade_forecast_lock.json) are locked.
@@ -40,11 +42,35 @@ The three extra signals were other-origin class volume, total imported steel vol
 
 **Where it broke.** In 2021 only 19 of 36 official 80% bands covered. Even though the pooled model beat smoothing that year (0.411 versus 0.460), it lost badly in 2022 (0.369 versus 0.256). The largest official absolute miss was 44,126 tons in June 2023 carbon steel. The [scores](trade_forecast_results.json) preserve both tails and the class and year breakdowns. One pooled mean conceals loss reversals.
 
+## What if we had a fresher report?
+
+**A smaller gain survived.** After seeing 2020–24, we committed the [second protocol](trade_forecast_challenge_protocol.md) at `bdd6cc2` and [new predictions](trade_forecast_challenge_lock.json) at `602c5b6`. Then we scored January 2025 through October 2026 for the first time. The 22 late origins include four gaps of four months. Every forecast stayed in the sample.
+
+Append the preliminary quantity for t−2 to the exponential smoother when timely, adjusting by the median final/preliminary ratio on 24 already resolved releases. This improved scaled WIS by 7.68% in the exploratory block but **2.47%** in the late block, short of the preset 5%. The late block range was +0.66% to +5.13% against fixed smoothing and −1.03% to +4.94% when reselecting the strongest simple rule. Twenty-two months contain few distinct 12-month blocks. These are descriptive ranges.
+
+| Method, 66 late class-months | Scaled WIS | Mean absolute error | Inside 50% | Inside 80% | Width 80% |
+|---|---:|---:|---:|---:|---:|
+| Seasonal repeat | 0.2983 | 4,816 | 28 | 49 | 18,010 |
+| Damped trend | 0.2576 | 6,103 | 31 | 51 | 16,856 |
+| Official median | 0.2200 | 4,487 | 25 | 50 | 12,776 |
+| Smoothing, one final withheld | 0.2205 | **4,189** | 28 | 46 | 11,846 |
+| Smoothing | 0.2186 | 4,284 | 26 | 49 | 12,395 |
+| Smoothing with early release | **0.2132** | 4,255 | 30 | 48 | 12,365 |
+| Same point with ranked errors | 0.2140 | 4,255 | 32 | 50 | 14,916 |
+| Pooled | 0.2515 | 4,505 | 29 | 39 | 13,580 |
+| Without economic signals | 0.2229 | 4,383 | 29 | 51 | 16,088 |
+
+The pooled model lost 15.04% against smoothing. Its gain range was −28.25% to −6.48%. **The economic signals reversed direction** on scaled WIS, now hurting against the restricted model. Only eight of 22 stainless outcomes fell inside the pooled 80% range. The raw preliminary alternative and the revision-adjusted smoother tied to four decimals in the late block. For the 17 timely months the adjusted method scored 0.2270 against 0.2345. The five fallback months scored 0.1661 against 0.1644. Their point forecasts match, but each policy carries its own interval history.
+
+**All three together.** The official 80% intervals caught all three outcomes in only 28 of 60 primary months and 7 of 22 late months. Taking the 30th smallest of 36 past *maximum* absolute log errors on the early method raised joint hits to 47 and 19. Compared with separate ranked bands around the same points, late joint hits rose from 8 to 19 while average width rose from 14,916 to 17,042 tons. The January simultaneous 80% check is alloy **3,384–11,760**, stainless **1,255–4,361**, carbon **17,950–62,388**. Its competing points are 6,308, 2,339 and 33,464 tons. Keep the original call for scoring.
+
 ## What the imports can tell us
 
 Ask whether China falls from a year ago and all origins combined still reach last year's tons. Sum the three classes before comparing. The January lock puts **4 of 36** joint error paths on a China decline and **2 of 36** on this joint offset event. The respective trailing frequencies were 21 and 7 of 36. These counts are probabilities from replaying resolved shocks on current levels. They are neither independent trials nor confidence limits.
 
 Across the primary period, China fell in 32 of 60 months and the joint event occurred in 10. The paired paths beat trailing frequency on Brier loss for the decline (0.1630 against 0.2885) and offset (0.1151 against 0.1445). This tests a joint event. It does not predict a causal response conditional on a forced loss.
+
+**That apparent edge failed a stronger comparison.** The earlier-release smoother scored 0.1122 on the primary offset event. In the late block China fell 11 times and the offset occurred only once. Ordinary smoothing scored 0.0352 against 0.0379 for the original paired forecast, 0.0455 for always predicting no offset and 0.0651 for trailing frequency. Breaking the cross-origin dependence improved the original primary result to 0.1132 but worsened the late one to 0.0421. Pairing the errors has no stable advantage here. In 9 of 10 primary offsets and the sole late one, every declining class was also covered by other origins within that class.
 
 [Imports for consumption](https://www.census.gov/foreign-trade/guide/sec2.html#con_imports) include goods cleared after withdrawal from storage. Buyers know needs and can accelerate clearance, use inventory or switch grades. Producers can change price, destination and timing. We observe neither orders nor rejected alternatives. Even a full tonnage offset can coincide with a missing qualified grade. Conversely a fall in all imports could reflect lower demand or more US production. To establish resilience one needs dated demand, grade-matched receipts, inventory draws, domestic deliveries and accepted substitutions by the service deadline.
 
@@ -54,11 +80,13 @@ The [input ledger](trade_forecast_inputs.json) pins 190 separate January 2011–
 
 The [reader](trade_forecast_data.py) reconciles 3,040 current quantity and value cells for China and the world against the type totals. Lag from month-end to release was 32–80 days with median 36. The [protocol](trade_forecast_protocol.md#clock-and-quantity) specifies four cover exceptions. Two PDFs have internal modification dates after the stated issue date but before their first eligible origin. Metadata cannot establish that today's archive equals its first public bytes. Treat the stored monthly final as the outcome. Exclude later columns from the fits. Comparing China and world across the three classes, 6 of 1,134 repeated prior-month tonnages changed, all for July 2020. So did 105 of 1,068 year-ago cells, by up to 232,997 tons. The [Census revision guide](https://www.census.gov/foreign-trade/guide/sec2.html#revisions) describes changes to goods data. These discrepancies alone do not identify their cause.
 
+The [early ledger](trade_forecast_early_inputs.json) adds 181 reports through November 2026 and three calendars. Check [five cancellations](https://www.census.gov/newsroom/press-releases/2019/revised-indicator-calendar.html) and [three](https://www.census.gov/economic-indicators/calendar-listview-2025.html) plus [two suspensions](https://www.census.gov/economic-indicators/calendar-listview-2026.html). The [early reader](trade_forecast_early.py) also handles the [March 2026 change in columns](https://www.census.gov/foreign-trade/Press-Release/steel/steelp_2602.pdf#page=1). Require both the cover and file date before the cutoff. The [challengers](trade_forecast_challenge.py) keep separate calibrations and share a [scoring function](trade_forecast_score.py).
+
 Local search used PubMed `full-pubmed26n1767-e21942ab6af869c6` and arXiv `reading-04566c8439fd6f69` without date filters. Abstract queries `"imports" "forecast*"`, `"steel imports"` and `"weighted interval score"` returned 54, 2 and 69 matches. The steel hits concerned emissions. The title query `"Evaluating epidemic forecasts"` returned five, including [arXiv 2005.12881](https://arxiv.org/abs/2005.12881) and [PMID 33577550](https://pubmed.ncbi.nlm.nih.gov/33577550/). We checked [Bracher et al., Eqs. 1–2](https://doi.org/10.1371/journal.pcbi.1008618) for the scoring rule. The local indexes do not cover all trade research and supply no official monthly vintages.
 
 ## Replay
 
-From the repository root with the locked environment, run the public checks first. They verify the January lock, published arithmetic and [tests](trade_forecast_test.py). Raw replay reads the pinned files in `.local/trade-forecast/v1/input/`. The panel, predictions and losses in `work/` alongside it can be regenerated. No network calls during replay.
+From the repository root with the locked environment, run the public checks first. They verify the January locks, published arithmetic and [tests](trade_forecast_test.py). Raw replay reads the pinned files in `.local/trade-forecast/v1/input/` and `.local/trade-forecast/preliminary/input/`. The panels, predictions and losses in each sibling `work/` folder can be regenerated. No network calls during replay.
 
 ```sh
 D=research/capital-worlds

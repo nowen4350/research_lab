@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from trade_forecast_challenge import NEW, PERIODS, public_new, verify_new
 from trade_forecast_data import (
     CLASSES,
     FUTURE,
@@ -28,9 +29,18 @@ from trade_forecast_lock import (
     verified,
 )
 from trade_forecast_model import METHODS, SIMPLE
-from trade_forecast_score import aggregate, evaluate, rounded, score_one
+from trade_forecast_score import (
+    additional_results,
+    aggregate,
+    evaluate,
+    rounded,
+    score_new,
+    score_one,
+    simultaneous,
+)
 
 RESULTS = HERE / "trade_forecast_results.json"
+CHALLENGE_RESULTS = HERE / "trade_forecast_challenge_results.json"
 FINAL_URL = STEEL + f"steelf_{tag(FUTURE)}.pdf"
 EASTERN = ZoneInfo("America/New_York")
 
@@ -60,17 +70,37 @@ def check_summary(summary, n, methods=METHODS):
 
 
 def public_results():
-    public_check()
+    supplement = public_new(public_check()["january_2027"])
     results = json.loads(RESULTS.read_bytes())
     check(set(results) == {"development", "primary"}, "Missing original comparison")
     for key, table in results.items():
         check_summary(table, len(SPLITS[key]))
+    extra = json.loads(CHALLENGE_RESULTS.read_bytes())
+    check_summary(extra["late"], len(SPLITS["challenge"]))
+    for key, period in PERIODS.items():
+        entry, n = extra[key], len(period)
+        check(set(entry["metrics"]) == set(NEW), "New methods changed")
+        check(all(v["n"] == n * 3 for v in entry["metrics"].values()), "Supplement size")
+        counts = entry["by_availability"]
+        timely = supplement["history"][key]["preliminary_used"]
+        check(counts["timely"]["early"]["n"] == timely * 3, "Timeliness")
+        check(counts["fallback"]["early"]["n"] == (n - timely) * 3, "Fallback")
+        hits = entry["joint_coverage"]
+        check(hits["joint"]["origins"] == n, "Joint count")
+        check(
+            hits["joint"]["all_three_inside"] >= hits["ranked"]["all_three_inside"],
+            "Joint containment",
+        )
+        check(
+            entry["same_class_offset_n"] <= entry["events"]["offset"]["occurred"],
+            "Same-class offset",
+        )
     return results
 
 
-def settlement(issued, outcome):
+def settlement(issued, outcome, extra=None):
     """Same resolution function for the rehearsal and future live check."""
-    row = score_one(issued, outcome)
+    row = score_one(issued, outcome) if extra is None else score_new(issued, extra, outcome)
     return rounded(
         {
             "reference_month": row["target"],
@@ -80,26 +110,49 @@ def settlement(issued, outcome):
             "china_down": row["outcomes"][0],
             "offset": row["outcomes"][1],
             "brier_down_offset": row["brier"],
-            "metrics": {method: aggregate(cells) for method, cells in row["losses"].items()},
+            "metrics": {
+                method: aggregate(cells)
+                for method, cells in row["losses"].items()
+                if method != "joint"
+            },
+            "joint_coverage": simultaneous([row]) if extra else None,
+            "same_class_offset": row.get("same_class"),
         }
     )
 
 
 def replay(root, rebuild):
-    panel, predictions, _ = verified(root, rebuild)
+    panel, predictions, prospective = verified(root, rebuild)
+    extension = verify_new(panel, predictions, prospective, root, rebuild)
     result = {}
     for key in ("development", "primary"):
         scores, result[key] = evaluate(panel, predictions[key], SPLITS[key])
         (root / "work" / f"{key}_scores.jsonl").write_bytes(predictions_bytes(scores))
     check(pretty(result) == RESULTS.read_bytes(), "Original scores changed")
+    scores, late = evaluate(panel, predictions["challenge"], SPLITS["challenge"])
+    (root / "work/challenge_scores.jsonl").write_bytes(predictions_bytes(scores))
+    comparison = {"late": late}
+    for key, period in PERIODS.items():
+        scores = [
+            score_new(issued, additional, panel[t])
+            for issued, additional, t in zip(predictions[key], extension[key], period, strict=True)
+        ]
+        directory = root.parent / "preliminary/work"
+        (directory / f"{key}_scores.jsonl").write_bytes(predictions_bytes(scores))
+        comparison[key] = additional_results(scores)
+    check(
+        pretty(comparison) == CHALLENGE_RESULTS.read_bytes(), "Late or supplementary scores changed"
+    )
     # Pass an actual past January through the future PDF path and score it again.
     t = 144  # January 2023
     actual, _ = read_pdf(t, root / "input" / f"steelf_{tag(t)}.pdf")
-    row = predictions["primary"][SPLITS["primary"].index(t)]
+    index = SPLITS["primary"].index(t)
+    row = predictions["primary"][index]
     check(actual == panel[t], "Rehearsal input mismatch")
-    check(settlement(row, actual)["metrics"]["median6"]["n"] == 3, "Rehearsal failed")
-    print(f"Matched 190 final reports, 118 forecast origins, {len(METHODS)} methods, January lock.")
-    print("Exact development and primary scores, 288 class-months. January 2023 rehearsal passed.")
+    rehearsal = settlement(row, actual, extension["primary"][index])
+    check(len(rehearsal["metrics"]) == len(METHODS) + len(NEW), "Rehearsal failed")
+    print("Matched 190 final and 181 preliminary reports, 118 original and 82 additional origins.")
+    print("Exact scores for 354 class-months and 2 January locks. January 2023 rehearsal passed.")
     return panel, predictions
 
 
@@ -113,6 +166,7 @@ def write_once(path, data):
 
 def capture(root, pdf, observed_at, correction=False):
     issued = public_check()["january_2027"]
+    supplement = public_new(issued)
     report, _ = read_pdf(FUTURE, io.BytesIO(pdf))
     check(observed_at.tzinfo is not None, "Capture time requires a zone")
     local = observed_at.astimezone(EASTERN)
@@ -120,7 +174,7 @@ def capture(root, pdf, observed_at, correction=False):
         (local.date(), local.hour, local.minute) >= (report.release, 8, 30),
         "Final release time has not arrived",
     )
-    result = settlement(issued, report)
+    result = settlement(issued, report, supplement["january_2027"])
     digest = sha(pdf)
     location = root / "resolution"
     location.mkdir(parents=True, exist_ok=True)
@@ -142,6 +196,7 @@ def capture(root, pdf, observed_at, correction=False):
         "correction": correction,
         "pdf_sha256": digest,
         "forecast_sha256": public_check()["january_2027_sha256"],
+        "supplement_sha256": supplement["january_2027_sha256"],
         "resolution": result,
     }
     write_once(receipt, pretty(record))
@@ -174,7 +229,7 @@ def main():
     args = parser.parse_args()
     if args.command == "check":
         public_results()
-        print("Verified public digests, January 2027 call, 108 development and 180 primary cells.")
+        print("Verified locks and arithmetic. 108 development, 180 primary and 66 late cells.")
     elif args.command == "replay":
         public_results()
         replay(args.root, args.rebuild)
