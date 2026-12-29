@@ -1161,6 +1161,13 @@ verify-trade-stop-data root=".local":
 verify-trade-stop-market root=".local":
     PYTHONPATH=. uv run --locked --offline --script research/trade-stop/market.py --data {{quote(root)}}/trade-stop/v1
 
+# The Census and Japan Customs clocks are checked separately from the numerical examples.
+verify-magnet-balance:
+    UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline python -m pytest -q research/reallocation/test_magnet_balance.py
+
+verify-magnet-balance-data root=".local/trade-balance/v1":
+    PYTHONPATH=. uv run --locked --offline python research/reallocation/magnet_balance.py {{quote(root)}}/input
+
 # Check the frozen import tests and aggregate history, including synthetic reader failures.
 verify-reallocation:
     PYTHONPATH=. uv run --locked --offline python research/reallocation/replay_offsets.py
