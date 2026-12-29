@@ -147,3 +147,12 @@ def test_ordinary_import_does_not_load_scipy():
         env={**os.environ, "PYTHONPATH": str(HERE) + ":" + str(HERE.parents[1])},
     )
     assert json.loads(result.stdout) == []
+
+
+def test_aggregate_checks_and_corruption():
+    from filing_study import check, validate
+
+    core = check()
+    core["forecast"]["comparisons"]["file"]["primary"]["gain"] *= -1
+    with pytest.raises(ValueError, match="inconsistent"):
+        validate(core)

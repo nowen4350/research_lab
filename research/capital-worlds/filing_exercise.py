@@ -150,3 +150,33 @@ def test_unseen_features_and_no_lookahead():
     assert full["game_post"][0] == full["game_post"][2]
     flipped = conditional(plan, [replace(r, post=replace(r.post, status="Granted")) for r in arr])
     assert all(np.array_equal(full[k], flipped[k]) for k in full)
+
+
+def test_loss_orientation_ties_and_group_deletions():
+    from filing_metrics import auc, cluster, loss, score
+
+    y = np.array([1, 1, 0, 0, 0])
+    p = np.array([0.9, 0.5, 0.3, 0.5, 0.8])
+    assert auc(y, p) == pytest.approx(4.5 / 6)
+    assert np.isfinite(loss(y, 1 - y)).all()
+    change = loss(y, np.full(5, 0.5)) - loss(y, p)
+    labels = np.array([1, 2, 2, 3, 3])
+    check = cluster(change, labels)
+    direct = [change[labels != k].mean() for k in (1, 2, 3)]
+    assert check["delete"] == pytest.approx([min(direct), max(direct)])
+    assert check == cluster(change, labels)
+    assert check["mean"] == pytest.approx(change.mean())
+    with pytest.raises(ValueError):
+        score(y, {"bad": p * 1.3})
+    with pytest.raises(ValueError):
+        score([], {})
+
+
+def test_zero_repeats_cannot_change_a_first_forecast():
+    from filing_metrics import score
+
+    selected = np.array([1, 0, 1])
+    for predictions in (np.array([0.5, 0.2, 0.9]), np.array([0.7, 0.3, 0.6])):
+        repeated = score(np.repeat(selected, 7), {"p": np.repeat(predictions, 7)})
+        identical = score(selected, {"p": predictions})
+        assert repeated["values"]["p"] == pytest.approx(identical["values"]["p"])
