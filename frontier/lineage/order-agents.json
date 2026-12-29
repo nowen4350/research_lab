@@ -1,0 +1,251 @@
+{
+  "nodes": [
+    {
+      "id": "model:order-agents",
+      "status": "scenario",
+      "title": "Buyers advance replacement orders using their own past fills and suppliers ration against capacity",
+      "test": "Compare the full path to fixed orders and two buyers with known allocations. Check the end of the ordering horizon."
+    },
+    {
+      "id": "assumption:order-response",
+      "status": "scenario",
+      "title": "A short delivery triggers one additional installment, with receipts credited against future orders",
+      "test": "Distinguish current needs from missed advances. Compare automatic orders and a lower trigger on later disruptions."
+    },
+    {
+      "id": "assumption:order-ceiling",
+      "status": "scenario",
+      "title": "Each supplier diverts at most a chosen share of final sales and may also face a limit based on the original requests",
+      "test": "Obtain dated allocations by customer type, product and grade. Check how supplier sales and future credits actually change."
+    },
+    {
+      "id": "evidence:order-literature",
+      "status": "observed",
+      "title": "Retail order timing, disaster fitting, pandemic forecasts and production network aggregation have different evidence",
+      "test": "Compare the study populations and observed outcomes to actual industrial buyers. Separate observed events from simulated comparisons."
+    },
+    {
+      "id": "claim:order-competition",
+      "status": "conditional",
+      "title": "US vehicle buyers can benefit by ordering early even when the joint response barely improves output under the supplier ceiling",
+      "test": "Keep the competing claims fixed before letting them respond. Check original and flexible supplier limits and both half years."
+    },
+    {
+      "id": "claim:order-investment",
+      "status": "conditional",
+      "title": "Allowing suppliers to divert more can raise vehicle production while electronic investment deliveries fall",
+      "test": "Measure each final use separately and compare both horizons. Check if any diverted electronics were essential to replacement."
+    },
+    {
+      "id": "claim:order-signal",
+      "status": "conditional",
+      "title": "Counting missed advance orders in the fill signal changes the vehicle result and simple automatic requests can do better",
+      "test": "Compare future shipment errors with both simpler rules on unseen disruptions and test different definitions of a missed delivery."
+    },
+    {
+      "id": "claim:order-reversal",
+      "status": "conditional",
+      "title": "Blocking extra diversion protects some US electronics investment deliveries at first and reduces them in the next 180 days",
+      "test": "Compare both caps under unchanged buyer rules, rerun with fixed schedules and look for actual delayed replenishment using dated deliveries."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/order-agents.md",
+      "relation": "reports",
+      "targets": [
+        "claim:order-competition"
+      ],
+      "locator": "research/trade-stop/order-agents.md#the-decision-facing-a-buyer",
+      "reason": "The four policy profiles share the supplier limit."
+    },
+    {
+      "source": "research/trade-stop/order-agents.md",
+      "relation": "reports",
+      "targets": [
+        "claim:order-investment"
+      ],
+      "locator": "research/trade-stop/order-agents.md#who-pays-if-suppliers-can-sell-more",
+      "reason": "Investment, consumption and industrial orders have distinct denominators."
+    },
+    {
+      "source": "research/trade-stop/order-agents.md",
+      "relation": "reports",
+      "targets": [
+        "claim:order-signal"
+      ],
+      "locator": "research/trade-stop/order-agents.md#attempts-to-break-the-result",
+      "reason": "The definition of a short fill is consequential."
+    },
+    {
+      "source": "research/trade-stop/order-agents.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/test_order_agents.py",
+        "research/trade-stop/order-readings.json",
+        "releases/order-agents-v1.json",
+        "data/evidence.py"
+      ],
+      "locator": "research/trade-stop/order-agents.md#replay",
+      "reason": "Rebuild from three earlier inputs and verify four full readings and the numerical checks."
+    },
+    {
+      "source": "research/trade-stop/order-agents.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/civil-reserve.md",
+        "research/trade-stop/stop180.md"
+      ],
+      "locator": "research/trade-stop/order-agents.md#what-is-an-agent-here",
+      "reason": "Distinguish the earlier goods paths from the separate economy-wide feasibility problem."
+    },
+    {
+      "source": "research/trade-stop/order-agents.md",
+      "relation": "uses",
+      "targets": [
+        "evidence:order-literature"
+      ],
+      "locator": "research/trade-stop/order-agents.md#can-we-test-the-behavior",
+      "reason": "Review historical results before evaluating how far to extrapolate."
+    },
+    {
+      "source": "evidence:order-literature",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/order-readings.json#/documents/bray",
+        "research/trade-stop/order-readings.json#/documents/quake",
+        "research/trade-stop/order-readings.json#/documents/pichler",
+        "research/trade-stop/order-readings.json#/documents/aggregation"
+      ],
+      "locator": "research/trade-stop/order-agents.md#can-we-test-the-behavior",
+      "reason": "The retail result motivates the question. The other results qualify model choice and transfer."
+    },
+    {
+      "source": "model:order-agents",
+      "relation": "uses",
+      "targets": [
+        "model:stop180-cascade",
+        "evidence:stop180-data",
+        "research/trade-stop/order_agents.py",
+        "research/trade-stop/order-agents.json",
+        "research/trade-stop/stop180_network.py",
+        "research/trade-stop/stop180_inputs.py",
+        "research/trade-stop/figaro.py",
+        "research/trade-stop/stop180-files.json#/documents/trade-stop~1v1~1io.tsv.gz",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~1criticality.zip",
+        "research/trade-stop/stop180-files.json#/documents/stop180~1raw~12024-AIES31BASIC01.zip"
+      ],
+      "locator": "research/trade-stop/order-agents.md#what-is-an-agent-here",
+      "reason": "Reuse the industry network, input ratings, cover data and stock accounting, changing the order rule and comparing to the original first window."
+    },
+    {
+      "source": "model:order-agents",
+      "relation": "assumes",
+      "targets": [
+        "assumption:order-response",
+        "assumption:order-ceiling",
+        "assumption:stop180-variants",
+        "assumption:stop180-sameprice",
+        "assumption:stop180-cover",
+        "assumption:stop180-ratings"
+      ],
+      "locator": "research/trade-stop/order-agents.md#what-is-an-agent-here",
+      "reason": "The stop continues across both windows. Replacement orders can react while standing orders stay fixed."
+    },
+    {
+      "source": "assumption:order-response",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/order-readings.json#/documents/bray"
+      ],
+      "locator": "research/trade-stop/order-agents.md#can-we-test-the-behavior",
+      "reason": "Store inventory runs motivate a candidate rule. Their measured variability does not determine any parameter."
+    },
+    {
+      "source": "claim:order-competition",
+      "relation": "uses",
+      "targets": [
+        "model:order-agents",
+        "field:research/trade-stop/order-agents.json#/2024/reference/fixed/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/book/car/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/book/others/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/book/all/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/book/due_first/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/book/all/0/requested_change_bp",
+        "field:research/trade-stop/order-agents.json#/2024/reference/book/all/0/filled_change_bp",
+        "field:research/trade-stop/order-agents.json#/2024/buyers",
+        "field:research/trade-stop/order-agents.json#/2024/inputs"
+      ],
+      "locator": "research/trade-stop/order-agents.md#the-decision-facing-a-buyer",
+      "reason": "Hold the supplier limit fixed and compare unilateral orders and joint reactions."
+    },
+    {
+      "source": "claim:order-investment",
+      "relation": "uses",
+      "targets": [
+        "model:order-agents",
+        "field:research/trade-stop/order-agents.json#/2022/reference/fixed/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2022/reference/fixed/0/household_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2022/reference/fixed/0/investment_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2022/reference/flex/all/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2022/reference/flex/all/0/household_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2022/reference/flex/all/0/investment_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2023/reference/fixed/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2023/reference/fixed/0/household_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2023/reference/fixed/0/investment_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2023/reference/flex/all/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2023/reference/flex/all/0/household_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2023/reference/flex/all/0/investment_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/fixed/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/fixed/0/household_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/fixed/0/investment_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/all/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/all/0/household_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/all/0/investment_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/fixed/1/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/fixed/1/investment_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/all/1/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/all/1/investment_electronics_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/all/0/requested_change_bp",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/all/0/filled_change_bp"
+      ],
+      "locator": "research/trade-stop/order-agents.md#who-pays-if-suppliers-can-sell-more",
+      "reason": "Compare like uses and networks. Compute the change for each window without resetting inventories."
+    },
+    {
+      "source": "claim:order-signal",
+      "relation": "uses",
+      "targets": [
+        "model:order-agents",
+        "field:research/trade-stop/order-agents.json#/2024/reference/fixed/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/automatic/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/reference/flex/all/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/current_only/flex/all/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/tighter_signal/book/all/0/vehicle_millidays",
+        "field:research/trade-stop/order-agents.json#/2024/one_window/flex/all/0/vehicle_millidays"
+      ],
+      "locator": "research/trade-stop/order-agents.md#attempts-to-break-the-result",
+      "reason": "Separate the order denominator, trigger, reaction time and counterfactual calendar."
+    },
+    {
+      "source": "research/trade-stop/order-agents.md",
+      "relation": "reports",
+      "targets": [
+        "claim:order-reversal"
+      ],
+      "locator": "research/trade-stop/order-agents.md#can-protecting-final-buyers-reduce-later-deliveries",
+      "reason": "Separate the production feedback that appears without an ordering response from the additional competitive effects."
+    },
+    {
+      "source": "claim:order-reversal",
+      "relation": "uses",
+      "targets": [
+        "model:order-agents",
+        "research/trade-stop/order_agents.py",
+        "releases/order-agents-v1.json"
+      ],
+      "locator": "research/trade-stop/order-agents.md#can-protecting-final-buyers-reduce-later-deliveries",
+      "reason": "The supplementary test uses zero versus 10% diversion in three networks, with fixed and reactive requests and a continuous stock ledger."
+    }
+  ]
+}

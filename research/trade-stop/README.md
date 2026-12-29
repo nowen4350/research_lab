@@ -16,6 +16,8 @@ This study separates three questions. What crossed a border, what could replace 
 
 [Protect civilian orders before committing to an emergency program](civil-reserve.md). Keeping current services running can still leave too little equipment to replace what wears out. The calculation separates measured magnet weights from the international industry accounts. Run `just verify-civil-reserve` for the examples and `just replay civil-reserve-v1 civil-reserve-data` for the original inputs.
 
+[What if buyers order early after a short shipment?](order-agents.md) Compare the effect of one buyer reacting with all buyers following suit. Run `just verify-order-agents` for the small examples and `just replay order-agents-v1 order-agents-data` for the network and evidence.
+
 ## If trade stopped tomorrow
 
 Illustrations using the earlier patterns of trade as a requirement. No claim that a stop will happen, that any government will choose a particular action or that firms follow the model.
