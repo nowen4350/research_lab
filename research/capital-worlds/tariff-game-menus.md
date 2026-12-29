@@ -12,7 +12,7 @@ The [continuation solver](tariff_game_model.py) returns costs after China and th
 
 An inverted interval is empty. A common b works throughout an independent ±e box of costs when the left endpoint plus 4e is at most the right endpoint minus 4e. Equivalently, **a+f−2d ≥ 4e**. When a+f−2d < −4e, for every b and every cost triple in the box at least one endpoint strictly beats delay. Which one can depend on b and the triple. Equality on the latter boundary still permits a tie.
 
-These are the hypotheses of `Studies.TariffDelay.interval`, `possible`, `reject` and `robust` in the companion proof at `537dab4`. The comparison requires three feasible moves, common units and linear benefits. The [tests](test_tariff_game.py) check all eight error corners on 64 cost triples at four radii. Formal algebra cannot establish the options available to policymakers or the empirical size of the errors.
+The [timing study](tariff-tree.md#when-can-delay-be-optimal) supplies the [Lean proofs](../../proofs/Studies/TariffDelay.lean) for `Studies.TariffDelay.interval`, `possible`, `reject` and `robust`. The comparison requires three feasible moves, common units and linear benefits. The [tests](test_tariff_game.py) check all eight error corners on 64 cost triples at four radii. Formal algebra cannot establish the options available to policymakers or the empirical size of the errors.
 
 ## Priority and the outside option
 

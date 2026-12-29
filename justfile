@@ -714,6 +714,16 @@ verify-tariff-tree:
     uv run --locked --offline python research/capital-worlds/tariff_tree.py --rebuild
     UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_tariff_tree.py
 
+# Can buyer reports beat the family control? Include numerical tests.
+verify-tariff-game:
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/tariff_game.py
+    PYTHONPATH=.:research/capital-worlds uv run --locked --offline python research/capital-worlds/tariff_game_challenge.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/capital-worlds/test_tariff_game.py
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds UV_NO_DEV=0 uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python -m pytest -q research/capital-worlds/tariff_game_exercise.py
+
+verify-tariff-game-data root=".local":
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/capital-worlds/tariff_game_challenge.py --root {{quote(root)}}
+
 # Annual regional flows and Brazilian export tonnage.
 verify-buyers:
     PYTHONPATH=. uv run --locked --offline python research/leverage/buyers.py

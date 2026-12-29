@@ -399,6 +399,7 @@
       "source": "claim:tariff-game-choice",
       "relation": "uses",
       "targets": [
+        "claim:delay-interval",
         "model:tariff-game-compose",
         "model:tariff-game-response",
         "model:tariff-game-transfer",
@@ -408,6 +409,18 @@
       ],
       "locator": "research/capital-worlds/tariff-game-menus.md#what-if-delay-itself-reveals-priority",
       "reason": "Condition on the same pressure before comparing interval support under free and common benefits."
+    },
+    {
+      "source": "claim:tariff-game-choice",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.TariffDelay.interval",
+        "lean:Studies.TariffDelay.possible",
+        "lean:Studies.TariffDelay.reject",
+        "lean:Studies.TariffDelay.robust"
+      ],
+      "locator": "research/capital-worlds/tariff-game-menus.md#the-local-calculation",
+      "reason": "Given comparable continuation costs, linear benefits and three feasible actions, classify support for delay and check independent cost errors."
     },
     {
       "source": "research/capital-worlds/tariff-game-menus.md",

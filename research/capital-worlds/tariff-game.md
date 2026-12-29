@@ -90,7 +90,9 @@ An [additional test on later exclusions](tariff-game-evidence.md) gives the stra
 
 ## Replay
 
-From the repository root, the ordinary locked environment checks public aggregates, commitments and synthetic cases. The numerical exercise and raw replay need the cached scientific stack. Keep one BLAS thread for the exact digests.
+Run `just verify-tariff-game` for the saved results and 39 tests. Run `just verify-tariff-game-data .local` to rebuild the three comparisons from 35 files. Run `just verify-proofs` for the [timing inequalities](tariff-tree.md#when-can-delay-be-optimal). Lean takes the continuation costs as inputs. It does not verify the estimation or the assumed menu.
+
+The separate commands below start with the public checks. The numerical exercise and raw replay need the cached scientific stack. Keep one BLAS thread for the exact digests.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:research/capital-worlds

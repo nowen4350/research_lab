@@ -80,6 +80,8 @@ Use [the payment and market replay](payments.md#checks) for all three notes. The
 
 [Tariffs, a scarce backup and public evidence](tariff-tree.md) solves a simultaneous game over 1,000 rounds. [Lean bounds](tariff-tree.md#checking-deviations) apply to a player who remembers every past action. Run `just verify-tariff-tree`.
 
+[Can identical tariff predictions support different US choices?](tariff-game.md) A buyer reporting game loses to a statistical control in held sectors. Changing the reward for concessions changes the answer about delay even when predictions at the observed pressure agree. [Replay](tariff-game.md#replay) with `just verify-tariff-game`.
+
 [Cheap design and fallible reports](world-check.md) compares the routes available to NASA and replays 621 frames from a printer. The [simulation guide](world_kernel.md) shows how to connect actors who make mistakes and share information. Run `just verify-world-check` for the [checks](world-check.md#checks).
 
 ## How many robots can be in service by 2030?
