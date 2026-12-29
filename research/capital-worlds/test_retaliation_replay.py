@@ -15,12 +15,13 @@ def test_offline_without_inputs(monkeypatch, tmp_path):
     replay.run()
     assert not PRIVATE.exists()
     spec = replay.specification()
-    assert len(spec["files"]) == len(set(spec["files"])) == 249
+    assert len(spec["files"]) == len(set(spec["files"])) == 252
     assert all(Path(k).parts[0] in ("tariff-test", "retaliation-transfer") for k in spec["files"])
     assert sum(k.startswith("tariff-test/v1/") for k in spec["files"]) == 14
     assert sum(k.startswith("retaliation-transfer/v1/flows/") for k in spec["files"]) == 105
     assert sum(k.startswith("retaliation-transfer/v1/beef/") for k in spec["files"]) == 45
     assert sum(k.startswith("retaliation-transfer/v1/mobility/") for k in spec["files"]) == 3
+    assert sum(k.startswith("retaliation-transfer/v1/history/") for k in spec["files"]) == 3
 
 
 def test_invalid_input_names(monkeypatch, tmp_path):

@@ -8,6 +8,7 @@ from pathlib import Path
 import retaliation_arrivals as arrivals
 import retaliation_beef as beef
 import retaliation_dispatch as dispatch
+import retaliation_history as history
 import retaliation_mobility as mobility
 from retaliation_availability import SUPPLEMENT
 from retaliation_data import HERE, PRIVATE, SOURCES, digest, sha
@@ -51,6 +52,7 @@ def ledger():
     include(dispatch.DIR, json.loads(dispatch.MDIC.read_bytes())["documents"], 6)
     include(arrivals.DIR, json.loads(arrivals.LEDGER.read_bytes())["documents"], 24)
     include(mobility.DIR, json.loads(mobility.LEDGER.read_bytes())["documents"], 3)
+    include(history.DIR, json.loads(history.LEDGER.read_bytes())["documents"], 3)
     return entries
 
 
@@ -86,7 +88,11 @@ def rebuild(root):
     from retaliation_plan import verify_plan
     from retaliation_timing import verify_timing
 
-    print("Verified the prediction seal. Reconstructing policy assignments", flush=True)
+    print(
+        "Verified the prediction seal. Canadian historical lines verified against law",
+        history.verify(root),
+        flush=True,
+    )
     maps, rates = orders(root)
     pairs, requests = verify_plan(records, maps)
     verify_timing(pairs)
@@ -135,7 +141,7 @@ def run(root=None):
         rebuild(root)
     data = quick()
     files = ledger()
-    require(len(files) == 249, "Unexpected number of source files")
+    require(len(files) == 252, "Unexpected number of source files")
     print(
         len(files),
         "source paths,",
