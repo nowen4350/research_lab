@@ -5,8 +5,11 @@ from collections import Counter
 from statistics import fmean
 
 from retaliation_data import BUYERS, CN, HERE, TRADE, panel
+from retaliation_exact import compare
 from retaliation_inputs import LOCAL, TARIFF, classify, history, stable, verify
 from retaliation_predict import predict_market, prior_rates, training
+from retaliation_score import join
+from retaliation_score import menu as production
 from trade_signal_prior import summarize
 
 
@@ -63,7 +66,44 @@ def counts(rows):
     return {k: {i: r[i] for i in ("yes", "observed", "bounds")} for k, r in stats.items()}
 
 
-def audit(root, records):
+def common_menu(records, maps, revised):
+    """Change only the measurement and signal year, then change the budget year too.
+
+    Conditioning on eligibility in all three panels is an ex post diagnostic.
+    """
+    data = {}
+    for label, year, source in (
+        ("early", "2022", records),
+        ("updated", "2022", {"2022": {"predictions": {str(CN): revised}}}),
+        ("latest", "2023", records),
+    ):
+        rows = production(join(source, maps, "mar", year), "mar", strict=True)
+        data[label] = {r["hs"]: r for r in rows}
+    common = sorted(set.intersection(*(set(g) for g in data.values())))
+    selected = sum(data["early"][k]["chosen"] for k in common)
+    output = {"eligible": len(common), "selected": selected}
+    fields = ("loss", "coverage", "dollar_risk", "dollar_joint")
+    for environment in ("early", "latest"):
+        scenarios = output[environment] = {}
+        for source in data:
+            rows = [
+                {
+                    **data[environment][k],
+                    **{
+                        key: data[source][k][key]
+                        for key in ("loss", "coverage", "band_prior", "local_full")
+                    },
+                }
+                for k in common
+            ]
+            result = compare(rows)
+            scenarios[source] = {k: result[k] for k in ("all", "alternatives", "near")}
+            for rule in ("dollars", "also_shares"):
+                scenarios[source][rule] = {f: result[rule][f] for f in fields}
+    return output
+
+
+def audit(root, records, maps=None):
     """Recompute 2022 in the second vintage. Update only 2023 routes in the third."""
     verify(root, "revision")
     verify(root, "predictor")
@@ -92,6 +132,8 @@ def audit(root, records):
                 b, slices, us if year == 2022 else rev_us, pre, past[b], fits, rates, year
             )
             result[str(b)] = changes(records[str(year)]["predictions"][str(b)], new, b)
+            if maps is not None and b == CN and year == 2022:
+                out["march_common"] = common_menu(records, maps, new)
     out["training"] = {
         "202401b": counts(records["2022"]["training"]),
         "202501": counts(records["2023"]["training"]),
