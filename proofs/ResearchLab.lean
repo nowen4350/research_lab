@@ -154,3 +154,7 @@ import ResearchLab.Economics.TripSpec
 import ResearchLab.Economics.TripSearch
 import ResearchLab.Economics.TripFraction
 import ResearchLab.Economics.TripPlanner
+import ResearchLab.Economics.FloorMinimum
+import ResearchLab.Economics.TripBlocks
+import ResearchLab.Economics.TripRange
+import ResearchLab.Economics.TripSAT

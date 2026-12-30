@@ -132,3 +132,6 @@ import Studies.Clearing
 import Studies.Sealed
 import Studies.Converter
 import Studies.TripSearch
+import Studies.TripBlocks
+import Studies.TripReserve
+import Studies.TripContest

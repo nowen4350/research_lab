@@ -1,0 +1,17 @@
+import Studies.TripContest
+
+open Studies.TripContest
+
+def main (args : List String) : IO Unit := do
+  let [path] := args | throw (IO.userError "supply input path")
+  for line in (← IO.FS.readFile path).splitOn "\n" do
+    unless line.isEmpty do
+      let [n,m,a,b,c,d] := line.splitOn " " | throw (IO.userError "expected 6 entries")
+      let n := n.toNat!
+      let m := m.toNat!
+      if hn : 0 < n then
+        if hm : 0 < m then
+          let i := (maximize n m a.toInt! b.toInt! c.toNat! d.toNat! hn hm).val
+          IO.println s!"{i} {score m a.toInt! b.toInt! c.toNat! d.toNat! i}"
+          continue
+      throw (IO.userError "n and m must be positive")

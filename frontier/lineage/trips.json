@@ -1,0 +1,457 @@
+{
+  "nodes": [
+    {
+      "id": "model:trips-order",
+      "title": "Delivery with two integer capacities, separate caps and a shared trip pool",
+      "status": "scenario",
+      "test": "Compare exact prices and infeasibility with every legal pair."
+    },
+    {
+      "id": "assumption:trips-units",
+      "title": "Units can substitute and excess is free to discard",
+      "status": "scenario",
+      "test": "Require at least one small trip on the 27-unit order."
+    },
+    {
+      "id": "assumption:trips-choice",
+      "title": "The carrier may choose any feasible plan within the stated budget",
+      "status": "scenario",
+      "test": "Give the buyer dispatch rights or specify a binding trip limit."
+    },
+    {
+      "id": "claim:trips-prefix",
+      "title": "A shortest valid exchange gives a sharp uniform prefix of trip counts",
+      "status": "conditional",
+      "test": "Find a cheaper legal plan outside the prefix or a shorter prefix that always suffices."
+    },
+    {
+      "id": "claim:trips-blocks",
+      "title": "A signed quotient minimum yields an exact plan with logarithmic recursion depth",
+      "status": "conditional",
+      "test": "Check signed weights, clipped intervals, extreme ratios and the 31-digit case."
+    },
+    {
+      "id": "claim:trips-reserve",
+      "title": "The guaranteed and attainable spare trips can separate even at arbitrarily small cost tolerance",
+      "status": "conditional",
+      "test": "Check both endpoints by enumerating plans and impose explicit dispatch control."
+    },
+    {
+      "id": "claim:trips-sat",
+      "title": "Satisfiability of the binary clauses is equivalent to an affordable plan",
+      "status": "conditional",
+      "test": "Check all Boolean assignments on tiny cases and refuse inputs with an added constraint."
+    },
+    {
+      "id": "claim:trips-time",
+      "title": "The structured planner beat the tested solver interfaces on compact orders, while native Kissat beat inspection on larger lists",
+      "status": "conditional",
+      "test": "Retime direct interfaces and include building, checking and formula recognition costs."
+    },
+    {
+      "id": "claim:trips-transfer",
+      "title": "The quotient rule matched the public answers for all 28 examples of yukicoder 3397",
+      "status": "conditional",
+      "test": "Recheck the archived examples and a fresh generated set with mixed signs."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/trips.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/trips-inputs.json",
+        "research/trade-stop/trips-lock.json",
+        "research/trade-stop/trips-protocol.md",
+        "research/trade-stop/trips-readings.json",
+        "research/trade-stop/trips-results.json",
+        "research/trade-stop/trips-sat.json",
+        "research/trade-stop/trips.py",
+        "research/trade-stop/trips_bench.py",
+        "research/trade-stop/trips_contest.lean.in",
+        "research/trade-stop/trips_contest.py",
+        "research/trade-stop/trips_driver.lean.in",
+        "research/trade-stop/trips_kissat.c",
+        "research/trade-stop/trips_native.cpp",
+        "research/trade-stop/trips_range.py",
+        "research/trade-stop/trips_report.py",
+        "research/trade-stop/trips_sat.lean.in",
+        "research/trade-stop/trips_sat.py",
+        "research/trade-stop/trips_start.py",
+        "data/evidence.py"
+      ],
+      "locator": "research/trade-stop/trips.md#reproduction",
+      "reason": "Implementations, the locked cohort and quantitative records reproduce the comparisons."
+    },
+    {
+      "source": "research/trade-stop/trips.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/sealed.md",
+        "research/trade-stop/trips-readings.json#/documents/knapsack",
+        "research/trade-stop/trips-readings.json#/documents/flint",
+        "research/trade-stop/trips-readings.json#/documents/floor",
+        "research/trade-stop/trips-readings.json#/documents/highs",
+        "research/trade-stop/trips-readings.json#/documents/cp",
+        "research/trade-stop/trips-readings.json#/documents/kissat",
+        "research/trade-stop/trips-readings.json#/documents/pysat"
+      ],
+      "locator": "research/trade-stop/trips.md#earlier-work",
+      "reason": "Related algorithms and interface documentation set the scope of the method and the comparisons."
+    },
+    {
+      "source": "model:trips-order",
+      "relation": "uses",
+      "targets": [
+        "proofs/ResearchLab/Economics/FloorMinimum.lean",
+        "proofs/ResearchLab/Economics/TripBlocks.lean",
+        "proofs/ResearchLab/Economics/TripFraction.lean",
+        "proofs/ResearchLab/Economics/TripPlanner.lean",
+        "proofs/ResearchLab/Economics/TripRange.lean",
+        "proofs/ResearchLab/Economics/TripSAT.lean",
+        "proofs/ResearchLab/Economics/TripSearch.lean",
+        "proofs/ResearchLab/Economics/TripSpec.lean",
+        "proofs/Studies/TripBlocks.lean",
+        "proofs/Studies/TripContest.lean",
+        "proofs/Studies/TripReserve.lean",
+        "proofs/Studies/TripSearch.lean",
+        "lean:ResearchLab.FloorMinimum.Answer",
+        "lean:ResearchLab.FloorMinimum.Rule",
+        "lean:ResearchLab.FloorMinimum.budget",
+        "lean:ResearchLab.FloorMinimum.child",
+        "lean:ResearchLab.FloorMinimum.cost",
+        "lean:ResearchLab.FloorMinimum.descend",
+        "lean:ResearchLab.FloorMinimum.edge",
+        "lean:ResearchLab.FloorMinimum.join",
+        "lean:ResearchLab.FloorMinimum.level",
+        "lean:ResearchLab.FloorMinimum.minimize",
+        "lean:ResearchLab.FloorMinimum.optimal",
+        "lean:ResearchLab.FloorMinimum.pick",
+        "lean:ResearchLab.FloorMinimum.reduce",
+        "lean:ResearchLab.Trips.Blocks.allX",
+        "lean:ResearchLab.Trips.Blocks.best",
+        "lean:ResearchLab.Trips.Blocks.boundary",
+        "lean:ResearchLab.Trips.Blocks.interior",
+        "lean:ResearchLab.Trips.Blocks.last",
+        "lean:ResearchLab.Trips.Blocks.rule",
+        "lean:ResearchLab.Trips.Blocks.solve",
+        "lean:ResearchLab.Trips.Blocks.upper",
+        "lean:ResearchLab.Trips.Menu",
+        "lean:ResearchLab.Trips.Order",
+        "lean:ResearchLab.Trips.Plan",
+        "lean:ResearchLab.Trips.Planner",
+        "lean:ResearchLab.Trips.Range.affordable",
+        "lean:ResearchLab.Trips.Range.allowed",
+        "lean:ResearchLab.Trips.Range.between",
+        "lean:ResearchLab.Trips.Range.edge",
+        "lean:ResearchLab.Trips.Range.endpoints",
+        "lean:ResearchLab.Trips.Range.high",
+        "lean:ResearchLab.Trips.Range.low",
+        "lean:ResearchLab.Trips.Range.many",
+        "lean:ResearchLab.Trips.Range.peak",
+        "lean:ResearchLab.Trips.Range.save",
+        "lean:ResearchLab.Trips.Range.solve",
+        "lean:ResearchLab.Trips.Range.spare",
+        "lean:ResearchLab.Trips.Range.tailOrder",
+        "lean:ResearchLab.Trips.SAT.Assignment",
+        "lean:ResearchLab.Trips.SAT.Clause",
+        "lean:ResearchLab.Trips.SAT.Formula",
+        "lean:ResearchLab.Trips.SAT.Lit",
+        "lean:ResearchLab.Trips.SAT.answer",
+        "lean:ResearchLab.Trips.SAT.chain",
+        "lean:ResearchLab.Trips.SAT.code",
+        "lean:ResearchLab.Trips.SAT.cut",
+        "lean:ResearchLab.Trips.SAT.formula",
+        "lean:ResearchLab.Trips.SAT.holds",
+        "lean:ResearchLab.Trips.SAT.inspect",
+        "lean:ResearchLab.Trips.SAT.solve",
+        "lean:ResearchLab.Trips.SAT.stop",
+        "lean:ResearchLab.Trips.SAT.valid",
+        "lean:ResearchLab.Trips.beats",
+        "lean:ResearchLab.Trips.bill",
+        "lean:ResearchLab.Trips.ceilDiv",
+        "lean:ResearchLab.Trips.consider",
+        "lean:ResearchLab.Trips.correct",
+        "lean:ResearchLab.Trips.covers",
+        "lean:ResearchLab.Trips.descend",
+        "lean:ResearchLab.Trips.feasible",
+        "lean:ResearchLab.Trips.fill",
+        "lean:ResearchLab.Trips.findWidth",
+        "lean:ResearchLab.Trips.jump",
+        "lean:ResearchLab.Trips.lower",
+        "lean:ResearchLab.Trips.plan",
+        "lean:ResearchLab.Trips.scan",
+        "lean:ResearchLab.Trips.shortest",
+        "lean:ResearchLab.Trips.solve",
+        "lean:ResearchLab.Trips.swap",
+        "lean:ResearchLab.Trips.testOrder",
+        "lean:ResearchLab.Trips.valid",
+        "lean:ResearchLab.Trips.width",
+        "lean:Studies.TripBlocks.request",
+        "lean:Studies.TripBlocks.stress",
+        "lean:Studies.TripContest.maximize",
+        "lean:Studies.TripContest.score",
+        "lean:Studies.TripReserve.admissible",
+        "lean:Studies.TripReserve.closeMenu",
+        "lean:Studies.TripReserve.closeOrder",
+        "lean:Studies.TripReserve.first",
+        "lean:Studies.TripReserve.service",
+        "lean:Studies.TripReserve.tariff",
+        "lean:Studies.TripSearch.base",
+        "lean:Studies.TripSearch.discount",
+        "lean:Studies.TripSearch.order",
+        "lean:Studies.TripSearch.raised"
+      ],
+      "locator": "research/trade-stop/trips.md#the-specification",
+      "reason": "These files define the contract, construct the programs and expose the study cases."
+    },
+    {
+      "source": "model:trips-order",
+      "relation": "assumes",
+      "targets": [
+        "assumption:trips-units"
+      ],
+      "locator": "research/trade-stop/trips.md#the-specification",
+      "reason": "A quantity can count toward the same demand regardless of vehicle."
+    },
+    {
+      "source": "research/trade-stop/trips.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trips-prefix"
+      ],
+      "locator": "research/trade-stop/trips.md#two-exact-solutions",
+      "reason": "A shortest valid exchange gives a sharp uniform prefix of trip counts."
+    },
+    {
+      "source": "claim:trips-prefix",
+      "relation": "uses",
+      "targets": [
+        "model:trips-order"
+      ],
+      "locator": "research/trade-stop/trips.md#two-exact-solutions",
+      "reason": "The claim relies on the stated problem, checked implementation or associated measurements."
+    },
+    {
+      "source": "claim:trips-prefix",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Trips.advance",
+        "lean:ResearchLab.Trips.ceil_le",
+        "lean:ResearchLab.Trips.certified",
+        "lean:ResearchLab.Trips.consider_beats",
+        "lean:ResearchLab.Trips.consider_valid",
+        "lean:ResearchLab.Trips.default_width",
+        "lean:ResearchLab.Trips.down",
+        "lean:ResearchLab.Trips.exchange",
+        "lean:ResearchLab.Trips.fill_le",
+        "lean:ResearchLab.Trips.jump_spec",
+        "lean:ResearchLab.Trips.lower_le",
+        "lean:ResearchLab.Trips.near_bound",
+        "lean:ResearchLab.Trips.scan_keeps",
+        "lean:ResearchLab.Trips.scan_optimal",
+        "lean:ResearchLab.Trips.scan_valid",
+        "lean:ResearchLab.Trips.sharp",
+        "lean:ResearchLab.Trips.strict_left",
+        "lean:ResearchLab.Trips.strict_right",
+        "lean:ResearchLab.Trips.supplies",
+        "lean:ResearchLab.Trips.test_zero",
+        "lean:ResearchLab.Trips.uniform",
+        "lean:ResearchLab.Trips.window",
+        "lean:Studies.TripSearch.allOrders",
+        "lean:Studies.TripSearch.prices",
+        "lean:Studies.TripSearch.reserved",
+        "lean:Studies.TripSearch.switch",
+        "lean:Studies.TripSearch.trips"
+      ],
+      "locator": "research/trade-stop/trips.md#two-exact-solutions",
+      "reason": "These lemmas and application results check the stated mathematical conclusion."
+    },
+    {
+      "source": "research/trade-stop/trips.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trips-blocks"
+      ],
+      "locator": "research/trade-stop/trips.md#two-exact-solutions",
+      "reason": "A signed quotient minimum yields an exact plan with logarithmic recursion depth."
+    },
+    {
+      "source": "claim:trips-blocks",
+      "relation": "uses",
+      "targets": [
+        "model:trips-order"
+      ],
+      "locator": "research/trade-stop/trips.md#two-exact-solutions",
+      "reason": "The claim relies on the stated problem, checked implementation or associated measurements."
+    },
+    {
+      "source": "claim:trips-blocks",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FloorMinimum.cheaper",
+        "lean:ResearchLab.FloorMinimum.child_cost",
+        "lean:ResearchLab.FloorMinimum.decreasing",
+        "lean:ResearchLab.FloorMinimum.edge_iff",
+        "lean:ResearchLab.FloorMinimum.edge_lt",
+        "lean:ResearchLab.FloorMinimum.ends",
+        "lean:ResearchLab.FloorMinimum.flat",
+        "lean:ResearchLab.FloorMinimum.half",
+        "lean:ResearchLab.FloorMinimum.increasing",
+        "lean:ResearchLab.FloorMinimum.join_optimal",
+        "lean:ResearchLab.FloorMinimum.level_mono",
+        "lean:ResearchLab.FloorMinimum.lift",
+        "lean:ResearchLab.FloorMinimum.logarithmic",
+        "lean:ResearchLab.FloorMinimum.one_step",
+        "lean:ResearchLab.FloorMinimum.pick_spec",
+        "lean:ResearchLab.FloorMinimum.reduce_cost",
+        "lean:ResearchLab.FloorMinimum.reduce_level",
+        "lean:ResearchLab.Trips.Blocks.absent",
+        "lean:ResearchLab.Trips.Blocks.best_correct",
+        "lean:ResearchLab.Trips.Blocks.between",
+        "lean:ResearchLab.Trips.Blocks.cost_eq",
+        "lean:ResearchLab.Trips.Blocks.inside",
+        "lean:ResearchLab.Trips.Blocks.le_upper",
+        "lean:ResearchLab.Trips.Blocks.level_eq",
+        "lean:ResearchLab.Trips.Blocks.outside",
+        "lean:Studies.TripBlocks.exact_plan",
+        "lean:Studies.TripBlocks.stress_budget",
+        "lean:Studies.TripBlocks.stress_plan",
+        "lean:Studies.TripBlocks.stress_width",
+        "lean:Studies.TripBlocks.unit_gap"
+      ],
+      "locator": "research/trade-stop/trips.md#two-exact-solutions",
+      "reason": "These lemmas and application results check the stated mathematical conclusion."
+    },
+    {
+      "source": "research/trade-stop/trips.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trips-reserve"
+      ],
+      "locator": "research/trade-stop/trips.md#the-second-order",
+      "reason": "The guaranteed and attainable spare trips can separate even at arbitrarily small cost tolerance."
+    },
+    {
+      "source": "claim:trips-reserve",
+      "relation": "uses",
+      "targets": [
+        "model:trips-order",
+        "claim:trips-blocks"
+      ],
+      "locator": "research/trade-stop/trips.md#the-second-order",
+      "reason": "The claim relies on the stated problem, checked implementation or associated measurements."
+    },
+    {
+      "source": "claim:trips-reserve",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Trips.Range.band",
+        "lean:ResearchLab.Trips.Range.extend",
+        "lean:Studies.TripReserve.arbitrarily_small",
+        "lean:Studies.TripReserve.bad",
+        "lean:Studies.TripReserve.chosen",
+        "lean:Studies.TripReserve.close_case",
+        "lean:Studies.TripReserve.cost_floor",
+        "lean:Studies.TripReserve.decompose",
+        "lean:Studies.TripReserve.good",
+        "lean:Studies.TripReserve.guarantee",
+        "lean:Studies.TripReserve.improvement",
+        "lean:Studies.TripReserve.no_197",
+        "lean:Studies.TripReserve.reserve_300"
+      ],
+      "locator": "research/trade-stop/trips.md#the-second-order",
+      "reason": "These lemmas and application results check the stated mathematical conclusion."
+    },
+    {
+      "source": "research/trade-stop/trips.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trips-sat"
+      ],
+      "locator": "research/trade-stop/trips.md#a-boolean-test",
+      "reason": "Satisfiability of the binary clauses is equivalent to an affordable plan."
+    },
+    {
+      "source": "claim:trips-sat",
+      "relation": "uses",
+      "targets": [
+        "model:trips-order",
+        "claim:trips-blocks"
+      ],
+      "locator": "research/trade-stop/trips.md#a-boolean-test",
+      "reason": "The claim relies on the stated problem, checked implementation or associated measurements."
+    },
+    {
+      "source": "claim:trips-sat",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.Trips.SAT.below",
+        "lean:ResearchLab.Trips.SAT.chain_ok",
+        "lean:ResearchLab.Trips.SAT.clauses",
+        "lean:ResearchLab.Trips.SAT.decode",
+        "lean:ResearchLab.Trips.SAT.decode_chain",
+        "lean:ResearchLab.Trips.SAT.encode",
+        "lean:ResearchLab.Trips.SAT.encode_chain",
+        "lean:ResearchLab.Trips.SAT.equivalent",
+        "lean:ResearchLab.Trips.SAT.stop_bound"
+      ],
+      "locator": "research/trade-stop/trips.md#a-boolean-test",
+      "reason": "These lemmas and application results check the stated mathematical conclusion."
+    },
+    {
+      "source": "research/trade-stop/trips.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trips-time"
+      ],
+      "locator": "research/trade-stop/trips.md#measured-costs",
+      "reason": "The structured planner beat the tested solver interfaces on compact orders, while native Kissat beat inspection on larger lists."
+    },
+    {
+      "source": "claim:trips-time",
+      "relation": "uses",
+      "targets": [
+        "claim:trips-sat",
+        "claim:trips-prefix",
+        "claim:trips-blocks",
+        "research/trade-stop/trips-results.json",
+        "research/trade-stop/trips-sat.json",
+        "field:research/trade-stop/trips-results.json#/timing/groups/4/methods/lean_blocks/median_us",
+        "field:research/trade-stop/trips-sat.json#/groups/w10946/timing/kissat_c/median_us"
+      ],
+      "locator": "research/trade-stop/trips.md#measured-costs",
+      "reason": "The claim relies on the stated problem, checked implementation or associated measurements."
+    },
+    {
+      "source": "research/trade-stop/trips.md",
+      "relation": "reports",
+      "targets": [
+        "claim:trips-transfer"
+      ],
+      "locator": "research/trade-stop/trips.md#independent-checks",
+      "reason": "The quotient rule matched the public answers for all 28 examples of yukicoder 3397."
+    },
+    {
+      "source": "claim:trips-transfer",
+      "relation": "uses",
+      "targets": [
+        "claim:trips-blocks",
+        "research/trade-stop/trips-readings.json#/documents/contest",
+        "field:research/trade-stop/trips-results.json#/transfer/examples",
+        "lean:Studies.TripContest.maximize"
+      ],
+      "locator": "research/trade-stop/trips.md#independent-checks",
+      "reason": "The claim relies on the stated problem, checked implementation or associated measurements."
+    },
+    {
+      "source": "claim:trips-reserve",
+      "relation": "assumes",
+      "targets": [
+        "assumption:trips-choice"
+      ],
+      "locator": "research/trade-stop/trips.md#the-second-order",
+      "reason": "The buyer cannot choose the carrier’s plan in the lower guarantee."
+    }
+  ]
+}

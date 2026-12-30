@@ -1,0 +1,207 @@
+{
+  "reviewed": "2026-12-29",
+  "snapshot": "reading-04566c8439fd6f69",
+  "query": {
+    "source": "arxiv",
+    "scope": "abstract",
+    "order": "newest",
+    "limit": 5
+  },
+  "searches": [
+    {
+      "q": "binary knapsack unbounded",
+      "total": 2,
+      "hits": [
+        "arxiv:2611.17311",
+        "arxiv:2109.13686"
+      ]
+    },
+    {
+      "q": "knapsack dominance",
+      "total": 12,
+      "hits": [
+        "arxiv:2611.32881",
+        "arxiv:2611.02739",
+        "arxiv:2604.10930",
+        "arxiv:2604.05232",
+        "arxiv:2603.08209"
+      ]
+    },
+    {
+      "q": "simplest rational interval",
+      "total": 3,
+      "hits": [
+        "arxiv:2608.14806",
+        "arxiv:1504.00475",
+        "arxiv:math/9711223"
+      ]
+    },
+    {
+      "q": "two-dimensional integer programming",
+      "total": 33,
+      "hits": [
+        "arxiv:2612.06175",
+        "arxiv:2611.14299",
+        "arxiv:2610.39826",
+        "arxiv:2609.23461",
+        "arxiv:2609.20853"
+      ]
+    },
+    {
+      "q": "two-item knapsack",
+      "total": 0,
+      "hits": []
+    },
+    {
+      "q": "two-variable covering",
+      "total": 7,
+      "hits": [
+        "arxiv:2410.02569",
+        "arxiv:2410.01910",
+        "arxiv:1905.04909",
+        "arxiv:0905.4337",
+        "arxiv:math/0611594"
+      ]
+    },
+    {
+      "q": "two-variable integer programming",
+      "total": 4,
+      "hits": [
+        "arxiv:2401.00308",
+        "arxiv:2309.04715",
+        "arxiv:2001.00066",
+        "arxiv:1611.03267"
+      ]
+    },
+    {
+      "q": "verified knapsack Lean",
+      "total": 0,
+      "hits": []
+    }
+  ],
+  "coverage": "Recent abstracts only. The 1976 journal paper, implementation notes and contest were located on the open web. No novelty inference. The public examples were located after the quotient algorithm was built. They were seen before the transfer test.",
+  "documents": {
+    "knapsack": {
+      "url": "https://ics.uci.edu/~dhirschb/pubs/p147-hirschberg.pdf",
+      "locator": "Hirschberg and Wong, JACM 23(1), 1976, pp. 147–154. Section 2, Algorithm 1 and Theorem 1. Related use of denominator bounds and continued fractions.",
+      "format": "pdf",
+      "bytes": 468522,
+      "sha256": "e5a042d7946bb31d63ce9bb5e6441992f04aa4f6eb9d67c1a588b0144e7334e7",
+      "checks": [
+        {
+          "text": "fraction of minimal denominator",
+          "page": 2
+        },
+        {
+          "text": "algorithm 1",
+          "page": 2
+        }
+      ]
+    },
+    "flint": {
+      "url": "https://flintlib.org/doc/algorithms/number-theory/continued-fractions.html",
+      "locator": "Continued fractions of rational numbers, Proposition 2 and simplest rational. Earlier denominator method.",
+      "format": "html",
+      "bytes": 215236,
+      "sha256": "909504fffbf0367b45d7fce566a89abaf447f9e6e251e062ae8328d68d861712",
+      "checks": [
+        {
+          "text": "Proposition 2"
+        },
+        {
+          "text": "path of the Stern–Brocot tree"
+        }
+      ]
+    },
+    "floor": {
+      "url": "https://zenn.dev/mizar/articles/ce055db5234c17",
+      "locator": "Mizar, December 2025. Max Weighted Floor of Linear. Earlier derivation of the quotient problem.",
+      "format": "html",
+      "bytes": 247315,
+      "sha256": "8aceecbb7cd5fce860bc61fb9ba34e08f34bab4cec728b46d7c4955766e34fbd",
+      "checks": [
+        {
+          "text": "Max Weighted Floor of Linear"
+        },
+        {
+          "text": "2025/12/04"
+        }
+      ]
+    },
+    "contest": {
+      "url": "https://yukicoder.me/problems/no/3397",
+      "locator": "No. 3397. Statement, constraints, and samples 1–3. The archived page supplies only the example inputs and objective values.",
+      "format": "html",
+      "bytes": 199259,
+      "sha256": "88661b318032e92540fa6631ffc8b7a0dd82ae7f5134542c0ed84856ca91f860",
+      "checks": [
+        {
+          "text": "Max Weighted Floor of Linear"
+        },
+        {
+          "text": "102334155"
+        }
+      ]
+    },
+    "highs": {
+      "url": "https://ergo-code.github.io/HiGHS/dev/options/definitions/#mip_rel_gap",
+      "locator": "HiGHS options, mip_rel_gap and mip_abs_gap. Why a returned plan may differ from a minimum over the integers.",
+      "format": "html",
+      "bytes": 65548,
+      "sha256": "4b0a73b77c3b9e6bace27db11b57c71120550311b22c4cf8a96aabf12413253e",
+      "checks": [
+        {
+          "text": "mip_rel_gap tolerance on relative gap"
+        },
+        {
+          "text": "default: 0.0001 mip_abs_gap"
+        }
+      ]
+    },
+    "cp": {
+      "url": "https://developers.google.com/optimization/cp/cp_solver",
+      "locator": "OR-Tools CP-SAT status codes. Only optimal and infeasible count as completed decisions.",
+      "format": "html",
+      "bytes": 266530,
+      "sha256": "ad21be26281496ae4f2b0aad678d271a11483fd54f3adf1db305d2a6bb46ce79",
+      "checks": [
+        {
+          "text": "CP-SAT solver"
+        },
+        {
+          "text": "INFEASIBLE, MODEL_INVALID, or UNKNOWN"
+        }
+      ]
+    },
+    "kissat": {
+      "url": "https://raw.githubusercontent.com/arminbiere/kissat/master/src/kissat.h",
+      "locator": "Kissat C interface, init, add, solve and release. Timings use the pinned PySAT distribution.",
+      "format": "excerpt",
+      "bytes": 1331,
+      "sha256": "8c18d78b3d0d0b173b081003b068a369fcae931c1d877f958d0fa000e4ca720a",
+      "checks": [
+        {
+          "text": "void kissat_add"
+        },
+        {
+          "text": "int kissat_solve"
+        }
+      ]
+    },
+    "pysat": {
+      "url": "https://pysathq.github.io/docs/html/api/solvers.html",
+      "locator": "PySAT solver API. Context management, bootstrap_with, solve and get_model.",
+      "format": "html",
+      "bytes": 198464,
+      "sha256": "a12172f44813b28d3879220fc3a3d856f66a551b5cff3705bb4c841225d05363",
+      "checks": [
+        {
+          "text": "bootstrap_with"
+        },
+        {
+          "text": "get_model"
+        }
+      ]
+    }
+  }
+}

@@ -1167,6 +1167,16 @@ verify-trade-stop-examples:
 verify-trade-stop-data root=".local":
     PYTHONPATH=.:research/leverage uv run --locked --offline python research/trade-stop/replay_trade.py --data {{quote(root)}}/trade-stop/v1
 
+# Two trip types, a price ceiling and the remaining capacity guarantee.
+verify-trips:
+    uv run --locked --offline python research/trade-stop/trips_report.py
+    uv run --locked --offline python research/trade-stop/trips_sat.py
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_trips.py
+
+verify-trips-data root=".local":
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/trips_report.py --sources {{quote(root)}}/spec-search/v1/raw
+    uv run --locked --offline --with python-sat==1.9.dev28 python research/trade-stop/trips_sat.py --replay
+
 # Overlapping sealed bids. Timings are replayed from the pinned host.
 verify-sealed:
     PYTHONPATH=. uv run --locked --offline python research/trade-stop/sealed.py

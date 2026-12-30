@@ -10,6 +10,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 ## Full papers
 
+[How much capacity can a buyer count on?](trade-stop/trips.md) starts with a Lean specification, derives two exact planners and checks the Boolean encoding. Run `just verify-trips` from Git. [Rebuild](trade-stop/trips.md#reproduction) with `just replay trips-v1 trips-data` using eight archived sources, two timing records and Lean 4.33.1.
+
 [The losing bid that set every winner’s bill](trade-stop/sealed.md) verifies a two-pass sealed auction. Run `just verify-sealed`. The [replay](trade-stop/sealed.md#reproduction) uses eight source PDFs and two timing files with `just replay sealed-v1 sealed-data`.
 
 [When the best allocation has no clearing prices](trade-stop/clearing.md) solves a storage ODE, an allocation problem and competitive prices together. Run `just verify-clearing` and `just verify-proofs`. [Archived readings, timing receipts and MaxSAT](../releases/clearing-v1.json) use `just replay clearing-v1 clearing-data`.

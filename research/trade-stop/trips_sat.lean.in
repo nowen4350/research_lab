@@ -1,0 +1,67 @@
+import ResearchLab.Economics.TripSAT
+
+open ResearchLab.Trips
+
+structure Instance where
+  m : Menu
+  o : Order
+  cash : Nat
+  clauses : SAT.Formula
+
+def literal (token : String) : Except String SAT.Lit := do
+  let i := token.toInt!
+  if i = 0 then throw "zero variable"
+  return ⟨i.natAbs % 2 == 1,(i.natAbs-1)/2,decide (i > 0)⟩
+
+def instanceOf (path : String) : IO Instance := do
+  let head :: rest := (← IO.FS.readFile path).splitOn "\n" | throw (IO.userError "no problem")
+  let [a,b,u,v,t,x,y,d,c] := (head.splitOn " ").map String.toNat!
+    | throw (IO.userError "expected sorted menu, order and budget")
+  let mut clauses := []
+  for line in rest do
+    unless line.isEmpty do
+      let [i,j] := line.splitOn " " | throw (IO.userError "expected clause")
+      clauses := ((← IO.ofExcept (literal i)), (← IO.ofExcept (literal j))) :: clauses
+  if ha : 0 < a then
+    if hb : 0 < b then
+      if hu : 0 < u then
+        if hv : 0 < v then
+          if h : a*v ≤ b*u then
+            return ⟨⟨a,b,u,v,ha,hb,hu,hv,h⟩,⟨d,t,x,y⟩,c,clauses.reverse⟩
+  throw (IO.userError "illegal menu")
+
+@[noinline] def raw (c : Instance) : Option (Option Plan) :=
+  (SAT.inspect c.m c.o c.cash c.clauses).map Subtype.val
+
+@[noinline] def compact (c : Instance) : Option Plan :=
+  (SAT.solve c.m c.o c.cash).val
+
+def main (args : List String) : IO Unit := do
+  let [paths, mode, repeatCount] := args | throw (IO.userError "expected list, mode, repetitions")
+  let mut rows := #[]
+  for path in (← IO.FS.readFile paths).splitOn "\n" do
+    unless path.isEmpty do
+      let c ← instanceOf path
+      rows := rows.push (if mode == "compact" then {c with clauses := []} else c)
+  if rows.isEmpty then throw (IO.userError "empty run")
+  if mode == "answers" then
+    for c in rows do
+      match raw c with
+      | none => IO.println "?"
+      | some none => IO.println "-"
+      | some (some (x,y)) => IO.println s!"{x} {y}"
+    return
+  let repeats := repeatCount.toNat!
+  let r ← IO.mkRef rows
+  let mut count := 0
+  let start ← IO.monoNanosNow
+  for _ in [:repeats] do
+    for c in (← r.get) do
+      if mode == "compact" then
+        if (compact c).isSome then count := count + 1
+      else
+        let some z := raw c | throw (IO.userError "unknown formula")
+        if z.isSome then count := count + 1
+  let ns := (← IO.monoNanosNow) - start
+  if (← r.get).isEmpty then throw (IO.userError "input was discarded")
+  IO.println s!"{ns} {count}"

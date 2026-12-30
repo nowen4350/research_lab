@@ -4,6 +4,10 @@
 
 This study separates three questions. What crossed a border, what could replace it by a deadline, and what service reached the customer? We can measure the first, bound parts of the second and still be missing the third.
 
+## How much capacity can a buyer count on?
+
+[The two-vehicle study](trips.md) proves what remains for a second order when the carrier can choose any plan below a price ceiling. Run `just verify-trips` from Git, then [rebuild the comparisons](trips.md#reproduction).
+
 ## How far can a losing bid change a price?
 
 [The losing bid that set every winner’s bill](sealed.md) compares a verified allocation and invoice rule with SAT-based optimization and linear programming. Run `just verify-sealed`, then [check the proof, benchmarks and source example](sealed.md#reproduction).

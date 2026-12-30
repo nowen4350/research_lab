@@ -5004,6 +5004,323 @@
         "ResearchLab.FixedOrders.Plan"
       ]
     },
+    "ResearchLab.FloorMinimum.Answer": {
+      "kind": "abbrev",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.optimal"
+      ]
+    },
+    "ResearchLab.FloorMinimum.Rule": {
+      "kind": "structure",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": []
+    },
+    "ResearchLab.FloorMinimum.budget": {
+      "kind": "def",
+      "line": 192,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule"
+      ]
+    },
+    "ResearchLab.FloorMinimum.cheaper": {
+      "kind": "theorem",
+      "line": 205,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.budget",
+        "ResearchLab.FloorMinimum.child",
+        "ResearchLab.FloorMinimum.half",
+        "ResearchLab.FloorMinimum.reduce"
+      ]
+    },
+    "ResearchLab.FloorMinimum.child": {
+      "kind": "def",
+      "line": 89,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule"
+      ]
+    },
+    "ResearchLab.FloorMinimum.child_cost": {
+      "kind": "theorem",
+      "line": 92,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.child",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.edge",
+        "ResearchLab.FloorMinimum.ends",
+        "ResearchLab.FloorMinimum.level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.cost": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.decreasing": {
+      "kind": "theorem",
+      "line": 119,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.descend": {
+      "kind": "def",
+      "line": 223,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Answer",
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.budget",
+        "ResearchLab.FloorMinimum.cheaper",
+        "ResearchLab.FloorMinimum.child",
+        "ResearchLab.FloorMinimum.flat",
+        "ResearchLab.FloorMinimum.join",
+        "ResearchLab.FloorMinimum.join_optimal",
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.FloorMinimum.lift",
+        "ResearchLab.FloorMinimum.optimal",
+        "ResearchLab.FloorMinimum.pick",
+        "ResearchLab.FloorMinimum.reduce"
+      ]
+    },
+    "ResearchLab.FloorMinimum.edge": {
+      "kind": "def",
+      "line": 68,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule"
+      ]
+    },
+    "ResearchLab.FloorMinimum.edge_iff": {
+      "kind": "theorem",
+      "line": 70,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.edge",
+        "ResearchLab.FloorMinimum.level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.edge_lt": {
+      "kind": "theorem",
+      "line": 84,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.edge",
+        "ResearchLab.FloorMinimum.edge_iff",
+        "ResearchLab.FloorMinimum.level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.ends": {
+      "kind": "theorem",
+      "line": 77,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.edge",
+        "ResearchLab.FloorMinimum.edge_iff",
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.FloorMinimum.one_step"
+      ]
+    },
+    "ResearchLab.FloorMinimum.flat": {
+      "kind": "theorem",
+      "line": 126,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.decreasing",
+        "ResearchLab.FloorMinimum.increasing",
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.FloorMinimum.level_mono",
+        "ResearchLab.FloorMinimum.optimal",
+        "ResearchLab.FloorMinimum.pick",
+        "ResearchLab.FloorMinimum.pick_spec"
+      ]
+    },
+    "ResearchLab.FloorMinimum.half": {
+      "kind": "theorem",
+      "line": 184,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": []
+    },
+    "ResearchLab.FloorMinimum.increasing": {
+      "kind": "theorem",
+      "line": 113,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.join": {
+      "kind": "def",
+      "line": 139,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.edge",
+        "ResearchLab.FloorMinimum.pick"
+      ]
+    },
+    "ResearchLab.FloorMinimum.join_optimal": {
+      "kind": "theorem",
+      "line": 142,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.child",
+        "ResearchLab.FloorMinimum.child_cost",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.decreasing",
+        "ResearchLab.FloorMinimum.edge",
+        "ResearchLab.FloorMinimum.edge_iff",
+        "ResearchLab.FloorMinimum.edge_lt",
+        "ResearchLab.FloorMinimum.ends",
+        "ResearchLab.FloorMinimum.increasing",
+        "ResearchLab.FloorMinimum.join",
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.FloorMinimum.level_mono",
+        "ResearchLab.FloorMinimum.optimal",
+        "ResearchLab.FloorMinimum.pick",
+        "ResearchLab.FloorMinimum.pick_spec"
+      ]
+    },
+    "ResearchLab.FloorMinimum.level": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule"
+      ]
+    },
+    "ResearchLab.FloorMinimum.level_mono": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.lift": {
+      "kind": "theorem",
+      "line": 49,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.optimal",
+        "ResearchLab.FloorMinimum.reduce",
+        "ResearchLab.FloorMinimum.reduce_cost"
+      ]
+    },
+    "ResearchLab.FloorMinimum.logarithmic": {
+      "kind": "theorem",
+      "line": 194,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.budget"
+      ]
+    },
+    "ResearchLab.FloorMinimum.minimize": {
+      "kind": "def",
+      "line": 244,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Answer",
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.budget",
+        "ResearchLab.FloorMinimum.descend"
+      ]
+    },
+    "ResearchLab.FloorMinimum.one_step": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.optimal": {
+      "kind": "def",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost"
+      ]
+    },
+    "ResearchLab.FloorMinimum.pick": {
+      "kind": "def",
+      "line": 105,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost"
+      ]
+    },
+    "ResearchLab.FloorMinimum.pick_spec": {
+      "kind": "theorem",
+      "line": 107,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.pick"
+      ]
+    },
+    "ResearchLab.FloorMinimum.reduce": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule"
+      ]
+    },
+    "ResearchLab.FloorMinimum.reduce_cost": {
+      "kind": "theorem",
+      "line": 42,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.FloorMinimum.reduce",
+        "ResearchLab.FloorMinimum.reduce_level"
+      ]
+    },
+    "ResearchLab.FloorMinimum.reduce_level": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/ResearchLab/Economics/FloorMinimum.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.FloorMinimum.reduce"
+      ]
+    },
     "ResearchLab.Flow.Feasible": {
       "kind": "def",
       "line": 18,
@@ -12705,6 +13022,1278 @@
       "path": "proofs/ResearchLab/Economics/TimeRecovery.lean",
       "uses": [
         "ResearchLab.TimeRecovery.matchesRate"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.absent": {
+      "kind": "theorem",
+      "line": 188,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.down",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.lower_le",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.allX": {
+      "kind": "def",
+      "line": 121,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.ceilDiv"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.best": {
+      "kind": "def",
+      "line": 145,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.boundary",
+        "ResearchLab.Trips.Blocks.interior",
+        "ResearchLab.Trips.Blocks.last",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.lower"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.best_correct": {
+      "kind": "theorem",
+      "line": 152,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.allX",
+        "ResearchLab.Trips.Blocks.best",
+        "ResearchLab.Trips.Blocks.boundary",
+        "ResearchLab.Trips.Blocks.inside",
+        "ResearchLab.Trips.Blocks.interior",
+        "ResearchLab.Trips.Blocks.last",
+        "ResearchLab.Trips.Blocks.outside",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.lower_le",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.between": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.upper",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv",
+        "ResearchLab.Trips.ceil_le",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.fill_le",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.supplies"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.boundary": {
+      "kind": "def",
+      "line": 142,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.allX",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.cost_eq": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.Trips.Blocks.last",
+        "ResearchLab.Trips.Blocks.level_eq",
+        "ResearchLab.Trips.Blocks.rule",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.inside": {
+      "kind": "theorem",
+      "line": 102,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Answer",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.minimize",
+        "ResearchLab.FloorMinimum.optimal",
+        "ResearchLab.Trips.Blocks.between",
+        "ResearchLab.Trips.Blocks.cost_eq",
+        "ResearchLab.Trips.Blocks.interior",
+        "ResearchLab.Trips.Blocks.last",
+        "ResearchLab.Trips.Blocks.rule",
+        "ResearchLab.Trips.Blocks.upper",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.fill_le",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.lower_le",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.interior": {
+      "kind": "def",
+      "line": 99,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.minimize",
+        "ResearchLab.FloorMinimum.optimal",
+        "ResearchLab.Trips.Blocks.last",
+        "ResearchLab.Trips.Blocks.rule",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.last": {
+      "kind": "def",
+      "line": 72,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.upper",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.le_upper": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.upper",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.level_eq": {
+      "kind": "theorem",
+      "line": 77,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.Trips.Blocks.last",
+        "ResearchLab.Trips.Blocks.rule",
+        "ResearchLab.Trips.Blocks.upper",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.fill"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.outside": {
+      "kind": "theorem",
+      "line": 123,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.allX",
+        "ResearchLab.Trips.Blocks.last",
+        "ResearchLab.Trips.Blocks.le_upper",
+        "ResearchLab.Trips.Blocks.upper",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.ceilDiv",
+        "ResearchLab.Trips.ceil_le",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.rule": {
+      "kind": "def",
+      "line": 74,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.Trips.Blocks.last",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.solve": {
+      "kind": "def",
+      "line": 193,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.absent",
+        "ResearchLab.Trips.Blocks.best",
+        "ResearchLab.Trips.Blocks.best_correct",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Planner",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.Blocks.upper": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "ResearchLab.Trips.Menu": {
+      "kind": "structure",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/TripSpec.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.Order": {
+      "kind": "structure",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/TripSpec.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.Plan": {
+      "kind": "abbrev",
+      "line": 28,
+      "path": "proofs/ResearchLab/Economics/TripSpec.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.Planner": {
+      "kind": "abbrev",
+      "line": 40,
+      "path": "proofs/ResearchLab/Economics/TripSpec.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.correct"
+      ]
+    },
+    "ResearchLab.Trips.Range.affordable": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.solve",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.Range.allowed": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.Range.band": {
+      "kind": "theorem",
+      "line": 85,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Range.high",
+        "ResearchLab.Trips.Range.low",
+        "ResearchLab.Trips.ceilDiv",
+        "ResearchLab.Trips.ceil_le"
+      ]
+    },
+    "ResearchLab.Trips.Range.between": {
+      "kind": "def",
+      "line": 30,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.affordable",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.tailOrder",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.Range.edge": {
+      "kind": "def",
+      "line": 147,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.Range.endpoints": {
+      "kind": "def",
+      "line": 178,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.spare"
+      ]
+    },
+    "ResearchLab.Trips.Range.extend": {
+      "kind": "theorem",
+      "line": 60,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.Range.high": {
+      "kind": "def",
+      "line": 82,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "ResearchLab.Trips.Range.low": {
+      "kind": "def",
+      "line": 79,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv"
+      ]
+    },
+    "ResearchLab.Trips.Range.many": {
+      "kind": "def",
+      "line": 104,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.band",
+        "ResearchLab.Trips.Range.between",
+        "ResearchLab.Trips.Range.extend",
+        "ResearchLab.Trips.Range.high",
+        "ResearchLab.Trips.Range.low",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.Range.peak": {
+      "kind": "def",
+      "line": 159,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.edge"
+      ]
+    },
+    "ResearchLab.Trips.Range.save": {
+      "kind": "def",
+      "line": 124,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.affordable",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.spare",
+        "ResearchLab.Trips.bill"
+      ]
+    },
+    "ResearchLab.Trips.Range.solve": {
+      "kind": "def",
+      "line": 187,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.affordable",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.endpoints",
+        "ResearchLab.Trips.Range.many",
+        "ResearchLab.Trips.Range.peak",
+        "ResearchLab.Trips.Range.save",
+        "ResearchLab.Trips.Range.spare",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.Range.spare": {
+      "kind": "def",
+      "line": 122,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan"
+      ]
+    },
+    "ResearchLab.Trips.Range.tailOrder": {
+      "kind": "def",
+      "line": 27,
+      "path": "proofs/ResearchLab/Economics/TripRange.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "ResearchLab.Trips.SAT.Assignment": {
+      "kind": "abbrev",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.SAT.Clause": {
+      "kind": "abbrev",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Lit"
+      ]
+    },
+    "ResearchLab.Trips.SAT.Formula": {
+      "kind": "abbrev",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Clause"
+      ]
+    },
+    "ResearchLab.Trips.SAT.Lit": {
+      "kind": "structure",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.SAT.answer": {
+      "kind": "def",
+      "line": 174,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.Formula",
+        "ResearchLab.Trips.SAT.code",
+        "ResearchLab.Trips.SAT.valid"
+      ]
+    },
+    "ResearchLab.Trips.SAT.below": {
+      "kind": "theorem",
+      "line": 97,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.SAT.stop"
+      ]
+    },
+    "ResearchLab.Trips.SAT.chain": {
+      "kind": "def",
+      "line": 28,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Clause",
+        "ResearchLab.Trips.SAT.Formula",
+        "ResearchLab.Trips.SAT.Lit"
+      ]
+    },
+    "ResearchLab.Trips.SAT.chain_ok": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.Clause",
+        "ResearchLab.Trips.SAT.Lit",
+        "ResearchLab.Trips.SAT.chain",
+        "ResearchLab.Trips.SAT.valid"
+      ]
+    },
+    "ResearchLab.Trips.SAT.clauses": {
+      "kind": "theorem",
+      "line": 113,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.Clause",
+        "ResearchLab.Trips.SAT.Formula",
+        "ResearchLab.Trips.SAT.Lit",
+        "ResearchLab.Trips.SAT.chain",
+        "ResearchLab.Trips.SAT.formula",
+        "ResearchLab.Trips.SAT.holds",
+        "ResearchLab.Trips.SAT.stop",
+        "ResearchLab.Trips.SAT.valid",
+        "ResearchLab.Trips.fill"
+      ]
+    },
+    "ResearchLab.Trips.SAT.code": {
+      "kind": "def",
+      "line": 25,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.SAT.Assignment"
+      ]
+    },
+    "ResearchLab.Trips.SAT.cut": {
+      "kind": "def",
+      "line": 32,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Assignment"
+      ]
+    },
+    "ResearchLab.Trips.SAT.decode": {
+      "kind": "theorem",
+      "line": 151,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.below",
+        "ResearchLab.Trips.SAT.chain",
+        "ResearchLab.Trips.SAT.clauses",
+        "ResearchLab.Trips.SAT.cut",
+        "ResearchLab.Trips.SAT.decode_chain",
+        "ResearchLab.Trips.SAT.formula",
+        "ResearchLab.Trips.SAT.stop",
+        "ResearchLab.Trips.SAT.stop_bound",
+        "ResearchLab.Trips.SAT.valid",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.fill_le"
+      ]
+    },
+    "ResearchLab.Trips.SAT.decode_chain": {
+      "kind": "theorem",
+      "line": 54,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.chain",
+        "ResearchLab.Trips.SAT.chain_ok",
+        "ResearchLab.Trips.SAT.cut",
+        "ResearchLab.Trips.SAT.valid"
+      ]
+    },
+    "ResearchLab.Trips.SAT.encode": {
+      "kind": "theorem",
+      "line": 126,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.SAT.below",
+        "ResearchLab.Trips.SAT.chain",
+        "ResearchLab.Trips.SAT.clauses",
+        "ResearchLab.Trips.SAT.code",
+        "ResearchLab.Trips.SAT.encode_chain",
+        "ResearchLab.Trips.SAT.formula",
+        "ResearchLab.Trips.SAT.stop",
+        "ResearchLab.Trips.SAT.valid",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.fill_le"
+      ]
+    },
+    "ResearchLab.Trips.SAT.encode_chain": {
+      "kind": "theorem",
+      "line": 40,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.chain",
+        "ResearchLab.Trips.SAT.chain_ok",
+        "ResearchLab.Trips.SAT.cut",
+        "ResearchLab.Trips.SAT.valid"
+      ]
+    },
+    "ResearchLab.Trips.SAT.equivalent": {
+      "kind": "theorem",
+      "line": 168,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.code",
+        "ResearchLab.Trips.SAT.decode",
+        "ResearchLab.Trips.SAT.encode",
+        "ResearchLab.Trips.SAT.formula",
+        "ResearchLab.Trips.SAT.valid"
+      ]
+    },
+    "ResearchLab.Trips.SAT.formula": {
+      "kind": "def",
+      "line": 106,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.SAT.Clause",
+        "ResearchLab.Trips.SAT.Formula",
+        "ResearchLab.Trips.SAT.Lit",
+        "ResearchLab.Trips.SAT.chain",
+        "ResearchLab.Trips.SAT.stop",
+        "ResearchLab.Trips.fill"
+      ]
+    },
+    "ResearchLab.Trips.SAT.holds": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.Lit"
+      ]
+    },
+    "ResearchLab.Trips.SAT.inspect": {
+      "kind": "def",
+      "line": 200,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.SAT.Clause",
+        "ResearchLab.Trips.SAT.Formula",
+        "ResearchLab.Trips.SAT.Lit",
+        "ResearchLab.Trips.SAT.answer",
+        "ResearchLab.Trips.SAT.formula",
+        "ResearchLab.Trips.SAT.solve"
+      ]
+    },
+    "ResearchLab.Trips.SAT.solve": {
+      "kind": "def",
+      "line": 178,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.solve",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.answer",
+        "ResearchLab.Trips.SAT.code",
+        "ResearchLab.Trips.SAT.encode",
+        "ResearchLab.Trips.SAT.equivalent",
+        "ResearchLab.Trips.SAT.formula",
+        "ResearchLab.Trips.SAT.valid",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.SAT.stop": {
+      "kind": "def",
+      "line": 88,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "ResearchLab.Trips.SAT.stop_bound": {
+      "kind": "theorem",
+      "line": 93,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.SAT.stop"
+      ]
+    },
+    "ResearchLab.Trips.SAT.valid": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/TripSAT.lean",
+      "uses": [
+        "ResearchLab.Trips.SAT.Assignment",
+        "ResearchLab.Trips.SAT.Clause",
+        "ResearchLab.Trips.SAT.Formula",
+        "ResearchLab.Trips.SAT.Lit",
+        "ResearchLab.Trips.SAT.holds"
+      ]
+    },
+    "ResearchLab.Trips.advance": {
+      "kind": "theorem",
+      "line": 62,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": [
+        "ResearchLab.Trips.jump",
+        "ResearchLab.Trips.jump_spec"
+      ]
+    },
+    "ResearchLab.Trips.beats": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill"
+      ]
+    },
+    "ResearchLab.Trips.bill": {
+      "kind": "def",
+      "line": 34,
+      "path": "proofs/ResearchLab/Economics/TripSpec.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Plan"
+      ]
+    },
+    "ResearchLab.Trips.ceilDiv": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.ceil_le": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.ceilDiv"
+      ]
+    },
+    "ResearchLab.Trips.certified": {
+      "kind": "theorem",
+      "line": 87,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.beats",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.scan",
+        "ResearchLab.Trips.scan_optimal",
+        "ResearchLab.Trips.scan_valid",
+        "ResearchLab.Trips.valid",
+        "ResearchLab.Trips.width",
+        "ResearchLab.Trips.window"
+      ]
+    },
+    "ResearchLab.Trips.consider": {
+      "kind": "def",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill"
+      ]
+    },
+    "ResearchLab.Trips.consider_beats": {
+      "kind": "theorem",
+      "line": 33,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.beats",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.consider"
+      ]
+    },
+    "ResearchLab.Trips.consider_valid": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.consider",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.valid"
+      ]
+    },
+    "ResearchLab.Trips.correct": {
+      "kind": "def",
+      "line": 36,
+      "path": "proofs/ResearchLab/Economics/TripSpec.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.covers": {
+      "kind": "def",
+      "line": 112,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.default_width": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "ResearchLab.Trips.descend": {
+      "kind": "def",
+      "line": 84,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.advance",
+        "ResearchLab.Trips.default_width",
+        "ResearchLab.Trips.jump",
+        "ResearchLab.Trips.near_bound",
+        "ResearchLab.Trips.shortest",
+        "ResearchLab.Trips.strict_left",
+        "ResearchLab.Trips.strict_right",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "ResearchLab.Trips.down": {
+      "kind": "theorem",
+      "line": 54,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv",
+        "ResearchLab.Trips.ceil_le",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.fill_le",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.supplies"
+      ]
+    },
+    "ResearchLab.Trips.exchange": {
+      "kind": "theorem",
+      "line": 95,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.fill_le",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "ResearchLab.Trips.feasible": {
+      "kind": "def",
+      "line": 30,
+      "path": "proofs/ResearchLab/Economics/TripSpec.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan"
+      ]
+    },
+    "ResearchLab.Trips.fill": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv"
+      ]
+    },
+    "ResearchLab.Trips.fill_le": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv",
+        "ResearchLab.Trips.ceil_le",
+        "ResearchLab.Trips.fill"
+      ]
+    },
+    "ResearchLab.Trips.findWidth": {
+      "kind": "def",
+      "line": 122,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.descend",
+        "ResearchLab.Trips.shortest",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "ResearchLab.Trips.jump": {
+      "kind": "def",
+      "line": 53,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.jump_spec": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": [
+        "ResearchLab.Trips.jump"
+      ]
+    },
+    "ResearchLab.Trips.lower": {
+      "kind": "def",
+      "line": 34,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv"
+      ]
+    },
+    "ResearchLab.Trips.lower_le": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv",
+        "ResearchLab.Trips.ceil_le",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.lower"
+      ]
+    },
+    "ResearchLab.Trips.near_bound": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.strict_left",
+        "ResearchLab.Trips.strict_right",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "ResearchLab.Trips.plan": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.fill"
+      ]
+    },
+    "ResearchLab.Trips.scan": {
+      "kind": "def",
+      "line": 43,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.consider",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.plan"
+      ]
+    },
+    "ResearchLab.Trips.scan_keeps": {
+      "kind": "theorem",
+      "line": 59,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.beats",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.consider",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.scan"
+      ]
+    },
+    "ResearchLab.Trips.scan_optimal": {
+      "kind": "theorem",
+      "line": 74,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.beats",
+        "ResearchLab.Trips.consider",
+        "ResearchLab.Trips.consider_beats",
+        "ResearchLab.Trips.down",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.scan",
+        "ResearchLab.Trips.scan_keeps"
+      ]
+    },
+    "ResearchLab.Trips.scan_valid": {
+      "kind": "theorem",
+      "line": 49,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.consider",
+        "ResearchLab.Trips.consider_valid",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.scan",
+        "ResearchLab.Trips.valid"
+      ]
+    },
+    "ResearchLab.Trips.sharp": {
+      "kind": "theorem",
+      "line": 147,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.ceilDiv",
+        "ResearchLab.Trips.covers",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.testOrder",
+        "ResearchLab.Trips.test_zero",
+        "ResearchLab.Trips.width",
+        "ResearchLab.Trips.window"
+      ]
+    },
+    "ResearchLab.Trips.shortest": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "ResearchLab.Trips.solve": {
+      "kind": "def",
+      "line": 111,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Planner",
+        "ResearchLab.Trips.certified",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.findWidth",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.scan",
+        "ResearchLab.Trips.shortest",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "ResearchLab.Trips.strict_left": {
+      "kind": "theorem",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.strict_right": {
+      "kind": "theorem",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": []
+    },
+    "ResearchLab.Trips.supplies": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.fill_le"
+      ]
+    },
+    "ResearchLab.Trips.swap": {
+      "kind": "def",
+      "line": 83,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu"
+      ]
+    },
+    "ResearchLab.Trips.testOrder": {
+      "kind": "def",
+      "line": 132,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv"
+      ]
+    },
+    "ResearchLab.Trips.test_zero": {
+      "kind": "theorem",
+      "line": 136,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.ceilDiv",
+        "ResearchLab.Trips.ceil_le",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.lower_le",
+        "ResearchLab.Trips.testOrder"
+      ]
+    },
+    "ResearchLab.Trips.uniform": {
+      "kind": "theorem",
+      "line": 143,
+      "path": "proofs/ResearchLab/Economics/TripFraction.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.covers",
+        "ResearchLab.Trips.findWidth",
+        "ResearchLab.Trips.sharp",
+        "ResearchLab.Trips.shortest",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "ResearchLab.Trips.valid": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/TripPlanner.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.feasible"
+      ]
+    },
+    "ResearchLab.Trips.width": {
+      "kind": "def",
+      "line": 86,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.swap"
+      ]
+    },
+    "ResearchLab.Trips.window": {
+      "kind": "theorem",
+      "line": 116,
+      "path": "proofs/ResearchLab/Economics/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.covers",
+        "ResearchLab.Trips.down",
+        "ResearchLab.Trips.exchange",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.fill",
+        "ResearchLab.Trips.fill_le",
+        "ResearchLab.Trips.lower",
+        "ResearchLab.Trips.lower_le",
+        "ResearchLab.Trips.plan",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.width"
       ]
     },
     "ResearchLab.TwoDates.Period": {
@@ -24648,6 +26237,433 @@
         "Studies.TradeSpread.limited"
       ]
     },
+    "Studies.TripBlocks.exact_plan": {
+      "kind": "theorem",
+      "line": 44,
+      "path": "proofs/Studies/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.findWidth",
+        "ResearchLab.Trips.shortest",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "Studies.TripBlocks.request": {
+      "kind": "def",
+      "line": 86,
+      "path": "proofs/Studies/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "Studies.TripBlocks.stress"
+      ]
+    },
+    "Studies.TripBlocks.stress": {
+      "kind": "def",
+      "line": 78,
+      "path": "proofs/Studies/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu"
+      ]
+    },
+    "Studies.TripBlocks.stress_budget": {
+      "kind": "theorem",
+      "line": 94,
+      "path": "proofs/Studies/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.budget",
+        "ResearchLab.FloorMinimum.logarithmic",
+        "ResearchLab.Trips.Blocks.rule",
+        "Studies.TripBlocks.request",
+        "Studies.TripBlocks.stress"
+      ]
+    },
+    "Studies.TripBlocks.stress_plan": {
+      "kind": "theorem",
+      "line": 91,
+      "path": "proofs/Studies/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "ResearchLab.Trips.findWidth",
+        "ResearchLab.Trips.shortest",
+        "Studies.TripBlocks.exact_plan",
+        "Studies.TripBlocks.request",
+        "Studies.TripBlocks.stress",
+        "Studies.TripBlocks.stress_width"
+      ]
+    },
+    "Studies.TripBlocks.stress_width": {
+      "kind": "theorem",
+      "line": 83,
+      "path": "proofs/Studies/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.findWidth",
+        "ResearchLab.Trips.shortest",
+        "Studies.TripBlocks.stress",
+        "Studies.TripBlocks.unit_gap"
+      ]
+    },
+    "Studies.TripBlocks.unit_gap": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/Studies/TripBlocks.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.default_width",
+        "ResearchLab.Trips.findWidth",
+        "ResearchLab.Trips.shortest",
+        "ResearchLab.Trips.swap",
+        "ResearchLab.Trips.width"
+      ]
+    },
+    "Studies.TripContest.maximize": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/TripContest.lean",
+      "uses": [
+        "ResearchLab.FloorMinimum.Answer",
+        "ResearchLab.FloorMinimum.Rule",
+        "ResearchLab.FloorMinimum.cost",
+        "ResearchLab.FloorMinimum.level",
+        "ResearchLab.FloorMinimum.minimize",
+        "ResearchLab.FloorMinimum.optimal",
+        "Studies.TripContest.score"
+      ]
+    },
+    "Studies.TripContest.score": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/TripContest.lean",
+      "uses": []
+    },
+    "Studies.TripReserve.admissible": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.first",
+        "Studies.TripReserve.tariff"
+      ]
+    },
+    "Studies.TripReserve.arbitrarily_small": {
+      "kind": "theorem",
+      "line": 79,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.admissible",
+        "Studies.TripReserve.bad",
+        "Studies.TripReserve.first",
+        "Studies.TripReserve.good",
+        "Studies.TripReserve.service",
+        "Studies.TripReserve.tariff"
+      ]
+    },
+    "Studies.TripReserve.bad": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.decompose",
+        "Studies.TripReserve.first",
+        "Studies.TripReserve.tariff"
+      ]
+    },
+    "Studies.TripReserve.chosen": {
+      "kind": "theorem",
+      "line": 50,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.solve",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.cost_floor",
+        "Studies.TripReserve.first",
+        "Studies.TripReserve.good",
+        "Studies.TripReserve.tariff"
+      ]
+    },
+    "Studies.TripReserve.closeMenu": {
+      "kind": "def",
+      "line": 89,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu"
+      ]
+    },
+    "Studies.TripReserve.closeOrder": {
+      "kind": "def",
+      "line": 90,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "Studies.TripReserve.close_case": {
+      "kind": "theorem",
+      "line": 92,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.solve",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.closeMenu",
+        "Studies.TripReserve.closeOrder"
+      ]
+    },
+    "Studies.TripReserve.cost_floor": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.decompose",
+        "Studies.TripReserve.first",
+        "Studies.TripReserve.good",
+        "Studies.TripReserve.tariff"
+      ]
+    },
+    "Studies.TripReserve.decompose": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.bill",
+        "Studies.TripReserve.tariff"
+      ]
+    },
+    "Studies.TripReserve.first": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "Studies.TripReserve.good": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.decompose",
+        "Studies.TripReserve.first",
+        "Studies.TripReserve.tariff"
+      ]
+    },
+    "Studies.TripReserve.guarantee": {
+      "kind": "theorem",
+      "line": 61,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.admissible",
+        "Studies.TripReserve.bad",
+        "Studies.TripReserve.cost_floor",
+        "Studies.TripReserve.first",
+        "Studies.TripReserve.good",
+        "Studies.TripReserve.service",
+        "Studies.TripReserve.tariff"
+      ]
+    },
+    "Studies.TripReserve.improvement": {
+      "kind": "theorem",
+      "line": 131,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.save",
+        "ResearchLab.Trips.Range.spare",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.closeMenu",
+        "Studies.TripReserve.closeOrder"
+      ]
+    },
+    "Studies.TripReserve.no_197": {
+      "kind": "theorem",
+      "line": 101,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.many",
+        "Studies.TripReserve.closeMenu",
+        "Studies.TripReserve.closeOrder"
+      ]
+    },
+    "Studies.TripReserve.reserve_300": {
+      "kind": "theorem",
+      "line": 107,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.solve",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.spare",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripReserve.closeMenu",
+        "Studies.TripReserve.closeOrder",
+        "Studies.TripReserve.close_case",
+        "Studies.TripReserve.no_197"
+      ]
+    },
+    "Studies.TripReserve.service": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "Studies.TripReserve.first"
+      ]
+    },
+    "Studies.TripReserve.tariff": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/TripReserve.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu"
+      ]
+    },
+    "Studies.TripSearch.allOrders": {
+      "kind": "theorem",
+      "line": 14,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.covers",
+        "ResearchLab.Trips.findWidth",
+        "ResearchLab.Trips.shortest",
+        "ResearchLab.Trips.uniform",
+        "Studies.TripSearch.base"
+      ]
+    },
+    "Studies.TripSearch.base": {
+      "kind": "def",
+      "line": 8,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu"
+      ]
+    },
+    "Studies.TripSearch.discount": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "Studies.TripSearch.base"
+      ]
+    },
+    "Studies.TripSearch.order": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Order"
+      ]
+    },
+    "Studies.TripSearch.prices": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.findWidth",
+        "ResearchLab.Trips.shortest",
+        "Studies.TripSearch.discount",
+        "Studies.TripSearch.raised"
+      ]
+    },
+    "Studies.TripSearch.raised": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "Studies.TripSearch.base"
+      ]
+    },
+    "Studies.TripSearch.reserved": {
+      "kind": "theorem",
+      "line": 31,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripSearch.base",
+        "Studies.TripSearch.order"
+      ]
+    },
+    "Studies.TripSearch.switch": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.solve",
+        "Studies.TripSearch.base",
+        "Studies.TripSearch.order",
+        "Studies.TripSearch.trips"
+      ]
+    },
+    "Studies.TripSearch.trips": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/Studies/TripSearch.lean",
+      "uses": [
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.solve",
+        "Studies.TripSearch.base",
+        "Studies.TripSearch.order"
+      ]
+    },
     "Studies.UpgradeOrder.cell": {
       "kind": "def",
       "line": 22,
@@ -25958,6 +27974,7 @@
     "proofs/ResearchLab/Economics/FirstMove.lean": "0eec59f4b74fc7c42ca36dc3890855b390ece24b6001724ed8651ffdf94ed591",
     "proofs/ResearchLab/Economics/FirstVisit.lean": "de81572b7c37c9ac4e655565b927532e08f7dbacd004fb03b511be3a87322945",
     "proofs/ResearchLab/Economics/FixedOrders.lean": "52ed8ab7d4b634a0dd7926b9bd1944960b8ddca9464630dad4d988ace965b68b",
+    "proofs/ResearchLab/Economics/FloorMinimum.lean": "e9ee781d3d39950bd78fae9287f7ae3114ecb2679e56395c79b9235b9c08dacb",
     "proofs/ResearchLab/Economics/Flow.lean": "acb03931076185d52c720f5a03e8d7bedf97883624d482f5ce1d7d375d626573",
     "proofs/ResearchLab/Economics/FreeEntry.lean": "ec6216784a93c9abea3e675b42dd239c7d88a7ae3a3f1e49f5b5fc95f2447fd3",
     "proofs/ResearchLab/Economics/Geography.lean": "6d3f3e2e7d1059ccdb193e7c3a5fca578137fd300b9ccd627967e3556c59f7dd",
@@ -26035,6 +28052,13 @@
     "proofs/ResearchLab/Economics/Stocks.lean": "f37a37ab8312465fa9a6e1dff3feb30bd55312c571b04182a5c02a728c7fea2b",
     "proofs/ResearchLab/Economics/SupportRisk.lean": "4ec5cbd0441f0ebfbbf93fb345bc74b269a992a2ea3ef6e8b81f40a767e8753e",
     "proofs/ResearchLab/Economics/TimeRecovery.lean": "dfc7f836543cdca66a234b0f515d52e093593345af34855784aea2fbc3828031",
+    "proofs/ResearchLab/Economics/TripBlocks.lean": "f45e3c147428d7a057cd64b161e13c5d73b331094266cd5e485276f3202b4b5f",
+    "proofs/ResearchLab/Economics/TripFraction.lean": "59b3664feebd02439fcd921f13b8361a1d656b5beeab4952a0e5e66464c70d95",
+    "proofs/ResearchLab/Economics/TripPlanner.lean": "a387327ff9b49533994b7026ecfb5b7f738bb3022dccacb6410a76dc48b41fc5",
+    "proofs/ResearchLab/Economics/TripRange.lean": "a519351196b4af668fbd4a15c37787d540c09eb60622a4f830de06cb6949cf2b",
+    "proofs/ResearchLab/Economics/TripSAT.lean": "15bee7f78a0af4668af17278dc3416f1f7495f401f15fb39527731365baa2603",
+    "proofs/ResearchLab/Economics/TripSearch.lean": "3ac07973f807938cd4ab152638e0eef5016ef7e0c5d4a95c5582f743ae9eb26e",
+    "proofs/ResearchLab/Economics/TripSpec.lean": "84e3dd6db75396ce4729cb42bec060daa1c0906e95f2c6e5a913b73cc895e058",
     "proofs/ResearchLab/Economics/TwoDates.lean": "12d85cef962ac72392f8339fa196ffb8f9726643297bdd4ea88bef6e8db1d866",
     "proofs/ResearchLab/Economics/TwoMarkets.lean": "42afd07e315386ed7bd0e6cd43bd1a12613c07c641c6d694d6f178e44edd269b",
     "proofs/ResearchLab/Economics/UnitValues.lean": "aa73f4861108351a36bc694a750cda8f73344336f62b40f659feb779c4299f45",
@@ -26182,6 +28206,10 @@
     "proofs/Studies/TradeExposure.lean": "b3e158ed57da6b64661ad2073334b452ef5dbb888dcece89c6087da69d06f824",
     "proofs/Studies/TradeScale.lean": "ceda6855e71062ff62a90688fc0e6bcc92de7c3540b892d78b3136517d2af5e2",
     "proofs/Studies/TradeSpread.lean": "0cf1f5c67885da2d039aaec894caa310950806b1b5106331e69f17ceea28409e",
+    "proofs/Studies/TripBlocks.lean": "42d2e9e209020a0c7692e246ae74a13c39277f8e92169486d945da793f5d6a1a",
+    "proofs/Studies/TripContest.lean": "eeb22b00b512b717f10c652ee5ae392c4862123a76b15e2ce59a886a56f8e989",
+    "proofs/Studies/TripReserve.lean": "3b837710e3eefb4c9a09653c2cec85b33164da6a354958971047805605aaea01",
+    "proofs/Studies/TripSearch.lean": "d914d27088871c01d98ce5a62a9c13369c8947f60823cf59047e28b586c1641d",
     "proofs/Studies/UpgradeOrder.lean": "a02301777a210b07e6fc71f32c806815812efc3969109b9734845e3e63f4cc28",
     "proofs/Studies/Validation.lean": "2c35cc43bee651b68fa47728be00944b03014eb1e7e2b7dea7d6027394489570",
     "proofs/Studies/Vehicles.lean": "d62910d8d4c13e52c03bfc94cc0e75353c59019984c0b2a615d8c8b637000f27",
