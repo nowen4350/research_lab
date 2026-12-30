@@ -1,0 +1,26 @@
+-- Append to the marked definitions in SlotAuction.lean.
+def encode (entry : Bool × Nat) : Nat := if entry.1 then entry.2 + 1 else 0
+
+@[noinline] def runBooks (books : List (List Nat)) (loops : Nat) : Nat := Id.run do
+  let mut total := 0
+  for _ in [:loops] do
+    for book in books do
+      for out in settle book do
+        total := total + (encode out - 1)
+  return total
+
+def main (args : List String) : IO Unit := do
+  let lines := (← IO.FS.readFile args[0]!).splitOn "\n"
+  let books := (lines.dropLast).map fun line =>
+    if line.isEmpty then [] else (line.splitOn " ").map String.toNat!
+  let loops := args[1]!.toNat!
+  if loops == 0 then
+    for book in books do
+      IO.println <| String.intercalate " " ((settle book).map fun y => toString (encode y))
+  else
+    let input ← IO.mkRef books
+    let result ← IO.mkRef 0
+    let start ← IO.monoNanosNow
+    result.set (runBooks (← input.get) loops)
+    let elapsed := (← IO.monoNanosNow) - start
+    IO.println s!"{← result.get} {elapsed}"

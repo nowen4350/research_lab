@@ -129,4 +129,5 @@ import Studies.PutRatio
 import Studies.Retry
 import Studies.StockFit
 import Studies.Clearing
+import Studies.Sealed
 import Studies.Converter

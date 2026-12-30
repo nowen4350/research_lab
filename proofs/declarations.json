@@ -11664,6 +11664,221 @@
         "ResearchLab.Simultaneous.separate"
       ]
     },
+    "ResearchLab.SlotAuction.Coherent": {
+      "kind": "def",
+      "line": 124,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": []
+    },
+    "ResearchLab.SlotAuction.Legal": {
+      "kind": "inductive",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": []
+    },
+    "ResearchLab.SlotAuction.advance": {
+      "kind": "theorem",
+      "line": 127,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.Coherent"
+      ]
+    },
+    "ResearchLab.SlotAuction.at_focus": {
+      "kind": "theorem",
+      "line": 133,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.Coherent",
+        "ResearchLab.SlotAuction.advance",
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.prepare",
+        "ResearchLab.SlotAuction.saved",
+        "ResearchLab.SlotAuction.scan"
+      ]
+    },
+    "ResearchLab.SlotAuction.attain": {
+      "kind": "theorem",
+      "line": 73,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.Legal",
+        "ResearchLab.SlotAuction.best",
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.gap_le",
+        "ResearchLab.SlotAuction.prepare",
+        "ResearchLab.SlotAuction.saved",
+        "ResearchLab.SlotAuction.scan",
+        "ResearchLab.SlotAuction.value"
+      ]
+    },
+    "ResearchLab.SlotAuction.best": {
+      "kind": "def",
+      "line": 29,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.value"
+      ]
+    },
+    "ResearchLab.SlotAuction.cut": {
+      "kind": "theorem",
+      "line": 115,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.splice",
+        "ResearchLab.SlotAuction.value"
+      ]
+    },
+    "ResearchLab.SlotAuction.gap": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": []
+    },
+    "ResearchLab.SlotAuction.gap_le": {
+      "kind": "theorem",
+      "line": 32,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.value"
+      ]
+    },
+    "ResearchLab.SlotAuction.left_gap": {
+      "kind": "theorem",
+      "line": 152,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap"
+      ]
+    },
+    "ResearchLab.SlotAuction.optimal": {
+      "kind": "theorem",
+      "line": 98,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.Legal",
+        "ResearchLab.SlotAuction.attain",
+        "ResearchLab.SlotAuction.settle",
+        "ResearchLab.SlotAuction.upper",
+        "ResearchLab.SlotAuction.value"
+      ]
+    },
+    "ResearchLab.SlotAuction.pivot": {
+      "kind": "theorem",
+      "line": 172,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.cut",
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.settle",
+        "ResearchLab.SlotAuction.threshold",
+        "ResearchLab.SlotAuction.value"
+      ]
+    },
+    "ResearchLab.SlotAuction.prepare": {
+      "kind": "def",
+      "line": 47,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap"
+      ]
+    },
+    "ResearchLab.SlotAuction.prepared": {
+      "kind": "theorem",
+      "line": 64,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.prepare"
+      ]
+    },
+    "ResearchLab.SlotAuction.saved": {
+      "kind": "theorem",
+      "line": 69,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.prepare",
+        "ResearchLab.SlotAuction.prepared"
+      ]
+    },
+    "ResearchLab.SlotAuction.scan": {
+      "kind": "def",
+      "line": 54,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": []
+    },
+    "ResearchLab.SlotAuction.settle": {
+      "kind": "def",
+      "line": 60,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.prepare",
+        "ResearchLab.SlotAuction.scan"
+      ]
+    },
+    "ResearchLab.SlotAuction.splice": {
+      "kind": "theorem",
+      "line": 104,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.value"
+      ]
+    },
+    "ResearchLab.SlotAuction.threshold": {
+      "kind": "theorem",
+      "line": 163,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.at_focus",
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.left_gap",
+        "ResearchLab.SlotAuction.prepare",
+        "ResearchLab.SlotAuction.scan",
+        "ResearchLab.SlotAuction.settle"
+      ]
+    },
+    "ResearchLab.SlotAuction.truthful": {
+      "kind": "theorem",
+      "line": 189,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.settle",
+        "ResearchLab.SlotAuction.threshold",
+        "ResearchLab.SlotAuction.utility"
+      ]
+    },
+    "ResearchLab.SlotAuction.upper": {
+      "kind": "theorem",
+      "line": 35,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.Legal",
+        "ResearchLab.SlotAuction.best",
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.gap_le",
+        "ResearchLab.SlotAuction.value"
+      ]
+    },
+    "ResearchLab.SlotAuction.utility": {
+      "kind": "def",
+      "line": 183,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": []
+    },
+    "ResearchLab.SlotAuction.value": {
+      "kind": "def",
+      "line": 25,
+      "path": "proofs/ResearchLab/Economics/SlotAuction.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap"
+      ]
+    },
     "ResearchLab.SlotOption.Forecast": {
       "kind": "structure",
       "line": 17,
@@ -22129,6 +22344,64 @@
         "Studies.ScopeSignals.sales"
       ]
     },
+    "Studies.Sealed.bills": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/Studies/Sealed.lean",
+      "uses": [
+        "Studies.Sealed.book"
+      ]
+    },
+    "Studies.Sealed.book": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/Studies/Sealed.lean",
+      "uses": []
+    },
+    "Studies.Sealed.cascade": {
+      "kind": "theorem",
+      "line": 25,
+      "path": "proofs/Studies/Sealed.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "ResearchLab.SlotAuction.prepare",
+        "ResearchLab.SlotAuction.saved",
+        "ResearchLab.SlotAuction.scan",
+        "ResearchLab.SlotAuction.settle",
+        "Studies.Sealed.bills",
+        "Studies.Sealed.book",
+        "Studies.Sealed.right"
+      ]
+    },
+    "Studies.Sealed.coalition": {
+      "kind": "theorem",
+      "line": 47,
+      "path": "proofs/Studies/Sealed.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.settle",
+        "ResearchLab.SlotAuction.utility"
+      ]
+    },
+    "Studies.Sealed.revenue": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/Studies/Sealed.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.settle",
+        "Studies.Sealed.bills",
+        "Studies.Sealed.book",
+        "Studies.Sealed.cascade"
+      ]
+    },
+    "Studies.Sealed.right": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/Studies/Sealed.lean",
+      "uses": [
+        "ResearchLab.SlotAuction.gap",
+        "Studies.Sealed.book"
+      ]
+    },
     "Studies.SecondRead.displaced_review": {
       "kind": "theorem",
       "line": 7,
@@ -25751,6 +26024,7 @@
     "proofs/ResearchLab/Economics/Shiftable.lean": "0ebedc5498030a3ebe32251c6f2573d752e63e3ef9f79a7e22a6b5d3d660abce",
     "proofs/ResearchLab/Economics/ShiftingPower.lean": "aab6b7ffb10727f439e0315a20dca427096393b76a45be692d2a4b5910c310d0",
     "proofs/ResearchLab/Economics/Simultaneous.lean": "b4cfb5bc8a530eca0c2080a718e4f610201fa7a8b0ab792ccfa0ef3c715f0f8c",
+    "proofs/ResearchLab/Economics/SlotAuction.lean": "8b11d20fef381fe22e47f8d9fbd36acbeb3656835ebdd35f8b22a1436c36444d",
     "proofs/ResearchLab/Economics/Sorting.lean": "9342ed1c993e9126f63b32dc77461f79d7c881f791ce6ad5f1ff5f559b806c1a",
     "proofs/ResearchLab/Economics/SpatialCost.lean": "09a2c72c64f2e42585e4ac9489a0cdc7f02e6783d7c543b3bb3494eea500b41b",
     "proofs/ResearchLab/Economics/StageShare.lean": "a2ed10beb1e55e2e4c8b0570b935c29d200c31d12543f9aee1c6be8bb9d442ea",
@@ -25881,6 +26155,7 @@
     "proofs/Studies/RouteLoads.lean": "0dcaeb9bae3f04976d6be2f8411bfaa6ed28e5353b0a0fb2c2efeee9602b7b10",
     "proofs/Studies/ScarceInputs.lean": "affde1a076a73f83727133572350913119a946cbab048cb6767810854744d3b8",
     "proofs/Studies/ScopeSignals.lean": "d35b9a66ca85f1e4486a9982a74abc576db816e2f87d3e270a04666d84a31cbb",
+    "proofs/Studies/Sealed.lean": "f7f8fc7b05c0af934dd375b9a9c73e276f4bd8f7c74e7bc2ab25b39d50ce4285",
     "proofs/Studies/SecondRead.lean": "dab1434cfae4bb7d4e6ce58c84f043a6eef9c3c62d80ecd7981e823932505966",
     "proofs/Studies/ServiceList.lean": "02b2f0af48d8f9618277aa7717dee7817f9adad3c51479b8a9dbdccf1180b9ca",
     "proofs/Studies/ShareAudit.lean": "fd5ce377e635f1b9930a0c1ddd31b49a8c24c517ee6dcab4e7c47d4bccd4b7f2",

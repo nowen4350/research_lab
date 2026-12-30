@@ -1167,6 +1167,14 @@ verify-trade-stop-examples:
 verify-trade-stop-data root=".local":
     PYTHONPATH=.:research/leverage uv run --locked --offline python research/trade-stop/replay_trade.py --data {{quote(root)}}/trade-stop/v1
 
+# Overlapping sealed bids. Timings are replayed from the pinned host.
+verify-sealed:
+    PYTHONPATH=. uv run --locked --offline python research/trade-stop/sealed.py
+    UV_NO_DEV=0 PYTHONPATH=. uv run --locked --offline python -m pytest -q research/trade-stop/test_sealed.py
+
+verify-sealed-data root=".local":
+    PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked --offline --with highspy==1.16.1 --with numpy==2.6.0 --with python-sat==1.9.dev28 python research/trade-stop/sealed.py --sources {{quote(root)}}/path-auction/v1/raw
+
 # A continuous stock guarantee, weighted allocation and competitive prices.
 verify-clearing:
     PYTHONPATH=. uv run --locked --offline python research/trade-stop/clearing.py

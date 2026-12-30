@@ -149,3 +149,4 @@ import ResearchLab.Information.Retry
 import ResearchLab.Economics.Stock
 import ResearchLab.Economics.Decay
 import ResearchLab.Economics.KitMarket
+import ResearchLab.Economics.SlotAuction
