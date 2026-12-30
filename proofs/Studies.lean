@@ -135,3 +135,4 @@ import Studies.TripSearch
 import Studies.TripBlocks
 import Studies.TripReserve
 import Studies.TripContest
+import Studies.TripQuote

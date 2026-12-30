@@ -70,6 +70,10 @@ These bounds ensure there is room and money to extend an affordable plan with en
 
 **No universal percentage fixes this problem.** For capacities 4 and 7, take prices *4k + 3* and *7k + 5*, demand 28 and seven slots. Four Y trips are uniquely cheapest at *28k + 20*. Seven X trips cost one more and leave zero spare slots. For every positive integer *r* one can choose *k* so this difference is less than 1/*r* of the minimum. Theorems `guarantee` and `arbitrarily_small` prove the loss of assurance. They make no prediction that a carrier will use all seven trips.
 
+**Can the program find the price without a guess?** The follow-up [TripQuote](../../proofs/Studies/TripQuote.lean) starts with a required reserve. It finds the minimum affordable price and asks whether every affordable plan protects the reserve. Below the minimum there is no feasible contract. From that minimum onward, a failure persists at every higher ceiling because the offending plan still qualifies. A binary search finds the last safe integer. If every plan is safe, there is no upper limit. If the cheapest price already admits an unsafe plan, no ceiling works.
+
+The general theorem `Studies.TripQuote.exact_window` covers all price ceilings and both empty cases, including an impossible first order. The example above needs no proposed price. With the order and a reserve of 300, `TripQuote.find` returns 79,431 through 79,436. For a reserve of 358 it returns no interval. The second result holds even though a buyer controlling dispatch can retain 365 trips. The carrier could always choose the cheaper 139-trip plan. This companion follows the original release. It is checked by the current `just verify-proofs` and changes no locked outputs.
+
 ## A Boolean test
 
 The budget question can be written as a list of clauses. A Boolean variable Xᵢ means there are at least *i* X trips. Force X₀ true, X at the cap plus one false, and each higher threshold to imply the one below. Do the same for Y.

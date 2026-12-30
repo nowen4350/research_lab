@@ -26348,6 +26348,56 @@
       "path": "proofs/Studies/TripContest.lean",
       "uses": []
     },
+    "Studies.TripQuote.contains": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/Studies/TripQuote.lean",
+      "uses": []
+    },
+    "Studies.TripQuote.exact_window": {
+      "kind": "theorem",
+      "line": 93,
+      "path": "proofs/Studies/TripQuote.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "Studies.TripQuote.contains",
+        "Studies.TripQuote.find",
+        "Studies.TripQuote.safe"
+      ]
+    },
+    "Studies.TripQuote.find": {
+      "kind": "def",
+      "line": 26,
+      "path": "proofs/Studies/TripQuote.lean",
+      "uses": [
+        "ResearchLab.Trips.Blocks.solve",
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.edge",
+        "ResearchLab.Trips.Range.many",
+        "ResearchLab.Trips.Range.spare",
+        "ResearchLab.Trips.bill",
+        "ResearchLab.Trips.correct",
+        "ResearchLab.Trips.feasible",
+        "Studies.TripQuote.contains",
+        "Studies.TripQuote.safe"
+      ]
+    },
+    "Studies.TripQuote.safe": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/Studies/TripQuote.lean",
+      "uses": [
+        "ResearchLab.Trips.Menu",
+        "ResearchLab.Trips.Order",
+        "ResearchLab.Trips.Plan",
+        "ResearchLab.Trips.Range.allowed",
+        "ResearchLab.Trips.Range.spare"
+      ]
+    },
     "Studies.TripReserve.admissible": {
       "kind": "def",
       "line": 17,
@@ -28208,6 +28258,7 @@
     "proofs/Studies/TradeSpread.lean": "0cf1f5c67885da2d039aaec894caa310950806b1b5106331e69f17ceea28409e",
     "proofs/Studies/TripBlocks.lean": "42d2e9e209020a0c7692e246ae74a13c39277f8e92169486d945da793f5d6a1a",
     "proofs/Studies/TripContest.lean": "eeb22b00b512b717f10c652ee5ae392c4862123a76b15e2ce59a886a56f8e989",
+    "proofs/Studies/TripQuote.lean": "c4da25befc7ec04354d6c117cbd5ca9a6820cc35e4d55233316308b74219556d",
     "proofs/Studies/TripReserve.lean": "3b837710e3eefb4c9a09653c2cec85b33164da6a354958971047805605aaea01",
     "proofs/Studies/TripSearch.lean": "d914d27088871c01d98ce5a62a9c13369c8947f60823cf59047e28b586c1641d",
     "proofs/Studies/UpgradeOrder.lean": "a02301777a210b07e6fc71f32c806815812efc3969109b9734845e3e63f4cc28",
