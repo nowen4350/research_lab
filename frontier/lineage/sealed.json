@@ -1,0 +1,292 @@
+{
+  "nodes": [
+    {
+      "id": "assumption:sealed-path",
+      "status": "scenario",
+      "title": "Every buyer has one fixed two-slot request with only adjacent conflicts",
+      "test": "Check the complete request and resource roster for multiple bids or additional conflicts."
+    },
+    {
+      "id": "assumption:sealed-private",
+      "status": "scenario",
+      "title": "Each bidder values only its own assignment less its payment and cannot coordinate reports",
+      "test": "Identify common ownership or compensation agreements."
+    },
+    {
+      "id": "model:sealed-market",
+      "status": "scenario",
+      "title": "The operator maximizes reported value and charges each winner the value displaced",
+      "test": "Delete one bidder, leave all slots in place and recompute independently."
+    },
+    {
+      "id": "claim:sealed-pivot",
+      "status": "conditional",
+      "title": "Two passes produce an optimal schedule and exact pivot invoices at every position",
+      "test": "Compare with full deletion and include zero-valued and tied bids."
+    },
+    {
+      "id": "claim:sealed-cascade",
+      "status": "conditional",
+      "title": "A single losing bid can set every winning invoice without changing the winners",
+      "test": "Raise the last report to the common level or add the missing nonlocal conflict."
+    },
+    {
+      "id": "claim:sealed-incentives",
+      "status": "conditional",
+      "title": "Truthful reports are individually weakly dominant while a transfer can reward two coordinating bidders",
+      "test": "Test a joint deviation allowing transfers."
+    },
+    {
+      "id": "claim:sealed-time",
+      "status": "conditional",
+      "title": "The compiled rule settled the tested 128-bid auctions faster than both LPs and RC2, with C fastest",
+      "test": "Repeat on new hardware and more general booking requests with different ties."
+    },
+    {
+      "id": "claim:sealed-example",
+      "status": "conditional",
+      "title": "The published multi-option exercise allocates 250 in bids and collects 180",
+      "test": "Enumerate options by bidder, excluding entire bidders when pricing."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/sealed.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/sealed.py",
+        "research/trade-stop/test_sealed.py",
+        "research/trade-stop/sealed-protocol.md",
+        "research/trade-stop/sealed_market.py",
+        "research/trade-stop/sealed_bench.py",
+        "research/trade-stop/sealed_driver.lean.in",
+        "research/trade-stop/sealed_path.c",
+        "research/trade-stop/sealed_clock.py",
+        "research/trade-stop/sealed-search.json",
+        "research/trade-stop/sealed-results.json",
+        "research/trade-stop/sealed-readings.json",
+        "data/evidence.py",
+        "releases/sealed-v1.json"
+      ],
+      "locator": "research/trade-stop/sealed.md#reproduction",
+      "reason": "These artifacts implement and replay the numerical checks and named evidence."
+    },
+    {
+      "source": "research/trade-stop/sealed.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/clearing.md",
+        "claim:kit-equilibrium",
+        "research/trade-stop/sealed-readings.json#/documents/formal",
+        "research/trade-stop/sealed-readings.json#/documents/path",
+        "research/trade-stop/sealed-readings.json#/documents/messages",
+        "research/trade-stop/sealed-readings.json#/documents/prices",
+        "research/trade-stop/sealed-readings.json#/documents/replacement",
+        "research/trade-stop/sealed-readings.json#/documents/vcg"
+      ],
+      "locator": "research/trade-stop/sealed.md#relation-to-earlier-work",
+      "reason": "The preceding market study, formal auction precedents and known path algorithms motivate the comparison."
+    },
+    {
+      "source": "research/trade-stop/sealed.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/sealed-readings.json#/documents/nees",
+        "research/trade-stop/sealed-readings.json#/documents/ucsd"
+      ],
+      "locator": "research/trade-stop/sealed.md#from-a-real-facility-to-a-testable-model",
+      "reason": "The facility record supports setup time and the paper supplies a multi-package example. The test bids were constructed."
+    },
+    {
+      "source": "model:sealed-market",
+      "relation": "uses",
+      "targets": [
+        "proofs/ResearchLab/Economics/SlotAuction.lean",
+        "proofs/Studies/Sealed.lean",
+        "lean:ResearchLab.SlotAuction.Legal",
+        "lean:ResearchLab.SlotAuction.value",
+        "lean:ResearchLab.SlotAuction.best",
+        "lean:ResearchLab.SlotAuction.gap",
+        "lean:ResearchLab.SlotAuction.prepare",
+        "lean:ResearchLab.SlotAuction.scan",
+        "lean:ResearchLab.SlotAuction.settle",
+        "lean:ResearchLab.SlotAuction.Coherent",
+        "research/trade-stop/sealed-readings.json#/documents/vcg"
+      ],
+      "locator": "research/trade-stop/sealed.md#two-passes-instead-of-repeated-auctions",
+      "reason": "Feasibility, the executable scan and pivot convention are explicit."
+    },
+    {
+      "source": "model:sealed-market",
+      "relation": "assumes",
+      "targets": [
+        "assumption:sealed-path"
+      ],
+      "locator": "research/trade-stop/sealed.md#two-passes-instead-of-repeated-auctions",
+      "reason": "Only neighbors can conflict in this solver."
+    },
+    {
+      "source": "research/trade-stop/sealed.md",
+      "relation": "reports",
+      "targets": [
+        "claim:sealed-pivot"
+      ],
+      "locator": "research/trade-stop/sealed.md#two-passes-instead-of-repeated-auctions",
+      "reason": "A split at each bid separates its two opportunity costs."
+    },
+    {
+      "source": "claim:sealed-pivot",
+      "relation": "uses",
+      "targets": [
+        "model:sealed-market",
+        "field:research/trade-stop/sealed-results.json#/checked"
+      ],
+      "locator": "research/trade-stop/sealed.md#two-passes-instead-of-repeated-auctions",
+      "reason": "A split at each bid separates its two opportunity costs."
+    },
+    {
+      "source": "claim:sealed-pivot",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.SlotAuction.gap_le",
+        "lean:ResearchLab.SlotAuction.upper",
+        "lean:ResearchLab.SlotAuction.prepared",
+        "lean:ResearchLab.SlotAuction.saved",
+        "lean:ResearchLab.SlotAuction.attain",
+        "lean:ResearchLab.SlotAuction.optimal",
+        "lean:ResearchLab.SlotAuction.splice",
+        "lean:ResearchLab.SlotAuction.cut",
+        "lean:ResearchLab.SlotAuction.advance",
+        "lean:ResearchLab.SlotAuction.at_focus",
+        "lean:ResearchLab.SlotAuction.left_gap",
+        "lean:ResearchLab.SlotAuction.threshold",
+        "lean:ResearchLab.SlotAuction.pivot"
+      ],
+      "locator": "research/trade-stop/sealed.md#two-passes-instead-of-repeated-auctions",
+      "reason": "A split at each bid separates its two opportunity costs."
+    },
+    {
+      "source": "research/trade-stop/sealed.md",
+      "relation": "reports",
+      "targets": [
+        "claim:sealed-cascade"
+      ],
+      "locator": "research/trade-stop/sealed.md#check-the-first-invoice-by-hand",
+      "reason": "A chain of pairs transmits the cost of the last available alternative to every winner."
+    },
+    {
+      "source": "claim:sealed-cascade",
+      "relation": "uses",
+      "targets": [
+        "claim:sealed-pivot",
+        "lean:Studies.Sealed.bills",
+        "lean:Studies.Sealed.book",
+        "field:research/trade-stop/sealed-results.json#/example/0/sales",
+        "field:research/trade-stop/sealed-results.json#/example/1/sales",
+        "field:research/trade-stop/sealed-results.json#/example/0/added_conflict",
+        "field:research/trade-stop/sealed-results.json#/example/1/added_conflict"
+      ],
+      "locator": "research/trade-stop/sealed.md#check-the-first-invoice-by-hand",
+      "reason": "A chain of pairs transmits the cost of the last available alternative to every winner."
+    },
+    {
+      "source": "claim:sealed-cascade",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.Sealed.right",
+        "lean:Studies.Sealed.cascade",
+        "lean:Studies.Sealed.revenue"
+      ],
+      "locator": "research/trade-stop/sealed.md#check-the-first-invoice-by-hand",
+      "reason": "A chain of pairs transmits the cost of the last available alternative to every winner."
+    },
+    {
+      "source": "research/trade-stop/sealed.md",
+      "relation": "reports",
+      "targets": [
+        "claim:sealed-incentives"
+      ],
+      "locator": "research/trade-stop/sealed.md#what-the-game-assumes",
+      "reason": "The signed payoff proof fixes other reports. A four-bid example gives a strict joint gain."
+    },
+    {
+      "source": "claim:sealed-incentives",
+      "relation": "uses",
+      "targets": [
+        "claim:sealed-pivot",
+        "lean:ResearchLab.SlotAuction.utility"
+      ],
+      "locator": "research/trade-stop/sealed.md#what-the-game-assumes",
+      "reason": "The signed payoff proof fixes other reports. A four-bid example gives a strict joint gain."
+    },
+    {
+      "source": "claim:sealed-incentives",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.SlotAuction.truthful",
+        "lean:Studies.Sealed.coalition"
+      ],
+      "locator": "research/trade-stop/sealed.md#what-the-game-assumes",
+      "reason": "The signed payoff proof fixes other reports. A four-bid example gives a strict joint gain."
+    },
+    {
+      "source": "claim:sealed-incentives",
+      "relation": "assumes",
+      "targets": [
+        "assumption:sealed-private"
+      ],
+      "locator": "research/trade-stop/sealed.md#what-the-game-assumes",
+      "reason": "Private utility excludes side deals in the dominance interpretation."
+    },
+    {
+      "source": "research/trade-stop/sealed.md",
+      "relation": "reports",
+      "targets": [
+        "claim:sealed-time"
+      ],
+      "locator": "research/trade-stop/sealed.md#the-timing-test",
+      "reason": "Seven timed batches per method, the direct C control and the supplemental solver clock bound interpretation."
+    },
+    {
+      "source": "claim:sealed-time",
+      "relation": "uses",
+      "targets": [
+        "claim:sealed-pivot",
+        "research/trade-stop/sealed_bench.py",
+        "research/trade-stop/sealed_market.py",
+        "research/trade-stop/sealed_path.c",
+        "research/trade-stop/sealed_clock.py",
+        "field:research/trade-stop/sealed-results.json#/results/128/us/lean/1",
+        "field:research/trade-stop/sealed-results.json#/results/128/us/c/1",
+        "field:research/trade-stop/sealed-results.json#/results/128/us/labels/1",
+        "field:research/trade-stop/sealed-results.json#/results/128/us/lp/1",
+        "field:research/trade-stop/sealed-results.json#/results/128/us/rc2/1",
+        "field:research/trade-stop/sealed-results.json#/supplemental_us/labels/inside_ns/1"
+      ],
+      "locator": "research/trade-stop/sealed.md#the-timing-test",
+      "reason": "Seven timed batches per method, the direct C control and the supplemental solver clock bound interpretation."
+    },
+    {
+      "source": "research/trade-stop/sealed.md",
+      "relation": "reports",
+      "targets": [
+        "claim:sealed-example"
+      ],
+      "locator": "research/trade-stop/sealed.md#from-a-real-facility-to-a-testable-model",
+      "reason": "The case lies outside the fixed-pair proof."
+    },
+    {
+      "source": "claim:sealed-example",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/sealed.py",
+        "research/trade-stop/sealed-readings.json#/documents/nees",
+        "field:research/trade-stop/sealed-results.json#/published/total",
+        "field:research/trade-stop/sealed-results.json#/published/paid/1",
+        "field:research/trade-stop/sealed-results.json#/published/paid/2"
+      ],
+      "locator": "research/trade-stop/sealed.md#from-a-real-facility-to-a-testable-model",
+      "reason": "The case lies outside the fixed-pair proof."
+    }
+  ]
+}

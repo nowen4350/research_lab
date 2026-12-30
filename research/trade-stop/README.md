@@ -4,6 +4,10 @@
 
 This study separates three questions. What crossed a border, what could replace it by a deadline, and what service reached the customer? We can measure the first, bound parts of the second and still be missing the third.
 
+## How far can a losing bid change a price?
+
+[The losing bid that set every winner’s bill](sealed.md) compares a verified allocation and invoice rule with SAT-based optimization and linear programming. Run `just verify-sealed`, then [check the proof, benchmarks and source example](sealed.md#reproduction).
+
 ## When can prices implement the best purchase?
 
 [Storage, allocation and competitive equilibrium](clearing.md) derives all possible terminal stocks and compares the purchase rule with integration. Run `just verify-clearing`, then [check the proof and solver](clearing.md#reproduction).

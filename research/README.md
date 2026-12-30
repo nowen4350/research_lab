@@ -10,6 +10,8 @@ To see the work blocking the main question, run `python3 frontier init` followed
 
 ## Full papers
 
+[The losing bid that set every winner’s bill](trade-stop/sealed.md) verifies a two-pass sealed auction. Run `just verify-sealed`. The [replay](trade-stop/sealed.md#reproduction) uses eight source PDFs and two timing files with `just replay sealed-v1 sealed-data`.
+
 [When the best allocation has no clearing prices](trade-stop/clearing.md) solves a storage ODE, an allocation problem and competitive prices together. Run `just verify-clearing` and `just verify-proofs`. [Archived readings, timing receipts and MaxSAT](../releases/clearing-v1.json) use `just replay clearing-v1 clearing-data`.
 
 [A buck–boost board can miss its next cycle](capital-worlds/converter.md) connects a current-limit counterexample to a routed candidate. Run `just verify-converter` and `just verify-proofs`. [Private drawings, data sheets and CAD reports](../releases/converter-v1.json) use `just replay converter-v1 converter-data`.

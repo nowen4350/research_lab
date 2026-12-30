@@ -17,6 +17,8 @@ For the [inventory paper](../research/trade-stop/stock-fit.md), include `Mathlib
 
 For [inventory and pricing](../research/trade-stop/clearing.md), [Decay](ResearchLab/Economics/Decay.lean) composes exact solutions across deliveries. [KitMarket](ResearchLab/Economics/KitMarket.lean) classifies all price equilibria, and [Clearing](Studies/Clearing.lean) proves the allocation chosen before delivery timing resolves. [Converter](Studies/Converter.lean) proves the continuous operating and geometry bounds for the [buck–boost candidate](../research/capital-worlds/converter.md). The separate CAD checks verify the saved artifacts.
 
+For the [sealed auction](../research/trade-stop/sealed.md#two-passes-instead-of-repeated-auctions), [SlotAuction](ResearchLab/Economics/SlotAuction.lean) checks the executable schedule, pivot payments and truthful reporting. [Sealed](Studies/Sealed.lean) shows how one losing bidder can change every winner’s bill.
+
 ## Trace and revise a proof
 
 [Policy proofs](../research/trade-stop/policy-proof.md) compare path invariance, a deadline game and optimal exercise. The [envelope theorem](ResearchLab/Decision/ExerciseBound.lean) bounds a plan at any finite horizon using two local inequalities. `just verify-policy-proof` checks small cases independently.
