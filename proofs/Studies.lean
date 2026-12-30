@@ -131,3 +131,4 @@ import Studies.StockFit
 import Studies.Clearing
 import Studies.Sealed
 import Studies.Converter
+import Studies.TripSearch

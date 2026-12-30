@@ -1,0 +1,52 @@
+import ResearchLab.Economics.TripPlanner
+
+open ResearchLab.Trips
+
+structure Case where
+  menu : Menu
+  order : Order
+
+def readCase (line : String) : Except String Case := do
+  let [a,b,u,v,t,s,r,d] := (line.splitOn " ").map String.toNat! | throw "expected eight numbers"
+  if ha : 0 < a then
+    if hb : 0 < b then
+      if hu : 0 < u then
+        if hv : 0 < v then
+          if h : a*v ≤ b*u then
+            return ⟨⟨a,b,u,v,ha,hb,hu,hv,h⟩, ⟨d,t,s,r⟩⟩
+          else
+            return ⟨⟨b,a,v,u,hb,ha,hv,hu,Nat.le_of_lt (Nat.lt_of_not_ge h)⟩, ⟨d,t,r,s⟩⟩
+  throw "capacity and price must be positive"
+
+def showCase (c : Case) : String :=
+  let w := (findWidth c.menu).val
+  match (solve c.menu c.order).val with
+  | none => s!"{w} -"
+  | some z => s!"{w} {z.1} {z.2} {bill c.menu z}"
+
+@[noinline] def batch (xs : Array Case) : Nat := Id.run do
+  let mut total := 0
+  for c in xs do
+    if let some z := (solve c.menu c.order).val then
+      total := total + 1 + bill c.menu z
+  return total
+
+def main (args : List String) : IO Unit := do
+  let [path, count] := args | throw (IO.userError "expected case file and repeats")
+  let mut cases := #[]
+  for line in (← IO.FS.readFile path).splitOn "\n" do
+    unless line.isEmpty do
+      cases := cases.push (← IO.ofExcept (readCase line))
+  if cases.isEmpty then throw (IO.userError "no cases")
+  let n := count.toNat!
+  if n == 0 then
+    let stream ← IO.getStdout
+    for c in cases do stream.putStrLn (showCase c)
+  else
+    let input ← IO.mkRef cases
+    let start ← IO.monoNanosNow
+    let mut checksum := 0
+    for _ in [:n] do
+      checksum := checksum + batch (← input.get)
+    let ns := (← IO.monoNanosNow) - start
+    IO.println s!"{ns} {checksum}"

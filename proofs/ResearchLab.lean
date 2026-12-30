@@ -150,3 +150,7 @@ import ResearchLab.Economics.Stock
 import ResearchLab.Economics.Decay
 import ResearchLab.Economics.KitMarket
 import ResearchLab.Economics.SlotAuction
+import ResearchLab.Economics.TripSpec
+import ResearchLab.Economics.TripSearch
+import ResearchLab.Economics.TripFraction
+import ResearchLab.Economics.TripPlanner
