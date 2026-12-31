@@ -221,3 +221,9 @@ temporary file and changed `Below quarter 87 250 3997 5000` to
 `Above quarter 87 250 3997 5000`. The integer test in `quarter_checked`
 proved that altered statement false. This checks the proof independently
 of the Python test that rejects a mismatched source fragment.
+
+The [filter-clock-v1 release](../../releases/filter-clock-v1.json) fixes
+the tested source tree and the input digests. Use
+`just replay filter-clock-v1 filter-clock` for the Git-only check and
+`just replay filter-clock-v1 filter-clock-data` with the private archive.
+The cached proof check requires the pinned Lean and Mathlib packages.
