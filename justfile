@@ -1168,6 +1168,13 @@ verify-trade-stop-data root=".local":
     PYTHONPATH=.:research/leverage uv run --locked --offline python research/trade-stop/replay_trade.py --data {{quote(root)}}/trade-stop/v1
 
 # Two trip types, a price ceiling and the remaining capacity guarantee.
+verify-filter-clock:
+    uv run --locked --offline python research/trade-stop/filter_clock.py --check
+    UV_NO_DEV=0 uv run --locked --offline python -m pytest -q research/trade-stop/test_filter_clock.py
+
+verify-filter-clock-data root=".local":
+    PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked --offline --with numpy==2.5.5 --with scipy==1.18.1 python research/trade-stop/filter_clock.py --sources {{quote(root)}}/filter-clock/v1/raw
+
 verify-trips:
     uv run --locked --offline python research/trade-stop/trips_report.py
     uv run --locked --offline python research/trade-stop/trips_sat.py

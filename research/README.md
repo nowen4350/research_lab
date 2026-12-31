@@ -192,6 +192,10 @@ The tables give checks for the current checkout. The [release guide](../releases
 | [Procurement locality](procurement-locality/) | [FY2026 transfer test](procurement-locality/holdout.md). Compare locations with a matched shuffle and test [transfer to new recipients](procurement-locality/transfer.md). Run `just verify-transfer` with Lean and the locked environment. | `python research/procurement-locality/locality.py` uses synthetic cases. The [full replay](procurement-locality/#replay) needs a Defense archive and Census points. |
 | [Company evidence](company-evidence/) | [Trademark and supplier paths](company-evidence/mark-influence.md) with `just verify-mark-influence` and [offline checks](company-evidence/mark-methods.md#replay) using saved disclosures and locked collections. Compare tasks with `just replay mark-tasks-v1 mark-tasks` using two archived awards. [Air releases](company-evidence/air.md) with `just verify-air` and the private TRI 2024 file. [Registry links](company-evidence/registries.md) and [shared errors](company-evidence/votes.md) with `just verify-registries` using the private registry and collection caches. [Address roles](company-evidence/places.md) with the original procurement, GLEIF and trademark archives. [Remove reported suppliers](company-evidence/network.md) with `just verify-company-network` using three databases and the subaward ZIP. Check [shared correspondence](company-evidence/correspondence.md) and compare trademark applicants, legal entities and reported Defense country fields. | Follow the [offline checks](company-evidence/#replay) with four collections. |
 
+### Sensor timing
+
+[The variance peak between readings](trade-stop/filter-clock.md) compares two requirements on a Kalman filter and proves the cheapest schedule. Run `just verify-filter-clock` from Git and `just verify-proofs` for Lean. The [independent replay](trade-stop/filter-clock.md#replay) uses three archived PDFs and pinned SciPy.
+
 ### Evidence and decisions
 
 [Pinned versions and inputs](../releases/#evidence-and-decisions)

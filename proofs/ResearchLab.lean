@@ -158,3 +158,8 @@ import ResearchLab.Economics.FloorMinimum
 import ResearchLab.Economics.TripBlocks
 import ResearchLab.Economics.TripRange
 import ResearchLab.Economics.TripSAT
+import ResearchLab.Economics.FilterFlow
+import ResearchLab.Economics.FilterExistence
+import ResearchLab.Economics.FilterSchedule
+import ResearchLab.Economics.FilterSeries
+import ResearchLab.Economics.FilterRamp

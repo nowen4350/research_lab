@@ -1,0 +1,370 @@
+{
+  "nodes": [
+    {
+      "id": "model:filter-clock",
+      "title": "A scalar Kalman–Bucy covariance with effort measured by integrated squared gain",
+      "status": "scenario",
+      "test": "Check the covariance law and spending curve before applying the bound to another sensor."
+    },
+    {
+      "id": "assumption:filter-diffusion",
+      "title": "Unit drift noise, unit independent observation noise and Gaussian initial variance one",
+      "status": "scenario",
+      "test": "Test for serially correlated residuals, lag and additional states on independent runs."
+    },
+    {
+      "id": "assumption:filter-flexible",
+      "title": "Gain can switch instantly with no start cost",
+      "status": "scenario",
+      "test": "Measure minimum rise time and energy per activation before accepting the step policy."
+    },
+    {
+      "id": "assumption:filter-ramp",
+      "title": "Select the budget before observing, with a fixed quadratic gain ramp and a uniform price grid",
+      "status": "scenario",
+      "test": "Change the shape, grid or noise levels and regenerate the certificates."
+    },
+    {
+      "id": "claim:filter-bounds",
+      "title": "A polynomial with a small one-sided residual encloses continuous precision",
+      "status": "conditional",
+      "test": "Check the residual coefficient by coefficient including the tail and reject a reversed bound."
+    },
+    {
+      "id": "claim:filter-grid",
+      "title": "The least terminal and continuous ramp budgets differ by a factor of 7.92 on this grid",
+      "status": "conditional",
+      "test": "Check the prior tick, the accepted tick and order over the whole budget range."
+    },
+    {
+      "id": "claim:filter-sampling",
+      "title": "At budget three every quarter passes while an interior variance exceeds 1.2509",
+      "status": "conditional",
+      "test": "Recompute at time 87/250 and at all five scheduled times, including the initial reading."
+    },
+    {
+      "id": "claim:filter-flexible",
+      "title": "An unrestricted timing choice attains minimum integrated squared gain of 12/25",
+      "status": "conditional",
+      "test": "Check the derivative on both sides of the switch and the lower bound on all cumulative schedules."
+    },
+    {
+      "id": "claim:filter-formula",
+      "title": "The strictly positive ramp budget excludes a Liouvillian expression for precision",
+      "status": "conditional",
+      "test": "Recheck the monic quartic reduction and the required parity condition. Zero budget is a control."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/filter-clock.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/filter_clock.py",
+        "research/trade-stop/test_filter_clock.py",
+        "research/trade-stop/filter-readings.json",
+        "research/trade-stop/filter-results.json"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#replay",
+      "reason": "Search program, evidence ledger, numeric witnesses and independent checks."
+    },
+    {
+      "source": "research/trade-stop/filter-clock.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/stock-fit.md",
+        "research/trade-stop/filter-readings.json#/documents/2202.02880"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#evidence-and-limits",
+      "reason": "The earlier inventory application motivates comparison. The gain-control paper assumes a stable drift and a different objective."
+    },
+    {
+      "source": "model:filter-clock",
+      "relation": "uses",
+      "targets": [
+        "proofs/ResearchLab/Economics/FilterExistence.lean",
+        "proofs/ResearchLab/Economics/FilterFlow.lean",
+        "proofs/ResearchLab/Economics/FilterRamp.lean",
+        "proofs/ResearchLab/Economics/FilterSchedule.lean",
+        "proofs/ResearchLab/Economics/FilterSeries.lean",
+        "proofs/Studies/FilterClock.lean",
+        "lean:ResearchLab.FilterFlow.Day",
+        "lean:ResearchLab.FilterFlow.Path",
+        "lean:ResearchLab.FilterFlow.clip",
+        "lean:ResearchLab.FilterFlow.field",
+        "lean:ResearchLab.FilterFlow.free",
+        "lean:ResearchLab.FilterRamp.Above",
+        "lean:ResearchLab.FilterRamp.Below",
+        "lean:ResearchLab.FilterRamp.Valid",
+        "lean:ResearchLab.FilterRamp.Witness",
+        "lean:ResearchLab.FilterRamp.poly",
+        "lean:ResearchLab.FilterRamp.product",
+        "lean:ResearchLab.FilterRamp.rate",
+        "lean:ResearchLab.FilterSchedule.Account",
+        "lean:ResearchLab.FilterSchedule.hold",
+        "lean:ResearchLab.FilterSchedule.spend",
+        "lean:ResearchLab.FilterSeries.Poly",
+        "lean:ResearchLab.FilterSeries.add",
+        "lean:ResearchLab.FilterSeries.atRat",
+        "lean:ResearchLab.FilterSeries.diff",
+        "lean:ResearchLab.FilterSeries.ratio",
+        "lean:ResearchLab.FilterSeries.scale",
+        "lean:ResearchLab.FilterSeries.val",
+        "lean:Studies.FilterClock.checkpoint",
+        "lean:Studies.FilterClock.cost",
+        "lean:Studies.FilterClock.finishHigh",
+        "lean:Studies.FilterClock.finishLow",
+        "lean:Studies.FilterClock.price",
+        "lean:Studies.FilterClock.quarter",
+        "lean:Studies.FilterClock.ramp",
+        "lean:Studies.FilterClock.trackHigh",
+        "lean:Studies.FilterClock.trackLow",
+        "proofs/ResearchLab/Economics/Stock.lean"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#what-the-budget-buys",
+      "reason": "The initial value problem, shape, precision and continuous clock are explicit inputs to the application. The scalar comparison argument is reused."
+    },
+    {
+      "source": "model:filter-clock",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filter-diffusion"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#what-the-budget-buys",
+      "reason": "The stochastic model supplies the deterministic variance equation and the interpretation of the cap."
+    },
+    {
+      "source": "model:filter-clock",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/filter-readings.json#/documents/kalman-bucy"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#evidence-and-limits",
+      "reason": "Equation IV specialized to a zero drift and unit noises supplies the finite-horizon covariance law."
+    },
+    {
+      "source": "research/trade-stop/filter-clock.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filter-bounds"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-one-calculation-controls-all-times",
+      "reason": "One-sided integer witnesses cover every real time."
+    },
+    {
+      "source": "research/trade-stop/filter-clock.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filter-grid"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-close-were-the-calls",
+      "reason": "The two adjacent pairs determine the cuts."
+    },
+    {
+      "source": "research/trade-stop/filter-clock.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filter-sampling"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-close-were-the-calls",
+      "reason": "The schedule of observations misses a strict violation."
+    },
+    {
+      "source": "research/trade-stop/filter-clock.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filter-flexible"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#the-cheapest-clock",
+      "reason": "Comparison yields a lower bound and an attaining policy."
+    },
+    {
+      "source": "research/trade-stop/filter-clock.md",
+      "relation": "reports",
+      "targets": [
+        "claim:filter-formula"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#what-can-be-solved-in-closed-form",
+      "reason": "A separate literature argument concerns the form of a possible solution."
+    },
+    {
+      "source": "claim:filter-bounds",
+      "relation": "uses",
+      "targets": [
+        "model:filter-clock"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-one-calculation-controls-all-times",
+      "reason": "Only the deterministic precision equation and the interval enter the enclosure."
+    },
+    {
+      "source": "claim:filter-bounds",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FilterFlow.clip_bounds",
+        "lean:ResearchLab.FilterFlow.clip_lip",
+        "lean:ResearchLab.FilterFlow.exists_path",
+        "lean:ResearchLab.FilterFlow.fence",
+        "lean:ResearchLab.FilterFlow.free_deriv",
+        "lean:ResearchLab.FilterFlow.free_pos",
+        "lean:ResearchLab.FilterFlow.ordered",
+        "lean:ResearchLab.FilterFlow.unique",
+        "lean:ResearchLab.FilterFlow.variance",
+        "lean:ResearchLab.FilterRamp.certified",
+        "lean:ResearchLab.FilterRamp.lower",
+        "lean:ResearchLab.FilterRamp.one_check",
+        "lean:ResearchLab.FilterRamp.product_eq",
+        "lean:ResearchLab.FilterRamp.upper",
+        "lean:ResearchLab.FilterSeries.bounded",
+        "lean:ResearchLab.FilterSeries.deriv_val",
+        "lean:ResearchLab.FilterSeries.diff_length",
+        "lean:ResearchLab.FilterSeries.enclose",
+        "lean:ResearchLab.FilterSeries.eval_rat",
+        "lean:ResearchLab.FilterSeries.ratio_deriv",
+        "lean:ResearchLab.FilterSeries.ratio_rat",
+        "lean:ResearchLab.FilterSeries.val_add",
+        "lean:ResearchLab.FilterSeries.val_scale"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-one-calculation-controls-all-times",
+      "reason": "The general comparison and the polynomial checker use no floating-point hypotheses."
+    },
+    {
+      "source": "claim:filter-grid",
+      "relation": "uses",
+      "targets": [
+        "claim:filter-bounds",
+        "field:research/trade-stop/filter-results.json#/grid",
+        "field:research/trade-stop/filter-results.json#/cutoffs/finish/fail",
+        "field:research/trade-stop/filter-results.json#/cutoffs/finish/pass",
+        "field:research/trade-stop/filter-results.json#/cutoffs/track/fail",
+        "field:research/trade-stop/filter-results.json#/cutoffs/track/pass"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-close-were-the-calls",
+      "reason": "The generator checks these integers against the embedded Lean data."
+    },
+    {
+      "source": "claim:filter-grid",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filter-ramp"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#what-the-budget-buys",
+      "reason": "Only this ramp and price scale are certified."
+    },
+    {
+      "source": "claim:filter-grid",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.FilterClock.accepts_account",
+        "lean:Studies.FilterClock.budgets",
+        "lean:Studies.FilterClock.checkpoint_mem",
+        "lean:Studies.FilterClock.cost_deriv",
+        "lean:Studies.FilterClock.cost_total",
+        "lean:Studies.FilterClock.cutoff",
+        "lean:Studies.FilterClock.finishHigh_checked",
+        "lean:Studies.FilterClock.finishLow_checked",
+        "lean:Studies.FilterClock.finish_no",
+        "lean:Studies.FilterClock.finish_yes",
+        "lean:Studies.FilterClock.grid_path",
+        "lean:Studies.FilterClock.larger",
+        "lean:Studies.FilterClock.rising",
+        "lean:Studies.FilterClock.solvable",
+        "lean:Studies.FilterClock.to_rate",
+        "lean:Studies.FilterClock.trackHigh_checked",
+        "lean:Studies.FilterClock.trackLow_checked",
+        "lean:Studies.FilterClock.track_no",
+        "lean:Studies.FilterClock.track_yes",
+        "lean:Studies.FilterClock.variance_cap"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-close-were-the-calls",
+      "reason": "The kernel checks the numerical witnesses and their use in the stated decision."
+    },
+    {
+      "source": "claim:filter-sampling",
+      "relation": "uses",
+      "targets": [
+        "claim:filter-bounds",
+        "field:research/trade-stop/filter-results.json#/certificates/quarter/ticks"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-close-were-the-calls",
+      "reason": "The generator checks these integers against the embedded Lean data."
+    },
+    {
+      "source": "claim:filter-sampling",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filter-ramp"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#what-the-budget-buys",
+      "reason": "Only this ramp and price scale are certified."
+    },
+    {
+      "source": "claim:filter-sampling",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FilterRamp.certified",
+        "lean:ResearchLab.FilterRamp.lower",
+        "lean:ResearchLab.FilterRamp.upper",
+        "lean:Studies.FilterClock.hidden_miss",
+        "lean:Studies.FilterClock.quarter_checked",
+        "lean:Studies.FilterClock.to_rate",
+        "lean:Studies.FilterClock.variance_cap"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#how-close-were-the-calls",
+      "reason": "The kernel checks the numerical witnesses and their use in the stated decision."
+    },
+    {
+      "source": "claim:filter-flexible",
+      "relation": "uses",
+      "targets": [
+        "model:filter-clock"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#the-cheapest-clock",
+      "reason": "Subtracting cumulative expenditure allows a continuous path through the switch."
+    },
+    {
+      "source": "claim:filter-flexible",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filter-flexible"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#the-cheapest-clock",
+      "reason": "The exact optimum includes an instantaneous switch."
+    },
+    {
+      "source": "claim:filter-flexible",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.FilterFlow.fence",
+        "lean:ResearchLab.FilterFlow.free_deriv",
+        "lean:ResearchLab.FilterFlow.free_pos",
+        "lean:ResearchLab.FilterSchedule.attains",
+        "lean:ResearchLab.FilterSchedule.minimum",
+        "lean:ResearchLab.FilterSchedule.of_path",
+        "lean:ResearchLab.FilterSchedule.timing",
+        "lean:Studies.FilterClock.accepts_account",
+        "lean:Studies.FilterClock.flexible"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#the-cheapest-clock",
+      "reason": "An attaining path and a universal lower bound identify the minimum."
+    },
+    {
+      "source": "claim:filter-formula",
+      "relation": "uses",
+      "targets": [
+        "model:filter-clock",
+        "research/trade-stop/filter-readings.json#/documents/1908.07666"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#what-can-be-solved-in-closed-form",
+      "reason": "Apply theorem 2.2 of the preprint to the scaled perfect square. This is a paper argument."
+    },
+    {
+      "source": "claim:filter-formula",
+      "relation": "assumes",
+      "targets": [
+        "assumption:filter-ramp"
+      ],
+      "locator": "research/trade-stop/filter-clock.md#what-can-be-solved-in-closed-form",
+      "reason": "The shape supplies the quartic. Only a positive real budget is needed for scaling."
+    }
+  ]
+}

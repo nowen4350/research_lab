@@ -4759,6 +4759,517 @@
         "ResearchLab.FieldEnergy.energy"
       ]
     },
+    "ResearchLab.FilterFlow.Day": {
+      "kind": "abbrev",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": []
+    },
+    "ResearchLab.FilterFlow.Path": {
+      "kind": "structure",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day"
+      ]
+    },
+    "ResearchLab.FilterFlow.clip": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/FilterExistence.lean",
+      "uses": []
+    },
+    "ResearchLab.FilterFlow.clip_bounds": {
+      "kind": "theorem",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/FilterExistence.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.clip"
+      ]
+    },
+    "ResearchLab.FilterFlow.clip_lip": {
+      "kind": "theorem",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/FilterExistence.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.clip"
+      ]
+    },
+    "ResearchLab.FilterFlow.exists_path": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/ResearchLab/Economics/FilterExistence.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterFlow.clip",
+        "ResearchLab.FilterFlow.clip_bounds",
+        "ResearchLab.FilterFlow.clip_lip",
+        "ResearchLab.FilterFlow.field",
+        "ResearchLab.FilterFlow.free",
+        "ResearchLab.FilterFlow.free_deriv",
+        "ResearchLab.FilterFlow.free_pos",
+        "ResearchLab.Stock.compare_paths"
+      ]
+    },
+    "ResearchLab.FilterFlow.fence": {
+      "kind": "theorem",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": []
+    },
+    "ResearchLab.FilterFlow.field": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/FilterExistence.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.clip"
+      ]
+    },
+    "ResearchLab.FilterFlow.free": {
+      "kind": "def",
+      "line": 67,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": []
+    },
+    "ResearchLab.FilterFlow.free_deriv": {
+      "kind": "theorem",
+      "line": 72,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.free"
+      ]
+    },
+    "ResearchLab.FilterFlow.free_pos": {
+      "kind": "theorem",
+      "line": 69,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.free"
+      ]
+    },
+    "ResearchLab.FilterFlow.ordered": {
+      "kind": "theorem",
+      "line": 49,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.Stock.compare_paths"
+      ]
+    },
+    "ResearchLab.FilterFlow.unique": {
+      "kind": "theorem",
+      "line": 56,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterFlow.ordered"
+      ]
+    },
+    "ResearchLab.FilterFlow.variance": {
+      "kind": "theorem",
+      "line": 61,
+      "path": "proofs/ResearchLab/Economics/FilterFlow.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path"
+      ]
+    },
+    "ResearchLab.FilterRamp.Above": {
+      "kind": "abbrev",
+      "line": 59,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff"
+      ]
+    },
+    "ResearchLab.FilterRamp.Below": {
+      "kind": "abbrev",
+      "line": 63,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff"
+      ]
+    },
+    "ResearchLab.FilterRamp.Valid": {
+      "kind": "abbrev",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.product",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.scale"
+      ]
+    },
+    "ResearchLab.FilterRamp.Witness": {
+      "kind": "structure",
+      "line": 16,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "ResearchLab.FilterRamp.certified": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.product",
+        "ResearchLab.FilterRamp.product_eq",
+        "ResearchLab.FilterRamp.rate",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.bounded",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.enclose",
+        "ResearchLab.FilterSeries.ratio",
+        "ResearchLab.FilterSeries.scale",
+        "ResearchLab.FilterSeries.val",
+        "ResearchLab.FilterSeries.val_add",
+        "ResearchLab.FilterSeries.val_scale"
+      ]
+    },
+    "ResearchLab.FilterRamp.lower": {
+      "kind": "theorem",
+      "line": 67,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterRamp.Above",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.certified",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.rate",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.ratio",
+        "ResearchLab.FilterSeries.ratio_rat"
+      ]
+    },
+    "ResearchLab.FilterRamp.one_check": {
+      "kind": "theorem",
+      "line": 84,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterFlow.fence"
+      ]
+    },
+    "ResearchLab.FilterRamp.poly": {
+      "kind": "def",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "ResearchLab.FilterRamp.product": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.scale"
+      ]
+    },
+    "ResearchLab.FilterRamp.product_eq": {
+      "kind": "theorem",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.product",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.scale",
+        "ResearchLab.FilterSeries.val",
+        "ResearchLab.FilterSeries.val_add",
+        "ResearchLab.FilterSeries.val_scale"
+      ]
+    },
+    "ResearchLab.FilterRamp.rate": {
+      "kind": "def",
+      "line": 8,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": []
+    },
+    "ResearchLab.FilterRamp.upper": {
+      "kind": "theorem",
+      "line": 74,
+      "path": "proofs/ResearchLab/Economics/FilterRamp.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterRamp.Below",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.certified",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.rate",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.ratio",
+        "ResearchLab.FilterSeries.ratio_rat"
+      ]
+    },
+    "ResearchLab.FilterSchedule.Account": {
+      "kind": "structure",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/FilterSchedule.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day"
+      ]
+    },
+    "ResearchLab.FilterSchedule.attains": {
+      "kind": "theorem",
+      "line": 72,
+      "path": "proofs/ResearchLab/Economics/FilterSchedule.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.free",
+        "ResearchLab.FilterFlow.free_deriv",
+        "ResearchLab.FilterFlow.free_pos",
+        "ResearchLab.FilterSchedule.Account",
+        "ResearchLab.FilterSchedule.hold",
+        "ResearchLab.FilterSchedule.spend"
+      ]
+    },
+    "ResearchLab.FilterSchedule.hold": {
+      "kind": "def",
+      "line": 70,
+      "path": "proofs/ResearchLab/Economics/FilterSchedule.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.free"
+      ]
+    },
+    "ResearchLab.FilterSchedule.minimum": {
+      "kind": "theorem",
+      "line": 48,
+      "path": "proofs/ResearchLab/Economics/FilterSchedule.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.fence",
+        "ResearchLab.FilterFlow.free",
+        "ResearchLab.FilterFlow.free_deriv",
+        "ResearchLab.FilterFlow.free_pos",
+        "ResearchLab.FilterSchedule.Account",
+        "ResearchLab.Stock.compare_paths"
+      ]
+    },
+    "ResearchLab.FilterSchedule.of_path": {
+      "kind": "theorem",
+      "line": 21,
+      "path": "proofs/ResearchLab/Economics/FilterSchedule.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterFlow.fence",
+        "ResearchLab.FilterSchedule.Account"
+      ]
+    },
+    "ResearchLab.FilterSchedule.spend": {
+      "kind": "def",
+      "line": 69,
+      "path": "proofs/ResearchLab/Economics/FilterSchedule.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.free"
+      ]
+    },
+    "ResearchLab.FilterSchedule.timing": {
+      "kind": "theorem",
+      "line": 37,
+      "path": "proofs/ResearchLab/Economics/FilterSchedule.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterSchedule.Account",
+        "ResearchLab.Stock.compare_paths"
+      ]
+    },
+    "ResearchLab.FilterSeries.Poly": {
+      "kind": "abbrev",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": []
+    },
+    "ResearchLab.FilterSeries.add": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "ResearchLab.FilterSeries.atRat": {
+      "kind": "def",
+      "line": 71,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.diff"
+      ]
+    },
+    "ResearchLab.FilterSeries.bounded": {
+      "kind": "theorem",
+      "line": 62,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.val"
+      ]
+    },
+    "ResearchLab.FilterSeries.deriv_val": {
+      "kind": "theorem",
+      "line": 53,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.val",
+        "ResearchLab.FilterSeries.val_add"
+      ]
+    },
+    "ResearchLab.FilterSeries.diff": {
+      "kind": "def",
+      "line": 26,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add"
+      ]
+    },
+    "ResearchLab.FilterSeries.diff_length": {
+      "kind": "theorem",
+      "line": 44,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.diff"
+      ]
+    },
+    "ResearchLab.FilterSeries.enclose": {
+      "kind": "theorem",
+      "line": 97,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.bounded",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.ratio",
+        "ResearchLab.FilterSeries.ratio_deriv",
+        "ResearchLab.FilterSeries.val",
+        "ResearchLab.Stock.compare_paths"
+      ]
+    },
+    "ResearchLab.FilterSeries.eval_rat": {
+      "kind": "theorem",
+      "line": 75,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.val"
+      ]
+    },
+    "ResearchLab.FilterSeries.ratio": {
+      "kind": "def",
+      "line": 84,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.val"
+      ]
+    },
+    "ResearchLab.FilterSeries.ratio_deriv": {
+      "kind": "theorem",
+      "line": 91,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.deriv_val",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.ratio",
+        "ResearchLab.FilterSeries.val"
+      ]
+    },
+    "ResearchLab.FilterSeries.ratio_rat": {
+      "kind": "theorem",
+      "line": 86,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.diff_length",
+        "ResearchLab.FilterSeries.eval_rat",
+        "ResearchLab.FilterSeries.ratio",
+        "ResearchLab.FilterSeries.val"
+      ]
+    },
+    "ResearchLab.FilterSeries.scale": {
+      "kind": "def",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "ResearchLab.FilterSeries.val": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "ResearchLab.FilterSeries.val_add": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.val"
+      ]
+    },
+    "ResearchLab.FilterSeries.val_scale": {
+      "kind": "theorem",
+      "line": 38,
+      "path": "proofs/ResearchLab/Economics/FilterSeries.lean",
+      "uses": [
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.scale",
+        "ResearchLab.FilterSeries.val"
+      ]
+    },
     "ResearchLab.FirstMove.bell": {
       "kind": "def",
       "line": 84,
@@ -19276,6 +19787,412 @@
       "path": "proofs/Studies/FactoryRamp.lean",
       "uses": []
     },
+    "Studies.FilterClock.accepts_account": {
+      "kind": "theorem",
+      "line": 187,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterSchedule.Account",
+        "ResearchLab.FilterSchedule.of_path",
+        "Studies.FilterClock.cost",
+        "Studies.FilterClock.cost_deriv",
+        "Studies.FilterClock.ramp"
+      ]
+    },
+    "Studies.FilterClock.budgets": {
+      "kind": "theorem",
+      "line": 326,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterFlow.unique",
+        "Studies.FilterClock.checkpoint",
+        "Studies.FilterClock.checkpoint_mem",
+        "Studies.FilterClock.cutoff",
+        "Studies.FilterClock.finish_no",
+        "Studies.FilterClock.finish_yes",
+        "Studies.FilterClock.grid_path",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.ramp",
+        "Studies.FilterClock.track_no",
+        "Studies.FilterClock.track_yes"
+      ]
+    },
+    "Studies.FilterClock.checkpoint": {
+      "kind": "def",
+      "line": 208,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": []
+    },
+    "Studies.FilterClock.checkpoint_mem": {
+      "kind": "theorem",
+      "line": 210,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "Studies.FilterClock.checkpoint"
+      ]
+    },
+    "Studies.FilterClock.cost": {
+      "kind": "def",
+      "line": 176,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "Studies.FilterClock.ramp"
+      ]
+    },
+    "Studies.FilterClock.cost_deriv": {
+      "kind": "theorem",
+      "line": 179,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "Studies.FilterClock.cost",
+        "Studies.FilterClock.ramp"
+      ]
+    },
+    "Studies.FilterClock.cost_total": {
+      "kind": "theorem",
+      "line": 185,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "Studies.FilterClock.cost",
+        "Studies.FilterClock.ramp"
+      ]
+    },
+    "Studies.FilterClock.cutoff": {
+      "kind": "theorem",
+      "line": 305,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterFlow.ordered",
+        "Studies.FilterClock.grid_path",
+        "Studies.FilterClock.larger",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.ramp",
+        "Studies.FilterClock.variance_cap"
+      ]
+    },
+    "Studies.FilterClock.finishHigh": {
+      "kind": "def",
+      "line": 43,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "Studies.FilterClock.finishHigh_checked": {
+      "kind": "theorem",
+      "line": 65,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Above",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.product",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.scale",
+        "Studies.FilterClock.finishHigh"
+      ]
+    },
+    "Studies.FilterClock.finishLow": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "Studies.FilterClock.finishLow_checked": {
+      "kind": "theorem",
+      "line": 39,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Below",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.product",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.scale",
+        "Studies.FilterClock.finishLow"
+      ]
+    },
+    "Studies.FilterClock.finish_no": {
+      "kind": "theorem",
+      "line": 214,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterRamp.Below",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.rate",
+        "ResearchLab.FilterRamp.upper",
+        "Studies.FilterClock.finishLow",
+        "Studies.FilterClock.finishLow_checked",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.ramp",
+        "Studies.FilterClock.to_rate"
+      ]
+    },
+    "Studies.FilterClock.finish_yes": {
+      "kind": "theorem",
+      "line": 220,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterRamp.Above",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.lower",
+        "ResearchLab.FilterRamp.rate",
+        "Studies.FilterClock.finishHigh",
+        "Studies.FilterClock.finishHigh_checked",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.ramp",
+        "Studies.FilterClock.to_rate"
+      ]
+    },
+    "Studies.FilterClock.flexible": {
+      "kind": "theorem",
+      "line": 274,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.free",
+        "ResearchLab.FilterSchedule.Account",
+        "ResearchLab.FilterSchedule.attains",
+        "ResearchLab.FilterSchedule.hold",
+        "ResearchLab.FilterSchedule.minimum",
+        "ResearchLab.FilterSchedule.spend"
+      ]
+    },
+    "Studies.FilterClock.grid_path": {
+      "kind": "theorem",
+      "line": 298,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Path",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.ramp",
+        "Studies.FilterClock.solvable"
+      ]
+    },
+    "Studies.FilterClock.hidden_miss": {
+      "kind": "theorem",
+      "line": 249,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterRamp.Above",
+        "ResearchLab.FilterRamp.Below",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.lower",
+        "ResearchLab.FilterRamp.rate",
+        "ResearchLab.FilterRamp.upper",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.quarter",
+        "Studies.FilterClock.quarter_checked",
+        "Studies.FilterClock.ramp",
+        "Studies.FilterClock.to_rate",
+        "Studies.FilterClock.variance_cap"
+      ]
+    },
+    "Studies.FilterClock.larger": {
+      "kind": "theorem",
+      "line": 205,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "Studies.FilterClock.ramp"
+      ]
+    },
+    "Studies.FilterClock.price": {
+      "kind": "def",
+      "line": 177,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": []
+    },
+    "Studies.FilterClock.quarter": {
+      "kind": "def",
+      "line": 135,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "Studies.FilterClock.quarter_checked": {
+      "kind": "theorem",
+      "line": 164,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Above",
+        "ResearchLab.FilterRamp.Below",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.product",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.scale",
+        "Studies.FilterClock.quarter"
+      ]
+    },
+    "Studies.FilterClock.ramp": {
+      "kind": "def",
+      "line": 175,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": []
+    },
+    "Studies.FilterClock.rising": {
+      "kind": "theorem",
+      "line": 197,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "Studies.FilterClock.ramp"
+      ]
+    },
+    "Studies.FilterClock.solvable": {
+      "kind": "theorem",
+      "line": 286,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterFlow.exists_path",
+        "Studies.FilterClock.ramp"
+      ]
+    },
+    "Studies.FilterClock.to_rate": {
+      "kind": "theorem",
+      "line": 191,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.rate",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.ramp"
+      ]
+    },
+    "Studies.FilterClock.trackHigh": {
+      "kind": "def",
+      "line": 102,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "Studies.FilterClock.trackHigh_checked": {
+      "kind": "theorem",
+      "line": 131,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Above",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.product",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.scale",
+        "Studies.FilterClock.trackHigh"
+      ]
+    },
+    "Studies.FilterClock.trackLow": {
+      "kind": "def",
+      "line": 69,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterSeries.Poly"
+      ]
+    },
+    "Studies.FilterClock.trackLow_checked": {
+      "kind": "theorem",
+      "line": 98,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterRamp.Below",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.Witness",
+        "ResearchLab.FilterRamp.poly",
+        "ResearchLab.FilterRamp.product",
+        "ResearchLab.FilterSeries.Poly",
+        "ResearchLab.FilterSeries.add",
+        "ResearchLab.FilterSeries.atRat",
+        "ResearchLab.FilterSeries.diff",
+        "ResearchLab.FilterSeries.scale",
+        "Studies.FilterClock.trackLow"
+      ]
+    },
+    "Studies.FilterClock.track_no": {
+      "kind": "theorem",
+      "line": 226,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterRamp.Below",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.rate",
+        "ResearchLab.FilterRamp.upper",
+        "Studies.FilterClock.checkpoint",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.ramp",
+        "Studies.FilterClock.to_rate",
+        "Studies.FilterClock.trackLow",
+        "Studies.FilterClock.trackLow_checked"
+      ]
+    },
+    "Studies.FilterClock.track_yes": {
+      "kind": "theorem",
+      "line": 233,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path",
+        "ResearchLab.FilterRamp.Above",
+        "ResearchLab.FilterRamp.Valid",
+        "ResearchLab.FilterRamp.lower",
+        "ResearchLab.FilterRamp.one_check",
+        "ResearchLab.FilterRamp.rate",
+        "Studies.FilterClock.checkpoint",
+        "Studies.FilterClock.checkpoint_mem",
+        "Studies.FilterClock.price",
+        "Studies.FilterClock.ramp",
+        "Studies.FilterClock.rising",
+        "Studies.FilterClock.to_rate",
+        "Studies.FilterClock.trackHigh",
+        "Studies.FilterClock.trackHigh_checked"
+      ]
+    },
+    "Studies.FilterClock.variance_cap": {
+      "kind": "theorem",
+      "line": 243,
+      "path": "proofs/Studies/FilterClock.lean",
+      "uses": [
+        "ResearchLab.FilterFlow.Day",
+        "ResearchLab.FilterFlow.Path"
+      ]
+    },
     "Studies.FirmIntent.bias": {
       "kind": "theorem",
       "line": 38,
@@ -28021,6 +28938,11 @@
     "proofs/ResearchLab/Economics/Exposure.lean": "e865a65cec93d5ee682626b8438a7293d000c03698534a3506023600fd3976e5",
     "proofs/ResearchLab/Economics/ExtraStock.lean": "70688f0de5ec94988eba4e98f9096357278fd53e3303a7ad697b4194b8761149",
     "proofs/ResearchLab/Economics/FailureRate.lean": "4d89694e420b88d670db84b19e4ab1854e41db25c170723c30e5f44edb4157dd",
+    "proofs/ResearchLab/Economics/FilterExistence.lean": "e0227dc357850a24fd4859daa7e9f2126559b546654efd9df472089492620db5",
+    "proofs/ResearchLab/Economics/FilterFlow.lean": "b8e759ab6f1ff3f7954459a1f2949dba83c12445369bd2f7a5f0cae94c5771c0",
+    "proofs/ResearchLab/Economics/FilterRamp.lean": "a0d0f2bfa367cbb710c55f75bf1a9ae8ccd1e4431991373ac181cbd82bdfdd4d",
+    "proofs/ResearchLab/Economics/FilterSchedule.lean": "97a9fca91032143622cc13df5c41893cf5918984ac6f3395d816514ff3e32ac1",
+    "proofs/ResearchLab/Economics/FilterSeries.lean": "9440f0e8673d356f1d213f94f2763f441af4f34f1f2219b2c7ea9bdaa2da5276",
     "proofs/ResearchLab/Economics/FirstMove.lean": "0eec59f4b74fc7c42ca36dc3890855b390ece24b6001724ed8651ffdf94ed591",
     "proofs/ResearchLab/Economics/FirstVisit.lean": "de81572b7c37c9ac4e655565b927532e08f7dbacd004fb03b511be3a87322945",
     "proofs/ResearchLab/Economics/FixedOrders.lean": "52ed8ab7d4b634a0dd7926b9bd1944960b8ddca9464630dad4d988ace965b68b",
@@ -28176,6 +29098,7 @@
     "proofs/Studies/ExportPause.lean": "2a1f49307281aa83f86eec1df58a464faba71f0e2df1dcd6e550e1c2fab5e1ee",
     "proofs/Studies/FactoryLoop.lean": "15e16e2113b3957a54c0fe7917f65a31a1c0822c9ec0f411da8a7cbad393619d",
     "proofs/Studies/FactoryRamp.lean": "3ddf3efb520e06a4b7299ea5c331f48d598d8e1b8f9bd7c8cd569c2b6a31619c",
+    "proofs/Studies/FilterClock.lean": "685d7f9348a03f5ebdd223536e1905d3529571858f9408ee1f427b7a9e9cf82f",
     "proofs/Studies/FirmIntent.lean": "e7a351400ed4935cb57304ac5f2b19035b94dd1f01d682e085f0edf402f6b72e",
     "proofs/Studies/Forum.lean": "789ce994a1b4dea67354a8773b9ab9c2141cad8f7308e3ae32f0951f3fe488b0",
     "proofs/Studies/GasCalendar.lean": "7a86b751036dfec11bb8ac9e250659633de92ccaa28c30b4b8ae4c3cc8c8673c",

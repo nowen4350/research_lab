@@ -4,6 +4,10 @@
 
 This study separates three questions. What crossed a border, what could replace it by a deadline, and what service reached the customer? We can measure the first, bound parts of the second and still be missing the third.
 
+## What can we guarantee between measurements?
+
+[The variance peak between readings](filter-clock.md) extends the inventory comparison method to a scalar Kalman filter. Run `just verify-filter-clock` from Git, then [check the proofs and archived evidence](filter-clock.md#replay).
+
 ## How much capacity can a buyer count on?
 
 [The two-vehicle study](trips.md) proves what remains for a second order when the carrier can choose any plan below a price ceiling. Run `just verify-trips` from Git, then [rebuild the comparisons](trips.md#reproduction).
