@@ -163,3 +163,9 @@ import ResearchLab.Economics.FilterExistence
 import ResearchLab.Economics.FilterSchedule
 import ResearchLab.Economics.FilterSeries
 import ResearchLab.Economics.FilterRamp
+import ResearchLab.Economics.CoupledWork
+import ResearchLab.Economics.WorkClock
+import ResearchLab.Economics.WorkBand
+import ResearchLab.Economics.WorkResponse
+import ResearchLab.Economics.WorkSignal
+import ResearchLab.Economics.WorkGate

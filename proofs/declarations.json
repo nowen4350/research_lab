@@ -2532,6 +2532,345 @@
         "ResearchLab.CountTail.bounds"
       ]
     },
+    "ResearchLab.CoupledWork.Complete": {
+      "kind": "abbrev",
+      "line": 30,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route"
+      ]
+    },
+    "ResearchLab.CoupledWork.Leg": {
+      "kind": "structure",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI"
+      ]
+    },
+    "ResearchLab.CoupledWork.Leg.reprice": {
+      "kind": "theorem",
+      "line": 14,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.base",
+        "ResearchLab.CoupledWork.rate"
+      ]
+    },
+    "ResearchLab.CoupledWork.Route": {
+      "kind": "inductive",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg"
+      ]
+    },
+    "ResearchLab.CoupledWork.Route.localize": {
+      "kind": "theorem",
+      "line": 28,
+      "path": "proofs/ResearchLab/Economics/WorkBand.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.Route.progress",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.forward"
+      ]
+    },
+    "ResearchLab.CoupledWork.Route.progress": {
+      "kind": "theorem",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/WorkBand.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.forward"
+      ]
+    },
+    "ResearchLab.CoupledWork.Route.reprice": {
+      "kind": "theorem",
+      "line": 25,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Leg.reprice",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.base",
+        "ResearchLab.CoupledWork.rate"
+      ]
+    },
+    "ResearchLab.CoupledWork.Support": {
+      "kind": "structure",
+      "line": 36,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI"
+      ]
+    },
+    "ResearchLab.CoupledWork.Support.reprice": {
+      "kind": "theorem",
+      "line": 72,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.rate"
+      ]
+    },
+    "ResearchLab.CoupledWork.UnitI": {
+      "kind": "abbrev",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": []
+    },
+    "ResearchLab.CoupledWork.advance": {
+      "kind": "def",
+      "line": 118,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": []
+    },
+    "ResearchLab.CoupledWork.axis": {
+      "kind": "theorem",
+      "line": 130,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.advance",
+        "ResearchLab.CoupledWork.segment",
+        "ResearchLab.CoupledWork.step_deriv"
+      ]
+    },
+    "ResearchLab.CoupledWork.base": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.rate"
+      ]
+    },
+    "ResearchLab.CoupledWork.batch": {
+      "kind": "theorem",
+      "line": 143,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.axis",
+        "ResearchLab.CoupledWork.flip"
+      ]
+    },
+    "ResearchLab.CoupledWork.chargeRate": {
+      "kind": "def",
+      "line": 49,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": []
+    },
+    "ResearchLab.CoupledWork.clock": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.Route.reprice",
+        "ResearchLab.CoupledWork.base",
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.CoupledWork.time"
+      ]
+    },
+    "ResearchLab.CoupledWork.complete_bound": {
+      "kind": "theorem",
+      "line": 124,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.potential",
+        "ResearchLab.CoupledWork.route_bound",
+        "ResearchLab.CoupledWork.side"
+      ]
+    },
+    "ResearchLab.CoupledWork.crew": {
+      "kind": "theorem",
+      "line": 44,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.UnitI"
+      ]
+    },
+    "ResearchLab.CoupledWork.elapsed": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.UnitI"
+      ]
+    },
+    "ResearchLab.CoupledWork.flip": {
+      "kind": "theorem",
+      "line": 106,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI"
+      ]
+    },
+    "ResearchLab.CoupledWork.forward": {
+      "kind": "theorem",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/WorkBand.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.FilterFlow.fence"
+      ]
+    },
+    "ResearchLab.CoupledWork.leg_bound": {
+      "kind": "theorem",
+      "line": 97,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.potential",
+        "ResearchLab.CoupledWork.potential_deriv",
+        "ResearchLab.Stock.compare_paths"
+      ]
+    },
+    "ResearchLab.CoupledWork.lower_time": {
+      "kind": "theorem",
+      "line": 88,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.Support.reprice",
+        "ResearchLab.CoupledWork.complete_bound",
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.CoupledWork.time"
+      ]
+    },
+    "ResearchLab.CoupledWork.negate_score": {
+      "kind": "theorem",
+      "line": 94,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI"
+      ]
+    },
+    "ResearchLab.CoupledWork.potential": {
+      "kind": "def",
+      "line": 46,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.side"
+      ]
+    },
+    "ResearchLab.CoupledWork.potential_deriv": {
+      "kind": "theorem",
+      "line": 66,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.chargeRate",
+        "ResearchLab.CoupledWork.potential",
+        "ResearchLab.CoupledWork.rate_le",
+        "ResearchLab.CoupledWork.side",
+        "ResearchLab.CoupledWork.side_deriv"
+      ]
+    },
+    "ResearchLab.CoupledWork.rate": {
+      "kind": "def",
+      "line": 8,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": []
+    },
+    "ResearchLab.CoupledWork.rate_le": {
+      "kind": "theorem",
+      "line": 60,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.chargeRate"
+      ]
+    },
+    "ResearchLab.CoupledWork.route_bound": {
+      "kind": "theorem",
+      "line": 118,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.leg_bound",
+        "ResearchLab.CoupledWork.potential"
+      ]
+    },
+    "ResearchLab.CoupledWork.segment": {
+      "kind": "theorem",
+      "line": 120,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.advance"
+      ]
+    },
+    "ResearchLab.CoupledWork.side": {
+      "kind": "def",
+      "line": 44,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": []
+    },
+    "ResearchLab.CoupledWork.side_deriv": {
+      "kind": "theorem",
+      "line": 52,
+      "path": "proofs/ResearchLab/Economics/CoupledWork.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.chargeRate",
+        "ResearchLab.CoupledWork.side"
+      ]
+    },
+    "ResearchLab.CoupledWork.step_deriv": {
+      "kind": "theorem",
+      "line": 125,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.advance"
+      ]
+    },
+    "ResearchLab.CoupledWork.time": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": []
+    },
+    "ResearchLab.CoupledWork.together": {
+      "kind": "theorem",
+      "line": 148,
+      "path": "proofs/ResearchLab/Economics/WorkClock.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Leg",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.advance",
+        "ResearchLab.CoupledWork.segment",
+        "ResearchLab.CoupledWork.step_deriv"
+      ]
+    },
     "ResearchLab.Crisis.Game": {
       "kind": "structure",
       "line": 68,
@@ -15419,6 +15758,679 @@
       "path": "proofs/ResearchLab/Economics/WarningTest.lean",
       "uses": []
     },
+    "ResearchLab.WorkGate.Gate": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.after_joint": {
+      "kind": "theorem",
+      "line": 96,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.batch",
+        "ResearchLab.CoupledWork.together",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.primitive_deriv",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.after_serial": {
+      "kind": "theorem",
+      "line": 86,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.batch",
+        "ResearchLab.CoupledWork.together",
+        "ResearchLab.WorkGate.contact",
+        "ResearchLab.WorkGate.suffix",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.primitive_deriv",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.before": {
+      "kind": "def",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.chord": {
+      "kind": "def",
+      "line": 18,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.WorkGate.contact"
+      ]
+    },
+    "ResearchLab.WorkGate.contact": {
+      "kind": "def",
+      "line": 17,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkGate.delay": {
+      "kind": "def",
+      "line": 22,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.WorkGate.before",
+        "ResearchLab.WorkGate.suffix",
+        "ResearchLab.WorkResponse.D"
+      ]
+    },
+    "ResearchLab.WorkGate.delay_formula": {
+      "kind": "theorem",
+      "line": 106,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.WorkGate.before",
+        "ResearchLab.WorkGate.contact",
+        "ResearchLab.WorkGate.delay",
+        "ResearchLab.WorkGate.suffix",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.gain",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.gate_floor": {
+      "kind": "theorem",
+      "line": 79,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.WorkGate.Gate",
+        "ResearchLab.WorkGate.before",
+        "ResearchLab.WorkGate.delay",
+        "ResearchLab.WorkGate.prefix_bound",
+        "ResearchLab.WorkGate.suffix",
+        "ResearchLab.WorkGate.suffix_bound",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.gate_minimum": {
+      "kind": "theorem",
+      "line": 124,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.batch",
+        "ResearchLab.WorkGate.Gate",
+        "ResearchLab.WorkGate.after_joint",
+        "ResearchLab.WorkGate.after_serial",
+        "ResearchLab.WorkGate.before",
+        "ResearchLab.WorkGate.delay",
+        "ResearchLab.WorkGate.gate_floor",
+        "ResearchLab.WorkGate.suffix",
+        "ResearchLab.WorkGate.worst_side",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.gain",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.prefix_bound": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.Route.localize",
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.potential",
+        "ResearchLab.CoupledWork.route_bound",
+        "ResearchLab.CoupledWork.side",
+        "ResearchLab.WorkGate.before",
+        "ResearchLab.WorkGate.chord",
+        "ResearchLab.WorkGate.contact",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.suffix": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.WorkGate.contact",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkGate.suffix_bound": {
+      "kind": "theorem",
+      "line": 54,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.Route.localize",
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.potential",
+        "ResearchLab.CoupledWork.route_bound",
+        "ResearchLab.CoupledWork.side",
+        "ResearchLab.WorkGate.contact",
+        "ResearchLab.WorkGate.suffix",
+        "ResearchLab.WorkResponse.K",
+        "ResearchLab.WorkResponse.area_deriv",
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.k_deriv",
+        "ResearchLab.WorkResponse.line",
+        "ResearchLab.WorkResponse.lineArea",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slope",
+        "ResearchLab.WorkResponse.slopeAt",
+        "ResearchLab.WorkResponse.tangent"
+      ]
+    },
+    "ResearchLab.WorkGate.worst_side": {
+      "kind": "theorem",
+      "line": 110,
+      "path": "proofs/ResearchLab/Economics/WorkGate.lean",
+      "uses": [
+        "ResearchLab.WorkGate.delay",
+        "ResearchLab.WorkGate.delay_formula",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.gain"
+      ]
+    },
+    "ResearchLab.WorkResponse.D": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkResponse.K": {
+      "kind": "def",
+      "line": 60,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.lineArea",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkResponse.area_deriv": {
+      "kind": "theorem",
+      "line": 96,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.K",
+        "ResearchLab.WorkResponse.glue",
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.k_right",
+        "ResearchLab.WorkResponse.line",
+        "ResearchLab.WorkResponse.lineArea",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.primitive_deriv",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slopeAt"
+      ]
+    },
+    "ResearchLab.WorkResponse.decreasing": {
+      "kind": "theorem",
+      "line": 36,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.value"
+      ]
+    },
+    "ResearchLab.WorkResponse.gain": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkResponse.glue": {
+      "kind": "theorem",
+      "line": 62,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkResponse.joint_first": {
+      "kind": "theorem",
+      "line": 166,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.batch",
+        "ResearchLab.CoupledWork.together",
+        "ResearchLab.WorkResponse.gain",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.primitive_deriv",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkResponse.k": {
+      "kind": "def",
+      "line": 58,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.line",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkResponse.k_deriv": {
+      "kind": "theorem",
+      "line": 82,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.glue",
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.k_right",
+        "ResearchLab.WorkResponse.line",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.shape_deriv",
+        "ResearchLab.WorkResponse.slope",
+        "ResearchLab.WorkResponse.slopeAt"
+      ]
+    },
+    "ResearchLab.WorkResponse.k_right": {
+      "kind": "theorem",
+      "line": 77,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.line",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slopeAt"
+      ]
+    },
+    "ResearchLab.WorkResponse.line": {
+      "kind": "def",
+      "line": 53,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slopeAt"
+      ]
+    },
+    "ResearchLab.WorkResponse.lineArea": {
+      "kind": "def",
+      "line": 54,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slopeAt"
+      ]
+    },
+    "ResearchLab.WorkResponse.minimum": {
+      "kind": "theorem",
+      "line": 194,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.clock",
+        "ResearchLab.CoupledWork.lower_time",
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.CoupledWork.time",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.K",
+        "ResearchLab.WorkResponse.gain",
+        "ResearchLab.WorkResponse.joint_first",
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.lineArea",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.reflected",
+        "ResearchLab.WorkResponse.serial_first",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slope",
+        "ResearchLab.WorkResponse.slopeAt",
+        "ResearchLab.WorkResponse.support",
+        "ResearchLab.WorkResponse.value"
+      ]
+    },
+    "ResearchLab.WorkResponse.minor": {
+      "kind": "theorem",
+      "line": 123,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slope",
+        "ResearchLab.WorkResponse.tangent"
+      ]
+    },
+    "ResearchLab.WorkResponse.positive": {
+      "kind": "theorem",
+      "line": 24,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.value"
+      ]
+    },
+    "ResearchLab.WorkResponse.primitive": {
+      "kind": "def",
+      "line": 10,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkResponse.primitive_deriv": {
+      "kind": "theorem",
+      "line": 20,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkResponse.reflected": {
+      "kind": "theorem",
+      "line": 130,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.WorkResponse.K",
+        "ResearchLab.WorkResponse.area_deriv",
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.k_deriv",
+        "ResearchLab.WorkResponse.minor",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slope",
+        "ResearchLab.WorkResponse.tangent"
+      ]
+    },
+    "ResearchLab.WorkResponse.score_bound": {
+      "kind": "theorem",
+      "line": 148,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.complete_bound",
+        "ResearchLab.CoupledWork.negate_score",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.K",
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.lineArea",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.reflected",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slope",
+        "ResearchLab.WorkResponse.slopeAt",
+        "ResearchLab.WorkResponse.support"
+      ]
+    },
+    "ResearchLab.WorkResponse.scores": {
+      "kind": "theorem",
+      "line": 182,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.gain",
+        "ResearchLab.WorkResponse.joint_first",
+        "ResearchLab.WorkResponse.score_bound",
+        "ResearchLab.WorkResponse.serial_first",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.switch"
+      ]
+    },
+    "ResearchLab.WorkResponse.serial_first": {
+      "kind": "theorem",
+      "line": 157,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.batch",
+        "ResearchLab.CoupledWork.together",
+        "ResearchLab.WorkResponse.gain",
+        "ResearchLab.WorkResponse.primitive",
+        "ResearchLab.WorkResponse.primitive_deriv",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkResponse.shape": {
+      "kind": "def",
+      "line": 9,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkResponse.shape_deriv": {
+      "kind": "theorem",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkResponse.slope": {
+      "kind": "def",
+      "line": 59,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.slopeAt"
+      ]
+    },
+    "ResearchLab.WorkResponse.slopeAt": {
+      "kind": "def",
+      "line": 52,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkResponse.support": {
+      "kind": "theorem",
+      "line": 126,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Support",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.WorkResponse.K",
+        "ResearchLab.WorkResponse.area_deriv",
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.k_deriv",
+        "ResearchLab.WorkResponse.minor",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slope",
+        "ResearchLab.WorkResponse.tangent"
+      ]
+    },
+    "ResearchLab.WorkResponse.switch": {
+      "kind": "theorem",
+      "line": 175,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.gain"
+      ]
+    },
+    "ResearchLab.WorkResponse.tangent": {
+      "kind": "theorem",
+      "line": 113,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.k",
+        "ResearchLab.WorkResponse.line",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.slope",
+        "ResearchLab.WorkResponse.slopeAt"
+      ]
+    },
+    "ResearchLab.WorkResponse.value": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/ResearchLab/Economics/WorkResponse.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkSignal.Feasible": {
+      "kind": "def",
+      "line": 13,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkSignal.Protect": {
+      "kind": "def",
+      "line": 19,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Feasible",
+        "ResearchLab.WorkSignal.regret"
+      ]
+    },
+    "ResearchLab.WorkSignal.cost_of_rule": {
+      "kind": "theorem",
+      "line": 29,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.clock",
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.CoupledWork.time",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.value",
+        "ResearchLab.WorkSignal.Feasible",
+        "ResearchLab.WorkSignal.regret"
+      ]
+    },
+    "ResearchLab.WorkSignal.feasible_iff": {
+      "kind": "theorem",
+      "line": 23,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.scores",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Feasible"
+      ]
+    },
+    "ResearchLab.WorkSignal.flat": {
+      "kind": "theorem",
+      "line": 97,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Protect",
+        "ResearchLab.WorkSignal.ignore",
+        "ResearchLab.WorkSignal.indistinguishable"
+      ]
+    },
+    "ResearchLab.WorkSignal.hedge": {
+      "kind": "def",
+      "line": 49,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkSignal.hedge_bound": {
+      "kind": "theorem",
+      "line": 60,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.WorkSignal.hedge",
+        "ResearchLab.WorkSignal.regret"
+      ]
+    },
+    "ResearchLab.WorkSignal.hedge_range": {
+      "kind": "theorem",
+      "line": 51,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.WorkSignal.hedge"
+      ]
+    },
+    "ResearchLab.WorkSignal.ignore": {
+      "kind": "theorem",
+      "line": 83,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Feasible",
+        "ResearchLab.WorkSignal.Protect",
+        "ResearchLab.WorkSignal.feasible_iff",
+        "ResearchLab.WorkSignal.regret"
+      ]
+    },
+    "ResearchLab.WorkSignal.indistinguishable": {
+      "kind": "theorem",
+      "line": 37,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Feasible",
+        "ResearchLab.WorkSignal.Protect",
+        "ResearchLab.WorkSignal.regret"
+      ]
+    },
+    "ResearchLab.WorkSignal.peak": {
+      "kind": "theorem",
+      "line": 102,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "ResearchLab.WorkSignal.reader": {
+      "kind": "theorem",
+      "line": 86,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Feasible",
+        "ResearchLab.WorkSignal.Protect",
+        "ResearchLab.WorkSignal.feasible_iff",
+        "ResearchLab.WorkSignal.hedge",
+        "ResearchLab.WorkSignal.hedge_bound",
+        "ResearchLab.WorkSignal.hedge_range",
+        "ResearchLab.WorkSignal.regret"
+      ]
+    },
+    "ResearchLab.WorkSignal.regret": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": []
+    },
+    "ResearchLab.WorkSignal.sharp": {
+      "kind": "theorem",
+      "line": 90,
+      "path": "proofs/ResearchLab/Economics/WorkSignal.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Protect",
+        "ResearchLab.WorkSignal.indistinguishable",
+        "ResearchLab.WorkSignal.reader"
+      ]
+    },
     "ResearchLab.Workstream.Plan": {
       "kind": "inductive",
       "line": 9,
@@ -18375,6 +19387,205 @@
       "line": 7,
       "path": "proofs/Studies/CopyOutput.lean",
       "uses": []
+    },
+    "Studies.CoupledReserve.agreement": {
+      "kind": "theorem",
+      "line": 31,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.value",
+        "Studies.CoupledReserve.durations",
+        "Studies.CoupledReserve.reading"
+      ]
+    },
+    "Studies.CoupledReserve.benchmarks": {
+      "kind": "theorem",
+      "line": 46,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.clock",
+        "ResearchLab.CoupledWork.rate",
+        "ResearchLab.CoupledWork.time",
+        "ResearchLab.WorkResponse.gain",
+        "ResearchLab.WorkResponse.joint_first",
+        "ResearchLab.WorkResponse.serial_first",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkResponse.value",
+        "Studies.CoupledReserve.durations"
+      ]
+    },
+    "Studies.CoupledReserve.best": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "Studies.CoupledReserve.probe"
+      ]
+    },
+    "Studies.CoupledReserve.best_probe": {
+      "kind": "theorem",
+      "line": 91,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Protect",
+        "ResearchLab.WorkSignal.indistinguishable",
+        "ResearchLab.WorkSignal.peak",
+        "ResearchLab.WorkSignal.reader",
+        "Studies.CoupledReserve.best",
+        "Studies.CoupledReserve.probe",
+        "Studies.CoupledReserve.probe_response",
+        "Studies.CoupledReserve.root_bounds",
+        "Studies.CoupledReserve.tested"
+      ]
+    },
+    "Studies.CoupledReserve.delayed": {
+      "kind": "def",
+      "line": 20,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.WorkGate.Gate",
+        "Studies.CoupledReserve.durations"
+      ]
+    },
+    "Studies.CoupledReserve.durations": {
+      "kind": "def",
+      "line": 11,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.WorkResponse.value"
+      ]
+    },
+    "Studies.CoupledReserve.early_gate": {
+      "kind": "theorem",
+      "line": 132,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.WorkGate.delay",
+        "ResearchLab.WorkGate.delay_formula",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.gain",
+        "Studies.CoupledReserve.delayed",
+        "Studies.CoupledReserve.gate_hours"
+      ]
+    },
+    "Studies.CoupledReserve.gate_hours": {
+      "kind": "theorem",
+      "line": 114,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.WorkGate.Gate",
+        "ResearchLab.WorkGate.delay",
+        "ResearchLab.WorkGate.gate_minimum",
+        "Studies.CoupledReserve.delayed",
+        "Studies.CoupledReserve.durations"
+      ]
+    },
+    "Studies.CoupledReserve.optimum": {
+      "kind": "theorem",
+      "line": 22,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.minimum",
+        "ResearchLab.WorkResponse.value",
+        "Studies.CoupledReserve.durations"
+      ]
+    },
+    "Studies.CoupledReserve.probe": {
+      "kind": "def",
+      "line": 15,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": []
+    },
+    "Studies.CoupledReserve.probe_response": {
+      "kind": "theorem",
+      "line": 82,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.WorkResponse.shape",
+        "Studies.CoupledReserve.probe",
+        "Studies.CoupledReserve.root_bounds"
+      ]
+    },
+    "Studies.CoupledReserve.pure_plans": {
+      "kind": "theorem",
+      "line": 40,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.gain",
+        "ResearchLab.WorkResponse.serial_first",
+        "ResearchLab.WorkResponse.shape"
+      ]
+    },
+    "Studies.CoupledReserve.quarter": {
+      "kind": "theorem",
+      "line": 58,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Protect",
+        "ResearchLab.WorkSignal.sharp",
+        "Studies.CoupledReserve.tested"
+      ]
+    },
+    "Studies.CoupledReserve.quarter_gate": {
+      "kind": "theorem",
+      "line": 125,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.WorkGate.contact",
+        "ResearchLab.WorkGate.delay",
+        "ResearchLab.WorkGate.delay_formula",
+        "ResearchLab.WorkResponse.D",
+        "ResearchLab.WorkResponse.gain",
+        "Studies.CoupledReserve.delayed",
+        "Studies.CoupledReserve.gate_hours"
+      ]
+    },
+    "Studies.CoupledReserve.reading": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.value",
+        "Studies.CoupledReserve.durations"
+      ]
+    },
+    "Studies.CoupledReserve.root_bounds": {
+      "kind": "theorem",
+      "line": 79,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": []
+    },
+    "Studies.CoupledReserve.tested": {
+      "kind": "def",
+      "line": 19,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.WorkSignal.Protect"
+      ]
+    },
+    "Studies.CoupledReserve.uninformative": {
+      "kind": "theorem",
+      "line": 67,
+      "path": "proofs/Studies/CoupledReserve.lean",
+      "uses": [
+        "ResearchLab.WorkResponse.shape",
+        "ResearchLab.WorkSignal.Protect",
+        "ResearchLab.WorkSignal.flat",
+        "Studies.CoupledReserve.tested"
+      ]
     },
     "Studies.CrisisWindow.Chosen": {
       "kind": "def",
@@ -23614,6 +24825,123 @@
       "line": 23,
       "path": "proofs/Studies/Repricing.lean",
       "uses": []
+    },
+    "Studies.ReserveChallenge.Center": {
+      "kind": "def",
+      "line": 16,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "Studies.ReserveChallenge.tent"
+      ]
+    },
+    "Studies.ReserveChallenge.agree": {
+      "kind": "theorem",
+      "line": 50,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.rate",
+        "Studies.ReserveChallenge.Center",
+        "Studies.ReserveChallenge.cost",
+        "Studies.ReserveChallenge.tent"
+      ]
+    },
+    "Studies.ReserveChallenge.blind": {
+      "kind": "theorem",
+      "line": 55,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.rate",
+        "Studies.ReserveChallenge.Center",
+        "Studies.ReserveChallenge.cost",
+        "Studies.ReserveChallenge.tent"
+      ]
+    },
+    "Studies.ReserveChallenge.cost": {
+      "kind": "def",
+      "line": 14,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.rate",
+        "Studies.ReserveChallenge.tent"
+      ]
+    },
+    "Studies.ReserveChallenge.finish": {
+      "kind": "def",
+      "line": 75,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "Studies.ReserveChallenge.cost"
+      ]
+    },
+    "Studies.ReserveChallenge.lower_bound": {
+      "kind": "theorem",
+      "line": 83,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "Studies.ReserveChallenge.Center",
+        "Studies.ReserveChallenge.blind",
+        "Studies.ReserveChallenge.cost",
+        "Studies.ReserveChallenge.finish",
+        "Studies.ReserveChallenge.options",
+        "Studies.ReserveChallenge.priced",
+        "Studies.ReserveChallenge.tent"
+      ]
+    },
+    "Studies.ReserveChallenge.options": {
+      "kind": "theorem",
+      "line": 65,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.Route",
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.axis",
+        "ResearchLab.CoupledWork.batch",
+        "ResearchLab.CoupledWork.flip",
+        "Studies.ReserveChallenge.Center",
+        "Studies.ReserveChallenge.tent"
+      ]
+    },
+    "Studies.ReserveChallenge.priced": {
+      "kind": "theorem",
+      "line": 77,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.Complete",
+        "ResearchLab.CoupledWork.clock",
+        "ResearchLab.CoupledWork.time",
+        "Studies.ReserveChallenge.cost",
+        "Studies.ReserveChallenge.finish",
+        "Studies.ReserveChallenge.tent"
+      ]
+    },
+    "Studies.ReserveChallenge.regular": {
+      "kind": "theorem",
+      "line": 30,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "ResearchLab.CoupledWork.UnitI",
+        "ResearchLab.CoupledWork.rate",
+        "Studies.ReserveChallenge.cost",
+        "Studies.ReserveChallenge.tent",
+        "Studies.ReserveChallenge.width"
+      ]
+    },
+    "Studies.ReserveChallenge.tent": {
+      "kind": "def",
+      "line": 12,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": []
+    },
+    "Studies.ReserveChallenge.width": {
+      "kind": "theorem",
+      "line": 18,
+      "path": "proofs/Studies/ReserveChallenge.lean",
+      "uses": [
+        "Studies.ReserveChallenge.tent"
+      ]
     },
     "Studies.ResidentSessions.fixed_build": {
       "kind": "theorem",
@@ -28924,6 +30252,7 @@
     "proofs/ResearchLab/Economics/CopyOutput.lean": "6068d96d1535bbb36c00d45b98116c8bda59f47650f408c267c5681f43bdb0bc",
     "proofs/ResearchLab/Economics/Corroboration.lean": "fa159e7b04283789af16ccc999d4a3493410c9f86b22aa27311b73930b6e1572",
     "proofs/ResearchLab/Economics/CountTail.lean": "cb3cbb1b4b447be6a886d4b6d9d08ca3ae327eee2db2761b5a04129cbb0bcec3",
+    "proofs/ResearchLab/Economics/CoupledWork.lean": "9601577ec4d94a8392c3e085d6d1ac29dd3e0b7bcec83db6e1f384cfc4e1f7ea",
     "proofs/ResearchLab/Economics/Crisis.lean": "5d697702f58d3c7a4f319002f48cdd09ddc91402624ad84d4a1c9cef2bf750c4",
     "proofs/ResearchLab/Economics/CrossBorder.lean": "c1c04550727d047f5331c56791302d6cb300d8afc6837fd4af30e0440e01a4d5",
     "proofs/ResearchLab/Economics/CurtailedStorage.lean": "cefb3db98ec43b306183cd7e6c8b9eb4554d9ca45435c18521faac362a95e5e8",
@@ -29037,6 +30366,11 @@
     "proofs/ResearchLab/Economics/VerifiedSignal.lean": "b8aa8d11f7dd57e17249005d017765757c47e176ea184113ea532f65325d0477",
     "proofs/ResearchLab/Economics/Vintage.lean": "be3bba0bde2954af8df35f68a2b405a50765f4ed5839e87e3c8abb92de736b7e",
     "proofs/ResearchLab/Economics/WarningTest.lean": "6d752c7afe9ae82cf406b990d3f85bb23e6fc6bc4fb29a10d469442058a35148",
+    "proofs/ResearchLab/Economics/WorkBand.lean": "3d89905322020ec450a09f56772e078d20e46a4650c9a4877831966491c4053f",
+    "proofs/ResearchLab/Economics/WorkClock.lean": "ebb9c8fd77e0f249f6d9ca5e25c95555a66be49e01f89e8bb921f9cb08d62032",
+    "proofs/ResearchLab/Economics/WorkGate.lean": "150da650fee448490a40ab34acb525f159304a46ce0629409fcb926b3fd31009",
+    "proofs/ResearchLab/Economics/WorkResponse.lean": "b798fdf0d15152aa55a02f37f75dc25637f8f05cbf8684db15babea7d87a57ec",
+    "proofs/ResearchLab/Economics/WorkSignal.lean": "3fcd9c8ebd9cdf4cc6638f98572a9cc22e9f4e1f263ee63c501b6a6effb829d4",
     "proofs/ResearchLab/Economics/Workstream.lean": "5355564105eacf4f722e000033614977b7da627656f5eb4b9e4486dfb21b03ce",
     "proofs/ResearchLab/FieldEnergy.lean": "c03f86a42ff7c570b858ff9d6142e5be89408685bb6775a6a43531f010860176",
     "proofs/ResearchLab/Incentives.lean": "51c7242b43597d8faae9012cf46f2e0fe9d8731d72f13f9f06c105cee20299cf",
@@ -29082,6 +30416,7 @@
     "proofs/Studies/CoolingMix.lean": "bad165eadd2195bcdb2dc4939790428572e7b1717caa2ddd604311f1cfafa01e",
     "proofs/Studies/Copper.lean": "0252c5b739a0b8010e1db3fce13354f55776c90dc18d099c5ec05ec67fac7f81",
     "proofs/Studies/CopyOutput.lean": "f8407c0ec40746422e68a645c58c93313f8013c626b5d69e22bbf48721b8d138",
+    "proofs/Studies/CoupledReserve.lean": "f52b13cdf1f41ce36bb4503a1dfa7e26a40345107f5fb89426453c0aebc85613",
     "proofs/Studies/CrisisWindow.lean": "b2a6ca15bcb506793adcc91e9b2fe20698a3e6bbc62ef827318778dfec3963a7",
     "proofs/Studies/CurtailedStorage.lean": "3110a8aff9355ded7c3be0670d688c9684c88ee800086bb2fc5810a0c22ae66b",
     "proofs/Studies/DailyQueue.lean": "f71f0cba0455f814a901fc28032ccc89227696c23406f5ac54501bcf03ddd16a",
@@ -29139,6 +30474,7 @@
     "proofs/Studies/RemedyTime.lean": "53b72036a214d333649df74a79221a1f33d6e1f88281892f12d6bf4cdb9ce3ad",
     "proofs/Studies/Renewal.lean": "aef08d42957c864dca05cbc3da9a9ef81893cf8659ec660b99effb48aad8691b",
     "proofs/Studies/Repricing.lean": "808a96d5411d839ace8ae157a8f7213fe94e9e1e73f4ecf663c9bb00be1318db",
+    "proofs/Studies/ReserveChallenge.lean": "9411a5e9874bea794c64ccf9df1671dc200192b3c3a0a41f8588bd88da6c7584",
     "proofs/Studies/ResidentSessions.lean": "d53fc9ea89b263b4177fde7522a1a51a933deabd85a8ce3ccf99b46d85644692",
     "proofs/Studies/ResourceWarnings.lean": "6c3a853b29eb2479b9e842b2f3deda96dfaf02be296077b3521790250ba6386f",
     "proofs/Studies/ResponseBound.lean": "1f4d406a0031f8d3c2d38ffeeb2569eded1a31370df2d59430756d2eef24a934",

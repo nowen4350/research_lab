@@ -137,3 +137,5 @@ import Studies.TripReserve
 import Studies.TripContest
 import Studies.TripQuote
 import Studies.FilterClock
+import Studies.CoupledReserve
+import Studies.ReserveChallenge

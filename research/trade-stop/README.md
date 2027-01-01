@@ -4,6 +4,10 @@
 
 This study separates three questions. What crossed a border, what could replace it by a deadline, and what service reached the customer? We can measure the first, bound parts of the second and still be missing the third.
 
+## When should a shared crew split up?
+
+[Coupled repairs](coupled-reserve.md) compares two recovery policies, a noisy early diagnostic and exact feedback after work begins. Use `just verify-coupled-reserve` from Git, then [repeat the numerical and proof checks](coupled-reserve.md#replay).
+
 ## What can we guarantee between measurements?
 
 [The variance peak between readings](filter-clock.md) extends the inventory comparison method to a scalar Kalman filter. Run `just verify-filter-clock` from Git, then [check the proofs and archived evidence](filter-clock.md#replay).

@@ -1,0 +1,430 @@
+{
+  "nodes": [
+    {
+      "id": "model:reserve-crew",
+      "title": "Two work packages share one crew and each service rate depends on progress on the other",
+      "status": "scenario",
+      "test": "Compare elapsed time and integrated work on a synchronized trajectory including changes of crew allocation."
+    },
+    {
+      "id": "model:reserve-response",
+      "title": "A signed path score prices every response in the one-parameter family",
+      "status": "scenario",
+      "test": "Check opposite response signs, score endpoints and realizability of interior scores."
+    },
+    {
+      "id": "assumption:reserve-work",
+      "title": "The jobs share the same positive service law and allow continuous work with free switching",
+      "status": "scenario",
+      "test": "Measure the effect of location, crew specialty, travel, setup cost and indivisible tasks."
+    },
+    {
+      "id": "assumption:reserve-cubic",
+      "title": "Hours per job depend on one hidden cubic shape shared by the two jobs",
+      "status": "scenario",
+      "test": "Hold out measurements at the complementary level. Reject quarter plus three-quarter sums outside 752 to 784 at eight-hour accuracy."
+    },
+    {
+      "id": "assumption:reserve-error",
+      "title": "A pre-work reading has bounded error and no further observation changes the plan",
+      "status": "scenario",
+      "test": "Log errors against known rates and check whether actual speed reveals the state while work is ongoing."
+    },
+    {
+      "id": "assumption:reserve-gate",
+      "title": "Both jobs must reach the same mandatory inspection point before the true shape is revealed",
+      "status": "scenario",
+      "test": "Allow one job to cross earlier or expose elapsed time before inspection."
+    },
+    {
+      "id": "claim:reserve-policy",
+      "title": "Two pure plans tie at 768 hours, yet opposite mixtures attain 741 and 795 in the extreme states",
+      "status": "conditional",
+      "test": "Verify the line integral bound and attainable paths at both extremes, including switches at the endpoints."
+    },
+    {
+      "id": "claim:reserve-probe",
+      "title": "A bounded-error quarter test cuts worst-case regret from 27 hours to 9",
+      "status": "conditional",
+      "test": "Use indistinguishable states with opposite one-third shape and compare the best point over the full interval."
+    },
+    {
+      "id": "claim:reserve-timing",
+      "title": "A perfect inspection after both jobs reach one quarter leaves 22.3125 hours of worst-case regret",
+      "status": "conditional",
+      "test": "Rebuild the best continuation separately in each state and vary the gate location."
+    },
+    {
+      "id": "claim:reserve-challenge",
+      "title": "A single extra reading can leave at least 24 hours of regret with other decreasing responses",
+      "status": "conditional",
+      "test": "Place a tent on the unmeasured half and check the two feasible competing routes."
+    },
+    {
+      "id": "claim:reserve-ode",
+      "title": "The grid converges toward the certified examples and an event extension repairs one numerical miss",
+      "status": "conditional",
+      "test": "Run the clipped solver, the extended rate and the short step control against the same 391 cases."
+    }
+  ],
+  "links": [
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "uses",
+      "targets": [
+        "research/trade-stop/coupled_reserve.py",
+        "research/trade-stop/test_coupled_reserve.py",
+        "research/trade-stop/reserve-readings.json",
+        "research/trade-stop/reserve-results.json"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#replay",
+      "reason": "Independent solver, tests, source ledger and saved calculations."
+    },
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/reserve-readings.json#/documents/recovery",
+        "research/trade-stop/reserve-readings.json#/documents/restoration"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-could-be-real",
+      "reason": "Cross-dependencies can slow repairs, while actual scheduling can involve many more decisions. The papers do not calibrate this example."
+    },
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/reserve-readings.json#/documents/regret"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-to-measure-before-work-starts",
+      "reason": "Related partial identification problem with a different noise model and feasible choices."
+    },
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "context",
+      "targets": [
+        "research/trade-stop/filter-clock.md"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#how-two-coupled-odes-become-one-number",
+      "reason": "The earlier scalar comparison motivated the time transformation."
+    },
+    {
+      "source": "model:reserve-crew",
+      "relation": "uses",
+      "targets": [
+        "proofs/ResearchLab/Economics/CoupledWork.lean",
+        "proofs/ResearchLab/Economics/WorkClock.lean",
+        "lean:ResearchLab.CoupledWork.Complete",
+        "lean:ResearchLab.CoupledWork.Leg",
+        "lean:ResearchLab.CoupledWork.Route",
+        "lean:ResearchLab.CoupledWork.Support",
+        "lean:ResearchLab.CoupledWork.UnitI",
+        "lean:ResearchLab.CoupledWork.advance",
+        "lean:ResearchLab.CoupledWork.base",
+        "lean:ResearchLab.CoupledWork.chargeRate",
+        "lean:ResearchLab.CoupledWork.potential",
+        "lean:ResearchLab.CoupledWork.rate",
+        "lean:ResearchLab.CoupledWork.side",
+        "lean:ResearchLab.CoupledWork.time",
+        "proofs/ResearchLab/Economics/Stock.lean"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#how-two-coupled-odes-become-one-number",
+      "reason": "Common work integral, paths, support lower bound and repricing definitions. The proof uses scalar comparison."
+    },
+    {
+      "source": "model:reserve-crew",
+      "relation": "assumes",
+      "targets": [
+        "assumption:reserve-work"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#the-world-and-the-decision",
+      "reason": "Continuous work is divisible and progress only moves forward."
+    },
+    {
+      "source": "model:reserve-response",
+      "relation": "uses",
+      "targets": [
+        "model:reserve-crew",
+        "proofs/ResearchLab/Economics/WorkResponse.lean",
+        "proofs/Studies/CoupledReserve.lean",
+        "lean:ResearchLab.WorkResponse.D",
+        "lean:ResearchLab.WorkResponse.K",
+        "lean:ResearchLab.WorkResponse.gain",
+        "lean:ResearchLab.WorkResponse.k",
+        "lean:ResearchLab.WorkResponse.line",
+        "lean:ResearchLab.WorkResponse.lineArea",
+        "lean:ResearchLab.WorkResponse.primitive",
+        "lean:ResearchLab.WorkResponse.shape",
+        "lean:ResearchLab.WorkResponse.slope",
+        "lean:ResearchLab.WorkResponse.slopeAt",
+        "lean:ResearchLab.WorkResponse.value",
+        "lean:Studies.CoupledReserve.best",
+        "lean:Studies.CoupledReserve.delayed",
+        "lean:Studies.CoupledReserve.durations",
+        "lean:Studies.CoupledReserve.probe",
+        "lean:Studies.CoupledReserve.reading",
+        "lean:Studies.CoupledReserve.tested"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#how-two-coupled-odes-become-one-number",
+      "reason": "The chosen shape and time scale determine the range of scores and the optimal path."
+    },
+    {
+      "source": "model:reserve-response",
+      "relation": "assumes",
+      "targets": [
+        "assumption:reserve-cubic"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#the-world-and-the-decision",
+      "reason": "The cubic is a maintained restriction in the base experiment."
+    },
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reserve-policy"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#which-path-wins",
+      "reason": "The schedules disagree away from calibration points."
+    },
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reserve-probe"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-to-measure-before-work-starts",
+      "reason": "Pre-dispatch sensing is valued against perfect foresight."
+    },
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reserve-timing"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-waiting-for-the-truth-costs",
+      "reason": "Waiting for an exact signal commits the first stage."
+    },
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reserve-challenge"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#how-to-break-the-guarantee",
+      "reason": "Other monotone shapes break the inference from one probe."
+    },
+    {
+      "source": "research/trade-stop/coupled-reserve.md",
+      "relation": "reports",
+      "targets": [
+        "claim:reserve-ode"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#numerical-checks-and-a-failure",
+      "reason": "Grid and elapsed-time calculations check the examples."
+    },
+    {
+      "source": "claim:reserve-policy",
+      "relation": "uses",
+      "targets": [
+        "model:reserve-response",
+        "field:research/trade-stop/reserve-results.json#/benchmarks/serial",
+        "field:research/trade-stop/reserve-results.json#/benchmarks/together",
+        "field:research/trade-stop/reserve-results.json#/benchmarks/best_extreme",
+        "field:research/trade-stop/reserve-results.json#/benchmarks/wrong_extreme"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#which-path-wins",
+      "reason": "A baseline time and opposite response effects lead to the stated examples."
+    },
+    {
+      "source": "claim:reserve-policy",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CoupledWork.Leg.reprice",
+        "lean:ResearchLab.CoupledWork.Route.reprice",
+        "lean:ResearchLab.CoupledWork.Support.reprice",
+        "lean:ResearchLab.CoupledWork.axis",
+        "lean:ResearchLab.CoupledWork.batch",
+        "lean:ResearchLab.CoupledWork.clock",
+        "lean:ResearchLab.CoupledWork.complete_bound",
+        "lean:ResearchLab.CoupledWork.crew",
+        "lean:ResearchLab.CoupledWork.elapsed",
+        "lean:ResearchLab.CoupledWork.flip",
+        "lean:ResearchLab.CoupledWork.leg_bound",
+        "lean:ResearchLab.CoupledWork.lower_time",
+        "lean:ResearchLab.CoupledWork.negate_score",
+        "lean:ResearchLab.CoupledWork.potential_deriv",
+        "lean:ResearchLab.CoupledWork.rate_le",
+        "lean:ResearchLab.CoupledWork.route_bound",
+        "lean:ResearchLab.CoupledWork.segment",
+        "lean:ResearchLab.CoupledWork.side_deriv",
+        "lean:ResearchLab.CoupledWork.step_deriv",
+        "lean:ResearchLab.CoupledWork.together",
+        "lean:ResearchLab.WorkResponse.area_deriv",
+        "lean:ResearchLab.WorkResponse.decreasing",
+        "lean:ResearchLab.WorkResponse.glue",
+        "lean:ResearchLab.WorkResponse.joint_first",
+        "lean:ResearchLab.WorkResponse.k_deriv",
+        "lean:ResearchLab.WorkResponse.k_right",
+        "lean:ResearchLab.WorkResponse.minimum",
+        "lean:ResearchLab.WorkResponse.minor",
+        "lean:ResearchLab.WorkResponse.positive",
+        "lean:ResearchLab.WorkResponse.primitive_deriv",
+        "lean:ResearchLab.WorkResponse.reflected",
+        "lean:ResearchLab.WorkResponse.score_bound",
+        "lean:ResearchLab.WorkResponse.scores",
+        "lean:ResearchLab.WorkResponse.serial_first",
+        "lean:ResearchLab.WorkResponse.shape_deriv",
+        "lean:ResearchLab.WorkResponse.support",
+        "lean:ResearchLab.WorkResponse.switch",
+        "lean:ResearchLab.WorkResponse.tangent",
+        "lean:Studies.CoupledReserve.agreement",
+        "lean:Studies.CoupledReserve.benchmarks",
+        "lean:Studies.CoupledReserve.optimum",
+        "lean:Studies.CoupledReserve.pure_plans"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#how-two-coupled-odes-become-one-number",
+      "reason": "A matching potential bound and two paths certify all attainable scores."
+    },
+    {
+      "source": "claim:reserve-probe",
+      "relation": "uses",
+      "targets": [
+        "claim:reserve-policy",
+        "proofs/ResearchLab/Economics/WorkSignal.lean",
+        "lean:ResearchLab.WorkSignal.Feasible",
+        "lean:ResearchLab.WorkSignal.Protect",
+        "lean:ResearchLab.WorkSignal.hedge",
+        "lean:ResearchLab.WorkSignal.regret",
+        "field:research/trade-stop/reserve-results.json#/probe/noise",
+        "field:research/trade-stop/reserve-results.json#/probe/quarter_regret",
+        "field:research/trade-stop/reserve-results.json#/probe/midpoint_regret",
+        "field:research/trade-stop/reserve-results.json#/probe/best_regret"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-to-measure-before-work-starts",
+      "reason": "Compute the best deterministic response and the lower bound from indistinguishable states."
+    },
+    {
+      "source": "claim:reserve-probe",
+      "relation": "assumes",
+      "targets": [
+        "assumption:reserve-error"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-to-measure-before-work-starts",
+      "reason": "Timing and the error bound determine what a report reveals."
+    },
+    {
+      "source": "claim:reserve-probe",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.WorkSignal.cost_of_rule",
+        "lean:ResearchLab.WorkSignal.feasible_iff",
+        "lean:ResearchLab.WorkSignal.flat",
+        "lean:ResearchLab.WorkSignal.hedge_bound",
+        "lean:ResearchLab.WorkSignal.hedge_range",
+        "lean:ResearchLab.WorkSignal.ignore",
+        "lean:ResearchLab.WorkSignal.indistinguishable",
+        "lean:ResearchLab.WorkSignal.peak",
+        "lean:ResearchLab.WorkSignal.reader",
+        "lean:ResearchLab.WorkSignal.sharp",
+        "lean:Studies.CoupledReserve.best_probe",
+        "lean:Studies.CoupledReserve.probe_response",
+        "lean:Studies.CoupledReserve.quarter",
+        "lean:Studies.CoupledReserve.root_bounds",
+        "lean:Studies.CoupledReserve.uninformative"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-to-measure-before-work-starts",
+      "reason": "The paired report argument and attainable rule solve the minimax problem."
+    },
+    {
+      "source": "claim:reserve-timing",
+      "relation": "uses",
+      "targets": [
+        "claim:reserve-policy",
+        "proofs/ResearchLab/Economics/WorkBand.lean",
+        "proofs/ResearchLab/Economics/WorkGate.lean",
+        "lean:ResearchLab.WorkGate.Gate",
+        "lean:ResearchLab.WorkGate.before",
+        "lean:ResearchLab.WorkGate.chord",
+        "lean:ResearchLab.WorkGate.contact",
+        "lean:ResearchLab.WorkGate.delay",
+        "lean:ResearchLab.WorkGate.suffix",
+        "proofs/ResearchLab/Economics/FilterFlow.lean"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-waiting-for-the-truth-costs",
+      "reason": "Localize the support argument before and after inspection. The restriction proof reuses scalar comparison."
+    },
+    {
+      "source": "claim:reserve-timing",
+      "relation": "assumes",
+      "targets": [
+        "assumption:reserve-gate"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-waiting-for-the-truth-costs",
+      "reason": "Both jobs must pause at the same checkpoint."
+    },
+    {
+      "source": "claim:reserve-timing",
+      "relation": "applies",
+      "targets": [
+        "lean:ResearchLab.CoupledWork.Route.localize",
+        "lean:ResearchLab.CoupledWork.Route.progress",
+        "lean:ResearchLab.CoupledWork.forward",
+        "lean:ResearchLab.WorkGate.after_joint",
+        "lean:ResearchLab.WorkGate.after_serial",
+        "lean:ResearchLab.WorkGate.delay_formula",
+        "lean:ResearchLab.WorkGate.gate_floor",
+        "lean:ResearchLab.WorkGate.gate_minimum",
+        "lean:ResearchLab.WorkGate.prefix_bound",
+        "lean:ResearchLab.WorkGate.suffix_bound",
+        "lean:ResearchLab.WorkGate.worst_side",
+        "lean:Studies.CoupledReserve.early_gate",
+        "lean:Studies.CoupledReserve.gate_hours",
+        "lean:Studies.CoupledReserve.quarter_gate"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#what-waiting-for-the-truth-costs",
+      "reason": "Independent path bounds for the prefix and the state-specific continuations."
+    },
+    {
+      "source": "claim:reserve-challenge",
+      "relation": "uses",
+      "targets": [
+        "model:reserve-crew",
+        "proofs/Studies/ReserveChallenge.lean",
+        "lean:Studies.ReserveChallenge.Center",
+        "lean:Studies.ReserveChallenge.cost",
+        "lean:Studies.ReserveChallenge.finish",
+        "lean:Studies.ReserveChallenge.tent",
+        "field:research/trade-stop/reserve-results.json#/probe/outside_family_lower_bound"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#how-to-break-the-guarantee",
+      "reason": "The alternative family keeps the two-job structure and removes the cubic restriction."
+    },
+    {
+      "source": "claim:reserve-challenge",
+      "relation": "applies",
+      "targets": [
+        "lean:Studies.ReserveChallenge.agree",
+        "lean:Studies.ReserveChallenge.blind",
+        "lean:Studies.ReserveChallenge.lower_bound",
+        "lean:Studies.ReserveChallenge.options",
+        "lean:Studies.ReserveChallenge.priced",
+        "lean:Studies.ReserveChallenge.regular",
+        "lean:Studies.ReserveChallenge.width"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#how-to-break-the-guarantee",
+      "reason": "The opposite response curves imply a lower bound even with exact measurements."
+    },
+    {
+      "source": "claim:reserve-ode",
+      "relation": "uses",
+      "targets": [
+        "claim:reserve-policy",
+        "claim:reserve-timing",
+        "research/trade-stop/coupled_reserve.py",
+        "research/trade-stop/reserve-results.json"
+      ],
+      "locator": "research/trade-stop/coupled-reserve.md#numerical-checks-and-a-failure",
+      "reason": "The numerical controls compare their results with the analytic decision values."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "units": "crew-hours, synthetic",
+  "calibration": {
+    "start": 512,
+    "midpoint": 384,
+    "end": 256,
+    "quarter_low": 424,
+    "quarter_high": 472
+  },
+  "benchmarks": {
+    "together": 768,
+    "serial": 768,
+    "best_extreme": 741,
+    "wrong_extreme": 795
+  },
+  "probe": {
+    "noise": 8,
+    "midpoint_regret": 27,
+    "quarter_regret": 9,
+    "best_fraction": 0.2113248654,
+    "best_regret": 8.7685072133,
+    "outside_family_lower_bound": 24
+  },
+  "gate": [
+    {
+      "fraction": "0",
+      "contact_if_positive": "3/4",
+      "worst_regret": "0",
+      "negative_extreme_regret": "0"
+    },
+    {
+      "fraction": "1/32",
+      "contact_if_positive": "47/64",
+      "worst_regret": "402101/65536",
+      "negative_extreme_regret": "31/4096"
+    },
+    {
+      "fraction": "1/16",
+      "contact_if_positive": "23/32",
+      "worst_regret": "45525/4096",
+      "negative_extreme_regret": "15/256"
+    },
+    {
+      "fraction": "1/8",
+      "contact_if_positive": "11/16",
+      "worst_regret": "4613/256",
+      "negative_extreme_regret": "7/16"
+    },
+    {
+      "fraction": "3/16",
+      "contact_if_positive": "21/32",
+      "worst_regret": "88101/4096",
+      "negative_extreme_regret": "351/256"
+    },
+    {
+      "fraction": "1/4",
+      "contact_if_positive": "5/8",
+      "worst_regret": "357/16",
+      "negative_extreme_regret": "3"
+    }
+  ],
+  "grid": [
+    {
+      "steps_per_job": 8,
+      "best_hours": "2967/4",
+      "gate_regret_hours": "93/4"
+    },
+    {
+      "steps_per_job": 16,
+      "best_hours": "11859/16",
+      "gate_regret_hours": "1443/64"
+    },
+    {
+      "steps_per_job": 32,
+      "best_hours": "47427/64",
+      "gate_regret_hours": "5727/256"
+    },
+    {
+      "steps_per_job": 64,
+      "best_hours": "189699/256",
+      "gate_regret_hours": "22863/1024"
+    },
+    {
+      "steps_per_job": 128,
+      "best_hours": "758787/1024",
+      "gate_regret_hours": "91407/4096"
+    },
+    {
+      "steps_per_job": 256,
+      "best_hours": "3035139/4096",
+      "gate_regret_hours": "365583/16384"
+    },
+    {
+      "steps_per_job": 512,
+      "best_hours": "12140547/16384",
+      "gate_regret_hours": "1462287/65536"
+    }
+  ]
+}
