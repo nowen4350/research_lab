@@ -155,3 +155,5 @@ just verify-coupled-reserve-data .local
 ```
 
 The [reading ledger](reserve-readings.json) records queries, search misses, page anchors and versions. The [result file](reserve-results.json) stores exact fractions where possible. Regenerate with `python3 research/trade-stop/coupled_reserve.py --results`. The [proof guide](../../proofs/README.md) covers dependencies.
+
+The [coupled-reserve-v1 release](../../releases/coupled-reserve-v1.json) pins the tested tree and three PDF digests. Run `just replay coupled-reserve-v1 coupled-reserve` for the Git-only check and `just replay coupled-reserve-v1 coupled-reserve-data` with the private archive.
